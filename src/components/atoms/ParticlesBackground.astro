@@ -32,6 +32,9 @@ const { class: className = '', density = 'medium' } = Astro.props
 
     containers.forEach(container => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      if (container.getAttribute('data-particles-initialized') === 'true') return
+
+      container.setAttribute('data-particles-initialized', 'true')
 
       const density = (container.getAttribute('data-particles-bg') as ParticleDensity) || 'medium'
       const count = densityConfig[density]
