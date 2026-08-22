@@ -68,9 +68,11 @@ jobs:
           fi
 
           echo "Detected version bump: ${previous_version} -> ${current_version}"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-          echo "version=$current_version" >> "$GITHUB_OUTPUT"
-          echo "tag=v$current_version" >> "$GITHUB_OUTPUT"
+          {
+            echo "changed=true"
+            echo "version=$current_version"
+            echo "tag=v$current_version"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Create version tag and GitHub Release
         if: steps.version.outputs.changed == 'true'
