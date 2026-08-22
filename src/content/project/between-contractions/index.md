@@ -59,4 +59,4 @@ That separation kept the product promise legible: the free timer is useful on it
 
 The two projects now point to each other because neither story is complete in isolation.
 
-[Try the browser timer](https://between.santi020k.com/app/) or read [why I built Between Contractions](/blog/why-i-built-between-contractions/).
+[Try the browser timer](https://between.santi020k.com/app/) or read how I designed [Partner Sync without putting the network in the critical path](/blog/between-contractions-sync-critical-path/).

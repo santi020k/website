@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/max-len -- TODO: Move the long Satori inline style/template objects into smaller named blocks so this renderer can follow the project line limit. */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'

@@ -25,7 +25,7 @@ catalog:
   "@playwright/test": ^1.62.0
   "@resvg/resvg-js": ^2.6.2
   "@santi020k/commitprompt": ^1.0.0
-  "@santi020k/eslint-config-full": 3.1.0
+  "@santi020k/eslint-config-full": 3.2.0
   "@santi020k/lumen-astro": 1.0.0
   "@santi020k/theme": ^1.2.0
   "@shikijs/transformers": ^4.3.1

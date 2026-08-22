@@ -14,6 +14,10 @@ https://www.santi020k.com/*  https://santi020k.com/:splat  301
 /blog/content-calendar   /blog/  301
 /blog/content-calendar/  /blog/  301
 
+# The product journal owns the bilingual origin story.
+/blog/why-i-built-between-contractions   https://between.santi020k.com/journal/why-i-built-between-contractions/  301
+/blog/why-i-built-between-contractions/  https://between.santi020k.com/journal/why-i-built-between-contractions/  301
+
 /blog/tags/hombrew   /blog/tags/homebrew/  301
 /blog/tags/hombrew/  /blog/tags/homebrew/  301
 

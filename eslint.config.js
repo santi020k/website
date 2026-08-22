@@ -1,11 +1,11 @@
-import recommended from '@santi020k/eslint-config-full/recommended'
+import { defineConfig } from '@santi020k/eslint-config-full'
 
 // Tailwind v4 initialization can exceed Synckit's one-minute default on CI.
 // Keep the canonical-class rule enabled and give its worker enough time.
 process.env.SYNCKIT_TIMEOUT ??= '180000'
 
-export default [
-  ...recommended,
+export default defineConfig(
+  {},
   {
     name: 'website/project-tailwind-classes',
     rules: {
@@ -24,4 +24,4 @@ export default [
       }]
     }
   }
-]
+)
