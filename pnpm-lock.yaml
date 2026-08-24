@@ -61,8 +61,8 @@ catalogs:
       specifier: 1.4.0
       version: 1.4.0
     '@santi020k/og':
-      specifier: ^0.4.0
-      version: 0.4.0
+      specifier: 0.8.0
+      version: 0.8.0
     '@santi020k/theme':
       specifier: ^1.2.0
       version: 1.2.0
@@ -332,7 +332,7 @@ importers:
         version: 3.2.0(239312da72c4ae05d6322208c55f1266)
       '@santi020k/og':
         specifier: 'catalog:'
-        version: 0.4.0(@types/node@25.9.3)
+        version: 0.8.0(@types/node@25.9.3)
       '@tailwindcss/typography':
         specifier: 'catalog:'
         version: 0.5.20(tailwindcss@4.3.3)
@@ -3281,8 +3281,8 @@ packages:
     engines: {node: '>=22.12.0'}
     hasBin: true
 
-  '@santi020k/og@0.4.0':
-    resolution: {integrity: sha512-YbxQZi0tsnn5qlrBXs6ZljWb1wmwQvmUGFLNh1FeeD4w4V+eDgL6MnuGppPM07sb+DEsHIyeH/eljQahIG8nwQ==}
+  '@santi020k/og@0.8.0':
+    resolution: {integrity: sha512-3jaeuLqaQAVlQi2dGnXGVmpKWnuvTARV137vNMF50LtqQFkp8KCSz66GvcKqU1hsi1kxg0G1OmZwNpA6NihDjQ==}
     engines: {node: '>=22.18.0'}
     hasBin: true
 
@@ -12801,7 +12801,7 @@ snapshots:
       '@santi020k/lumen-core': 1.4.0
       semver: 7.8.5
 
-  '@santi020k/og@0.4.0(@types/node@25.9.3)':
+  '@santi020k/og@0.8.0(@types/node@25.9.3)':
     dependencies:
       '@fontsource-variable/inter': 5.3.0
       '@resvg/resvg-js': 2.6.2
