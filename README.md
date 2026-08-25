@@ -112,7 +112,9 @@ pnpm run verify:fast  # Spellcheck + lint + type-check + test + build
 
 `generate:project-images` discovers project frontmatter and logos automatically. It renders
 `cover.webp` as the information-rich thumbnail, `cover-horizontal.webp` as the text-free detail
-hero, and `cover-vertical.webp` as the portrait scene used by vertical cards.
+hero, and `cover-vertical.webp` as the portrait scene used by vertical cards. Projects that opt in
+with `coverImage.background` also get `cover-background.webp`: the same brand scenery without an
+embedded logo, for compositions that place the standalone logo on top.
 
 The site selects those roles consistently: search and project galleries use the thumbnail,
 featured and detail views use the horizontal hero, and portrait project cards use the vertical

@@ -9,6 +9,7 @@ import {
   buildProjectSvg,
   generateProjectImages,
   getFallbackAccent,
+  getProjectImageVariants,
   IMAGE_VARIANTS,
   selectAccentFromPixels,
   splitTitle
@@ -59,6 +60,7 @@ typesId: personal
 technologies:
   - Astro
 coverImage:
+  background: ./cover-background.webp
   src: ./cover.webp
   logo: ./logo.png
   logoAspect: square
@@ -100,13 +102,20 @@ coverImage:
       title: 'Sample Project',
       type: 'personal'
     }
-    const [thumbnail, hero, portrait] = IMAGE_VARIANTS
+    const [thumbnail, hero, portrait, background] = IMAGE_VARIANTS
 
     expect(buildProjectSvg(project, thumbnail)).toContain('Sample Project')
     expect(buildProjectSvg(project, hero)).not.toContain('Sample Project')
     expect(buildProjectSvg(project, portrait)).not.toContain('Sample Project')
+    expect(buildProjectSvg(project, background)).not.toContain('filter="url(#shadow)"')
     expect(hero?.kind).toBe('hero')
     expect(portrait?.kind).toBe('portrait')
+    expect(background?.kind).toBe('background')
+  })
+
+  test('only creates the background role for projects that opt in', () => {
+    expect(getProjectImageVariants({ background: undefined })).toHaveLength(3)
+    expect(getProjectImageVariants({ background: './cover-background.webp' })).toEqual(IMAGE_VARIANTS)
   })
 
   test('wraps long thumbnail titles without splitting ordinary titles', () => {

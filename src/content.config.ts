@@ -46,6 +46,7 @@ const project = defineCollection({
     coverImage: z
       .object({
         alt: z.string().min(1),
+        background: image().optional(),
         src: image(),
         horizontal: image().optional(),
         vertical: image().optional(),

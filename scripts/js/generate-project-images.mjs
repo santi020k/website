@@ -13,7 +13,8 @@ const FONT_PATH = path.join(ROOT, 'public', 'fonts', 'Montserrat-Bold.ttf')
 export const IMAGE_VARIANTS = [
   { fileName: 'cover.webp', height: 1000, kind: 'thumbnail', width: 1600 },
   { fileName: 'cover-horizontal.webp', height: 1350, kind: 'hero', width: 2400 },
-  { fileName: 'cover-vertical.webp', height: 1600, kind: 'portrait', width: 1200 }
+  { fileName: 'cover-vertical.webp', height: 1600, kind: 'portrait', width: 1200 },
+  { fileName: 'cover-background.webp', height: 1350, kind: 'background', width: 2400 }
 ]
 
 const FALLBACK_ACCENTS = [
@@ -177,6 +178,7 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
 
     return {
       accent: await getLogoAccent(logoPath, getFallbackAccent(slug)),
+      background: getString(coverImage, 'background'),
       description,
       directory,
       logoAspect: getString(coverImage, 'logoAspect') ?? 'square',
@@ -362,7 +364,7 @@ const buildSceneDefinitions = project => `
   </defs>
 `
 
-const buildHeroSvg = (project, variant, logoBox) => `
+const buildHeroSvg = (project, variant, logoBox, includeLogo = true) => `
   <svg width="${variant.width}" height="${variant.height}" viewBox="0 0 ${variant.width} ${variant.height}" xmlns="http://www.w3.org/2000/svg">
     ${buildSceneDefinitions(project)}
 
@@ -387,10 +389,12 @@ const buildHeroSvg = (project, variant, logoBox) => `
     <path d="M0 1005 C430 790 760 1135 1200 930 C1610 740 1920 970 2400 690 V1350H0Z" fill="url(#horizon)" />
     <path d="M0 1130 C520 935 790 1220 1240 1040 C1710 850 2040 1060 2400 860" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="3" />
 
-    <g filter="url(#shadow)">
-      <rect x="${logoBox.left}" y="${logoBox.top}" width="${logoBox.width}" height="${logoBox.height}" rx="72" fill="${getLogoSurface(project)}" fill-opacity="0.90" stroke="#ffffff" stroke-opacity="0.17" stroke-width="3" />
-      <rect x="${logoBox.left + 3}" y="${logoBox.top + 3}" width="${logoBox.width - 6}" height="${logoBox.height - 6}" rx="69" fill="none" stroke="${project.accent}" stroke-opacity="0.18" stroke-width="3" />
-    </g>
+    ${includeLogo ? `
+      <g filter="url(#shadow)">
+        <rect x="${logoBox.left}" y="${logoBox.top}" width="${logoBox.width}" height="${logoBox.height}" rx="72" fill="${getLogoSurface(project)}" fill-opacity="0.90" stroke="#ffffff" stroke-opacity="0.17" stroke-width="3" />
+        <rect x="${logoBox.left + 3}" y="${logoBox.top + 3}" width="${logoBox.width - 6}" height="${logoBox.height - 6}" rx="69" fill="none" stroke="${project.accent}" stroke-opacity="0.18" stroke-width="3" />
+      </g>
+    ` : ''}
 
     <rect y="1040" width="2400" height="310" fill="#07040d" fill-opacity="0.30" />
   </svg>
@@ -432,6 +436,8 @@ const buildPortraitSvg = (project, variant, logoBox) => `
 export const buildProjectSvg = (project, variant) => {
   const logoBox = getLogoBox(project, variant)
 
+  if (variant.kind === 'background') return buildHeroSvg(project, variant, logoBox, false)
+
   if (variant.kind === 'hero') return buildHeroSvg(project, variant, logoBox)
 
   if (variant.kind === 'portrait') return buildPortraitSvg(project, variant, logoBox)
@@ -462,16 +468,20 @@ const buildLogoComposite = async (project, logoBox) => {
 export const renderProjectImage = async (project, variant) => {
   const logoBox = getLogoBox(project, variant)
   const background = Buffer.from(buildProjectSvg(project, variant))
-  const logo = await buildLogoComposite(project, logoBox)
   const outputPath = path.join(project.directory, variant.fileName)
+  const image = variant.kind === 'background' ?
+    sharp(background) :
+    sharp(background).composite([await buildLogoComposite(project, logoBox)])
 
-  await sharp(background)
-    .composite([logo])
+  await image
     .webp({ effort: 6, quality: 90, smartSubsample: true })
     .toFile(outputPath)
 
   return outputPath
 }
+
+export const getProjectImageVariants = project => IMAGE_VARIANTS
+  .filter(variant => variant.kind !== 'background' || project.background)
 
 /**
  * @param {{ projectsRoot?: string, slugs?: string[] }} [options]
@@ -491,7 +501,7 @@ export const generateProjectImages = async ({ projectsRoot = PROJECTS_ROOT, slug
   const outputs = []
 
   for (const project of selected) {
-    for (const variant of IMAGE_VARIANTS) {
+    for (const variant of getProjectImageVariants(project)) {
       outputs.push(await renderProjectImage(project, variant))
     }
   }
