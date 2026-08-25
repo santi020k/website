@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import { getPortfolioPath } from '@/utils/links'
+import { getProjectCoverForUsage } from '@/utils/project-cover'
+
+import { Icon } from '@santi020k/lumen-astro'
+
+interface OrganizationLogoRailItem {
+  context: string
+  label: string
+  project: CollectionEntry<'project'>
+}
+
+interface Props {
+  organizations: OrganizationLogoRailItem[]
+}
+
+type LogoAspect = 'square' | 'tall' | 'wide'
+
+type LogoSurface = 'dark' | 'light' | 'neutral'
+
+const { organizations } = Astro.props
+
+const logoFrameClass = {
+  square: 'max-h-24 max-w-32',
+  tall: 'max-h-24 max-w-20',
+  wide: 'max-h-16 max-w-52'
+} satisfies Record<LogoAspect, string>
+
+const logoSurfaceClass = {
+  dark: 'bg-linear-to-br from-ink via-ink to-brand/35',
+  light: 'bg-linear-to-br from-white via-surface to-brand-soft/65 dark:from-white dark:via-white/95 dark:to-brand-soft',
+  neutral: 'bg-linear-to-br from-surface-strong via-surface-muted to-brand-soft/65 dark:from-white dark:via-white/92 dark:to-brand-soft'
+} satisfies Record<LogoSurface, string>
+---
+
+<ul
+  aria-label="Selected products, companies, and communities"
+  class="
+    grid w-full max-w-full min-w-0 snap-x snap-mandatory scrollbar-thin
+    auto-cols-[minmax(17rem,82vw)] grid-flow-col gap-4 overflow-x-auto pb-4
+    sm:auto-cols-76
+    lg:auto-cols-80
+  "
+>
+  {organizations.map(({ context, label, project }) => {
+    const logo = project.data.coverImage?.logo
+    const cover = getProjectCoverForUsage(project.data.coverImage, 'background')
+    const logoAspect: LogoAspect = project.data.coverImage?.logoAspect ?? 'square'
+    const logoSurface: LogoSurface = project.data.coverImage?.logoSurface ?? 'neutral'
+
+    return (
+      <li class="min-w-0 snap-start">
+        <a
+          aria-label={`Read the ${label} case study`}
+          class="
+            group card-interactive h-full min-h-96 p-0
+            focus-visible:ring-2 focus-visible:ring-brand/50
+            focus-visible:outline-none
+          "
+          href={getPortfolioPath(project.id)}
+        >
+          <span
+            class:list={[
+              `
+                relative flex h-40 shrink-0 items-center justify-center
+                overflow-hidden border-b border-line/30 px-8
+              `,
+              logoSurfaceClass[logoSurface]
+            ]}
+          >
+            {cover && (
+              <Image
+                alt=""
+                aria-hidden="true"
+                class="
+                  absolute inset-0 size-full scale-105 object-cover opacity-18
+                  saturate-125 transition duration-500
+                  group-hover:scale-110 group-hover:opacity-28
+                  motion-reduce:transform-none motion-reduce:transition-none
+                "
+                loading="lazy"
+                sizes="320px"
+                src={cover}
+                widths={[320, 640]}
+              />
+            )}
+            <span
+              aria-hidden="true"
+              class="
+                absolute inset-0 bg-linear-to-b from-white/8 via-transparent
+                to-brand/8
+              "
+            />
+            {logo ?
+              (
+                <Image
+                  alt=""
+                  class:list={[
+                    `
+                      relative object-contain drop-shadow-md transition
+                      duration-300
+                      group-hover:scale-105
+                      motion-reduce:transform-none motion-reduce:transition-none
+                    `,
+                    logoFrameClass[logoAspect]
+                  ]}
+                  loading="lazy"
+                  src={logo}
+                />
+              ) :
+              (
+                <span aria-hidden="true" class="text-xl font-bold text-ink">
+                  {label.charAt(0)}
+                </span>
+              )}
+          </span>
+
+          <span class="flex grow flex-col p-5">
+            <span class="text-xl font-semibold tracking-tight text-ink">{label}</span>
+            <span class="mt-3 text-sm/7 text-ink-soft">{context}</span>
+            <span class="
+              mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold
+              text-brand
+            "
+            >
+              Read case study
+              <Icon
+                aria-hidden="true"
+                class="
+                  size-4 transition-transform duration-200
+                  group-hover:translate-x-1
+                  motion-reduce:transform-none motion-reduce:transition-none
+                "
+                name="arrow-right"
+              />
+            </span>
+          </span>
+        </a>
+      </li>
+    )
+  })}
+</ul>

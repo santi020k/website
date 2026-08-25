@@ -17,6 +17,14 @@ tools:
     check: false
     required: true
 tasks:
+  og-images:
+    name: Open Graph image check
+    command: pnpm
+    args:
+      - run
+      - check:og
+    required: true
+    parser: generic
   repository-check:
     name: Repository check (verify:quality)
     command: pnpm
