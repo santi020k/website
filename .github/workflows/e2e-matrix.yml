@@ -1,6 +1,8 @@
 name: E2E Matrix (Manual/Nightly)
 
 'on':
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch: {}
 
 permissions:
@@ -24,9 +26,11 @@ jobs:
       - name: Cache Astro image transformations
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          path: node_modules/.astro
+          path: |
+            node_modules/.astro
+            apps/*/node_modules/.astro
           key: >-
-            astro-images-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'astro.config.*', 'src/assets/**') }}
+            astro-images-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'astro.config.*', 'src/assets/**', 'apps/*/astro.config.*', 'apps/*/src/assets/**', 'packages/website-history/**') }}
           restore-keys: |
             astro-images-v1-${{ runner.os }}-
       - name: Build

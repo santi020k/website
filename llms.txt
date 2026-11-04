@@ -13,21 +13,26 @@ Modern personal portfolio and blog built with Astro, Lumen UI, and Tailwind CSS.
 - **Formatting/Linting**: ESLint (Flat Config), quality hooks, lint-staged
 
 ## Project Structure
-- `/src/content/`: All content collections (posts, projects, notes, types)
-- `/src/pages/`: Dynamic and static routes
+- `/src/content/`: Content collections (blog posts and portfolio projects)
+- `/src/pages/`: Dynamic and static routes (English root and `/es/` localized routes)
 - `/src/components/`: Reusable UI components
 - `/src/layouts/`: Base layouts for pages and articles
+- `/src/i18n/`: Bilingual message catalogs (`en` / `es`) and locale helpers
+- `/src/types/`: Shared TypeScript type modules (`site`, `ui`, `webmentions`)
 - `/src/utils/`: Business logic and helpers
+- `/apps/v1`–`/apps/v4`: Frozen historical site releases assembled into `/v1/`–`/v4/`
+- `/packages/website-history/`: Shared history bar and archive assembly scripts
 - `/.github/workflows/`: CI/CD pipelines
 - `/quality.yml`: Analyzer policy and Git hook steps
 
 ## Key Configs
 - `astro.config.ts`: Main framework configuration
-- `eslint.config.js`: Flat Config extending `@santi020k/eslint-config-full`
+- `eslint.config.js`: Flat Config composing `@santi020k/eslint-config-*` packages (`basic`, `astro`, `testing`, `tools`, `extensions`, `formats`)
 - `package.json`: Dependency and script manifest
 - `llms.txt`: This file (for AI agents)
 - `/.agent/overview.md`: Index of available AI agent skills and capabilities
-- `/docs/theming.md`: Technical guide to the HSL-based dynamic theming system
+- `/docs/sculpted-style-guide.md`: Editorial design system and styling guide
+- `/docs/brand-guidelines.md`: Brand tokens, typography, and visual direction
 
 ## AI Agentic Skills
 The project includes specialized skills for AI agents in `/.agent/skills/`. These provide deep context on:
@@ -38,7 +43,7 @@ The project includes specialized skills for AI agents in `/.agent/skills/`. Thes
 Refer to `/.agent/overview.md` for a full list and links.
 
 ## Theming & Design System
-The project uses a custom HSL-based theming system for dynamic light/dark modes. All colors are derived from a base `--hue` and `--saturation` using CSS variables (`var(--theme-*)`). Avoid hardcoding colors; use these tokens instead. Detailed docs can be found in `/docs/theming.md`.
+The project uses `@santi020k/theme/tokens.css`, `@santi020k/lumen/css`, and Tailwind CSS v4 `@theme` tokens in `src/styles/global.css` for light and dark modes (`data-theme="dark"` on `<html>`). Avoid hardcoding colors; use theme tokens instead. Detailed guidance can be found in `/docs/sculpted-style-guide.md` and `/docs/brand-guidelines.md`.
 
 ## Guidelines
 - Follow Conventional Commits.
