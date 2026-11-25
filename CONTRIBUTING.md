@@ -20,7 +20,7 @@ or dependencies before implementing them. Reports about separate products belong
 
 ## Local setup
 
-Use Node.js `>=24.0.0` and `pnpm@11.25.0`, as pinned in `package.json`.
+Use Node.js `>=24.0.0` and `pnpm@11.28.13`, as pinned in `package.json`.
 
 ```bash
 pnpm install --frozen-lockfile

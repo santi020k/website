@@ -15,16 +15,26 @@
   "semanticCommits": "enabled",
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
-  "ignorePaths": ["apps/v1/**", "apps/v2/**", "apps/v3/**", "apps/v4/**"],
+  "ignorePaths": ["apps/v1/**", "apps/v2/**", "apps/v3/**", "apps/v4/**", "apps/v5/**"],
   "packageRules": [
     {
-      "description": "TypeScript 7 lacks the programmatic API Astro, MDX and typescript-eslint need (docs/dependency-security.md).",
+      "description": "TypeScript 7 lacks the programmatic API Astro and MDX tooling need (docs/dependency-security.md).",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
     },
     {
       "description": "Each site generation pins its own Lumen release; these move by hand with a visual review.",
       "matchPackageNames": ["@santi020k/lumen", "@santi020k/lumen-astro", "@santi020k/lumen-core"],
+      "enabled": false
+    },
+    {
+      "description": "Pawl shares its version with its policy, so they move together.",
+      "matchPackageNames": ["@santi020k/pawl", "@santi020k/pawl-policy"],
+      "groupName": "pawl"
+    },
+    {
+      "description": "Pawl reads Biome's report format and declares one exact Biome release; Biome moves by hand to the version pawl declares.",
+      "matchPackageNames": ["@biomejs/biome"],
       "enabled": false
     },
     {
@@ -45,7 +55,16 @@
     {
       "description": "Everything else arrives as one monthly pull request.",
       "matchUpdateTypes": ["minor", "patch"],
-      "matchPackageNames": ["!astro", "!@astrojs/**", "!vitest", "!@vitest/**", "!@playwright/test", "!@axe-core/playwright"],
+      "matchPackageNames": [
+        "!astro",
+        "!@astrojs/**",
+        "!vitest",
+        "!@vitest/**",
+        "!@playwright/test",
+        "!@axe-core/playwright",
+        "!@santi020k/pawl",
+        "!@santi020k/pawl-policy"
+      ],
       "groupName": "npm minor and patch"
     }
   ]

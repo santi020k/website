@@ -13,7 +13,13 @@ test('only proven isolated paths select fewer checks', () => {
     assert.equal(classifyPaths([path]).mode, 'current')
   }
 
-  for (const paths of [[], ['pnpm-lock.yaml'], ['unknown.ts'], ...['apps/v3/src/page.astro', 'packages/website-history/map.json', 'public/logo.svg'].map(path => [path])]) assert.equal(classifyPaths(paths).mode, 'full')
+  for (const paths of [
+    [],
+    ['pnpm-lock.yaml'],
+    ['unknown.ts'],
+    ...['apps/v3/src/page.astro', 'packages/website-history/map.json', 'public/logo.svg'].map(path => [path])
+  ])
+    assert.equal(classifyPaths(paths).mode, 'full')
 })
 
 test('canonical checks added later force complete validation', () => {
@@ -21,11 +27,18 @@ test('canonical checks added later force complete validation', () => {
 
   assert.notDeepEqual(validationSteps(scripts), [['run', 'verify:quality']])
 
-  for (const key of ['verify:quality', 'lint', 'check']) assert.deepEqual(validationSteps({ ...scripts, [key]: scripts[key] + ' && pnpm extra' }), [['run', 'verify:quality']])
+  for (const key of ['verify:quality', 'lint', 'check'])
+    assert.deepEqual(validationSteps({ ...scripts, [key]: `${scripts[key]} && pnpm extra` }), [
+      ['run', 'verify:quality']
+    ])
 })
 
 test('release, push, manual and missing history always select full validation', () => {
-  for (const env of [{ GITHUB_HEAD_REF: 'release/v0.4.0' }, { GITHUB_EVENT_NAME: 'push' }, { GITHUB_EVENT_NAME: 'workflow_dispatch' }]) {
+  for (const env of [
+    { GITHUB_HEAD_REF: 'release/v0.4.0' },
+    { GITHUB_EVENT_NAME: 'push' },
+    { GITHUB_EVENT_NAME: 'workflow_dispatch' }
+  ]) {
     assert.equal(planScope({ base: 'HEAD', env }).mode, 'full')
   }
 
@@ -33,14 +46,17 @@ test('release, push, manual and missing history always select full validation', 
 
   assert.equal(planScope({ base: '--output=/tmp/untrusted' }).mode, 'full')
 
-  assert.deepEqual(gitEnvironment({ PATH: '/bin', GIT_DIR: '/tmp/foreign', GIT_INDEX_FILE: '/tmp/foreign-index' }), { PATH: '/bin' })
+  assert.deepEqual(gitEnvironment({ PATH: '/bin', GIT_DIR: '/tmp/foreign', GIT_INDEX_FILE: '/tmp/foreign-index' }), {
+    PATH: '/bin'
+  })
 })
 
 test('real Git comparison includes rename sources, local files and merge-base history', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'website-ci-test-'))
   const env = { ...gitEnvironment(process.env), GITHUB_EVENT_NAME: 'pull_request', GITHUB_HEAD_REF: 'ci/fixture' }
   /** @param {...string} args */
-  const git = (...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  const git = (...args) =>
+    execFileSync('git', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 
   try {
     git('init', '-q', '-b', 'main')
@@ -85,11 +101,12 @@ test('real Git comparison includes rename sources, local files and merge-base hi
   }
 })
 
-test('current-site selection generates Astro types before strict lint', () => {
+test('current-site selection lints the whole workspace and generates Astro types before type checks', () => {
   const { scripts } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'))
-  const steps = validationSteps(scripts)
-  const sync = steps.findIndex(args => args.join(' ') === 'exec astro sync')
-  const lint = steps.findIndex(args => args.join(' ') === 'run lint:current')
+  const steps = validationSteps(scripts).map(args => args.join(' '))
+  const sync = steps.indexOf('exec astro sync')
+  const check = steps.indexOf('run check:current')
 
-  assert.ok(sync >= 0 && sync < lint)
+  assert.ok(steps.includes('run lint'))
+  assert.ok(sync >= 0 && sync < check)
 })

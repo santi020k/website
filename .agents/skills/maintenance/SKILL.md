@@ -24,8 +24,9 @@ Use this skill when performing general project cleanup, dependency updates, or s
 ### 3. Linting and Fixing
 
 - Check for style/convention issues: `pnpm run lint`.
-- Auto-fix fixable issues: `pnpm exec eslint --fix .`.
-- Manually address remaining errors (e.g., `no-unknown-classes`, `no-nested-ternary`).
+- Auto-fix fixable issues: `pnpm run lint:fix` (`pawl fix`).
+- Manually address remaining errors (`pnpm exec pawl explain <rule>` shows what a rule wants).
+- After real improvements, `pnpm exec pawl baseline` locks them into `.pawl/baseline.json`; never use it to accept new findings.
 - Verify TypeScript consistency: `pnpm run check`.
 
 ### 4. Deployment Check

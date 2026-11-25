@@ -10,6 +10,18 @@ languageSettings:
     locale: en,es,es_ES
     caseSensitive: false
 words:
+  # Font tables and axes read by the OG card renderer (scripts/js/render-og-card.mjs).
+  - cmap
+  - hhea
+  - hmtx
+  - opsz
+  - subtables
+  # Monochrome era vocabulary: the v6 home showreel and the whitesmoke stage.
+  - showreel
+  - failsafes
+  - GSAP
+  - Paginación
+  - whitesmoke
   # Now page credit, IndexNow key file, and the testing stack named on the Uses page.
   - Sivers
   - indexnow

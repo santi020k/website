@@ -1,37 +1,26 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "agentGuidance": false,
-  "globalDependencies": [
-    "pnpm-workspace.yaml",
-    "packages/website-history/**"
-  ],
+  "globalDependencies": ["pnpm-workspace.yaml", "packages/website-history/**"],
   "tasks": {
     "build:site": {
-      "outputs": [
-        "dist/**"
-      ],
+      "outputs": ["dist/**"],
       "cache": true
     },
     "website#build:site": {
-      "outputs": [
-        "dist/**"
-      ],
+      "outputs": ["dist/**"],
       "cache": false
     },
-    "lint": {
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/eslint.shared.js"
-      ],
+    "check": {
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": [],
       "cache": true
     },
-    "check": {
-      "inputs": [
-        "$TURBO_DEFAULT$"
-      ],
-      "outputs": [],
-      "cache": true
+    "//#lint": {
+      "cache": false
+    },
+    "//#lint:fix": {
+      "cache": false
     }
   },
   "globalEnv": [
