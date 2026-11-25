@@ -9,8 +9,8 @@ published v5.3.0 (`a068e927`). It opens the v6 Monochrome design era: a new home
 a Selected work stage and gallery on `/work/`, and a shell (palette, Inter typography,
 header, footer, and fixed guides) that every route inherits. Follow
 [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
-`release/v5.4.0` (Quality v2 and archive task caching) remains a separate, CI-focused
-release; whichever lands second rebases onto the other. The v5 design is frozen into
+`release/v5.4.0` (Quality v2 and archive task caching) is merged into this release; if its
+pull request lands on `main` first, rebase this branch onto `main`. The v5 design is frozen into
 `apps/v5` and `/history/` lists v6 as the current chapter. Preserve historical designs in
 `apps/v1` through `apps/v5`; current-site changes belong at the repository root.
 `docs/release-checklist.md` lists the remaining gates.

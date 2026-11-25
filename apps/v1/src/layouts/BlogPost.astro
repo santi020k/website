@@ -1,7 +1,6 @@
 ---
-import { Icon } from 'astro-icon/components'
-
 import { type CollectionEntry, render } from 'astro:content'
+import { Icon } from 'astro-icon/components'
 
 import Masthead from '@/components/blog/Masthead.astro'
 import TOC from '@/components/blog/TOC.astro'
@@ -16,8 +15,8 @@ interface Props {
 const { post } = Astro.props
 const { ogImage, title, description, updatedDate, publishDate, seriesId } = post.data
 const socialImage = ogImage ?? `/og-image/${post.id}.png`
-const articleDate = updatedDate?.toISOString?.() ?? publishDate?.toISOString?.() ?? new Date().toISOString()
-const { headings } = await render(post);
+const articleDate = (updatedDate ?? publishDate).toISOString()
+const { headings } = await render(post)
 ---
 
 <BaseLayout meta={{ articleDate, description, ogImage: socialImage, title }}>

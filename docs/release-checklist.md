@@ -30,7 +30,8 @@ version bump and changelog after integration into `main`.
   and `tests/blog/series-index-reading-bridge.spec.ts` (`#footer-heading`).
 - [x] Social images moved to Inter in the studio style (`scripts/js/render-og-card.mjs`).
   Text is drawn as paths, so the output no longer depends on the machine's fonts.
-- [ ] Review `release/v5.4.0` and rebase whichever release lands second.
+- [x] Merge `release/v5.4.0` (Quality v2 and archive task caching) into this release. If its
+  pull request lands on `main` first, rebase this branch onto `main` before opening the v6 PR.
 
 ### Before the pull request
 
@@ -54,6 +55,9 @@ version bump and changelog after integration into `main`.
 - [ ] Resolve review findings and required checks on the pull request revision.
 
 ### Merge and deploy
+
+- [ ] Record the current healthy Cloudflare production deployment ID and its source
+  commit before merging, so v5.4.0 can be rolled back without moving published tags.
 
 - [ ] Add the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret so scheduled publishing can deploy
   due posts (see [deployment](deployment.md)), and install the Renovate GitHub app (see

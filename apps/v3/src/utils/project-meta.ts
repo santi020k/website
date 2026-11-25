@@ -34,7 +34,8 @@ const PROJECT_TYPE_META = {
     typeLabel: 'Personal project',
     featuredLabel: 'Personal project',
     notesLabel: 'Project notes',
-    notesDescription: 'A closer look at the design decisions, technical choices, and problems this project was built to solve.',
+    notesDescription:
+      'A closer look at the design decisions, technical choices, and problems this project was built to solve.',
     relatedHeading: 'More projects in a similar lane.',
     focusLabel: 'Open source, self-directed tools, and practical developer experience.',
     stageActive: 'Active project',
@@ -64,7 +65,8 @@ const PROJECT_TYPE_META = {
     typeLabel: 'Professional work',
     featuredLabel: 'Featured work',
     notesLabel: 'Work notes',
-    notesDescription: 'A closer look at the delivery decisions, technical tradeoffs, and product constraints behind this work.',
+    notesDescription:
+      'A closer look at the delivery decisions, technical tradeoffs, and product constraints behind this work.',
     relatedHeading: 'More work in a similar lane.',
     focusLabel: 'Architecture, delivery leadership, and product quality under real constraints.',
     stageActive: 'Active work',
@@ -109,7 +111,9 @@ export const getProjectScopeHighlights = (type: ProjectType): string[] => [
 
 export const getProjectTimelineLabel = (startingDate: Date, endingDate?: Date): string => {
   const startLabel = getFormattedDate(startingDate, { day: undefined, month: 'short', year: 'numeric' })
-  const endLabel = endingDate ? getFormattedDate(endingDate, { day: undefined, month: 'short', year: 'numeric' }) : 'Present'
+  const endLabel = endingDate
+    ? getFormattedDate(endingDate, { day: undefined, month: 'short', year: 'numeric' })
+    : 'Present'
 
   return `${startLabel} - ${endLabel}`
 }
@@ -124,7 +128,8 @@ export const getProjectDateRangeLabel = (startingDate: Date, endingDate?: Date):
 }
 
 export const getProjectDurationLabel = (startingDate: Date, endingDate?: Date): string => {
-  const totalMonths = getMonthDifference(startingDate, endingDate ?? new Date())
+  const buildDate = new Date(process.env.WEBSITE_ARCHIVE_BUILD_DATE ?? Date.now())
+  const totalMonths = getMonthDifference(startingDate, endingDate ?? buildDate)
 
   if (totalMonths < 12) return `${totalMonths} mo`
 

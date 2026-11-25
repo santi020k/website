@@ -1,7 +1,13 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "agentGuidance": false,
-  "globalDependencies": ["pnpm-workspace.yaml", "packages/website-history/**"],
+  "globalDependencies": [
+    "pnpm-workspace.yaml",
+    "packages/website-history/**",
+    ".nvmrc",
+    "scripts/js/archive-cache-context.mjs",
+    "scripts/js/build-sites.mjs"
+  ],
   "tasks": {
     "build:site": {
       "outputs": ["dist/**"],
@@ -24,6 +30,7 @@
     }
   },
   "globalEnv": [
+    "QUALITY_TASK_RUNTIME",
     "BASE_URL",
     "CI",
     "CLOUDFLARE_WEB_ANALYTICS_TOKEN",
@@ -46,7 +53,9 @@
     "WEBMENTION_API_KEY",
     "WEBMENTION_PINGBACK",
     "WEBMENTION_URL",
-    "npm_lifecycle_event"
+    "npm_lifecycle_event",
+    "WEBSITE_ARCHIVE_BUILD_DATE",
+    "WEBSITE_ARCHIVE_CACHE_IDENTITY"
   ],
   "globalPassThroughEnv": [
     "CI_BASE_SHA",
@@ -54,6 +63,7 @@
     "GITHUB_EVENT_NAME",
     "GITHUB_HEAD_REF",
     "GITHUB_OUTPUT",
-    "PATH"
+    "PATH",
+    "PW_WORKERS"
   ]
 }
