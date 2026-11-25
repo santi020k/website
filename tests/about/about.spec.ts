@@ -14,9 +14,7 @@ test.describe('About page', () => {
   })
 
   test('should identify Santiago Molina as the profile page main entity', async ({ page }) => {
-    const structuredData = await page
-      .locator('script[type="application/ld+json"]')
-      .allTextContents()
+    const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents()
     const profileSchema = structuredData.find(schema => schema.includes('"@type":"ProfilePage"'))
 
     expect(profileSchema).toBeDefined()
@@ -26,7 +24,9 @@ test.describe('About page', () => {
   })
 
   test('should contain key sections', async ({ page }) => {
-    await expect(page.locator('#main').getByText('Engineering leader · full-stack architect', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('#main').getByText('Engineering leader · full-stack architect', { exact: true })
+    ).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: /What I believe about engineering/i })).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: /What collaborators say about the work/i })).toBeVisible()
     await expect(page.getByRole('region', { name: 'Profile highlights' }).getByRole('article')).toHaveCount(3)
@@ -119,7 +119,7 @@ test.describe('About page', () => {
     await page.setViewportSize({ height: 900, width: 800 })
 
     const carousel = page.locator('[data-organization-carousel]')
-    await carousel.getByRole('button', { name: '08 Nebular Technologies', exact: true }).click()
+    await carousel.getByRole('button', { name: '08 Nebular', exact: true }).click()
 
     const focusedLink = carousel.locator('[data-carousel-item]').nth(7).locator('a')
 
@@ -169,7 +169,7 @@ test.describe('About page', () => {
         await page.reload()
         await expect(page.locator('html')).toHaveAttribute('data-theme', `santi020k-${theme}`)
 
-        const portrait = page.getByRole('img', { name: 'Santiago Molina outdoors with his brown-and-white dog.' })
+        const portrait = page.getByRole('img', { name: 'Santiago Molina smiling and holding his baby son.' })
         await expect(portrait).toBeVisible()
         const portraitLoaded = await portrait.evaluate(image => {
           if (!(image instanceof HTMLImageElement)) return false

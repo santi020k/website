@@ -1,0 +1,61 @@
+---
+/**
+ * The end of a case study, after the reference studio's closing "Live Project" pill: the
+ * project's own destinations as pills, then the way back to its collection and to the top.
+ * Styles live in styles/pages/case-study.css.
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { getProjectPrimaryDestination } from '@/utils/project-destinations'
+
+interface Props {
+  hasProductPreviews?: boolean
+  parentPage: { name: string; url: string }
+  /** The entry localized for the page. */
+  project: CollectionEntry<'project'>
+}
+
+const { hasProductPreviews = false, parentPage, project } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const { closingLinks = [], githubUrl, liveDemoUrl, previews } = project.data
+const destination = getProjectPrimaryDestination(project.data)
+const hasDestinations = Boolean(
+  (liveDemoUrl && destination) || githubUrl || hasProductPreviews || closingLinks.length > 0
+)
+---
+
+<footer data-case-close id="project-return">
+  <nav aria-label={t('collection.pageEndNavigation')}>
+    {hasDestinations && (
+      <ul data-case-close-destinations>
+        {liveDemoUrl && destination && (
+          <li><a class="mono-pill" href={liveDemoUrl} rel="noopener noreferrer" target="_blank"><RollText>{localizeCollectionSource(locale, destination.action)}</RollText> <ArrowExchange direction="up-right" /></a></li>
+        )}
+        {closingLinks.map(link => (
+          <li><a class="mono-pill" data-tone="outline" href={localizePath(link.href, locale)} rel="noopener noreferrer" target="_blank"><RollText>{localizeCollectionSource(locale, link.label)}</RollText> <ArrowExchange direction="up-right" /></a></li>
+        ))}
+        {hasProductPreviews && (
+          <li><a class="mono-pill" data-tone="outline" href="#inside-the-product"><RollText>{localizeCollectionSource(locale, previews?.linkLabel ?? 'View product previews')}</RollText> <ArrowExchange direction="up" /></a></li>
+        )}
+        {githubUrl && (
+          <li><a class="mono-pill" data-tone="outline" href={githubUrl} rel="noopener noreferrer" target="_blank"><RollText>{t('collection.openRepository')}</RollText> <ArrowExchange direction="up-right" /></a></li>
+        )}
+      </ul>
+    )}
+    <div data-case-close-row>
+      <a data-case-close-back href={localizePath(parentPage.url, locale)}>
+        <span data-case-close-arrow><ArrowExchange direction="left" /></span>
+        <span data-case-close-copy>
+          <span class="mono-kicker">{t('collection.backTo')}</span>
+          <span data-case-close-destination>{localizeCollectionSource(locale, parentPage.name)}</span>
+        </span>
+      </a>
+      <a class="mono-text-link" data-case-close-top href="#main"><RollText>{t('collection.backToTop')}</RollText> <ArrowExchange direction="up" /></a>
+    </div>
+  </nav>
+</footer>

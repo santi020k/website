@@ -1,0 +1,84 @@
+---
+/**
+ * Reading series as big numbered rows: index, title and description, the size of the path,
+ * its focus areas, and a second link that starts with the first article. Shared by the blog
+ * index and /blog/series/. Styles: styles/pages/blog-indexes.css.
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
+import { localizePost } from '@/utils/content-translations'
+import { getPostPath, getSeriesPath } from '@/utils/links'
+
+interface SeriesSummary {
+  postCount: number
+  posts: CollectionEntry<'post'>[]
+  readingMinutes: number
+  series: CollectionEntry<'series'>
+}
+
+interface Props {
+  items: SeriesSummary[]
+  labelledBy?: string | undefined
+}
+
+const { items, labelledBy } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+
+const rows = await Promise.all(
+  items.map(async ({ postCount, posts, readingMinutes, series }, index) => {
+    const firstPost = posts[0] ? await localizePost(posts[0], locale) : undefined
+
+    return {
+      count: `${postCount} ${postCount === 1 ? t('collection.article7') : t('collection.articles')}`,
+      description: series.data.description,
+      estimate:
+        postCount > 0 && readingMinutes > 0 ? t('series.readingEstimate', { minutes: readingMinutes }) : undefined,
+      firstPost: firstPost
+        ? {
+            href: localizePath(getPostPath(firstPost.id), locale),
+            lang: firstPost.data.contentLocale,
+            title: firstPost.data.title
+          }
+        : undefined,
+      focusAreas: series.data.focusAreas,
+      href: localizePath(getSeriesPath(series.id), locale),
+      id: `blog-series-${series.id}`,
+      number: String(index + 1).padStart(2, '0'),
+      title: series.data.title
+    }
+  })
+)
+---
+
+{rows.length > 0 && (
+  <ol aria-labelledby={labelledBy} data-blog-series-list data-motion-stagger>
+    {rows.map(row => (
+      <li data-blog-series-row data-series-card>
+        <span aria-hidden="true" data-blog-series-index>({row.number})</span>
+        <div data-blog-series-main>
+          <h3 id={`${row.id}-title`} lang="en"><a data-blog-series-link data-series-card-link href={row.href}>{row.title}</a></h3>
+          <p lang="en">{row.description}</p>
+        </div>
+        <div data-blog-series-facts>
+          <p data-blog-series-count>{row.count}{row.estimate && <span>{row.estimate}</span>}</p>
+          {row.focusAreas.length > 0 && (
+            <ul aria-label={t('collection.focusAreas')} data-blog-series-focus>
+              {row.focusAreas.map(area => <li lang="en">{area}</li>)}
+            </ul>
+          )}
+          {row.firstPost && (
+            <a data-blog-series-start data-series-card-start data-text-link href={row.firstPost.href}>
+              <span data-blog-series-start-label>{t('series.startFirstArticle')}</span>
+              <span data-blog-series-start-title data-text-link-label lang={row.firstPost.lang}>{row.firstPost.title}</span>
+            </a>
+          )}
+        </div>
+        <span aria-hidden="true" data-blog-series-arrow><ArrowExchange direction="up-right" /></span>
+      </li>
+    ))}
+  </ol>
+)}

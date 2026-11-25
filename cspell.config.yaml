@@ -10,6 +10,14 @@ languageSettings:
     locale: en,es,es_ES
     caseSensitive: false
 words:
+  # Image tooling and design references named in docs.
+  - fontconfig
+  - fontkit
+  - librsvg
+  - midtones
+  - Mōno
+  - rsvg
+  - ultrawide
   # Font tables and axes read by the OG card renderer (scripts/js/render-og-card.mjs).
   - cmap
   - hhea

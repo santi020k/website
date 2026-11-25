@@ -1,0 +1,215 @@
+---
+title: "pawl"
+seoTitle: "Pawl: barreras de calidad para código escrito con IA"
+description: "Creé una CLI en TypeScript sin dependencias que compila un mismo estándar de código para Biome, Oxlint o ESLint y hace que la calidad solo avance, para que los agentes de programación no puedan sumar hallazgos, debilitar pruebas ni desactivar verificaciones."
+cardDescription: "Barreras rápidas para código escrito con IA. Un estándar para el linter que elijas y un trinquete que solo deja avanzar la calidad."
+impactMetrics: ["Compila un catálogo de 201 reglas para Biome, Oxlint o ESLint, con Biome o Prettier como formateador", "Registra una vez los hallazgos existentes y luego falla ante hallazgos nuevos, nuevos comentarios que desactivan reglas y pruebas que pierden aserciones", "Incluye 20 guardas para librerías, 17 verificaciones de Docker, 50 paquetes opcionales de plugins y hooks para cuatro agentes de programación"]
+coverImage:
+  alt: "Logotipo de Pawl sobre una portada oscura con detalles verde lima"
+focusAreas:
+  - label: "Un estándar"
+    description: "Reglas con un solo nombre, compiladas para el motor en uso"
+  - label: "El trinquete"
+    description: "Hallazgos existentes registrados una vez; los nuevos fallan la verificación"
+  - label: "Retroalimentación para agentes"
+    description: "Hooks que corrigen cada edición y hacen que el agente termine el trabajo"
+sourceHash: "a9a048f0b1ef"
+---
+
+import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
+import ProjectCapabilityEntry from '@/components/project/ProjectCapabilityEntry.astro'
+import ProjectCapabilitySpread from '@/components/project/ProjectCapabilitySpread.astro'
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+{/* cspell:words Clippy ktlint Oxlint rustfmt */}
+
+<ProjectContextLead projectId="pawl" headingId="guardrails-that-only-move-forward">
+
+## Barreras que solo avanzan
+
+Creé `pawl` para repositorios donde los agentes de programación ya escriben buena parte del código.
+
+Un agente trabaja rápido y recurre a lo que sea que haga pasar la verificación: un comentario que desactiva una regla, una prueba omitida, una aserción que acepta casi cualquier valor. Una configuración estricta del linter no evita nada de eso por sí sola.
+
+Un *pawl* es la pieza del trinquete que impide que gire hacia atrás. La herramienta hace lo mismo con un código base: registra una vez los hallazgos existentes y, desde ahí, la calidad solo puede avanzar. Biome, Oxlint o ESLint siguen haciendo la verificación. `pawl` les da un estándar común, una línea base y retroalimentación que un agente puede usar.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Funciones", href: "#what-i-built" },
+    { label: "Aspectos técnicos", href: "#technical-highlights" },
+    { label: "Resultados", href: "#results" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="pawl"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Objetivos
+
+</ProjectSectionHeading>
+
+<ProjectIntentBrief labelledBy="goals">
+
+<li>
+
+**Que cada equipo conserve sus herramientas**: analiza con Biome, Oxlint o ESLint y formatea con Biome o Prettier bajo el mismo estándar.
+
+</li>
+
+<li>
+
+**Hacer posible la adopción desde el primer día** registrando los hallazgos existentes en lugar de exigir una limpieza previa.
+
+</li>
+
+<li>
+
+**Cerrar los atajos que toman los agentes**, desde comentarios que desactivan reglas y pruebas más débiles hasta caracteres ocultos e importaciones inseguras de SDK.
+
+</li>
+
+<li>
+
+**Dar el mismo resultado a personas, agentes y editores** en el formato que cada uno lee.
+
+</li>
+
+</ProjectIntentBrief>
+
+<ProjectSectionHeading>
+
+### Qué construí
+
+</ProjectSectionHeading>
+
+<ProjectCapabilitySpread labelledBy="what-i-built">
+
+<ProjectCapabilityEntry number={1} title={"Un comando de configuración"}>
+
+`pawl init`, que detecta el stack y las herramientas que ya usa un repositorio, instala los motores que elijas y escribe archivos de configuración pequeños que extienden el estándar.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={2} title={"Un catálogo de reglas para todos los motores"}>
+
+con 201 reglas nombradas una sola vez, con los nombres de ESLint, y compiladas para Biome, Oxlint o ESLint.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={3} title={"Un trinquete"}>
+
+que cuenta los hallazgos por archivo y regla, y las aserciones y pruebas omitidas por archivo de prueba, así que fallan los hallazgos nuevos, los nuevos comentarios que desactivan reglas y las pruebas más débiles.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={4} title={"Guardas y análisis"}>
+
+para SDK de IA, LangChain, MCP, Zod, Hono y Testing Library, además de 17 verificaciones de Docker y un análisis de caracteres ocultos en el código y en las instrucciones de los agentes.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={5} title={"Hooks para agentes de programación"}>
+
+para Claude Code, Codex, Cursor y Copilot, que corrigen cada edición y hacen volver al agente mientras queden errores nuevos.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={6} title={"Paquetes de políticas compartidas"}>
+
+que un equipo publica una vez. Los repositorios extienden la política y las reglas bloqueadas no se pueden relajar más abajo.
+
+</ProjectCapabilityEntry>
+
+</ProjectCapabilitySpread>
+
+<ProjectSectionHeading>
+
+### Aspectos técnicos
+
+</ProjectSectionHeading>
+
+<ProjectArchitectureBrief>
+
+<div>
+  <dt>Sin dependencias</dt>
+  <dd>
+
+la librería y la CLI están escritas en TypeScript sin dependencias en tiempo de ejecución. Los motores, los formateadores y los 50 paquetes opcionales de plugins son dependencias que instala el propio proyecto.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Los motores siguen a la vista</dt>
+  <dd>
+
+`biome check` y `eslint .` siguen funcionando por su cuenta, y cada hallazgo muestra el nombre de regla del propio motor.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Reglas por espacio de trabajo</dt>
+  <dd>
+
+en un monorepo que mezcla stacks, las reglas de React corren en la app de React y no en la app de Vue de al lado, con cualquier linter.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Otros lenguajes</dt>
+  <dd>
+
+con `languages` en la política, pawl ejecuta Clippy, rustfmt, SwiftLint, SwiftFormat y ktlint con la configuración de cada proyecto, bajo la misma línea base.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Salida para cada lector</dt>
+  <dd>
+
+salida enriquecida en la terminal para personas, una línea JSON por hallazgo para agentes, elegida automáticamente cuando un agente ejecuta la herramienta, y líneas para los paneles de problemas de VS Code y Zed.
+
+  </dd>
+</div>
+
+</ProjectArchitectureBrief>
+
+<ProjectSectionHeading>
+
+### Resultados
+
+</ProjectSectionHeading>
+
+- **Un estándar para tres linters**, sin atar a un equipo a un solo motor.
+- **Adopción sin una jornada de limpieza**: un repositorio existente empieza a bloquear problemas nuevos desde la primera ejecución.
+- **Menos formas de que un agente pase una verificación** sin corregir lo que encontró.
+- **Una ruta de migración desde `eslint-config-basic`** con `pawl migrate`, y una lista publicada de qué reglas se trasladaron y cuáles todavía no.
+
+<ProjectSectionHeading>
+
+### Por qué importa
+
+</ProjectSectionHeading>
+
+<ProjectPrincipleClose lead={"Cuando un agente escribe la mayor parte de un cambio, las verificaciones son el revisor que nunca se cansa."}>
+
+Ese revisor solo sirve si es difícil engañarlo.
+
+</ProjectPrincipleClose>
+
+`pawl` convierte cada forma de engañarlo en un fallo propio y deja que el equipo elija el motor que hace la verificación.

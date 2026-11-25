@@ -1,13 +1,24 @@
 import type { Locale } from '@/i18n'
 import { defaultLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
-import { YEARS_OF_EXPERIENCE } from '@/site.config'
+import { CAREER_START_YEAR, YEARS_OF_EXPERIENCE } from '@/site.config'
 
 export interface SocialProofItem {
   context: string
   label: string
+  /** Optical correction on top of the measured logo size, for marks that still read too loud or quiet. */
+  logoScale?: number
   logoSurface?: 'dark' | 'light'
-  projectId: 'datagran' | 'justbit' | 'nebular' | 'optic-power' | 'pads' | 'react-js-colombia' | 'smith-commerce' | 'void' | 'xgames'
+  projectId:
+    | 'datagran'
+    | 'justbit'
+    | 'nebular'
+    | 'optic-power'
+    | 'pads'
+    | 'react-js-colombia'
+    | 'smith-commerce'
+    | 'void'
+    | 'xgames'
 }
 
 export interface ProfileHighlight {
@@ -15,7 +26,7 @@ export interface ProfileHighlight {
   icon: string
   label: string
   prefix?: string
-  source: { href: string, label: string }
+  source: { href: string; label: string }
   suffix?: string
   value: string
 }
@@ -27,17 +38,17 @@ export interface SpeakingCardContent {
 }
 
 export interface SpeakingTopic extends SpeakingCardContent {
-  source: { href: string, label: string }
+  source: { href: string; label: string }
 }
 
 export interface SpeakingFormat extends SpeakingCardContent {
-  outcome: { fit: string, label: string }
+  outcome: { fit: string; label: string }
 }
 
 export interface CollaborationLane {
   description: string
   fit: string
-  source: { href: string, label: string }
+  source: { href: string; label: string }
   title: string
 }
 
@@ -52,7 +63,7 @@ export interface Testimonial {
 
 export interface EngineeringPrinciple {
   body: string
-  source: { href: string, label: string }
+  source: { href: string; label: string }
   title: string
 }
 
@@ -63,28 +74,32 @@ export const getTestimonials = (locale: Locale = defaultLocale): Testimonial[] =
     {
       avatarInitials: 'RD',
       name: 'Raphael Drummond',
-      quote: 'Santiago has excellent communication skills and is able to explain complex technical concepts in a clear and concise way. He is highly reliable, dedicated, and responsible — meeting deadlines and delivering high-quality projects.',
+      quote:
+        'Santiago has excellent communication skills and is able to explain complex technical concepts in a clear and concise way. He is highly reliable, dedicated, and responsible — meeting deadlines and delivering high-quality projects.',
       relationship: t('page.managedSantiagoAtOpticPower'),
       role: t('page.aiProductAndEngineeringLeader')
     },
     {
       avatarInitials: 'CT',
       name: 'Carolina G. Torres',
-      quote: 'Santi stands out due to his outstanding technical skills, leadership abilities, and collaborative spirit. He cultivates a positive and inclusive work environment, promoting open communication and idea exchange.',
+      quote:
+        'Santi stands out due to his outstanding technical skills, leadership abilities, and collaborative spirit. He cultivates a positive and inclusive work environment, promoting open communication and idea exchange.',
       relationship: t('page.colleagueSameTeam'),
       role: t('page.leadProductDesigner')
     },
     {
       avatarInitials: 'DD',
       name: 'David Delgado',
-      quote: 'He excels in good practices while coding and has solid leadership skills. He is great at sharing knowledge with fellow devs and organizing priorities to make things happen in a quality-oriented way.',
+      quote:
+        'He excels in good practices while coding and has solid leadership skills. He is great at sharing knowledge with fellow devs and organizing priorities to make things happen in a quality-oriented way.',
       relationship: t('page.reportedToSantiago'),
       role: t('page.softwareEngineer')
     },
     {
       avatarInitials: 'JM',
       name: 'Jorge Luis Madrid',
-      quote: 'Santiago is a great engineer who is constantly learning and dedicated to his work — a good leader, responsible with his tasks. I recommend him to any company looking for a brilliant full-stack developer able to get results and inspire.',
+      quote:
+        'Santiago is a great engineer who is constantly learning and dedicated to his work — a good leader, responsible with his tasks. I recommend him to any company looking for a brilliant full-stack developer able to get results and inspire.',
       relationship: t('page.client'),
       role: t('page.seniorCloudAndDevopsEngineer')
     }
@@ -100,6 +115,8 @@ export const getSelectedOrganizations = (locale: Locale = defaultLocale): Social
     {
       context: t('page.technicalLeadershipAcrossEsportsWebMobile'),
       label: 'Void',
+      // Bold all-caps letters fill the whole mark, so they read larger than the wordmarks beside them.
+      logoScale: 0.9,
       projectId: 'void'
     },
     {
@@ -115,6 +132,8 @@ export const getSelectedOrganizations = (locale: Locale = defaultLocale): Social
     {
       context: t('page.highTrafficSportsMediaPlatformAnd'),
       label: 'X Games',
+      // A compact icon: the density correction undersizes it next to the wordmarks.
+      logoScale: 1.15,
       projectId: 'xgames'
     },
     {
@@ -125,6 +144,7 @@ export const getSelectedOrganizations = (locale: Locale = defaultLocale): Social
     {
       context: t('page.luxuryRealEstateWebBackOffice'),
       label: 'PADS',
+      logoScale: 0.9,
       projectId: 'pads'
     },
     {
@@ -134,7 +154,7 @@ export const getSelectedOrganizations = (locale: Locale = defaultLocale): Social
     },
     {
       context: t('page.clientWebAndroidAndCommerceWork'),
-      label: 'Nebular Technologies',
+      label: 'Nebular',
       projectId: 'nebular'
     },
     {
@@ -161,13 +181,19 @@ export const getCollaborationLanes = (locale: Locale = defaultLocale): Collabora
     {
       description: t('page.usefulWhenAPlatformNeedsTo'),
       fit: t('page.strongMatchForRebuildsMigrationsArchitecture'),
-      source: { href: localizePath('/portfolio/smith-commerce/#marcone-rebuilding-for-a-headless-future', locale), label: t('page.smithCommerceMarconeRebuild') },
+      source: {
+        href: localizePath('/portfolio/smith-commerce/#marcone-rebuilding-for-a-headless-future', locale),
+        label: t('page.smithCommerceMarconeRebuild')
+      },
       title: t('page.modernizationWorkThatStillRespectsDelivery')
     },
     {
       description: t('page.iImproveLintingTestingCiCd'),
       fit: t('page.bestWhenTheTeamAlreadyFeels'),
-      source: { href: localizePath('/portfolio/lumen-ui/#technical-highlights', locale), label: t('page.lumenUiTechnicalHighlights') },
+      source: {
+        href: localizePath('/portfolio/lumen-ui/#technical-highlights', locale),
+        label: t('page.lumenUiTechnicalHighlights')
+      },
       title: t('page.developerExperienceAndQualitySystemsThat')
     }
   ]
@@ -180,7 +206,7 @@ export const getSpeakingHighlights = (locale: Locale = defaultLocale): ProfileHi
 
   return [
     {
-      description: t('page.aDecadePlusOfShippingAcross'),
+      description: t('page.shippingSinceYearAcross', { year: CAREER_START_YEAR }),
       icon: 'briefcase-business',
       label: t('shared.experience'),
       source: { href: localizePath('/work/#experience-heading', locale), label: t('page.careerTimeline') },

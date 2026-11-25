@@ -1,6 +1,4 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
 import Button from '@santi020k/lumen-astro/components/Button'
 import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
 import Dialog from '@santi020k/lumen-astro/components/Dialog'
@@ -8,6 +6,7 @@ import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
 import DialogTitle from '@santi020k/lumen-astro/components/DialogTitle'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import MediaViewport from '@santi020k/lumen-astro/components/MediaViewport'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
 import { getLocale, sharedTranslator } from '@/i18n'
 
@@ -15,7 +14,7 @@ interface Props {
   id: string
   title: string
   caption?: string
-  source: { kind: 'asset', src: string, alt: string, width: number } | { kind: 'article', index: number }
+  source: { kind: 'asset'; src: string; alt: string; width: number } | { kind: 'article'; index: number }
 }
 
 const { id, title, caption, source } = Astro.props
@@ -31,7 +30,6 @@ const viewportLabels = {
   up: t('shared.panUp'),
   down: t('shared.panDown')
 }
-
 ---
 
 <gallery-viewer
@@ -109,7 +107,7 @@ const viewportLabels = {
   [data-gallery-dialog][open] { display: flex; flex-direction: column; gap: 1rem; }
   [data-gallery-dialog] > * { margin-block: 0; }
   [data-gallery-heading] { position: sticky; top: -1.5rem; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding-block: 0.25rem; background: hsl(var(--surface)); }
-  [data-gallery-heading] :global([data-slot='dialog-title']) { flex: 1 1 14rem; margin: 0; padding: 0; border: 0; color: hsl(var(--ink)); font: 500 1.25rem/1.5 var(--font-sans); letter-spacing: -0.025em; }
+  [data-gallery-heading] :global([data-slot='dialog-title']) { flex: 1 1 14rem; margin: 0; padding: 0; border: 0; color: hsl(var(--ink)); font: 500 1.25rem/1.5 var(--font-sans); letter-spacing: -0.015em; }
   [data-gallery-heading] :global([data-slot='dialog-title'])::after { content: none; }
   [data-gallery-heading] [data-gallery-control] { flex-shrink: 0; }
   [data-gallery-viewport] { flex: 0 0 auto; min-width: 0; }

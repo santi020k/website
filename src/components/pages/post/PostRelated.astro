@@ -1,0 +1,129 @@
+---
+/**
+ * "Related writing (3)": up to three articles that share the post's topics, after the reference
+ * studio's related stories: large cards (the cover beside the date and type, the title, the
+ * excerpt, and a read-more pill) that stick under the bar and stack over one another as the page
+ * scrolls. The whole card is one link target through the title's stretched link, so each card
+ * is a single tab stop named by its title. Styles live in styles/pages/post.css.
+ */
+
+import { Image } from 'astro:assets'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import { getLocale, localeLanguage, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getRelatedPosts, getRelatedTopics } from '@/utils/content'
+import { localizePost } from '@/utils/content-translations'
+import { getFormattedDate } from '@/utils/date'
+import { getPostPath, getTagPath } from '@/utils/links'
+import { getReadingTime } from '@/utils/reading-time'
+import { getBlogTopicLabel } from '@/utils/tags'
+
+interface Props {
+  currentPostId: string
+  excludeSeriesId?: string | undefined
+  excludeUrls?: string[]
+  tags: string[]
+}
+
+const { currentPostId, excludeSeriesId, excludeUrls = [], tags } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const page = pageTranslator(locale)
+
+// Developer-experience topics point to the guide that collects them; everything else to the blog.
+const developerExperienceTags = new Set([
+  'ai',
+  'automation',
+  'ci-cd',
+  'code-quality',
+  'developer-experience',
+  'engineering-standards',
+  'eslint',
+  'testing'
+])
+
+const belongsToDeveloperExperienceHub = tags.some(tag => developerExperienceTags.has(tag))
+
+const relatedPosts = await getRelatedPosts({
+  currentPostId,
+  ...(excludeSeriesId ? { excludeSeriesId } : {}),
+  excludeUrls,
+  limit: 3,
+  tags
+})
+
+const relatedTopics = getRelatedTopics(tags, relatedPosts)
+const posts = await Promise.all(relatedPosts.map(post => localizePost(post, locale)))
+const hubHref = localizePath(belongsToDeveloperExperienceHub ? '/developer-experience/' : '/blog/', locale)
+const hubLabel = belongsToDeveloperExperienceHub
+  ? t('collection.exploreTheDeveloperExperienceGuide')
+  : t('collection.browseAllPosts')
+---
+
+{posts.length > 0 && (
+  <section class="mono-shell" aria-labelledby="related-writing" data-post-related>
+    <MonoHeading count={posts.length} headingId="related-writing" label={page('v6.post.related.label')} title={t('collection.relatedWriting')}>
+      <p>{t('collection.keepReadingInTheSameThread')}</p>
+      {relatedTopics.length > 0 && (
+        <div data-related-topic-context>
+          <p>{t('collection.connectedThrough')}</p>
+          <nav aria-label={t('collection.topicsSharedWithTheseRecommendations')}>
+            <ul data-related-topic-list>
+              {relatedTopics.map(topic => (
+                <li><a href={localizePath(getTagPath(topic), locale)}>{getBlogTopicLabel(topic)}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )}
+      <a class="mono-text-link" data-section-header-link href={hubHref}>
+        <RollText>{hubLabel}</RollText>
+        <ArrowExchange direction="right" />
+      </a>
+    </MonoHeading>
+
+    <ol data-post-related-list>
+      {posts.map((post, index) => {
+        const href = localizePath(getPostPath(post.id), locale)
+
+        return (
+          <li style={`--stack-index: ${index}`}>
+            <article data-post-related-card data-post-gallery-card>
+              <div class="mono-frame" data-post-related-frame>
+                {post.data.coverImage && (
+                  <Image
+                    alt=""
+                    format="webp"
+                    loading="lazy"
+                    quality={78}
+                    sizes="(min-width: 64rem) 46vw, 92vw"
+                    src={post.data.coverImage.src}
+                    widths={[480, 800, 1200, 1600]}
+                  />
+                )}
+              </div>
+              <div data-post-related-copy>
+                <p data-post-related-meta>
+                  <time datetime={post.data.publishDate.toISOString()}>{getFormattedDate(post.data.publishDate, {}, localeLanguage(locale))}</time>
+                  <span>{localizeCollectionSource(locale, post.data.postType)} · {t('reading.duration', { minutes: getReadingTime(post.body) })}</span>
+                </p>
+                <h3 data-post-related-title lang={post.data.contentLocale}>
+                  <a data-post-related-link href={href}>{post.data.title}</a>
+                </h3>
+                <p data-post-related-excerpt lang={post.data.contentLocale}>{post.data.description}</p>
+                <span aria-hidden="true" class="mono-pill" data-post-related-more>
+                  <RollText>{t('collection.readArticle')}</RollText>
+                  <ArrowExchange direction="right" />
+                </span>
+              </div>
+            </article>
+          </li>
+        )
+      })}
+    </ol>
+  </section>
+)}

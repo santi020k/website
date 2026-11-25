@@ -1,0 +1,11 @@
+---
+/**
+ * The studio hover roll for a short label inside a link or button: the words slide up and
+ * an identical line rises into their place. The second line is a text shadow, so the label
+ * exists once in the document and assistive technology reads it once. Only fine pointers
+ * without reduced motion get the roll (see `[data-roll]` in styles/partials/mono.css);
+ * everyone else sees the plain label.
+ */
+---
+
+<span data-roll><span><slot /></span></span>

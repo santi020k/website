@@ -1,0 +1,422 @@
+@reference "../global.css";
+
+/* Styles used only by a blog series overview (src/pages/blog/series/[slug].astro, which /es/
+ * reuses). The series index has its own route and stylesheet.
+ *
+ * v6 series: the MonoStage composition (components/mono-page.css) with the series label and a
+ * way back to every series at the left, the description, cadence, and the first article as a
+ * pill at the right, the dots, the length and reading estimate, and the poster title with the
+ * article count. One white sheet follows with the preface beside its focus areas, the articles
+ * in reading order as numbered index rows, and the reading bridge as big explore rows
+ * (styles/pages/post-explore.css). */
+
+/* ─── Stage ─────────────────────────────────────────────────────────────────── */
+[data-series-entry] [data-mono-stage-copy] > [data-series-entry-cadence] {
+  max-width: calc(30 * var(--u));
+}
+
+[data-series-entry] [data-mono-stage-aside] {
+  margin-top: 0.25rem;
+}
+
+[data-series-entry] [data-mono-stage-aside] .mono-text-link,
+[data-series-entry] [data-mono-stage-actions] .mono-text-link {
+  text-decoration: none;
+}
+
+[data-series-entry] .mono-text-link [data-arrow-exchange] {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-series-entry] .mono-text-link:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-series-entry] :is(a):focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+[data-series-entry] [data-mono-stage-meta] > span:first-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Sheet ─────────────────────────────────────────────────────────────────── */
+/* Preface: a label column, the authored preface at statement size, and the focus areas. */
+[data-series-overview] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 2rem var(--mono-gutter);
+}
+
+[data-series-preface-label] {
+  grid-column: 1;
+  margin: 0;
+  padding-top: 0.5rem;
+}
+
+[data-series-introduction] {
+  grid-column: 2 / 4;
+  min-width: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+[data-series-preface-body] h2 {
+  max-width: 18ch;
+  margin: 0 0 1.5rem;
+  color: hsl(var(--ink));
+  font-size: clamp(1.75rem, 3.4vw, calc(3.25 * var(--u)));
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+[data-series-preface-body] > p:first-of-type {
+  color: hsl(var(--ink));
+  font-size: clamp(1.125rem, 1.5vw, calc(1.3125 * var(--u)));
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+[data-series-preface-body] p {
+  margin: 0;
+}
+
+[data-series-preface-body] p + p {
+  margin-top: 1rem;
+}
+
+[data-series-reader-note] {
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid hsl(var(--line));
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+[data-series-reader-note-label] {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+[data-series-reader-note-label]::before {
+  color: hsl(var(--brand));
+  content: "(" / "";
+}
+
+[data-series-reader-note-label]::after {
+  color: hsl(var(--brand));
+  content: ")" / "";
+}
+
+/* Focus areas: numbered rows in the fourth column. */
+[data-series-focus] {
+  grid-column: 4;
+  min-width: 0;
+  padding-top: 0.5rem;
+}
+
+[data-series-focus] h2 {
+  margin: 0;
+}
+
+[data-focus-guidance] {
+  margin: 0.5rem 0 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+[data-series-focus] ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-focus-row] {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 1rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-focus-number] {
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-focus-name] {
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  transition: color 200ms ease;
+}
+
+[data-focus-row] > [data-arrow-exchange] {
+  align-self: center;
+  width: 1rem;
+  height: 1rem;
+  color: hsl(var(--ink-soft));
+}
+
+a[data-focus-row]:is(:hover, :focus-visible) :is([data-focus-name], [data-arrow-exchange]) {
+  color: hsl(var(--brand));
+}
+
+a[data-focus-row]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: -2px;
+}
+
+/* Fine pointers: the row fills with ink from below (data-mono-row-fill), so the name and arrow
+   keep the fill's paper colour. */
+@media (hover: hover) and (pointer: fine) {
+  a[data-focus-row]:is(:hover, :focus-visible) :is([data-focus-name], [data-arrow-exchange]) {
+    color: inherit;
+  }
+}
+
+/* Chapters: numbered index rows with a cover frame. */
+[data-series-chapters] [data-mono-head-aside] p {
+  margin: 0;
+}
+
+[data-series-chapter-count] {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-series-chapter-list] {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-series-chapter] {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(4 * var(--u)) minmax(9rem, 15rem) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.25rem, 2.2vw, 2rem);
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-series-chapter-index] {
+  align-self: start;
+  padding-top: 0.25rem;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-series-chapter-frame] {
+  display: block;
+  aspect-ratio: 16 / 10;
+}
+
+[data-series-chapter-copy] {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+[data-series-chapter-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+[data-series-chapter-meta] > :first-child {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-series-chapter-title] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.375rem, 2.2vw, calc(2 * var(--u)));
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* The title link stretches over the row: one target, named by the title. */
+[data-series-chapter-link] {
+  color: inherit;
+  text-decoration: none;
+  transition: color 240ms ease;
+}
+
+[data-series-chapter-link]::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+[data-series-chapter-link]:focus-visible {
+  outline: none;
+}
+
+[data-series-chapter-summary] {
+  display: -webkit-box;
+  max-width: 40rem;
+  margin: 0;
+  overflow: hidden;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+[data-series-chapter-time] {
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* The "+" that grows into "Read more" (BlogReadPill). On fine pointers the cell keeps the open
+   pill's width, so the pill grows into its own space and nothing beside it moves. */
+[data-series-chapter-arrow] {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-series-chapter-arrow] {
+    min-width: 8.5rem;
+  }
+}
+
+[data-series-chapter]:has(a:is(:hover, :focus-visible)) [data-series-chapter-link] {
+  color: hsl(var(--brand));
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-series-chapter]:has(a:is(:hover, :focus-visible)) [data-series-chapter-frame] img {
+    scale: 1.04;
+  }
+}
+
+[data-series-chapter]:has(a:focus-visible) {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+/* ─── Narrow sheets ─────────────────────────────────────────────────────────── */
+@container mono-page (width < 64rem) {
+  [data-series-overview] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-series-preface-label] {
+    grid-column: 1 / -1;
+  }
+  [data-series-introduction] {
+    grid-column: 1 / 3;
+  }
+  [data-series-focus] {
+    grid-column: 3;
+  }
+  [data-series-chapter] {
+    grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) auto;
+  }
+  [data-series-chapter-index] {
+    display: none;
+  }
+  [data-series-chapter-time] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  [data-series-chapter-arrow] {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
+
+@container mono-page (width < 44rem) {
+  [data-series-overview] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-series-introduction],
+  [data-series-focus] {
+    grid-column: 1;
+  }
+  [data-series-focus] {
+    padding-top: 0;
+  }
+
+  [data-series-chapter] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    row-gap: 1rem;
+  }
+
+  [data-series-chapter-frame] {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+  [data-series-chapter-copy] {
+    grid-column: 1 / -1;
+  }
+  [data-series-chapter-time] {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: center;
+  }
+  [data-series-chapter-arrow] {
+    grid-column: 2;
+    grid-row: auto;
+  }
+}
+
+/* ─── Dark theme, reduced motion, forced colors ─────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-series-sheet] {
+  --mono-curtain: hsl(var(--surface));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-focus-name],
+  [data-series-chapter-link] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-series-chapter]:has(a:focus-visible) {
+    outline-color: Highlight;
+  }
+}
+
+/* The title's count sits on the cap height of the last line rather than in the gap above it, so
+   a wrapped title never runs it into the line before. */
+[data-series-entry] [data-mono-stage-title] .mono-count {
+  position: relative;
+  top: 0.85em;
+}

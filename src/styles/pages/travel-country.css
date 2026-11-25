@@ -1,82 +1,479 @@
 @reference "../global.css";
 
-[data-country-notebook] {
-  container: country-notebook / inline-size;
-}
+/* ─── /travel/<country>/ (and /es/) ───────────────────────────────────────────
+ * A v6 studio page: the stage with the country at poster scale, its silhouette as the cover,
+ * and a meta row of facts; then a white sheet with the places, the field notes, and the next
+ * and previous countries as large rows.
+ * ─────────────────────────────────────────────────────────────────────────── */
 
-[data-country-notebook] [data-country-spread] {
-  max-width: 72rem;
+/* Stage cover: the country's own outline on a night tile, as in the /travel/ index. */
+[data-country-cover] {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  gap: 4rem;
-  margin-top: 3rem;
-  padding-top: 3rem;
-  border-top: 1px solid hsl(var(--line) / .65);
+  width: min(100%, calc(15 * var(--u)));
+  aspect-ratio: 1;
+  margin-top: clamp(1rem, 3vh, calc(2 * var(--u)));
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: calc(1.75 * var(--u));
+  overflow: hidden;
+  border-radius: var(--radius-mono);
+  background: var(--color-mono-night);
+  place-items: center;
 }
 
-[data-country-notebook] h2 {
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+/* The silhouette drifts inside its tile while the stage scrolls away (data-motion-parallax). */
+[data-country-cover-shape] {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+[data-country-cover] svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-mono-violet);
+}
+
+/* Facts: four labelled values across the stage grid. */
+[data-country-facts] {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem var(--mono-gutter);
+  margin: 0;
+}
+
+[data-country-facts] > div {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  min-width: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid hsl(var(--ink));
+}
+
+[data-country-facts] dt {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 400;
+}
+
+[data-country-facts] dd {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: calc(1.125 * var(--u));
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -.05em;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
 }
 
-[data-country-places] .editorial-eyebrow { margin-bottom: 1rem; }
-[data-country-places] > ul { margin-top: 2rem; }
-[data-country-places] li {
+[data-country-score][data-rated="true"] {
+  color: hsl(var(--brand));
+}
+
+@container mono-stage (width < 52rem) {
+  [data-country-facts] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-country-cover] {
+    width: min(100%, calc(10 * var(--u)));
+    margin-top: 0.25rem;
+    padding: calc(1.25 * var(--u));
+  }
+}
+
+@container mono-stage (width < 22rem) {
+  [data-country-facts] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Sheet ─────────────────────────────────────────────────────────────────── */
+[data-country-sheet] .mono-title {
+  font-size: min(clamp(2.5rem, 7.5vw, calc(7.5 * var(--u))), 12cqi);
+}
+
+[data-country-sheet] .mono-statement {
+  font-size: min(clamp(1.75rem, 3.4vw, calc(3.25 * var(--u))), 8.5cqi);
+}
+
+/* A count beside a title that wraps sits level with the last line's capitals, not between the
+   lines: the heading's size is registered as a length, so the count can read it in pixels. */
+@property --mono-head-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+[data-country-sheet] [data-mono-head] > :is(h2, h3),
+[data-mono-stage]:has([data-country-cover]) [data-mono-stage-title] {
+  --mono-head-size: 1em;
+}
+
+[data-country-sheet] [data-mono-head] .mono-count,
+[data-mono-stage]:has([data-country-cover]) [data-mono-stage-title] > .mono-count {
+  line-height: 1;
+  vertical-align: calc(0.6 * var(--mono-head-size) - 0.7em);
+}
+
+[data-country-place-note] {
+  max-width: 40ch;
+}
+
+/* Places: numbered large rows, two columns once there is room. */
+[data-country-place-list] {
   display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  column-gap: var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-country-place-list] li {
+  display: grid;
+  grid-template-columns: calc(3.5 * var(--u)) minmax(0, 1fr);
   align-items: baseline;
   gap: 1rem;
-  padding-block: 1rem;
-  border-bottom: 1px solid hsl(var(--line) / .65);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  padding-block: clamp(1rem, 2vw, calc(1.75 * var(--u)));
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: min(clamp(1.75rem, 3.6vw, calc(3.5 * var(--u))), 10cqi);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  overflow-wrap: break-word;
 }
-[data-country-places] li > span { color: hsl(var(--brand)); font-size: .75rem; }
-[data-country-places] > p:not(.editorial-eyebrow) { margin-top: 1.5rem; }
 
-[data-country-scorecard] {
-  overflow: hidden;
-  border: 1px solid hsl(var(--line) / .65);
-  border-radius: .375rem 2rem;
+[data-country-place-list] li > span,
+[data-country-highlights] li > span {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Field notes: when, the summary as a statement, highlights, and the narrative. */
+[data-country-experience] {
+  display: grid;
+  gap: clamp(2rem, 4vw, calc(3.5 * var(--u)));
+}
+
+[data-country-experience] > [data-mono-head] {
+  margin-bottom: 0;
+}
+
+[data-country-when] {
+  margin: 0;
+}
+
+[data-country-when] > div {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 0.5rem var(--mono-gutter);
+  padding-block: 1.25rem;
+  border-block: 1px solid hsl(var(--line));
+}
+
+[data-country-when] dt {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+}
+
+[data-country-when] dd {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: calc(1.125 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-country-language] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+}
+
+[data-country-summary] {
+  max-width: 28em;
+  margin: 0;
+}
+
+[data-country-highlights] > .mono-kicker,
+[data-country-narrative] > .mono-kicker {
+  margin: 0 0 1.25rem;
+}
+
+[data-country-highlights] ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-country-highlights] li {
+  display: grid;
+  grid-template-columns: calc(3.5 * var(--u)) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: clamp(1.125rem, 1.8vw, calc(1.5 * var(--u)));
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+[data-country-highlights] li:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-country-narrative] .prose-santi {
+  max-width: 42rem;
+}
+
+/* The placeholder for notes still to come: a whitesmoke panel, like the brief on /speaking/. */
+[data-country-empty] {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: calc(1.2 * var(--radius-mono));
   background: hsl(var(--surface));
 }
-[data-country-scorecard] > header { padding: 2rem; background: hsl(var(--brand-soft)); }
-[data-country-scorecard] > header > p { margin-top: .75rem; }
-[data-country-scorecard] > dl { padding: .5rem 2rem; }
-[data-country-scorecard] dl > div { display: grid; gap: .5rem; padding-block: 1.5rem; }
-[data-country-scorecard] dl > div + div { border-top: 1px solid hsl(var(--line) / .65); }
-[data-country-scorecard] dt { color: hsl(var(--ink-soft)); font-size: .8125rem; line-height: 1.6; }
-[data-country-scorecard] dd { font-size: 1.125rem; line-height: 1.5; }
-[data-country-score][data-rated="true"] { color: hsl(var(--brand)); font-size: 2.5rem; font-weight: 500; }
 
-[data-country-notebook] :is([data-country-places] > p:not(.editorial-eyebrow), [data-country-scorecard] header > p, [data-country-empty] > p) {
+[data-country-empty] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 2.4vw, calc(2.25 * var(--u)));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+[data-country-empty] p {
   color: hsl(var(--ink-soft));
-  font-size: .9375rem;
-  line-height: 1.85;
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
 }
-[data-country-notebook] :is([data-country-summary], [data-country-highlights], [data-country-narrative], [data-country-empty]) { margin-top: 2.5rem; }
-[data-country-summary] { font-size: 1.1875rem; line-height: 1.8; }
-[data-country-language] { margin-top: 1.5rem; color: hsl(var(--ink-soft)); font-size: .8125rem; }
-[data-country-highlights] ul { display: grid; gap: .75rem; margin-top: 1.25rem; padding-left: 1.25rem; list-style: disc; color: hsl(var(--ink-soft)); line-height: 1.85; }
-[data-country-narrative] .prose-santi { margin-top: 1.5rem; }
-[data-country-empty] > p { margin-top: .75rem; }
 
-[data-theme="santi020k-dark"] [data-country-places] li > span,
-[data-theme="santi020k-dark"] [data-country-score][data-rated="true"] { color: hsl(var(--accent)); }
+/* Keep exploring: the next and previous countries as large rows. */
+[data-country-next] {
+  container: country-next / inline-size;
+}
 
-@container country-notebook (width < 48rem) {
-  [data-country-notebook] [data-country-spread] { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 2rem; padding-top: 2rem; }
+[data-country-next] > .mono-kicker {
+  margin: 0 0 1.5rem;
 }
-@container country-notebook (width < 24rem) {
-  [data-country-scorecard] > header { padding: 1.25rem; }
-  [data-country-scorecard] > dl { padding-inline: 1.25rem; }
-  [data-country-places] li { gap: .5rem; font-size: 1rem; }
+
+[data-country-next] ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-@container country-notebook (width < 14rem) {
-  [data-country-notebook] h2 { font-size: 1.25rem; }
-  [data-country-scorecard] > header { padding: 1rem; }
-  [data-country-scorecard] > dl { padding-inline: 1rem; }
-  [data-country-places] li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+
+/* Link rows under the shared fill (data-mono-row-fill, components/mono-page.css). Each row
+   reaches a little past the column so the fill keeps its content off the edges, and clips the
+   fill so it rises from the row's own rule; the rules stay on the column. */
+[data-country-next-link] {
+  --row-inset: clamp(0.5rem, 1.2vw, 1rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(4.5 * var(--u)) minmax(0, 12rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem var(--mono-gutter);
+  margin-inline: calc(-1 * var(--row-inset));
+  padding: clamp(1.25rem, 2.5vw, calc(2 * var(--u))) var(--row-inset);
+  overflow: clip;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-country-next-link]::after {
+  position: absolute;
+  inset: 0 var(--row-inset);
+  border-top: 1px solid hsl(var(--line));
+  content: "";
+  pointer-events: none;
+}
+
+[data-country-next] li:last-child [data-country-next-link]::after {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-country-next-link][data-mono-row-fill]::before {
+  inset: 0;
+}
+
+[data-country-next-tile] {
+  display: grid;
+  aspect-ratio: 1;
+  padding: 0.625rem;
+  border-radius: calc(var(--radius-mono) * 0.8);
+  background: var(--color-mono-night);
+  place-items: center;
+}
+
+[data-country-next-tile] svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-mono-violet);
+}
+
+[data-country-next-kicker] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+}
+
+[data-country-next-name] {
+  min-width: 0;
+  font-size: min(clamp(2rem, 5vw, calc(5 * var(--u))), 11cqi);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+  transition: color 280ms ease;
+}
+
+[data-country-next-arrow] {
+  display: grid;
+  width: clamp(3rem, 4vw, calc(4 * var(--u)));
+  height: clamp(3rem, 4vw, calc(4 * var(--u)));
+  place-items: center;
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  transition: background-color 280ms ease;
+}
+
+/* Size the arrow's own box; its glyph fills it. */
+[data-country-next-arrow] [data-arrow-exchange] {
+  width: 40%;
+  height: 40%;
+}
+
+[data-country-next-arrow] svg {
+  width: 100%;
+  height: 100%;
+}
+
+[data-country-next-link]:is(:hover, :focus-visible) [data-country-next-name] {
+  color: hsl(var(--brand));
+}
+
+[data-country-next-link]:is(:hover, :focus-visible) [data-country-next-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+/* On the fill the name takes the fill's ink, the arrow inverts to a paper disc, and the
+   silhouette tile keeps a rim so it still reads as a frame on the dark fill. */
+@media (hover: hover) and (pointer: fine) {
+  [data-country-next-link]:is(:hover, :focus-within) [data-country-next-name] {
+    color: inherit;
+  }
+
+  [data-country-next-link]:is(:hover, :focus-within) [data-country-next-arrow] {
+    background: var(--row-fill-ink);
+    color: var(--row-fill);
+  }
+
+  [data-country-next-link]:is(:hover, :focus-within) [data-country-next-tile] {
+    box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.16);
+  }
+}
+
+[data-country-next-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+@container country-next (width < 44rem) {
+  [data-country-next-link] {
+    grid-template-columns: calc(3.5 * var(--u)) minmax(0, 1fr) auto;
+  }
+  [data-country-next-tile] {
+    grid-row: 1 / 3;
+  }
+  [data-country-next-kicker],
+  [data-country-next-name] {
+    grid-column: 2;
+  }
+  [data-country-next-arrow] {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
+
+@container country-next (width < 18rem) {
+  [data-country-next-link] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-country-next-tile] {
+    display: none;
+  }
+  [data-country-next-kicker],
+  [data-country-next-name] {
+    grid-column: 1;
+  }
+  [data-country-next-arrow] {
+    grid-column: 2;
+  }
+}
+
+@container mono-page (width < 30rem) {
+  [data-country-when] > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Themes, preferences, print ────────────────────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-country-facts] > div {
+  border-top-color: hsl(var(--line));
+}
+
+:root[data-theme="santi020k-dark"] [data-country-score][data-rated="true"] {
+  color: hsl(var(--accent));
+}
+
+:root[data-theme="santi020k-dark"] [data-country-empty] {
+  background: hsl(var(--canvas));
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+}
+
+/* On the dark stage and sheet the night tiles keep a rim so they still read as frames. */
+:root[data-theme="santi020k-dark"] :is([data-country-cover], [data-country-next-tile]) {
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-country-next-name],
+  [data-country-next-arrow] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-country-empty] {
+    border: 1px solid CanvasText;
+  }
+
+  [data-country-cover],
+  [data-country-next-tile] {
+    border: 1px solid CanvasText;
+  }
+
+  [data-country-cover] svg,
+  [data-country-next-tile] svg {
+    fill: CanvasText;
+  }
+}
+
+@media print {
+  [data-country-cover],
+  [data-country-next] {
+    display: none;
+  }
 }

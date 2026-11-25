@@ -1,8 +1,7 @@
 ---
-import ProjectPreviewViewer from '@/components/project/ProjectPreviewViewer.astro'
-
 import Card from '@santi020k/lumen-astro/components/Card'
 import Image from '@santi020k/lumen-astro/components/Image'
+import ProjectPreviewViewer from '@/components/project/ProjectPreviewViewer.astro'
 
 import { getLocale } from '@/i18n'
 import { projectStoryTranslator } from '@/i18n/project-story'
@@ -71,7 +70,7 @@ variant="unstyled"
   [data-comparison-version='after'] { border-left: 1px solid hsl(var(--line)); background: hsl(var(--brand-soft)); }
   [data-comparison-version] figcaption { margin: 0 0 1.25rem; }
   [data-comparison-state] { display: block; margin-bottom: 0.5rem; font: 400 0.75rem/1.75 var(--font-sans); }
-  [data-comparison-title] { margin: 0; padding: 0; border: 0; color: hsl(var(--ink)); font: 500 1.125rem/1.5 var(--font-sans); letter-spacing: -0.025em; }
+  [data-comparison-title] { margin: 0; padding: 0; border: 0; color: hsl(var(--ink)); font: 500 1.125rem/1.5 var(--font-sans); letter-spacing: -0.015em; }
   [data-comparison-image] { display: block; width: 100%; height: auto; object-fit: contain; }
   @container project-comparison (width < 32.5rem) {
     [data-comparison-pair] { grid-template-columns: minmax(0, 1fr); }

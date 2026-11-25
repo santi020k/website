@@ -1,0 +1,41 @@
+---
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+const destinations = [
+  { href: localizePath('/portfolio/', pageLocale), kicker: t('page.projectEvidence'), label: t('page.viewPortfolio') },
+  {
+    href: localizePath('/blog/', pageLocale),
+    kicker: t('page.thinkingBehindTheDecisions'),
+    label: t('page.readTheBlog')
+  }
+]
+---
+
+<section id="about-explore" class="mono-shell" data-about-explore aria-labelledby="about-explore-heading">
+  <div data-about-explore-heading>
+    <p class="mono-kicker"><span class="mono-label">{t('page.keepExploring')}</span></p>
+    <h2 id="about-explore-heading">{t('page.wantTheFullerPicture')}</h2>
+    <p>{t('page.thePortfolioHasTheProjectEvidence')}</p>
+  </div>
+  <nav aria-label={t('page.continueExploring')}>
+    <ol data-motion-stagger data-about-explore-list>
+      {destinations.map(({ href, kicker, label }, index) => (
+        <li>
+          <a data-about-explore-link href={href}>
+            <span data-about-explore-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+            <span data-about-explore-kicker>{kicker}</span>
+            <span data-about-explore-label><RollText>{label}</RollText></span>
+            <span data-about-explore-arrow><ArrowExchange direction="up-right" /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</section>

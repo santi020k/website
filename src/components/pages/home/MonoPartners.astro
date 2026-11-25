@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets'
+import { selectedOrganizations } from '@/data/profile'
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { CAREER_START_YEAR } from '@/site.config'
+import { getCachedProjects } from '@/utils/content'
+import { getPortfolioPath } from '@/utils/links'
+import { getLogoOpticalSize, getLogoOpticalStyle, measureLogoInk } from '@/utils/logo-optics'
+import { getProjectBrandStyle } from '@/utils/project-brand'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+const projectsById = new Map((await getCachedProjects()).map(project => [project.id, project]))
+const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
+
+const organizations = await Promise.all(
+  selectedOrganizations
+    .filter(({ projectId }) => projectId !== 'react-js-colombia')
+    .map(async organization => {
+      const project = projectsById.get(organization.projectId)
+
+      if (!project) throw new Error(`Missing project for home partners: ${organization.projectId}`)
+
+      const logo = project.data.coverImage?.logo
+
+      return {
+        href: getPortfolioPath(project.id),
+        label: organization.label,
+        logo,
+        // Equalize the visible marks, not the image files: aspect, padding and ink weight all differ.
+        logoStyle: logo
+          ? getLogoOpticalStyle(getLogoOpticalSize(logo, await measureLogoInk(logo), { scale: organization.logoScale }))
+          : undefined,
+        style: getProjectBrandStyle(project.data.brand),
+        surface: organization.logoSurface ?? project.data.coverImage?.logoSurface ?? 'dark'
+      }
+    })
+)
+---
+
+<section class="mono-shell" data-mono-partners aria-labelledby="home-logos-heading" data-home-logos>
+  <div data-mono-partners-heading>
+    <h2 id="home-logos-heading" class="mono-kicker"><span class="mono-label">{t('home.mono.partners.label')}</span></h2>
+    <p class="mono-kicker" aria-hidden="true">{span}</p>
+  </div>
+  <ul data-motion-stagger>
+    {organizations.map(({ href, label, logo, logoStyle, style, surface }) => (
+      <li style={style}>
+        <a aria-label={pageLocale === 'es' ? `${label}: ${t('page.caseStudy')}` : `${label} case study`} data-logo-tile data-logo-surface={surface} href={localizePath(href, pageLocale)}>
+          {logo ?
+            <Image alt="" loading="lazy" sizes="6rem" src={logo} style={logoStyle} width={Math.min(logo.width, 192)} widths={[96, 192].filter(width => width <= logo.width)} /> :
+            <span aria-hidden="true">{label}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

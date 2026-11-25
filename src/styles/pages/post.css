@@ -1,0 +1,1686 @@
+@reference "../global.css";
+
+/* Styles used only by articles. src/layouts/Post.astro imports this file (and /es/ routes reuse
+ * the same page), so these rules stay out of the render-blocking Base bundle.
+ *
+ * v6 article: a whitesmoke stage on MonoStage's grid (components/pages/post/PostStage.astro)
+ * with the label, the title at display size, the summary and byline, the row of column marks, and a
+ * four-column meta row; then one white sheet that rises on the arc with the cover in a studio
+ * frame, the prose beside a quiet sticky index in the left column, the series as numbered rows,
+ * the share, discussion, and webmention colophons, related writing as three dated frames, the
+ * newsletter, and big explore rows back to the blog. The default footer closes the page: its
+ * own "Let's build something useful." invitation stays the only call to talk, so it never
+ * competes with the discussion above it.
+ *
+ * Shared article components (ReadingContents, ReadingChapterOpener, ShareButtons) keep their
+ * markup and behavior; their v6 look lives here, scoped to [data-post-page] with enough
+ * specificity to win over their scoped defaults. */
+
+/* ─── Stage ─────────────────────────────────────────────────────────────────── */
+/* One centred column, as the reference studio opens a post: the breadcrumb at the top left,
+   then the label, the title, the summary, the byline, the publication facts, and the topics.
+   The rows are placed explicitly, so the h1 stays first in the document. */
+[data-mono-stage][data-post-stage]:not([data-mono-stage-hang]) {
+  padding-bottom: calc(var(--mono-arc-max) + 2rem);
+}
+
+[data-post-stage] [data-mono-stage-grid] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+  row-gap: 0;
+  text-align: center;
+}
+
+[data-mono-stage][data-post-stage]
+  :is(
+    [data-post-stage-lead],
+    [data-post-stage-crumbs],
+    [data-post-stage-byline],
+    [data-post-stage-intro],
+    [data-post-stage-meta]
+  ) {
+  grid-column: 1;
+}
+
+[data-post-stage-crumbs] {
+  grid-row: 1;
+  justify-self: start;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: start;
+}
+
+[data-post-stage-crumbs] ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-post-stage-crumbs] li + li::before {
+  margin-inline-end: 0.5rem;
+  color: hsl(var(--brand));
+  content: "/" / "";
+}
+
+[data-post-stage-crumbs] a {
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-post-stage-crumbs] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-mono-stage][data-post-stage] [data-post-stage-lead] {
+  grid-row: 2;
+  justify-items: center;
+  margin-top: clamp(2.5rem, 8vh, calc(5 * var(--u)));
+}
+
+/* The title follows the longest word (MonoStage's --title-word), balances over two or three
+   lines, and steps down for long titles. */
+[data-mono-stage][data-post-stage] [data-mono-stage-title][data-post-stage-title] {
+  grid-row: 3;
+  max-width: min(100%, 14.5em);
+  margin-block: clamp(1.25rem, 3vh, calc(1.75 * var(--u))) clamp(1.5rem, 4vh, calc(2.25 * var(--u)));
+  font-size: min(calc(5.75 * var(--u)), 7cqi, calc(100cqi / (var(--title-word) * 0.6)));
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+[data-mono-stage][data-post-stage] [data-mono-stage-title][data-scale="long"] {
+  max-width: min(100%, 17em);
+  font-size: min(calc(4.5 * var(--u)), 5.5cqi, calc(100cqi / (var(--title-word) * 0.6)));
+}
+
+[data-mono-stage][data-post-stage] [data-post-stage-intro] {
+  grid-row: 4;
+  justify-items: center;
+  gap: calc(1 * var(--u));
+  max-width: calc(42 * var(--u));
+}
+
+[data-post-stage] [data-editorial-summary] {
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: clamp(1.0625rem, 1.35vw, calc(1.3125 * var(--u)));
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+[data-post-stage-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+[data-post-stage-byline] {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row: 5;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.375rem;
+  margin: clamp(1.5rem, 4vh, calc(2.25 * var(--u))) 0 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  line-height: 1.5;
+}
+
+[data-post-stage-byline] a {
+  color: hsl(var(--ink));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+[data-post-stage-byline] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+/* The facts: one quiet, centred row of (Label) value pairs, then the topics as chips. */
+[data-mono-stage][data-post-stage] [data-mono-stage-meta][data-post-stage-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row: 6;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem clamp(1.25rem, 2.5vw, calc(2 * var(--u)));
+  max-width: calc(56 * var(--u));
+  margin: 0.5rem 0 0;
+  font-weight: 400;
+}
+
+[data-post-fact],
+[data-post-fact] dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+[data-post-fact] > div,
+[data-post-fact] dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+[data-post-fact] dt,
+[data-post-fact] h2,
+[data-hero-series-position] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+[data-post-fact] dd {
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+[data-post-fact] :is([data-publication-field="updated"], [data-publication-field="words"]) :is(dt, dd) {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 400;
+}
+
+[data-post-fact] [data-publication-field="words"]::before {
+  color: hsl(var(--ink-muted));
+  content: "·" / "";
+}
+
+[data-post-fact] time {
+  color: inherit;
+}
+
+/* The print shortcut reads as a quiet text action beside the reading time. */
+[data-post-stage] [data-article-print] {
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+}
+
+[data-post-stage] [data-article-print]:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-post-stage] [data-article-language] {
+  display: flex;
+  flex-basis: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
+}
+
+/* Topics take their own line under the facts, as outline chips. */
+[data-post-stage-meta] > [data-article-topics-container] {
+  flex-basis: 100%;
+  margin-top: 0.5rem;
+}
+
+[data-post-stage] [data-article-topics-container] > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-post-stage] [data-article-topics] ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-post-stage] [data-topic-link] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.9375rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-post-stage] [data-topic-link]:is(:hover, :focus-visible) {
+  background: hsl(var(--brand-solid));
+  box-shadow: inset 0 0 0 1px hsl(var(--brand-solid));
+  color: #fff;
+}
+
+[data-post-stage-meta] > [data-series-byline] {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.25rem;
+}
+
+[data-post-stage] [data-hero-series-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+[data-post-stage] [data-hero-series-link] > span {
+  overflow-wrap: anywhere;
+}
+
+[data-post-stage] [data-hero-series-link] [data-arrow-exchange] {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--brand));
+}
+
+[data-post-stage] [data-hero-series-link]:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-post-stage] :is(a, button):focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+  border-radius: 0.125rem;
+}
+
+@container mono-stage (width < 52rem) {
+  [data-mono-stage][data-post-stage] [data-mono-stage-title][data-post-stage-title] {
+    font-size: min(calc(4.5 * var(--u)), 11cqi, calc(100cqi / (var(--title-word) * 0.6)));
+    line-height: 1;
+  }
+
+  [data-mono-stage][data-post-stage] [data-mono-stage-title][data-scale="long"] {
+    font-size: min(calc(4 * var(--u)), 9.5cqi, calc(100cqi / (var(--title-word) * 0.6)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-post-stage] [data-topic-link] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-post-stage] [data-topic-link] {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ─── Sheet ─────────────────────────────────────────────────────────────────── */
+[data-mono-page-sheet][data-post-sheet] {
+  padding-bottom: clamp(4rem, 8vw, calc(7 * var(--u)));
+}
+
+/* After the article: the same paper, so the sheet reads as one surface down to the footer. */
+[data-post-after] {
+  --u: var(--mono-rem);
+  position: relative;
+  z-index: 1;
+  padding-bottom: clamp(5rem, 10vw, calc(9 * var(--u)));
+  background: hsl(var(--canvas));
+  container: mono-page / inline-size;
+}
+
+[data-post-after] > * + * {
+  margin-top: clamp(5rem, 10vw, calc(9 * var(--u)));
+}
+
+/* It closes the sheet: a flat top that joins the article, and the shared lower arc that
+   hangs into the contact panel (mono.css), above the panel that tucks under it. */
+[data-post-after][data-mono-sheet-end] {
+  z-index: 2;
+  padding-bottom: var(--mono-arc-max);
+  border-radius: 0 0 50% 50% / 0 0 var(--mono-arc-end) var(--mono-arc-end);
+}
+
+:root[data-theme="santi020k-dark"] [data-post-after] {
+  --mono-curtain: hsl(var(--surface));
+  background: hsl(var(--surface));
+}
+
+/* ─── Reading body ──────────────────────────────────────────────────────────── */
+/* The shared reading rule (partials/utilities.css) puts the index at the right; v6 puts it in
+   the left column of the studio grid and keeps the prose on the next two. */
+[data-post-page] [data-reading-body][data-post-body] {
+  padding-block-start: 0;
+}
+
+@media (width >= 64rem) {
+  @container reading-layout (width >= 56rem) {
+    [data-post-page] [data-reading-body][data-post-body] {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--mono-gutter);
+      row-gap: clamp(4rem, 7vw, calc(6 * var(--u)));
+    }
+
+    [data-post-page] [data-post-body] > [data-post-story] {
+      grid-column: 2 / 5;
+      grid-row: 1;
+    }
+    [data-post-page] [data-post-body] > [data-post-rail-boundary] {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    [data-post-page] [data-post-body] > [data-post-continuation] {
+      grid-column: 2 / 5;
+      grid-row: 2;
+    }
+
+    [data-post-page] aside[data-reading-rail][data-post-desktop-toc] {
+      top: 6.5rem;
+      padding-top: 0.25rem;
+    }
+  }
+
+  @container reading-layout (width >= 80rem) {
+    [data-post-page] [data-post-body] > :is([data-post-story], [data-post-continuation]) {
+      grid-column: 2 / 4;
+    }
+  }
+}
+
+[data-post-story] :is(h2[id], h3[id]) {
+  scroll-margin-block-start: max(4rem, var(--chapter-companion-clearance, 0px));
+}
+
+/* Let the focused shortcut clear the sticky header above the main stacking context. */
+main:has([data-article-skip]:focus) {
+  isolation: auto;
+}
+
+/* ─── Contents: the quiet index ─────────────────────────────────────────────── */
+[data-post-rail-label] {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+}
+
+[data-post-page] [data-post-desktop-toc] [data-reading-contents][data-reading-contents] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-post-page] [data-post-desktop-toc] [data-chapters-title][data-chapters-title] {
+  display: none;
+}
+
+/* Headings often carry their own numbers, so the index adds none: a violet dot marks the
+   section in view, as the header marks the current page. */
+[data-post-page] [data-reading-contents] [data-chapter-list][data-chapter-list] {
+  margin: 0;
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-list][data-chapter-list] > li[data-reading-chapter] {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-items: start;
+  border: 0;
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-list] > li::before {
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: 1.0625rem;
+  border-radius: 999px;
+  background: hsl(var(--line));
+  content: "";
+  transition:
+    background-color 200ms ease,
+    scale 300ms var(--ease-mono);
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-list] > li:has([aria-current="location"])::before {
+  background: hsl(var(--brand-solid));
+  scale: 1.35;
+}
+
+[data-post-page] [data-reading-contents] :is([data-chapter-summary], [data-chapter-standalone])[data-reading-contents],
+[data-post-page] [data-reading-contents] :is([data-chapter-summary], [data-chapter-standalone]) {
+  min-height: 2.5rem;
+  padding-block: 0.5rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-standalone][aria-current="location"]::before {
+  display: none;
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-sections][data-chapter-sections] {
+  margin: 0 0 0.5rem;
+  border-inline-start: 1px solid hsl(var(--line));
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-sections] a {
+  min-height: 2.25rem;
+  padding-block: 0.4375rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-name] {
+  font-size: 0.875rem;
+}
+
+[data-post-page] [data-reading-contents][data-reading-contents] a:is(:hover, [aria-current="location"]),
+[data-post-page] [data-reading-contents] [data-chapter-group][open] > summary,
+[data-post-page] [data-reading-contents] [data-chapter-summary]:hover {
+  color: hsl(var(--ink));
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-sections] a[aria-current="location"]::before {
+  border-color: hsl(var(--brand));
+}
+
+/* Narrow screens: the chapter companion is a quiet paper bar that sticks under the header. */
+[data-post-mobile-toc][data-companion-sticky] {
+  position: sticky;
+  top: var(--chapter-companion-top);
+  z-index: 20;
+}
+
+[data-post-mobile-toc][data-companion-ended] {
+  visibility: hidden;
+}
+
+[data-post-mobile-toc] {
+  margin-block-end: 2.5rem;
+}
+
+[data-post-page] [data-post-mobile-toc] [data-toc-opener][data-toc-opener] {
+  border: 1px solid hsl(var(--line));
+  border-radius: var(--radius-mono);
+  background: hsl(var(--canvas));
+  box-shadow: 0 1rem 2rem -1.5rem hsl(var(--ink) / 0.25);
+}
+
+[data-post-page] [data-post-mobile-toc] [data-toc-summary][data-toc-summary] {
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+}
+
+[data-post-page] [data-post-mobile-toc] [data-companion-ready] [data-toc-opener][open] {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+[data-post-page] [data-post-mobile-toc] [data-companion-ready] reading-contents {
+  border-color: hsl(var(--line));
+  border-radius: 0 0 var(--radius-mono) var(--radius-mono);
+  background: hsl(var(--canvas));
+}
+
+[data-post-page] [data-post-mobile-toc] [data-reading-contents][data-contents-embedded] {
+  padding: 0 1.125rem 0.5rem;
+}
+
+:root[data-theme="santi020k-dark"]
+  [data-post-page]
+  [data-post-mobile-toc]
+  :is([data-toc-opener][data-toc-opener], [data-companion-ready] reading-contents) {
+  background: hsl(var(--surface));
+}
+
+:root[data-theme="santi020k-dark"] [data-post-page] [data-post-mobile-toc] [data-toc-summary][data-toc-summary] {
+  color: hsl(var(--ink));
+}
+
+/* ─── Continuation: series, share, discussion, mentions ─────────────────────── */
+[data-post-continuation] > * + * {
+  margin-top: clamp(3.5rem, 6vw, 5rem);
+}
+
+/* Series: numbered rows, the current one marked. */
+[data-post-series] {
+  container: post-series / inline-size;
+}
+
+[data-post-series-head] {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+[data-post-series] [data-series-context] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+[data-post-series] [data-series-position] {
+  color: hsl(var(--ink-soft));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-post-series] [data-series-heading] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.75rem, 3vw, calc(2.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+[data-post-series] [data-series-heading] a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+[data-post-series] [data-series-heading] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-post-series] [data-series-description] {
+  max-width: 36rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+[data-post-series-list] {
+  margin: 0 0 1rem;
+  padding: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-post-series-row] {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto 1.25rem;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  min-height: 3.5rem;
+  padding-block: 0.9375rem;
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-post-series-index] {
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+[data-post-series-title] {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  transition: color 200ms ease;
+}
+
+[data-post-series-state] {
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+[data-post-series-arrow] {
+  align-self: center;
+  width: 1rem;
+  height: 1rem;
+  color: hsl(var(--ink-soft));
+}
+
+[data-post-series-arrow] svg {
+  width: 100%;
+  height: 100%;
+}
+
+[data-post-series-row]:is(:hover, :focus-visible) [data-post-series-title],
+[data-post-series-row]:is(:hover, :focus-visible) [data-post-series-arrow] {
+  color: hsl(var(--brand));
+}
+
+[data-post-series-row]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: -2px;
+}
+
+/* Fine pointers: the row fills with ink from below (data-mono-row-fill, mono-page.css), so its
+   title, state, and arrow keep the fill's paper colour. */
+@media (hover: hover) and (pointer: fine) {
+  [data-post-series-row][data-mono-row-fill]:is(:hover, :focus-visible)
+    :is([data-post-series-title], [data-post-series-arrow], [data-post-series-state]) {
+    color: inherit;
+  }
+}
+
+/* The article being read: violet index and state, a dot before the title. */
+[data-post-series-row][aria-current="page"] :is([data-post-series-index], [data-post-series-state]) {
+  color: hsl(var(--brand));
+}
+
+[data-post-series-row][aria-current="page"] [data-post-series-title]::before {
+  display: inline-block;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-inline-end: 0.625rem;
+  border-radius: 999px;
+  background: hsl(var(--brand-solid));
+  content: "";
+  vertical-align: 0.15em;
+}
+
+[data-post-series-row][aria-current="page"] [data-post-series-arrow] {
+  visibility: hidden;
+}
+
+[data-post-series-row][rel="next"] [data-post-series-state] {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+@container post-series (width < 30rem) {
+  [data-post-series-row] {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
+  }
+  [data-post-series-state] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  [data-post-series-arrow] {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
+
+/* Colophons: a label column in parentheses beside quiet content. */
+[data-post-page] [data-article-closing] {
+  display: grid;
+}
+
+[data-post-page] [data-article-closing] [data-share-card][data-share-variant="colophon"][data-slot="card"] {
+  grid-template-columns: 7rem minmax(0, 1fr);
+  column-gap: var(--mono-gutter);
+  padding-block: 2rem;
+  border-top: 1px solid hsl(var(--line));
+  border-bottom: 0;
+}
+
+:is(
+  [data-post-page] [data-article-closing] #share-heading,
+  [data-post-page] [data-article-closing] #comments-heading
+)[id] {
+  padding-top: 0.25rem;
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+:is(
+  [data-post-page] [data-article-closing] #share-heading,
+  [data-post-page] [data-article-closing] #comments-heading
+)::before {
+  color: hsl(var(--brand));
+  content: "(" / "";
+}
+
+:is(
+  [data-post-page] [data-article-closing] #share-heading,
+  [data-post-page] [data-article-closing] #comments-heading
+)::after {
+  color: hsl(var(--brand));
+  content: ")" / "";
+}
+
+[data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-lead][data-share-lead],
+[data-post-page] [data-article-closing] [data-discussion-body] [data-discussion-lead][data-discussion-lead] {
+  color: hsl(var(--ink));
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+[data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-platforms][data-share-platforms] {
+  gap: 0.25rem 1.75rem;
+}
+
+[data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-platforms] a {
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+}
+
+[data-post-page] [data-article-closing] [data-share-platforms] a svg {
+  color: hsl(var(--ink-soft));
+}
+
+[data-post-page] [data-article-closing] [data-share-platforms] a:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
+
+/* The platforms read as outline pills that fill with ink, like the blog's topic pills. */
+[data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-platforms][data-share-platforms] {
+  gap: 0.5rem;
+}
+
+[data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-platforms] a[href] {
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem 0 1.125rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-post-page]
+  [data-article-closing]
+  [data-share-variant="colophon"]
+  [data-share-platforms]
+  a[href]:is(:hover, :focus-visible) {
+  background: hsl(var(--ink));
+  box-shadow: none;
+  color: hsl(var(--canvas));
+}
+
+[data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-platforms] a[href]:hover span {
+  text-decoration: none;
+}
+
+[data-post-page] [data-article-closing] #copy-link-btn {
+  min-height: 2.75rem;
+  border-color: hsl(var(--line));
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--ink));
+  font-weight: 500;
+  box-shadow: none;
+}
+
+/* No lavender tile behind the copy icon: the glyph sits in the pill like the arrows do. */
+[data-post-page] [data-article-closing] #copy-link-btn [data-copy-action-icon],
+[data-post-page] [data-article-closing] #copy-link-btn:is(:hover, :focus-visible, .copied) [data-copy-action-icon] {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: transparent;
+  color: inherit;
+}
+
+[data-post-page] [data-article-closing] #copy-link-btn:is(:hover, :focus-visible) {
+  border-color: hsl(var(--brand-solid));
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+/* Discussion: the same label column, no accent rule, a hairline fold. */
+[data-post-page] [data-article-closing] #comments[id] {
+  padding-block: 2rem;
+  border-top: 1px solid hsl(var(--line));
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-post-page] [data-article-closing] #comments [data-discussion-invitation][data-discussion-invitation] {
+  grid-template-columns: 7rem minmax(0, 1fr);
+  column-gap: var(--mono-gutter);
+}
+
+[data-post-page] [data-article-closing] #comments [data-discussion-header][data-discussion-header] {
+  padding-top: 0;
+  color: hsl(var(--ink));
+}
+
+[data-post-page] [data-article-closing] #comments [data-discussion-body][data-discussion-body] {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+[data-post-page]
+  [data-article-closing]
+  #comments
+  :is([data-discussion-summary], [data-discussion-body] a)[data-discussion-summary],
+[data-post-page] [data-article-closing] #comments [data-discussion-body] a {
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+}
+
+[data-post-page] [data-article-closing] #comments [data-discussion-summary]:is(:hover, :focus-visible),
+[data-post-page] [data-article-closing] #comments [data-discussion-body] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-post-page] [data-article-closing] #comments [data-discussion-fold][data-discussion-fold] {
+  margin-top: 1.25rem;
+}
+
+@container reading-layout (width < 36rem) {
+  [data-post-page] [data-article-closing] [data-share-card][data-share-variant="colophon"][data-slot="card"],
+  [data-post-page] [data-article-closing] #comments [data-discussion-invitation][data-discussion-invitation] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  [data-post-page]
+    [data-article-closing]
+    [data-share-variant="colophon"]
+    :is(#share-heading, [data-share-header], [data-share-platforms], [data-link-recovery]) {
+    grid-column: 1 / -1;
+  }
+
+  [data-post-page] [data-article-closing] [data-share-variant="colophon"] #share-heading {
+    grid-row: auto;
+  }
+}
+
+/* ─── Reference ledger (build-time "With this guide" links in the prose) ───── */
+[data-article-prose] [data-article-references] {
+  --reference-accent: hsl(var(--brand));
+  container: article-references / inline-size;
+  margin-block: 2.5rem 3rem;
+  color: hsl(var(--ink));
+  font: 400 1rem / 1.65 var(--font-sans);
+}
+
+[data-article-prose] [data-reference-header] {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+[data-article-prose] [data-reference-header] p {
+  margin: 0;
+}
+
+[data-article-prose] [data-reference-header] p::before {
+  color: var(--reference-accent);
+  content: "(" / "";
+}
+
+[data-article-prose] [data-reference-header] p::after {
+  color: var(--reference-accent);
+  content: ")" / "";
+}
+
+[data-article-prose] [data-reference-header] > svg {
+  display: none;
+}
+
+[data-article-prose] [data-reference-rule] {
+  flex: 1;
+  height: 1px;
+  background: hsl(var(--line));
+}
+
+[data-article-prose] [data-article-references] svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+[data-article-prose] [data-article-references] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-article-prose] [data-article-references] li {
+  margin: 0;
+  padding: 0;
+}
+
+[data-article-prose] [data-reference-link] {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) 1.5rem;
+  align-items: start;
+  column-gap: 1.125rem;
+  min-height: 4.25rem;
+  padding-block: 1rem;
+  border: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+[data-article-prose] [data-reference-kind] {
+  padding-top: 0.1875rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.75rem;
+}
+
+[data-article-prose] [data-reference-title] {
+  min-width: 0;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+[data-article-prose] [data-reference-link] > [data-arrow-exchange] {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.3125rem;
+  color: hsl(var(--ink-soft));
+}
+
+[data-article-prose] [data-reference-source] {
+  display: block;
+  margin-top: 0.1875rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+[data-article-prose] [data-reference-link]:hover :is([data-reference-title], [data-arrow-exchange]) {
+  color: var(--reference-accent);
+}
+
+[data-article-prose] [data-reference-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+@container article-references (width < 32rem) {
+  [data-article-prose] [data-reference-link] {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    row-gap: 0.375rem;
+  }
+  [data-article-prose] [data-reference-kind] {
+    grid-column: 1;
+    padding: 0;
+  }
+  [data-article-prose] [data-reference-title] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  [data-article-prose] [data-reference-link] > [data-arrow-exchange] {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* ─── Code, quotes, and inline code ─────────────────────────────────────────── */
+/* Articles only (case studies keep the shared prose rules). On screen every code folio is a night
+   frame, as the studio's closing panels are: Shiki's dark palette on the brand night, a hairline
+   header with the language in violet, the file name and copy action in soft white. Print keeps
+   the light edition (article-print.css). */
+@media screen {
+  [data-post-page] [data-article-prose] [data-article-code-folio] {
+    --folio-accent: var(--color-mono-violet);
+    --night-line: hsl(0 0% 100% / 0.12);
+    --night-soft: hsl(0 0% 100% / 0.68);
+    --ui-code-bg: var(--color-mono-night);
+    --ui-code-header-bg: transparent;
+    --ui-code-border: var(--night-line);
+    border: 1px solid transparent;
+    border-radius: var(--radius-mono);
+    background: var(--color-mono-night);
+    color: #fff;
+  }
+
+  :root[data-theme="santi020k-dark"] [data-post-page] [data-article-prose] [data-article-code-folio] {
+    border-color: var(--night-line);
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] > figcaption {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--night-line);
+    background: transparent;
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] > figcaption > span:not([aria-hidden]),
+  [data-post-page] [data-article-prose] [data-article-code-folio] .ui-code__label {
+    color: var(--night-soft);
+  }
+
+  /* The language reads as a parenthetical label, as every v6 label does. */
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-prose-code-language] {
+    color: var(--folio-accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-ui-code-copy] {
+    border-radius: 999px;
+    color: var(--night-soft);
+  }
+
+  [data-post-page]
+    [data-article-prose]
+    [data-article-code-folio]
+    [data-ui-code-copy]:is(:hover, [data-state="copied"]) {
+    background: hsl(0 0% 100% / 0.08);
+    color: #fff;
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-ui-code-copy]:focus-visible {
+    outline: 2px solid var(--folio-accent);
+    outline-offset: 2px;
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-ui-code-copy][data-state="error"] {
+    color: hsl(0 90% 78%);
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] pre {
+    --ui-code-bg: var(--color-mono-night);
+    background: var(--color-mono-night);
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] :is(code, code span) {
+    color: var(--shiki-dark, var(--shiki-light, #fff));
+    font-style: var(--shiki-dark-font-style, var(--shiki-light-font-style, normal));
+    font-weight: var(--shiki-dark-font-weight, var(--shiki-light-font-weight, inherit));
+    text-decoration: var(--shiki-dark-text-decoration, var(--shiki-light-text-decoration, none));
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-line-numbers] > [data-line]::before {
+    border-inline-end-color: var(--night-line);
+    color: hsl(0 0% 100% / 0.42);
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-highlighted-line] {
+    background: hsl(262 87% 76% / 0.14);
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-highlighted-chars] {
+    border-color: var(--folio-accent);
+    background: hsl(262 87% 76% / 0.2);
+  }
+
+  [data-post-page]
+    [data-article-prose]
+    [data-article-code-folio]
+    :is([data-example-fold] > summary, [data-scroll-cue-message]:not([hidden])) {
+    border-top-color: var(--night-line);
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-example-fold] > summary {
+    color: var(--folio-accent);
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] :is([data-fold-count], [data-scroll-cue-message]) {
+    color: var(--night-soft);
+  }
+
+  [data-post-page] [data-article-prose] [data-article-code-folio] [data-example-fold][open] > [data-code-fold-region] {
+    border-top-color: var(--night-line);
+  }
+
+  /* Install commands (package-manager tabs) join the same night frame. */
+  [data-post-page] [data-article-prose] [data-package-manager-code-tabs][data-slot="code-tabs"] {
+    --tab-folio-accent: var(--color-mono-violet);
+    border-color: transparent;
+    border-radius: var(--radius-mono);
+    background: var(--color-mono-night);
+  }
+
+  :root[data-theme="santi020k-dark"]
+    [data-post-page]
+    [data-article-prose]
+    [data-package-manager-code-tabs][data-slot="code-tabs"] {
+    border-color: hsl(0 0% 100% / 0.12);
+  }
+
+  [data-post-page] [data-article-prose] [data-package-manager-code-tabs][data-slot="code-tabs"] > [role="tablist"] {
+    border-bottom: 1px solid hsl(0 0% 100% / 0.12);
+  }
+
+  [data-post-page]
+    [data-article-prose]
+    [data-package-manager-code-tabs][data-slot="code-tabs"]
+    [data-ui-code]
+    > figcaption {
+    border-bottom: 1px solid hsl(0 0% 100% / 0.12);
+  }
+
+  [data-post-page]
+    [data-article-prose]
+    [data-package-manager-code-tabs][data-slot="code-tabs"]
+    :is([role="tab"], [data-ui-code-copy]) {
+    color: hsl(0 0% 100% / 0.68);
+  }
+
+  [data-post-page]
+    [data-article-prose]
+    [data-package-manager-code-tabs][data-slot="code-tabs"]
+    [role="tab"]:is(:hover, [aria-selected="true"]) {
+    color: #fff;
+  }
+
+  [data-post-page]
+    [data-article-prose]
+    [data-package-manager-code-tabs][data-slot="code-tabs"]
+    [data-ui-code-copy]:is(:hover, [data-state="copied"]) {
+    background: hsl(0 0% 100% / 0.08);
+    color: #fff;
+  }
+
+  [data-post-page]
+    [data-article-prose]
+    [data-package-manager-code-tabs][data-slot="code-tabs"]
+    :is(pre, [data-scroll-cue-message]) {
+    background: var(--color-mono-night);
+  }
+
+  [data-post-page] [data-article-prose] [data-package-manager-code-tabs][data-slot="code-tabs"] :is(code, code span) {
+    color: var(--shiki-dark, var(--shiki-light, #fff));
+    font-style: var(--shiki-dark-font-style, var(--shiki-light-font-style, normal));
+  }
+}
+
+/* The section link beside each heading: a round outline button that fills with ink, as the
+   other v6 round controls do, instead of a lavender tile. */
+[data-post-page] [data-article-prose] [data-section-reference-for] [data-section-copy][data-section-copy] {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-post-page]
+  [data-article-prose]
+  [data-section-reference-for]
+  [data-section-copy][data-section-copy]:is(:hover, :focus-visible) {
+  background: hsl(var(--ink));
+  box-shadow: none;
+  color: hsl(var(--canvas));
+}
+
+[data-post-page]
+  [data-article-prose]
+  [data-section-reference-for]
+  [data-section-copy][data-section-copy]:focus-visible {
+  outline-color: hsl(var(--ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-post-page] [data-article-prose] [data-section-reference-for] [data-section-copy][data-section-copy] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-post-page] [data-article-prose] [data-section-reference-for] [data-section-copy][data-section-copy] {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Inline code: ink on the stage colour with a hairline, not a violet chip. */
+[data-post-page] [data-article-prose] :not(pre) > code {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.3125rem;
+  background: hsl(var(--surface));
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+:root[data-theme="santi020k-dark"] [data-post-page] [data-article-prose] :not(pre) > code {
+  background: hsl(var(--canvas));
+}
+
+[data-post-page] [data-article-prose] a > code {
+  color: inherit;
+}
+
+/* Quotations read like the studio's single large testimonial: the mark in violet, the words in
+   ink at statement scale, between two hairlines. */
+[data-post-page] [data-article-prose] [data-quote-layout] {
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding-block: 2rem;
+}
+
+[data-post-page] [data-article-prose] [data-quote-mark] {
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.125rem;
+  color: hsl(var(--brand));
+}
+
+[data-post-page] [data-article-prose] [data-quote-body] {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+@container article-quote (width < 29rem) {
+  [data-post-page] [data-article-prose] [data-quote-layout] {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.5rem;
+  }
+  [data-post-page] [data-article-prose] [data-quote-mark] {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  [data-post-page] [data-article-prose] [data-quote-body] {
+    font-size: 1.125rem;
+  }
+}
+
+/* ─── Related writing: three dated frames ───────────────────────────────────── */
+/* ─── Related writing: stacked story cards ─────────────────────────────────── */
+/* After the reference studio's related stories: each card holds the cover beside its copy on
+   a stage-coloured panel and sticks under the bar, so the next one slides over it and the
+   earlier ones stay as a stack of edges. Short screens, narrow sheets, and print simply list
+   them. */
+[data-post-related-list] {
+  display: grid;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-post-related-list] > li {
+  position: sticky;
+  top: calc(6rem + var(--stack-index, 0) * 1.25rem);
+}
+
+[data-post-related-card] {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mono-gutter);
+  min-height: min(34rem, calc(100svh - 10rem));
+  padding: clamp(0.625rem, 1vw, 1rem);
+  border-radius: calc(2 * var(--radius-mono));
+  background: hsl(var(--surface));
+  box-shadow: 0 -1.5rem 3rem -2rem hsl(var(--ink) / 0.35);
+}
+
+/* A story without a cover keeps the panel and lets its copy take the whole card. */
+[data-post-related-card]:not(:has(img)) {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+[data-post-related-card]:not(:has(img)) [data-post-related-frame] {
+  display: none;
+}
+
+[data-post-related-card]:not(:has(img)) [data-post-related-copy] {
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+
+[data-post-related-frame] {
+  height: 100%;
+  min-height: 16rem;
+  border-radius: calc(1.25 * var(--radius-mono));
+}
+
+[data-post-related-copy] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 3rem) clamp(0.75rem, 3vw, 3rem) clamp(1rem, 2vw, 1.5rem) 0;
+}
+
+[data-post-related-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+[data-post-related-meta] time {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-post-related-title] {
+  max-width: 16em;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.625rem, 2.6vw, calc(2.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* The title link stretches over the whole card: one target, named by the title. */
+[data-post-related-link] {
+  color: inherit;
+  text-decoration: none;
+  transition: color 240ms ease;
+}
+
+[data-post-related-link]::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  content: "";
+}
+
+[data-post-related-excerpt] {
+  display: -webkit-box;
+  max-width: 34rem;
+  margin: 0;
+  overflow: hidden;
+  color: hsl(var(--ink-soft));
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+[data-post-related-more].mono-pill {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* The pill answers the card: its fill rises and its label rolls while the card is hovered. */
+[data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-more].mono-pill {
+  background-color: var(--pill-fill);
+  color: var(--pill-fill-fg);
+  box-shadow: var(--pill-fill-shadow);
+  transition:
+    background-color 0s 360ms,
+    color 140ms ease 20ms,
+    box-shadow 480ms var(--ease-mono);
+}
+
+[data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-more].mono-pill::before {
+  translate: 0 -25%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (
+    min-width: 40rem
+  ) {
+  [data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-more] [data-roll] > span {
+    translate: 0 calc(-1 * var(--roll-distance));
+  }
+}
+
+[data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-link] {
+  color: hsl(var(--brand));
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-frame] img {
+    scale: 1.04;
+  }
+}
+
+[data-post-related-card]:has(a:focus-visible) {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+[data-post-related-link]:focus-visible {
+  outline: none;
+}
+
+[data-post-related] [data-related-topic-context] p {
+  margin: 0;
+}
+
+[data-related-topic-list] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-related-topic-list] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: hsl(var(--ink));
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--line));
+  text-underline-offset: 0.3em;
+}
+
+[data-related-topic-list] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+  text-decoration-color: currentcolor;
+}
+
+@container mono-page (width < 52rem) {
+  [data-post-related-card] {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 0;
+  }
+  [data-post-related-frame] {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  [data-post-related-copy] {
+    padding: 1.25rem 0.75rem 0.75rem;
+  }
+}
+
+@media (max-height: 40rem), (width < 40rem) {
+  [data-post-related-list] > li {
+    position: static;
+  }
+  [data-post-related-card] {
+    min-height: 0;
+    box-shadow: none;
+  }
+}
+
+:root[data-theme="santi020k-dark"] [data-post-related-card] {
+  background: hsl(var(--canvas));
+  box-shadow: 0 -1.5rem 3rem -2rem hsl(0 0% 0% / 0.8);
+}
+
+@media print {
+  [data-post-related-list] > li {
+    position: static;
+  }
+}
+
+/* ─── Newsletter ────────────────────────────────────────────────────────────── */
+/* The shared signup (molecules/NewsletterSignup.astro) loses its card here: a ruled band with
+   the invitation at the left and the form, handoff, and feed at the right, on the studio grid. */
+[data-post-after] [data-article-newsletter] [data-newsletter][data-slot="card"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--mono-gutter);
+  padding: clamp(2rem, 4vw, 3rem) 0 0;
+  border: 0;
+  border-top: 1px solid hsl(var(--line));
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-header][data-newsletter-header] {
+  grid-row: 1 / 3;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-postmark][data-newsletter-postmark] {
+  display: none;
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-eyebrow][data-newsletter-eyebrow] {
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter-eyebrow]::before {
+  color: hsl(var(--brand));
+  content: "(" / "";
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter-eyebrow]::after {
+  color: hsl(var(--brand));
+  content: ")" / "";
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter][data-newsletter] h2 {
+  max-width: 14ch;
+  font-size: clamp(2rem, 3.6vw, calc(3.5 * var(--u)));
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-form][data-newsletter-form] {
+  grid-column: 2;
+  padding: 0.25rem 0 0;
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-footer][data-newsletter-footer] {
+  grid-column: 2;
+  margin: 1.25rem 0 0;
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-email][data-newsletter-email] {
+  min-height: 3rem;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  background: hsl(var(--canvas));
+}
+
+[data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-submit][data-newsletter-submit] {
+  min-height: 3rem;
+  padding-inline: 1.375rem;
+  border-radius: 999px;
+}
+
+[data-post-after]
+  [data-article-newsletter]
+  [data-newsletter]
+  [data-newsletter-submit][data-newsletter-submit]:is(:hover, :focus-visible) {
+  border-color: hsl(var(--brand-solid));
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+:root[data-theme="santi020k-dark"]
+  [data-post-after]
+  [data-article-newsletter]
+  [data-newsletter]
+  [data-newsletter-email][data-newsletter-email] {
+  background: hsl(var(--canvas));
+}
+
+@container mono-page (width < 48rem) {
+  [data-post-after] [data-article-newsletter] [data-newsletter][data-slot="card"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-header][data-newsletter-header] {
+    grid-row: auto;
+    margin-bottom: 1.75rem;
+  }
+
+  [data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-form][data-newsletter-form],
+  [data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-footer][data-newsletter-footer] {
+    grid-column: 1;
+  }
+}
+
+/* ─── Dark theme ────────────────────────────────────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-post-page] [data-mono-page-sheet] [data-post-mobile-toc] {
+  --mono-curtain: hsl(var(--surface));
+}
+
+/* ─── Reduced motion and forced colors ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  [data-post-stage] :is([data-topic-link], [data-hero-series-link]),
+  [data-post-series] [data-series-heading] a,
+  [data-post-series-title],
+  [data-post-related-link] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-post-series-row][aria-current="page"] [data-post-series-title]::before {
+    background: CanvasText;
+  }
+  [data-post-related-card]:has(a:focus-visible) {
+    outline-color: Highlight;
+  }
+}

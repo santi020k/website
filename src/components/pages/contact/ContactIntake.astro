@@ -1,0 +1,172 @@
+---
+/**
+ * The v6 WhatsApp intake for /work-with-me/: the same form, hooks, and behavior as
+ * molecules/WhatsAppIntake.astro, set on the white sheet as numbered steps, "(01)" topics as
+ * pills and "(02)" context fields on hairlines, with a black pill to open WhatsApp and a consent
+ * line that links the Terms and Privacy pages. Without JavaScript the direct WhatsApp link
+ * stays in place of the form. Styles live in styles/pages/contact.css. Only the header rises
+ * in as it scrolls into view: the fields never move, so motion can't delay typing.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import { getLocale, localizePath, sharedTranslator } from '@/i18n'
+import { getDirectContactMessage } from '@/i18n/intake'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getLocalizedWorkWithMe } from '@/i18n/work-with-me'
+import { createWhatsAppHref, siteConfig } from '@/site.config'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+const shared = sharedTranslator(pageLocale)
+const { workTopics } = getLocalizedWorkWithMe(pageLocale)
+const whatsappHref = createWhatsAppHref(getDirectContactMessage(pageLocale))
+// One translated sentence with two links: split it at the placeholders' markers.
+const marker = '\u0000'
+const consentParts = t('v6.contact.consent', {
+  privacy: `${marker}privacy${marker}`,
+  terms: `${marker}terms${marker}`
+}).split(marker)
+
+const consentLinks = {
+  privacy: { href: localizePath('/privacy/', pageLocale), label: t('v6.contact.privacyPolicy') },
+  terms: { href: localizePath('/terms/', pageLocale), label: shared('shared.terms') }
+} as const
+
+const isConsentLink = (part: string): part is keyof typeof consentLinks => Object.hasOwn(consentLinks, part)
+---
+
+<div data-whatsapp-intake-shell data-contact-intake>
+  <header data-intake-header>
+    <p class="mono-kicker"><span class="mono-label">{t('page.aQuickIntroduction')}</span></p>
+    <h3 id="intake-heading">{t('page.messageMeOnWhatsapp')}</h3>
+    <p>{t('page.pickATopicAndAddA')}</p>
+  </header>
+
+  <p data-intake-fallback>
+    <a href={localizePath(whatsappHref, pageLocale)} rel="noopener noreferrer" target="_blank">{t('page.openWhatsappDirectly')}</a>{' '}
+    {t('page.orChooseAnotherContactOptionBelow')}
+  </p>
+
+  <form
+    aria-labelledby="intake-heading"
+    data-whatsapp-intake
+    data-intake-locale={pageLocale}
+    data-whatsapp-phone={siteConfig.contact.whatsappPhone}
+    hidden
+  >
+    <fieldset data-intake-topics>
+      <legend><span class="mono-label" data-intake-step aria-hidden="true">01</span>{' '}{t('page.whatWouldYouLikeToTalk')}</legend>
+      <div data-intake-topic-grid>
+        {workTopics.map((topic, index) => (
+          <label data-intake-topic>
+            <input checked={index === 0} data-opener={topic.opener} name="topic" required type="radio" value={topic.id} />
+            <span>{topic.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset data-intake-fields>
+      <legend><span class="mono-label" data-intake-step aria-hidden="true">02</span>{' '}{t('page.aLittleContext')}</legend>
+      <div data-intake-field-grid>
+        <label data-intake-field>
+          <span>{t('page.yourName')} <em>{t('page.optional')}</em></span>
+          <input autocomplete="name" data-intake-name maxlength="80" type="text" />
+        </label>
+        <label data-intake-field>
+          <span>{t('page.companyOrEvent')} <em>{t('page.optional')}</em></span>
+          <input autocomplete="organization" data-intake-company maxlength="120" type="text" />
+        </label>
+        <label data-intake-field data-intake-wide>
+          <span>{t('page.aLineOfContext')} <em>{t('page.optional')}</em></span>
+          <textarea data-intake-context maxlength="600" placeholder={t('page.datesTeamSizeTheProblemYou')} rows="3"></textarea>
+        </label>
+      </div>
+    </fieldset>
+
+    <div data-intake-actions>
+      <button class="mono-pill" data-intake-submit type="submit">
+        <RollText>{t('page.openWhatsapp')}</RollText>
+        <ArrowExchange direction="up-right" />
+      </button>
+      <div data-intake-notes>
+        <p data-intake-note>{t('page.opensWhatsappInANewTab')}</p>
+        <p data-intake-consent>
+          {consentParts.map(part => {
+            if (!isConsentLink(part)) return part
+
+            const { href, label } = consentLinks[part]
+
+            return <a data-text-link href={href}><span data-text-link-label>{label}</span></a>
+          })}
+        </p>
+      </div>
+    </div>
+
+    <div data-intake-handoff hidden>
+      <p data-intake-status role="status"></p>
+      <p>{t('contact.retryHelp')}</p>
+      <a data-intake-retry href={localizePath(whatsappHref, pageLocale)} rel="noopener noreferrer" target="_blank">{t('page.tryWhatsappAgain')}</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  import { createIntakeIntroduction, getIntakeStatus } from '@/i18n/intake'
+
+  const buildMessage = (form: HTMLFormElement) => {
+    const topic = form.querySelector<HTMLInputElement>('input[name="topic"]:checked')
+    const name = form.querySelector<HTMLInputElement>('[data-intake-name]')?.value.trim()
+    const company = form.querySelector<HTMLInputElement>('[data-intake-company]')?.value.trim()
+    const context = form.querySelector<HTMLTextAreaElement>('[data-intake-context]')?.value.trim()
+    const locale = form.dataset.intakeLocale === 'es' ? 'es' : 'en'
+    const intro = createIntakeIntroduction(locale, name ?? '', company ?? '')
+
+    return [intro, topic?.dataset.opener ?? '', context ?? ''].filter(Boolean).join(' ')
+  }
+
+  const setupIntake = () => {
+    document.querySelectorAll<HTMLFormElement>('[data-whatsapp-intake]').forEach(form => {
+      if (form.dataset.intakeReady) return
+
+      const shell = form.closest<HTMLElement>('[data-whatsapp-intake-shell]')
+      const fallback = shell?.querySelector<HTMLElement>('[data-intake-fallback]')
+      const handoff = form.querySelector<HTMLElement>('[data-intake-handoff]')
+      const status = form.querySelector<HTMLElement>('[data-intake-status]')
+      const retry = form.querySelector<HTMLAnchorElement>('[data-intake-retry]')
+      const phone = form.dataset.whatsappPhone
+
+      if (!fallback || !handoff || !status || !retry || !phone) return
+
+      const updateRetry = () => {
+        retry.href = `https://wa.me/${phone}?text=${encodeURIComponent(buildMessage(form))}`
+      }
+
+      form.addEventListener('input', updateRetry)
+
+      form.addEventListener('submit', event => {
+        event.preventDefault()
+
+        updateRetry()
+
+        // Keep the draft in this document so blocked or failed handoffs can be retried.
+        handoff.hidden = false
+
+        status.textContent = getIntakeStatus(form.dataset.intakeLocale === 'es' ? 'es' : 'en')
+
+        window.open(retry.href, '_blank', 'noopener,noreferrer')
+      })
+
+      form.dataset.intakeReady = 'true'
+
+      fallback.hidden = true
+
+      form.hidden = false
+    })
+  }
+
+  setupIntake()
+
+  document.addEventListener('astro:page-load', setupIntake)
+</script>

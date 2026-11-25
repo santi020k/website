@@ -1,0 +1,105 @@
+---
+/**
+ * The talks as a studio index, after the reference's awards table: labelled columns (Event,
+ * Talk, Place, Year) over one large row per session, newest first. Each row keeps everything
+ * the timeline showed: the date or period, audience, evidence, description, topics, and the
+ * event record, slides, and recording links. Each row's rule draws in and its columns rise
+ * in reading order as it enters; on a fine pointer (or keyboard focus on one of its links) the
+ * shared ink fill rises under the row and its year spins (`data-mono-row-fill`, speaking.css).
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+interface Props {
+  talks: readonly CollectionEntry<'talk'>['data'][]
+}
+
+const { talks } = Astro.props
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+const dateFormatter = new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC'
+})
+
+const evidenceLabels = {
+  private: t('page.privateSessions'),
+  public: t('page.publicRecord'),
+  reconstructed: t('page.reconstructed')
+} as const
+
+const rows = talks.map((talk, index) => {
+  const links = [
+    talk.links.event ? { href: talk.links.event, kind: t('page.event'), label: t('page.viewRecord') } : undefined,
+    talk.links.slides ? { href: talk.links.slides, kind: t('page.slides'), label: t('page.openDeck') } : undefined,
+    talk.links.video ? { href: talk.links.video, kind: t('page.recording'), label: t('page.watchTalk') } : undefined
+  ].filter(link => link !== undefined)
+
+  return {
+    ...talk,
+    evidence: talk.evidence ?? 'public',
+    id: `speaking-talk-${String(index + 1).padStart(2, '0')}`,
+    links
+  }
+})
+---
+
+<div data-speaking-talks>
+  <p data-speaking-index-columns aria-hidden="true" data-mono-reveal>
+    <span class="mono-label">{t('page.event')}</span>
+    <span class="mono-label">{t('about.talks.talk')}</span>
+    <span class="mono-label">{t('v6.profile.speaking.place')}</span>
+    <span class="mono-label">{t('about.talks.year')}</span>
+  </p>
+  <ol data-speaking-timeline role="list">
+    {rows.map(talk => (
+      <li data-speaking-row data-evidence={talk.evidence}>
+        <span data-speaking-row-rule data-motion-rule aria-hidden="true" />
+        <article aria-labelledby={talk.id} data-mono-reveal data-mono-row-fill>
+          <p data-session-event>{talk.event}</p>
+          <div data-session-main>
+            <h3 id={talk.id} data-session-title>{talk.title}</h3>
+            <p data-session-description>{talk.description}</p>
+            {talk.tags.length > 0 && (
+              <ul data-session-tags aria-label={t('page.topics')}>
+                {talk.tags.map(tag => <li>{tag}</li>)}
+              </ul>
+            )}
+            {talk.links.length > 0 && (
+              <ul data-session-links>
+                {talk.links.map(({ href, kind, label }) => (
+                  <li>
+                    <span data-session-link-kind>{kind}</span>
+                    <a data-text-link href={localizePath(href, pageLocale)} rel="noopener noreferrer" target="_blank">
+                      <span data-text-link-label><RollText>{label}</RollText></span>
+                      <ArrowExchange direction="up-right" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div data-session-place>
+            {talk.location && <p>{talk.location}</p>}
+            {talk.audience && <p data-session-audience>{talk.audience}</p>}
+          </div>
+          <div data-session-date>
+            <span data-session-year><YearMark year={talk.year} /></span>
+            {talk.date ?
+              <time datetime={talk.date.toISOString().slice(0, 10)}>{dateFormatter.format(talk.date)}</time> :
+              talk.dateLabel && <span>{talk.dateLabel}</span>}
+            <span class="mono-label" data-session-evidence>{evidenceLabels[talk.evidence]}</span>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ol>
+</div>

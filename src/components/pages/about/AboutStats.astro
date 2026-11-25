@@ -1,0 +1,60 @@
+---
+import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { YEARS_OF_EXPERIENCE } from '@/site.config'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+// Rendered inside the approach column (AboutApproach), the way the reference studio sets its
+// numbers: one row each, the figure large on the left and what it means beside it.
+const stats = [
+  {
+    value: Number.parseInt(YEARS_OF_EXPERIENCE, 10),
+    suffix: '+',
+    unit: t('page.years'),
+    label: t('shared.experience'),
+    description: t('page.buildingWebMobileBackendAutomationAnd'),
+    source: { href: localizePath('/work/#experience-heading', pageLocale), label: t('page.careerTimeline') }
+  },
+  {
+    value: 14,
+    suffix: '',
+    unit: t('page.people'),
+    label: t('page.teamLeadership'),
+    description: t('page.largestCrossFunctionalTeamLedAcross'),
+    source: { href: localizePath('/portfolio/void/#what-i-led', pageLocale), label: t('page.voidGgWhatILed') }
+  },
+  {
+    value: 60,
+    suffix: '%',
+    unit: '',
+    label: t('page.fasterDeployments'),
+    description: t('page.throughCiCdAndImprovedRelease'),
+    source: { href: localizePath('/portfolio/void/#key-outcomes', pageLocale), label: t('page.voidGgKeyOutcomes') }
+  }
+]
+---
+
+<section id="about-profile-highlights" data-about-stats aria-labelledby="about-stats-heading">
+  <h2 id="about-stats-heading" class="mono-kicker"><span class="mono-label">{t('about.mono.numbers')}</span></h2>
+  <ul data-motion-stagger data-about-numbers>
+    {stats.map(({ description, label, source, suffix, unit, value }) => (
+      <li data-about-number>
+        <p data-about-stat-value><AnimatedNumber locale="en-US" suffix={suffix} value={value} />{unit && <span>{unit}</span>}</p>
+        <div data-about-number-copy>
+          <p class="mono-kicker" data-about-stat-label>{label}</p>
+          <p data-about-stat-description>{description}</p>
+          <a data-about-stat-source data-text-link href={source.href}>
+            <span data-text-link-label><RollText>{source.label}</RollText></span>
+            <ArrowExchange direction="up-right" />
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,187 @@
+@reference "../global.css";
+
+/* The "Read more" pill (components/pages/blog/BlogReadPill.astro), after the reference studio's
+ * blog cards: a small round "+" that grows into an ink pill with its label while the row or card
+ * is hovered or focused, the plus turning away as the arrow swaps in. The label track opens from
+ * 0fr to 1fr, so the pill grows to its own width; rows reserve that width (see blog-indexes.css),
+ * so nothing beside the pill moves.
+ *
+ * Touch: the whole pill (`data-read-pill=""`) or only the round arrow (`="compact"`). Reduced
+ * motion: the same states, changed at once. Forced colours: a bordered pill. */
+
+[data-read-pill] {
+  --read-pill-size: 2.75rem;
+  --read-pill-icon: 1rem;
+  --read-pill-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr) var(--read-pill-icon);
+  align-items: center;
+  column-gap: 0.625rem;
+  height: var(--read-pill-size);
+  padding-inline: 1.125rem calc((var(--read-pill-size) - var(--read-pill-icon)) / 2);
+  border-radius: 999px;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+[data-read-pill-label] {
+  min-width: 0;
+  overflow: hidden;
+}
+
+[data-read-pill-icon] {
+  position: relative;
+  display: grid;
+  width: var(--read-pill-icon);
+  height: var(--read-pill-icon);
+  place-items: center;
+}
+
+[data-read-pill-icon] > [data-arrow-exchange] {
+  width: 100%;
+  height: 100%;
+}
+
+/* The plus, drawn in CSS so it turns crisply into nothing. */
+[data-read-pill-plus] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+[data-read-pill-plus]::before,
+[data-read-pill-plus]::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentcolor;
+  content: "";
+  translate: -50% -50%;
+}
+
+[data-read-pill-plus]::after {
+  rotate: 90deg;
+}
+
+/* Touch, compact: the round arrow alone. */
+[data-read-pill="compact"] {
+  grid-template-columns: minmax(0, 0fr) var(--read-pill-icon);
+  column-gap: 0;
+  padding-inline: calc((var(--read-pill-size) - var(--read-pill-icon)) / 2);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+}
+
+/* Fine pointers: the round "+" at rest, the pill while its owner is hovered or focused. */
+@media (hover: hover) and (pointer: fine) {
+  [data-read-pill] {
+    grid-template-columns: minmax(0, 0fr) var(--read-pill-icon);
+    column-gap: 0;
+    padding-inline: calc((var(--read-pill-size) - var(--read-pill-icon)) / 2);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px hsl(var(--line));
+    color: hsl(var(--ink));
+  }
+
+  [data-read-pill-label] {
+    opacity: 0;
+  }
+
+  [data-read-pill-plus] {
+    opacity: 1;
+  }
+
+  [data-read-pill-icon] > [data-arrow-exchange] {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  :is(a:is(:hover, :focus-visible), [data-read-pill-owner]:has(a:is(:hover, :focus-visible))) [data-read-pill] {
+    grid-template-columns: minmax(0, 1fr) var(--read-pill-icon);
+    column-gap: 0.625rem;
+    padding-inline-start: 1.125rem;
+    background: hsl(var(--ink));
+    box-shadow: inset 0 0 0 1px hsl(var(--ink));
+    color: hsl(var(--canvas));
+  }
+
+  :is(a:is(:hover, :focus-visible), [data-read-pill-owner]:has(a:is(:hover, :focus-visible))) [data-read-pill-label] {
+    opacity: 1;
+  }
+
+  :is(a:is(:hover, :focus-visible), [data-read-pill-owner]:has(a:is(:hover, :focus-visible))) [data-read-pill-plus] {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 0.3;
+  }
+
+  :is(a:is(:hover, :focus-visible), [data-read-pill-owner]:has(a:is(:hover, :focus-visible)))
+    [data-read-pill-icon]
+    > [data-arrow-exchange] {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-read-pill] {
+    transition:
+      grid-template-columns 800ms var(--read-pill-ease),
+      column-gap 800ms var(--read-pill-ease),
+      padding 800ms var(--read-pill-ease),
+      background-color 360ms ease,
+      box-shadow 360ms ease,
+      color 360ms ease;
+  }
+
+  [data-read-pill-label] {
+    transition: opacity 240ms ease;
+  }
+
+  [data-read-pill-plus] {
+    transition:
+      opacity 320ms ease,
+      rotate 600ms var(--read-pill-ease),
+      scale 600ms var(--read-pill-ease);
+  }
+
+  [data-read-pill-icon] > [data-arrow-exchange] {
+    transition:
+      opacity 320ms ease,
+      scale 600ms var(--read-pill-ease);
+  }
+
+  :is(a:is(:hover, :focus-visible), [data-read-pill-owner]:has(a:is(:hover, :focus-visible))) [data-read-pill-label] {
+    transition-delay: 140ms;
+  }
+}
+
+/* Rows that fill on hover (data-mono-row-fill) turn the pill to paper. */
+:is(a[data-mono-row-fill], [data-mono-row-fill]:has(a)):is(:hover, :focus-within) [data-read-pill] {
+  background: hsl(var(--canvas));
+  box-shadow: none;
+  color: hsl(var(--ink));
+}
+
+@media (forced-colors: active) {
+  [data-read-pill],
+  [data-read-pill="compact"] {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  [data-read-pill] {
+    display: none;
+  }
+}

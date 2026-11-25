@@ -1,0 +1,78 @@
+---
+/**
+ * Big explore rows, as on /about/: an index, a kicker, the destination at display size, and a
+ * round arrow. Articles close on them (back to the blog and on to the reading tracks, keeping the
+ * v5 page-end hook data-post-final-return); the series overview passes its own reading bridge.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import '@/styles/pages/post-explore.css'
+
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+
+interface Destination {
+  href: string
+  kicker: string
+  label: string
+  /** `back` points the arrow left, for a return to a parent index. */
+  direction?: 'back' | 'forward'
+}
+
+interface Props {
+  destinations?: Destination[] | undefined
+  /** The section id; the series overview keeps its existing #series-reading-bridge. */
+  id?: string | undefined
+  description?: string | undefined
+}
+
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const page = pageTranslator(locale)
+
+const {
+  description,
+  destinations = [
+    {
+      direction: 'back',
+      href: localizePath('/blog/', locale),
+      kicker: t('collection.browseAllWriting'),
+      label: t('collection.backToBlog')
+    },
+    { href: localizePath('/blog/series/', locale), kicker: t('collection.readingTracks'), label: t('series.allSeries') }
+  ],
+  id
+} = Astro.props
+
+const headingId = id ? `${id}-heading` : 'post-explore-heading'
+---
+
+<section
+  id={id}
+  class="mono-shell"
+  aria-labelledby={headingId}
+  data-post-explore
+  data-post-final-return={id ? undefined : ''}
+>
+  <div data-post-explore-head>
+    <p class="mono-kicker"><span class="mono-label">{page('page.keepExploring')}</span></p>
+    <h2 id={headingId}>{t('series.bridgeHeading')}</h2>
+    {description && <p>{description}</p>}
+  </div>
+  <nav aria-label={id ? t('series.moreWriting') : t('collection.pageEndNavigation')}>
+    <ol data-motion-stagger data-post-explore-list>
+      {destinations.map(({ direction = 'forward', href, kicker, label }, index) => (
+        <li>
+          <a data-mono-row-fill data-post-explore-link data-return-link={direction === 'back' ? '' : undefined} href={href}>
+            <span aria-hidden="true" data-mono-row-accent data-post-explore-index>({String(index + 1).padStart(2, '0')})</span>
+            <span data-post-explore-kicker>{kicker}</span>
+            <span data-post-explore-label><RollText>{label}</RollText></span>
+            <span data-post-explore-arrow data-direction={direction}><ArrowExchange direction={direction === 'back' ? 'left' : 'up-right'} /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</section>

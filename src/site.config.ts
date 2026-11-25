@@ -2,7 +2,10 @@ import type { Locale } from './i18n/index.ts'
 import { defaultLocale, sharedTranslator } from './i18n/index.ts'
 import type { SiteConfig, SiteLink } from './types/site'
 
+/** First professional development job. Experience figures count from here. */
 export const CAREER_START_YEAR = 2014
+/** First websites, built at school at 13. Story copy only; never an experience figure. */
+export const CODING_START_YEAR = 2008
 export const WRITING_START_YEAR = 2017
 
 const whatsappPhone = '573507990136'
@@ -44,7 +47,8 @@ export const siteConfig: SiteConfig = {
       year: 'numeric'
     }
   },
-  description: 'Engineering leader and full-stack architect helping teams modernize systems, automate delivery, and improve developer experience.',
+  description:
+    'Engineering leader and full-stack architect helping teams modernize systems, automate delivery, and improve developer experience.',
   headline: 'I help teams modernize systems, automate delivery, and improve developer experience.',
   lang: 'en-US',
   location: 'Medellín, Colombia · Remote worldwide',
@@ -104,7 +108,8 @@ const defaultSiteUrl = new URL('https://santi020k.com/')
 
 export type SchemaEntity = 'organization' | 'person' | 'website'
 
-export const createSchemaEntityId = (entity: SchemaEntity, siteUrl?: URL) => new URL(`#${entity}`, siteUrl ?? defaultSiteUrl).href
+export const createSchemaEntityId = (entity: SchemaEntity, siteUrl?: URL) =>
+  new URL(`#${entity}`, siteUrl ?? defaultSiteUrl).href
 
 export const createAuthorSchema = (siteUrl: URL | undefined) => ({
   '@type': 'Person',

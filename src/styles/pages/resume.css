@@ -2,235 +2,946 @@
 
 /* Styles used only by /resume/. src/pages/resume.astro imports this file, so these rules stay
  * out of the render-blocking Base bundle that every page loads (and /es/ routes reuse the same
- * page component). Rules shared across routes belong in ../partials. */
-
-/* ─── Moved from partials/remaining-pages.css ─── */
-/* Resume actions use Lumen directly and keep their print contract. */
-.remaining-pages [data-resume-shell] [data-slot='button-link'] {
-  min-height: 2.75rem;
-  gap: 0.75rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid hsl(var(--line) / 0.65);
-  border-radius: 0.75rem;
-  color: hsl(var(--ink));
-  background: hsl(var(--surface));
-  box-shadow: none;
-  transform: none;
-  font-size: 0.75rem;
-  font-weight: 500;
-  /* Labels wrap within narrow or enlarged-text layouts instead of overflowing. */
-  max-width: 100%;
-  white-space: normal;
-}
-
-.remaining-pages [data-resume-shell] [data-slot='button-link']:first-child {
-  border-color: hsl(var(--ink));
-  color: hsl(var(--surface));
-  background: hsl(var(--ink));
-}
+ * page component).
+ *
+ * v6 studio CV, screen only. The markup keeps its print classes and the print contract in the
+ * page's <style> block, which scripts/js/generate-resume-pdf.mjs turns into the PDFs; every
+ * rule here sits inside `@media screen`, so print and the PDFs are unchanged by this design.
+ * On screen: a whitesmoke stage that slides under the bar (label, summary, contacts, the two
+ * download pills, the column marks, and the name at poster scale with its role in soft ink), then
+ * a white sheet that rises on the shared arc with the section index, the roles as table-like
+ * rows with labeled columns (Years / Company / Role) and year marks, and the skills as a
+ * dense index. `#main` prefixes outrank the older `.remaining-pages` rules. */
 
 @media screen {
-  .remaining-pages [data-resume-shell] { padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; container: resume / inline-size; }
-  .remaining-pages [data-resume-shell] h1 { font-weight: 500; line-height: 1.1; }
-  [data-resume-header] > * { max-width: 100%; min-width: 0; }
-  /* Identity spread is screen-only; the existing header remains intact in print. */
-  [data-resume-header] { display: block; margin-bottom: 0; padding-block: 1.75rem; border-block: 1px solid hsl(var(--line)); }
-  [data-resume-identity] { display: grid; grid-template-columns: 8.125rem minmax(0, 1fr); column-gap: 2.25rem; }
-  [data-resume-identity] .section-label {
-    grid-row: 1 / 4;
-    align-self: start;
-    padding-inline-start: 1rem;
-    border-inline-start: 2px solid hsl(var(--accent));
-    color: hsl(var(--accent));
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.7;
-    letter-spacing: normal;
-    text-transform: none;
+  #main.remaining-pages:has(> [data-resume-shell]) {
+    max-width: none;
+    padding: 0;
+    gap: 0;
   }
-  .remaining-pages [data-resume-identity] h1 { margin: 0 0 0.875rem; font-size: 3.25rem; letter-spacing: -0.055em; }
-  [data-resume-identity] h1 + p { grid-column: 2; margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.6; }
-  [data-resume-identity] > p:last-child { grid-column: 2; max-width: 38.75rem; margin: 1.375rem 0 0; font-size: 0.875rem; line-height: 1.85; }
-  [data-resume-contacts] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 17.5rem;
-    column-gap: 2.5rem;
-    margin: 1.875rem 0 0 10.375rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid hsl(var(--line));
-    text-align: start;
-  }
-  [data-resume-contacts] > * { min-width: 0; margin: 0; }
-  [data-resume-contacts] > p { grid-column: 1; font-size: 0.8125rem; line-height: 1.7; }
-  [data-resume-contacts] > p > a { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; width: fit-content; max-width: 100%; font-weight: 400; }
-  [data-resume-contacts] > p:nth-child(4) { margin-top: 1rem; font-size: 0.75rem; line-height: 1.8; }
-  [data-resume-contacts] [data-resume-downloads] { grid-column: 2; grid-row: 1 / 4; display: flex; flex-direction: column; align-self: start; gap: 0.625rem; width: 100%; }
-  [data-resume-downloads] [data-slot='button-link'] { width: 100%; justify-content: flex-start; }
-  [data-resume-contacts] > p:last-child { grid-column: 2; grid-row: 4; margin-top: 1rem; font-size: 0.75rem; line-height: 1.8; }
-  @container resume (width < 48.75rem) {
-    [data-resume-identity] { grid-template-columns: 6.25rem minmax(0, 1fr); column-gap: 1.5rem; }
-    [data-resume-contacts] { grid-template-columns: minmax(0, 1fr); margin-inline-start: 7.75rem; }
-    [data-resume-contacts] [data-resume-downloads] { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; margin-top: 1.25rem; }
-    [data-resume-downloads] [data-slot='button-link'] { width: auto; }
-    [data-resume-contacts] > p:last-child { grid-column: 1; grid-row: auto; }
-  }
-  @container resume (width < 36rem) {
-    [data-resume-identity] { display: block; }
-    .remaining-pages [data-resume-identity] h1 { margin-top: 1.5rem; }
-    [data-resume-contacts] { margin-inline-start: 0; }
-  }
-  @container resume (width < 27.5rem) {
-    .remaining-pages [data-resume-identity] h1 { font-size: 2.125rem; line-height: 1.15; }
-    [data-resume-identity] h1 + p { font-size: 1rem; }
-  }
-  @container resume (width < 16rem) {
-    .remaining-pages [data-resume-identity] h1 { font-size: 1.75rem; }
-    [data-resume-contacts] > p > a { display: block; overflow-wrap: anywhere; }
-    [data-resume-contact-icon] { display: none; }
-  }
-  [data-resume-index] { display: grid; grid-template-columns: 8.125rem minmax(0, 1fr); column-gap: 2.25rem; margin-bottom: 3rem; padding-block: 1.25rem; border-bottom: 1px solid hsl(var(--line)); }
-  [data-resume-index] > p { margin: 0; padding-top: 0.625rem; color: hsl(var(--accent)); font-size: 0.75rem; line-height: 1.7; }
-  [data-resume-index] ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; margin: 0; padding: 0; list-style: none; }
-  [data-resume-index] li { min-width: 0; }
-  [data-resume-index] a { display: flex; align-items: baseline; gap: 0.625rem; min-height: 2.75rem; padding-block: 0.625rem; color: hsl(var(--ink)); font-size: 0.875rem; font-weight: 400; line-height: 1.6; text-decoration: none; }
-  [data-resume-index] a span { flex: none; color: hsl(var(--accent)); font-size: 0.6875rem; }
-  [data-resume-index] a:is(:hover, :focus-visible) { color: hsl(var(--accent)); text-decoration: underline; text-underline-offset: 0.3125rem; }
-  [data-resume-index] a:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }
-  @container resume (width < 48.75rem) { [data-resume-index] { grid-template-columns: 6.25rem minmax(0, 1fr); column-gap: 1.5rem; } }
-  @container resume (width < 36rem) {
-    [data-resume-index] { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
-    [data-resume-index] > p { padding-top: 0; }
-    [data-resume-index] ol { grid-template-columns: minmax(0, 1fr); }
-  }
-  /* Role folio and Compact folio share a screen grid; print keeps its own contract. */
-  :is(#resume-experience, #resume-earlier-experience, #resume-community, #resume-skills) { scroll-margin-top: 7rem; }
-  :is(#resume-experience, #resume-earlier-experience, #resume-community, #resume-skills) > h2 { margin-bottom: 0; }
-  :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) {
-    display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
-    column-gap: 2rem;
-    margin-block: 0;
-    padding-block: 1.75rem;
-    border-bottom: 1px solid hsl(var(--line));
-  }
-  :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) > :is([data-resume-compact-header], [data-resume-community-header]) { display: contents; }
-  :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) h3 {
-    grid-column: 2;
+
+  #main [data-resume-shell] {
+    --u: var(--mono-rem);
+    --mono-arc-max: clamp(3.5rem, 14vw, calc(14 * var(--mono-rem)));
+    --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
+    --resume-inset: max(var(--mono-gutter), calc((100% - var(--mono-measure)) / 2 + var(--mono-gutter)));
+    isolation: auto;
+    width: 100%;
+    max-width: none;
     margin: 0;
-    font-size: 1.75rem;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.045em;
-  }
-  :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) .resume-role-text {
-    display: block;
-    margin-top: 0.625rem;
-    color: hsl(var(--accent));
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: -0.02em;
-  }
-  [data-resume-role-separator] { display: none; }
-  [data-resume-date] {
-    grid-column: 1;
-    grid-row: 1;
-    padding-top: 0.3125rem;
-    font-size: 0.75rem;
-    line-height: 1.8;
-  }
-  :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) > p {
-    grid-column: 2;
-    margin: 1.25rem 0 1.5rem;
-    font-size: 0.875rem;
-    line-height: 1.85;
-  }
-  [data-resume-impact] {
-    grid-column: 2;
-    margin: 0;
-    padding-inline-start: 1.375rem;
-    border-inline-start: 2px solid hsl(var(--accent));
-  }
-  [data-resume-impact] h4 {
-    margin: 0 0 0.75rem;
-    color: hsl(var(--accent));
-    font-size: 0.6875rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.05em;
-  }
-  [data-resume-impact] ul { margin: 0; padding: 0; list-style: none; }
-  [data-resume-impact] li { margin: 0; padding-block: 0.5625rem; line-height: 1.7; }
-  [data-resume-impact] li + li { border-top: 1px solid hsl(var(--line)); }
-  [data-resume-evidence-note] { grid-column: 2; margin-top: 0.875rem; }
-  [data-resume-evidence-note] > p { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.75rem; line-height: 1.8; }
-  [data-resume-evidence-note] a { display: flex; align-items: center; gap: 1.125rem; min-height: 2.75rem; margin-top: 0.5rem; padding-block: 0.875rem; border-top: 1px solid hsl(var(--line)); color: hsl(var(--accent)); font-size: 0.8125rem; font-weight: 500; line-height: 1.75; text-decoration: none; }
-  [data-resume-evidence-label] { min-width: 0; }
-  [data-resume-evidence-arrow] { display: inline-flex; flex: none; margin-inline-start: auto; }
-  [data-resume-evidence-arrow] svg { width: 1rem; height: 1rem; }
-  [data-resume-evidence-note] a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 0.3125rem; }
-  [data-resume-evidence-note] a:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }
-  [data-resume-evidence-note][data-compact] { margin-top: 0.625rem; }
-  [data-resume-evidence-note][data-compact] a { width: fit-content; max-width: 100%; margin-top: 0; padding-block: 0.625rem; border-top: 0; }
-  [data-resume-stack] { grid-column: 2; gap: 0.375rem 1.25rem; margin-top: 1.5rem; }
-  [data-resume-stack] > span {
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: transparent;
+    background: none;
     box-shadow: none;
-    line-height: 1.85;
+    backdrop-filter: none;
+    overflow: visible;
+    container: resume / inline-size;
   }
-  #resume-earlier-experience [data-resume-compact-entry] {
-    padding-block: 1.75rem;
-    border-bottom: 1px solid hsl(var(--line));
-  }
-  [data-resume-compact-entry] h3 { font-size: 1.4375rem; line-height: 1.5; letter-spacing: -0.035em; }
-  [data-resume-compact-entry] .resume-role-text { margin-top: 0.3125rem; font-size: 0.875rem; letter-spacing: normal; }
-  [data-resume-compact-entry] [data-resume-date] { padding-top: 0.375rem; }
-  [data-resume-compact-entry] > p { margin: 0.875rem 0 0; }
-  @container resume (width < 47.5rem) {
-    :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) { grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem; }
-  }
-  @container resume (width < 31.25rem) {
-    :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) { display: flex; flex-direction: column; }
-    [data-resume-date] { order: -1; padding: 0 0 1.125rem; }
-    :is([data-resume-entry], [data-resume-community-entry]) h3 { font-size: 1.5625rem; }
-    [data-resume-compact-entry] [data-resume-date] { padding: 0 0 0.875rem; }
-    [data-resume-impact] { padding-inline-start: 1rem; }
-  }
-  /* Capability ledger shares the role date margin; print keeps its two columns. */
-  [data-resume-skills] { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  [data-resume-skills] > div {
+
+  /* ─── Stage ───────────────────────────────────────────────────────────────── */
+  #main [data-resume-header] {
     display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
-    gap: 2rem;
-    padding-block: 1.625rem;
-    border-bottom: 1px solid hsl(var(--line));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 var(--mono-gutter);
+    margin: calc(-1 * var(--hero-header)) 0 0;
+    padding: calc(var(--hero-header) + clamp(1.5rem, 6vh, 4rem)) var(--resume-inset) calc(var(--mono-arc-max) + 1.5rem);
+    background: hsl(var(--surface));
   }
-  [data-resume-skills] h3 {
+
+  #main [data-resume-header] > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* The identity's children join the stage grid, so the name can close it at poster size. */
+  #main [data-resume-identity] {
+    display: contents;
+  }
+
+  #main [data-resume-identity] > p:first-child {
+    grid-column: 1 / 3;
+    grid-row: 1;
     margin: 0;
-    padding-top: 0.1875rem;
-    color: hsl(var(--accent));
-    font-size: 0.8125rem;
+    color: hsl(var(--ink));
+    font-size: calc(0.8125 * var(--u));
     font-weight: 500;
-    line-height: 1.7;
-    letter-spacing: normal;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
     text-transform: none;
   }
-  [data-resume-skills] p { margin: 0; font-size: 1rem; line-height: 1.85; letter-spacing: -0.015em; }
-  [data-resume-skill-links] { display: flex; flex-wrap: wrap; gap: 0 1.25rem; min-width: 0; margin: -0.5rem 0; padding: 0; list-style: none; }
-  [data-resume-skill-links] li { max-width: 100%; }
-  [data-resume-skill-links] :is(a, li > span) { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; padding-block: 0.375rem; font-size: 1rem; font-weight: 400; line-height: 1.75; }
-  [data-resume-skill-links] a { color: hsl(var(--ink)); text-decoration: underline; text-decoration-color: hsl(var(--line)); text-decoration-thickness: 1px; text-underline-offset: 0.375rem; }
-  [data-resume-skill-links] a:is(:hover, :focus-visible) { color: hsl(var(--accent)); text-decoration-color: currentColor; }
-  [data-resume-skill-links] a:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }
-  [data-resume-skill-links] li > span { color: hsl(var(--ink-soft)); }
-  @container resume (width < 47.5rem) {
-    [data-resume-skills] > div { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; }
+
+  #main [data-resume-identity] > p:first-child::before {
+    color: hsl(var(--brand));
+    content: "(";
+    content: "(" / "";
   }
-  @container resume (width < 35rem) {
-    [data-resume-skills] > div { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding-block: 1.5rem; }
-    [data-resume-skills] h3 { padding: 0; }
+
+  #main [data-resume-identity] > p:first-child::after {
+    color: hsl(var(--brand));
+    content: ")";
+    content: ")" / "";
+  }
+
+  #main [data-resume-header] [data-resume-summary] {
+    grid-column: 3 / 5;
+    grid-row: 1;
+    max-width: calc(36 * var(--u));
+    margin: 0;
+    color: hsl(var(--ink));
+    font-size: clamp(1.25rem, 1.75vw, calc(1.625 * var(--u)));
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+  }
+
+  #main [data-resume-header] [data-resume-name] {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: 0;
+    color: hsl(var(--ink));
+    font-size: min(calc(9 * var(--u)), 10.5cqi);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    overflow-wrap: break-word;
+  }
+
+  #main [data-resume-header] [data-resume-name]::after {
+    color: hsl(var(--brand-solid));
+    content: ".";
+    content: "." / "";
+  }
+
+  #main [data-resume-header] p[data-resume-role] {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin: calc(0.75 * var(--u)) 0 0;
+    color: hsl(var(--ink-soft));
+    font-size: clamp(1.375rem, 3.2vw, calc(3.25 * var(--u)));
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  /* Contacts at the left, under the label; the downloads at the right, under the summary. */
+  #main [data-resume-contacts] {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: subgrid;
+    align-items: start;
+    margin: clamp(2rem, 5vh, calc(3.5 * var(--u))) 0 0;
+    padding: 0;
+    border: 0;
+    color: hsl(var(--ink));
+    font-size: calc(0.875 * var(--u));
+    text-align: start;
+  }
+
+  #main [data-resume-contacts] > * {
+    min-width: 0;
+    margin: 0;
+  }
+
+  #main [data-resume-contacts] > p:not(:last-child) {
+    grid-column: 1 / 3;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  #main [data-resume-contacts] > p:nth-child(4) {
+    color: hsl(var(--ink-muted));
+    font-weight: 400;
+  }
+
+  #main [data-resume-contacts] > p > a {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(0.625 * var(--u));
+    min-height: 2.75rem;
+    max-width: 100%;
+    color: hsl(var(--ink));
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  #main [data-resume-contacts] > p > a:hover {
+    color: hsl(var(--brand));
+  }
+
+  #main [data-resume-contacts] [data-resume-contact-icon] {
+    width: calc(0.875 * var(--u));
+    height: calc(0.875 * var(--u));
+    flex-shrink: 0;
+    color: hsl(var(--brand));
+  }
+
+  #main [data-resume-contacts] [data-resume-downloads] {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 3 / 5;
+    grid-row: 1;
+    align-items: center;
+    align-self: start;
+    justify-content: flex-start;
+    gap: calc(0.75 * var(--u));
+    width: auto;
+  }
+
+  #main [data-resume-downloads] .mono-pill {
+    min-height: calc(3 * var(--u));
+    padding-inline: min(calc(1.5 * var(--u)), 5vw);
+    font-size: calc(0.875 * var(--u));
+  }
+
+  #main [data-resume-downloads] .mono-pill svg {
+    width: var(--u);
+    height: var(--u);
+  }
+
+  #main [data-resume-contacts] > p:last-child {
+    grid-column: 3 / 5;
+    grid-row: 2 / span 2;
+    align-self: start;
+    max-width: calc(30 * var(--u));
+    padding-top: 0.75rem;
+    color: hsl(var(--ink-muted));
+    font-size: calc(0.8125 * var(--u));
+    line-height: 1.5;
+  }
+
+  #main [data-resume-stage-dots] {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: subgrid;
+    margin-block: clamp(2.5rem, 6vh, calc(4.5 * var(--u))) clamp(1.25rem, 3vh, calc(2 * var(--u)));
+  }
+
+  /* Column marks: the `_` of the `>_` mark, the last one the brand caret, as on the home and
+     studio stages (home.css, components/mono-page.css). */
+  #main [data-resume-stage-dots] > span {
+    width: var(--u);
+    height: calc(0.1875 * var(--u));
+    border-radius: 1px;
+    background: hsl(var(--ink));
+    transform-origin: 0 50%;
+  }
+
+  #main [data-resume-stage-dots] > span:last-child {
+    background: hsl(var(--brand));
+  }
+
+  @container resume (width < 52rem) {
+    #main [data-resume-header] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main [data-resume-identity] > p:first-child,
+    #main [data-resume-header] [data-resume-summary] {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    #main [data-resume-header] [data-resume-summary] {
+      margin-top: 1.75rem;
+    }
+    #main [data-resume-contacts] {
+      grid-row: auto;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main [data-resume-contacts] > p:not(:last-child),
+    #main [data-resume-contacts] [data-resume-downloads],
+    #main [data-resume-contacts] > p:last-child {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    #main [data-resume-contacts] [data-resume-downloads] {
+      order: -1;
+      margin-bottom: 1.5rem;
+    }
+    #main [data-resume-contacts] > p:last-child {
+      order: -1;
+      margin: -0.75rem 0 1.5rem;
+      padding-top: 0;
+    }
+    #main [data-resume-stage-dots] {
+      display: none;
+    }
+    #main [data-resume-header] [data-resume-name] {
+      grid-row: auto;
+      margin-top: 2.5rem;
+      font-size: min(calc(9 * var(--u)), 19cqi);
+    }
+    #main [data-resume-header] p[data-resume-role] {
+      grid-row: auto;
+    }
+  }
+
+  /* Entrance, in CSS rather than the motion engine, because this page is the PDF source and the
+     PDFs must never wait on an opening. It keeps the studio stages' rhythm (pageOpening in
+     motion/mono-motion.ts): the name and role rise from under their own line, the label,
+     summary, and contacts follow, and the column marks type in from the left before the last
+     one blinks as the caret. It waits while the first-visit greeting covers the page; client
+     navigation, reduced motion, and forced colors show the stage at rest, and print never
+     sees it (this file is screen only). */
+  @keyframes resume-stage-line {
+    from {
+      clip-path: inset(0 -0.3em 100% -0.3em);
+      transform: translateY(100%);
+    }
+
+    to {
+      clip-path: inset(-0.3em -0.3em -0.3em -0.3em);
+      transform: none;
+    }
+  }
+
+  @keyframes resume-stage-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes resume-stage-type {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    body:not([data-client-navigation]) #main [data-resume-header] {
+      & [data-resume-name] {
+        animation: resume-stage-line 900ms var(--ease-mono) both;
+      }
+
+      & p[data-resume-role] {
+        animation: resume-stage-line 900ms var(--ease-mono) 100ms both;
+      }
+
+      & [data-resume-identity] > p:first-child {
+        animation: resume-stage-rise 700ms var(--ease-mono) 180ms both;
+      }
+
+      & [data-resume-summary] {
+        animation: resume-stage-rise 700ms var(--ease-mono) 220ms both;
+      }
+
+      & [data-resume-contacts] > * {
+        animation: resume-stage-rise 700ms var(--ease-mono) calc(260ms + var(--resume-stage-index, 0) * 40ms) both;
+      }
+
+      & [data-resume-contacts] > :nth-child(2) {
+        --resume-stage-index: 1;
+      }
+      & [data-resume-contacts] > :nth-child(3) {
+        --resume-stage-index: 2;
+      }
+      & [data-resume-contacts] > :nth-child(4) {
+        --resume-stage-index: 3;
+      }
+      & [data-resume-contacts] > :nth-child(n + 5) {
+        --resume-stage-index: 4;
+      }
+
+      & [data-resume-stage-dots] > span {
+        animation: resume-stage-type 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94)
+          calc(250ms + var(--resume-mark-index, 0) * 60ms) both;
+      }
+
+      & [data-resume-stage-dots] > :nth-child(2) {
+        --resume-mark-index: 1;
+      }
+      & [data-resume-stage-dots] > :nth-child(3) {
+        --resume-mark-index: 2;
+      }
+
+      & [data-resume-stage-dots] > :last-child {
+        animation:
+          resume-stage-type 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 430ms both,
+          mono-caret-blink 1060ms steps(1, end) 880ms 4;
+      }
+    }
+
+    html[data-intro]
+      #main
+      [data-resume-header]
+      :is(
+        [data-resume-name],
+        p[data-resume-role],
+        [data-resume-identity] > p:first-child,
+        [data-resume-summary],
+        [data-resume-contacts] > *,
+        [data-resume-stage-dots] > span
+      ) {
+      animation-play-state: paused;
+    }
+  }
+
+  /* ─── Sheet ───────────────────────────────────────────────────────────────── */
+  #main [data-resume-sheet] {
+    --mono-arc: calc(var(--mono-arc-flat) + (var(--mono-arc-deep) - var(--mono-arc-flat)) * 0.38);
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * var(--mono-arc-max));
+    padding: calc(var(--mono-arc-max) * 0.8) var(--resume-inset) clamp(5rem, 10vw, calc(9 * var(--u)));
+    border-radius: 50% 50% 0 0 / var(--mono-arc) var(--mono-arc) 0 0;
+    background: hsl(var(--canvas));
+  }
+
+  #main [data-resume-sheet] > section {
+    margin: clamp(4.5rem, 9vw, calc(8 * var(--u))) 0 0;
+    scroll-margin-top: 7rem;
+  }
+
+  /* The section index: (On this page) and four numbered links in a row. */
+  #main [data-resume-index] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 0.75rem var(--mono-gutter);
+    margin: 0;
+    padding-block: 1rem;
+    border-block: 1px solid hsl(var(--line));
+  }
+
+  #main [data-resume-index] > p {
+    margin: 0;
+    padding-top: 0.75rem;
+    color: hsl(var(--ink));
+    font-size: calc(0.8125 * var(--u));
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  #main [data-resume-index] > p::before {
+    color: hsl(var(--brand));
+    content: "(";
+    content: "(" / "";
+  }
+
+  #main [data-resume-index] > p::after {
+    color: hsl(var(--brand));
+    content: ")";
+    content: ")" / "";
+  }
+
+  #main [data-resume-index] ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0 var(--mono-gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #main [data-resume-index] li {
+    min-width: 0;
+  }
+
+  #main [data-resume-index] a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding-block: 0.625rem;
+    color: hsl(var(--ink));
+    font-size: calc(0.9375 * var(--u));
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  #main [data-resume-index] a span {
+    flex: none;
+    color: hsl(var(--brand));
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #main [data-resume-index] a:hover {
+    color: hsl(var(--brand));
+  }
+
+  @container resume (width < 40rem) {
+    #main [data-resume-index] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main [data-resume-index] > p {
+      padding-top: 0;
+    }
+  }
+
+  /* Section titles at display size, with a superscript count. */
+  #main [data-resume-sheet] h2 {
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+    padding: 0;
+    border: 0;
+    color: hsl(var(--ink));
+    font-size: clamp(2.75rem, 6vw, calc(6 * var(--u)));
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  /* ─── Roles as table-like rows: (Years) (Company) (Role) ──────────────────── */
+  #main :is([data-resume-columns], [data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--mono-gutter);
+  }
+
+  #main [data-resume-columns] {
+    padding-block: 0.875rem;
+    border-top: 1px solid hsl(var(--ink));
+    color: hsl(var(--ink-soft));
+    font-size: calc(0.8125 * var(--u));
+    font-weight: 500;
+  }
+
+  #main [data-resume-columns] > span::before {
+    color: hsl(var(--brand));
+    content: "(";
+  }
+
+  #main [data-resume-columns] > span::after {
+    color: hsl(var(--brand));
+    content: ")";
+  }
+
+  #main [data-resume-sheet] :is([data-resume-columns] + div, #resume-earlier-experience [data-resume-columns] + div) {
+    margin: 0;
+    border: 0;
+  }
+
+  /* Tailwind's space-y and divide-y utilities set the print rhythm; the rows draw their own rules. */
+  #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) {
+    align-items: start;
+    margin: 0;
+    padding-block: clamp(1.5rem, 2.8vw, 2.25rem);
+    border-width: 0;
+    border-top: 1px solid hsl(var(--line));
+  }
+
+  #main
+    [data-resume-sheet]
+    :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]):last-child {
+    border-bottom: 1px solid hsl(var(--line));
+  }
+
+  #main
+    :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry])
+    > :is([data-resume-compact-header], [data-resume-community-header]) {
+    display: contents;
+  }
+
+  #main [data-resume-sheet] [data-resume-date] {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-content: start;
+    gap: 0.375rem;
+    color: hsl(var(--ink-soft));
+    font-size: calc(0.8125 * var(--u));
+    font-weight: 500;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #main [data-resume-stamp] {
+    color: hsl(var(--ink));
+    font-size: clamp(2rem, 3.4vw, calc(3.25 * var(--u)));
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+
+  /* The heading spans Company and Role: the name sits in one column, the role in the next. */
+  #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) h3 {
+    display: grid;
+    grid-column: 2 / 4;
+    grid-row: 1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    margin: 0;
+    color: hsl(var(--ink));
+    font-size: clamp(1.5rem, 2.4vw, calc(2.375 * var(--u)));
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    overflow-wrap: break-word;
+  }
+
+  #main [data-resume-sheet] h3 .resume-role-text {
+    display: block;
+    margin: 0;
+    color: hsl(var(--ink));
+    font-size: clamp(1.0625rem, 1.4vw, calc(1.375 * var(--u)));
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  #main [data-resume-role-separator] {
+    display: none;
+  }
+
+  #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) > p {
+    grid-column: 3;
+    max-width: calc(44 * var(--u));
+    margin: 1rem 0 0;
+    color: hsl(var(--ink-soft));
+    font-size: calc(0.9375 * var(--u));
+    line-height: 1.65;
+  }
+
+  #main [data-resume-sheet] [data-resume-impact] {
+    grid-column: 3;
+    margin: 1.25rem 0 0;
+  }
+
+  #main [data-resume-sheet] [data-resume-impact] h4 {
+    margin: 0 0 0.5rem;
+    color: hsl(var(--ink));
+    font-size: calc(0.8125 * var(--u));
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-transform: none;
+  }
+
+  #main [data-resume-impact] h4::before {
+    color: hsl(var(--brand));
+    content: "(";
+    content: "(" / "";
+  }
+
+  #main [data-resume-impact] h4::after {
+    color: hsl(var(--brand));
+    content: ")";
+    content: ")" / "";
+  }
+
+  #main [data-resume-sheet] [data-resume-impact] ul {
+    max-width: calc(44 * var(--u));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #main [data-resume-sheet] [data-resume-impact] li {
+    margin: 0;
+    padding-block: 0.5rem;
+    border-top: 1px solid hsl(var(--line));
+    color: hsl(var(--ink));
+    font-size: calc(0.9375 * var(--u));
+    line-height: 1.55;
+  }
+
+  /* Case study links: a text link whose arrow closes the line. */
+  #main [data-resume-evidence-note] {
+    grid-column: 3;
+    margin-top: 0.75rem;
+  }
+
+  #main [data-resume-evidence-note] > p {
+    margin: 0;
+    color: hsl(var(--ink-muted));
+    font-size: calc(0.8125 * var(--u));
+    line-height: 1.6;
+  }
+
+  #main [data-resume-evidence-note] a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    max-width: 100%;
+    color: hsl(var(--ink));
+    font-size: calc(0.8125 * var(--u));
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  #main [data-resume-evidence-label] {
+    min-width: 0;
+  }
+
+  #main [data-resume-evidence-arrow] {
+    display: inline-flex;
+    flex: none;
+  }
+
+  #main [data-resume-evidence-arrow] svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  #main [data-resume-evidence-note] a:hover {
+    color: hsl(var(--brand));
+  }
+
+  #main [data-resume-evidence-note] a:is(:hover, :focus-visible) [data-resume-evidence-label] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  /* The stack sits under the company as a dense list. */
+  #main [data-resume-sheet] [data-resume-stack] {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    align-content: start;
+    gap: 0.125rem 0.875rem;
+    margin: 1rem 0 0;
+  }
+
+  #main [data-resume-sheet] [data-resume-stack] > span {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: hsl(var(--ink-muted));
+    font-size: calc(0.8125 * var(--u));
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  /* Earlier roles are compact rows. */
+  #main #resume-earlier-experience [data-resume-compact-entry] h3 {
+    font-size: clamp(1.25rem, 1.8vw, calc(1.75 * var(--u)));
+  }
+
+  #main #resume-earlier-experience [data-resume-stamp] {
+    font-size: clamp(1.5rem, 2.4vw, calc(2.25 * var(--u)));
+  }
+
+  @container resume (width < 60rem) {
+    #main :is([data-resume-columns], [data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) {
+      grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    }
+    #main [data-resume-columns] > :last-child {
+      display: none;
+    }
+    #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) h3 {
+      display: block;
+      grid-column: 2;
+    }
+    #main [data-resume-sheet] h3 .resume-role-text {
+      margin-top: 0.375rem;
+    }
+    #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) > p,
+    #main [data-resume-sheet] [data-resume-impact],
+    #main [data-resume-evidence-note],
+    #main [data-resume-sheet] [data-resume-stack] {
+      grid-column: 2;
+      grid-row: auto;
+    }
+  }
+
+  @container resume (width < 34rem) {
+    #main [data-resume-columns] {
+      display: none;
+    }
+    #main :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) h3 {
+      grid-row: 2;
+    }
+    #main [data-resume-sheet] [data-resume-date] {
+      display: flex;
+      flex-wrap: wrap;
+      grid-row: 1;
+      align-items: baseline;
+      gap: 0.25rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+    #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) h3,
+    #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) > p,
+    #main [data-resume-sheet] [data-resume-impact],
+    #main [data-resume-evidence-note],
+    #main [data-resume-sheet] [data-resume-stack] {
+      grid-column: 1;
+    }
+  }
+
+  /* ─── Skills: a dense index ───────────────────────────────────────────────── */
+  #main [data-resume-sheet] [data-resume-skills] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid hsl(var(--ink));
+  }
+
+  #main [data-resume-skills] > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 3fr);
+    align-items: baseline;
+    gap: 0.5rem var(--mono-gutter);
+    padding-block: clamp(1.25rem, 2.4vw, 2rem);
+    border-bottom: 1px solid hsl(var(--line));
+  }
+
+  #main [data-resume-sheet] [data-resume-skills] h3 {
+    margin: 0;
+    color: hsl(var(--ink));
+    font-size: calc(0.8125 * var(--u));
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.4;
+    text-transform: none;
+  }
+
+  #main [data-resume-skills] h3::before {
+    color: hsl(var(--brand));
+    content: "(";
+    content: "(" / "";
+  }
+
+  #main [data-resume-skills] h3::after {
+    color: hsl(var(--brand));
+    content: ")";
+    content: ")" / "";
+  }
+
+  #main [data-resume-skills] > div > p:not([data-resume-skills-print]),
+  #main [data-resume-skill-links] :is(a, li > span) {
+    color: hsl(var(--ink));
+    font-size: clamp(1.25rem, 2.2vw, calc(2.125 * var(--u)));
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  #main [data-resume-skills] > div > p {
+    margin: 0;
+  }
+
+  #main [data-resume-skill-links] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(0.875rem, 1.6vw, 1.5rem);
+    min-width: 0;
+    margin: -0.375rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #main [data-resume-skill-links] li {
+    max-width: 100%;
+  }
+
+  #main [data-resume-skill-links] :is(a, li > span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  #main [data-resume-skill-links] a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition:
+      color 200ms ease,
+      text-decoration-color 200ms ease;
+  }
+
+  #main [data-resume-skill-links] a:is(:hover, :focus-visible) {
+    color: hsl(var(--brand));
+    text-decoration-color: currentcolor;
+  }
+
+  #main [data-resume-skill-links] li > span {
+    color: hsl(var(--ink-soft));
+  }
+
+  @container resume (width < 40rem) {
+    #main [data-resume-skills] > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ─── Hover polish ────────────────────────────────────────────────────────── */
+  /* CSS only, as this page runs no motion engine: a role's rule darkens to ink and its year
+     mark spins once more (as year marks do inside links), and the section index draws its
+     underline. The reels rest on the same digit, so leaving the row snaps back unseen. */
+  @media (hover: hover) and (pointer: fine) {
+    #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) {
+      transition: border-top-color 420ms var(--ease-mono);
+    }
+
+    #main
+      [data-resume-sheet]
+      :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]):hover {
+      border-top-color: hsl(var(--ink));
+    }
+
+    #main [data-resume-index] a {
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.3em;
+      transition:
+        color 200ms ease,
+        text-decoration-color 200ms ease;
+    }
+
+    #main [data-resume-index] a:hover {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #main
+      [data-resume-sheet]
+      :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]):hover
+      [data-year-mark-reel] {
+      translate: 0 calc(-1em * (var(--digit) + 20));
+      transition: translate 1.1s var(--ease-mono) calc(var(--digit-index) * 0.07s);
+    }
+  }
+
+  /* ─── Themes and preferences ──────────────────────────────────────────────── */
+  :root[data-theme="santi020k-dark"] #main [data-resume-header] {
+    background: hsl(var(--canvas));
+  }
+
+  :root[data-theme="santi020k-dark"] #main [data-resume-sheet] {
+    background: hsl(var(--surface));
+  }
+
+  :root[data-theme="santi020k-dark"] #main :is([data-resume-columns], [data-resume-skills]) {
+    border-top-color: hsl(var(--line));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #main [data-resume-skill-links] a,
+    #main [data-resume-index] a,
+    #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    #main [data-resume-stage-dots] > span,
+    #main [data-resume-stage-dots] > span:last-child {
+      background: CanvasText;
+    }
+    #main [data-resume-sheet] {
+      border-top: 1px solid CanvasText;
+    }
   }
 }

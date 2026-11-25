@@ -3,10 +3,7 @@ title: "Qué cambió cuando empecé a escribir notas de arquitectura cada mes"
 description: "Un año de notas mensuales de arquitectura cambió cómo reviso sistemas, detecto desviaciones y explico decisiones a quienes las heredan."
 coverImage:
   alt: "Notas recurrentes de arquitectura orbitan un diagrama de sistema en evolución y aportan cambios a su estructura"
-startHere:
-  label: "Cómo pienso"
-  reason: "Un pequeño hábito de escritura que me ayuda a detectar desviaciones, explicar decisiones y dejar contexto útil para el equipo."
-sourceHash: "8aaef2675d65"
+sourceHash: "c0258c7b4e1a"
 ---
 
 Empecé a escribir notas breves de arquitectura hace unos catorce meses. No era documentación formal. Tampoco registros completos de decisiones de arquitectura. Eran notas mensuales sobre lo que estaba revisando, lo que parecía funcionar, lo que empezaba a desviarse y aquello sobre lo que tenía dudas.

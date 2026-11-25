@@ -18,10 +18,12 @@ test.describe('Technologies index page', () => {
     const total = await page.locator('[data-technology-item]').count()
 
     await expect(summary.locator('[data-technology-summary-number]')).toHaveText(String(total))
-    await expect(summary.getByRole('link')).toHaveAccessibleName('Most recurring TypeScript Listed in 20 entries Explore the evidence')
+    await expect(summary.getByRole('link')).toHaveAccessibleName(
+      'Most recurring TypeScript Listed in 21 entries Explore the evidence'
+    )
     await summary.getByRole('link').click()
     await expect(page).toHaveURL(/\/technologies\/typescript\/$/u)
-    await expect(page.locator('[data-project-gallery-card]')).toHaveCount(20)
+    await expect(page.locator('[data-project-gallery-card]')).toHaveCount(21)
   })
 
   test('should render technology group labels', async ({ page }) => {
@@ -42,7 +44,9 @@ test.describe('Technologies index page', () => {
   })
 
   test('should link back to the portfolio', async ({ page }) => {
-    const backLink = page.locator('[data-technology-opening-actions]').getByRole('link', { name: 'Portfolio', exact: true })
+    const backLink = page
+      .locator('[data-technology-opening-actions]')
+      .getByRole('link', { name: 'Portfolio', exact: true })
     await expect(backLink).toBeVisible()
     await expect(backLink).toHaveAttribute('href', /^\/portfolio\/$/)
   })

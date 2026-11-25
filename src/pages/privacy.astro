@@ -1,24 +1,18 @@
 ---
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
-import PolicyContactCard from '@/components/molecules/PolicyContactCard.astro'
-import PolicySections from '@/components/molecules/PolicySections.astro'
-import PageLayout from '@/layouts/Base.astro'
-
-import Link from '@santi020k/lumen-astro/components/Link'
-
+import LegalPage from '@/components/pages/contact/LegalPage.astro'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
+import PageLayout from '@/layouts/Base.astro'
 import { siteConfig } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 
-const description =
-  t('page.howSanti020kComStoresPreferencesRecent')
+const description = t('page.howSanti020kComStoresPreferencesRecent')
 
-/** Single source of truth for the review date shown in the hero and the footnote. */
+/** Single source of truth for the review date shown in the stage and the footnote. */
 const lastReviewed = t('page.october282026')
+const reviewedYear = 2026
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', pageLocale) },
@@ -57,41 +51,44 @@ const sections = [
     body: t('page.blogPostsMayShowPublicReactions')
   }
 ]
+
+const related = [
+  { href: localizePath('/terms/', pageLocale), kicker: t('page.legal'), label: t('page.termsAndConditions') },
+  {
+    href: localizePath('/accessibility/', pageLocale),
+    kicker: t('page.inclusion'),
+    label: t('page.accessibilityStatement')
+  },
+  { href: localizePath('/', pageLocale), kicker: t('v6.utility.homeDescription'), label: t('page.backHome') }
+]
 ---
 
-<PageLayout mainClass="remaining-pages" footerVariant="compact" meta={meta}>
-  <PageHero
+<PageLayout
+  backdrop="plain"
+  headerVariant="signature"
+  mainClass="mono-page-main"
+  meta={meta}
+  motion="page"
+>
+  <LegalPage
+    contactLabel={t('page.questions')}
+    contactTitle={t('page.privacyQuestionsShouldBeEasyTo')}
     description={t('page.noAdTrackersOrVisitorProfiles')}
-    eyebrow={t('page.legal')}
-    gradientText={t('page.withoutTheMaze')}
-    metaItems={['No ad pixels', 'No profiling', `${t('page.reviewed')} ${lastReviewed}`]}
+    label={t('page.legal')}
+    meta={[t('page.noAdPixels'), t('page.noProfiling'), `${t('page.reviewed')} ${lastReviewed}`]}
+    related={related}
+    sections={sections}
+    subtitle={t('page.withoutTheMaze')}
     title={t('shared.privacy')}
-  />
-
-  <PolicySections {sections} />
-
-  <PolicyContactCard label={t('page.questions')} title={t('page.privacyQuestionsShouldBeEasyTo')}>
+    year={reviewedYear}
+  >
     <p>
       {t('page.reachOutAt')}{' '}
-      <Link
-variant="inherit"
-href={localizePath(`mailto:${siteConfig.contact.email}`, pageLocale)}
-      >
-        {siteConfig.contact.email}
-      </Link>
+      <a href={localizePath(`mailto:${siteConfig.contact.email}`, pageLocale)}>{siteConfig.contact.email}</a>
       {' '}{t('page.forAnythingPrivacyRelated')}
     </p>
     <p slot="note">
       {t('page.lastReviewed')} {lastReviewed}{t('page.iAimToAcknowledgePrivacyAnd')}
     </p>
-  </PolicyContactCard>
-
-  <div class="section-container-wide section-actions">
-    <ButtonLink href={localizePath('/', pageLocale)} showArrow variant="secondary">
-      {t('page.backHome')}
-    </ButtonLink>
-    <ButtonLink href={localizePath('/accessibility/', pageLocale)} showArrow variant="ghost">
-      {t('page.accessibilityStatement')}
-    </ButtonLink>
-  </div>
+  </LegalPage>
 </PageLayout>

@@ -3,10 +3,7 @@ title: "Por qué construí Between Contractions"
 description: "Cómo la espera de Aarón se convirtió en un temporizador de contracciones tranquilo y privado para web, iOS, Android, relojes, widgets y dispositivos de acompañantes."
 coverImage:
   alt: "Dos pulsos rítmicos de tiempo se sincronizan entre dispositivos privados alrededor de una luz central cálida"
-startHere:
-  label: "Por qué creo cosas"
-  reason: "Cómo la espera de mi hijo se convirtió en una herramienta tranquila y privada centrada en una interacción importante."
-sourceHash: "8421d8a53584"
+sourceHash: "e7ab015fa542"
 ---
 
 Algunos proyectos nacen de una oportunidad de mercado. Between Contractions nació mientras Alejandra y yo esperábamos a nuestro hijo, Aarón.

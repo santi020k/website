@@ -1,40 +1,61 @@
 ---
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
-import PortfolioCollectionHeading from '@/components/project/PortfolioCollectionHeading.astro'
-import PortfolioProjectSpotlight from '@/components/project/PortfolioProjectSpotlight.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
+import PortfolioRows from '@/components/pages/portfolio/PortfolioRows.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedProjects } from '@/utils/content'
+import { localizeProject } from '@/utils/content-translations'
 import { collectionRelevanceSortProjects } from '@/utils/date'
 
-import Link from '@santi020k/lumen-astro/components/Link'
-import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import '@/styles/pages/portfolio.css'
 
 import { getLocale, localizePath } from '@/i18n'
-import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { collectionTranslator } from '@/i18n/collection-copy'
+import { CAREER_START_YEAR } from '@/site.config'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const allProjects = (await getCachedProjects()).sort(collectionRelevanceSortProjects)
-const selectedWork = allProjects.filter(project => project.data.typesId === 'professional').slice(0, 3)
-const selectedProjects = allProjects.filter(project => project.data.typesId === 'personal').slice(0, 4)
+const localize = (projects: typeof allProjects) =>
+  Promise.all(projects.map(project => localizeProject(project, locale)))
+// Every case study, strongest first: client work, then independent builds.
+const selectedWork = await localize(allProjects.filter(project => project.data.typesId === 'professional'))
+const selectedProjects = await localize(allProjects.filter(project => project.data.typesId === 'personal'))
 const caseStudyCount = selectedWork.length + selectedProjects.length
+const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
 
-const collectionPaths = [
+const collections = [
   {
     count: selectedWork.length,
     description: t('collection.commerceEsportsAndSportsMedia'),
+    href: localizePath('/work/', locale),
     id: 'selected-work',
-    label: t('collection.clientWork')
+    label: t('collection.clientWork'),
+    kicker: t('collection.clientAndProductWork'),
+    lead: `${t('collection.systemsBuiltUnder')} ${t('collection.realPressure')}`,
+    linkLabel: t('collection.fullWorkHistory'),
+    projects: selectedWork,
+    summary: t('collection.professionalWorkWhereArchitectureDeliverySystems')
   },
   {
     count: selectedProjects.length,
     description: t('collection.sharedFoundationsAndPersonalProducts'),
+    href: localizePath('/projects/', locale),
     id: 'independent-builds',
-    label: t('collection.independentBuilds')
+    label: t('collection.independentBuilds'),
+    kicker: t('collection.independentMaking'),
+    lead: `${t('collection.ideasTurnedInto')} ${t('collection.usefulTools')}`,
+    linkLabel: t('collection.allIndependentProjects'),
+    projects: selectedProjects,
+    summary: t('collection.openSourceAndSelfDirectedWork')
   }
 ].filter(collection => collection.count > 0)
+
+const caseStudyLabel = (count: number) => (count === 1 ? t('collection.caseStudy8') : t('collection.caseStudies'))
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
@@ -43,191 +64,74 @@ const breadcrumbs = [
 ---
 
 <PageLayout
-mainClass="remaining-pages"
+  backdrop="plain"
+  guides
+  headerVariant="signature"
+  mainClass="mono-page-main"
   meta={{
     breadcrumbs,
     description: t('collection.selectedClientSystemsProductWorkOpen'),
     title: t('collection.selectedPortfolioSantiagoMolina')
   }}
+  motion="page"
 >
-  <PageHero
-    compact
-    description={t('collection.theArchitectureTradeoffsAndOutcomesBehind')}
-    eyebrow={`${t('collection.selectedPortfolio')} / ${caseStudyCount} ${caseStudyCount === 1 ? t('collection.caseStudy8') : t('collection.caseStudies')}`}
-    gradientText={t('collection.builtToHoldUp')}
+  <MonoStage
+    count={caseStudyCount}
+    headingId="portfolio-heading"
+    label={`${t('collection.portfolio')} ${span}`}
+    subtitle={t('collection.builtToHoldUp')}
     title={t('collection.workThatShipped')}
   >
-    <div slot="after-description" data-portfolio-paths-container>
-      <nav aria-label={t('collection.chooseACaseStudyCollection')} data-portfolio-paths>
-        {collectionPaths.map(collection => (
-          <Link data-portfolio-path href={`#${collection.id}`} variant="inherit">
-            <span>
-              <span data-portfolio-path-title>
-                <span>{localizeCollectionSource(locale, collection.label)}</span>{' '}
-                <span data-portfolio-path-count>{collection.count}<span class="
-                  sr-only
-                "
-                                                                  > {collection.count === 1 ? t('collection.caseStudy8') : t('collection.caseStudies')}</span></span>
+    <p>{t('collection.theArchitectureTradeoffsAndOutcomesBehind')}</p>
+    <Fragment slot="actions">
+      <a class="mono-pill" href={localizePath('/work/', locale)}><RollText>{t('collection.viewWorkHistory')}</RollText> <ArrowExchange direction="right" /></a>
+      <a class="mono-text-link" href={localizePath('/projects/', locale)}><RollText>{t('collection.allIndependentProjects')}</RollText> <ArrowExchange direction="right" /></a>
+    </Fragment>
+    <nav slot="aside" aria-label={t('collection.chooseACaseStudyCollection')} data-portfolio-paths>
+      <ol>
+        {collections.map((collection, index) => (
+          <li>
+            <a data-mono-row-fill href={`#${collection.id}`}>
+              <span aria-hidden="true" data-portfolio-path-index>({String(index + 1).padStart(2, '0')})</span>
+              <span data-portfolio-path-copy>
+                <span data-portfolio-path-title>
+                  <RollText>{collection.label}</RollText><sup class="mono-count" aria-hidden="true">({collection.count})</sup><span class="
+                    sr-only
+                  "
+                                                                                                                              >, {collection.count} {caseStudyLabel(collection.count)}</span>
+                </span>
+                <span data-portfolio-path-description>{collection.description}</span>
               </span>
-              <span data-portfolio-path-description>{localizeCollectionSource(locale, collection.description)}</span>
-            </span>
-            <ArrowExchange direction="down" />
-          </Link>
+              <span data-portfolio-path-arrow><ArrowExchange direction="down" /></span>
+            </a>
+          </li>
         ))}
-      </nav>
-      <div data-portfolio-paths-footer>
-        <p>{t('collection.problemDecisionsOutcome')}</p>
-        <Link data-portfolio-history-link href={localizePath('/work/', locale)} variant="inherit">
-          {t('collection.viewWorkHistory')} <ArrowExchange direction="right" />
-        </Link>
-      </div>
-    </div>
-  </PageHero>
+      </ol>
+    </nav>
+    <Fragment slot="meta">
+      <span>{t('collection.problemDecisionsOutcome')}</span>
+      <span>{t(caseStudyCount === 1 ? 'portfolio.selectedCaseStudy' : 'portfolio.selectedCaseStudies', { count: caseStudyCount })}</span>
+    </Fragment>
+  </MonoStage>
 
-  <section
-    aria-labelledby="selected-work-heading"
-    class="section-container-wide scroll-mt-28 space-y-8 page-section-space"
-    data-portfolio-section
-    id="selected-work"
-    tabindex="-1"
-  >
-    <PortfolioCollectionHeading
-      count={selectedWork.length}
-      description={t('collection.professionalWorkWhereArchitectureDeliverySystems')}
-      emphasis={t('collection.realPressure')}
-      eyebrow={t('collection.clientAndProductWork')}
-      headingId="selected-work-heading"
-      href={localizePath('/work/', locale)}
-      linkLabel={t('collection.fullWorkHistory')}
-      title={t('collection.systemsBuiltUnder')}
-    />
-
-    <RevealGroup
-      class="space-y-6"
-      stagger={60}
-      threshold={0}
-    >
-      {selectedWork[0] && (
-        <PortfolioProjectSpotlight featured imagePriority project={selectedWork[0]} />
-      )}
-      <div class="
-        grid gap-6
-        md:grid-cols-2
-      "
+  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-portfolio-sheet>
+    {collections.map(collection => (
+      <section
+        aria-labelledby={`${collection.id}-heading`}
+        class="mono-shell"
+        data-portfolio-group={collection.id}
+        id={collection.id}
+        tabindex="-1"
       >
-        {selectedWork.slice(1).map(project => (
-          <PortfolioProjectSpotlight project={project} />
-        ))}
-      </div>
-    </RevealGroup>
-  </section>
+        <MonoHeading count={collection.count} headingId={`${collection.id}-heading`} label={collection.kicker} title={collection.label}>
+          <p data-portfolio-group-lead>{collection.lead}</p>
+          <p>{collection.summary}</p>
+          <a class="mono-text-link" href={collection.href}><RollText>{collection.linkLabel}</RollText> <ArrowExchange direction="right" /></a>
+        </MonoHeading>
+        <PortfolioRows labelledBy={`${collection.id}-heading`} projects={collection.projects} />
+      </section>
+    ))}
+  </div>
 
-  <section
-    aria-labelledby="independent-builds-heading"
-    class="section-container-wide scroll-mt-28 space-y-8 page-section-space"
-    data-portfolio-section
-    id="independent-builds"
-    tabindex="-1"
-  >
-    <PortfolioCollectionHeading
-      count={selectedProjects.length}
-      description={t('collection.openSourceAndSelfDirectedWork')}
-      emphasis={t('collection.usefulTools')}
-      eyebrow={t('collection.independentBuilds')}
-      headingId="independent-builds-heading"
-      href={localizePath('/projects/', locale)}
-      linkLabel={t('collection.allIndependentProjects')}
-      title={t('collection.ideasTurnedInto')}
-    />
-
-    <RevealGroup
-      class="space-y-6"
-      stagger={60}
-      threshold={0}
-    >
-      {selectedProjects[0] && (
-        <PortfolioProjectSpotlight featured project={selectedProjects[0]} />
-      )}
-      <div class="
-        grid gap-6
-        md:grid-cols-2
-        xl:grid-cols-3
-      "
-      >
-        {selectedProjects.slice(1).map(project => (
-          <PortfolioProjectSpotlight project={project} />
-        ))}
-      </div>
-    </RevealGroup>
-  </section>
+  <MonoContact />
 </PageLayout>
-
-<style>
-  [data-portfolio-paths-container] { container: portfolio-paths / inline-size; }
-  [data-portfolio-paths] {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
-  }
-  [data-portfolio-paths] :global([data-portfolio-path]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem;
-    min-height: 2.75rem;
-    border-block: 1px solid hsl(var(--line));
-    padding-block: 1.25rem;
-    color: hsl(var(--ink));
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-  [data-portfolio-paths] :global([data-portfolio-path]:hover) { color: hsl(var(--brand)); }
-  [data-portfolio-path-title] {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.625rem;
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: -0.04em;
-  }
-  [data-portfolio-path-count] {
-    color: hsl(var(--brand));
-    font-size: 0.8125rem;
-    font-weight: 400;
-    letter-spacing: normal;
-  }
-  :global(:root[data-theme='santi020k-dark']) [data-portfolio-path-count] { color: hsl(var(--accent)); }
-  :global(:root[data-theme='santi020k-dark']) [data-portfolio-paths] :global([data-portfolio-path]:hover) { color: hsl(var(--accent)); }
-  [data-portfolio-path-description] {
-    display: block;
-    margin-top: 0.625rem;
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.8;
-  }
-  [data-portfolio-paths-footer] {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    margin-top: 1.375rem;
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.8;
-  }
-  [data-portfolio-paths-footer] :global([data-portfolio-history-link]) {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    min-height: 2.75rem;
-    color: inherit;
-  }
-  @container portfolio-paths (width < 36rem) {
-    [data-portfolio-paths] { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    [data-portfolio-paths] :global([data-portfolio-path] + [data-portfolio-path]) { border-top: 0; }
-  }
-</style>

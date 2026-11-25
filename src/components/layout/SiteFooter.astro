@@ -1,20 +1,11 @@
 ---
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
-import { getNavigationCurrent } from '@/utils/links'
-
-import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
-
 import { getLocale, localizePath, sharedTranslator, stripLocale } from '@/i18n'
 import { getMenuLinks, siteConfig } from '@/site.config'
+import { getNavigationCurrent } from '@/utils/links'
 
 import { version } from '../../../package.json'
 
-interface Props {
-  variant?: 'compact' | 'default'
-}
-
-const { variant = 'default' } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
 const year = new Date().getFullYear()
@@ -42,49 +33,18 @@ const activePath = [...navLinks, ...resourceLinks]
   .sort((a, b) => b.path.length - a.path.length)[0]?.path
 ---
 
-<footer class="maker-footer" data-site-footer data-variant={variant} id="site-footer">
+<footer class="maker-footer" data-site-footer id="site-footer">
   <div class="maker-footer-shell">
-    {variant !== 'compact' && (
-      <section class="maker-footer-invitation" aria-labelledby="footer-heading">
-        <div class="maker-footer-intro">
-          <p class="maker-footer-label"><span class="maker-hero-signal" aria-hidden="true"></span><span>{t('shared.goodThingsStartWithAConversation')}</span></p>
-          <h2 id="footer-heading">{t('shared.letSBuild')}<span>{t('shared.somethingUseful')}</span></h2>
-          <p class="maker-footer-description">{t('shared.inviteMeToGiveATalk')}</p>
-        </div>
-        <div class="maker-footer-contact">
-          <ButtonLink class="maker-footer-action" href={localizePath(`${siteConfig.contact.workWithMe}#start`, locale)} variant="unstyled">
-            <span class="maker-footer-action-copy"><span>{t('shared.letSTalk')}</span><span>{t('shared.pickATopicAndMessageMe')}</span></span>
-            <span class="maker-footer-action-icon"><ArrowExchange
-direction="up-right"
-class="maker-footer-action-arrow"
-                                                   /></span>
-          </ButtonLink>
-          <a class="maker-footer-email" href={siteConfig.contact.calendar} rel="noopener noreferrer" target="_blank">
-            <span><span>{t('shared.ratherTalkFirst')}</span><span>{t('shared.bookACall')}</span></span><ArrowExchange
-class="maker-footer-email-arrow"
-direction="up-right"
-                                                                                                       />
-          </a>
-          <a class="maker-footer-email" href={`mailto:${siteConfig.contact.email}`}>
-            <span><span>{t('shared.preferEmail')}</span><span>{siteConfig.contact.email}</span></span><ArrowExchange
-class="maker-footer-email-arrow"
-direction="up-right"
-                                                                                                      />
-          </a>
-        </div>
-      </section>
-    )}
-
     <div class="maker-footer-directory">
       <div class="maker-footer-identity">
-        <a class="maker-footer-wordmark" href="https://santi020k.com" aria-label="Santiago Molina — santi020k">santi020k<span>.</span></a>
+        <a class="maker-footer-wordmark" href="https://santi020k.com" aria-label="Santiago Molina — santi020k">santi<span data-footer-wordmark-suffix>020k</span><span>.</span></a>
         <p>{t('shared.engineerMakerAlwaysCurious')}</p>
         <p class="maker-footer-location">{siteConfig.location}</p>
         <a class="maker-footer-resume" data-text-link href={localizePath(siteConfig.contact.resume, locale)}><span data-text-link-label>{t('shared.viewResume')}</span><ArrowExchange direction="up-right" /></a>
       </div>
 
       <nav class="maker-footer-navigation" aria-label={t('shared.footerNavigation')}>
-        <p class="maker-footer-label">{t('shared.explore')}</p>
+        <p class="maker-footer-label"><span class="mono-label">{t('shared.explore')}</span></p>
         <ul>
           {navLinks.map(link => (
             <li><a data-text-link href={link.path} aria-current={activePath === link.path ? getNavigationCurrent(stripLocale(currentPath), stripLocale(link.path)) : undefined}><span data-text-link-label>{link.title}</span></a></li>
@@ -93,7 +53,7 @@ direction="up-right"
       </nav>
 
       <nav class="maker-footer-social" aria-label={t('shared.connectWithSantiago')}>
-        <p class="maker-footer-label">{t('shared.elsewhere')}</p>
+        <p class="maker-footer-label"><span class="mono-label">{t('shared.elsewhere')}</span></p>
         <ul>
           {siteConfig.socialLinks.map(({ href, indieAuthRelMe, label }) => (
             <li>
@@ -118,3 +78,81 @@ direction="up-right"
     </div>
   </div>
 </footer>
+
+<script>
+  // The footer is the last sheet on every route, so this runs without the studio motion engine.
+  // It writes one number, --footer-rise: 1 as the footer's top edge enters the viewport, 0 once
+  // the footer settles. footer.css turns it into the flattening arc and the content drift.
+  const MOTION = '(prefers-reduced-motion: no-preference)'
+
+  // The rise ends when the footer's top reaches this share of the viewport, or at the end of the
+  // page if that comes first, so a footer shorter than the viewport still settles completely.
+  const SETTLE_AT = 0.2
+
+  const setup = () => {
+    const footer = document.querySelector<HTMLElement>('[data-site-footer]')
+
+    if (!footer || !window.matchMedia(MOTION).matches) return () => undefined
+
+    const controller = new AbortController()
+    let frame = 0
+    let rise = Number.NaN
+
+    const render = () => {
+      frame = 0
+
+      const viewport = window.innerHeight
+      const { top } = footer.getBoundingClientRect()
+      const remaining = Math.max(document.documentElement.scrollHeight - viewport - window.scrollY, 0)
+      const settle = Math.max(top - remaining, viewport * SETTLE_AT)
+      const span = viewport - settle
+      // A footer already on screen at the top of the page (a short page) never enters: it stays settled.
+      const entersOnScroll = top + window.scrollY > viewport
+      const progress = entersOnScroll && span > 0 ? Math.min(Math.max((top - settle) / span, 0), 1) : 0
+      const next = Math.round(progress * 1000) / 1000
+
+      if (next === rise) return
+
+      rise = next
+
+      footer.style.setProperty('--footer-rise', String(rise))
+    }
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(render)
+    }
+
+    // Content above can change height without a scroll (fonts, images, disclosures).
+    const resize = new ResizeObserver(schedule)
+
+    resize.observe(document.body)
+
+    window.addEventListener('scroll', schedule, { passive: true, signal: controller.signal })
+
+    window.addEventListener('resize', schedule, { signal: controller.signal })
+
+    render()
+
+    return () => {
+      controller.abort()
+
+      resize.disconnect()
+
+      cancelAnimationFrame(frame)
+
+      footer.style.removeProperty('--footer-rise')
+    }
+  }
+
+  let cleanup = setup()
+
+  const restart = () => {
+    cleanup()
+
+    cleanup = setup()
+  }
+
+  window.matchMedia(MOTION).addEventListener('change', restart)
+
+  document.addEventListener('astro:after-swap', restart)
+</script>

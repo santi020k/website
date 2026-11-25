@@ -1,0 +1,47 @@
+---
+/**
+ * The series' focus areas as numbered rows beside the preface. Areas that match a blog topic
+ * link to it (getSeriesFocusAreas); the others stay plain text.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
+import { getCachedPosts } from '@/utils/content'
+import { getTagPath } from '@/utils/links'
+import { getSeriesFocusAreas } from '@/utils/series'
+
+interface Props {
+  areas: string[]
+}
+
+const { areas } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const focusAreas = getSeriesFocusAreas(areas, await getCachedPosts())
+const hasTopicLinks = focusAreas.some(area => area.tag)
+---
+
+<section aria-labelledby="series-focus-heading" data-series-focus>
+  <h2 id="series-focus-heading" class="mono-kicker"><span class="mono-label">{t('collection.focusAreas')}</span></h2>
+  {hasTopicLinks && <p data-focus-guidance>{t('series.exploreFocusTopics')}</p>}
+  <ul role="list">
+    {focusAreas.map(({ label, tag }, index) => (
+      <li>
+        {tag ?
+          (
+            <a data-focus-row data-mono-row-fill href={localizePath(getTagPath(tag), locale)}>
+              <span aria-hidden="true" data-focus-number data-mono-row-accent>({String(index + 1).padStart(2, '0')})</span>
+              <span data-focus-name lang="en">{label}</span>
+              <ArrowExchange direction="up-right" />
+            </a>
+          ) :
+          (
+            <span data-focus-row>
+              <span aria-hidden="true" data-focus-number>({String(index + 1).padStart(2, '0')})</span>
+              <span data-focus-name lang="en">{label}</span>
+            </span>
+          )}
+      </li>
+    ))}
+  </ul>
+</section>

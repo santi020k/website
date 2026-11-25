@@ -1,28 +1,31 @@
 ---
-import type { GetStaticPaths } from 'astro'
-
 import type { CollectionEntry } from 'astro:content'
 import { render } from 'astro:content'
+import type { GetStaticPaths } from 'astro'
 
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
+import CountryShape from '@/components/pages/travel/CountryShape.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import '@/styles/pages/travel-country.css'
 import '@/styles/prose.css'
 
-import Card from '@santi020k/lumen-astro/components/Card'
-
 import { getCountryNotebooks } from '@/data/country'
 import type { TravelCountry } from '@/data/travel'
 import { getLocale, localeLanguage, localizePath, sharedTranslator } from '@/i18n'
 import { countryTranslator } from '@/i18n/country-copy'
+import { pageTranslator } from '@/i18n/page-copy'
 import { getLocalizedTravelCountries, getLocalizedVisitLabel } from '@/i18n/travel'
 
-export const getStaticPaths = (async () => (await getCountryNotebooks()).map(({ country, entry }) => ({
-  params: { slug: entry.id },
-  props: { country, entry }
-}))) satisfies GetStaticPaths
+export const getStaticPaths = (async () =>
+  (await getCountryNotebooks()).map(({ country, entry }) => ({
+    params: { slug: entry.id },
+    props: { country, entry }
+  }))) satisfies GetStaticPaths
 
 interface Props {
   country: TravelCountry
@@ -32,8 +35,10 @@ interface Props {
 const { country: sourceCountry, entry } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = countryTranslator(locale)
+const page = pageTranslator(locale)
 const shared = sharedTranslator(locale)
-const country = getLocalizedTravelCountries(locale).find(item => item.code === sourceCountry.code)
+const countries = getLocalizedTravelCountries(locale)
+const country = countries.find(item => item.code === sourceCountry.code)
 
 if (!country) throw new Error(`Unknown country notebook: ${sourceCountry.code}`)
 
@@ -42,19 +47,39 @@ const { Content } = await render(entry)
 const hasNarrative = Boolean(entry.body?.replace(/<!--[\s\S]*?-->/gu, '').trim())
 const hasNotes = Boolean(notes.summary || hasNarrative || notes.highlights.length || notes.visitedWhen)
 const personalLanguage = localeLanguage(notes.language)
-const score = notes.score === null ? t('notRated') : t('scoreValue', { score: new Intl.NumberFormat(locale).format(notes.score) })
+const score =
+  notes.score === null ? t('notRated') : t('scoreValue', { score: new Intl.NumberFormat(locale).format(notes.score) })
+const wouldReturn = notes.wouldReturn === null ? t('missing') : t(`return.${notes.wouldReturn}`)
+const allCountriesHref = `${localizePath('/travel/', locale)}#travel-countries`
+// The next and previous notebooks follow the data order, the same order as the atlas card.
+const slugByCode = new Map((await getCountryNotebooks()).map(({ country: { code }, entry: { id } }) => [code, id]))
+const position = countries.findIndex(item => item.code === country.code)
+
+const adjacentCountries = [
+  { kicker: page('page.nextCountry'), offset: 1, direction: 'right' as const },
+  { kicker: page('page.previousCountry'), offset: -1, direction: 'left' as const }
+]
+  .map(({ direction, kicker, offset }) => {
+    const adjacent = countries[(position + offset + countries.length) % countries.length]
+    const slug = adjacent ? slugByCode.get(adjacent.code) : undefined
+
+    return adjacent && slug
+      ? { code: adjacent.code, direction, href: localizePath(`/travel/${slug}/`, locale), kicker, name: adjacent.name }
+      : undefined
+  })
+  .filter(item => item !== undefined)
 
 const meta = {
   title: t('title', { country: country.name }),
   description: notes.summary && notes.language === locale ? notes.summary : t('description', { country: country.name }),
   noindex: !notes.summary,
   contentLocale: notes.language,
-  ...(!notes.summary || notes.language !== locale ?
-{
-    ogImage: '/og/pages/travel.webp',
-    ogImageAlt: shared('nav.travel')
-  } :
-{}),
+  ...(!notes.summary || notes.language !== locale
+    ? {
+        ogImage: '/og/pages/travel.webp',
+        ogImageAlt: shared('nav.travel')
+      }
+    : {}),
   breadcrumbs: [
     { name: shared('nav.home'), url: localizePath('/', locale) },
     { name: shared('nav.travel'), url: localizePath('/travel/', locale) },
@@ -63,69 +88,95 @@ const meta = {
 }
 ---
 
-<PageLayout backdrop="plain" meta={meta}>
+<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta} motion="page">
   <div data-country-notebook>
-    <PageHero
-      compact
-      eyebrow={`${t('notebook')} · ${country.code}`}
-      title={country.name}
-      gradientText=""
-      description={t('introduction')}
-      metaItems={[getLocalizedVisitLabel(country, locale)]}
-    >
-      <ButtonLink href="/travel/#travel-countries" variant="inline" showArrow>{t('allCountries')}</ButtonLink>
-    </PageHero>
+    <MonoStage headingId="country-heading" label={`${t('notebook')} · ${country.code}`} title={country.name}>
+      <p>{t('introduction')}</p>
+      <Fragment slot="actions">
+        <a class="mono-pill" href={allCountriesHref}><RollText>{t('allCountries')}</RollText> <ArrowExchange direction="left" /></a>
+      </Fragment>
+      <div slot="aside" data-country-cover>
+        <span data-country-cover-shape data-motion-parallax><CountryShape code={country.code} /></span>
+      </div>
+      <dl slot="meta" data-country-facts>
+        <div><dt>{page('v6.profile.travel.visitsColumn')}</dt><dd>{getLocalizedVisitLabel(country, locale)}</dd></div>
+        <div><dt>{page('v6.profile.travel.placesColumn')}</dt><dd>{country.places.length}</dd></div>
+        <div><dt>{t('score')}</dt><dd data-country-score data-rated={notes.score !== null}>{score}</dd></div>
+        <div><dt>{t('return')}</dt><dd>{wouldReturn}</dd></div>
+      </dl>
+    </MonoStage>
 
-    <div class="section-container-wide" data-country-spread>
-      <section data-country-places aria-labelledby="country-places-heading">
-        <p class="editorial-eyebrow">{t('notebook')}</p>
-        <h2 id="country-places-heading">{t('places')}</h2>
+    <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-country-sheet data-mono-sheet-end>
+      <section class="mono-shell" aria-labelledby="country-places-heading" data-country-places>
+        <MonoHeading count={country.places.length || undefined} headingId="country-places-heading" label={t('notebook')} title={t('places')}>
+          {country.note && <p data-country-place-note>{country.note}</p>}
+        </MonoHeading>
         {country.places.length > 0 ?
-(
-          <ul role="list">
-            {country.places.map((place, index) => (
-              <li><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{place}</li>
-            ))}
-          </ul>
-        ) :
-<p>{t('home')}</p>}
-        {country.note && <p data-country-place-note>{country.note}</p>}
+          (
+            <ol data-country-place-list role="list" data-motion-stagger>
+              {country.places.map((place, index) => (
+                <li><span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>{place}</li>
+              ))}
+            </ol>
+          ) :
+          <p class="mono-statement">{t('home')}</p>}
       </section>
 
-      <section data-country-experience aria-labelledby="country-experience-heading">
-        <Card variant="unstyled" data-country-scorecard>
-          <header>
-            <h2 id="country-experience-heading">{t('experience')}</h2>
-            <p>{t('perspective')}</p>
-          </header>
-          <dl>
-            <div><dt>{t('score')}</dt><dd data-country-score data-rated={notes.score !== null}>{score}</dd></div>
-            <div><dt>{t('return')}</dt><dd>{notes.wouldReturn === null ? t('missing') : t(`return.${notes.wouldReturn}`)}</dd></div>
-            <div><dt>{t('when')}</dt><dd lang={notes.visitedWhen ? personalLanguage : undefined}>{notes.visitedWhen || t('missing')}</dd></div>
-          </dl>
-        </Card>
+      <section class="mono-shell" aria-labelledby="country-experience-heading" data-country-experience>
+        <MonoHeading headingId="country-experience-heading" label={country.name} size="statement" title={t('experience')}>
+          <p>{t('perspective')}</p>
+        </MonoHeading>
+
+        <dl data-country-when data-mono-reveal>
+          <div><dt>{t('when')}</dt><dd lang={notes.visitedWhen ? personalLanguage : undefined}>{notes.visitedWhen || t('missing')}</dd></div>
+        </dl>
 
         {hasNotes && notes.language !== locale && <p data-country-language>{t(`written.${notes.language}`)}</p>}
-        {notes.summary && <p data-country-summary lang={personalLanguage}>{notes.summary}</p>}
+        {notes.summary && <p class="mono-statement" data-country-summary lang={personalLanguage}>{notes.summary}</p>}
         {notes.highlights.length > 0 && (
           <section data-country-highlights aria-labelledby="country-highlights-heading">
-            <h2 id="country-highlights-heading">{t('highlights')}</h2>
-            <ul lang={personalLanguage}>{notes.highlights.map(highlight => <li>{highlight}</li>)}</ul>
+            <h3 id="country-highlights-heading" class="mono-kicker">
+              <span class="mono-label">{t('highlights')}</span>
+            </h3>
+            <ol lang={personalLanguage} role="list" data-motion-stagger>
+              {notes.highlights.map((highlight, index) => <li><span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>{highlight}</li>)}
+            </ol>
           </section>
         )}
         {hasNarrative && (
-          <section data-country-narrative aria-labelledby="country-notes-heading">
-            <h2 id="country-notes-heading">{t('notes')}</h2>
+          <section data-country-narrative aria-labelledby="country-notes-heading" data-mono-reveal>
+            <h3 id="country-notes-heading" class="mono-kicker">
+              <span class="mono-label">{t('notes')}</span>
+            </h3>
             <div class="prose-santi max-w-none" lang={personalLanguage}><Content /></div>
           </section>
         )}
         {!hasNotes && (
-          <div data-country-empty>
-            <h2>{t('coming')}</h2>
+          <div data-country-empty data-mono-slide>
+            <h3>{t('coming')}</h3>
             <p>{t('empty')}</p>
           </div>
         )}
       </section>
+
+      <nav class="mono-shell" aria-labelledby="country-next-heading" data-country-next>
+        <h2 id="country-next-heading" class="mono-kicker">
+          <span class="mono-label">{page('page.keepExploring')}</span>
+        </h2>
+        <ol data-motion-stagger>
+          {adjacentCountries.map(({ code, direction, href, kicker, name }) => (
+            <li>
+              <a data-country-next-link data-mono-row-fill href={href}>
+                <span data-country-next-tile aria-hidden="true"><CountryShape code={code} /></span>
+                <span data-country-next-kicker>{kicker}</span>
+                <span data-country-next-name><RollText>{name}</RollText></span>
+                <span data-country-next-arrow><ArrowExchange direction={direction} /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
     </div>
   </div>
+  <MonoContact />
 </PageLayout>

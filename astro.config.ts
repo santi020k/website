@@ -11,7 +11,7 @@ import rehypeExternalLinks from 'rehype-external-links'
 import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeUnwrapImages from 'rehype-unwrap-images'
 // Remark plugins
-import remarkDirective from 'remark-directive'/* handle ::: directives as nodes */
+import remarkDirective from 'remark-directive' /* handle ::: directives as nodes */
 
 import { buildContentSitemapMetadata } from './src/config/content-sitemap'
 import { defaultLocale, locales, stripLocale } from './src/i18n'
@@ -28,7 +28,7 @@ import { rehypeLumenCode } from './src/plugins/rehype-lumen-code'
 import { rehypePrintReferences } from './src/plugins/rehype-print-references'
 import { rehypeProjectLedger } from './src/plugins/rehype-project-ledger'
 import { rehypeReadableTables } from './src/plugins/rehype-readable-tables'
-import { remarkAdmonitions } from './src/plugins/remark-admonitions'/* add admonitions */
+import { remarkAdmonitions } from './src/plugins/remark-admonitions' /* add admonitions */
 import { isNoindexBuiltPage } from './src/utils/built-page'
 
 const enableProductionSourceMaps = process.env.ENABLE_PRODUCTION_SOURCE_MAPS === 'true'
@@ -43,10 +43,7 @@ const canonicalContentURL = (value: string): string => {
   return url.href
 }
 
-const {
-  lastmodMap: contentLastmodMap,
-  nonCanonicalPageUrls
-} = await buildContentSitemapMetadata({ siteOrigin })
+const { lastmodMap: contentLastmodMap, nonCanonicalPageUrls } = await buildContentSitemapMetadata({ siteOrigin })
 
 // Keep only redirects that must work in Astro's local preview. The larger set
 // of legacy technology URLs is emitted as real HTTP 301 rules for production
@@ -69,7 +66,8 @@ export default defineConfig({
       i18n: { defaultLocale, locales: { en: 'en', es: 'es' } },
       // Draft filtering happens at route level (getStaticPaths / getCachedPosts / getAllProjects)
       // so draft pages never generate URLs and are never included in the sitemap.
-      filter: page => !page.endsWith('/offline/') &&
+      filter: page =>
+        !page.endsWith('/offline/') &&
         !page.endsWith('/404/') &&
         !page.endsWith('/work-with-me/sent/') &&
         !nonCanonicalPageUrls.has(page) &&
@@ -123,7 +121,13 @@ export default defineConfig({
     })
   },
   // https://docs.astro.build/en/guides/prefetch/
-  prefetch: true,
+  // Every internal link prefetches on hover or focus; the header's primary navigation opts
+  // into `load` (SiteHeader.astro) so its pages are warm before the first click, touch
+  // screens included. Set explicitly so it never depends on which script calls init first.
+  prefetch: {
+    defaultStrategy: 'hover',
+    prefetchAll: true
+  },
   site: siteOrigin,
   vite: {
     build: {
@@ -153,10 +157,7 @@ export default defineConfig({
             // chunk exceeds the bundle budget on this site.
             if (id.includes('/libphonenumber-js/')) return 'phone-formatting'
 
-            if (
-              (id.includes('astro/dist/runtime') || id.includes('@astrojs/')) &&
-              !id.includes('client-router')
-            ) {
+            if ((id.includes('astro/dist/runtime') || id.includes('@astrojs/')) && !id.includes('client-router')) {
               return 'astro-runtime'
             }
 

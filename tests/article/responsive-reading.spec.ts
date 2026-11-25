@@ -4,7 +4,8 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 import { waitForReadingRuntime } from '../helpers/rendering'
 
 const LONG_ARTICLE = '/blog/run-repo-on-mac-with-silo-dxmt/'
-const LONG_TITLE_ARTICLE = '/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/'
+const LONG_TITLE_ARTICLE =
+  '/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/'
 
 const openContents = async (page: Page) => {
   const opener = page.locator('[data-project-mobile-toc] [data-toc-summary], [data-post-mobile-toc] [data-toc-summary]')
@@ -17,10 +18,20 @@ const openContents = async (page: Page) => {
 // Following a link closes the mobile chapter menu, so read the marker from every copy
 // of the contents, shown or not; each one marks the same destination.
 const expectContentsMark = async (page: Page, fragment: string) => {
-  await expect.poll(() => page.locator('nav[aria-label="Table of contents"]').evaluateAll((navigations, id) => (
-    navigations.length > 0 &&
-    navigations.every(navigation => navigation.querySelector(`a[href="#${id}"]`)?.getAttribute('aria-current') === 'location')
-  ), fragment)).toBe(true)
+  await expect
+    .poll(() =>
+      page
+        .locator('nav[aria-label="Table of contents"]')
+        .evaluateAll(
+          (navigations, id) =>
+            navigations.length > 0 &&
+            navigations.every(
+              navigation => navigation.querySelector(`a[href="#${id}"]`)?.getAttribute('aria-current') === 'location'
+            ),
+          fragment
+        )
+    )
+    .toBe(true)
 }
 
 const revealContentsLink = async (page: Page, navigation: Locator, fragment: string) => {
@@ -32,7 +43,7 @@ const revealContentsLink = async (page: Page, navigation: Locator, fragment: str
     // navigation can update the automatically revealed chapter.
     await chapter.locator('summary').focus()
     await settleLayout(page)
-    if (await chapter.getAttribute('open') === null) await page.keyboard.press('Enter')
+    if ((await chapter.getAttribute('open')) === null) await page.keyboard.press('Enter')
   }
 
   await expect(link).toBeVisible()
@@ -63,7 +74,7 @@ const openWithEnlargedText = async (page: Page, route: string, fontSize = '200%'
     }
   }, fontSize)
   await page.goto(route)
-  await expect(page.locator('html')).toHaveCSS('font-size', `${16 * parseFloat(fontSize) / 100}px`)
+  await expect(page.locator('html')).toHaveCSS('font-size', `${(16 * Number.parseFloat(fontSize)) / 100}px`)
 }
 
 const settleLayout = async (page: Page) => {
@@ -105,28 +116,34 @@ const settleLayout = async (page: Page) => {
 const navigateWithClientRouter = async (page: Page, link: Locator, pathname: string) => {
   // Astro updates the URL before destination scripts and page-load handlers finish.
   await Promise.all([
-    page.evaluate(destination => new Promise<void>(resolve => {
-      const onPageLoad = () => {
-        if (location.pathname !== destination) return
+    page.evaluate(
+      destination =>
+        new Promise<void>(resolve => {
+          const onPageLoad = () => {
+            if (location.pathname !== destination) return
 
-        document.removeEventListener('astro:page-load', onPageLoad)
-        resolve()
-      }
+            document.removeEventListener('astro:page-load', onPageLoad)
+            resolve()
+          }
 
-      document.addEventListener('astro:page-load', onPageLoad)
-    }), pathname),
+          document.addEventListener('astro:page-load', onPageLoad)
+        }),
+      pathname
+    ),
     link.click()
   ])
 }
 
 const expectWithinScreen = async (locator: Locator) => {
-  const outside = await locator.evaluateAll(elements => elements.flatMap(element => {
-    const bounds = element.getBoundingClientRect()
+  const outside = await locator.evaluateAll(elements =>
+    elements.flatMap(element => {
+      const bounds = element.getBoundingClientRect()
 
-    return bounds.width > 0 && (bounds.left < -1 || bounds.right > innerWidth + 1) ?
-      [{ text: element.textContent.trim(), left: bounds.left, right: bounds.right }] :
-      []
-  }))
+      return bounds.width > 0 && (bounds.left < -1 || bounds.right > innerWidth + 1)
+        ? [{ text: element.textContent.trim(), left: bounds.left, right: bounds.right }]
+        : []
+    })
+  )
 
   expect(outside).toEqual([])
 }
@@ -135,70 +152,18 @@ for (const theme of ['light', 'dark'] as const) {
   test.describe(`Responsive reading in ${theme}`, () => {
     test.use({ colorScheme: theme, reducedMotion: 'reduce' })
 
-    test('the phone homepage hero reflows enlarged copy and project links', async ({ page }) => {
+    test('the phone homepage stage reflows enlarged copy and actions', async ({ page }) => {
       await openWithEnlargedText(page, '/')
 
       for (const width of [320, 375]) {
         await page.setViewportSize({ width, height: 900 })
         await settleLayout(page)
-        await expectWithinScreen(page.locator('[data-home-hero] h1, [data-home-hero] p, [data-home-hero] a, [data-home-hero] img:not([data-hero-workspace-crop] img), [data-hero-workspace-crop]'))
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(/I build products\.\s*And the tools\s*behind them\./u)
+        await expectWithinScreen(page.locator('[data-home-hero] p, [data-home-hero] a, [data-home-hero] img'))
+        await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Santiago Molina')
         const action = page.getByRole('link', { name: 'See selected work', exact: true })
 
         await action.focus()
         await expect(action).toBeInViewport({ ratio: 1 })
-      }
-    })
-
-    test('the product evidence stays separate from readable hero copy', async ({ page }) => {
-      await page.goto('/')
-
-      for (const width of [768, 1024, 1440]) {
-        await page.setViewportSize({ width, height: 900 })
-        await settleLayout(page)
-
-        const separate = await page.locator('[data-home-hero-heading]').evaluate(heading => {
-          const scene = document.querySelector('[data-home-product-scene]')?.getBoundingClientRect()
-          const range = document.createRange()
-
-          if (!scene) return false
-          return [...heading.children].every(line => {
-            range.selectNodeContents(line)
-            const text = range.getBoundingClientRect()
-
-            return text.right <= scene.left || text.bottom <= scene.top
-          })
-        })
-
-        expect(separate).toBe(true)
-      }
-    })
-
-    test('enlarged hero copy keeps whole words above its product evidence', async ({ page }) => {
-      await openWithEnlargedText(page, '/')
-
-      for (const width of [768, 1024, 1440]) {
-        await page.setViewportSize({ width, height: 900 })
-        await settleLayout(page)
-
-        const readable = await page.locator('[data-home-hero-heading]').evaluate(heading => {
-          const title = heading.getBoundingClientRect()
-          const scene = document.querySelector('[data-home-product-scene]')?.getBoundingClientRect()
-          const firstLine = heading.querySelector('span')?.firstChild
-
-          if (!scene || !firstLine?.textContent) return false
-          const start = firstLine.textContent.indexOf('products.')
-
-          if (start < 0) return false
-          const range = document.createRange()
-
-          range.setStart(firstLine, start)
-          range.setEnd(firstLine, start + 'products.'.length)
-          return range.getClientRects().length === 1 && title.bottom <= scene.top
-        })
-
-        expect(readable).toBe(true)
-        await expectWithinScreen(page.locator('[data-home-hero] h1, [data-home-hero] a, [data-home-hero] img:not([data-hero-workspace-crop] img), [data-hero-workspace-crop]'))
       }
     })
 
@@ -216,14 +181,19 @@ for (const theme of ['light', 'dark'] as const) {
           const link = navigation.locator(`a[href="#${fragment}"]`)
 
           await expect(link).toHaveAttribute('aria-current', 'location')
-          await expect.poll(() => page.locator(`#${fragment}`).evaluate(heading => {
-            // Native scrolling lands a heading at the root scroll padding plus its own
-            // scroll margin, which clears the section controls and chapter companion.
-            const landing = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
-              parseFloat(getComputedStyle(heading).scrollMarginTop)
+          await expect
+            .poll(() =>
+              page.locator(`#${fragment}`).evaluate(heading => {
+                // Native scrolling lands a heading at the root scroll padding plus its own
+                // scroll margin, which clears the section controls and chapter companion.
+                const landing =
+                  Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+                  Number.parseFloat(getComputedStyle(heading).scrollMarginTop)
 
-            return Math.abs(heading.getBoundingClientRect().top - landing)
-          })).toBeLessThanOrEqual(1)
+                return Math.abs(heading.getBoundingClientRect().top - landing)
+              })
+            )
+            .toBeLessThanOrEqual(1)
           await expect(navigation.locator('[aria-current="location"]')).toHaveCount(1)
         }
       })
@@ -242,7 +212,11 @@ for (const theme of ['light', 'dark'] as const) {
         await destination.focus()
         await page.keyboard.press('Enter')
         await expect(destination).toHaveAttribute('aria-current', 'location')
-        await expect.poll(() => destination.evaluate(link => parseFloat(getComputedStyle(link, '::before').borderInlineStartWidth))).toBeGreaterThanOrEqual(2)
+        await expect
+          .poll(() =>
+            destination.evaluate(link => Number.parseFloat(getComputedStyle(link, '::before').borderInlineStartWidth))
+          )
+          .toBeGreaterThanOrEqual(2)
 
         const marker = await destination.evaluate(link => {
           const style = getComputedStyle(link, '::before')
@@ -259,24 +233,46 @@ for (const theme of ['light', 'dark'] as const) {
     test('the reading marker honors native percentage padding and heading margins', async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 })
       await page.goto(LONG_ARTICLE)
-      await page.addStyleTag({ content: 'html { scroll-padding-top: 25%; } #troubleshooting-notes { scroll-margin-top: 12px; }' })
+      await page.addStyleTag({
+        content: 'html { scroll-padding-top: 25%; } #troubleshooting-notes { scroll-margin-top: 12px; }'
+      })
       await settleLayout(page)
       await page.locator('#troubleshooting-notes').evaluate(heading => {
         heading.scrollIntoView({ block: 'start' })
       })
-      await expect(page.getByRole('navigation', { name: 'Table of contents', exact: true }).locator('a[href="#troubleshooting-notes"]')).toHaveAttribute('aria-current', 'location')
-      await expect.poll(() => page.locator('#troubleshooting-notes').evaluate(heading => Math.abs(heading.getBoundingClientRect().top - 237))).toBeLessThanOrEqual(1)
+      await expect(
+        page
+          .getByRole('navigation', { name: 'Table of contents', exact: true })
+          .locator('a[href="#troubleshooting-notes"]')
+      ).toHaveAttribute('aria-current', 'location')
+      await expect
+        .poll(() =>
+          page
+            .locator('#troubleshooting-notes')
+            .evaluate(heading => Math.abs(heading.getBoundingClientRect().top - 237))
+        )
+        .toBeLessThanOrEqual(1)
     })
 
     for (const width of [390, 1440]) {
       for (const fontSize of ['125%', '150%', '200%']) {
-        test(`the reading marker rebinds after client navigation at ${width}px with ${fontSize} text`, async ({ page }) => {
+        test(`the reading marker rebinds after client navigation at ${width}px with ${fontSize} text`, async ({
+          page
+        }) => {
           await page.setViewportSize({ width, height: 900 })
           await page.goto(LONG_ARTICLE)
           const initialDocument = await page.evaluateHandle(() => document)
-          await navigateWithClientRouter(page, page.getByRole('link', { name: 'santi020k — Santiago Molina home' }), '/')
+          await navigateWithClientRouter(
+            page,
+            page.getByRole('link', { name: 'santi020k — Santiago Molina home' }),
+            '/'
+          )
           await expect(page).toHaveURL(/\/$/u)
-          await navigateWithClientRouter(page, page.locator('[data-home-hero] a[href="/portfolio/lumen-ui/"]'), '/portfolio/lumen-ui/')
+          await navigateWithClientRouter(
+            page,
+            page.locator('[data-home-showcase="projects"] a[href="/portfolio/lumen-ui/"]'),
+            '/portfolio/lumen-ui/'
+          )
           await expect(page).toHaveURL(/\/portfolio\/lumen-ui\/$/u)
           // Document identity proves a client swap without timestamp precision differences.
           expect(await initialDocument.evaluate(node => node === document)).toBe(true)
@@ -285,50 +281,75 @@ for (const theme of ['light', 'dark'] as const) {
             document.documentElement.style.fontSize = size
           }, fontSize)
           await settleLayout(page)
-          await expect(page.locator('[data-reading-layout]')).toHaveCSS('font-size', `${16 * parseFloat(fontSize) / 100}px`)
+          await expect(page.locator('[data-reading-layout]')).toHaveCSS(
+            'font-size',
+            `${(16 * Number.parseFloat(fontSize)) / 100}px`
+          )
           // Header padding must resize with the text before a fragment target is measured.
-          expect(await page.locator('.site-header').evaluate(header => parseFloat(getComputedStyle(header).paddingTop)))
-            .toBe(24 * parseFloat(fontSize) / 100)
+          expect(
+            await page
+              .locator('.site-header')
+              .evaluate(header => Number.parseFloat(getComputedStyle(header).paddingTop))
+          ).toBe((12 * Number.parseFloat(fontSize)) / 100)
           const navigation = await openContents(page)
           const link = navigation.locator('a[href="#technical-highlights"]')
-          const initialTargetTop = await page.locator('#technical-highlights').evaluate(heading => heading.getBoundingClientRect().top + scrollY)
+          const initialTargetTop = await page
+            .locator('#technical-highlights')
+            .evaluate(heading => heading.getBoundingClientRect().top + scrollY)
 
           await link.focus()
           await page.keyboard.press('Enter')
-          await expect.poll(() => page.locator('#technical-highlights').evaluate(heading => {
-            const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+          await expect
+            .poll(() =>
+              page.locator('#technical-highlights').evaluate(heading => {
+                const padding = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
 
-            return Math.abs(heading.getBoundingClientRect().top - padding)
-          })).toBeLessThanOrEqual(1)
-          await expect.poll(() => page.locator('#technical-highlights').evaluate(heading => heading.getBoundingClientRect().top + scrollY)).toBeCloseTo(initialTargetTop, 0)
+                return Math.abs(heading.getBoundingClientRect().top - padding)
+              })
+            )
+            .toBeLessThanOrEqual(1)
+          await expect
+            .poll(() =>
+              page.locator('#technical-highlights').evaluate(heading => heading.getBoundingClientRect().top + scrollY)
+            )
+            .toBeCloseTo(initialTargetTop, 0)
           await expect(link).toHaveAttribute('aria-current', 'location')
           await expect(navigation.locator('[aria-current="location"]')).toHaveCount(1)
         })
       }
     }
 
-    test('narrow enlarged table-of-contents links retain their complete text and native navigation', async ({ page }) => {
+    test('narrow enlarged table-of-contents links retain their complete text and native navigation', async ({
+      page
+    }) => {
       await page.setViewportSize({ width: 320, height: 1000 })
       await openWithEnlargedText(page, '/blog/why-developer-experience-work-should-be-measured-like-product-work/')
       await settleLayout(page)
       const navigation = await openContents(page)
-      const clipped = await navigation.getByRole('link').evaluateAll(links => links.flatMap(link => {
-        const box = link.getBoundingClientRect()
-        const range = document.createRange()
+      const clipped = await navigation.getByRole('link').evaluateAll(links =>
+        links.flatMap(link => {
+          const box = link.getBoundingClientRect()
+          const range = document.createRange()
 
-        range.selectNodeContents(link)
-        return [...range.getClientRects()].some(rect => rect.left < box.left - 1 || rect.right > box.right + 1) ?
-          [link.textContent] :
-          []
-      }))
+          range.selectNodeContents(link)
+          return [...range.getClientRects()].some(rect => rect.left < box.left - 1 || rect.right > box.right + 1)
+            ? [link.textContent]
+            : []
+        })
+      )
 
       expect(clipped).toEqual([])
-      const destination = navigation.getByRole('link', { name: 'Measurement does not require a big system', exact: true })
+      const destination = navigation.getByRole('link', {
+        name: 'Measurement does not require a big system',
+        exact: true
+      })
 
       await destination.focus()
       await page.keyboard.press('Enter')
       await expectContentsMark(page, 'measurement-does-not-require-a-big-system')
-      await expect(page.getByRole('heading', { name: 'Measurement does not require a big system', exact: true })).toBeInViewport()
+      await expect(
+        page.getByRole('heading', { name: 'Measurement does not require a big system', exact: true })
+      ).toBeInViewport()
     })
 
     test('history previews and long actions fit narrow screens and enlarged text', async ({ page }) => {
@@ -351,14 +372,21 @@ for (const theme of ['light', 'dark'] as const) {
 
             await Promise.all(images.map(image => image.decode()))
 
-            const captionsFit = [...element.querySelectorAll('figcaption')].every(caption => caption.scrollWidth <= caption.clientWidth + 1)
+            const captionsFit = [...element.querySelectorAll('figcaption')].every(
+              caption => caption.scrollWidth <= caption.clientWidth + 1
+            )
 
-            const imagesFit = images.length === 3 && images.every(image => {
-              const bounds = image.getBoundingClientRect()
+            const imagesFit =
+              images.length === 3 &&
+              images.every(image => {
+                const bounds = image.getBoundingClientRect()
 
-              return bounds.left >= exhibit.left - 1 && bounds.right <= exhibit.right + 1 &&
-                Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.01
-            })
+                return (
+                  bounds.left >= exhibit.left - 1 &&
+                  bounds.right <= exhibit.right + 1 &&
+                  Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.01
+                )
+              })
 
             return element.scrollWidth <= element.clientWidth + 1 && captionsFit && imagesFit
           })
@@ -387,8 +415,11 @@ for (const theme of ['light', 'dark'] as const) {
           const imageIsIntact = await cover.evaluate(image => {
             if (!(image instanceof HTMLImageElement)) return false
             const bounds = image.getBoundingClientRect()
-            return image.complete && image.naturalWidth > 0 &&
+            return (
+              image.complete &&
+              image.naturalWidth > 0 &&
               Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.01
+            )
           })
           expect(imageIsIntact).toBe(true)
 
@@ -412,10 +443,12 @@ for (const theme of ['light', 'dark'] as const) {
           const rail = prose.closest('article')?.querySelector('[data-reading-rail]')?.getBoundingClientRect()
           const opener = prose.closest('article')?.querySelector('[data-post-mobile-toc]')?.getBoundingClientRect()
 
-          return article !== undefined && rail !== undefined &&
-            bounds.width >= article.width * 0.8 && (opener ?
-            opener.height > 0 && opener.bottom <= bounds.top && rail.width === 0 :
-            rail.top >= bounds.bottom)
+          return (
+            article !== undefined &&
+            rail !== undefined &&
+            bounds.width >= article.width * 0.8 &&
+            (opener ? opener.height > 0 && opener.bottom <= bounds.top && rail.width === 0 : rail.top >= bounds.bottom)
+          )
         })
 
         expect(comfortable).toBe(true)
@@ -428,13 +461,15 @@ for (const theme of ['light', 'dark'] as const) {
           await page.setViewportSize({ width, height: 900 })
           await settleLayout(page)
 
-          const lines = await page.locator('[data-editorial-meta-group] dt').evaluateAll(labels => labels.map(label => {
-            const range = document.createRange()
+          const lines = await page.locator('[data-editorial-meta-group] dt').evaluateAll(labels =>
+            labels.map(label => {
+              const range = document.createRange()
 
-            range.selectNodeContents(label)
+              range.selectNodeContents(label)
 
-            return range.getClientRects().length
-          }))
+              return range.getClientRects().length
+            })
+          )
 
           expect(lines.length).toBeGreaterThan(0)
           expect(lines.every(count => count === 1)).toBe(true)
@@ -443,24 +478,30 @@ for (const theme of ['light', 'dark'] as const) {
 
       for (const width of [375, 1440]) {
         for (const enlarged of [false, true]) {
-          const openPage = enlarged ?
-            openWithEnlargedText :
-            async (page: Page, route: string) => {
-              await page.goto(route)
-            }
+          const openPage = enlarged
+            ? openWithEnlargedText
+            : async (page: Page, route: string) => {
+                await page.goto(route)
+              }
 
-          test(`${enlarged ? 'Enlarged' : 'Default'} ${label} fragment navigation clears the header and marks the destination at ${width}px`, async ({ page }) => {
+          test(`${enlarged ? 'Enlarged' : 'Default'} ${label} fragment navigation clears the header and marks the destination at ${width}px`, async ({
+            page
+          }) => {
             await page.setViewportSize({ width, height: 900 })
             await openPage(page, `${route}#${fragment}`)
             await settleLayout(page)
 
             const expectHeadingClear = async () => {
-              await expect.poll(() => page.locator(`#${fragment}`).evaluate(element => {
-                const heading = element.getBoundingClientRect()
-                const header = document.querySelector('[data-header-shell]')?.getBoundingClientRect()
+              await expect
+                .poll(() =>
+                  page.locator(`#${fragment}`).evaluate(element => {
+                    const heading = element.getBoundingClientRect()
+                    const header = document.querySelector('[data-header-shell]')?.getBoundingClientRect()
 
-                return header !== undefined && heading.top >= header.bottom && heading.bottom <= innerHeight
-              })).toBe(true)
+                    return header !== undefined && heading.top >= header.bottom && heading.bottom <= innerHeight
+                  })
+                )
+                .toBe(true)
             }
 
             await expectHeadingClear()
@@ -500,11 +541,16 @@ for (const theme of ['light', 'dark'] as const) {
         const bounds = element.getBoundingClientRect()
         const container = element.closest('aside')?.getBoundingClientRect()
         const style = getComputedStyle(element)
-        const outset = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+        const outset = Number.parseFloat(style.outlineWidth) + Number.parseFloat(style.outlineOffset)
 
-        return container !== undefined && style.outlineStyle === 'solid' &&
-          bounds.left - outset >= container.left && bounds.right + outset <= container.right &&
-          bounds.top - outset >= container.top && bounds.bottom + outset <= container.bottom
+        return (
+          container !== undefined &&
+          style.outlineStyle === 'solid' &&
+          bounds.left - outset >= container.left &&
+          bounds.right + outset <= container.right &&
+          bounds.top - outset >= container.top &&
+          bounds.bottom + outset <= container.bottom
+        )
       })
 
       expect(outlineVisible).toBe(true)
@@ -532,7 +578,9 @@ for (const theme of ['light', 'dark'] as const) {
         await rail.hover()
         for (let step = 0; step < 5; step += 1) await page.mouse.wheel(0, 500)
         await expect.poll(() => rail.evaluate(element => element.scrollTop)).toBeGreaterThan(0)
-        await expect(rail.getByRole('region', { name: 'Focus', exact: true }).locator('dd').last()).toBeInViewport({ ratio: 1 })
+        await expect(rail.getByRole('region', { name: 'Focus', exact: true }).locator('dd').last()).toBeInViewport({
+          ratio: 1
+        })
         await expectWithinScreen(rail)
       })
     })
@@ -559,8 +607,10 @@ for (const theme of ['light', 'dark'] as const) {
             const link = element.getBoundingClientRect()
             const top = document.querySelector('#back-to-top')?.getBoundingClientRect()
 
-            return top !== undefined && (link.right <= top.left || link.left >= top.right ||
-              link.bottom <= top.top || link.top >= top.bottom)
+            return (
+              top !== undefined &&
+              (link.right <= top.left || link.left >= top.right || link.bottom <= top.top || link.top >= top.bottom)
+            )
           })
 
           expect(clear, `${width}px at ${textSize}% text`).toBe(true)
@@ -572,7 +622,11 @@ for (const theme of ['light', 'dark'] as const) {
       await page.setViewportSize({ width: 375, height: 900 })
       await openWithEnlargedText(page, '/technologies/')
       await settleLayout(page)
-      await expectWithinScreen(page.locator('[data-technology-group], [data-technology-item], [data-technology-label], [data-technology-project-count]'))
+      await expectWithinScreen(
+        page.locator(
+          '[data-technology-group], [data-technology-item], [data-technology-label], [data-technology-project-count]'
+        )
+      )
       await page.getByLabel('Find a technology').fill('Developer Experience')
 
       const result = page.locator('[data-technology-item]:not([hidden]) a')

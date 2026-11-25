@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets'
+import DefaultPortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import '@/styles/components/mono-contact.css'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { siteConfig } from '@/site.config'
+
+interface Props {
+  /** A page that already shows the default portrait can close on another photograph. */
+  portrait?: ImageMetadata | undefined
+  portraitAlt?: string | undefined
+}
+
+const { portrait = DefaultPortrait, portraitAlt } = Astro.props
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+const title = t('home.mono.contact.title')
+// The closing period takes the brand purple, as it does after the name in the stage.
+const titleWords = title.endsWith('.') ? title.slice(0, -1) : title
+---
+
+<section data-mono-contact aria-labelledby="home-contact-heading" data-home-contact>
+  <div aria-hidden="true" data-mono-contact-glow><span /><span /><span /></div>
+  <div class="mono-shell" data-mono-contact-inner>
+    <p class="mono-kicker" data-mono-contact-kicker><span class="mono-label">{t('home.mono.contact.label')}</span></p>
+    <h2 id="home-contact-heading" data-mono-contact-title>{titleWords}{titleWords !== title && <span data-mono-contact-period>.</span>}</h2>
+
+    <div data-mono-contact-grid>
+      <figure data-mono-contact-portrait>
+        <div class="mono-frame" data-mono-mask>
+          <Image
+            alt={portraitAlt ?? t('about.hero.portraitAlt')}
+            src={portrait}
+            widths={[360, 540, 720, 1024]}
+            sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 38vw, 72vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+          />
+          <p class="mono-chip" aria-hidden="true"><span>Santiago Molina</span><span>santi020k</span></p>
+        </div>
+      </figure>
+
+      <div data-mono-contact-card data-mono-slide>
+        <p data-mono-contact-description>{t('home.mono.contact.description')}</p>
+        <div data-mono-contact-actions>
+          <a class="mono-pill" data-tone="paper" href={localizePath(`${siteConfig.contact.workWithMe}#start`, pageLocale)}><RollText>{t('home.mono.contact.start')}</RollText></a>
+          <a data-mono-contact-link href={siteConfig.contact.calendar} rel="noopener noreferrer" target="_blank">
+            <RollText>{t('page.bookACall')}</RollText>
+            <ArrowExchange direction="up-right" />
+          </a>
+          <a data-mono-contact-link href={`mailto:${siteConfig.contact.email}`}>
+            <RollText>{siteConfig.contact.email}</RollText>
+            <ArrowExchange direction="up-right" />
+          </a>
+        </div>
+      </div>
+
+      <p data-mono-contact-banner>{t('home.mono.contact.banner')}</p>
+    </div>
+  </div>
+</section>

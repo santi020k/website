@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
-const routes = ['/about/', '/work/', '/projects/', '/blog/']
+// /work/ opens on the full-bleed Monochrome stage instead (tests/pages/work-gallery.spec.ts).
+const routes = ['/about/', '/projects/', '/blog/']
 const viewports = [
   { width: 320, fontSize: 16 },
   { width: 375, fontSize: 16 },
@@ -25,9 +26,11 @@ for (const route of routes) {
           document.documentElement.style.fontSize = `${size}px`
           await document.fonts.ready
           await new Promise<void>(resolve => {
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-              resolve()
-            }))
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                resolve()
+              })
+            )
           })
         }, fontSize)
 
@@ -60,12 +63,15 @@ for (const route of routes) {
         return geometry
       }
 
-      test(`${route} joins its hero at ${width}px with ${fontSize}px text in ${theme}`, async ({ page }) => {
+      test(`${route} opens its frame below the studio bar at ${width}px with ${fontSize}px text in ${theme}`, async ({
+        page
+      }) => {
         const geometry = await prepareFrame(page)
 
+        // v6 runs the bar across the full measure; frames start directly beneath it.
         expect(Math.abs(geometry.header.bottom - geometry.frame.top)).toBeLessThanOrEqual(1)
-        expect(geometry.frame.left).toBe(geometry.header.left)
-        expect(geometry.frame.right).toBe(geometry.header.right)
+        expect(geometry.frame.left).toBeGreaterThanOrEqual(geometry.header.left)
+        expect(geometry.frame.right).toBeLessThanOrEqual(geometry.header.right)
         expect(geometry.overflows).toBe(false)
 
         for (const control of geometry.controls) {

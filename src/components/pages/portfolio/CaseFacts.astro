@@ -1,0 +1,147 @@
+---
+/**
+ * The case study's overview, after the reference studio's project body: the focus areas as a
+ * large numbered list on the left, and on the right the labelled facts as ruled rows (Client,
+ * Role, Timeline, Status, Stack, Links), each label in parentheses and its value at the far
+ * end, all from the project's frontmatter. Styles live in styles/pages/case-study.css.
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import { getLocale, localeLanguage, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getFormattedDate } from '@/utils/date'
+import { getTechnologyPath } from '@/utils/links'
+import { getProjectPrimaryDestination } from '@/utils/project-destinations'
+import { getProjectStatusLabel, getProjectTypeLabel } from '@/utils/project-meta'
+import { sortTechnologiesByInterest } from '@/utils/technologies'
+
+interface Props {
+  /** The entry localized for the page. */
+  project: CollectionEntry<'project'>
+  hasProductPreviews?: boolean
+}
+
+const { hasProductPreviews = false, project } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const language = localeLanguage(locale)
+const t = collectionTranslator(locale)
+const tp = pageTranslator(locale)
+const { contentLocale, endingDate, focusAreas, githubUrl, liveDemoUrl, previews, startingDate, technologies, typesId } =
+  project.data
+const isClientWork = typesId === 'professional' || typesId === undefined
+const destination = getProjectPrimaryDestination(project.data)
+const status = localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate))
+// Month and year in the page language; the span in whole years and months.
+const monthOptions: Intl.DateTimeFormatOptions = { day: undefined, month: 'short', year: 'numeric' }
+const toTime = (date: Date) => ({
+  datetime: date.toISOString().slice(0, 7),
+  label: getFormattedDate(date, monthOptions, language)
+})
+const start = toTime(startingDate)
+const end = endingDate ? toTime(endingDate) : undefined
+const spanEnd = endingDate ?? new Date()
+const totalMonths = Math.max(
+  1,
+  (spanEnd.getUTCFullYear() - startingDate.getUTCFullYear()) * 12 +
+    spanEnd.getUTCMonth() -
+    startingDate.getUTCMonth() +
+    (spanEnd.getUTCDate() >= startingDate.getUTCDate() ? 1 : 0)
+)
+const years = Math.floor(totalMonths / 12)
+const months = totalMonths % 12
+const unit = (value: number, kind: 'month' | 'year') =>
+  new Intl.NumberFormat(language, { style: 'unit', unit: kind, unitDisplay: 'long' }).format(value)
+const duration = [years > 0 ? unit(years, 'year') : '', months > 0 ? unit(months, 'month') : '']
+  .filter(Boolean)
+  .join(' ')
+const coreTechnologies = technologies.slice(0, 6)
+const extraTechnologies = sortTechnologiesByInterest(technologies.slice(6))
+---
+
+<section aria-label={t('collection.projectDetails')} data-case-facts>
+  {focusAreas.length > 0 && (
+    <div data-case-fact="focus">
+      <p class="mono-kicker"><span class="mono-label">{t('collection.focus')}</span><sup
+class="mono-count"
+aria-hidden="true"
+                                                                                    >({focusAreas.length})</sup></p>
+      <ol data-case-focus data-motion-stagger lang={contentLocale}>
+        {focusAreas.map(({ description, label }, index) => (
+          <li>
+            <span aria-hidden="true" data-case-focus-index>({String(index + 1).padStart(2, '0')})</span>
+            <span data-case-focus-label>{label}</span>
+            <span data-case-focus-description>{description}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+  <div data-case-facts-column>
+  <p class="mono-kicker" aria-hidden="true"><span class="mono-label">{t('collection.projectDetails')}</span></p>
+  <dl data-case-facts-grid>
+    <div data-case-fact="client">
+      <dt class="mono-kicker"><span class="mono-label">{isClientWork ? tp('page.client') : tp('v6.portfolio.type')}</span></dt>
+      <dd lang={isClientWork ? contentLocale : undefined}>{isClientWork ? project.data.liveDemoName ?? project.data.title : localizeCollectionSource(locale, getProjectTypeLabel(typesId))}</dd>
+    </div>
+    <div data-case-fact="role">
+      <dt class="mono-kicker"><span class="mono-label">{t('collection.role')}</span></dt>
+      <dd>{project.data.role ? localizeCollectionSource(locale, project.data.role) : t('collection.handsOnBuilder')}</dd>
+    </div>
+    <div data-case-fact="timeline">
+      <dt class="mono-kicker"><span class="mono-label">{t('collection.timeline')}</span></dt>
+      <dd>
+        <span data-case-fact-value><time datetime={start.datetime}>{start.label}</time> – {end ? <time datetime={end.datetime}>{end.label}</time> : t('collection.present')}</span>
+        <span data-case-fact-note>{duration}</span>
+      </dd>
+    </div>
+    <div data-case-fact="status">
+      <dt class="mono-kicker"><span class="mono-label">{tp('v6.portfolio.status')}</span></dt>
+      <dd><span data-case-status={endingDate ? 'done' : 'live'}>{status}</span></dd>
+    </div>
+    <div data-case-fact="stack" id="technologies">
+      <dt class="mono-kicker"><span class="mono-label">{t('collection.stack')}</span><sup
+class="mono-count"
+aria-hidden="true"
+                                                                                     >({technologies.length})</sup></dt>
+      <dd>
+        <ul aria-label={t('collection.coreTechnologies')} data-case-stack>
+          {coreTechnologies.map(technology => (
+            <li><a data-case-stack-link href={localizePath(getTechnologyPath(technology), locale)}>{technology}</a></li>
+          ))}
+        </ul>
+        {extraTechnologies.length > 0 && (
+          <details data-case-stack-more>
+            <summary><span>{t('collection.moreTechnologies')} ({extraTechnologies.length})</span><ArrowExchange direction="down" /></summary>
+            <ul aria-label={t('collection.moreTechnologies')} data-case-stack>
+              {extraTechnologies.map(technology => (
+                <li><a data-case-stack-link href={localizePath(getTechnologyPath(technology), locale)}>{technology}</a></li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </dd>
+    </div>
+    {(destination !== undefined || githubUrl !== undefined || hasProductPreviews) && (
+      <div data-case-fact="links">
+        <dt class="mono-kicker"><span class="mono-label">{tp('v6.portfolio.links')}</span></dt>
+        <dd>
+          <ul data-case-links>
+            {destination && (
+              <li><a class="mono-text-link" href={destination.href} rel="noopener noreferrer" target="_blank"><RollText>{localizeCollectionSource(locale, destination.action)}</RollText> <ArrowExchange direction="up-right" /></a></li>
+            )}
+            {liveDemoUrl && githubUrl && (
+              <li><a class="mono-text-link" href={githubUrl} rel="noopener noreferrer" target="_blank"><RollText>{t('collection.openRepository')}</RollText> <ArrowExchange direction="up-right" /></a></li>
+            )}
+            {hasProductPreviews && (
+              <li><a class="mono-text-link" href="#inside-the-product"><RollText>{localizeCollectionSource(locale, previews?.linkLabel ?? 'View product previews')}</RollText> <ArrowExchange direction="down" /></a></li>
+            )}
+          </ul>
+        </dd>
+      </div>
+    )}
+  </dl>
+  </div>
+</section>

@@ -30,6 +30,17 @@ test.describe('Pointer text-link feedback', () => {
         const link = page.locator(selector).first()
         const label = link.locator('[data-text-link-label]')
         await link.scrollIntoViewIfNeeded()
+        // Scroll-scrubbed motion (the footer's rise) catches up on the next frame; measure after it.
+        await page.evaluate(
+          () =>
+            new Promise<void>(resolve => {
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  resolve()
+                })
+              })
+            })
+        )
         await page.mouse.move(0, 0)
         await expect(label).toHaveCSS('background-size', '0% 1px')
         const before = await link.boundingBox()
@@ -42,7 +53,9 @@ test.describe('Pointer text-link feedback', () => {
         await expect(label).toHaveCSS('background-size', '100% 1px')
         await expect(link).toHaveCSS('text-decoration-line', 'none')
         expect(await link.boundingBox()).toEqual(before)
-        expect(await link.locator('svg').evaluateAll(elements => elements.map(element => element.outerHTML))).toEqual(icons)
+        expect(await link.locator('svg').evaluateAll(elements => elements.map(element => element.outerHTML))).toEqual(
+          icons
+        )
 
         await page.mouse.move(0, 0)
         await expect(label).toHaveCSS('background-size', '0% 1px')
@@ -50,7 +63,10 @@ test.describe('Pointer text-link feedback', () => {
       }
 
       // The current page remains identifiable even while another link is hovered.
-      await expect(page.locator('.maker-footer-navigation [aria-current="page"]')).toHaveCSS('text-decoration-line', 'underline')
+      await expect(page.locator('.maker-footer-navigation [aria-current="page"]')).toHaveCSS(
+        'text-decoration-line',
+        'underline'
+      )
     })
   }
 })

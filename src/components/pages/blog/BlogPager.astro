@@ -1,0 +1,54 @@
+---
+/**
+ * Archive pagination in the studio language: page numbers set as a quiet index on the left,
+ * a round previous arrow and the black "Next page" pill on the right. Same URLs, rel links,
+ * labels, and current-page marking as molecules/Pagination. Styles: styles/pages/blog-indexes.css.
+ */
+import type { Page } from 'astro'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getArchivePageUrl, getPaginationItems, PAGINATION_GAP } from '@/utils/pagination'
+
+interface Props {
+  baseUrl?: string
+  page: Page<unknown>
+}
+
+const { baseUrl = '/blog/', page } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const p = pageTranslator(locale)
+const { currentPage, lastPage } = page
+const items = getPaginationItems(currentPage, lastPage)
+const previousUrl = currentPage > 1 ? localizePath(getArchivePageUrl(baseUrl, currentPage - 1), locale) : undefined
+const nextUrl = currentPage < lastPage ? localizePath(getArchivePageUrl(baseUrl, currentPage + 1), locale) : undefined
+---
+
+{lastPage > 1 && (
+  <nav aria-label={p('v6.blog.pagination')} data-blog-pager data-mono-reveal data-split-pager>
+    <div data-pager-pages>
+      {items.map(item => item === PAGINATION_GAP ?
+        <span aria-hidden="true" data-pager-gap>…</span> :
+        (
+          <a
+            aria-current={item === currentPage ? 'page' : undefined}
+            aria-label={t('pagination.page', { page: item })}
+            data-pager-number
+            href={localizePath(getArchivePageUrl(baseUrl, item), locale)}
+          >{String(item).padStart(2, '0')}</a>
+        ))}
+    </div>
+    <div data-pager-actions>
+      {previousUrl ?
+        <a aria-label={t('collection.previousPage')} data-pager-previous href={previousUrl} rel="prev"><ArrowExchange direction="left" /></a> :
+        <span aria-hidden="true" data-pager-previous data-pagination-placeholder="previous"><ArrowExchange direction="left" /></span>}
+      {nextUrl ?
+        <a class="mono-pill" data-pager-next href={nextUrl} rel="next"><RollText>{t('collection.nextPage')}</RollText> <ArrowExchange direction="right" /></a> :
+        <span aria-hidden="true" class="mono-pill" data-pager-next data-pagination-placeholder="next">{t('collection.nextPage')} <ArrowExchange direction="right" /></span>}
+    </div>
+  </nav>
+)}

@@ -1,0 +1,41 @@
+---
+/**
+ * A studio manifesto: short imperative lines stacked at display size, each numbered, with
+ * its explanation at the right, and one outlined call to action under the list. The v6
+ * replacement for the PrincipleCard grid on /developer-experience/. Each line rises letter by
+ * letter as it enters (.mono-title in the motion engine) while its rule draws in below it.
+ */
+import RollText from '@/components/atoms/RollText.astro'
+
+import '@/styles/pages/profile.css'
+
+interface ManifestoLine {
+  body: string
+  /** The imperative, set in ink. */
+  title: string
+  /** Its continuation, set in soft ink on the same line. */
+  subtitle?: string | undefined
+}
+
+interface Props {
+  lines: readonly ManifestoLine[]
+  labelledBy: string
+  action?: { href: string; label: string } | undefined
+}
+
+const { action, labelledBy, lines } = Astro.props
+---
+
+<div data-profile-manifesto>
+  <ol aria-labelledby={labelledBy} data-profile-manifesto-list>
+    {lines.map(({ body, subtitle, title }, index) => (
+      <li data-profile-manifesto-line>
+        <span data-profile-manifesto-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+        <h3 class="mono-title">{title}{subtitle && <span> {subtitle}</span>}</h3>
+        <p>{body}</p>
+        <span data-profile-manifesto-rule data-motion-rule aria-hidden="true" />
+      </li>
+    ))}
+  </ol>
+  {action && <a class="mono-pill" data-tone="outline" href={action.href}><RollText>{action.label}</RollText></a>}
+</div>

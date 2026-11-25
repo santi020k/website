@@ -4,17 +4,16 @@ Personal portfolio and blog for Santiago Molina (@santi020k).
 
 ## Active release
 
-The current integration target is `release/v5.3.0`, opened on November 12, 2026
-from `release/v5.2.1`, which it supersedes. It builds on the `v5.2.0` preparation
-(`#162`) and carries the `5.2.0` version bump, homepage search title and
-contact label alignment, refreshed résumé artifacts, and workflow dependency updates
-from that branch. It adds Spanish feeds, a lighter technologies index, the hashed
-header script policy, scheduled publishing, Renovate, and connected cover and
-scroll-driven motion. Base new approved work on this release and serialize
-integration in its clean, idle worktree. Preserve the published v4.0.0 design in
-`apps/v4`; current-site changes belong at the repository root.
-`docs/release-checklist.md` lists the remaining gates; earlier evidence is archived
-in `docs/archive/v5-release-readiness.md`.
+The current integration target is `release/v6.0.0`, opened on November 24, 2026 from
+published v5.3.0 (`a068e927`). It opens the v6 Monochrome design era: a new home page,
+a Selected work stage and gallery on `/work/`, and a shell (palette, Inter typography,
+header, footer, and fixed guides) that every route inherits. Follow
+[`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
+`release/v5.4.0` (Quality v2 and archive task caching) remains a separate, CI-focused
+release; whichever lands second rebases onto the other. The v5 design is frozen into
+`apps/v5` and `/history/` lists v6 as the current chapter. Preserve historical designs in
+`apps/v1` through `apps/v5`; current-site changes belong at the repository root.
+`docs/release-checklist.md` lists the remaining gates.
 
 ## Authorship and agent files
 
@@ -34,7 +33,8 @@ in `docs/archive/v5-release-readiness.md`.
 - **Deployment**: Static output (`dist/`); configure redirects and headers at your CDN or host (`docs/deployment.md`)
 - **Analytics**: Optional Cloudflare Web Analytics when `CLOUDFLARE_WEB_ANALYTICS_TOKEN` is configured; Lighthouse CI covers lab performance in `pnpm run ci:verify`
 - **Testing**: Vitest (unit) + Playwright (E2E)
-- **Linting**: ESLint with `@santi020k/eslint-config-*` packages
+- **Linting and formatting**: [pawl](https://pawl.santi020k.com) running Biome on the `@santi020k/pawl-policy` standard
+  (`pawl.config.ts`, generated `biome.json`, and the `.pawl/baseline.json` ratchet)
 - **Commits**: Conventional Commits (Commitprompt + quality hooks + lint-staged)
 
 ## Key Files & Directories
@@ -55,7 +55,7 @@ in `docs/archive/v5-release-readiness.md`.
 | `src/utils/` | Shared TypeScript utilities |
 | `src/types/` | Shared TypeScript type modules (`src/types.ts` re-exports) |
 | `tests/<area>/` | Playwright specs grouped by area (`article/`, `project/`, `search/`, `site/`, …) |
-| `apps/v1`–`apps/v4` | Frozen historical site archives assembled under `/v1/`–`/v4/` |
+| `apps/v1`–`apps/v5` | Frozen historical site archives assembled under `/v1/`–`/v5/` |
 | `public/` | Static assets served as-is |
 
 ## Code Conventions
@@ -90,7 +90,8 @@ in `docs/archive/v5-release-readiness.md`.
   on the import graph, so resolve conflicts with shared rules through specificity, not source order.
   On client-side navigation, `src/layouts/Base.astro` copies each stylesheet the next page adds into a
   `<style>` element so Safari applies it with the swap instead of a frame later.
-- Class order follows Tailwind Prettier plugin conventions (ESLint enforces this)
+- Class order follows Tailwind Prettier plugin conventions. Biome does not read `.astro` templates, so keep the
+  order by hand there
 - Always include `motion-reduce:` variants when adding animations or transitions
 
 ## Running the Project
@@ -99,7 +100,7 @@ in `docs/archive/v5-release-readiness.md`.
 pnpm run dev          # Start dev server (localhost:4321)
 pnpm run build        # Production build
 pnpm run preview      # Preview production build
-pnpm run lint         # ESLint
+pnpm run lint         # pawl check (Biome lint, format check and the ratchet)
 pnpm run check        # Astro type-check
 pnpm run test         # Vitest unit tests
 pnpm run test:e2e     # Playwright E2E tests
@@ -110,7 +111,7 @@ Always ensure `pnpm run lint` and `pnpm run check` pass with zero errors before 
 ## Skills
 
 Project skills live in `.agents/skills/`, where Codex discovers them automatically. These
-instructions, [`docs/sculpted-style-guide.md`](docs/sculpted-style-guide.md), and Lumen's public
+instructions, [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md), and Lumen's public
 contracts take precedence over the general design references at the end of this section.
 
 | Skill | Use it for |
@@ -153,23 +154,25 @@ General design and audit references:
 - **Animations**: Always pair animation code with `motion-reduce:` variants or a `prefers-reduced-motion` media query
 
 <!-- santi020k-quality-policy:start -->
-## ESLint and TypeScript quality policy
+## Lint and TypeScript quality policy
 
-- Treat every ESLint warning and TypeScript diagnostic as work to resolve, not successful output.
-- Run the repository's canonical lint and type-check commands before handoff. Use
-  `--max-warnings=0` for every direct ESLint command, including workspace scripts and
-  `lint-staged`; never use `--quiet` to hide warnings.
-- Fix the underlying implementation. Do not lower rule severity, widen ignores, or add
-  `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `any`, unsafe casts, or non-null assertions
-  merely to make a check pass.
+- Treat every pawl finding and TypeScript diagnostic as work to resolve, not successful output.
+- Run the repository's canonical lint and type-check commands before handoff: `pnpm run lint`
+  (`pawl check`) and `pnpm run check`. The policy sets `maxWarnings: 0`, so a new warning fails like
+  an error; never hide output with `--quiet`.
+- Fix the underlying implementation. Do not lower rule severity in `pawl.config.ts`, widen ignores,
+  edit the generated `biome.json` by hand, or add `biome-ignore`, `@ts-ignore`, `@ts-expect-error`,
+  `any`, unsafe casts, or non-null assertions merely to make a check pass. `pawl check` fails new
+  disable comments and tests that lose assertions.
+- `.pawl/baseline.json` records the findings the repository had when it adopted pawl. Run
+  `pnpm exec pawl baseline` only to lock in an improvement `pawl check` reports, never to accept new
+  findings.
 - A narrow suppression is acceptable only when the root cause cannot be fixed safely. Explain why,
   scope it to the smallest surface, and leave a tracking path.
 - Fix all safe and feasible diagnostics you encounter, including pre-existing ones exposed by the
   work. Never finish while feasible warnings or type errors remain.
 - If an external or unrelated blocker cannot be resolved safely, report the exact command, file,
   and diagnostic instead of hiding it.
-- Do not add ESLint or TypeScript to a repository that does not use that toolchain solely for
-  uniformity; apply this policy when that toolchain exists or is introduced for project reasons.
 <!-- santi020k-quality-policy:end -->
 
 <!-- commitprompt:start -->

@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets'
+import City from '@/assets/photos/home/city-after-dark.webp'
+import Family from '@/assets/photos/home/family-portrait.webp'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+// The sources are 1600 and 584 pixels wide, so the frames stay at sizes they can fill.
+const photographs = [
+  {
+    image: City,
+    alt: t('home.photo.nightAlt'),
+    caption: t('home.photo.night'),
+    kind: 'city',
+    sizes: '(min-width: 64rem) 46rem, 92vw'
+  },
+  {
+    image: Family,
+    alt: t('home.photo.familyAlt'),
+    caption: t('home.photo.family'),
+    kind: 'family',
+    sizes: '(min-width: 64rem) 24rem, 92vw'
+  }
+]
+---
+
+<section id="about-life" class="mono-shell" data-about-life aria-labelledby="about-life-heading">
+  <div data-mono-section-heading data-about-section-heading>
+    <p class="mono-kicker"><span class="mono-label">{t('about.life.eyebrow')}</span></p>
+    <h2 id="about-life-heading" class="mono-title">{t('about.life.title')}</h2>
+    <div data-mono-section-aside>
+      <p>{t('home.life.description')}</p>
+      <a class="mono-pill" data-tone="outline" href={localizePath('/travel/', pageLocale)}><RollText>{t('home.life.travel')}</RollText> <ArrowExchange direction="right" /></a>
+    </div>
+  </div>
+  <div data-about-life-photos>
+    {photographs.map(({ alt, caption, image, kind, sizes }) => (
+      <figure data-about-life-photo={kind}>
+        <div class="mono-frame" data-mono-mask>
+          <Image src={image} alt={alt} widths={[...new Set([360, 480, 720, 960, image.width].filter(width => width <= image.width))]} sizes={sizes} format="webp" quality={84} loading="lazy" />
+        </div>
+        <figcaption><span class="mono-label">{t('home.photo.throughMyLens')}</span> {caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

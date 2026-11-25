@@ -1,22 +1,17 @@
 ---
-import type { ImageMetadata } from 'astro'
-
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
-
+import Card from '@santi020k/lumen-astro/components/Card'
+import Timeline from '@santi020k/lumen-astro/components/Timeline'
+import type { ImageMetadata } from 'astro'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { localizeProject } from '@/utils/content-translations'
 import { getFormattedDate } from '@/utils/date'
 import { getPortfolioPath } from '@/utils/links'
 import { getProjectBrandStyle } from '@/utils/project-brand'
 import { sortTechnologiesByInterest } from '@/utils/technologies'
-
-import Card from '@santi020k/lumen-astro/components/Card'
-import Timeline from '@santi020k/lumen-astro/components/Timeline'
-
-import { getLocale, localizePath } from '@/i18n'
-import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
@@ -34,7 +29,13 @@ const careerItems = projects.map((project, index) => ({
   companyId: project.id,
   description: project.data.description,
   endDate: project.data.endingDate?.toISOString().slice(0, 10),
-  endLabel: project.data.endingDate ? getFormattedDate(project.data.endingDate, { day: undefined, month: 'short', year: 'numeric' }, locale === 'es' ? 'es-419' : 'en-US') : t('collection.present'),
+  endLabel: project.data.endingDate
+    ? getFormattedDate(
+        project.data.endingDate,
+        { day: undefined, month: 'short', year: 'numeric' },
+        locale === 'es' ? 'es-419' : 'en-US'
+      )
+    : t('collection.present'),
   href: localizePath(getPortfolioPath(project.id), locale),
   isActive: !project.data.endingDate,
   isCompact: index >= 3 && Boolean(project.data.endingDate),
@@ -43,7 +44,11 @@ const careerItems = projects.map((project, index) => ({
   logoSurface: project.data.coverImage?.logoSurface ?? 'dark',
   role: project.data.role ? localizeCollectionSource(locale, project.data.role) : t('collection.engineer'),
   startDate: project.data.startingDate.toISOString().slice(0, 10),
-  startMonth: getFormattedDate(project.data.startingDate, { day: undefined, month: 'short', year: undefined }, locale === 'es' ? 'es-419' : 'en-US'),
+  startMonth: getFormattedDate(
+    project.data.startingDate,
+    { day: undefined, month: 'short', year: undefined },
+    locale === 'es' ? 'es-419' : 'en-US'
+  ),
   startYear: getFormattedDate(project.data.startingDate, { day: undefined, month: undefined, year: 'numeric' }),
   technologies: sortTechnologiesByInterest(project.data.technologies).slice(0, 3)
 }))
@@ -59,9 +64,15 @@ const getLogoSources = (logo: ImageMetadata, companyId: string, isTall: boolean)
 
   if (companyId === 'nebular') opticalScale = 1.35
 
-  const wideWidth = Math.min(9 * imageWidth, 6 * imageHeight * logo.width / logo.height) * opticalScale
-  const compactWidth = wideWidth * 7.5 / 9
-  const widths = [...new Set([compactWidth, wideWidth].flatMap(width => [1, 2, 3].map(density => Math.min(logo.width, Math.ceil(width * 16 * density)))))].sort((first, second) => first - second)
+  const wideWidth = Math.min(9 * imageWidth, (6 * imageHeight * logo.width) / logo.height) * opticalScale
+  const compactWidth = (wideWidth * 7.5) / 9
+  const widths = [
+    ...new Set(
+      [compactWidth, wideWidth].flatMap(width =>
+        [1, 2, 3].map(density => Math.min(logo.width, Math.ceil(width * 16 * density)))
+      )
+    )
+  ].sort((first, second) => first - second)
 
   return {
     // /work/ adds 3rem of page gutters at the timeline's 48rem breakpoint.
@@ -200,7 +211,7 @@ class="size-4"
     font-size: var(--career-year-size);
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.037em;
   }
   [data-career-folio] {
     position: static;
@@ -230,9 +241,9 @@ class="size-4"
   [data-career-status] { display: inline-flex; align-items: center; gap: 0.4375rem; color: hsl(var(--ink-soft)); font-size: 0.75rem; line-height: 1.667; }
   [data-career-status='current'] { color: hsl(var(--career-emphasis)); }
   [data-career-status='current']::before { content: ''; width: 0.3125rem; height: 0.3125rem; border-radius: 50%; background: currentColor; }
-  [data-career-title] { margin: 0; font-size: 2rem; font-weight: 500; line-height: 1.21; letter-spacing: -0.045em; overflow-wrap: break-word; text-wrap: wrap; word-break: normal; hyphens: manual; }
-  [data-career-role] { margin-top: 0.5rem; color: hsl(var(--career-emphasis)); font-size: 0.875rem; line-height: 1.64; letter-spacing: -0.02em; }
-  [data-career-description] { grid-column: 1 / -1; max-width: 78ch; margin-top: 1.25rem; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.85; letter-spacing: -0.015em; text-wrap: pretty; }
+  [data-career-title] { margin: 0; font-size: 2rem; font-weight: 500; line-height: 1.21; letter-spacing: -0.028em; overflow-wrap: break-word; text-wrap: wrap; word-break: normal; hyphens: manual; }
+  [data-career-role] { margin-top: 0.5rem; color: hsl(var(--career-emphasis)); font-size: 0.875rem; line-height: 1.64; letter-spacing: -0.012em; }
+  [data-career-description] { grid-column: 1 / -1; max-width: 78ch; margin-top: 1.25rem; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.85; letter-spacing: -0.009em; text-wrap: pretty; }
   [data-career-footer] { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1.5rem; padding: 1.25rem 0; margin-top: 0.25rem; background: transparent; }
   [data-career-technologies] { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0; padding: 0; list-style: none; color: hsl(var(--ink-soft)); font-size: 0.75rem; line-height: 1.667; }
   [data-career-technologies] > li { overflow-wrap: anywhere; min-width: 0; }

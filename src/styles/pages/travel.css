@@ -1,0 +1,629 @@
+@reference "../global.css";
+
+/* ─── /travel/ (and /es/travel/) ──────────────────────────────────────────────
+ * A v6 studio page: the stage with the travel counts, the atlas on a night band that rises
+ * over it, then a white sheet with the country index, the roots story, a row of photographs,
+ * and the stories invitation. The map keeps its own styles (pages/travel/TravelMap.astro).
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* Stage: three counts from the notebook data, under the label. */
+[data-travel-counts] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 1.25rem var(--mono-gutter);
+  max-width: calc(34 * var(--u));
+  margin: clamp(1.25rem, 4vh, calc(2.5 * var(--u))) 0 0;
+}
+
+[data-travel-counts] > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-top: 0.875rem;
+  border-top: 1px solid hsl(var(--ink));
+}
+
+[data-travel-counts] dt {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.4;
+}
+
+[data-travel-counts] dd {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(2.5rem, 4.5vw, calc(4.25 * var(--u)));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+/* ─── Atlas: a night band that rises over the stage on its own arc ──────────── */
+[data-travel-band] {
+  --u: var(--mono-rem);
+  --mono-curtain: var(--color-mono-night);
+  margin-top: calc(-1 * var(--mono-arc-max));
+  padding-block: calc(var(--mono-arc-max) * 0.7) calc(var(--mono-arc-max) + 3.5rem);
+  background: var(--color-mono-night);
+  color: #fff;
+}
+
+/* While the country list is open, the band leaves its sheet layer (z-index: auto keeps it
+   above the stage and below the next sheet, as before) so the explorer inside can lift its
+   list over the notebook sheet (pages/travel/TravelMap.astro). */
+[data-travel-band]:has([data-ui-select-list][data-state="open"]) {
+  z-index: auto;
+}
+
+[data-travel-band-head] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem var(--mono-gutter);
+  margin-bottom: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+[data-travel-band-head] .mono-kicker {
+  margin: 0;
+  color: #fff;
+}
+
+[data-travel-band] .mono-label::before,
+[data-travel-band] .mono-label::after {
+  color: var(--color-mono-violet);
+}
+
+[data-travel-band-head] p {
+  max-width: calc(30 * var(--u));
+  color: hsl(0 0% 100% / 0.72);
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.5;
+}
+
+/* ─── Sheet ─────────────────────────────────────────────────────────────────── */
+/* Display type never outgrows a narrow or zoomed column: the cap follows the container. */
+[data-travel-sheet] .mono-title {
+  font-size: min(clamp(2.5rem, 7.5vw, calc(7.5 * var(--u))), 12cqi);
+}
+
+[data-travel-sheet] .mono-statement {
+  font-size: min(clamp(1.75rem, 3.4vw, calc(3.25 * var(--u))), 8.5cqi);
+}
+
+/* A count beside a title that wraps sits level with the last line's capitals, not between the
+   lines: the heading's size is registered as a length, so the count can read it in pixels. */
+@property --mono-head-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+[data-travel-sheet] [data-mono-head] > :is(h2, h3),
+[data-mono-stage]:has([data-travel-counts]) [data-mono-stage-title] {
+  --mono-head-size: 1em;
+}
+
+[data-travel-sheet] [data-mono-head] .mono-count,
+[data-mono-stage]:has([data-travel-counts]) [data-mono-stage-title] > .mono-count {
+  line-height: 1;
+  vertical-align: calc(0.6 * var(--mono-head-size) - 0.7em);
+}
+
+/* Country index: labelled columns over large rows. */
+[data-travel-index] {
+  --travel-columns: calc(5 * var(--u)) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.55fr);
+  container: travel-index / inline-size;
+}
+
+[data-travel-index-columns] {
+  display: grid;
+  grid-template-columns: var(--travel-columns);
+  gap: 0.75rem var(--mono-gutter);
+  padding-bottom: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+}
+
+[data-travel-index-columns] > :first-child {
+  grid-column: 2;
+}
+
+[data-travel-index-columns] > :last-child {
+  justify-self: end;
+}
+
+[data-travel-country-list] {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-travel-row] {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--travel-columns);
+  align-items: baseline;
+  gap: 0.75rem var(--mono-gutter);
+  padding-block: clamp(1.5rem, 2.6vw, calc(2.5 * var(--u)));
+}
+
+/* The row's top rule, drawn in from the left as the row enters (data-motion-rule). */
+[data-travel-row-rule] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: hsl(var(--line));
+}
+
+[data-travel-notebook-code] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+[data-travel-row-name] {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, calc(4.25 * var(--u)));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+}
+
+[data-travel-country-link] {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+  max-width: 100%;
+  color: hsl(var(--ink));
+  text-decoration: none;
+  transition: color 280ms ease;
+}
+
+/* The whole row opens the country's page; the name stays the link's accessible name. */
+[data-travel-country-link]::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+[data-travel-country-link] [data-arrow-exchange] {
+  flex-shrink: 0;
+  width: 0.42em;
+  height: 0.42em;
+  color: hsl(var(--brand));
+}
+
+[data-travel-row]:hover [data-travel-country-link] {
+  color: hsl(var(--brand));
+}
+
+[data-travel-country-link]:focus-visible {
+  outline: none;
+}
+
+[data-travel-row]:has([data-travel-country-link]:focus-visible) {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+[data-travel-row-places] {
+  min-width: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-travel-place-list] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  color: hsl(var(--ink));
+  font-weight: 500;
+  list-style: none;
+}
+
+[data-travel-place-list] li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+[data-travel-place-list] li + li::before {
+  width: 0.25rem;
+  height: 0.25rem;
+  flex-shrink: 0;
+  align-self: center;
+  border-radius: 50%;
+  background: hsl(var(--brand));
+  content: "";
+}
+
+[data-travel-home-copy] {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-travel-country-note] {
+  max-width: 40ch;
+  margin-top: 0.625rem;
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.6;
+}
+
+[data-travel-row-visits] {
+  display: grid;
+  justify-items: end;
+  gap: 0.375rem;
+  min-width: 0;
+  text-align: right;
+}
+
+[data-travel-visit-label] {
+  color: hsl(var(--ink));
+  font-size: calc(0.9375 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-travel-experience] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
+}
+
+/*
+ * The silhouette that rises on hover (TravelIndex.astro): fine pointers only. It lives in the empty lane between the
+ * country name and the Places column, sized to stay inside the row's lines, so it never covers the places, the visits,
+ * or a neighbouring row. The script measures that lane per row; rows without room for it (and the stacked layout,
+ * where there is no lane) skip it. min-width and max-width double as the smallest and largest sizes the script uses.
+ */
+[data-travel-row-reveal] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-travel-row-reveal] {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: var(--reveal-left, 0px);
+    display: grid;
+    width: var(--reveal-size, 0px);
+    min-width: calc(4 * var(--u));
+    max-width: calc(12 * var(--u));
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: var(--radius-mono);
+    background: var(--color-mono-night);
+    pointer-events: none;
+    translate: 0 -50%;
+    clip-path: inset(100% 0 0 0 round var(--radius-mono));
+    transition:
+      clip-path 560ms var(--ease-mono),
+      left var(--cover-glide, 420ms) var(--ease-mono);
+  }
+
+  [data-travel-row-reveal] svg {
+    width: 76%;
+    height: 76%;
+    fill: var(--color-mono-violet);
+    scale: 1.15;
+    transition: scale 900ms var(--ease-mono);
+  }
+
+  [data-travel-reveal-fits]:hover [data-travel-row-reveal] {
+    clip-path: inset(0 round var(--radius-mono));
+  }
+
+  [data-travel-reveal-fits]:hover [data-travel-row-reveal] svg {
+    scale: 1;
+  }
+}
+
+@container travel-index (width < 52rem) {
+  /* A container query styles only descendants, so the rows take the narrow columns. */
+  [data-travel-row] {
+    --travel-columns: calc(3.25 * var(--u)) minmax(0, 1fr);
+    row-gap: 0.875rem;
+  }
+  [data-travel-index-columns] {
+    display: none;
+  }
+  [data-travel-row-name],
+  [data-travel-row-places],
+  [data-travel-row-visits] {
+    grid-column: 2;
+  }
+  [data-travel-row-visits] {
+    justify-items: start;
+    text-align: left;
+  }
+  [data-travel-row-name] {
+    font-size: min(clamp(2rem, 7vw, 3rem), 11cqi);
+  }
+}
+
+@container travel-index (width < 20rem) {
+  [data-travel-row] {
+    --travel-columns: minmax(0, 1fr);
+  }
+  [data-travel-row-name],
+  [data-travel-row-places],
+  [data-travel-row-visits] {
+    grid-column: 1;
+  }
+}
+
+/* Roots & returns: the story set as a statement with two supporting paragraphs. */
+[data-travel-roots] {
+  display: grid;
+  gap: clamp(2rem, 4vw, calc(3.5 * var(--u)));
+  container: travel-roots / inline-size;
+}
+
+[data-travel-roots-heading] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+[data-travel-roots-heading] h2 {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+[data-travel-roots-lead] {
+  max-width: 30em;
+  margin: 0;
+}
+
+[data-travel-roots-copy] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem var(--mono-gutter);
+  margin-left: calc(25% + var(--mono-gutter) / 4);
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.65;
+}
+
+@container travel-roots (width < 52rem) {
+  [data-travel-roots-copy] {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: 0;
+  }
+}
+
+/* Through my lens: three photographs of equal height, each under a curtain. */
+[data-travel-photos] > .mono-kicker {
+  margin: 0 0 1.5rem;
+}
+
+[data-travel-photo-row] {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
+  align-items: end;
+  gap: var(--mono-gutter);
+  container: travel-photos / inline-size;
+}
+
+[data-travel-photo] {
+  position: relative;
+  margin: 0;
+}
+
+[data-travel-photo="wide"] .mono-frame {
+  aspect-ratio: 16 / 10;
+}
+
+[data-travel-photo="tall"] .mono-frame {
+  aspect-ratio: 4 / 5;
+}
+
+[data-travel-photo] .mono-chip {
+  z-index: 3;
+}
+
+@container travel-photos (width < 44rem) {
+  [data-travel-photo-row] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  [data-travel-photo="wide"] {
+    grid-column: 1 / -1;
+  }
+  [data-travel-photo="tall"] {
+    grid-column: 1 / -1;
+    width: min(100%, 22rem);
+  }
+}
+
+/* Stories to come: the invitation as one large row to the blog. */
+[data-travel-stories-heading] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, calc(3.5 * var(--u)));
+}
+
+[data-travel-stories-heading] h2 {
+  max-width: 100%;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: min(clamp(2.25rem, 4.2vw, calc(4.25 * var(--u))), 11cqi);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+}
+
+[data-travel-stories-heading] p {
+  max-width: calc(34 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+/* One link row under the shared fill (data-mono-row-fill, components/mono-page.css). The row
+   reaches a little past the column so the fill keeps the text off its edges, and clips the fill
+   so it rises from the row's own lower rule; the rules stay on the column. */
+[data-travel-stories-link] {
+  --row-inset: clamp(0.5rem, 1.2vw, 1rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(4 * var(--u)) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem var(--mono-gutter);
+  margin-inline: calc(-1 * var(--row-inset));
+  padding: clamp(1.25rem, 2.5vw, calc(2.25 * var(--u))) var(--row-inset);
+  overflow: clip;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-travel-stories-link]::after {
+  position: absolute;
+  inset: 0 var(--row-inset);
+  border-block: 1px solid hsl(var(--line));
+  content: "";
+  pointer-events: none;
+}
+
+[data-travel-stories-link][data-mono-row-fill]::before {
+  inset: 0;
+}
+
+[data-travel-stories-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-travel-stories-label] {
+  min-width: 0;
+  font-size: min(clamp(2rem, 5vw, calc(5 * var(--u))), 11cqi);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+  transition: color 280ms ease;
+}
+
+[data-travel-stories-arrow] {
+  display: grid;
+  width: clamp(3rem, 4vw, calc(4 * var(--u)));
+  height: clamp(3rem, 4vw, calc(4 * var(--u)));
+  place-items: center;
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  transition:
+    background-color 280ms ease,
+    rotate 520ms var(--ease-mono);
+}
+
+/* Size the arrow's own box; its glyph fills it. */
+[data-travel-stories-arrow] [data-arrow-exchange] {
+  width: 40%;
+  height: 40%;
+}
+
+[data-travel-stories-arrow] svg {
+  width: 100%;
+  height: 100%;
+}
+
+[data-travel-stories-link]:is(:hover, :focus-visible) [data-travel-stories-label] {
+  color: hsl(var(--brand));
+}
+
+[data-travel-stories-link]:is(:hover, :focus-visible) [data-travel-stories-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  rotate: 45deg;
+}
+
+/* On the fill the label takes the fill's ink and the arrow inverts to a paper disc. */
+@media (hover: hover) and (pointer: fine) {
+  [data-travel-stories-link]:is(:hover, :focus-within) [data-travel-stories-label] {
+    color: inherit;
+  }
+
+  [data-travel-stories-link]:is(:hover, :focus-within) [data-travel-stories-arrow] {
+    background: var(--row-fill-ink);
+    color: var(--row-fill);
+  }
+}
+
+[data-travel-stories-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+[data-travel-stories] {
+  container: travel-stories / inline-size;
+}
+
+@container travel-stories (width < 36rem) {
+  [data-travel-stories-link] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-travel-stories-index] {
+    display: none;
+  }
+}
+
+/* ─── Themes, preferences, print ────────────────────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-travel-counts] > div {
+  border-top-color: hsl(var(--line));
+}
+
+/* On the dark stage the night band needs a faint rim to show its arc, as the footer has. */
+:root[data-theme="santi020k-dark"] [data-travel-band] {
+  box-shadow: inset 0 1px 0 hsl(var(--brand-soft) / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-travel-country-link],
+  [data-travel-stories-label],
+  [data-travel-stories-arrow] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-travel-band] {
+    border-top: 1px solid CanvasText;
+  }
+  [data-travel-place-list] li + li::before {
+    background: CanvasText;
+  }
+  [data-travel-stories-arrow] {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media print {
+  [data-travel-band] {
+    display: none;
+  }
+  [data-travel-row-reveal] {
+    display: none;
+  }
+}

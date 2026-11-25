@@ -19,21 +19,23 @@ const { labelledBy, goals = [] } = Astro.props
 </div>
 
 <style>
+  /* v6: numbered, ruled goals with the lead in ink and the detail in soft ink. */
   [data-project-intent] {
-    --intent-accent: var(--brand);
     container: intent-brief / inline-size;
     margin-block: 1.5rem;
     color: hsl(var(--ink-soft));
   }
-  :global([data-theme='santi020k-dark']) [data-project-intent] { --intent-accent: var(--accent); }
-  [data-project-intent] ul { margin: 0; border-block: 1px solid hsl(var(--line)); padding: 0; list-style: none; }
-  [data-project-intent] :global(li) { margin: 0; padding-block: 1.5rem; }
+  [data-project-intent] ul { margin: 0; border-top: 1px solid hsl(var(--ink)); border-bottom: 1px solid hsl(var(--line)); padding: 0; list-style: none; counter-reset: intent; }
+  [data-project-intent] :global(li) { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: baseline; margin: 0; padding-block: 1.25rem; counter-increment: intent; }
+  [data-project-intent] :global(li)::before { color: hsl(var(--brand)); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; content: "(" counter(intent, decimal-leading-zero) ")" / ""; }
   [data-project-intent] :global(li + li) { border-top: 1px solid hsl(var(--line)); }
-  [data-project-intent] :global(p) { max-width: 37em; margin: 0; color: hsl(var(--ink-soft)); font-size: 1.1875rem; line-height: 1.75; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-  [data-project-intent] :global(strong) { color: hsl(var(--intent-accent)); font-weight: 500; }
+  [data-project-intent] :global(p) { max-width: 36em; margin: 0; color: hsl(var(--ink-soft)); font-size: 1.125rem; line-height: 1.6; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  [data-project-intent] :global(strong) { color: hsl(var(--ink)); font-weight: 600; }
   [data-project-intent] :global(code) { font-size: 0.85em; overflow-wrap: anywhere; }
+  :global(:root[data-theme='santi020k-dark']) [data-project-intent] ul { border-top-color: hsl(var(--line)); }
 
   @container intent-brief (width < 35rem) {
+    [data-project-intent] :global(li) { grid-template-columns: 2.25rem minmax(0, 1fr); }
     [data-project-intent] :global(p) { font-size: 1.0625rem; }
   }
 </style>

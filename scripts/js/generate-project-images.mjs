@@ -16,7 +16,7 @@ const FONT_PATH = path.join(ROOT, 'public', 'fonts', 'Montserrat-Bold.ttf')
  * @typedef {{hue: number, lightness: number, saturation: number}} HslColor
  * @typedef {{fileName: string, height: number, kind: 'thumbnail' | 'hero' | 'portrait' | 'background', width: number}} ImageVariant
  * @typedef {Awaited<ReturnType<typeof discoverProjects>>[number]} Project
- * @typedef {Pick<Project, 'brand' | 'logoAspect' | 'logoSurface' | 'role' | 'technologies' | 'title' | 'type'> & Partial<Pick<Project, 'logoScale'>>} ProjectArtwork
+ * @typedef {Pick<Project, 'brand' | 'logoAspect' | 'logoSurface' | 'role' | 'technologies' | 'title' | 'type'> & Partial<Pick<Project, 'hasMark' | 'logoBounds' | 'logoCoverage' | 'logoScale'>>} ProjectArtwork
  * @typedef {ReturnType<typeof getLogoBox>} LogoBox
  */
 
@@ -45,12 +45,13 @@ const DEFAULT_BRAND = {
 }
 
 /** @param {string} value */
-const escapeXml = value => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
-  .replaceAll('\'', '&apos;')
+const escapeXml = value =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;')
 
 const isRecord = isFrontmatter
 
@@ -75,9 +76,8 @@ export const getFallbackAccent = slug => {
 }
 
 /** @param {RgbColor} color */
-const rgbToHex = ({ blue, green, red }) => `#${[red, green, blue]
-  .map(channel => channel.toString(16).padStart(2, '0'))
-  .join('')}`
+const rgbToHex = ({ blue, green, red }) =>
+  `#${[red, green, blue].map(channel => channel.toString(16).padStart(2, '0')).join('')}`
 
 /** @param {string} hex */
 const hexToRgb = hex => {
@@ -102,7 +102,7 @@ const getRelativeLuminance = color => {
 
   const [red = 0, green = 0, blue = 0] = channels
 
-  return (0.2126 * red) + (0.7152 * green) + (0.0722 * blue)
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 }
 
 /** @param {RgbColor} first @param {RgbColor} second */
@@ -125,21 +125,21 @@ const rgbToHsl = ({ blue, green, red }) => {
 
   if (delta === 0) return { hue: 0, lightness, saturation: 0 }
 
-  const saturation = delta / (1 - Math.abs((2 * lightness) - 1))
+  const saturation = delta / (1 - Math.abs(2 * lightness - 1))
   let hue
 
   if (max === r) hue = ((g - b) / delta) % 6
-  else if (max === g) hue = ((b - r) / delta) + 2
-  else hue = ((r - g) / delta) + 4
+  else if (max === g) hue = (b - r) / delta + 2
+  else hue = (r - g) / delta + 4
 
-  hue = ((hue * 60) + 360) % 360
+  hue = (hue * 60 + 360) % 360
 
   return { hue, lightness, saturation }
 }
 
 /** @param {HslColor} color */
 const hslToRgb = ({ hue, lightness, saturation }) => {
-  const chroma = (1 - Math.abs((2 * lightness) - 1)) * saturation
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation
   const hueSegment = hue / 60
   const secondary = chroma * (1 - Math.abs((hueSegment % 2) - 1))
 
@@ -152,7 +152,7 @@ const hslToRgb = ({ hue, lightness, saturation }) => {
     [chroma, 0, secondary]
   ][Math.floor(hueSegment) % 6] ?? [0, 0, 0]
 
-  const match = lightness - (chroma / 2)
+  const match = lightness - chroma / 2
   const [red = 0, green = 0, blue = 0] = channels
 
   return {
@@ -203,9 +203,7 @@ export const selectAccentFromPixels = (pixels, fallback) => {
 
     if (lightness < 0.16 || lightness > 0.86 || saturation < 0.28) continue
 
-    const key = [red, green, blue]
-      .map(channel => Math.round(channel / 32) * 32)
-      .join('-')
+    const key = [red, green, blue].map(channel => Math.round(channel / 32) * 32).join('-')
 
     const existing = buckets.get(key) ?? { color, count: 0, score: 0 }
     const centeredLightness = 1 - Math.abs(lightness - 0.55)
@@ -217,9 +215,7 @@ export const selectAccentFromPixels = (pixels, fallback) => {
     buckets.set(key, existing)
   }
 
-  const selected = [...buckets.values()]
-    .filter(bucket => bucket.count >= 2)
-    .sort((a, b) => b.score - a.score)[0]
+  const selected = [...buckets.values()].filter(bucket => bucket.count >= 2).sort((a, b) => b.score - a.score)[0]
 
   return selected ? rgbToHex(selected.color) : fallback
 }
@@ -289,11 +285,22 @@ const resolveLogoPath = (projectDirectory, coverImage) => {
   return path.resolve(projectDirectory, configuredLogo)
 }
 
+/**
+ * Covers can draw a different file from `logo`: a brand's symbol instead of its full wordmark, or
+ * a version drawn for dark grounds. `logo` and `logoSurface` stay as they are for the logo rows.
+ * @param {string} projectDirectory @param {Record<string, unknown>} coverImage
+ */
+const resolveMarkPath = (projectDirectory, coverImage) => {
+  const configuredMark = getString(coverImage, 'mark')
+
+  return configuredMark ? path.resolve(projectDirectory, configuredMark) : undefined
+}
+
 /** @param {string} logoPath */
 const openLogo = async logoPath => {
   const metadata = await sharp(logoPath).metadata()
   const longestSide = Math.max(metadata.width ?? 1, metadata.height ?? 1)
-  const density = metadata.format === 'svg' ? Math.round(Math.min(2400, 72 * 1600 / longestSide)) : 72
+  const density = metadata.format === 'svg' ? Math.round(Math.min(2400, (72 * 1600) / longestSide)) : 72
 
   return sharp(logoPath, { density })
 }
@@ -302,11 +309,7 @@ const openLogo = async logoPath => {
 export const getLogoBounds = async logoPath => {
   const logo = await openLogo(logoPath)
 
-  const { data, info } = await logo
-    .ensureAlpha()
-    .extractChannel('alpha')
-    .raw()
-    .toBuffer({ resolveWithObject: true })
+  const { data, info } = await logo.ensureAlpha().extractChannel('alpha').raw().toBuffer({ resolveWithObject: true })
 
   let left = info.width
   let top = info.height
@@ -334,6 +337,25 @@ export const getLogoBounds = async logoPath => {
   return { height: bottom - top + 1, left, top, width: right - left + 1 }
 }
 
+/**
+ * How much of its own box a logo fills with ink: about 1 for a solid app tile, well under 1 for a
+ * bare symbol, an outline or a wordmark.
+ * @param {string} logoPath @param {{height: number, width: number}} bounds
+ */
+export const getLogoCoverage = async (logoPath, bounds) => {
+  const logo = await openLogo(logoPath)
+
+  const data = await logo.ensureAlpha().extractChannel('alpha').raw().toBuffer()
+
+  let mass = 0
+
+  for (const alpha of data) {
+    if (alpha > 16) mass += alpha / 255
+  }
+
+  return Math.min(1, mass / (bounds.width * bounds.height))
+}
+
 export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
   const entries = await fs.readdir(projectsRoot, { withFileTypes: true })
 
@@ -342,52 +364,63 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
     .map(entry => entry.name)
     .sort()
 
-  return Promise.all(directories.map(async slug => {
-    const directory = path.join(projectsRoot, slug)
-    const files = await fs.readdir(directory)
-    const entry = files.find(file => /^index\.mdx?$/u.test(file))
+  return Promise.all(
+    directories.map(async slug => {
+      const directory = path.join(projectsRoot, slug)
+      const files = await fs.readdir(directory)
+      const entry = files.find(file => /^index\.mdx?$/u.test(file))
 
-    if (!entry) throw new Error(`${slug}: index.md or index.mdx is required`)
+      if (!entry) throw new Error(`${slug}: index.md or index.mdx is required`)
 
-    const source = await fs.readFile(path.join(directory, entry), 'utf8')
-    const frontmatter = readProjectFrontmatter(source)
-    const title = getString(frontmatter, 'title')
-    const description = getString(frontmatter, 'description')
-    const coverImage = frontmatter.coverImage
+      const source = await fs.readFile(path.join(directory, entry), 'utf8')
+      const frontmatter = readProjectFrontmatter(source)
+      const title = getString(frontmatter, 'title')
+      const description = getString(frontmatter, 'description')
+      const coverImage = frontmatter.coverImage
 
-    if (!title || !description || !isRecord(coverImage)) {
-      throw new Error(`${slug}: title, description, and coverImage are required`)
-    }
+      if (!title || !description || !isRecord(coverImage)) {
+        throw new Error(`${slug}: title, description, and coverImage are required`)
+      }
 
-    const logoPath = resolveLogoPath(directory, coverImage)
-    const logoScale = coverImage.logoScale ?? 1
+      const logoPath = resolveLogoPath(directory, coverImage)
+      const logoScale = coverImage.logoScale ?? 1
 
-    if (typeof logoScale !== 'number' || !Number.isFinite(logoScale) || logoScale < 0.75 || logoScale > 1.5) {
-      throw new Error(`${slug}: coverImage.logoScale must be between 0.75 and 1.5`)
-    }
+      if (typeof logoScale !== 'number' || !Number.isFinite(logoScale) || logoScale < 0.75 || logoScale > 1.5) {
+        throw new Error(`${slug}: coverImage.logoScale must be between 0.75 and 1.5`)
+      }
 
-    await fs.access(logoPath)
+      await fs.access(logoPath)
 
-    const brand = await getBrandPalette(frontmatter, logoPath, slug)
+      const markPath = resolveMarkPath(directory, coverImage)
 
-    return {
-      accent: brand.primary,
-      background: getString(coverImage, 'background'),
-      brand,
-      description,
-      directory,
-      logoAspect: getString(coverImage, 'logoAspect') ?? 'square',
-      logoBounds: await getLogoBounds(logoPath),
-      logoPath,
-      logoScale,
-      logoSurface: getString(coverImage, 'logoSurface') ?? 'dark',
-      role: getString(frontmatter, 'role') ?? 'Engineering project',
-      slug,
-      technologies: getStringArray(frontmatter, 'technologies').slice(0, 3),
-      title,
-      type: getString(frontmatter, 'typesId') ?? 'personal'
-    }
-  }))
+      if (markPath) await fs.access(markPath)
+
+      const artworkPath = markPath ?? logoPath
+      const logoBounds = await getLogoBounds(artworkPath)
+      const brand = await getBrandPalette(frontmatter, logoPath, slug)
+
+      return {
+        accent: brand.primary,
+        artworkPath,
+        background: getString(coverImage, 'background'),
+        brand,
+        description,
+        directory,
+        hasMark: Boolean(markPath),
+        logoAspect: getString(coverImage, 'logoAspect') ?? 'square',
+        logoBounds,
+        logoCoverage: await getLogoCoverage(artworkPath, logoBounds),
+        logoPath,
+        logoScale,
+        logoSurface: getString(coverImage, 'logoSurface') ?? 'dark',
+        role: getString(frontmatter, 'role') ?? 'Engineering project',
+        slug,
+        technologies: getStringArray(frontmatter, 'technologies').slice(0, 3),
+        title,
+        type: getString(frontmatter, 'typesId') ?? 'personal'
+      }
+    })
+  )
 }
 
 /** @param {string} title @param {boolean} portrait */
@@ -430,16 +463,34 @@ const getTypeLabel = type => {
   return 'Independent project'
 }
 
+// Every cover mark gets the same box area (a share of the centre square), whether it is an app
+// tile, a bare symbol or a wordmark, so no cover reads louder than its neighbours. Sparse marks
+// (outlines, thin symbols, two-line wordmarks) carry less ink in that box and grow a little.
+// The whole mark stays inside the centre square that card crops keep.
+const COVER_MARK_AREA = 0.27
+const COVERAGE_WEIGHT = 0.1
+const MAX_SPARSE_GROWTH = 1.15
+const MAX_MARK_WIDTH = 0.84
+const MAX_MARK_HEIGHT = 0.66
+
+/** @param {number} value @param {number} min @param {number} max */
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+
 /** @param {ProjectArtwork} project @param {ImageVariant} variant */
 const getLogoBox = (project, variant) => {
-  let box
-
   if (variant.kind === 'hero' || variant.kind === 'portrait') {
-    // Keep the complete mark inside the center crop used by square portfolio cards.
     const size = Math.min(variant.width, variant.height)
-    const scale = project.logoScale ?? 1
-    const width = Math.round(size * Math.min(0.92, (project.logoAspect === 'wide' ? 0.92 : 0.58) * scale))
-    const height = Math.round(size * Math.min(0.84, (project.logoAspect === 'tall' ? 0.66 : 0.58) * scale))
+    const bounds = project.logoBounds ?? { height: 1, width: 1 }
+    const growth = clamp((project.logoCoverage ?? 1) ** -COVERAGE_WEIGHT, 1, MAX_SPARSE_GROWTH)
+    const pixelScale =
+      Math.sqrt(COVER_MARK_AREA / (bounds.width * bounds.height)) * size * growth * (project.logoScale ?? 1)
+    const markWidth = bounds.width * pixelScale
+    const markHeight = bounds.height * pixelScale
+    // A plated logo leaves room for the plate around it inside the centre square.
+    const room = needsLogoPlate(project) ? 0.78 : 1
+    const fit = Math.min(1, (MAX_MARK_WIDTH * size) / markWidth, (MAX_MARK_HEIGHT * size) / markHeight) * room
+    const width = Math.round(markWidth * fit)
+    const height = Math.round(markHeight * fit)
 
     return {
       height,
@@ -448,13 +499,13 @@ const getLogoBox = (project, variant) => {
       top: Math.round((variant.height - height) / 2),
       width
     }
-  } else {
-    box = {
-      height: Math.round(variant.height * 0.62),
-      left: Math.round(variant.width * 0.61),
-      top: Math.round(variant.height * 0.16),
-      width: Math.round(variant.width * 0.31)
-    }
+  }
+
+  const box = {
+    height: Math.round(variant.height * 0.62),
+    left: Math.round(variant.width * 0.61),
+    top: Math.round(variant.height * 0.16),
+    width: Math.round(variant.width * 0.31)
   }
 
   const paddingRatio = project.logoAspect === 'wide' ? 0.06 : 0.08
@@ -462,53 +513,88 @@ const getLogoBox = (project, variant) => {
   return { ...box, padding: Math.round(Math.min(box.width, box.height) * paddingRatio) }
 }
 
+const LOGO_PLATE = '#f5f5f5'
+
+// Covers are always dark. A logo drawn for light grounds, with no `mark` for dark ones, sits on a
+// whitesmoke plate so it stays legible.
 /** @param {ProjectArtwork} project */
-const getLogoSurface = project => project.logoSurface === 'light' ? '#f8f5ff' : project.brand.surface
+const needsLogoPlate = project => project.logoSurface === 'light' && !project.hasMark
 
 /** @param {string[]} technologies @param {number} x @param {number} y @param {number} fontSize @param {string} accent */
-const buildTechnologyMarkup = (technologies, x, y, fontSize, accent) => technologies
-  .map((technology, index) => {
-    const width = Math.max(150, (technology.length * fontSize * 0.64) + 58)
+const buildTechnologyMarkup = (technologies, x, y, fontSize, accent) =>
+  technologies
+    .map((technology, index) => {
+      const width = Math.max(150, technology.length * fontSize * 0.64 + 58)
 
-    const offset = technologies
-      .slice(0, index)
-      .reduce((total, item) => total + Math.max(150, (item.length * fontSize * 0.64) + 58) + 18, 0)
+      const offset = technologies
+        .slice(0, index)
+        .reduce((total, item) => total + Math.max(150, item.length * fontSize * 0.64 + 58) + 18, 0)
 
-    return `
+      return `
       <g transform="translate(${x + offset} ${y})">
         <rect width="${width}" height="${fontSize * 1.9}" rx="${fontSize}" fill="${accent}" fill-opacity="0.26" stroke="${accent}" stroke-opacity="0.72" />
         <text x="${width / 2}" y="${fontSize * 1.28}" text-anchor="middle" class="chip">${escapeXml(technology)}</text>
       </g>
     `
-  })
-  .join('')
+    })
+    .join('')
 
-// A quiet, solid center keeps logos sharp; color and geometry stay at the edges.
-/** @param {ProjectArtwork} project @param {ImageVariant} variant */
-const buildSceneSvg = (project, variant) => {
+// v6 (Monochrome), "Halo": one dark field in the brand's surface colour, lit like a studio set. The
+// brand colour glows from behind the mark, a single thin ring (the site's one curve) circles it, and
+// the corners fall off to shadow. Everything is centred, so every crop (16:10 frames, 3:4 chapter
+// cards, square cards) and every overlay at a cover's edges (scrims, chips, a stacked card) keeps it.
+/**
+ * @param {ProjectArtwork} project @param {ImageVariant} variant @param {string} [foreground]
+ * @param {{size: number, x: number, y: number}} [focus] Where the mark sits and how wide it is;
+ * covers centre it, thumbnails light the logo at their right instead of the middle.
+ */
+const buildSceneSvg = (project, variant, foreground = '', focus) => {
   const { height, width } = variant
-  const surface = getLogoSurface(project)
-  const line = project.logoSurface === 'light' ? project.brand.surface : project.brand.secondary
+  const surface = project.brand.surface
+  const light = getReadableAccent(project.brand.primary, surface)
+  const {
+    size: markSize,
+    x: centerX,
+    y: centerY
+  } = focus ?? {
+    size: Math.min(width, height) * 0.52,
+    x: width / 2,
+    y: height / 2
+  }
 
   return `
     <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="${project.brand.primary}" stop-opacity="0.32" />
-          <stop offset="1" stop-color="${project.brand.primary}" stop-opacity="0.08" />
+        <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="${centerX}" cy="${centerY}" r="${markSize * 1.5}">
+          <stop offset="0" stop-color="${light}" stop-opacity="0.55" />
+          <stop offset="0.35" stop-color="${light}" stop-opacity="0.22" />
+          <stop offset="0.7" stop-color="${light}" stop-opacity="0.05" />
+          <stop offset="1" stop-color="${light}" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${light}" stop-opacity="0.7" />
+          <stop offset="0.55" stop-color="${light}" stop-opacity="0.08" />
+          <stop offset="1" stop-color="${light}" stop-opacity="0" />
         </linearGradient>
-        <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="${project.brand.primary}" stop-opacity="0.72" />
-          <stop offset="1" stop-color="${project.brand.primary}" stop-opacity="0.16" />
-        </linearGradient>
+        <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="${width / 2}" cy="${height / 2}" r="${Math.hypot(width, height) * 0.55}">
+          <stop offset="0.45" stop-color="#000000" stop-opacity="0" />
+          <stop offset="1" stop-color="#000000" stop-opacity="0.45" />
+        </radialGradient>
       </defs>
       <rect width="100%" height="100%" fill="${surface}" />
-      <path d="M${width * 0.88} 0H${width}V${height}H${width * 0.92}L${width * 0.78} ${height * 0.5}Z" fill="url(#fold)" />
-      <path d="M${width * 0.94} 0H${width * 0.95}L${width * 0.86} ${height * 0.5}L${width} ${height * 0.82}V${height * 0.9}L${width * 0.84} ${height * 0.5}Z" fill="url(#edge)" />
-      <path d="M0 ${height * 0.7}L${width * 0.22} ${height}H0Z" fill="${project.brand.primary}" fill-opacity="0.09" />
-      <path d="M0 ${height * 0.66}L${width * 0.26} ${height}" fill="none" stroke="${line}" stroke-opacity="0.18" stroke-width="2" />
+      <rect width="100%" height="100%" fill="url(#halo)" />
+      <circle cx="${centerX}" cy="${centerY}" r="${markSize * 0.83}" fill="none" stroke="url(#ring)" stroke-width="${Math.max(2, Math.round(Math.min(width, height) / 500))}" />
+      <rect width="100%" height="100%" fill="url(#vignette)" />
+      ${foreground}
     </svg>
   `
+}
+
+/** @param {LogoBox} logoBox */
+const buildLogoPlate = logoBox => {
+  const inset = Math.round(Math.max(logoBox.width, logoBox.height) * 0.14)
+
+  return `<rect x="${logoBox.left - inset}" y="${logoBox.top - inset}" width="${logoBox.width + inset * 2}" height="${logoBox.height + inset * 2}" rx="${Math.round(inset * 0.7)}" fill="${LOGO_PLATE}" />`
 }
 
 /** @param {ProjectArtwork} project @param {ImageVariant} variant @param {LogoBox} logoBox */
@@ -522,13 +608,17 @@ const buildThumbnailSvg = (project, variant, logoBox) => {
   const titleLines = splitTitle(project.title, false)
   const lineHeight = titleSize * 1.04
 
-  const titleMarkup = titleLines.map((line, index) => `
-    <text x="${titleX}" y="${titleY + (index * lineHeight)}" class="title">${escapeXml(line)}</text>
-  `).join('')
+  const titleMarkup = titleLines
+    .map(
+      (line, index) => `
+    <text x="${titleX}" y="${titleY + index * lineHeight}" class="title">${escapeXml(line)}</text>
+  `
+    )
+    .join('')
 
   const eyebrowY = Math.round(365 * scale)
-  const roleY = titleY + (titleLines.length * lineHeight) + (46 * scale)
-  const chipY = roleY + (72 * scale)
+  const roleY = titleY + titleLines.length * lineHeight + 46 * scale
+  const chipY = roleY + 72 * scale
   const chipSize = Math.round(25 * scale)
   const fontUrl = new URL(`file://${FONT_PATH}`).href
 
@@ -547,12 +637,18 @@ const buildThumbnailSvg = (project, variant, logoBox) => {
         </style>
       </defs>
 
-      ${buildSceneSvg({ ...project, logoSurface: 'dark' }, variant)}
-      ${project.logoSurface === 'light' ?
-        `
-        <rect x="${logoBox.left}" y="${logoBox.top}" width="${logoBox.width}" height="${logoBox.height}" rx="${Math.round(24 * scale)}" fill="${getLogoSurface(project)}" />
-      ` :
-        ''}
+      ${buildSceneSvg(project, variant, '', {
+        size: Math.min(logoBox.width, logoBox.height) - logoBox.padding * 2,
+        x: logoBox.left + logoBox.width / 2,
+        y: logoBox.top + logoBox.height / 2
+      })}
+      ${
+        needsLogoPlate(project)
+          ? `
+        <rect x="${logoBox.left}" y="${logoBox.top}" width="${logoBox.width}" height="${logoBox.height}" rx="${Math.round(24 * scale)}" fill="${LOGO_PLATE}" />
+      `
+          : ''
+      }
 
       <text x="${titleX}" y="${eyebrowY}" class="eyebrow project-label">${escapeXml(getTypeLabel(project.type).toUpperCase())}</text>
       ${titleMarkup}
@@ -564,15 +660,20 @@ const buildThumbnailSvg = (project, variant, logoBox) => {
 }
 
 /** @param {ProjectArtwork} project @param {ImageVariant} variant */
-export const buildProjectSvg = (project, variant) => variant.kind === 'thumbnail' ?
-  buildThumbnailSvg(project, variant, getLogoBox(project, variant)) :
-  buildSceneSvg(project, variant)
+export const buildProjectSvg = (project, variant) => {
+  if (variant.kind === 'thumbnail') return buildThumbnailSvg(project, variant, getLogoBox(project, variant))
+
+  const plate =
+    variant.kind !== 'background' && needsLogoPlate(project) ? buildLogoPlate(getLogoBox(project, variant)) : ''
+
+  return buildSceneSvg(project, variant, plate)
+}
 
 /** @param {Project} project @param {LogoBox} logoBox */
 const buildLogoComposite = async (project, logoBox) => {
-  const width = logoBox.width - (logoBox.padding * 2)
-  const height = logoBox.height - (logoBox.padding * 2)
-  const logo = await openLogo(project.logoPath)
+  const width = logoBox.width - logoBox.padding * 2
+  const height = logoBox.height - logoBox.padding * 2
+  const logo = await openLogo(project.artworkPath)
 
   const input = await logo
     .extract(project.logoBounds)
@@ -591,26 +692,106 @@ const buildLogoComposite = async (project, logoBox) => {
   }
 }
 
+const GRAIN_TILE_SIZE = 256
+const GRAIN_AMPLITUDE = 14
+
+/** @type {Promise<Buffer> | undefined} */
+let grainTile
+
+/** A fixed-seed grain tile (mulberry32), so regenerated covers stay byte-identical. */
+const getGrainTile = () => {
+  grainTile ??= (() => {
+    let seed = 0x5e_ed
+
+    const random = () => {
+      seed = (seed + 0x6d_2b_79_f5) | 0
+
+      let value = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+
+      value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value
+
+      return ((value ^ (value >>> 14)) >>> 0) / 4_294_967_296
+    }
+
+    const pixels = Buffer.alloc(GRAIN_TILE_SIZE * GRAIN_TILE_SIZE * 3)
+
+    for (let index = 0; index < GRAIN_TILE_SIZE * GRAIN_TILE_SIZE; index += 1) {
+      // Three uniform samples approximate a gaussian around mid-grey, which soft-light leaves alone.
+      const value = Math.round(128 + (random() + random() + random() - 1.5) * GRAIN_AMPLITUDE)
+
+      pixels.fill(value, index * 3, index * 3 + 3)
+    }
+
+    return sharp(pixels, { raw: { channels: 3, height: GRAIN_TILE_SIZE, width: GRAIN_TILE_SIZE } })
+      .png()
+      .toBuffer()
+  })()
+
+  return grainTile
+}
+
+/**
+ * A soft drop shadow from the mark's own silhouette, so tiles, badges and round marks all cast
+ * their real shape.
+ * @param {{input: Buffer, left: number, top: number}} logo @param {ImageVariant} variant
+ */
+const buildLogoShadow = async (logo, variant) => {
+  const { height = 1, width = 1 } = await sharp(logo.input).metadata()
+  const blur = Math.round(Math.min(variant.width, variant.height) * 0.035)
+  const pad = blur * 3
+  const alpha = await sharp(logo.input).ensureAlpha().extractChannel('alpha').toBuffer()
+
+  const silhouette = await sharp({ create: { background: { b: 0, g: 0, r: 0 }, channels: 3, height, width } })
+    .joinChannel(alpha)
+    .extend({ background: { alpha: 0, b: 0, g: 0, r: 0 }, bottom: pad, left: pad, right: pad, top: pad })
+    .png()
+    .toBuffer()
+
+  const shadow = sharp(await sharp(silhouette).blur(blur).linear([1, 1, 1, 0.6], [0, 0, 0, 0]).png().toBuffer())
+  const left = logo.left - pad
+  const top = logo.top - pad + Math.round(blur * 0.9)
+  // A wide mark's blur can reach past the canvas; composite only the part that lands on it.
+  const visibleLeft = Math.max(0, left)
+  const visibleTop = Math.max(0, top)
+  const visibleWidth = Math.min(variant.width, left + width + pad * 2) - visibleLeft
+  const visibleHeight = Math.min(variant.height, top + height + pad * 2) - visibleTop
+
+  const input = await shadow
+    .extract({ height: visibleHeight, left: visibleLeft - left, top: visibleTop - top, width: visibleWidth })
+    .png()
+    .toBuffer()
+
+  return { input, left: visibleLeft, top: visibleTop }
+}
+
 /** @param {Project} project @param {ImageVariant} variant */
 export const renderProjectImage = async (project, variant) => {
   const logoBox = getLogoBox(project, variant)
   const background = Buffer.from(buildProjectSvg(project, variant))
   const outputPath = path.join(project.directory, variant.fileName)
 
-  const image = variant.kind === 'background' ?
-    sharp(background) :
-    sharp(background).composite([await buildLogoComposite(project, logoBox)])
+  // Grain breaks up banding in the dark gradients; the shadow lifts the mark off the set.
+  /** @type {import('sharp').OverlayOptions[]} */
+  const layers = [{ blend: 'soft-light', input: await getGrainTile(), tile: true }]
 
-  await image
-    .webp({ effort: 6, quality: 90, smartSubsample: true })
-    .toFile(outputPath)
+  if (variant.kind !== 'background') {
+    const logo = await buildLogoComposite(project, logoBox)
+
+    if (!needsLogoPlate(project)) layers.push(await buildLogoShadow(logo, variant))
+
+    layers.push(logo)
+  }
+
+  const image = sharp(background).composite(layers)
+
+  await image.webp({ effort: 6, quality: 90, smartSubsample: true }).toFile(outputPath)
 
   return outputPath
 }
 
 /** @param {Pick<Project, "background">} project */
-export const getProjectImageVariants = project => IMAGE_VARIANTS
-  .filter(variant => variant.kind !== 'background' || project.background)
+export const getProjectImageVariants = project =>
+  IMAGE_VARIANTS.filter(variant => variant.kind !== 'background' || project.background)
 
 /**
  * @param {{ projectsRoot?: string, slugs?: string[] }} [options]
@@ -623,9 +804,7 @@ export const generateProjectImages = async ({ projectsRoot = PROJECTS_ROOT, slug
     throw new Error(`Unknown project slug(s): ${unknownSlugs.join(', ')}`)
   }
 
-  const selected = slugs.length > 0 ?
-    projects.filter(project => slugs.includes(project.slug)) :
-    projects
+  const selected = slugs.length > 0 ? projects.filter(project => slugs.includes(project.slug)) : projects
 
   const outputs = []
 

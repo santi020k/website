@@ -1,13 +1,12 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-import LinkRecovery from '@/components/molecules/LinkRecovery.astro'
-
 import Button from '@santi020k/lumen-astro/components/Button'
 import Card from '@santi020k/lumen-astro/components/Card'
 import FieldError from '@santi020k/lumen-astro/components/FieldError'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Input from '@santi020k/lumen-astro/components/Input'
 import Link from '@santi020k/lumen-astro/components/Link'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import LinkRecovery from '@/components/molecules/LinkRecovery.astro'
 
 import { getFeedPath, getLocale, localizePath, sharedTranslator } from '@/i18n'
 
@@ -154,7 +153,7 @@ const t = sharedTranslator(locale)
   [data-newsletter-header] { padding: 1.75rem; border-radius: 0.3125rem 1.6875rem 0 0; background: hsl(var(--brand-soft)); }
   [data-newsletter-masthead] { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0; margin-bottom: 1rem; }
   [data-newsletter-eyebrow] { margin: 0; color: color-mix(in srgb, hsl(var(--newsletter-accent)) 80%, hsl(var(--ink))); font-size: 0.625rem; line-height: 1.8; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; }
-  [data-newsletter] h2 { max-width: 18ch; margin: 0; color: hsl(var(--ink)); font-size: 2.5rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.05em; }
+  [data-newsletter] h2 { max-width: 18ch; margin: 0; color: hsl(var(--ink)); font-size: 2.5rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.031em; }
   [data-newsletter-description] { max-width: 52ch; margin: 1.125rem 0 0; color: hsl(var(--ink-soft)); font-size: 0.875rem; line-height: 1.85; }
   [data-newsletter-postmark] { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; color: hsl(var(--newsletter-accent)); }
   [data-newsletter-form] { min-width: 0; margin: 0; padding: 1.5rem 1.75rem; }

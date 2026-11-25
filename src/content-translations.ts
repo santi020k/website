@@ -14,24 +14,31 @@ const copy = {
   sourceHash: z.string().regex(/^[\da-f]{12}$/u)
 }
 
-export const postTranslationSchema = z.strictObject({
-  ...copy,
-  startHere: z.strictObject({ label: text, reason: text }).optional()
-})
+export const postTranslationSchema = z.strictObject(copy)
 
 export const projectTranslationSchema = z.strictObject({
   ...copy,
   seoDescription: text.optional(),
   impactMetrics: z.array(text),
-  focusAreas: z.array(z.strictObject({ label: text.max(40), description: text.max(100) })).min(2).max(3),
-  caseStudy: z.strictObject({
-    problem: text.optional(), approach: text.optional(), outcome: text.optional(), metrics: text.optional()
-  }).optional(),
+  focusAreas: z
+    .array(z.strictObject({ label: text.max(40), description: text.max(100) }))
+    .min(2)
+    .max(3),
+  caseStudy: z
+    .strictObject({
+      problem: text.optional(),
+      approach: text.optional(),
+      outcome: text.optional(),
+      metrics: text.optional()
+    })
+    .optional(),
   closingLinkLabels: z.array(text.max(80)).optional(),
   relatedWritingLabels: z.array(text.max(40)).optional(),
-  previews: z.strictObject({
-    description: text,
-    linkLabel: text.max(80).optional(),
-    images: z.array(z.strictObject({ alt: text, title: text, caption: text }))
-  }).optional()
+  previews: z
+    .strictObject({
+      description: text,
+      linkLabel: text.max(80).optional(),
+      images: z.array(z.strictObject({ alt: text, title: text, caption: text }))
+    })
+    .optional()
 })

@@ -1,19 +1,15 @@
 ---
 import { Image } from 'astro:assets'
-
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
-import type { WebmentionsChildren } from '@/types/webmentions'
-import { parseContentDate } from '@/utils/content-date'
-import { getFormattedDate } from '@/utils/date'
-
 import Avatar from '@santi020k/lumen-astro/components/Avatar'
 import Card from '@santi020k/lumen-astro/components/Card'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Link from '@santi020k/lumen-astro/components/Link'
-
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import { getLocale, localeLanguage } from '@/i18n'
 import { articleTranslator } from '@/i18n/article-copy'
+import type { WebmentionsChildren } from '@/types/webmentions'
+import { parseContentDate } from '@/utils/content-date'
+import { getFormattedDate } from '@/utils/date'
 
 const locale = getLocale(Astro.url.pathname)
 const t = articleTranslator(locale)
@@ -25,9 +21,7 @@ interface Props {
 const { mentions } = Astro.props
 const likes = mentions.filter(m => m['wm-property'] === 'like-of')
 
-const replies = mentions.filter(
-  m => m['wm-property'] === 'in-reply-to' || m['wm-property'] === 'mention-of'
-)
+const replies = mentions.filter(m => m['wm-property'] === 'in-reply-to' || m['wm-property'] === 'mention-of')
 
 const authorPhoto = (entry: WebmentionsChildren): string | undefined => entry.author?.photo ?? undefined
 // Grapheme boundaries keep initials and truncated replies from splitting
@@ -52,7 +46,7 @@ const replyText = (entry: WebmentionsChildren): string => {
 // normalized ISO form rather than the raw string. Dates the content-date
 // parser accepts resolve identically in every build timezone; anything else
 // (such as RFC 2822) falls back to the runtime parser.
-const publishedDate = (entry: WebmentionsChildren): { datetime: string, label: string } | undefined => {
+const publishedDate = (entry: WebmentionsChildren): { datetime: string; label: string } | undefined => {
   const raw = entry.published ?? entry['wm-received']
 
   if (!raw) return undefined
@@ -66,7 +60,6 @@ const publishedDate = (entry: WebmentionsChildren): { datetime: string, label: s
 }
 
 const showSection = likes.length > 0 || replies.length > 0
-
 ---
 
 {
@@ -192,7 +185,7 @@ const showSection = likes.length > 0 || replies.length > 0
   :global([data-theme='santi020k-dark']) [data-webmention-likes] { --likes-accent: var(--accent); }
   [data-webmention-likes-heading] { min-width: 0; margin: 0; font-size: .75rem; line-height: 1.7; font-weight: 400; }
   [data-webmention-likes-count] { display: flex; flex-wrap: wrap; align-items: baseline; gap: .625rem; color: hsl(var(--likes-accent)); }
-  [data-webmention-likes-total] { font-size: 2.25rem; line-height: 1; font-weight: 500; letter-spacing: -.06em; }
+  [data-webmention-likes-total] { font-size: 2.25rem; line-height: 1; font-weight: 500; letter-spacing: -0.037em; }
   [data-webmention-likes-context] { display: block; margin-top: .625rem; color: hsl(var(--ink-soft)); }
   [data-webmention-readers] { display: flex; flex-wrap: wrap; gap: .75rem; min-width: 0; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid hsl(var(--likes-accent)); list-style: none; }
   [data-webmention-readers] li { min-width: 0; max-width: min(10rem, 100%); }
@@ -232,7 +225,7 @@ const showSection = likes.length > 0 || replies.length > 0
   [data-webmention-profile] { display: inline-block; max-width: 100%; }
   [data-webmention-identity] time { display: block; margin-top: 0.5rem; color: hsl(var(--ink-soft)); font-size: 0.75rem; line-height: 1.8; }
   [data-webmention-body] { min-width: 0; }
-  [data-webmention-copy] { margin: 0; color: hsl(var(--ink)); font-size: 1.125rem; line-height: 1.8; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  [data-webmention-copy] { margin: 0; color: hsl(var(--ink)); font-size: 1.125rem; line-height: 1.8; letter-spacing: -0.012em; overflow-wrap: anywhere; }
   [data-webmention-source] { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; max-width: 100%; color: hsl(var(--reply-accent)); font-size: 0.75rem; line-height: 1.6; font-weight: 500; }
   [data-webmention-copy] + [data-webmention-source] { margin-top: 1rem; }
   [data-webmention-profile]:hover, [data-webmention-source]:hover { text-decoration: underline; text-underline-offset: 0.25rem; }

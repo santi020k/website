@@ -1,0 +1,50 @@
+---
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getSpeakingTalks } from '@/loaders/speaking'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+const talks = await getSpeakingTalks(pageLocale)
+
+// After the reference studio's awards card: a sticky heading beside a night board with one
+// row per talk; on hover a fill rises from below the row and its text brightens.
+const years = talks.map(({ year }) => year)
+const span = years.length > 0 ? `${Math.min(...years)}–${Math.max(...years)}` : ''
+---
+
+{talks.length > 0 && (
+  <section id="about-speaking" class="mono-shell" data-about-talks aria-labelledby="about-speaking-heading">
+    <div data-about-talks-aside>
+      <p class="mono-kicker"><span class="mono-label">{t('nav.speaking')} {span}</span></p>
+      <h2 id="about-speaking-heading" class="mono-title">{t('about.talks.title')}<sup
+class="mono-count"
+aria-hidden="true"
+                                                                                >({talks.length})</sup></h2>
+      <p data-about-talks-description>{t('page.talksAndHandsOnWorkshopsFor')}</p>
+      <a class="mono-pill" href={localizePath('/speaking/', pageLocale)}><RollText>{t('nav.speakingCommunity')}</RollText> <ArrowExchange direction="right" /></a>
+    </div>
+
+    <div data-about-talks-board>
+      <p data-about-talks-head aria-hidden="true">
+        <span class="mono-label">{t('about.talks.talk')}</span>
+        <span class="mono-label">{t('about.talks.event')}</span>
+        <span class="mono-label">{t('about.talks.year')}</span>
+      </p>
+      <ol data-motion-stagger data-about-talks-list>
+        {talks.map(({ event, title, year }) => (
+          <li data-about-talk>
+            <span data-about-talk-fill aria-hidden="true" />
+            <span data-about-talk-title>{title}</span>
+            <span data-about-talk-event>{event}</span>
+            <span data-about-talk-year><YearMark year={year} /></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

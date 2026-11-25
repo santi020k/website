@@ -1,31 +1,26 @@
 ---
-import { getImage } from 'astro:assets'
-
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import SectionHeader from '@/components/molecules/SectionHeader.astro'
-import StatCard from '@/components/molecules/StatCard.astro'
-import TalkCard from '@/components/molecules/TalkCard.astro'
-import TestimonialCard from '@/components/molecules/TestimonialCard.astro'
-import PageSection from '@/components/organisms/PageSection.astro'
-import StatsGrid from '@/components/organisms/StatsGrid.astro'
-import SpeakingHero from '@/components/pages/speaking/SpeakingHero.astro'
-import SpeakingTimeline from '@/components/pages/speaking/SpeakingTimeline.astro'
-import PageLayout from '@/layouts/Base.astro'
-
+import { Image } from 'astro:assets'
 import SpeakerPortrait from '@/assets/photos/originals/me-1-square.webp'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import TestimonialSpotlight from '@/components/molecules/TestimonialSpotlight.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
+import SpeakingIndex from '@/components/pages/speaking/SpeakingIndex.astro'
+import PageLayout from '@/layouts/Base.astro'
 import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { getPortfolioPath } from '@/utils/links'
 
-import Card from '@santi020k/lumen-astro/components/Card'
-import Icon from '@santi020k/lumen-astro/components/Icon'
-import Link from '@santi020k/lumen-astro/components/Link'
-import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import '@/styles/pages/speaking.css'
+
+import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
 
 import { getLocale, localizePath } from '@/i18n'
 import { localizePageSource, pageTranslator } from '@/i18n/page-copy'
 import { getLocalizedProfile } from '@/i18n/profile'
-import { getSpeakingTalks, withPublishedPostCount } from '@/loaders/speaking'
+import { getSpeakingTalks } from '@/loaders/speaking'
 import {
   AUTHOR_JOB_TITLE,
   createAuthorSchema,
@@ -37,35 +32,56 @@ import {
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
-const { speakingFormats, speakingHighlights, speakingTopics, testimonials } = getLocalizedProfile(pageLocale)
+const { speakingFormats, speakingTopics, testimonials } = getLocalizedProfile(pageLocale)
 const talks = await getSpeakingTalks(pageLocale)
 const postCount = (await getCachedPosts()).length
-const highlights = withPublishedPostCount(speakingHighlights, t('page.publishedWriting'), postCount)
 const communityWork = (await getCachedProjects()).find(project => project.data.typesId === 'community')
+// Every number on the page is counted from the talk collection.
+const years = talks.map(({ year }) => year)
+const firstYear = Math.min(...years)
+const lastYear = Math.max(...years)
+const yearSpan = firstYear === lastYear ? String(firstYear) : `${firstYear}–${lastYear}`
+const eventCount = new Set(talks.map(({ event }) => event)).size
 
+const stats = [
+  { label: t('about.talks.title'), value: talks.length, unit: '', description: t('v6.profile.speaking.talksCaption') },
+  {
+    label: t('v6.profile.speaking.events'),
+    value: eventCount,
+    unit: '',
+    description: t('v6.profile.speaking.eventsCaption')
+  },
+  {
+    label: t('v6.profile.speaking.span'),
+    value: lastYear - firstYear + 1,
+    unit: t('page.years'),
+    description: t('v6.profile.speaking.spanCaption', { from: firstYear, to: lastYear })
+  }
+]
+
+// The stage index follows the page order.
 const speakingChapters = [
+  { id: 'speaking-history', label: t('page.history') },
   { id: 'speaking-topics', label: t('page.topics') },
   { id: 'speaking-formats', label: t('page.formats') },
-  { id: 'speaking-history', label: t('page.history') },
   ...(communityWork ? [{ id: 'speaking-community', label: t('shared.community') }] : [])
 ]
 
-const description =
-  t('page.talksWorkshopsAndCommunityWorkAround')
+const communityCover = communityWork?.data.coverImage?.horizontal ?? communityWork?.data.coverImage?.src
+const communityStart = communityWork?.data.startingDate.getUTCFullYear()
+
+const description = t('page.talksWorkshopsAndCommunityWorkAround')
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', pageLocale) },
   { name: t('page.speakingAndCommunity'), url: localizePath('/speaking/', pageLocale) }
 ]
 
-const speakingWhatsAppHref = createWhatsAppHref(pageLocale === 'es' ? 'Hola Santiago, vi tu página de charlas y me gustaría invitarte a una charla o taller. Evento y fecha:' : whatsappMessages.speaking)
-
-const speakerPortraitImage = await getImage({
-  format: 'avif',
-  src: SpeakerPortrait,
-  widths: [336, 384, 672, 768]
-})
-
+const speakingWhatsAppHref = createWhatsAppHref(
+  pageLocale === 'es'
+    ? 'Hola Santiago, vi tu página de charlas y me gustaría invitarte a una charla o taller. Evento y fecha:'
+    : whatsappMessages.speaking
+)
 // Recommendations that speak to explaining ideas and sharing knowledge, the core of a good talk.
 const speakingTestimonials = testimonials.filter(({ name }) => name === 'Raphael Drummond' || name === 'David Delgado')
 
@@ -125,454 +141,233 @@ const structuredData = [
 ---
 
 <PageLayout
-mainClass="remaining-pages"
+  backdrop="plain"
+  guides
+  headerVariant="signature"
+  mainClass="mono-page-main"
   meta={{
     breadcrumbs,
     description,
-    preloadImage: {
-      href: speakerPortraitImage.src,
-      imagesizes: '(min-width: 1280px) 384px, (min-width: 1024px) 352px, (min-width: 640px) 368px, 336px',
-      imagesrcset: speakerPortraitImage.srcSet.attribute,
-      type: 'image/avif'
-    },
     structuredData,
     title: 'Speaking & Community'
   }}
+  motion="page"
 >
-  <SpeakingHero />
-
-  <StatsGrid columns={3}>
-    {highlights.map(highlight => (
-      <StatCard
-        description={highlight.description}
-        icon={highlight.icon}
-        label={highlight.label}
-        source={highlight.source}
-        {...(highlight.prefix ? { prefix: highlight.prefix } : {})}
-        {...(highlight.suffix ? { suffix: highlight.suffix } : {})}
-        value={highlight.value}
-      />
-    ))}
-  </StatsGrid>
-
-  <div class="section-container-wide" data-speaking-guide-container>
-    <nav id="speaking-guide" aria-labelledby="speaking-guide-label" data-speaking-guide>
-      <p id="speaking-guide-label">{t('page.exploreSpeaking')}</p>
-      <ol role="list">
+  <MonoStage
+    count={talks.length}
+    headingId="speaking-heading"
+    label={`${t('nav.speaking')} ${yearSpan}`}
+    subtitle={t('page.practicalTakeaways')}
+    title={t('page.technicalTalks')}
+  >
+    <p>{t('page.technicalSessionsGroundedInRealDelivery')}</p>
+    <p>{t('page.startWithTheBriefThenMessage')}</p>
+    <Fragment slot="actions">
+      <a class="mono-pill" href="#speaking-booking-heading"><RollText>{t('page.planASession')}</RollText> <ArrowExchange direction="down-right" /></a>
+      <a class="mono-text-link" data-text-link href="#speaking-history"><span data-text-link-label><RollText>{t('page.speakingHistory')}</RollText></span> <ArrowExchange direction="down" /></a>
+    </Fragment>
+    <nav slot="aside" id="speaking-guide" aria-label={t('page.exploreSpeaking')} data-speaking-guide>
+      <ol>
         {speakingChapters.map(({ id, label }, index) => (
           <li>
-            <Link href={localizePath(`#${id}`, pageLocale)} variant="inherit">
-              <span data-speaking-guide-copy>
-                <span aria-hidden="true" data-speaking-guide-number>{String(index + 1).padStart(2, '0')}</span>
-                <span>{label}</span>
-              </span>
-              <ArrowExchange data-speaking-guide-arrow direction="down-right" size="sm" />
-            </Link>
+            <a href={`#${id}`}>
+              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <RollText>{label}</RollText>
+            </a>
           </li>
         ))}
       </ol>
     </nav>
+    <aside slot="meta" aria-label={t('page.speakerProfile')} data-speaking-profile>
+      <Image
+        alt={t('page.santiagoMolinaEngineeringLeaderAndSpeaker')}
+        data-speaking-portrait
+        format="webp"
+        height={192}
+        loading="eager"
+        quality={85}
+        sizes="3.25rem"
+        src={SpeakerPortrait}
+        width={192}
+        widths={[64, 128, 192]}
+      />
+      <div data-speaking-profile-name>
+        <p>Santiago Molina <span>@santi020k</span></p>
+        <p>{t('page.engineeringLeaderFullStackArchitectAnd')}</p>
+      </div>
+      <dl data-speaking-profile-facts>
+        <div><dt>{t('shared.community')}</dt><dd>{t('page.since2017')}</dd></div>
+        <div><dt>{t('page.basedIn')}</dt><dd>Medellín</dd></div>
+      </dl>
+    </aside>
+  </MonoStage>
+
+  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-speaking-sheet>
+    <section class="mono-shell" aria-labelledby="speaking-stats-heading" data-speaking-stats>
+      <h2 id="speaking-stats-heading" class="mono-kicker">
+        <span class="mono-label">{t('about.mono.numbers')}</span>
+      </h2>
+      <ul data-motion-stagger data-speaking-stats-list>
+        {stats.map(({ description: caption, label, unit, value }) => (
+          <li data-speaking-stat>
+            <span data-speaking-stat-rule data-motion-rule aria-hidden="true" />
+            <p class="mono-kicker" data-speaking-stat-label>{label}</p>
+            <p data-speaking-stat-value><AnimatedNumber locale={pageLocale === 'es' ? 'es-419' : 'en-US'} value={value} />{unit && <span>{unit}</span>}</p>
+            <p data-speaking-stat-description>{caption}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="speaking-history" class="mono-shell" aria-labelledby="speaking-history-heading">
+      <MonoHeading count={talks.length} headingId="speaking-history-heading" label={`${t('page.speakingHistory')} ${yearSpan}`} title={t('page.theTalksInOneTimeline')}>
+        <p>{t('page.everySessionICanRecoverSo')}</p>
+      </MonoHeading>
+      <SpeakingIndex talks={talks} />
+    </section>
+
+    <section id="speaking-topics" class="mono-shell" aria-labelledby="speaking-topics-heading" data-speaking-topics>
+      <div data-speaking-sticky-heading>
+        <p class="mono-kicker"><span class="mono-label">{t('page.topics')}</span></p>
+        <h2 id="speaking-topics-heading" class="mono-title">
+          {t('page.whatISpeakAbout')}<sup class="mono-count" aria-hidden="true">({speakingTopics.length})</sup>
+        </h2>
+        <p>{t('page.eachTopicDrawsOnRealProject')}</p>
+        <a class="mono-text-link" data-text-link href={localizePath('/blog/', pageLocale)}>
+          <span data-text-link-label><RollText>{t('page.readTheArticles')}</RollText></span>
+          <sup class="mono-count" aria-hidden="true">({postCount})</sup>
+          <ArrowExchange direction="right" />
+        </a>
+      </div>
+      <ol data-motion-stagger data-speaking-topic-list>
+        {speakingTopics.map(({ description: body, source, subtitle, title }, index) => (
+          <li data-speaking-topic>
+            <span data-speaking-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+            <h3>{title} <span>{subtitle}</span></h3>
+            <p>{body}</p>
+            <p data-speaking-source>
+              <span>{t('page.readTheApproach')}</span>
+              <a data-text-link href={source.href}>
+                <span data-text-link-label><RollText>{source.label}</RollText></span>
+                <ArrowExchange direction="up-right" />
+              </a>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="speaking-formats" class="mono-shell" aria-labelledby="speaking-formats-heading">
+      <MonoHeading count={speakingFormats.length} headingId="speaking-formats-heading" label={t('page.formats')} title={t('page.availableFormats')}>
+        <p>{t('page.differentFormatsFitDifferentGoalsPick')}</p>
+      </MonoHeading>
+      <ol data-motion-stagger data-speaking-format-list>
+        {speakingFormats.map(({ description: body, outcome, subtitle, title }, index) => (
+          <li data-speaking-format>
+            <span data-speaking-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+            <h3>{title} <span>{subtitle}</span></h3>
+            <div data-speaking-format-copy>
+              <p>{body}</p>
+              <p data-speaking-format-fit><span>{t('page.goodFit')}</span> {outcome.fit}</p>
+              <a data-text-link href="#speaking-booking-heading">
+                <span data-text-link-label><RollText>{outcome.label}</RollText></span>
+                <ArrowExchange direction="down-right" />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   </div>
 
-  <PageSection>
-    <SectionHeader
-      description={t('page.eachTopicDrawsOnRealProject')}
-      eyebrow={t('page.topics')}
-      id="speaking-topics"
-      title={t('page.whatISpeakAbout')}
-    />
-    <RevealGroup
-      class="
-        grid grid-cols-1 gap-6
-        sm:card-grid-2
-      "
-      stagger={70}
-      threshold={0}
-    >
-      {speakingTopics.map((topic, index) => (
-        <TalkCard
-          description={topic.description}
-          index={index}
-          source={topic.source}
-          subtitle={topic.subtitle}
-          title={topic.title}
-          variant="topic"
-        />
-      ))}
-    </RevealGroup>
-  </PageSection>
-
-  <PageSection>
-    <SectionHeader
-      description={t('page.differentFormatsFitDifferentGoalsPick')}
-      eyebrow={t('page.formats')}
-      id="speaking-formats"
-      title={t('page.availableFormats')}
-    />
-    <RevealGroup
-      class="
-        grid grid-cols-1 gap-6
-        sm:card-grid-2
-      "
-      stagger={70}
-      threshold={0}
-    >
-      {speakingFormats.map((format, index) => (
-        <TalkCard
-          description={format.description}
-          index={index}
-          outcome={{ ...format.outcome, href: '#speaking-booking-heading' }}
-          subtitle={format.subtitle}
-          title={format.title}
-          variant="format"
-        />
-      ))}
-    </RevealGroup>
-  </PageSection>
-
-  <PageSection layout="stacked">
-    <SectionHeader
-      description={t('page.everySessionICanRecoverSo')}
-      eyebrow={t('page.speakingHistory')}
-      id="speaking-history"
-      title={t('page.theTalksInOneTimeline')}
-    />
-    <SpeakingTimeline talks={talks} />
-  </PageSection>
-
   {communityWork && (
-    <PageSection>
-      <SectionHeader
-        description={t('page.since2017IVeHelpedCreate')}
-        eyebrow={t('shared.community')}
-        id="speaking-community"
-        title="ReactJS Colombia."
-      />
+    <section id="speaking-community" aria-labelledby="speaking-community-title" data-mono-page-band data-speaking-band>
+      <div class="mono-shell" data-speaking-band-inner>
+        <div data-speaking-band-heading>
+          <p class="mono-kicker"><span class="mono-label">{t('shared.community')} {communityStart}–{t('page.present')}</span></p>
+          <h2 id="speaking-community-title" class="mono-title">ReactJS Colombia<span data-speaking-stop>.</span></h2>
+          <p>{t('page.since2017IVeHelpedCreate')}</p>
+        </div>
 
-      <Card
-        as="article"
-        aria-labelledby="speaking-community-heading"
-        data-speaking-community
-        data-community-dossier
-        variant="unstyled"
-      >
-        <div data-community-dossier-grid>
-          <header data-community-cover>
-            <p data-community-role>{localizePageSource(pageLocale, communityWork.data.role ?? '')}</p>
-            <h3 id="speaking-community-heading">
-              {t('page.buildingACommunityWhereEngineersCan')}
-            </h3>
-            <span data-community-symbol>
-              <Icon name="users-round" class="size-6" />
-            </span>
-          </header>
-
-          <div data-community-body>
-            <p data-community-copy>
-              {t('speaking.communityDescription')}
-            </p>
-
-            <ul aria-label={t('page.communityImpact')} data-community-evidence>
+        <article aria-labelledby="speaking-community-heading" data-speaking-band-row>
+          <figure data-speaking-band-cover>
+            <div class="mono-frame" data-mono-mask>
+              {communityCover && <Image alt={communityWork.data.coverImage?.alt ?? ''} src={communityCover} widths={[480, 720, 960, 1280]} sizes="(min-width: 64rem) 46vw, 92vw" format="webp" loading="lazy" />}
+            </div>
+            <figcaption class="mono-chip"><span>{localizePageSource(pageLocale, communityWork.data.role ?? '')}</span><YearMark year={communityWork.data.startingDate.getUTCFullYear()} /></figcaption>
+          </figure>
+          <div data-speaking-band-body data-mono-reveal>
+            <h3 id="speaking-community-heading">{t('page.buildingACommunityWhereEngineersCan')}</h3>
+            <p>{t('speaking.communityDescription')}</p>
+            <ul aria-label={t('page.communityImpact')} data-speaking-band-impact>
               {communityWork.data.impactMetrics.map((metric, index) => (
-                <li>
-                  <span aria-hidden="true" data-community-number>{String(index + 1).padStart(2, '0')}</span>
-                  <span>{localizePageSource(pageLocale, metric)}</span>
-                </li>
+                <li><span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>{localizePageSource(pageLocale, metric)}</li>
               ))}
             </ul>
+            <div data-speaking-band-actions>
+              {communityWork.data.liveDemoUrl && (
+                <a class="mono-pill" data-tone="paper" href={localizePath(communityWork.data.liveDemoUrl, pageLocale)} rel="noopener noreferrer" target="_blank"><RollText>{t('page.visitTheCommunity')}</RollText> <ArrowExchange direction="up-right" /></a>
+              )}
+              <a data-speaking-band-link href={localizePath(getPortfolioPath(communityWork.id), pageLocale)}>
+                <RollText>{t('page.readTheCommunityStory')}</RollText>
+                <ArrowExchange direction="right" />
+              </a>
+            </div>
           </div>
-        </div>
-
-        <footer class="section-actions" data-community-actions>
-          {communityWork.data.liveDemoUrl && (
-            <ButtonLink href={localizePath(communityWork.data.liveDemoUrl, pageLocale)} newTab showArrow>
-              {t('page.visitTheCommunity')}
-            </ButtonLink>
-          )}
-          <ButtonLink href={localizePath(getPortfolioPath(communityWork.id), pageLocale)} showArrow variant="secondary">
-            {t('page.readTheCommunityStory')}
-          </ButtonLink>
-        </footer>
-      </Card>
-    </PageSection>
+        </article>
+      </div>
+    </section>
   )}
 
-  <PageSection layout="stacked">
-    <SectionHeader
-      description={t('page.clearExplanationsAndGenerousKnowledgeSharing')}
-      eyebrow={t('page.inTheirWords')}
-      linkHref="/about/#about-recommendations"
-      linkLabel={t('page.readMoreRecommendations')}
-      title={t('page.complexIdeasExplainedClearly')}
-    />
-    <div data-speaking-testimonials>
-      {speakingTestimonials.map(({ avatarInitials, avatarUrl, name, quote, relationship, role }) => (
-        <TestimonialCard authorName={name} avatarInitials={avatarInitials} avatarUrl={avatarUrl} quote={quote} relationship={relationship} role={role} />
-      ))}
-    </div>
-  </PageSection>
+  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-speaking-sheet>
+    <section class="mono-shell" aria-labelledby="speaking-voices-heading" data-speaking-voices>
+      <MonoHeading headingId="speaking-voices-heading" label={t('page.inTheirWords')} title={t('page.complexIdeasExplainedClearly')}>
+        <p>{t('page.clearExplanationsAndGenerousKnowledgeSharing')}</p>
+        <a class="mono-text-link" data-text-link href={localizePath('/about/#about-recommendations', pageLocale)}>
+          <span data-text-link-label><RollText>{t('page.readMoreRecommendations')}</RollText></span>
+          <ArrowExchange direction="right" />
+        </a>
+      </MonoHeading>
+      <TestimonialSpotlight items={speakingTestimonials} />
+    </section>
 
-  <PageSection>
-    <SectionHeader
-      description={t('page.shareALittleContextAndICan')}
-      eyebrow={t('page.booking')}
-      title={t('page.bringTheAudienceILlShape')}
-    />
+    <section id="speaking-booking" class="mono-shell" aria-labelledby="speaking-booking-title">
+      <MonoHeading headingId="speaking-booking-title" label={t('page.booking')} title={t('page.bringTheAudienceILlShape')}>
+        <p>{t('page.shareALittleContextAndICan')}</p>
+      </MonoHeading>
 
-    <Card
-      as="section"
-      aria-labelledby="speaking-booking-heading"
-      data-speaking-booking
-      data-speaking-invitation
-      variant="unstyled"
-    >
-      <div data-invitation-grid>
-        <div data-invitation-cover>
-          <span data-invitation-icon><Icon
-name="messages-square"
-class="size-6.5"
-                                     /></span>
+      <section aria-labelledby="speaking-booking-heading" data-speaking-booking>
+        <div data-speaking-brief data-mono-slide>
           <h3 id="speaking-booking-heading">{t('page.startWithABrief')}</h3>
-          <p>
-            {t('page.includeTheEventAudienceDateRange')}
-          </p>
-          <div data-invitation-action>
-            <div>
-              <p data-invitation-channel-label>{t('page.forAQuickIntroduction')}</p>
-              <ButtonLink className="w-full" href={localizePath(speakingWhatsAppHref, pageLocale)} newTab showArrow>
-                {t('page.messageOnWhatsapp')}
-              </ButtonLink>
-            </div>
-            <div data-invitation-secondary>
-              <p data-invitation-channel-label>{t('page.ratherTalkItThrough')}</p>
-              <Link data-invitation-link href={localizePath(siteConfig.contact.calendar, pageLocale)} newTab variant="inherit">
-                <span>{t('page.bookACall')}</span><ArrowExchange data-invitation-link-icon direction="up-right" size="sm" />
-              </Link>
-              <Link data-invitation-link href={localizePath(siteConfig.contact.linkedin, pageLocale)} newTab variant="inherit">
-                <span>{t('page.sendAFullerBriefOnLinkedin')}</span><ArrowExchange data-invitation-link-icon direction="up-right" size="sm" />
-              </Link>
-            </div>
+          <p>{t('page.includeTheEventAudienceDateRange')}</p>
+          <div data-speaking-brief-channel>
+            <p>{t('page.forAQuickIntroduction')}</p>
+            <a class="mono-pill" href={localizePath(speakingWhatsAppHref, pageLocale)} rel="noopener noreferrer" target="_blank"><RollText>{t('page.messageOnWhatsapp')}</RollText> <ArrowExchange direction="up-right" /></a>
+          </div>
+          <div data-speaking-brief-channel>
+            <p>{t('page.ratherTalkItThrough')}</p>
+            <a data-text-link href={localizePath(siteConfig.contact.calendar, pageLocale)} rel="noopener noreferrer" target="_blank">
+              <span data-text-link-label><RollText>{t('page.bookACall')}</RollText></span>
+              <ArrowExchange direction="up-right" />
+            </a>
+            <a data-text-link href={localizePath(siteConfig.contact.linkedin, pageLocale)} rel="noopener noreferrer" target="_blank">
+              <span data-text-link-label><RollText>{t('page.sendAFullerBriefOnLinkedin')}</RollText></span>
+              <ArrowExchange direction="up-right" />
+            </a>
           </div>
         </div>
-
-        <RevealGroup data-invitation-notes stagger={60} threshold={0}>
-          {bookingNotes.map(note => (
-            <div data-invitation-note>
-              <h3>{note.label}</h3>
-              <p>{note.value}</p>
-            </div>
+        <ol data-motion-stagger data-speaking-notes>
+          {bookingNotes.map(({ label, value }, index) => (
+            <li>
+              <span data-speaking-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+              <h3>{label}</h3>
+              <p>{value}</p>
+            </li>
           ))}
-        </RevealGroup>
-      </div>
-    </Card>
-  </PageSection>
+        </ol>
+      </section>
+    </section>
+  </div>
 
+  <MonoContact />
 </PageLayout>
-
-<style>
-  [data-speaking-guide-container] { container: speaking-guide / inline-size; }
-  [data-speaking-guide] { --guide-accent: var(--brand); margin-top: 2.5rem; }
-  :global(:root[data-theme='santi020k-dark']) [data-speaking-guide] { --guide-accent: var(--accent); }
-  [data-speaking-guide] > p { color: hsl(var(--ink-soft)); font-size: 0.6875rem; line-height: 1.8; letter-spacing: 0.1em; text-transform: uppercase; }
-  [data-speaking-guide] ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 1rem 0 0; padding: 0; border-bottom: 1px solid hsl(var(--line)); list-style: none; }
-  [data-speaking-guide] li { min-width: 0; }
-  [data-speaking-guide] :global(a) { display: flex; align-items: center; justify-content: space-between; gap: 0.625rem; min-height: 4.25rem; padding: 0.875rem 1.25rem 0.875rem 0; border-top: 1px solid hsl(var(--line)); color: hsl(var(--ink)); font-size: 0.8125rem; font-weight: 500; line-height: 1.8; text-decoration: none; }
-  [data-speaking-guide-copy] { display: flex; align-items: center; gap: 0.625rem; min-width: 0; }
-  [data-speaking-guide-copy] > span:last-child { min-width: 0; overflow-wrap: anywhere; }
-  [data-speaking-guide-number] { color: hsl(var(--guide-accent)); font-size: 0.6875rem; font-weight: 400; }
-  [data-speaking-guide] :global([data-speaking-guide-arrow]) { flex-shrink: 0; color: hsl(var(--guide-accent)); }
-  [data-speaking-guide] :global(a:hover) { color: hsl(var(--guide-accent)); text-decoration: underline; text-underline-offset: 0.25rem; }
-  [data-speaking-guide] :global(a:focus-visible) { outline: 2px solid hsl(var(--guide-accent)); outline-offset: 0.25rem; }
-  @container speaking-guide (width < 36rem) {
-    [data-speaking-guide] ol { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
-    [data-speaking-guide] :global(a) { min-height: 3rem; padding: 0.625rem 0; }
-  }
-
-  [data-community-dossier][data-slot='card'] {
-    padding: 0;
-    border: 1px solid hsl(var(--line));
-    border-radius: 1.75rem 1.75rem 0.5rem 1.75rem;
-    background: hsl(var(--surface));
-  }
-
-  [data-community-dossier-grid] { display: grid; grid-template-columns: minmax(0, 1fr); }
-
-  [data-community-cover] {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    align-items: start;
-    gap: 1.5rem;
-    padding: 1.75rem 1.625rem;
-    border-radius: 1.6875rem 1.6875rem 0 0;
-    background: hsl(var(--brand-soft));
-  }
-
-  [data-community-role] {
-    margin: 0;
-    color: hsl(var(--brand));
-    font-size: 0.6875rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  /* The cover aligns items to the start, so without a cap the title grows to its
-     longest word. Keep it within the cover so long words still break when the
-     browser has no hyphenation dictionary for the page language. */
-  [data-community-cover] h3 {
-    max-width: 100%;
-    margin: 0;
-    color: hsl(var(--ink));
-    font-size: 1.875rem;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.05em;
-  }
-
-  [data-community-symbol] {
-    display: none;
-    width: 3.375rem;
-    height: 3.375rem;
-    align-items: center;
-    justify-content: center;
-    margin-top: auto;
-    border: 1px solid hsl(var(--line));
-    border-radius: 1rem;
-    background: hsl(var(--surface));
-    color: hsl(var(--brand));
-  }
-
-  [data-community-body] { min-width: 0; padding: 1.75rem 1.625rem; }
-
-  [data-community-copy] {
-    margin: 0;
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.9;
-    letter-spacing: 0;
-  }
-
-  [data-community-evidence] { display: grid; margin: 1.375rem 0 0; padding: 0; list-style: none; }
-
-  [data-community-evidence] li {
-    display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: 0.75rem;
-    padding-block: 1rem;
-    border-top: 1px solid hsl(var(--line));
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.8;
-    letter-spacing: 0;
-  }
-
-  [data-community-number] { padding-top: 0.125rem; color: hsl(var(--brand)); font-size: 0.6875rem; }
-  [data-community-actions] { padding: 1.375rem 1.625rem; border-top: 1px solid hsl(var(--line)); }
-
-  :global([data-theme='santi020k-dark']) [data-community-role] { color: color-mix(in srgb, hsl(var(--accent)) 85%, hsl(var(--ink))); }
-  :global([data-theme='santi020k-dark']) :is([data-community-number], [data-community-symbol]) { color: hsl(var(--accent)); }
-
-  @container speaking-community (width >= 32rem) {
-    [data-community-dossier-grid] { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
-    [data-community-cover] { border-top-right-radius: 0; }
-    [data-community-symbol] { display: flex; }
-  }
-
-  @container speaking-community (width < 22rem) {
-    [data-community-cover], [data-community-body], [data-community-actions] { padding: 1.5rem; }
-    [data-community-cover] h3 { font-size: 1.75rem; }
-  }
-
-  @container speaking-community (width < 14rem) {
-    [data-community-cover], [data-community-body], [data-community-actions] { padding-inline: 0.75rem; }
-    [data-community-cover] h3 { font-size: 1.5rem; }
-    [data-community-evidence] li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-  }
-
-  [data-speaking-invitation][data-slot='card'] {
-    padding: 0;
-    border: 1px solid hsl(var(--line));
-    border-radius: 1.75rem 1.75rem 0.5rem 1.75rem;
-    background: hsl(var(--surface));
-  }
-
-  [data-invitation-grid] { display: grid; grid-template-columns: minmax(0, 1fr); }
-
-  [data-invitation-cover] {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    align-items: start;
-    gap: 1.25rem;
-    padding: 1.875rem 1.625rem;
-    border-radius: 1.6875rem 1.6875rem 0 0;
-    background: hsl(var(--brand-soft));
-  }
-
-  [data-invitation-icon] { color: hsl(var(--brand)); }
-
-  [data-invitation-cover] h3 {
-    max-width: 10ch;
-    margin: 0;
-    color: hsl(var(--ink));
-    font-size: 2rem;
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.055em;
-    text-wrap: balance;
-  }
-
-  [data-speaking-invitation] p {
-    margin: 0;
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.9;
-    letter-spacing: 0;
-  }
-
-  [data-invitation-action] { width: 100%; max-width: 100%; margin-top: auto; }
-  [data-speaking-invitation] [data-invitation-channel-label] { margin-bottom: 0.5rem; font-size: 0.6875rem; line-height: 1.8; }
-  [data-invitation-secondary] { display: grid; gap: 0.25rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid hsl(var(--line)); }
-  [data-speaking-testimonials] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-  @media (max-width: 63.99rem) {
-    [data-speaking-testimonials] { grid-template-columns: minmax(0, 1fr); }
-  }
-  [data-invitation-link] { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: 0.75rem; color: hsl(var(--ink)); font-size: 0.75rem; font-weight: 500; line-height: 1.8; text-decoration: none; }
-  [data-invitation-link] span { min-width: 0; overflow-wrap: anywhere; }
-  [data-invitation-link] :global([data-invitation-link-icon]) { flex-shrink: 0; color: hsl(var(--brand)); }
-  [data-invitation-link]:hover span { text-decoration: underline; text-underline-offset: 0.25rem; }
-  [data-invitation-link]:focus-visible { outline: 2px solid hsl(var(--brand)); outline-offset: 0.25rem; }
-  [data-invitation-notes] { min-width: 0; padding: 0.625rem 1.625rem; }
-  [data-invitation-note] { padding-block: 1.4375rem; }
-  [data-invitation-note] + [data-invitation-note] { border-top: 1px solid hsl(var(--line)); }
-
-  [data-invitation-note] h3 {
-    margin: 0 0 0.625rem;
-    color: hsl(var(--ink));
-    font-size: 1.1875rem;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.035em;
-  }
-
-  :global([data-theme='santi020k-dark']) [data-invitation-icon] { color: hsl(var(--accent)); }
-  :global([data-theme='santi020k-dark']) [data-invitation-link] :global([data-invitation-link-icon]) { color: hsl(var(--accent)); }
-
-  @container speaking-booking (width >= 32rem) {
-    [data-invitation-grid] { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
-    [data-invitation-cover] { border-radius: 1.6875rem 0 0 1.6875rem; }
-  }
-
-  @container speaking-booking (width < 20rem) {
-    [data-invitation-cover] { padding: 1.5rem 1.25rem; }
-    [data-invitation-notes] { padding-inline: 1.25rem; }
-  }
-
-  @container speaking-booking (width < 14rem) {
-    [data-invitation-cover] { padding: 1.25rem 0.75rem; }
-    [data-invitation-cover] h3 { font-size: 1.5rem; }
-    [data-invitation-notes] { padding-inline: 0.75rem; }
-  }
-</style>

@@ -1,0 +1,29 @@
+---
+/**
+ * A band of poster-scale words that drifts sideways and speeds up with the scroll.
+ * Decorative: the same disciplines are listed in the opening, so the band is hidden from
+ * assistive technology. Without motion it rests as a single line.
+ */
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+const t = pageTranslator(getLocale(Astro.url.pathname))
+const words = [
+  t('home.mono.marquee.build'),
+  t('home.mono.marquee.lead'),
+  t('home.mono.marquee.ship'),
+  t('home.mono.marquee.teach')
+]
+---
+
+<div aria-hidden="true" data-marquee data-mono-marquee>
+  <div data-marquee-track>
+    {[0, 1].map(() => (
+      <div data-marquee-set>
+        {words.map((word, index) => (
+          <span data-marquee-word data-outline={index % 2 === 1 ? '' : undefined}>{word}<span data-marquee-star>✦</span></span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

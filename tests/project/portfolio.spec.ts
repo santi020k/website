@@ -18,11 +18,11 @@ const openProjectContents = async (page: Page) => {
 const expectImageLoaded = async (image: Locator) => {
   await image.scrollIntoViewIfNeeded()
   await expect(image).toBeVisible()
-  await expect.poll(async () => image.evaluate(element => (
-    element instanceof HTMLImageElement &&
-    element.complete &&
-    element.naturalWidth > 0
-  ))).toBe(true)
+  await expect
+    .poll(async () =>
+      image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
+    )
+    .toBe(true)
 }
 
 // Intrinsic srcset dimensions and rendered CSS pixels can round independently
@@ -34,11 +34,15 @@ const expectImageAspectRatio = async (image: Locator, ratio: number, renderedRat
 
     const rect = element.getBoundingClientRect()
     const style = getComputedStyle(element)
-    const horizontalInset = Number.parseFloat(style.borderLeftWidth) +
-      Number.parseFloat(style.borderRightWidth) + Number.parseFloat(style.paddingLeft) +
+    const horizontalInset =
+      Number.parseFloat(style.borderLeftWidth) +
+      Number.parseFloat(style.borderRightWidth) +
+      Number.parseFloat(style.paddingLeft) +
       Number.parseFloat(style.paddingRight)
-    const verticalInset = Number.parseFloat(style.borderTopWidth) +
-      Number.parseFloat(style.borderBottomWidth) + Number.parseFloat(style.paddingTop) +
+    const verticalInset =
+      Number.parseFloat(style.borderTopWidth) +
+      Number.parseFloat(style.borderBottomWidth) +
+      Number.parseFloat(style.paddingTop) +
       Number.parseFloat(style.paddingBottom)
 
     return {
@@ -80,12 +84,8 @@ const expectReadableProjectTitleGradient = async (page: Page) => {
 
     return {
       backgroundImage: getComputedStyle(element).backgroundImage,
-      primary: projectStyle.getPropertyValue(
-        `--project-title-primary-readable${suffix}`
-      ).trim(),
-      secondary: projectStyle.getPropertyValue(
-        `--project-title-secondary-readable${suffix}`
-      ).trim()
+      primary: projectStyle.getPropertyValue(`--project-title-primary-readable${suffix}`).trim(),
+      secondary: projectStyle.getPropertyValue(`--project-title-secondary-readable${suffix}`).trim()
     }
   }, theme)
 
@@ -95,15 +95,15 @@ const expectReadableProjectTitleGradient = async (page: Page) => {
 
   const canvas = theme === 'santi020k-dark' ? PROJECT_DARK_CANVAS : PROJECT_LIGHT_CANVAS
 
-  expect(getProjectGradientMinimumContrast(
-    renderedGradient.primary,
-    renderedGradient.secondary,
-    canvas
-  )).toBeGreaterThanOrEqual(MINIMUM_PROJECT_TEXT_CONTRAST)
+  expect(
+    getProjectGradientMinimumContrast(renderedGradient.primary, renderedGradient.secondary, canvas)
+  ).toBeGreaterThanOrEqual(MINIMUM_PROJECT_TEXT_CONTRAST)
 }
 
 test.describe('Portfolio page', () => {
-  test('keeps project artwork clear and the opening in reading order at narrow and enlarged sizes', async ({ page }) => {
+  test('keeps project artwork clear and the opening in reading order at narrow and enlarged sizes', async ({
+    page
+  }) => {
     await page.goto('/portfolio/roadscore/')
 
     for (const width of [375, 1440]) {
@@ -164,13 +164,16 @@ test.describe('Portfolio page', () => {
     await page.goto('/work/')
 
     const technologyIndexLink = page.getByRole('navigation', { name: 'Continue exploring work' }).getByRole('link', {
-      name: 'Technology index Explore the full toolkit Browse the tools used across all projects.', exact: true
+      name: 'Technology index Explore the full toolkit Browse the tools used across all projects.',
+      exact: true
     })
 
     await expect(technologyIndexLink).toBeVisible()
     await technologyIndexLink.click()
     await expect(page).toHaveURL(/\/technologies\/$/)
-    await expect(page.getByRole('heading', { level: 1, name: 'Tools, connected to real work.', exact: true })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Tools, connected to real work.', exact: true })
+    ).toBeVisible()
   })
 
   test('work timeline should render chronological folios', async ({ page }) => {
@@ -210,8 +213,7 @@ test.describe('Portfolio page', () => {
     const restingColor = await title.evaluate(element => getComputedStyle(element).color)
 
     await activeLink.hover()
-    await expect.poll(async () => title.evaluate(element => getComputedStyle(element).color))
-      .not.toBe(restingColor)
+    await expect.poll(async () => title.evaluate(element => getComputedStyle(element).color)).not.toBe(restingColor)
   })
 
   test('work page keeps readable content and case-study navigation on mobile', async ({ page }) => {
@@ -284,7 +286,10 @@ test.describe('Portfolio page', () => {
       expect(await spotlights.count()).toBeGreaterThan(0)
       for (const card of await spotlights.all()) {
         await expect(card).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-        await expect(card.locator('[data-portfolio-project-body]')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+        await expect(card.locator('[data-portfolio-project-body]')).not.toHaveCSS(
+          'background-color',
+          'rgba(0, 0, 0, 0)'
+        )
       }
       for (const route of ['/portfolio/smith-commerce/', '/portfolio/lumen-ui/']) {
         await page.goto(route)
@@ -299,7 +304,7 @@ test.describe('Portfolio page', () => {
     })
   }
 
-  // Approved spotlight design (docs/sculpted-style-guide.md): featured cards use
+  // Approved spotlight design (docs/archive/v5-sculpted-style-guide.md): featured cards use
   // 4:3 artwork beside the sheet from 56rem of card width, 2:1 artwork above it at
   // intermediate widths, and a 4:3 crop below 36.25rem. Supporting cards keep 16:10
   // until the same 36.25rem threshold. Include the two-column breakpoint explicitly.
@@ -409,8 +414,7 @@ test.describe('Portfolio page', () => {
     await page.evaluate(() => {
       window.scrollTo(0, document.documentElement.scrollHeight)
     })
-    await expect.poll(async () => Number(await readingProgress.getAttribute('aria-valuenow')))
-      .toBeGreaterThan(90)
+    await expect.poll(async () => Number(await readingProgress.getAttribute('aria-valuenow'))).toBeGreaterThan(90)
 
     // Accessibility audit
     await expect(page.locator('body')).toBeVisible()

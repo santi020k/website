@@ -1,0 +1,955 @@
+@reference "../global.css";
+
+/* ─── /speaking/ (and /es/speaking/) ──────────────────────────────────────────
+ * A v6 studio page: the stage with the section index and the speaker's meta row; a white
+ * sheet with counters from the talk collection, the talks as a labelled index, topics beside
+ * a sticky heading, and formats as numbered rows; the community on a night band; a second
+ * sheet with recommendations and the booking brief; then the shared contact panel.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* ─── Stage ─────────────────────────────────────────────────────────────────── */
+[data-speaking-guide] ol {
+  display: grid;
+  margin: calc(0.5 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-speaking-guide] a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(0.75 * var(--u));
+  min-height: calc(1.75 * var(--u));
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+[data-speaking-guide] a > span:first-child {
+  color: hsl(var(--brand));
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-speaking-guide] a:hover {
+  color: hsl(var(--brand));
+}
+
+[data-speaking-guide] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* The meta row: portrait, name, and role at the left; community and city at the right. */
+[data-speaking-profile] {
+  display: grid;
+  flex: 1;
+  grid-template-columns: calc(3.25 * var(--u)) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem calc(0.875 * var(--u));
+}
+
+[data-speaking-portrait] {
+  width: calc(3.25 * var(--u));
+  height: calc(3.25 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+[data-speaking-profile] p {
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+[data-speaking-profile-name] p + p,
+[data-speaking-profile-name] p span {
+  color: hsl(var(--ink-muted));
+  font-weight: 400;
+}
+
+[data-speaking-profile-facts] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem calc(2.5 * var(--u));
+  margin: 0;
+  text-align: right;
+}
+
+[data-speaking-profile-facts] dt {
+  color: hsl(var(--ink-muted));
+  font-size: calc(0.75 * var(--u));
+}
+
+[data-speaking-profile-facts] dd {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+}
+
+@container mono-stage (width < 40rem) {
+  [data-speaking-profile] {
+    grid-template-columns: calc(3.25 * var(--u)) minmax(0, 1fr);
+  }
+  [data-speaking-profile-facts] {
+    grid-column: 1 / -1;
+    justify-content: start;
+    text-align: left;
+  }
+}
+
+/* ─── Sheets ────────────────────────────────────────────────────────────────── */
+/* Display type never outgrows a narrow or zoomed column: the cap follows the container. */
+[data-speaking-sheet] .mono-title {
+  font-size: min(clamp(2.5rem, 7.5vw, calc(7.5 * var(--u))), 12cqi);
+}
+
+/* A count beside a title that wraps sits level with the last line's capitals, not between the
+   lines: the heading's size is registered as a length, so the count can read it in pixels. */
+@property --mono-head-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+[data-speaking-sheet] :is([data-mono-head] > :is(h2, h3), [data-speaking-sticky-heading] > h2),
+[data-mono-stage]:has([data-speaking-guide]) [data-mono-stage-title] {
+  --mono-head-size: 1em;
+}
+
+[data-speaking-sheet] :is([data-mono-head], [data-speaking-sticky-heading] > h2) .mono-count,
+[data-mono-stage]:has([data-speaking-guide]) [data-mono-stage-title] > .mono-count {
+  line-height: 1;
+  vertical-align: calc(0.6 * var(--mono-head-size) - 0.7em);
+}
+
+[data-speaking-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* In numbers: three counters from the talk collection, each with a one-line caption. */
+[data-speaking-stats] > .mono-kicker {
+  margin: 0 0 1.5rem;
+}
+
+[data-speaking-stats-list] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  container: speaking-stats / inline-size;
+}
+
+[data-speaking-stat] {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+}
+
+/* Each counter's rule draws in from the left as the counters rise (data-motion-rule). */
+[data-speaking-stat-rule] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: hsl(var(--ink));
+}
+
+[data-speaking-stat-label] {
+  color: hsl(var(--ink-soft));
+}
+
+[data-speaking-stat-value] {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(4rem, 8.5vw, calc(8.5 * var(--u)));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+[data-speaking-stat-value] > span:last-child:not(:first-child) {
+  color: hsl(var(--brand));
+  font-size: max(1rem, 0.2em);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+[data-speaking-stat-description] {
+  max-width: calc(24 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+@container mono-page (width < 48rem) {
+  [data-speaking-stats-list] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-speaking-stat-value] {
+    font-size: min(4rem, 20cqi);
+  }
+}
+
+/* The talks: labelled columns over one large row per session. */
+[data-speaking-talks] {
+  --talk-inset: clamp(0.5rem, 1vw, 0.875rem);
+  --talk-columns: minmax(0, 0.8fr) minmax(0, 2fr) minmax(0, 0.9fr) calc(7.5 * var(--u));
+  container: speaking-index / inline-size;
+}
+
+[data-speaking-index-columns] {
+  display: grid;
+  grid-template-columns: var(--talk-columns);
+  gap: 0.75rem var(--mono-gutter);
+  margin: 0;
+  padding-bottom: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+}
+
+[data-speaking-index-columns] > :last-child {
+  justify-self: end;
+}
+
+[data-speaking-timeline] {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+/* Each row's rule draws in from the left as the row enters (data-motion-rule), then its
+   columns rise in reading order (data-mono-reveal). */
+[data-speaking-row] {
+  position: relative;
+}
+
+[data-speaking-row-rule] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: hsl(var(--line));
+}
+
+/* The row reaches a little past the column on both sides, so the fill (the shared
+   `data-mono-row-fill`, components/mono-page.css) keeps the text off its edges; the row clips
+   it, so it rises from the row's own rule instead of crossing the row below. */
+[data-speaking-row] > article {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-areas: "event main place date";
+  grid-template-columns: var(--talk-columns);
+  align-items: baseline;
+  gap: 0.75rem var(--mono-gutter);
+  margin-inline: calc(-1 * var(--talk-inset));
+  padding: clamp(1.5rem, 2.6vw, calc(2.5 * var(--u))) var(--talk-inset);
+}
+
+[data-speaking-row] > article[data-mono-row-fill]::before {
+  inset: 0;
+}
+
+[data-session-event] {
+  grid-area: event;
+  color: hsl(var(--ink));
+  font-size: calc(0.9375 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-session-main] {
+  grid-area: main;
+  min-width: 0;
+}
+
+[data-session-title] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 2.6vw, calc(2.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+[data-session-description] {
+  max-width: 56ch;
+  margin-top: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-session-tags] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.625rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  color: hsl(var(--ink-muted));
+  font-size: calc(0.8125 * var(--u));
+  list-style: none;
+}
+
+[data-session-tags] li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+[data-session-tags] li + li::before {
+  width: 0.25rem;
+  height: 0.25rem;
+  flex-shrink: 0;
+  align-self: center;
+  border-radius: 50%;
+  background: hsl(var(--brand));
+  content: "";
+}
+
+[data-session-links] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(1.75 * var(--u));
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-session-links] li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.625rem;
+  min-width: 0;
+}
+
+[data-session-link-kind] {
+  color: hsl(var(--ink-muted));
+  font-size: calc(0.75 * var(--u));
+}
+
+[data-session-links] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+}
+
+[data-session-links] a svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-session-place] {
+  grid-area: place;
+  min-width: 0;
+  color: hsl(var(--ink));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.45;
+}
+
+[data-session-audience] {
+  margin-top: 0.25rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+}
+
+[data-session-date] {
+  display: grid;
+  grid-area: date;
+  justify-items: end;
+  gap: 0.375rem;
+  min-width: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.4;
+  text-align: right;
+}
+
+[data-session-year] {
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 2.4vw, calc(2.25 * var(--u)));
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* On the fill every column reads in the fill's ink (the tags, links, place, and date set their
+   own colours, so they inherit here), the decorative marks soften, and the year spins once
+   more, as year marks do inside links. Sessions without links rise the same fill on hover. */
+@media (hover: hover) and (pointer: fine) {
+  [data-speaking-row] > article[data-mono-row-fill]:not(:has(a)):hover {
+    color: var(--row-fill-ink);
+
+    &::before {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0s;
+    }
+
+    & :is(h3, p, span, time) {
+      color: inherit;
+    }
+  }
+
+  [data-speaking-row] > article[data-mono-row-fill]:is(:hover, :focus-within) {
+    &
+      :is(
+        [data-session-main],
+        [data-session-place],
+        [data-session-date],
+        [data-session-tags],
+        [data-session-tags] li,
+        [data-session-links] :is(li, a)
+      ) {
+      color: inherit;
+    }
+
+    & [data-session-tags] li + li::before {
+      background: currentcolor;
+      opacity: 0.6;
+    }
+
+    & [data-session-evidence] {
+      opacity: 0.72;
+    }
+
+    & .mono-label::before,
+    & .mono-label::after {
+      color: inherit;
+    }
+
+    & a[data-text-link] {
+      --text-link-emphasis: var(--row-fill-ink);
+    }
+
+    & a:focus-visible {
+      outline-color: currentcolor;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-speaking-row] > article[data-mono-row-fill]:hover [data-year-mark-reel] {
+    translate: 0 calc(-1em * (var(--digit) + 20));
+    transition: translate 1.1s var(--ease-mono) calc(var(--digit-index) * 0.07s);
+  }
+}
+
+@container speaking-index (width < 52rem) {
+  [data-speaking-index-columns] {
+    display: none;
+  }
+
+  [data-speaking-row] > article {
+    grid-template-areas:
+      "event date"
+      "place date"
+      "main main";
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.875rem;
+  }
+
+  [data-session-title] {
+    font-size: min(clamp(1.5rem, 6vw, 2.25rem), 9cqi);
+  }
+}
+
+@container speaking-index (width < 20rem) {
+  [data-speaking-row] > article {
+    grid-template-areas: "date" "event" "place" "main";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-session-date] {
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+/* Topics: a sticky heading beside six numbered subjects. */
+[data-speaking-topics] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 3rem var(--mono-gutter);
+}
+
+[data-speaking-sticky-heading] {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+[data-speaking-sticky-heading] > h2 {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+[data-speaking-sticky-heading] > p {
+  max-width: calc(26 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-speaking-sticky-heading] .mono-text-link .mono-count {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+[data-speaking-topic-list],
+[data-speaking-format-list],
+[data-speaking-notes] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-speaking-topic] {
+  display: grid;
+  grid-template-columns: calc(3.5 * var(--u)) minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-speaking-topic]:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-speaking-topic] > [data-speaking-index] {
+  grid-row: span 3;
+  line-height: 2.1;
+}
+
+:is([data-speaking-topic], [data-speaking-format]) h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.25rem, 1.8vw, calc(1.75 * var(--u)));
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+:is([data-speaking-topic], [data-speaking-format]) h3 > span {
+  color: hsl(var(--ink-soft));
+}
+
+[data-speaking-topic] > p {
+  max-width: calc(38 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-speaking-source] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+
+[data-speaking-source] > span,
+[data-speaking-format-fit] > span {
+  color: hsl(var(--ink-muted));
+  font-size: calc(0.8125 * var(--u));
+}
+
+:is([data-speaking-source], [data-speaking-format-copy], [data-speaking-brief-channel]) a[data-text-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+}
+
+:is([data-speaking-source], [data-speaking-format-copy], [data-speaking-brief-channel], [data-speaking-sticky-heading])
+  a
+  svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+@container mono-page (width < 52rem) {
+  [data-speaking-topics] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-speaking-sticky-heading] {
+    position: static;
+  }
+}
+
+/* Formats: numbered rows with the fit and a link to the brief. */
+[data-speaking-format] {
+  display: grid;
+  grid-template-columns: calc(5 * var(--u)) minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-speaking-format]:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-speaking-format] > [data-speaking-index] {
+  line-height: 2.2;
+}
+
+[data-speaking-format] h3 {
+  font-size: clamp(1.5rem, 2.6vw, calc(2.5 * var(--u)));
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+[data-speaking-format] h3 > span {
+  display: block;
+}
+
+[data-speaking-format-copy] {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-speaking-format-fit] {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+@container mono-page (width < 52rem) {
+  [data-speaking-format] {
+    grid-template-columns: calc(3.5 * var(--u)) minmax(0, 1fr);
+  }
+  [data-speaking-format-copy] {
+    grid-column: 2;
+  }
+}
+
+/* ─── Community: the night band ────────────────────────────────────────────── */
+[data-speaking-band] {
+  --mono-curtain: var(--color-mono-night);
+}
+
+[data-speaking-band] .mono-kicker,
+[data-speaking-band] .mono-title {
+  color: #fff;
+}
+
+[data-speaking-band] .mono-label::before,
+[data-speaking-band] .mono-label::after,
+[data-speaking-stop] {
+  color: var(--color-mono-violet);
+}
+
+[data-speaking-band-heading] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, calc(24 * var(--u)));
+  align-items: end;
+  gap: 1.25rem var(--mono-gutter);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+[data-speaking-band-heading] > .mono-kicker {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+[data-speaking-band-heading] > h2 {
+  max-width: 100%;
+  margin: 0;
+  font-size: min(clamp(2.5rem, 7.5vw, calc(7.5 * var(--u))), 12cqi);
+  overflow-wrap: break-word;
+}
+
+[data-speaking-band-heading] > p,
+[data-speaking-band-body] > p {
+  color: hsl(0 0% 100% / 0.72);
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-speaking-band-row] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2.5rem var(--mono-gutter);
+}
+
+[data-speaking-band-cover] {
+  position: relative;
+  margin: 0;
+}
+
+[data-speaking-band-cover] .mono-frame {
+  aspect-ratio: 16 / 10;
+}
+
+[data-speaking-band-cover] .mono-chip {
+  z-index: 3;
+}
+
+[data-speaking-band-body] {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+[data-speaking-band-body] h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.75rem, 3vw, calc(3 * var(--u)));
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+[data-speaking-band-impact] {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-speaking-band-impact] li {
+  display: grid;
+  grid-template-columns: calc(3 * var(--u)) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid hsl(0 0% 100% / 0.14);
+  color: #fff;
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.5;
+}
+
+[data-speaking-band-impact] li:last-child {
+  border-bottom: 1px solid hsl(0 0% 100% / 0.14);
+}
+
+[data-speaking-band-impact] li > span {
+  color: var(--color-mono-violet);
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-speaking-band-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem calc(1.5 * var(--u));
+  margin-top: 0.5rem;
+}
+
+[data-speaking-band-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+[data-speaking-band] :is(.mono-pill, [data-speaking-band-link]) svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-speaking-band-link]:hover {
+  color: var(--color-mono-violet);
+}
+
+[data-speaking-band-link]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@container mono-band (width < 52rem) {
+  [data-speaking-band-heading],
+  [data-speaking-band-row] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Booking: the brief beside three notes ─────────────────────────────────── */
+[data-speaking-booking] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 2.5rem var(--mono-gutter);
+}
+
+[data-speaking-brief] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, calc(2.5 * var(--u)));
+  border-radius: calc(1.2 * var(--radius-mono));
+  background: hsl(var(--surface));
+}
+
+[data-speaking-brief] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: min(clamp(2rem, 4vw, calc(4 * var(--u))), 11cqi);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+[data-speaking-brief] > p {
+  max-width: calc(30 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-speaking-brief-channel] {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 1.25rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-speaking-brief-channel] > p {
+  color: hsl(var(--ink-muted));
+  font-size: calc(0.8125 * var(--u));
+}
+
+[data-speaking-brief-channel] .mono-pill svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-speaking-notes] li {
+  display: grid;
+  grid-template-columns: calc(3.5 * var(--u)) minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-speaking-notes] li:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-speaking-notes] li > [data-speaking-index] {
+  grid-row: span 2;
+  line-height: 2.1;
+}
+
+[data-speaking-notes] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.25rem, 1.8vw, calc(1.75 * var(--u)));
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+[data-speaking-notes] p {
+  max-width: calc(38 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+@container mono-page (width < 52rem) {
+  [data-speaking-booking] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Narrow or zoomed columns: the numbers sit above each item, so links keep the full width. */
+@container mono-page (width < 30rem) {
+  [data-speaking-topic],
+  [data-speaking-format],
+  [data-speaking-notes] li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-speaking-format-copy] {
+    grid-column: 1;
+  }
+
+  :is([data-speaking-topic], [data-speaking-format], [data-speaking-notes] li) > [data-speaking-index] {
+    grid-row: auto;
+    line-height: 1.4;
+  }
+}
+
+/* ─── Themes, preferences, print ────────────────────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-speaking-stat-rule] {
+  background: hsl(var(--line));
+}
+
+:root[data-theme="santi020k-dark"] [data-speaking-brief] {
+  background: hsl(var(--canvas));
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+}
+
+/* On the dark theme the sheets and the night band are close in tone: a faint rim keeps the arcs. */
+:root[data-theme="santi020k-dark"] [data-speaking-sheet] {
+  box-shadow:
+    inset 0 1px 0 hsl(var(--brand-soft) / 0.3),
+    inset 0 -1px 0 hsl(var(--brand-soft) / 0.3);
+}
+
+@media (forced-colors: active) {
+  [data-session-tags] li + li::before {
+    background: CanvasText;
+  }
+  [data-speaking-brief] {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  [data-speaking-band] {
+    background: none;
+    color: inherit;
+  }
+}

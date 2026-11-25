@@ -12,7 +12,7 @@ const roleTranslations = {
   'Technology Coordinator': 'Coordinador de tecnología',
   'Volunteer Technology Coordinator': 'Coordinador voluntario de tecnología',
   'Senior Front End Developer': 'Desarrollador sénior de frontend',
-  'Senior Full Stack Engineer': 'Ingeniero sénior full stack',
+  'Senior Full Stack Engineer': 'Desarrollador sénior full stack',
   'Junior Full Stack Developer': 'Desarrollador júnior full stack',
   'Full Stack Developer': 'Desarrollador full stack',
   'CTO & Co-Founder': 'Director de tecnología y cofundador',
@@ -29,10 +29,13 @@ describe('Spanish collection UI', () => {
     }
   })
 
-  test.each(Object.entries(roleTranslations))('localizes the %s role while preserving its English source', (source, translation) => {
-    expect(localizeCollectionSource('es', source)).toBe(translation)
-    expect(localizeCollectionSource('en', source)).toBe(source)
-  })
+  test.each(Object.entries(roleTranslations))(
+    'localizes the %s role while preserving its English source',
+    (source, translation) => {
+      expect(localizeCollectionSource('es', source)).toBe(translation)
+      expect(localizeCollectionSource('en', source)).toBe(source)
+    }
+  )
 
   test('uses complete singular and plural portfolio totals in each interface language', () => {
     const english = collectionTranslator()
@@ -90,13 +93,19 @@ describe('Spanish collection UI', () => {
     expect(localizeCollectionSource('es', 'Next page')).toBe('Página siguiente')
     expect(localizeCollectionSource('es', 'Read the case study: Lumen UI')).toBe('Leer el caso de estudio: Lumen UI')
     expect(localizeCollectionSource('es', 'Posts about TypeScript')).toBe('Artículos sobre TypeScript')
-    expect(localizeCollectionSource('es', 'My authored English article title')).toBe('My authored English article title')
+    expect(localizeCollectionSource('es', 'My authored English article title')).toBe(
+      'My authored English article title'
+    )
   })
 
   test('translates page metadata and numbered labels', () => {
     expect(localizeCollectionSource('es', 'Page 2 of 8')).toBe('Página 2 de 8')
-    expect(localizeCollectionSource('es', 'Blog · Page 2 of 8 — Santiago Molina')).toBe('Blog · Página 2 de 8 — Santiago Molina')
-    expect(localizeCollectionSource('es', 'Older writing from page 2 of 8, ordered newest first.')).toBe('Artículos anteriores de la página 2 de 8, de los más recientes a los más antiguos.')
+    expect(localizeCollectionSource('es', 'Blog · Page 2 of 8 — Santiago Molina')).toBe(
+      'Blog · Página 2 de 8 — Santiago Molina'
+    )
+    expect(localizeCollectionSource('es', 'Older writing from page 2 of 8, ordered newest first.')).toBe(
+      'Artículos anteriores de la página 2 de 8, de los más recientes a los más antiguos.'
+    )
     expect(localizeCollectionSource('es', '12 min read')).toBe('12 min de lectura')
     expect(localizeCollectionSource('es', 'Part 03')).toBe('Parte 03')
   })
@@ -110,8 +119,12 @@ describe('Spanish collection UI', () => {
   })
 
   test('keeps names intact in technology descriptions', () => {
-    expect(localizeCollectionSource('es', 'Explore where Node.js shaped the work.')).toBe('Explora dónde Node.js dio forma al trabajo.')
+    expect(localizeCollectionSource('es', 'Explore where Node.js shaped the work.')).toBe(
+      'Explora dónde Node.js dio forma al trabajo.'
+    )
     expect(localizeCollectionSource('es', 'Node.js · Technology')).toBe('Node.js · Tecnología')
-    expect(localizeCollectionSource('es', 'Articles, guides, and personal notes about CI/CD.')).toBe('Artículos, guías y notas personales sobre CI/CD.')
+    expect(localizeCollectionSource('es', 'Articles, guides, and personal notes about CI/CD.')).toBe(
+      'Artículos, guías y notas personales sobre CI/CD.'
+    )
   })
 })

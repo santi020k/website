@@ -75,8 +75,6 @@ export const getTravelControlCopy = (locale: Locale) => {
     visit: t('travel.visit'),
     visits: t('travel.visits'),
     from: t('travel.from'),
-    placeholder: t('travel.placeholder'),
-    notebook: t('travel.notebook'),
-    remaining: t('travel.remaining')
+    placeholder: t('travel.placeholder')
   }
 }

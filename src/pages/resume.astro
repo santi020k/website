@@ -1,5 +1,7 @@
 ---
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
 import ResumeEvidenceNote from '@/components/molecules/ResumeEvidenceNote.astro'
 import PageLayout from '@/layouts/Base.astro'
 
@@ -19,12 +21,7 @@ import { getLocale, localizePath } from '@/i18n'
 import { localizePageSource, pageTranslator } from '@/i18n/page-copy'
 import { selectProjects } from '@/loaders/projects'
 import { getResumeSkillGroups, getResumeSummary, resumeHistoryPaths } from '@/loaders/resume'
-import {
-  AUTHOR_JOB_TITLE,
-  CAREER_START_YEAR,
-  createAuthorSchema,
-  siteConfig
-} from '@/site.config'
+import { AUTHOR_JOB_TITLE, CAREER_START_YEAR, createAuthorSchema, siteConfig } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
@@ -42,6 +39,17 @@ const resumeSections = [
 
 const resumeSkillGroups = getResumeSkillGroups(t, getUniqueTechnologies(allProjects))
 const resumeTechnologyLimit = 8
+const dateFormatter = new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+})
+// The printed range stays as it always was; the screen adds the year mark for the start year.
+const formatRange = (start: Date, end: Date | undefined) =>
+  `${dateFormatter.format(start)} – ${end ? dateFormatter.format(end) : t('page.present')}`
+const currentYear = new Date().getFullYear()
+// Screen-only column labels for the studio CV rows (hidden in print and from assistive technology).
+const resumeColumns = [t('v6.profile.resume.years'), t('v6.profile.resume.company'), t('v6.profile.resume.role')]
 // Keep one crawlable PDF URL across deployments. The response revalidates at
 // the edge, so cache busting does not need to create a new query URL per build.
 const resumePdfPath = '/pdf/cv.pdf'
@@ -65,8 +73,9 @@ const resumePageSchema = {
 ---
 
 <PageLayout
-mainClass="remaining-pages"
-  footerVariant="compact"
+  backdrop="plain"
+  headerVariant="signature"
+  mainClass="remaining-pages"
   meta={{
     description: resumeDescription,
     structuredData: resumePageSchema,
@@ -97,19 +106,20 @@ mainClass="remaining-pages"
           dark:text-accent
           print:text-black
         "
-        >{t('nav.resume')}
+        >{t('nav.resume')}<span class="print:hidden" aria-hidden="true" data-resume-label-stamp data-print-hidden> {currentYear}</span>
         </p>
         <h1
+          data-resume-name
           class="
-            mt-3 text-4xl/[0.98] font-extrabold tracking-[-0.06em] text-ink
+            mt-3 text-4xl/[0.98] font-extrabold tracking-[-0.037em] text-ink
             sm:text-5xl/[0.96]
             print:text-3xl print:tracking-tight
           "
         >
           {siteConfig.author}
         </h1>
-        <p class="mt-2 text-xl text-brand">{localizePageSource(pageLocale, AUTHOR_JOB_TITLE)}</p>
-        <p class="mt-4 max-w-2xl text-ink-soft">{resumeDescription}</p>
+        <p class="mt-2 text-xl text-brand" data-resume-role>{localizePageSource(pageLocale, AUTHOR_JOB_TITLE)}</p>
+        <p class="mt-4 max-w-2xl text-ink-soft" data-resume-summary>{resumeDescription}</p>
       </div>
       <div
         class="
@@ -190,29 +200,24 @@ data-resume-contact-icon
         >
           <ButtonLink
             ariaLabel={t('page.download2PageResumePdf')}
-            class="
-              w-full
-              sm:w-auto
-            "
+            class="mono-pill"
             download="santiago-molina-resume.pdf"
             data-astro-prefetch="false"
             href={localizePath(resumePdfPath, pageLocale)}
-            variant="primary"
+            variant="unstyled"
           >
-            <Icon class="size-4" name="download" /> {t('resume.conciseDownload')}
+            <Icon class="size-4" name="download" /> <RollText>{t('resume.conciseDownload')}</RollText>
           </ButtonLink>
           <ButtonLink
             ariaLabel={t('page.downloadFullCvPdf')}
-            class="
-              w-full
-              sm:w-auto
-            "
+            class="mono-pill"
+            data-tone="outline"
             download="santiago-molina-full-cv.pdf"
             data-astro-prefetch="false"
             href={localizePath(fullResumePdfPath, pageLocale)}
-            variant="secondary"
+            variant="unstyled"
           >
-            <Icon class="size-4" name="download" /> {t('page.fullCv')}
+            <Icon class="size-4" name="download" /> <RollText>{t('page.fullCv')}</RollText>
           </ButtonLink>
         </div>
         <p class="
@@ -223,8 +228,10 @@ data-resume-contact-icon
           {t('page.twoPageResumeForApplicationsFull')}
         </p>
       </div>
+      <div class="print:hidden" aria-hidden="true" data-resume-stage-dots data-print-hidden><span /><span /><span /><span /></div>
     </div>
 
+    <div data-resume-sheet>
     <nav id="resume-index" class="print:hidden" aria-labelledby="resume-index-label" data-resume-index data-print-hidden>
       <p id="resume-index-label">{t('page.onThisPage')}</p>
       <ol role="list">
@@ -250,7 +257,17 @@ class="
         mb-6 border-b border-line pb-2 text-2xl font-semibold
         print:mb-4
       "
-      >{t('shared.experience')}</h2>
+      >{t('shared.experience')}<sup
+class="
+  mono-count
+  print:hidden
+"
+aria-hidden="true"
+data-print-hidden
+                               >({workProjects.length})</sup></h2>
+      <div class="print:hidden" aria-hidden="true" data-resume-columns data-print-hidden>
+        {resumeColumns.map(column => <span>{column}</span>)}
+      </div>
       <div class="
         space-y-8
         print:space-y-6
@@ -270,7 +287,7 @@ class="
                   {project.data.title} <span class="resume-role-text"><span data-resume-role-separator>— </span>{localizePageSource(pageLocale, project.data.role ?? '')}</span>
                 </h3>
                 <span class="text-sm font-medium text-ink-soft" data-resume-date>
-                  {new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(project.data.startingDate)} – {project.data.endingDate ? new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(project.data.endingDate) : t('page.present')}
+                  <span class="print:hidden" aria-hidden="true" data-resume-stamp data-print-hidden><YearMark year={project.data.startingDate.getUTCFullYear()} /></span>{formatRange(project.data.startingDate, project.data.endingDate)}
                 </span>
               </div>
               <p class="mb-3 text-sm text-ink-soft">{localizePageSource(pageLocale, project.data.description)}</p>
@@ -330,7 +347,17 @@ class="
 "
       data-resume-full-only
     >
-      <h2 class="mb-6 border-b border-line pb-2 text-2xl font-semibold">{t('page.earlierExperience')}</h2>
+      <h2 class="mb-6 border-b border-line pb-2 text-2xl font-semibold">{t('page.earlierExperience')}<sup
+class="
+  mono-count
+  print:hidden
+"
+aria-hidden="true"
+data-print-hidden
+                                                                                                     >({earlierWork.length})</sup></h2>
+      <div class="print:hidden" aria-hidden="true" data-resume-columns data-print-hidden>
+        {resumeColumns.map(column => <span>{column}</span>)}
+      </div>
       <div class="divide-y divide-line">
         {
           earlierWork.map(project => (
@@ -353,7 +380,7 @@ class="
                   {project.data.title} <span class="resume-role-text"><span data-resume-role-separator>— </span>{localizePageSource(pageLocale, project.data.role ?? '')}</span>
                 </h3>
                 <span class="text-sm font-medium text-ink-soft" data-resume-date>
-                  {new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(project.data.startingDate)} – {project.data.endingDate ? new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(project.data.endingDate) : t('page.present')}
+                  <span class="print:hidden" aria-hidden="true" data-resume-stamp data-print-hidden><YearMark year={project.data.startingDate.getUTCFullYear()} /></span>{formatRange(project.data.startingDate, project.data.endingDate)}
                 </span>
               </div>
               <p class="text-sm text-ink-soft">{localizePageSource(pageLocale, project.data.description)}</p>
@@ -375,7 +402,17 @@ class="
         mb-6 border-b border-line pb-2 text-2xl font-semibold
         print:mb-4
       "
-      >{t('shared.community')}</h2>
+      >{t('shared.community')}<sup
+class="
+  mono-count
+  print:hidden
+"
+aria-hidden="true"
+data-print-hidden
+                              >({communityWork.length})</sup></h2>
+      <div class="print:hidden" aria-hidden="true" data-resume-columns data-print-hidden>
+        {resumeColumns.map(column => <span>{column}</span>)}
+      </div>
       <div class="
         space-y-8
         print:space-y-6
@@ -395,7 +432,7 @@ class="
                   {project.data.title} <span class="resume-role-text"><span data-resume-role-separator>— </span>{localizePageSource(pageLocale, project.data.role ?? '')}</span>
                 </h3>
                 <span class="text-sm font-medium text-ink-soft" data-resume-date>
-                  {new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(project.data.startingDate)} – {project.data.endingDate ? new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(project.data.endingDate) : t('page.present')}
+                  <span class="print:hidden" aria-hidden="true" data-resume-stamp data-print-hidden><YearMark year={project.data.startingDate.getUTCFullYear()} /></span>{formatRange(project.data.startingDate, project.data.endingDate)}
                 </span>
               </div>
               <p class="mb-3 text-sm text-ink-soft">{localizePageSource(pageLocale, project.data.description)}</p>
@@ -452,7 +489,14 @@ class="
         mb-6 border-b border-line pb-2 text-2xl font-semibold
         print:mb-4
       "
-      >{t('page.skillsAndExpertise')}</h2>
+      >{t('page.skillsAndExpertise')}<sup
+class="
+  mono-count
+  print:hidden
+"
+aria-hidden="true"
+data-print-hidden
+                                     >({resumeSkillGroups.length + 1})</sup></h2>
       <div
 class="
   grid grid-cols-1 gap-6
@@ -491,6 +535,7 @@ data-resume-skills-print
         ))}
       </div>
     </section>
+    </div>
   </div>
 </PageLayout>
 

@@ -1,25 +1,19 @@
 ---
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
-import PolicyContactCard from '@/components/molecules/PolicyContactCard.astro'
-import PolicySections from '@/components/molecules/PolicySections.astro'
-import PageLayout from '@/layouts/Base.astro'
-
-import Link from '@santi020k/lumen-astro/components/Link'
-
+import LegalPage from '@/components/pages/contact/LegalPage.astro'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
+import PageLayout from '@/layouts/Base.astro'
 import { siteConfig } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 
-const description =
-  t('page.termsAndConditionsForUsingSanti020k')
+const description = t('page.termsAndConditionsForUsingSanti020k')
 
 /** Single source of truth for the effective and review dates shown across this page. */
 const effectiveDate = t('page.august252026')
 const lastReviewed = t('page.august252026')
+const reviewedYear = 2026
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', pageLocale) },
@@ -66,42 +60,43 @@ const sections = [
     body: t('page.theseTermsMayBeUpdatedWhen')
   }
 ]
+
+const related = [
+  { href: localizePath('/privacy/', pageLocale), kicker: t('page.legal'), label: t('page.privacyStatement') },
+  {
+    href: localizePath('/accessibility/', pageLocale),
+    kicker: t('page.inclusion'),
+    label: t('page.accessibilityStatement')
+  },
+  { href: localizePath('/', pageLocale), kicker: t('v6.utility.homeDescription'), label: t('page.backHome') }
+]
 ---
 
-<PageLayout mainClass="remaining-pages" footerVariant="compact" meta={meta}>
-  <article class="space-y-12">
-    <PageHero
-      description={t('page.clearExpectationsForUsingThisPortfolio')}
-      eyebrow={t('page.legal')}
-      gradientText={t('page.plainLanguage')}
-      metaItems={[t('page.personalPortfolio'), t('page.educationalContent'), `${t('page.effective')} ${effectiveDate}`]}
-      title={t('page.termsAndConditions')}
-    />
-
-    <PolicySections {sections} />
-
-    <PolicyContactCard label={t('page.questionsOrPermissions')} title={t('page.askBeforeReusingSubstantialMaterial')}>
-      <p>
-        {t('page.forQuestionsAboutTheseTermsOr')}{' '}
-        <Link
-variant="inherit"
-href={localizePath(`mailto:${siteConfig.contact.email}?subject=Terms%20and%20permissions`, pageLocale)}
-        >
-          {siteConfig.contact.email}
-        </Link>.
-      </p>
-      <p slot="note">
-        {t('page.effective')} {effectiveDate}{t('page.lastReviewed7')} {lastReviewed}.
-      </p>
-    </PolicyContactCard>
-  </article>
-
-  <div class="section-container-wide section-actions">
-    <ButtonLink href={localizePath('/', pageLocale)} showArrow variant="secondary">
-      {t('page.backHome')}
-    </ButtonLink>
-    <ButtonLink href={localizePath('/privacy/', pageLocale)} showArrow variant="ghost">
-      {t('page.privacyStatement')}
-    </ButtonLink>
-  </div>
+<PageLayout
+  backdrop="plain"
+  headerVariant="signature"
+  mainClass="mono-page-main"
+  meta={meta}
+  motion="page"
+>
+  <LegalPage
+    contactLabel={t('page.questionsOrPermissions')}
+    contactTitle={t('page.askBeforeReusingSubstantialMaterial')}
+    description={t('page.clearExpectationsForUsingThisPortfolio')}
+    label={t('page.legal')}
+    meta={[t('page.personalPortfolio'), t('page.educationalContent'), `${t('page.effective')} ${effectiveDate}`]}
+    related={related}
+    sections={sections}
+    subtitle={t('page.plainLanguage')}
+    title={t('page.termsAndConditions')}
+    year={reviewedYear}
+  >
+    <p>
+      {t('page.forQuestionsAboutTheseTermsOr')}{' '}
+      <a href={localizePath(`mailto:${siteConfig.contact.email}?subject=Terms%20and%20permissions`, pageLocale)}>{siteConfig.contact.email}</a>.
+    </p>
+    <p slot="note">
+      {t('page.effective')} {effectiveDate}{t('page.lastReviewed7')} {lastReviewed}.
+    </p>
+  </LegalPage>
 </PageLayout>

@@ -38,7 +38,6 @@ const content = {
 const { title, description, icon, action, actionIcon } = content[state]
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
-
 ---
 
 <li data-site-search-recovery-row>
@@ -88,7 +87,7 @@ const t = sharedTranslator(locale)
   #site-search-results [data-site-search-recovery-icon] { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; color: hsl(var(--accent)); }
   #site-search-results [data-site-search-recovery="error"] [data-site-search-recovery-icon] { color: hsl(var(--danger)); }
   #site-search-results [data-site-search-recovery-copy] { grid-column: 1; grid-row: 1; min-width: 0; }
-  #site-search-results [data-site-search-recovery-title] { margin: 0 0 1rem; color: hsl(var(--ink)); font-size: 1.875rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.05em; }
+  #site-search-results [data-site-search-recovery-title] { margin: 0 0 1rem; color: hsl(var(--ink)); font-size: 1.875rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.031em; }
   #site-search-results [data-site-search-recovery-description] { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.875rem; line-height: 1.8; }
   #site-search-results [data-site-search-recovery-actions] { grid-column: 1 / -1; padding-top: 1.25rem; border-top: 1px solid hsl(var(--line)); }
   #site-search-results [data-site-search-recovery-action] { min-width: 10rem; max-width: 100%; min-height: 2.75rem; height: auto; scroll-margin-block: 0.5rem; padding: 0.5rem 1rem; border: 1px solid hsl(var(--ink)); border-radius: 0.75rem; background: hsl(var(--ink)); color: hsl(var(--surface)); font-size: 0.75rem; font-weight: 500; line-height: 1.6; white-space: normal; transition: background-color 160ms ease; }

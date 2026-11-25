@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { CAREER_START_YEAR } from '@/site.config'
+import { getPortfolioPath } from '@/utils/links'
+
+interface Props {
+  projects: CollectionEntry<'project'>[]
+  total: number
+}
+
+const { projects, total } = Astro.props
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
+---
+
+{projects.length > 0 && (
+  <section class="mono-shell" data-mono-work aria-labelledby="work-heading" data-home-showcase="work" id="home-work">
+    <div data-mono-work-aside>
+      <div data-mono-work-sticky>
+        <p class="mono-kicker"><span class="mono-label">{t('home.mono.work.label')} {span}</span></p>
+        <h2 id="work-heading" class="mono-title">{t('home.mono.work.title')}<sup
+class="mono-count"
+aria-hidden="true"
+                                                                            >({total})</sup></h2>
+        <p data-mono-work-description>{t('home.mono.work.description')}</p>
+        <a class="mono-pill" href={localizePath('/work/', pageLocale)}><RollText>{t('home.mono.work.action')}</RollText></a>
+      </div>
+    </div>
+    <ol data-mono-work-list>
+      {projects.map(project => {
+        const cover = project.data.coverImage?.horizontal ?? project.data.coverImage?.src
+
+        return (
+          <li data-showcase-row>
+            <a data-mono-work-card data-mono-cursor={t('home.mono.work.cursor')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
+              <div class="mono-frame" data-mono-work-frame data-mono-mask>
+                {cover && <Image alt="" src={cover} widths={[640, 960, 1280, 1600]} sizes="(min-width: 64rem) 62vw, 100vw" loading="lazy" />}
+                <div class="mono-chip"><h3>{project.data.title}</h3><YearMark year={project.data.startingDate.getUTCFullYear()} /></div>
+              </div>
+              <span data-mono-work-meta>
+                <span>{project.data.role}</span>
+                <span data-mono-work-arrow><ArrowExchange direction="up-right" /></span>
+              </span>
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  </section>
+)}

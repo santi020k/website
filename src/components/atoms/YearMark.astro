@@ -1,0 +1,36 @@
+---
+/**
+ * The site's year mark: the full year with the century set soft, the last two digits on
+ * odometer reels, and the brand period. Where the motion engine runs, the reels wait at zero
+ * and roll into place the first time the mark is in view (mono-motion.ts); inside a link they
+ * spin one more turn on hover or keyboard focus (styles/partials/mono.css). The year is read
+ * once, as text; the reels are decorative and left out of search and selection.
+ */
+interface Props {
+  class?: string
+  period?: boolean
+  year: number
+}
+
+const { class: className, period = true, year } = Astro.props
+const text = String(year)
+const century = text.slice(0, -2)
+const digits = [Math.floor((year % 100) / 10), year % 10]
+
+// Three turns of the reel, one digit per line: it rests on the middle turn, rolls in from
+// the first, and spins into the third on hover.
+const reel = Array.from({ length: 30 }, (_, index) => index % 10).join('\n')
+---
+
+<span class={className} data-year-mark>
+  <span class="sr-only">{text}</span>
+  <span aria-hidden="true" data-pagefind-ignore data-year-mark-glyphs>
+    <span data-year-mark-century>{century}</span>
+    {digits.map((digit, index) => (
+      <span data-year-mark-digit style={`--digit: ${digit}; --digit-index: ${index}`}>
+        <span data-year-mark-reel>{reel}</span>
+      </span>
+    ))}
+    {period && <span data-year-mark-period>.</span>}
+  </span>
+</span>

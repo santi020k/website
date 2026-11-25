@@ -7,8 +7,8 @@ import { describe, expect, test } from 'vitest'
 
 import { postTranslationSchema, projectTranslationSchema } from '../../content-translations'
 
-const codeBlocks = (body: string) => [...body.matchAll(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1\s*$/gmu)]
-  .map(match => match[0])
+const codeBlocks = (body: string) =>
+  [...body.matchAll(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1\s*$/gmu)].map(match => match[0])
 const headingDepths = (body: string) => {
   const prose = codeBlocks(body).reduce((text, block) => text.replace(block, ''), body)
 
@@ -30,7 +30,7 @@ const translationDiagnostics = (
     diagnostics.push(`${translation.filePath}: ${parsed.error.message}`)
   }
 
-  for (const field of ['cardDescription', 'seoTitle', 'seoDescription', 'coverImage', 'startHere', 'caseStudy', 'previews']) {
+  for (const field of ['cardDescription', 'seoTitle', 'seoDescription', 'coverImage', 'caseStudy', 'previews']) {
     if (original.frontmatter[field] !== undefined && translation.frontmatter[field] === undefined) {
       diagnostics.push(`${translation.filePath}: missing translated ${field}`)
     }
@@ -86,15 +86,15 @@ for (const collection of ['post', 'project'] as const) {
   describe(`${collection} translation corpus`, () => {
     test('provides full paired bodies without copying publication state or changing code', async () => {
       const entries = await readContent({ directory: `src/content/${collection}`, exclude: ['AGENTS.md'] })
-      const translations = new Map(entries
-        .filter(entry => /\.es\.mdx?$/u.test(entry.filePath))
-        .map(entry => [entry.filePath.replace(/\.es(\.mdx?)$/u, '$1'), entry]))
+      const translations = new Map(
+        entries
+          .filter(entry => /\.es\.mdx?$/u.test(entry.filePath))
+          .map(entry => [entry.filePath.replace(/\.es(\.mdx?)$/u, '$1'), entry])
+      )
       const originals = entries.filter(entry => !/\.es\.mdx?$/u.test(entry.filePath) && entry.body.trim())
-      const diagnostics = originals.flatMap(original => translationDiagnostics(
-        original,
-        translations.get(original.filePath),
-        collection
-      ))
+      const diagnostics = originals.flatMap(original =>
+        translationDiagnostics(original, translations.get(original.filePath), collection)
+      )
 
       expect(originals.length).toBeGreaterThan(20)
       expect(translations.size).toBe(originals.length)

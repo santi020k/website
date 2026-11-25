@@ -9,7 +9,7 @@
 ## Route Policy
 
 - `/_astro/*` (hashed assets) and `/og/*.webp`: `max-age=31536000, immutable`
-- `/v1/_astro/*` through `/v4/_astro/*`: the same immutable policy for hashed archive assets
+- `/v1/_astro/*` through `/v5/_astro/*`: the same immutable policy for hashed archive assets
 - `/fonts/*` (stable filenames): `max-age=0, must-revalidate`; CORS remains enabled for Giscus
 - `/feed.xml`, `/feed.json`, `/search-index.json`, and `/sitemap*.xml`: browser revalidation,
   CDN `s-maxage=3600, stale-while-revalidate=86400`
@@ -141,9 +141,8 @@ do not delete every unlisted image, since custom artwork and utility fallbacks a
 
 ### Portable OG fingerprints
 
-The pinned `@santi020k/og@1.2.0` dependency uses
-[`patches/@santi020k__og@1.2.0.patch`](../patches/@santi020k__og@1.2.0.patch) to hash source
-identities relative to the configured project root. The generator still reads and hashes every
+The pinned `@santi020k/og@1.2.2` dependency hashes source identities relative to the configured
+project root; the published release carries the fix the website previously applied as a local patch. The generator still reads and hashes every
 source file and verifies output digests. The website also stores image references in card data
 relative to that root; renderer paths and the `collectSpecs` helper still resolve actual local files.
 
@@ -151,10 +150,9 @@ Moving a checkout with its cache and generated images preserves all fingerprints
 and cache hits. Inputs outside the project keep their absolute identity. The new fingerprint format
 requires one regeneration of older cache metadata; subsequent moves do not regenerate cards.
 
-The source fix and regression coverage also live in the OG repository. Remove this patch only after
-upgrading to a published release containing that fix and passing `pnpm run test` and
-`pnpm run check:og`. The installed-package regression test copies a cache between temporary roots
-and verifies hits, stable public URLs, changed sources, and corrupted outputs.
+The source fix and regression coverage live in the OG repository. The installed-package regression
+test copies a cache between temporary roots and verifies hits, stable public URLs, changed sources,
+and corrupted outputs; run it with `pnpm run test` and `pnpm run check:og` after every OG upgrade.
 
 ## Why this split
 

@@ -1,0 +1,64 @@
+---
+/**
+ * The newest post on the first blog page: one large frame that the curtain reveals, beside
+ * its date, type, title, summary, and topics, which rise in turn. The whole block is one link. Styles live in
+ * styles/pages/blog-indexes.css. The post must already be localized.
+ */
+import { Picture } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+import { getLocale, localeLanguage, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { getFormattedDate } from '@/utils/date'
+import { getPostPath } from '@/utils/links'
+import { getReadingTime } from '@/utils/reading-time'
+import { getResponsiveImageDimensions } from '@/utils/responsive-image'
+import { getBlogTopicLabel } from '@/utils/tags'
+
+interface Props {
+  post: CollectionEntry<'post'>
+}
+
+const { post } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const { data } = post
+const coverSource = data.coverImage?.src
+const cover = coverSource
+  ? { ...getResponsiveImageDimensions(coverSource, 1280, [480, 640, 800, 960, 1280]), src: coverSource }
+  : undefined
+---
+
+<section id="blog-latest" class="mono-shell" aria-labelledby="blog-latest-heading" data-blog-latest>
+  <a data-latest-link href={localizePath(getPostPath(post.id), locale)}>
+    <div class="mono-frame" data-blog-latest-frame data-mono-mask>
+      {cover ?
+        (
+          <Picture
+            {...cover}
+            alt=""
+            fallbackFormat="webp"
+            formats={['avif']}
+            loading="lazy"
+            sizes="(min-width: 64rem) 56vw, 100vw"
+          />
+        ) :
+        <span aria-hidden="true" data-blog-latest-stamp><YearMark year={data.publishDate.getFullYear()} /></span>}
+      <span class="mono-chip" data-blog-latest-chip><span>{localizeCollectionSource(locale, data.postType)}</span><span>{t('reading.duration', { minutes: getReadingTime(post.body) })}</span></span>
+    </div>
+    <div data-blog-latest-copy data-mono-reveal>
+      <p class="mono-kicker"><span class="mono-label">{t('collection.latestPost')}</span></p>
+      <p data-blog-latest-date>
+        <time datetime={data.publishDate.toISOString()}>{getFormattedDate(data.publishDate, {}, localeLanguage(locale))}</time>
+        {data.draft && <span> · {t('collection.draft')}</span>}
+      </p>
+      <h2 id="blog-latest-heading" data-blog-latest-title lang={data.contentLocale}>{data.title}</h2>
+      <p data-blog-latest-description lang={data.contentLocale}>{data.description}</p>
+      {data.tags.length > 0 && <p data-blog-latest-topics lang="en">{data.tags.slice(0, 3).map(tag => getBlogTopicLabel(tag)).join(' · ')}</p>}
+      <span class="mono-pill" data-blog-latest-pill><RollText>{t('collection.readPost')}</RollText> <ArrowExchange direction="up-right" /></span>
+    </div>
+  </a>
+</section>

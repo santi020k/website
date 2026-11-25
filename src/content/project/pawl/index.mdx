@@ -1,0 +1,242 @@
+---
+title: "pawl"
+seoTitle: "Pawl: Guardrails for AI-Written Code"
+description: "Built a zero-dependency TypeScript CLI that compiles one code standard for Biome, Oxlint, or ESLint and ratchets quality forward, so coding agents cannot add findings, weaken tests, or switch checks off."
+cardDescription: "Fast guardrails for AI-written code. One standard for the linter you choose, and a ratchet that only lets quality move forward."
+brand:
+  primary: "#b6f23a"
+  secondary: "#7dd4c1"
+  surface: "#0b0d0c"
+role: "Creator"
+startingDate: "18 Nov 2026"
+githubUrl: "https://github.com/santi020k/pawl"
+liveDemoUrl: "https://pawl.santi020k.com/"
+typesId: "personal"
+purpose: "developer-tools"
+relevanceWeight: 78
+impactMetrics: [
+  "Compiles one catalog of 201 rules for Biome, Oxlint, or ESLint, with Biome or Prettier as the formatter",
+  "Records existing findings once, then fails new findings, new disable comments, and tests that lose assertions",
+  "Ships 20 library guards, 17 Docker checks, 50 optional plugin packs, and hooks for four coding agents"
+  ]
+technologies: [
+  "TypeScript", "Node.js", "Biome", "Oxlint", "ESLint", "Prettier", "Clippy", "SwiftLint", "SwiftFormat",
+  "ktlint", "Docker", "Claude Code", "Codex", "Cursor", "AI-assisted Development", "Code Quality",
+  "Developer Experience (DX)", "Monorepo", "Open Source"
+  ]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  logoSurface: "dark"
+  alt: "Pawl logo on a dark cover with lime accents"
+  ogImage: "./cover.webp"
+focusAreas:
+  - label: "One standard"
+    description: "Rules named once and compiled for the engine in use"
+  - label: "The ratchet"
+    description: "Existing findings recorded once, new ones fail the check"
+  - label: "Agent feedback"
+    description: "Hooks that fix each edit and send the agent back to finish"
+notesLayout: "context-lead"
+---
+
+import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
+import ProjectCapabilityEntry from '@/components/project/ProjectCapabilityEntry.astro'
+import ProjectCapabilitySpread from '@/components/project/ProjectCapabilitySpread.astro'
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+{/* cspell:words Clippy ktlint Oxlint rustfmt */}
+
+<ProjectContextLead projectId="pawl" headingId="guardrails-that-only-move-forward">
+
+## Guardrails that only move forward
+
+I built `pawl` for repositories where coding agents now write much of the code.
+
+An agent works fast, and it reaches for whatever makes the check pass: a comment that switches a rule off, a skipped test, an assertion that accepts almost any value. A strict lint config does not stop any of that on its own.
+
+A pawl is the part of a ratchet that stops it slipping backward. The tool does the same for a codebase: it records the existing findings once, and from then on quality can only move forward. Biome, Oxlint, or ESLint still do the checking. `pawl` gives them one standard, a baseline, and feedback an agent can act on.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Capabilities", href: "#what-i-built" },
+    { label: "Technical highlights", href: "#technical-highlights" },
+    { label: "Results", href: "#results" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="pawl"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Goals
+
+</ProjectSectionHeading>
+
+<ProjectIntentBrief labelledBy="goals">
+
+<li>
+
+**Let each team keep its tools** by linting with Biome, Oxlint, or ESLint and formatting with Biome or Prettier under the same standard.
+
+</li>
+
+<li>
+
+**Make adoption possible on day one** by recording existing findings instead of asking for a cleanup first.
+
+</li>
+
+<li>
+
+**Close the shortcuts agents take**, from disable comments and weaker tests to hidden characters and risky SDK imports.
+
+</li>
+
+<li>
+
+**Give people, agents, and editors the same result** in the format each of them reads.
+
+</li>
+
+</ProjectIntentBrief>
+
+<ProjectSectionHeading>
+
+### What I built
+
+</ProjectSectionHeading>
+
+<ProjectCapabilitySpread labelledBy="what-i-built">
+
+<ProjectCapabilityEntry number={1} title={"One setup command"}>
+
+`pawl init`, which detects the stack and the tools a repository already uses, installs the engines you pick, and writes small config files that extend the standard.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={2} title={"One rule catalog for every engine"}>
+
+with 201 rules named once, using ESLint's names, and compiled for Biome, Oxlint, or ESLint.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={3} title={"A ratchet"}>
+
+that counts findings per file and rule, and assertions and skipped tests per test file, so new findings, new disable comments, and weaker tests all fail.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={4} title={"Guards and scans"}>
+
+for AI SDKs, LangChain, MCP, Zod, Hono, and Testing Library, plus 17 Docker checks and a scan for hidden characters in code and agent instructions.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={5} title={"Hooks for coding agents"}>
+
+for Claude Code, Codex, Cursor, and Copilot that fix each edit and send the agent back while new errors remain.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={6} title={"Shared policy packages"}>
+
+that a team publishes once. Repositories extend the policy, and locked rules cannot be loosened downstream.
+
+</ProjectCapabilityEntry>
+
+</ProjectCapabilitySpread>
+
+<ProjectSectionHeading>
+
+### Technical highlights
+
+</ProjectSectionHeading>
+
+<ProjectArchitectureBrief>
+
+<div>
+  <dt>Zero dependencies</dt>
+  <dd>
+
+the library and CLI are TypeScript with no runtime dependencies. Engines, formatters, and the 50 optional plugin packs are peers the project installs.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Engines stay visible</dt>
+  <dd>
+
+`biome check` and `eslint .` keep working on their own, and every finding shows the engine's own rule name.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Rules per workspace</dt>
+  <dd>
+
+in a monorepo that mixes stacks, React rules run in the React app and not in the Vue app next to it, under every linter.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Other languages</dt>
+  <dd>
+
+with `languages` in the policy, pawl runs Clippy, rustfmt, SwiftLint, SwiftFormat, and ktlint with each project's own configuration, under the same baseline.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Output for each reader</dt>
+  <dd>
+
+rich terminal output for people, one JSON line per finding for agents, chosen automatically when an agent runs it, and editor lines for the problem panels in VS Code and Zed.
+
+  </dd>
+</div>
+
+</ProjectArchitectureBrief>
+
+<ProjectSectionHeading>
+
+### Results
+
+</ProjectSectionHeading>
+
+- **One standard across three linters**, without tying a team to one engine.
+- **Adoption without a cleanup sprint**: an established repository starts blocking new problems on the first run.
+- **Fewer ways for an agent to pass a check** without fixing what it found.
+- **A migration path from `eslint-config-basic`** through `pawl migrate`, with a published list of which rules moved and which have not yet.
+
+<ProjectSectionHeading>
+
+### Why it matters
+
+</ProjectSectionHeading>
+
+<ProjectPrincipleClose lead={"When an agent writes most of a change, the checks are the reviewer that never gets tired."}>
+
+That reviewer only helps if it is hard to talk past.
+
+</ProjectPrincipleClose>
+
+`pawl` turns each way of talking past it into a failure of its own, and leaves the team free to choose the engine that does the checking.

@@ -5,7 +5,10 @@ import { ClientRouter } from 'astro:transitions'
 import ArrowSprite from '@/components/atoms/ArrowSprite.astro'
 import BackToTop from '@/components/atoms/BackToTop.astro'
 import SiteFooter from '@/components/layout/SiteFooter.astro'
+import SiteGuides from '@/components/layout/SiteGuides.astro'
 import SiteHeader from '@/components/layout/SiteHeader.astro'
+import MonoMotion from '@/components/motion/MonoMotion.astro'
+import MonoPreloader from '@/components/motion/MonoPreloader.astro'
 import BaseHead from '@/components/shared/BaseHead.astro'
 import CloudflareAnalytics from '@/components/shared/CloudflareAnalytics.astro'
 import NavProgress from '@/components/shared/NavProgress.astro'
@@ -25,19 +28,26 @@ import { siteConfig } from '@/site.config'
 
 interface Props {
   backdrop?: 'decorated' | 'particles' | 'plain'
-  footerVariant?: 'compact' | 'default'
+  /** Draws the fixed Monochrome guides; landing pages only. */
+  guides?: boolean
   headerVariant?: 'dock' | 'signature'
   mainClass?: string | undefined
   mainSpacing?: 'generous' | 'standard'
   meta: SiteMeta
+  /**
+   * Runs the studio motion engine. `home`, `about`, and `work` add their opening
+   * choreography; `page` runs only the shared reveals (titles, frames, sheets, slides).
+   */
+  motion?: 'about' | 'home' | 'page' | 'work' | undefined
 }
 
 const {
   backdrop = 'decorated',
-  footerVariant = 'default',
+  guides = false,
   headerVariant = 'dock',
   mainClass,
   mainSpacing = 'standard',
+  motion,
   meta: {
     articleDate,
     articleUpdated,
@@ -58,17 +68,17 @@ const {
 const headMeta = {
   title,
   description,
-  ...(articleDate !== undefined ? { articleDate } : {}),
-  ...(articleUpdated !== undefined ? { articleUpdated } : {}),
-  ...(breadcrumbs !== undefined ? { breadcrumbs } : {}),
-  ...(canonicalUrl !== undefined ? { canonicalUrl } : {}),
-  ...(contentLocale !== undefined ? { contentLocale } : {}),
-  ...(noindex !== undefined ? { noindex } : {}),
-  ...(ogImage !== undefined ? { ogImage } : {}),
-  ...(ogImageAlt !== undefined ? { ogImageAlt } : {}),
-  ...(preloadImage !== undefined ? { preloadImage } : {}),
-  ...(seoTitle !== undefined ? { seoTitle } : {}),
-  ...(structuredData !== undefined ? { structuredData } : {})
+  ...(articleDate === undefined ? {} : { articleDate }),
+  ...(articleUpdated === undefined ? {} : { articleUpdated }),
+  ...(breadcrumbs === undefined ? {} : { breadcrumbs }),
+  ...(canonicalUrl === undefined ? {} : { canonicalUrl }),
+  ...(contentLocale === undefined ? {} : { contentLocale }),
+  ...(noindex === undefined ? {} : { noindex }),
+  ...(ogImage === undefined ? {} : { ogImage }),
+  ...(ogImageAlt === undefined ? {} : { ogImageAlt }),
+  ...(preloadImage === undefined ? {} : { preloadImage }),
+  ...(seoTitle === undefined ? {} : { seoTitle }),
+  ...(structuredData === undefined ? {} : { structuredData })
 }
 
 const locale = getLocale(Astro.url.pathname)
@@ -76,9 +86,10 @@ const t = sharedTranslator(locale)
 const isGenerousSpacing = mainSpacing === 'generous'
 
 // Cookieless, aggregate page views. `spa` follows ClientRouter navigations through the History API.
-const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN ?
-  JSON.stringify({ spa: true, token: CLOUDFLARE_WEB_ANALYTICS_TOKEN }) :
-  undefined
+const cloudflareBeacon =
+  import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN
+    ? JSON.stringify({ spa: true, token: CLOUDFLARE_WEB_ANALYTICS_TOKEN })
+    : undefined
 ---
 
 <html
@@ -109,6 +120,85 @@ const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN 
         setTimeout(() => document.documentElement.removeAttribute('data-instant-scroll'), 0)
       }, { capture: true })
     </script>
+    <script is:inline data-motion={motion ? '' : undefined}>
+      // Before first paint: decide whether this visit opens with the greeting, and let the
+      // motion engine start its opening from hidden states on pages that run it.
+      // A visitor is greeted once (again only after 30 days), on whichever page their visit
+      // opens, when they can actually see it: never in a tab opened in the background, on a
+      // Save-Data connection, or in an automated browser (tests and lab runs stay
+      // deterministic). Only the visit's first document in this tab can greet, so a visit
+      // that started without it is not greeted midway by a later full load. ClientRouter runs
+      // this again after every swap, when the document has finished loading, so navigation
+      // never greets. Fallback timers release the page if the engine or the greeting never
+      // finishes.
+      (() => {
+        const root = document.documentElement
+        const script = document.currentScript
+        const motion = script?.hasAttribute('data-motion')
+
+        if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+
+        if (document.readyState === 'loading') {
+          try {
+            const visitStart = !sessionStorage.getItem('santi020k:visit')
+            const greetedAt = Number(localStorage.getItem('santi020k:intro'))
+
+            sessionStorage.setItem('santi020k:visit', '1')
+
+            if (
+              visitStart &&
+              (!greetedAt || Date.now() - greetedAt > 30 * 24 * 60 * 60 * 1000) &&
+              document.visibilityState === 'visible' &&
+              !navigator.webdriver &&
+              !navigator.connection?.saveData
+            ) {
+              localStorage.setItem('santi020k:intro', String(Date.now()))
+
+              root.dataset.intro = ''
+
+              // Visitors who want in can have it now: any input marks the greeting skipped,
+              // even before its own script runs, and MonoPreloader lifts the panel at once.
+              const skip = () => {
+                if (root.dataset.intro !== '') return
+
+                root.dataset.intro = 'skip'
+
+                document.dispatchEvent(new CustomEvent('santi020k:intro-skip'))
+              }
+
+              for (const type of ['keydown', 'pointerdown', 'touchstart', 'wheel']) {
+                window.addEventListener(type, skip, { once: true, passive: true })
+              }
+            }
+          } catch {
+            // Storage can be unavailable; skip the greeting rather than repeat it on every page.
+          }
+        }
+
+        // The engine and the greeting load separately; each has its own failsafe.
+        if (motion) {
+          root.dataset.motion = 'pending'
+
+          // Content comes before choreography: past this point a late engine leaves the
+          // stage at rest instead of keeping it hidden (mono-motion.ts skips the opening).
+          setTimeout(() => {
+            if (root.dataset.motion === 'pending') root.dataset.motion = 'off'
+          }, 2500)
+        }
+
+        // Whatever state the greeting is in (showing, skipped, or lifting on a timeline that
+        // stopped), uncover the page. Clearing the mark also releases an opening that waits.
+        setTimeout(() => {
+          const state = root.dataset.intro
+
+          if (state === undefined) return
+
+          delete root.dataset.intro
+
+          if (state !== 'lift') document.dispatchEvent(new CustomEvent('santi020k:intro-lift'))
+        }, 4500)
+      })()
+    </script>
     <ClientRouter fallback="swap" />
     <noscript>
       <style is:inline>
@@ -121,7 +211,6 @@ const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN 
         @layer reading-without-javascript {
           [data-package-manager-code-tabs] > [role="tablist"],
           .prose-santi [data-ui-code-copy],
-          .editorial-detail-hero [data-article-copy],
           [data-newsletter-copy],
           #copy-link-btn {
             display: none !important;
@@ -154,9 +243,10 @@ const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN 
       </style>
     </noscript>
   </head>
-  <body class="min-h-screen" data-backdrop={backdrop}>
+  <body class="min-h-screen" data-backdrop={backdrop} data-studio={guides ? '' : undefined}>
     <ThemeProvider />
     <SkipLink href="#main">{t('shared.skipToContent')}</SkipLink>
+    <MonoPreloader />
     <ArrowSprite />
 
     <div class="relative flex min-h-screen w-full flex-col overflow-x-clip">
@@ -173,6 +263,7 @@ const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN 
       {backdrop === 'decorated' && (
 <div class="pointer-events-none absolute inset-0 -z-10 grid-fade opacity-60"/>
 )}
+      {guides && <SiteGuides />}
       <SiteHeader variant={headerVariant} />
 
       <main
@@ -205,9 +296,10 @@ const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN 
         <slot />
       </main>
 
-      <SiteFooter variant={footerVariant} />
+      <SiteFooter />
     </div>
 
+    {motion && <MonoMotion page={motion} />}
     <BackToTop />
     <NavProgress />
     <UIPrimitives />
@@ -216,8 +308,11 @@ const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN 
     <script>
       import { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
+      import { getRouteMove } from '@/utils/route-motion'
+
       let anchoringFrame = 0
       let followsFragment = false
+      let routeMoves = 0
 
       // Keyboard focus can still be scrolling the outgoing page. Stop that
       // animation before loading the next document so queued compositor updates
@@ -311,6 +406,31 @@ const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN 
 
           event.newDocument.body.dataset.clientNavigation = ''
 
+          // Tell view-transitions.css which way this page change moves (see route-motion.ts).
+          // The header's section links, in menu order, are the map. Swapping copies the
+          // destination root's attributes, so the marks go on the new document.
+          const sections = [...document.querySelectorAll<HTMLAnchorElement>('a[data-route-section]')].map(link => new URL(link.href).pathname)
+          const { glide, motion } = getRouteMove({ direction: event.direction, from: event.from, sections, to: event.to })
+          const nextRoot = event.newDocument.documentElement
+          const move = ++routeMoves
+
+          nextRoot.dataset.routeMotion = motion
+
+          if (glide) nextRoot.dataset.routeGlide = ''
+
+          // Clear the marks once this transition settles, unless a newer one has taken over.
+          const clearRouteMarks = () => {
+            if (move !== routeMoves) return
+
+            delete document.documentElement.dataset.routeMotion
+
+            delete document.documentElement.dataset.routeGlide
+          }
+
+          void event.viewTransition.finished.finally(clearRouteMarks).catch(() => {
+            // A skipped transition settles the same way; there is nothing else to undo.
+          })
+
           // A queued adjustment from the outgoing document must not move Astro's
           // restored position. Keep anchoring off across the root-attribute swap.
           cancelAnimationFrame(anchoringFrame)
@@ -372,6 +492,26 @@ const cloudflareBeacon = import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN 
 
       // The first document load restores reload and cross-document history scroll.
       document.addEventListener('astro:page-load', allowSmoothScroll)
+
+      // Pages that do not run the studio motion engine load it once the browser is idle, so
+      // moving to home, /work/, or /about/ never waits on it. Until one of those pages loads,
+      // it only listens. Skipped where the engine would stay still anyway.
+      type NetworkHints = Navigator & { connection?: { effectiveType?: string, saveData?: boolean } }
+
+      const warmMotion = () => {
+        const { connection } = navigator as NetworkHints
+
+        if (connection?.saveData || /2g/u.test(connection?.effectiveType ?? '')) return
+
+        if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+
+        import('@/components/motion/mono-motion').catch(() => {
+          // A failed warm-up is harmless: the engine loads with the page that needs it.
+        })
+      }
+
+      if ('requestIdleCallback' in window) requestIdleCallback(warmMotion, { timeout: 5000 })
+      else setTimeout(warmMotion, 3000)
     </script>
 
   </body>

@@ -1,10 +1,9 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-import LinkRecovery from '@/components/molecules/LinkRecovery.astro'
-
 import Button from '@santi020k/lumen-astro/components/Button'
 import Card from '@santi020k/lumen-astro/components/Card'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import LinkRecovery from '@/components/molecules/LinkRecovery.astro'
 
 import { getLocale, sharedTranslator } from '@/i18n'
 
@@ -37,7 +36,6 @@ const shareLinks = [
     platform: 'WhatsApp'
   }
 ]
-
 ---
 
 <Card aria-labelledby="share-heading" as="section" data-share-card data-share-variant={variant} variant="unstyled">
@@ -114,7 +112,7 @@ const shareLinks = [
     margin: 0;
     color: hsl(var(--ink));
     font: 500 1.375rem/1.4 var(--font-sans);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.019em;
     overflow-wrap: anywhere;
   }
 

@@ -8,16 +8,26 @@ import {
   collectCountryCards,
   collectSpecs,
   formatTopicName,
-  isPublishedPost
+  isPublishedPost,
+  pageDisplay
 } from '../../../scripts/js/generate-og-images.js'
-import { renderOgAtmosphere } from '../../../scripts/js/render-og-atmosphere.mjs'
 import { staticSocialPages } from '../../data/social-pages'
 
 interface SocialImageProps {
   coverImagePath?: string
-  logoImagePath?: string
   pathLabel?: string
   title?: string
+}
+
+interface CardDisplay {
+  accent?: string
+  count?: number
+  image?: string
+  images?: string[]
+  label: string
+  layout: string
+  subtitle?: string
+  title: string
 }
 
 describe('collectCountryCards', () => {
@@ -32,28 +42,15 @@ describe('collectCountryCards', () => {
 
     await mkdir(directory, { recursive: true })
     await Promise.all([
-      writeFile(path.join(directory, 'colombia.md'), [
-        '---',
-        'code: CO',
-        'score: 10',
-        'summary: A personal memory of home.',
-        'language: en',
-        '---'
-      ].join('\n')),
-      writeFile(path.join(directory, 'japan.md'), [
-        '---',
-        'code: JP',
-        'score: 8.5',
-        'summary: Un recuerdo personal de Japón.',
-        'language: es',
-        '---'
-      ].join('\n')),
-      writeFile(path.join(directory, 'united-states.md'), [
-        '---',
-        'code: US',
-        'summary: "   "',
-        '---'
-      ].join('\n'))
+      writeFile(
+        path.join(directory, 'colombia.md'),
+        ['---', 'code: CO', 'score: 10', 'summary: A personal memory of home.', 'language: en', '---'].join('\n')
+      ),
+      writeFile(
+        path.join(directory, 'japan.md'),
+        ['---', 'code: JP', 'score: 8.5', 'summary: Un recuerdo personal de Japón.', 'language: es', '---'].join('\n')
+      ),
+      writeFile(path.join(directory, 'united-states.md'), ['---', 'code: US', 'summary: "   "', '---'].join('\n'))
     ])
   })
 
@@ -64,10 +61,7 @@ describe('collectCountryCards', () => {
   test('includes only authored-language routes with a completed summary', async () => {
     const cards = await collectCountryCards(fixtureRoot)
 
-    expect(cards.map(card => card.route?.pathname).sort()).toEqual([
-      '/es/travel/japan/',
-      '/travel/colombia/'
-    ])
+    expect(cards.map(card => card.route?.pathname).sort()).toEqual(['/es/travel/japan/', '/travel/colombia/'])
   })
 
   test.each([
@@ -85,21 +79,25 @@ describe('collectCountryCards', () => {
       description: 'Un recuerdo personal de Japón.',
       output: 'pages/es--travel--japan.webp'
     }
-  ])('keeps $pathname card metadata and cache sources aligned with its page', async ({ slug, pathname, title, description, output }) => {
-    const cards = await collectCountryCards(fixtureRoot)
-    const card = cards.find(candidate => candidate.route?.pathname === pathname)
+  ])(
+    'keeps $pathname card metadata and cache sources aligned with its page',
+    async ({ slug, pathname, title, description, output }) => {
+      const cards = await collectCountryCards(fixtureRoot)
+      const card = cards.find(candidate => candidate.route?.pathname === pathname)
 
-    expect(card).toBeDefined()
-    expect(card?.route).toMatchObject({
-      pathname,
-      title,
-      description,
-      alt: `${title} — Santiago Molina`
-    })
-    expect(card?.data).toMatchObject({ title, description, domain: pathname })
-    expect(card?.output).toBe(output)
-    expect(card?.sources).toContain(path.join(fixtureRoot, 'src/content/country', `${slug}.md`))
-  })
+      expect(card).toBeDefined()
+      expect(card?.route).toMatchObject({
+        pathname,
+        title,
+        description,
+        alt: `${title} — Santiago Molina`
+      })
+      expect(card?.data).toMatchObject({ title, description, domain: pathname })
+      expect(card?.data.display).toMatchObject({ layout: 'stage', title: `${title.replace(/ — .*/u, '')}.` })
+      expect(card?.output).toBe(output)
+      expect(card?.sources).toContain(path.join(fixtureRoot, 'src/content/country', `${slug}.md`))
+    }
+  )
 
   test.each([
     { name: 'unknown country without a summary', fields: 'code: XX' },
@@ -135,9 +133,9 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
 
   test('includes generated images for blog topic archive routes', async () => {
     const specs = await collectSpecs()
-    const topicSpec = specs.find(spec => spec.outFile === path.join(
-      process.cwd(), 'public', 'og', 'pages', 'blog--tags--typescript.webp'
-    ))
+    const topicSpec = specs.find(
+      spec => spec.outFile === path.join(process.cwd(), 'public', 'og', 'pages', 'blog--tags--typescript.webp')
+    )
     const topicProps = topicSpec?.props as SocialImageProps | undefined
 
     expect(topicProps?.title).toBe('TypeScript posts')
@@ -149,7 +147,12 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     const pathnames = new Set(cards.map(card => card.route?.pathname))
     const outputs = new Set(cards.map(card => card.output))
 
-    const thinArchives = ['/blog/tags/alpine/', '/technologies/actionlint/', '/es/blog/tags/alpine/', '/es/technologies/actionlint/']
+    const thinArchives = [
+      '/blog/tags/alpine/',
+      '/technologies/actionlint/',
+      '/es/blog/tags/alpine/',
+      '/es/technologies/actionlint/'
+    ]
 
     expect(thinArchives.filter(thin => pathnames.has(thin))).toEqual([])
 
@@ -201,14 +204,18 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     }
   })
 
-  test('embeds normalized cover art and complete route metadata', async () => {
+  test('frames cover art beside the title and keeps complete route metadata', async () => {
     const cards = await collectCards()
-    const postCard = cards.find(card => card.output ===
-      'blog/deterministic-open-graph-images-without-design-lock-in.webp')
-    const postData: { image?: unknown, variant?: string } | undefined = postCard?.data
+    const postCard = cards.find(
+      card => card.output === 'blog/deterministic-open-graph-images-without-design-lock-in.webp'
+    )
+    const display = postCard?.data.display as CardDisplay | undefined
 
-    expect(postData?.image).toMatch(/^data:image\/png;base64,/u)
-    expect(postData?.variant).toBe('article')
+    expect(display).toMatchObject({
+      layout: 'cover',
+      title: 'Deterministic Open Graph images without design lock-in'
+    })
+    expect(display?.image).toMatch(/^src\/content\/post\/.+\/cover\.webp$/u)
     expect(postCard?.route).toMatchObject({
       alt: 'Deterministic Open Graph images without design lock-in — Santiago Molina',
       pathname: '/blog/deterministic-open-graph-images-without-design-lock-in/',
@@ -224,15 +231,15 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
       const { data } = card
       const sources = [
         'coverImagePath' in data ? data.coverImagePath : undefined,
-        'logoImagePath' in data ? data.logoImagePath : undefined,
-        'image' in data ? data.image : undefined
+        (data.display as CardDisplay).image,
+        ...((data.display as CardDisplay).images ?? [])
       ]
 
       for (const source of sources) {
-        if (typeof source !== 'string' || source.startsWith('data:')) continue
+        if (typeof source !== 'string') continue
 
         expect(path.isAbsolute(source)).toBe(false)
-        expect(source).toMatch(/^src\/content\//u)
+        expect(source).toMatch(/^src\/(?:content|assets)\//u)
         expect(source).not.toContain('\\')
         localAssets++
       }
@@ -241,31 +248,129 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     expect(localAssets).toBeGreaterThan(0)
   })
 
-  test('uses editorial covers for posts and dedicated logos for projects', async () => {
+  test('uses editorial covers for posts and landscape covers for projects', async () => {
     const cards = await collectCards()
-    const postCard = cards.find(card => card.route?.pathname ===
-      '/blog/deterministic-open-graph-images-without-design-lock-in/')
-    const projectCard = cards.find(card => card.route?.pathname ===
-      '/portfolio/react-js-colombia/')
-    const postData = postCard?.data as { coverImagePath?: string, variant?: string } | undefined
-    const projectData = projectCard?.data as {
-      imagePresentation?: { fit?: string, padding?: number }
-      logoImagePath?: string
-      variant?: string
-    } | undefined
+    const postCard = cards.find(
+      card => card.route?.pathname === '/blog/deterministic-open-graph-images-without-design-lock-in/'
+    )
+    const projectCard = cards.find(card => card.route?.pathname === '/portfolio/react-js-colombia/')
     const projectAliases = projectCard && 'aliases' in projectCard ? projectCard.aliases : undefined
-    const imageFreeVariants = cards
-      .filter(card => !(card.data as { image?: unknown }).image)
-      .map(card => (card.data as { variant?: string }).variant)
+    const imageFreeLayouts = cards
+      .filter(card => !(card.data.display as CardDisplay).image && !(card.data.display as CardDisplay).images?.length)
+      .map(card => (card.data.display as CardDisplay).layout)
 
-    expect(postData).toMatchObject({ variant: 'article' })
-    expect(postData?.coverImagePath).toMatch(/cover\.webp$/u)
-    expect(projectData).toMatchObject({ variant: 'product' })
-    expect(projectData?.logoImagePath).toMatch(/logo\.webp$/u)
-    expect(projectData?.imagePresentation).toMatchObject({ fit: 'contain', padding: 50 })
+    expect(postCard?.data.coverImagePath).toMatch(/cover\.webp$/u)
+    expect(projectCard?.data.coverImagePath).toMatch(/cover-horizontal\.webp$/u)
+    expect(projectCard?.data.display).toMatchObject({ layout: 'cover' })
+    expect((projectCard?.data.display as CardDisplay | undefined)?.label).toMatch(/^Community work \d{2}(?:–\d{2})?©$/u)
     expect(projectCard?.output).toBe('portfolio/react-js-colombia-logo.webp')
     expect(projectAliases).toContain('portfolio/react-js-colombia.webp')
-    expect(new Set(imageFreeVariants)).toEqual(new Set(['simple']))
+    expect(new Set(imageFreeLayouts)).toEqual(new Set(['stage']))
+  })
+
+  test('keeps every card to a label and a short title, without descriptions', async () => {
+    const cards = await collectCards()
+
+    for (const card of cards) {
+      const display = card.data.display as CardDisplay
+
+      expect(display.label).not.toBe('')
+      expect(display.title).not.toBe('')
+      expect(display.title).not.toBe(card.data.description)
+    }
+  })
+
+  test('puts the home portrait on the home card, on the night panel', async () => {
+    const cards = await collectCards()
+    const home = cards.find(card => card.route?.pathname === '/')?.data.display as
+      | (CardDisplay & { theme?: string })
+      | undefined
+
+    expect(home).toMatchObject({ layout: 'home', subtitle: 'Molina.', theme: 'night', title: 'Santiago' })
+    expect(home?.image).toBe('src/assets/photos/home/santiago-with-son-calm.webp')
+  })
+
+  test('stacks the newest covers on the blog index and each archive page', async () => {
+    const cards = await collectCards()
+    const display = (pathname: string) =>
+      cards.find(card => card.route?.pathname === pathname)?.data.display as CardDisplay | undefined
+    const index = display('/blog/')
+    const second = display('/blog/2/')
+
+    expect(index?.layout).toBe('stack')
+    expect(index?.images).toHaveLength(3)
+    expect(second?.layout).toBe('stack')
+    expect(second?.images?.some(image => index?.images?.includes(image))).toBe(false)
+    expect(display('/es/blog/')?.images).toEqual(index?.images)
+  })
+
+  test('opens each series on its first article and keeps travel photos off the notebooks', async () => {
+    const cards = await collectCards()
+    const display = (pathname: string) =>
+      cards.find(card => card.route?.pathname === pathname)?.data.display as CardDisplay | undefined
+
+    expect(display('/blog/series/eslint-in-practice/')).toMatchObject({ layout: 'cover' })
+    expect(display('/blog/series/eslint-in-practice/')?.image).toMatch(/^src\/content\/post\/.+\/cover\.webp$/u)
+    expect(display('/travel/')?.layout).toBe('stack')
+    expect(display('/travel/')?.images?.every(image => image.startsWith('src/assets/photos/travel/'))).toBe(true)
+    expect(display('/travel/colombia/')?.images).toBeUndefined()
+  })
+
+  test('gives case studies a readable project accent and a stop only on plain names', async () => {
+    const cards = await collectCards()
+    const display = (pathname: string) =>
+      cards.find(card => card.route?.pathname === pathname)?.data.display as CardDisplay | undefined
+
+    expect(display('/portfolio/astro-doctor/')?.title).toBe('Astro Doctor.')
+    expect(display('/portfolio/astro-doctor/')?.accent).toMatch(/^#[\da-f]{6}$/u)
+    expect(display('/portfolio/eslint-config-basic/')?.title).toBe('eslint-config-basic')
+  })
+
+  test('lists every drawn image among the card sources', async () => {
+    const cards = await collectCards()
+    const blog = cards.find(card => card.route?.pathname === '/blog/')
+    const images = (blog?.data.display as CardDisplay | undefined)?.images ?? []
+
+    expect(images.length).toBeGreaterThan(0)
+    expect(Array.isArray(blog?.sources) ? blog.sources : []).toEqual(expect.arrayContaining(images))
+  })
+
+  test('localizes the display of Spanish cards', async () => {
+    const cards = await collectCards()
+    const display = (pathname: string) =>
+      cards.find(card => card.route?.pathname === pathname)?.data.display as CardDisplay | undefined
+
+    expect(display('/es/about/')).toMatchObject({ label: 'Sobre mí', title: 'Desarrollador. Creador.' })
+    expect(display('/es/blog/tags/typescript/')).toMatchObject({ label: 'Tema', title: 'TypeScript.' })
+    expect(display('/es/blog/playwright-accessibility-checks-that-teams-keep-running/')?.label).toMatch(/^Artículo/u)
+    expect(display('/es/blog/playwright-accessibility-checks-that-teams-keep-running/')?.title).not.toBe(
+      display('/blog/playwright-accessibility-checks-that-teams-keep-running/')?.title
+    )
+  })
+
+  test.each(['en', 'es'] as const)('has a display for every static page in %s', locale => {
+    const context = {
+      firstPostYear: 2024,
+      firstSideProjectYear: 2023,
+      portfolioCount: 1,
+      postCount: 1,
+      postCovers: [],
+      seriesCovers: new Map<string, string>(),
+      seriesCount: 1,
+      travelCount: 1,
+      workCount: 1
+    }
+
+    const pathnames = [
+      ...staticSocialPages.map(item => item.pathname),
+      '/',
+      '/blog/content-calendar/',
+      '/offline/',
+      '/404/',
+      '/work-with-me/sent/'
+    ]
+
+    for (const pathname of pathnames) expect(() => pageDisplay(pathname, locale, context)).not.toThrow()
   })
 
   test.each([
@@ -284,9 +389,9 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
 
     try {
       const specs = await collectSpecs()
-      const scheduledPost = specs.find(spec => spec.outFile.endsWith(
-        'what-changed-when-i-started-writing-architecture-notes-every-month.webp'
-      ))
+      const scheduledPost = specs.find(spec =>
+        spec.outFile.endsWith('what-changed-when-i-started-writing-architecture-notes-every-month.webp')
+      )
 
       expect(scheduledPost).toBeUndefined()
     } finally {
@@ -296,9 +401,9 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
 
   test('includes project entries stored in nested index.md files', async () => {
     const specs = await collectSpecs()
-    const xgamesSpec = specs.find(spec => spec.outFile === path.join(
-      process.cwd(), 'public', 'og', 'portfolio', 'xgames-logo.webp'
-    ))
+    const xgamesSpec = specs.find(
+      spec => spec.outFile === path.join(process.cwd(), 'public', 'og', 'portfolio', 'xgames-logo.webp')
+    )
     const xgamesProps = xgamesSpec?.props as SocialImageProps | undefined
 
     expect(xgamesProps?.title).toBe('X Games')
@@ -306,30 +411,44 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
   })
 
   test('labels community case-study cards as community work', async () => {
-    const communityCard = (await collectCards()).find(
-      card => card.route?.pathname === '/portfolio/react-js-colombia/'
-    )
+    const communityCard = (await collectCards()).find(card => card.route?.pathname === '/portfolio/react-js-colombia/')
 
     expect(communityCard?.data.badge).toBe('Community work')
   })
 
-  test('resolves cover art for blog posts and logo assets for projects', async () => {
+  test('resolves cover art for blog posts and landscape covers for projects', async () => {
     const specs = await collectSpecs()
-    const postSpec = specs.find(spec => spec.outFile === path.join(
-      process.cwd(), 'public', 'og', 'blog', 'ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp'
-    ))
-    const projectSpec = specs.find(spec => spec.outFile === path.join(
-      process.cwd(), 'public', 'og', 'portfolio', 'eslint-config-basic-logo.webp'
-    ))
+    const postSpec = specs.find(
+      spec =>
+        spec.outFile ===
+        path.join(
+          process.cwd(),
+          'public',
+          'og',
+          'blog',
+          'ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp'
+        )
+    )
+    const projectSpec = specs.find(
+      spec => spec.outFile === path.join(process.cwd(), 'public', 'og', 'portfolio', 'eslint-config-basic-logo.webp')
+    )
     const postProps = postSpec?.props as SocialImageProps | undefined
     const projectProps = projectSpec?.props as SocialImageProps | undefined
 
-    expect(postProps?.coverImagePath).toBe(path.join(
-      process.cwd(), 'src', 'content', 'post', '2026', 'ai-coding-is-probabilistic-your-delivery-process-should-not-be', 'cover.webp'
-    ))
-    expect(projectProps?.logoImagePath).toBe(path.join(
-      process.cwd(), 'src', 'content', 'project', 'eslint-config-basic', 'logo-square.svg'
-    ))
+    expect(postProps?.coverImagePath).toBe(
+      path.join(
+        process.cwd(),
+        'src',
+        'content',
+        'post',
+        '2026',
+        'ai-coding-is-probabilistic-your-delivery-process-should-not-be',
+        'cover.webp'
+      )
+    )
+    expect(projectProps?.coverImagePath).toBe(
+      path.join(process.cwd(), 'src', 'content', 'project', 'eslint-config-basic', 'cover-horizontal.webp')
+    )
   })
 
   test('keeps existing technology image filenames while using canonical path labels', async () => {
@@ -368,27 +487,5 @@ describe('isPublishedPost', () => {
     } finally {
       vi.useRealTimers()
     }
-  })
-})
-
-describe('renderOgAtmosphere', () => {
-  test('adds only diffuse light to image-free cards', () => {
-    const atmosphere = renderOgAtmosphere(
-      { title: 'Image-free page' },
-      {},
-      { accent: '#9b66ff' }
-    )
-
-    expect(atmosphere).toContain('feGaussianBlur')
-    expect(atmosphere).toContain('aria-hidden="true"')
-    expect(atmosphere).not.toContain('<rect')
-  })
-
-  test('preserves the preset cover visual when a real image exists', () => {
-    expect(renderOgAtmosphere(
-      { image: 'data:image/png;base64,cover' },
-      {},
-      { accent: '#9b66ff' }
-    )).toBeUndefined()
   })
 })

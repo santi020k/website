@@ -1,0 +1,68 @@
+@reference "../global.css";
+
+/* ─── Technologies: motion and row hovers ───────────────────────────────────────
+ * /technologies/ and each technology archive (and their /es/ twins) import this file after
+ * blog-indexes.css, which keeps the tables and rows themselves. These rules add the reference
+ * studio's table hover: on a fine pointer an ink fill rises from under a technology row or a
+ * connected technology (data-mono-row-fill, components/mono-page.css) and its text turns to the
+ * canvas colour. Selectors carry the list's own hook so they outrank blog-indexes.css whatever
+ * order the two files load in.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* The index: a filled row keeps the name's small step but drops its violet. */
+@media (hover: hover) and (pointer: fine) {
+  :is([data-technology-links], [data-technology-matches-list])
+    [data-technology-item]
+    > a[data-mono-row-fill]:is(:hover, :focus-visible)
+    [data-technology-label] {
+    color: inherit;
+  }
+
+  [data-technology-matches-list]
+    [data-technology-item]
+    > a[data-mono-row-fill]:is(:hover, :focus-visible)
+    [data-technology-match-group] {
+    color: inherit;
+    opacity: 0.72;
+  }
+
+  /* Connected technologies on an archive. */
+  [data-stack-connections-list]
+    a[data-mono-row-fill]:is(:hover, :focus-visible)
+    :is([data-stack-connection-label], [data-stack-connection-count], [data-arrow-exchange]) {
+    color: inherit;
+  }
+}
+
+/* The rows sit in two newspaper columns: keep the fill's inset inside the column gap. */
+:is([data-technology-links], [data-technology-matches-list]) [data-technology-item] > a[data-mono-row-fill]::before {
+  inset-inline: -0.625rem;
+}
+
+/* Focus draws the fill, so the ring can sit closer. */
+:is([data-technology-links], [data-technology-matches-list])
+  [data-technology-item]
+  > a[data-mono-row-fill]:focus-visible,
+[data-stack-connections-list] a[data-mono-row-fill]:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Archive rows: on hover the frame zooms (mono-frame) and the arrow fills; the title takes the
+   studio underline rather than a colour change. */
+[data-technology-projects] [data-technology-project] h3 {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 280ms ease;
+}
+
+[data-technology-projects] [data-technology-project]:is(:hover, :focus-visible) h3 {
+  text-decoration-color: currentcolor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-technology-projects] [data-technology-project] h3 {
+    transition: none;
+  }
+}

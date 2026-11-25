@@ -2,6 +2,7 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
+import { chooseTravelCountry, travelPicker } from '../helpers/travel'
 
 const openPage = async (page: Page, route: string, size = '200%') => {
   await page.addInitScript(fontSize => {
@@ -27,67 +28,75 @@ const openPage = async (page: Page, route: string, size = '200%') => {
   await page.evaluate(async () => {
     await document.fonts.ready
     await Promise.all([...document.images].filter(image => image.loading === 'eager').map(image => image.decode()))
-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    })))
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
+    )
   })
 }
 
 // The document hides horizontal overflow, so checking scrollWidth alone misses
 // clipped copy. Measure rendered text fragments against the visible screen.
 const expectTextOnScreen = async (locator: Locator) => {
-  const outside = await locator.evaluateAll(elements => elements.flatMap(element => {
-    if (!element.checkVisibility()) return []
+  const outside = await locator.evaluateAll(elements =>
+    elements.flatMap(element => {
+      if (!element.checkVisibility()) return []
 
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    const failures: { text: string, left: number, right: number }[] = []
-    let node = walker.nextNode()
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      const failures: { text: string; left: number; right: number }[] = []
+      let node = walker.nextNode()
 
-    while (node) {
-      if (node.textContent?.trim() && !node.parentElement?.closest('.sr-only')) {
-        const range = document.createRange()
+      while (node) {
+        if (node.textContent?.trim() && !node.parentElement?.closest('.sr-only')) {
+          const range = document.createRange()
 
-        range.selectNodeContents(node)
+          range.selectNodeContents(node)
 
-        for (const rect of range.getClientRects()) {
-          if (rect.width > 0 && (rect.left < -1 || rect.right > innerWidth + 1)) {
-            failures.push({ text: node.textContent.trim(), left: rect.left, right: rect.right })
+          for (const rect of range.getClientRects()) {
+            if (rect.width > 0 && (rect.left < -1 || rect.right > innerWidth + 1)) {
+              failures.push({ text: node.textContent.trim(), left: rect.left, right: rect.right })
+            }
           }
         }
+
+        node = walker.nextNode()
       }
 
-      node = walker.nextNode()
-    }
-
-    return failures
-  }))
+      return failures
+    })
+  )
 
   expect(outside).toEqual([])
 }
 
 const expectWordsUnbroken = async (locator: Locator) => {
-  const splitWords = await locator.evaluateAll(elements => elements.flatMap(heading => {
-    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
-    const split: string[] = []
-    let node = walker.nextNode()
+  const splitWords = await locator.evaluateAll(elements =>
+    elements.flatMap(heading => {
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+      const split: string[] = []
+      let node = walker.nextNode()
 
-    while (node) {
-      // Ordinary words should stay intact; package identifiers such as
-      // @santi020k/og may break across lines at narrow reading widths.
-      for (const match of (node.textContent ?? '').matchAll(/(?<!\S)[a-z]+(?=[.!?]?(?:\s|$))/giu)) {
-        const range = document.createRange()
+      while (node) {
+        // Ordinary words should stay intact; package identifiers such as
+        // @santi020k/og may break across lines at narrow reading widths.
+        for (const match of (node.textContent ?? '').matchAll(/(?<!\S)[a-z]+(?=[.!?]?(?:\s|$))/giu)) {
+          const range = document.createRange()
 
-        range.setStart(node, match.index)
-        range.setEnd(node, match.index + match[0].length)
+          range.setStart(node, match.index)
+          range.setEnd(node, match.index + match[0].length)
 
-        if (range.getClientRects().length > 1) split.push(match[0])
+          if (range.getClientRects().length > 1) split.push(match[0])
+        }
+
+        node = walker.nextNode()
       }
 
-      node = walker.nextNode()
-    }
-
-    return split
-  }))
+      return split
+    })
+  )
 
   expect(splitWords).toEqual([])
 }
@@ -100,18 +109,26 @@ for (const theme of ['light', 'dark'] as const) {
       test(`About copy and cards remain readable at ${width}px with enlarged text`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 })
         await openPage(page, '/about/')
-        await expectTextOnScreen(page.locator('.about-page h1, .about-page h2, .about-page h3, .about-page p, .about-link, .about-portrait figcaption, .about-page [data-testimonial-author]'))
+        await expectTextOnScreen(
+          page.locator(
+            '.about-page h1, .about-page h2, .about-page h3, .about-page p, .about-link, .about-portrait figcaption, .about-page [data-testimonial-author]'
+          )
+        )
         await expectWordsUnbroken(page.locator('[data-about-hero-heading]'))
 
-        const layouts = await page.locator('.about-stats, .about-lanes, .about-principles').evaluateAll(groups => groups.map(group => {
-          const children = [...group.children].map(child => child.getBoundingClientRect())
+        const layouts = await page.locator('.about-stats, .about-lanes, .about-principles').evaluateAll(groups =>
+          groups.map(group => {
+            const children = [...group.children].map(child => child.getBoundingClientRect())
 
-          return children.every(rect => rect.width >= Math.min(260, group.clientWidth) - 1)
-        }))
+            return children.every(rect => rect.width >= Math.min(260, group.clientWidth) - 1)
+          })
+        )
 
         expect(layouts.every(Boolean)).toBe(true)
         await page.getByRole('link', { name: 'See all LinkedIn recommendations', exact: true }).focus()
-        await expect(page.getByRole('link', { name: 'See all LinkedIn recommendations', exact: true })).toBeInViewport({ ratio: 1 })
+        await expect(page.getByRole('link', { name: 'See all LinkedIn recommendations', exact: true })).toBeInViewport({
+          ratio: 1
+        })
       })
 
       for (const route of ['/projects/', '/portfolio/']) {
@@ -119,7 +136,11 @@ for (const theme of ['light', 'dark'] as const) {
           await page.setViewportSize({ width, height: 900 })
           await openPage(page, route)
           await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-          await expectTextOnScreen(page.locator('main h1, main h2, main h3, .projects-intro-paths, .projects-intro-footer, .projects-editorial-copy, [data-portfolio-project]'))
+          await expectTextOnScreen(
+            page.locator(
+              'main h1, main h2, main h3, .projects-intro-paths, .projects-intro-footer, .projects-editorial-copy, [data-portfolio-project]'
+            )
+          )
           await expectWordsUnbroken(page.locator('.projects-editorial-copy h3'))
         })
       }
@@ -128,12 +149,11 @@ for (const theme of ['light', 'dark'] as const) {
         test(`travel details and controls stay reachable at ${width}px and ${size} text`, async ({ page }) => {
           await page.setViewportSize({ width, height: 900 })
           await openPage(page, '/travel/', size)
-          const chooser = page.locator('[data-ui-world-map-select]')
           const panel = page.locator('[data-travel-selection]')
           const close = page.getByRole('button', { name: 'Close country details' })
           const next = page.getByRole('button', { name: /^Next country/u })
 
-          await chooser.selectOption('MX')
+          await chooseTravelCountry(page, 'MX')
           await expect(panel).toBeVisible()
           await expectWordsUnbroken(page.locator('[data-travel-country]'))
           const geometry = await panel.evaluate(element => {
@@ -144,7 +164,7 @@ for (const theme of ['light', 'dark'] as const) {
           })
 
           expect(geometry.atlasTop).toBeDefined()
-          expect(geometry.top).toBeGreaterThanOrEqual(geometry.atlasTop ?? Infinity)
+          expect(geometry.top).toBeGreaterThanOrEqual(geometry.atlasTop ?? Number.POSITIVE_INFINITY)
           expect(geometry.scroll).toBeLessThanOrEqual(geometry.client + 1)
           await expectTextOnScreen(page.locator('[data-travel-country], [data-travel-counts], [data-travel-next]'))
 
@@ -157,10 +177,9 @@ for (const theme of ['light', 'dark'] as const) {
               return {
                 width: bounds.width,
                 height: bounds.height,
-                unobscured: element.contains(document.elementFromPoint(
-                  bounds.left + bounds.width / 2,
-                  bounds.top + bounds.height / 2
-                ))
+                unobscured: element.contains(
+                  document.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2)
+                )
               }
             })
 
@@ -175,14 +194,16 @@ for (const theme of ['light', 'dark'] as const) {
           await close.press('Enter')
           await expect(panel).toBeHidden()
           await expect(page.locator('[data-ui-world-map-viewport]')).toBeFocused()
-          await expect(chooser).toHaveValue('')
+          await expect(travelPicker(page)).toHaveText('Choose…')
 
-          for (const control of await page.locator('[data-ui-world-map-zoom="in"], [data-ui-world-map-zoom="out"], [data-ui-world-map-zoom="reset"]').all()) {
+          for (const control of await page
+            .locator('[data-ui-world-map-zoom="in"], [data-ui-world-map-zoom="out"], [data-ui-world-map-zoom="reset"]')
+            .all()) {
             const box = await control.boundingBox()
 
             expect(box).not.toBeNull()
             expect(box?.x).toBeGreaterThanOrEqual(0)
-            expect((box?.x ?? Infinity) + (box?.width ?? 0)).toBeLessThanOrEqual(width)
+            expect((box?.x ?? Number.POSITIVE_INFINITY) + (box?.width ?? 0)).toBeLessThanOrEqual(width)
           }
         })
       }
@@ -198,7 +219,7 @@ for (const theme of ['light', 'dark'] as const) {
       const clipped = await pill.evaluate(element => {
         const box = element.getBoundingClientRect()
         const style = getComputedStyle(element)
-        const extent = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+        const extent = Number.parseFloat(style.outlineWidth) + Number.parseFloat(style.outlineOffset)
         const outline = {
           left: box.left - extent,
           right: box.right + extent,
@@ -206,9 +227,15 @@ for (const theme of ['light', 'dark'] as const) {
           bottom: box.bottom + extent
         }
 
-        if (style.outlineStyle === 'none' || parseFloat(style.outlineWidth) < 2 ||
-          outline.left < 0 || outline.right > innerWidth ||
-          outline.top < 0 || outline.bottom > innerHeight) return true
+        if (
+          style.outlineStyle === 'none' ||
+          Number.parseFloat(style.outlineWidth) < 2 ||
+          outline.left < 0 ||
+          outline.right > innerWidth ||
+          outline.top < 0 ||
+          outline.bottom > innerHeight
+        )
+          return true
 
         // Wrapping topic rows allow visible overflow. Only a clipping ancestor
         // can cut off an outline extending outside the row's content box.
@@ -219,10 +246,16 @@ for (const theme of ['light', 'dark'] as const) {
           const ancestorStyle = getComputedStyle(ancestor)
           const clips = ['hidden', 'clip', 'auto', 'scroll']
 
-          if (clips.includes(ancestorStyle.overflowX) &&
-            (outline.left < bounds.left - 1 || outline.right > bounds.right + 1)) return true
-          if (clips.includes(ancestorStyle.overflowY) &&
-            (outline.top < bounds.top - 1 || outline.bottom > bounds.bottom + 1)) return true
+          if (
+            clips.includes(ancestorStyle.overflowX) &&
+            (outline.left < bounds.left - 1 || outline.right > bounds.right + 1)
+          )
+            return true
+          if (
+            clips.includes(ancestorStyle.overflowY) &&
+            (outline.top < bounds.top - 1 || outline.bottom > bounds.bottom + 1)
+          )
+            return true
           ancestor = ancestor.parentElement
         }
         return false
@@ -238,32 +271,50 @@ for (const theme of ['light', 'dark'] as const) {
         await page.setViewportSize({ width: 1280, height: 600 })
         await openPage(page, '/history/', size)
         await page.getByRole('navigation', { name: 'Jump to a design era' }).locator('a[href="#v1"]').click()
-        await expect.poll(async () => page.locator('#v1').evaluate(element => Math.abs(element.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)))).toBeLessThanOrEqual(1)
+        await expect
+          .poll(async () =>
+            page
+              .locator('#v1')
+              .evaluate(element =>
+                Math.abs(
+                  element.getBoundingClientRect().top -
+                    Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+                )
+              )
+          )
+          .toBeLessThanOrEqual(1)
       })
     }
 
     test('travel selected state passes an accessibility audit with enlarged text', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 667 })
       await openPage(page, '/travel/')
-      await page.locator('[data-ui-world-map-select]').selectOption('MX')
+      await chooseTravelCountry(page, 'MX')
       await expect(page.locator('[data-travel-selection]')).toBeVisible()
       const hintOverlapsDetails = await page.locator('[data-travel-hint]').evaluate(element => {
         const hint = element.getBoundingClientRect()
         const panel = document.querySelector('[data-travel-selection]')?.getBoundingClientRect()
 
-        return !panel || (hint.left < panel.right && hint.right > panel.left &&
-          hint.top < panel.bottom && hint.bottom > panel.top)
+        return (
+          !panel ||
+          (hint.left < panel.right && hint.right > panel.left && hint.top < panel.bottom && hint.bottom > panel.top)
+        )
       })
 
       expect(hintOverlapsDetails).toBe(false)
       await expectNoUnexpectedAccessibilityViolations(page)
     })
 
-    for (const viewport of [{ width: 375, height: 667 }, { width: 1280, height: 480 }]) {
-      test(`travel keyboard controls clear the header in a ${viewport.width} by ${viewport.height} viewport`, async ({ page }) => {
+    for (const viewport of [
+      { width: 375, height: 667 },
+      { width: 1280, height: 480 }
+    ]) {
+      test(`travel keyboard controls clear the header in a ${viewport.width} by ${viewport.height} viewport`, async ({
+        page
+      }) => {
         await page.setViewportSize(viewport)
         await openPage(page, '/travel/')
-        await page.locator('[data-ui-world-map-select]').selectOption('MX')
+        await chooseTravelCountry(page, 'MX')
 
         for (const control of ['[data-travel-close]', '[data-travel-previous]', '[data-travel-next]']) {
           const button = page.locator(control)
@@ -273,10 +324,9 @@ for (const theme of ['light', 'dark'] as const) {
           const visible = await button.evaluate(element => {
             const bounds = element.getBoundingClientRect()
 
-            return element.contains(document.elementFromPoint(
-              bounds.left + bounds.width / 2,
-              bounds.top + bounds.height / 2
-            ))
+            return element.contains(
+              document.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2)
+            )
           })
 
           expect(visible).toBe(true)
@@ -362,16 +412,17 @@ test('enlarged Projects content stacks before its columns become cramped', async
     const copy = first?.querySelector('.projects-editorial-copy')?.getBoundingClientRect()
     const secondBox = second?.getBoundingClientRect()
     const thirdBox = third?.getBoundingClientRect()
-    const paths = [...document.querySelectorAll('.projects-intro-paths a')]
-      .map(element => element.getBoundingClientRect())
+    const paths = [...document.querySelectorAll('.projects-intro-paths a')].map(element =>
+      element.getBoundingClientRect()
+    )
 
     return {
-      cards: !!secondBox && !!thirdBox && secondBox.bottom <= thirdBox.top &&
-        Math.abs(secondBox.left - thirdBox.left) < 1,
+      cards:
+        !!secondBox && !!thirdBox && secondBox.bottom <= thirdBox.top && Math.abs(secondBox.left - thirdBox.left) < 1,
       featured: !!image && !!copy && image.bottom <= copy.top + 1,
-      paths: paths.length === 3 && paths.every((item, index) => (
-        index === 0 || (paths[index - 1]?.bottom ?? Infinity) <= item.top
-      ))
+      paths:
+        paths.length === 3 &&
+        paths.every((item, index) => index === 0 || (paths[index - 1]?.bottom ?? Number.POSITIVE_INFINITY) <= item.top)
     }
   })
 

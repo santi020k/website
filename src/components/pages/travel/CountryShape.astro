@@ -1,0 +1,30 @@
+---
+/**
+ * A decorative country silhouette (country-shape.ts). Hidden from assistive technology: the
+ * country is always named in text beside it.
+ */
+import { getCountryShape } from './country-shape'
+
+interface Props {
+  code: string
+  class?: string | undefined
+  [key: `data-${string}`]: string | boolean | undefined
+}
+
+const { class: className, code, ...attributes } = Astro.props
+const shape = getCountryShape(code)
+---
+
+{shape && (
+  <svg
+    aria-hidden="true"
+    class:list={[className]}
+    data-country-shape={code}
+    focusable="false"
+    preserveAspectRatio="xMidYMid meet"
+    viewBox={shape.viewBox}
+    {...attributes}
+  >
+    <path d={shape.path} vector-effect="non-scaling-stroke" />
+  </svg>
+)}

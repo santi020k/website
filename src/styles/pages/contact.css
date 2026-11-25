@@ -1,0 +1,1230 @@
+@reference "../global.css";
+
+/* Styles used only by /work-with-me/ and /work-with-me/sent/ (and their /es/ twins). The pages
+ * import this file, so these rules stay out of the shared bundle.
+ *
+ * v6 studio contact: the shared MonoStage with "Let’s talk." at poster scale, a white sheet with
+ * the address itself as the heading and the other channels in labeled blocks, the ways to work
+ * as numbered rows, a night band of results, and a second sheet with the WhatsApp intake as
+ * numbered steps beside what happens next, the recommendations, and the questions. */
+
+/* ─── Stage ─────────────────────────────────────────────────────────────────── */
+[data-contact-index] ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-contact-index] a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(0.75 * var(--u));
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+[data-contact-index] a > span:first-child {
+  color: hsl(var(--brand));
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-contact-index] a:hover {
+  color: hsl(var(--brand));
+}
+
+[data-contact-index] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* The availability line is current, so its dot breathes slowly, as on /about/. */
+[data-contact-availability] {
+  display: flex;
+  flex-basis: 100%;
+  align-items: baseline;
+  gap: calc(0.625 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
+}
+
+[data-contact-availability] > span {
+  width: calc(0.5 * var(--u));
+  height: calc(0.5 * var(--u));
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: hsl(var(--brand-solid));
+  box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
+  translate: 0 -0.1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-contact-availability] > span {
+    animation: contact-live 2.4s ease-out infinite;
+  }
+}
+
+@keyframes contact-live {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.5em hsl(var(--brand-solid) / 0);
+  }
+}
+
+[data-contact-identity] {
+  display: flex;
+  align-items: center;
+  gap: calc(0.875 * var(--u));
+  min-width: 0;
+}
+
+/* The home avatar's photo and crop: the frame clips, and the photo zooms just enough to fill
+   the circle with both faces whole. */
+[data-contact-avatar] {
+  display: block;
+  width: calc(3.25 * var(--u));
+  height: calc(3.25 * var(--u));
+  flex-shrink: 0;
+  overflow: clip;
+  border-radius: 50%;
+}
+
+[data-contact-avatar] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 11% 56%;
+  scale: 1.18;
+}
+
+[data-contact-identity] p + p,
+[data-contact-identity] p span,
+:is([data-contact-place], [data-contact-languages]) span {
+  color: hsl(var(--ink-muted));
+  font-weight: 400;
+}
+
+[data-contact-resume] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+}
+
+[data-contact-resume] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@container mono-stage (width < 52rem) {
+  [data-contact-languages] {
+    display: none;
+  }
+}
+
+/* ─── Direct line ───────────────────────────────────────────────────────────── */
+/* The email pill can grow past the line on hover; it never makes the page scroll sideways. */
+[data-contact-direct] {
+  overflow-x: clip;
+}
+
+/* Rises tied to scrolling: the address, the intake's header, and the /sent/ headings rise
+   into place as each line enters, so the lines stagger on their own. A scroll-driven CSS
+   animation rather than the engine's reveals, which hide their targets until they play: these
+   headings and links stay in the accessibility tree and the tab order the whole time. Browsers
+   without scroll timelines, and reduced motion, show them at rest. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-contact-email], [data-intake-header] > *, [data-sent-heading] > *) {
+      animation: contact-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 15rem;
+    }
+
+    [data-contact-email] {
+      --contact-rise: 45%;
+    }
+  }
+}
+
+@keyframes contact-rise {
+  from {
+    opacity: 0.12;
+    translate: 0 var(--contact-rise, 1.75rem);
+  }
+}
+
+[data-contact-direct] > .mono-kicker {
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+}
+
+[data-contact-email] {
+  margin: 0;
+}
+
+/* The address is the heading: sized by the sheet so all sixteen characters stay on one line. */
+[data-contact-email] a {
+  --email-size: min(calc(9.5 * var(--u)), 9.6cqi);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 0.18em;
+  max-width: 100%;
+  color: hsl(var(--ink));
+  font-size: var(--email-size);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-decoration: none;
+}
+
+[data-contact-email-address] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: color 280ms ease;
+}
+
+/* The round arrow after the address is a pill folded to a circle, after the reference's pill
+   hover: with a fine pointer it grows to the right as "Send an email" fades in and the arrow
+   swaps (ArrowExchange). Its footprint stays the circle, so nothing on the line moves. The
+   label repeats the link's purpose, so it is generated content, hidden from assistive
+   technology and kept out of the page's copy. */
+[data-contact-email-pill] {
+  --pill-size: calc(0.62 * var(--email-size));
+  position: relative;
+  display: block;
+  width: var(--pill-size);
+  height: var(--pill-size);
+  flex-shrink: 0;
+}
+
+[data-contact-email-body] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-radius: 999px;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  transition: background-color 280ms ease;
+}
+
+[data-contact-email-label] {
+  max-width: 0;
+  overflow: hidden;
+  font-size: calc(0.17 * var(--email-size));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    max-width 520ms var(--ease-mono),
+    padding 520ms var(--ease-mono),
+    opacity 160ms ease;
+}
+
+[data-contact-email-label]::before {
+  content: attr(data-label);
+}
+
+[data-contact-email-arrow] {
+  display: grid;
+  place-items: center;
+  width: var(--pill-size);
+  height: var(--pill-size);
+  flex-shrink: 0;
+  font-size: calc(0.25 * var(--email-size));
+}
+
+[data-contact-email-arrow] svg {
+  width: 1em;
+  height: 1em;
+}
+
+[data-contact-email] a:is(:hover, :focus-visible) [data-contact-email-address] {
+  color: hsl(var(--brand));
+}
+
+[data-contact-email] a:is(:hover, :focus-visible) [data-contact-email-body] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-contact-email] a:hover [data-contact-email-label] {
+    max-width: 12em;
+    padding-left: 1em;
+    opacity: 1;
+    transition:
+      max-width 900ms var(--ease-mono),
+      padding 900ms var(--ease-mono),
+      opacity 420ms ease 140ms;
+  }
+}
+
+[data-contact-email] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 6px;
+}
+
+[data-contact-details] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem var(--mono-gutter);
+  margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+}
+
+[data-contact-details] > div {
+  display: grid;
+  align-content: start;
+  gap: 0.875rem;
+  min-width: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid hsl(var(--ink));
+}
+
+[data-contact-details] dt {
+  color: hsl(var(--ink-soft));
+}
+
+/* Character roll (RollChars.astro): hovering a contact block rolls its label letter by letter,
+   and hovering the portrait rolls its chip, after the reference's contact cards. */
+[data-roll-chars-word] {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+[data-roll-chars-word] > span {
+  display: inline-block;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-roll-chars-word] {
+    --roll-distance: 1.5em;
+    line-height: 1.2;
+    vertical-align: top;
+    clip-path: inset(0 -0.1em);
+  }
+
+  [data-roll-chars-word] > span {
+    text-shadow: 0 var(--roll-distance) currentcolor;
+    transition: translate 620ms var(--ease-mono) calc(var(--char) * 16ms);
+  }
+
+  :is([data-contact-details] > div, [data-contact-portrait]):hover [data-roll-chars-word] > span {
+    translate: 0 calc(-1 * var(--roll-distance));
+  }
+}
+
+[data-contact-details] dd {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: calc(1.0625 * var(--u));
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+[data-contact-details] dd > span {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+[data-contact-details] .mono-text-link {
+  min-height: 2.25rem;
+  font-size: calc(1.0625 * var(--u));
+}
+
+[data-contact-elsewhere] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container mono-page (width < 60rem) {
+  [data-contact-details] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container mono-page (width < 30rem) {
+  [data-contact-details] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Ways to work: numbered rows, as About's collaboration lanes ─────────── */
+[data-services] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-service] {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(5 * var(--u)) minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+/* Each row's rule is its own element, so the motion engine draws it in from the left
+   (data-motion-rule) while the row rises. */
+:is([data-service-rule], [data-result-rule], [data-sent-step-rule]) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: hsl(var(--line));
+}
+
+[data-service]:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-service-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.2;
+}
+
+[data-service-summary] {
+  display: grid;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+[data-service] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 2.6vw, calc(2.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+[data-service-description] {
+  max-width: calc(30 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-service-detail] {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+  padding-top: 0.375rem;
+}
+
+[data-service-detail] ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-service-detail] li {
+  display: flex;
+  gap: 0.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.9375 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+[data-service-detail] li::before {
+  color: hsl(var(--brand));
+  content: "+";
+  content: "+" / "";
+  font-weight: 400;
+}
+
+[data-service-proof] {
+  font-size: calc(0.8125 * var(--u));
+}
+
+@container mono-page (width < 52rem) {
+  [data-service] {
+    grid-template-columns: calc(3.5 * var(--u)) minmax(0, 1fr);
+  }
+  [data-service-detail] {
+    grid-column: 2;
+  }
+}
+
+@container mono-page (width < 24rem) {
+  [data-service] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-service-detail] {
+    grid-column: 1;
+  }
+}
+
+/* ─── Results: a night band between the two sheets ─────────────────────────── */
+[data-contact-results] {
+  --mono-curtain: var(--color-mono-night);
+}
+
+[data-contact-results] .mono-kicker {
+  color: hsl(0 0% 100% / 0.78);
+}
+
+[data-contact-results] .mono-label::before,
+[data-contact-results] .mono-label::after,
+[data-contact-results] .mono-count {
+  color: var(--color-mono-violet);
+}
+
+[data-contact-results] .mono-title {
+  color: #fff;
+}
+
+[data-contact-results] [data-mono-head-aside],
+[data-contact-results] [data-mono-head-aside] p {
+  color: hsl(0 0% 100% / 0.72);
+}
+
+[data-contact-results] .mono-text-link {
+  color: #fff;
+}
+
+[data-contact-results] .mono-text-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+[data-results] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-results] > li {
+  min-width: 0;
+}
+
+[data-result] {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  position: relative;
+  gap: 0.75rem;
+  height: 100%;
+  padding-top: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+[data-result-rule] {
+  background: hsl(0 0% 100% / 0.28);
+  transition: background-color 420ms ease;
+}
+
+[data-result]:is(:hover, :focus-visible) [data-result-rule] {
+  background: var(--color-mono-violet);
+}
+
+[data-result-value] {
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(3.5rem, 7.5vw, calc(7.5 * var(--u)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+  transition: color 280ms ease;
+}
+
+[data-result-label] {
+  max-width: calc(22 * var(--u));
+  color: hsl(0 0% 100% / 0.78);
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-result-project] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--color-mono-violet);
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+}
+
+[data-result-project] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-result]:is(:hover, :focus-visible) [data-result-value] {
+  color: var(--color-mono-violet);
+}
+
+[data-result]:hover [data-result-project] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+[data-result]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+@container mono-band (width < 48rem) {
+  [data-results] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Start: what happens next beside the intake ──────────────────────────── */
+[data-contact-start-grid] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 3rem var(--mono-gutter);
+}
+
+[data-contact-process] {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+[data-contact-portrait] {
+  width: min(100%, calc(22 * var(--u)));
+  margin: 0 0 1rem;
+}
+
+[data-contact-portrait] .mono-frame {
+  aspect-ratio: 4 / 5;
+  background: hsl(262 31% 14%);
+}
+
+[data-contact-portrait] img {
+  object-position: 50% 20%;
+}
+
+/* With enlarged text on phones the place wraps under the name instead of leaving the frame. */
+[data-contact-portrait] .mono-chip {
+  flex-wrap: wrap;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-contact-portrait] img {
+    transition: scale 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-contact-portrait]:hover img {
+    scale: 1.2;
+  }
+}
+
+[data-contact-process] ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-contact-process] li {
+  display: grid;
+  grid-template-columns: calc(3 * var(--u)) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-contact-process] li:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-contact-process] li > span {
+  grid-row: span 2;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.1;
+}
+
+[data-contact-process] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.125rem, 1.5vw, calc(1.375 * var(--u)));
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+[data-contact-process] li p {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  line-height: 1.6;
+}
+
+@container mono-page (width < 56rem) {
+  [data-contact-start-grid] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-contact-process] {
+    position: static;
+    grid-row: 2;
+  }
+  [data-contact-portrait] {
+    width: min(100%, 18rem);
+  }
+}
+
+/* The intake: numbered steps on the sheet, topics as pills, and fields on hairlines. */
+[data-contact-intake] {
+  display: grid;
+  gap: 2.5rem;
+  min-width: 0;
+  color: hsl(var(--ink));
+  overflow-wrap: anywhere;
+}
+
+[data-intake-header] {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+[data-intake-header] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.75rem, 3vw, calc(3 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+[data-intake-header] > p:last-child {
+  max-width: calc(34 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-intake-fallback] {
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-intake-fallback] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+[data-whatsapp-intake]:not([hidden]) {
+  display: grid;
+  gap: 2.75rem;
+  min-width: 0;
+}
+
+[data-contact-intake] fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  border: 0;
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-contact-intake] legend {
+  float: left;
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.25rem, 1.8vw, calc(1.625 * var(--u)));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+[data-contact-intake] legend + * {
+  clear: both;
+}
+
+[data-intake-step] {
+  flex-shrink: 0;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+[data-intake-topic-grid] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+[data-intake-topic] {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+[data-intake-topic] input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-intake-topic] span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: calc(0.9375 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+[data-intake-topic] span::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentcolor;
+  content: "";
+}
+
+[data-intake-topic]:hover span {
+  box-shadow: inset 0 0 0 1px hsl(var(--brand-solid));
+}
+
+[data-intake-topic] input:checked + span {
+  background: hsl(var(--ink));
+  box-shadow: none;
+  color: hsl(var(--canvas));
+}
+
+[data-intake-topic] input:checked + span::before {
+  background: hsl(var(--brand-solid));
+  box-shadow: none;
+}
+
+[data-intake-topic] input:focus-visible + span {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+[data-intake-field-grid] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem var(--mono-gutter);
+}
+
+[data-intake-field] {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+[data-intake-field] > span {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+[data-intake-field] em {
+  margin-left: 0.375rem;
+  color: hsl(var(--ink-muted));
+  font-style: normal;
+  font-weight: 400;
+}
+
+[data-intake-wide] {
+  grid-column: 1 / -1;
+}
+
+[data-intake-field] :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid hsl(var(--ink) / 0.35);
+  border-radius: 0;
+  background: transparent;
+  color: hsl(var(--ink));
+  font: inherit;
+  font-size: clamp(1.0625rem, 1.3vw, calc(1.25 * var(--u)));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  transition: border-color 200ms ease;
+}
+
+[data-intake-field] textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+[data-intake-field] :is(input, textarea)::placeholder {
+  color: hsl(var(--ink-muted));
+  font-weight: 400;
+}
+
+[data-intake-field] :is(input, textarea):hover {
+  border-bottom-color: hsl(var(--ink));
+}
+
+[data-intake-field] :is(input, textarea):focus-visible {
+  border-bottom-color: hsl(var(--brand-solid));
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+[data-intake-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem var(--mono-gutter);
+  padding-top: 1.75rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-intake-actions] [data-intake-submit] {
+  min-height: 3.25rem;
+  padding-inline: 1.75rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+[data-intake-notes] {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: 0.25rem;
+  min-width: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.6;
+}
+
+[data-intake-consent] a {
+  display: inline;
+  color: hsl(var(--ink));
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+[data-intake-consent] a:hover {
+  color: hsl(var(--brand));
+}
+
+[data-intake-consent] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+[data-intake-handoff]:not([hidden]) {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-mono);
+  background: hsl(var(--surface));
+}
+
+[data-intake-handoff] p {
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  line-height: 1.6;
+}
+
+[data-intake-handoff] [data-intake-status] {
+  color: hsl(var(--ink));
+  font-weight: 600;
+}
+
+[data-intake-retry] {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+:is([data-intake-retry], [data-intake-fallback] a):focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+@container mono-page (width < 36rem) {
+  [data-intake-field-grid] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-intake-topic] span {
+    padding-inline: 1rem;
+  }
+}
+
+/* ─── Questions: a sticky heading beside the numbered list ──────────────── */
+[data-contact-faq] {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 2.5rem var(--mono-gutter);
+}
+
+[data-contact-faq-heading] {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+[data-contact-faq-heading] .mono-title {
+  margin: 0;
+  font-size: clamp(2.75rem, 5vw, calc(5 * var(--u)));
+}
+
+[data-contact-faq-heading] > p:not(.mono-kicker) {
+  max-width: calc(24 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-contact-faq] [data-faq-number]::before {
+  color: hsl(var(--brand));
+  content: "(";
+  content: "(" / "";
+}
+
+[data-contact-faq] [data-faq-number]::after {
+  color: hsl(var(--brand));
+  content: ")";
+  content: ")" / "";
+}
+
+@container mono-page (width < 52rem) {
+  [data-contact-faq] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-contact-faq-heading] {
+    position: static;
+  }
+}
+
+/* ─── /work-with-me/sent/ ──────────────────────────────────────────────────── */
+[data-sent-fallback],
+[data-sent-steps] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 2rem var(--mono-gutter);
+}
+
+[data-sent-heading] {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+[data-sent-heading] h2 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(2.25rem, 4.2vw, calc(4.25 * var(--u)));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+[data-sent-heading] > p:not(.mono-kicker) {
+  max-width: calc(26 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-sent-steps] ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-sent-steps] li {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(4 * var(--u)) minmax(0, 1fr);
+  gap: 0.375rem var(--mono-gutter);
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+[data-sent-steps] li:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-sent-steps] li > span:not([data-sent-step-rule]) {
+  grid-row: span 2;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.6;
+}
+
+[data-sent-steps] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 3vw, calc(2.75 * var(--u)));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+[data-sent-steps] li p {
+  max-width: calc(36 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+@container mono-page (width < 52rem) {
+  [data-sent-fallback],
+  [data-sent-steps] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-sent-heading] {
+    position: static;
+  }
+}
+
+@container mono-page (width < 30rem) {
+  [data-sent-steps] li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-sent-steps] li > span:not([data-sent-step-rule]) {
+    grid-row: auto;
+    line-height: 1.5;
+  }
+}
+
+/* ─── Themes, contrast, and motion ──────────────────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-contact-details] > div {
+  border-top-color: hsl(var(--line));
+}
+
+:root[data-theme="santi020k-dark"] [data-contact-sheet] [data-intake-handoff]:not([hidden]) {
+  background: hsl(var(--canvas));
+}
+
+@media (forced-colors: active) {
+  [data-contact-availability] > span {
+    background: CanvasText;
+  }
+  [data-contact-email-body] {
+    border: 1px solid CanvasText;
+  }
+  :is([data-service-rule], [data-result-rule], [data-sent-step-rule]) {
+    background: CanvasText;
+  }
+  [data-intake-topic] span {
+    border: 1px solid CanvasText;
+  }
+  [data-intake-topic] input:checked + span {
+    border: 2px solid Highlight;
+  }
+  [data-intake-topic] input:checked + span::before {
+    background: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-contact-email-address],
+  [data-contact-email-body],
+  [data-contact-email-label],
+  [data-result-rule],
+  [data-result-value],
+  [data-intake-topic] span,
+  [data-intake-field] :is(input, textarea) {
+    transition: none;
+  }
+}
+
+/* Phones hyphenate headings (partials/base.css); poster titles are sized to fit their longest word. */
+[data-mono-stage-title] {
+  hyphens: manual;
+}

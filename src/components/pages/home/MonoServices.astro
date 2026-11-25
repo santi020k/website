@@ -1,0 +1,62 @@
+---
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { siteConfig } from '@/site.config'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+const services = [
+  {
+    title: t('home.mono.services.leadership'),
+    description: t('home.mono.services.leadershipDescription'),
+    href: '/work/'
+  },
+  {
+    title: t('home.mono.services.architecture'),
+    description: t('home.mono.services.architectureDescription'),
+    href: '/portfolio/smith-commerce/'
+  },
+  {
+    title: t('home.mono.services.systems'),
+    description: t('home.mono.services.systemsDescription'),
+    href: '/portfolio/lumen-ui/'
+  },
+  {
+    title: t('home.mono.services.developerExperience'),
+    description: t('home.mono.services.developerExperienceDescription'),
+    href: '/developer-experience/'
+  },
+  {
+    title: t('home.mono.services.community'),
+    description: t('home.mono.services.communityDescription'),
+    href: '/speaking/'
+  }
+]
+---
+
+<section class="mono-shell" data-mono-services aria-labelledby="home-services-heading" data-home-services>
+  <div data-mono-section-heading data-mono-reveal>
+    <p class="mono-kicker"><span class="mono-label">{t('home.mono.services.label')}</span></p>
+    <h2 id="home-services-heading" class="mono-title">{t('home.mono.services.title')}</h2>
+    <div data-mono-section-aside>
+      <p>{t('page.talksRolesGrowingTeamsAiAnd')}</p>
+      <a class="mono-pill" href={localizePath(siteConfig.contact.workWithMe, pageLocale)}><RollText>{t('home.mono.services.action')}</RollText></a>
+    </div>
+  </div>
+  <ol data-motion-stagger data-mono-services-list>
+    {services.map((service, index) => (
+      <li>
+        <a data-mono-service href={localizePath(service.href, pageLocale)}>
+          <span data-mono-service-index aria-hidden="true">({String(index + 1).padStart(3, '0')})</span>
+          <span data-mono-service-title>{service.title}</span>
+          <span data-mono-service-description>{service.description}</span>
+          <span data-mono-service-arrow><ArrowExchange direction="up-right" /></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>

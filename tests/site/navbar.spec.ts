@@ -3,19 +3,30 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { requireValue } from '../helpers/assertions'
 
-const languageLayouts = [320, 768, 1440].flatMap(width => ['16px', '32px'].map(fontSize => {
-  const isMenu = width === 320 || (width === 768 && fontSize === '32px')
+const languageLayouts = [320, 768, 1440].flatMap(width =>
+  ['16px', '32px'].map(fontSize => {
+    const isMenu = width === 320 || (width === 768 && fontSize === '32px')
 
-  return {
-    width,
-    fontSize,
-    variant: isMenu ? 'menu' : 'header',
-    open: isMenu ? async (page: Page) => page.locator('[data-mobile-nav-toggle]').click() : async (page: Page) => page.locator('[data-language-switch="header"]').waitFor({ state: 'visible' })
-  }
-}))
+    return {
+      width,
+      fontSize,
+      variant: isMenu ? 'menu' : 'header',
+      open: isMenu
+        ? async (page: Page) => page.locator('[data-mobile-nav-toggle]').click()
+        : async (page: Page) => page.locator('[data-language-switch="header"]').waitFor({ state: 'visible' })
+    }
+  })
+)
 
 for (const locale of [
-  { name: 'en', path: '/about/', destination: '/es/about/', target: 'es', code: 'ES', label: 'Site interface in Spanish' },
+  {
+    name: 'en',
+    path: '/about/',
+    destination: '/es/about/',
+    target: 'es',
+    code: 'ES',
+    label: 'Site interface in Spanish'
+  },
   { name: 'es', path: '/es/about/', destination: '/about/', target: 'en', code: 'EN', label: 'Interfaz en inglés' }
 ]) {
   for (const theme of ['light', 'dark']) {
@@ -23,7 +34,9 @@ for (const locale of [
       const text = layout.variant === 'header' ? locale.code : locale.label
       const name = layout.variant === 'header' ? `${locale.code}: ${locale.label}` : locale.label
 
-      test(`language control stays usable in ${locale.name}, ${theme}, ${layout.width}px with ${layout.fontSize} text`, async ({ page }) => {
+      test(`language control stays usable in ${locale.name}, ${theme}, ${layout.width}px with ${layout.fontSize} text`, async ({
+        page
+      }) => {
         await page.setViewportSize({ width: layout.width, height: 900 })
         await page.emulateMedia({ reducedMotion: 'reduce' })
         await page.addInitScript(value => {
@@ -100,17 +113,21 @@ for (const width of [320, 375, 390, 768, 1024, 1088, 1200, 1280, 1440]) {
         return {
           left: bounds.left,
           right: bounds.right,
-          bottom: bounds.bottom,
+          top: bounds.top,
           heroTop: hero.top,
           heroLeft: hero.left,
           heroRight: hero.right,
+          viewport: document.documentElement.clientWidth,
           controls
         }
       })
 
-      expect(Math.abs(geometry.left - geometry.heroLeft)).toBeLessThanOrEqual(1)
-      expect(Math.abs(geometry.right - geometry.heroRight)).toBeLessThanOrEqual(1)
-      expect(Math.abs(geometry.bottom - geometry.heroTop)).toBeLessThanOrEqual(1)
+      // The v6 stage runs full bleed beneath the transparent bar; the bar keeps its own measure.
+      expect(geometry.heroLeft).toBeLessThanOrEqual(0)
+      expect(geometry.heroRight).toBeGreaterThanOrEqual(geometry.viewport)
+      expect(geometry.heroTop).toBeLessThanOrEqual(geometry.top)
+      expect(geometry.left).toBeGreaterThanOrEqual(0)
+      expect(geometry.right).toBeLessThanOrEqual(geometry.viewport)
 
       for (const control of geometry.controls) {
         expect(control.left).toBeGreaterThanOrEqual(geometry.left)
@@ -148,7 +165,7 @@ for (const theme of ['light', 'dark']) {
 
 type SectionState = 'page' | 'true' | null
 
-const blogSectionRoutes: { path: string, blog: SectionState }[] = [
+const blogSectionRoutes: { path: string; blog: SectionState }[] = [
   { path: '/blog/', blog: 'page' },
   { path: '/blog/git-best-practices-for-calm-collaboration/', blog: 'true' },
   { path: '/blog/tags/git/', blog: 'true' },
@@ -171,8 +188,12 @@ const expectDesktopSection = async (page: Page, state: SectionState) => {
   await expectCurrentLink(blog, state)
   await expect(navigation.locator('[aria-current="page"]')).toHaveCount(state === 'true' ? 0 : 1)
   await expect(navigation.locator('[aria-current="true"]')).toHaveCount(state === 'true' ? 1 : 0)
-  // Pages and their descendant routes share the same visible active marker.
-  expect(await blog.evaluate(element => getComputedStyle(element, '::after').content !== 'none')).toBe(state !== null)
+  // Pages and their descendant routes share the same filled dot; other sections keep open rings.
+  expect(
+    await blog
+      .locator('.site-desktop-nav-dot')
+      .evaluate(element => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)')
+  ).toBe(state !== null)
 }
 
 const openMobileMenu = async (page: Page) => {
@@ -189,7 +210,9 @@ const expectMobileSection = async (page: Page, state: SectionState) => {
   // "Current" names only the exact page, never a parent section.
   await expect(blog.locator('.site-mobile-nav-current')).toHaveCount(state === 'page' ? 1 : 0)
   await expect(navigation.locator('.site-mobile-nav-current')).toHaveCount(state === 'true' ? 0 : 1)
-  await expect(navigation.locator('[aria-current="page"] .site-mobile-nav-current')).toHaveCount(state === 'true' ? 0 : 1)
+  await expect(navigation.locator('[aria-current="page"] .site-mobile-nav-current')).toHaveCount(
+    state === 'true' ? 0 : 1
+  )
 }
 
 test('desktop navigation separates the current page from its current section', async ({ page }) => {
@@ -318,8 +341,8 @@ test('the mobile frame stays joined through closing and rapid reopening', async 
     const state = {
       expanded: button.getAttribute('aria-expanded'),
       panelInert: menu.inert,
-      backdropVisible: !overlay.hidden && overlay.getClientRects().length > 0 &&
-        getComputedStyle(overlay).visibility === 'visible',
+      backdropVisible:
+        !overlay.hidden && overlay.getClientRects().length > 0 && getComputedStyle(overlay).visibility === 'visible',
       scrollLocked: document.documentElement.classList.contains('mobile-nav-open')
     }
 
@@ -333,8 +356,14 @@ test('the mobile frame stays joined through closing and rapid reopening', async 
     backdropVisible: true,
     scrollLocked: true
   })
-  await expect.poll(() => panel.evaluate(element => element.getAnimations({ subtree: true })
-    .filter(animation => animation.playState === 'running').length)).toBe(0)
+  await expect
+    .poll(() =>
+      panel.evaluate(
+        element =>
+          element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length
+      )
+    )
+    .toBe(0)
   await expect(toggle).toHaveAttribute('aria-expanded', 'true')
   await expect(panel).toBeVisible()
   await expect(panel).not.toHaveAttribute('inert')
@@ -474,12 +503,14 @@ test('the tablet menu preserves reading order and reflows when text is enlarged'
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '32px'
   })
-  await expect.poll(async () => {
-    const firstEnlarged = requireValue(await links.nth(0).boundingBox())
-    const secondEnlarged = requireValue(await links.nth(1).boundingBox())
+  await expect
+    .poll(async () => {
+      const firstEnlarged = requireValue(await links.nth(0).boundingBox())
+      const secondEnlarged = requireValue(await links.nth(1).boundingBox())
 
-    return secondEnlarged.y > firstEnlarged.y && secondEnlarged.x === firstEnlarged.x
-  }).toBe(true)
+      return secondEnlarged.y > firstEnlarged.y && secondEnlarged.x === firstEnlarged.x
+    })
+    .toBe(true)
   await links.last().focus()
   await expect(links.last()).toBeInViewport()
   await page.keyboard.press('Escape')

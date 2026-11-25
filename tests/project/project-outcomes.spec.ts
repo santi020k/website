@@ -6,7 +6,7 @@ import { waitForFonts } from '../helpers/rendering'
 const smithOutcomes = [
   'Marcone: Lighthouse score improved from 35 to 98',
   'Marcone: Time to Interactive dropped by 75%',
-  '100% accessibility score on Marcone\'s rebuilt storefront',
+  "100% accessibility score on Marcone's rebuilt storefront",
   'Marcone: First Contentful Paint improved by 60%'
 ]
 const lumenOutcomes = [
@@ -16,8 +16,14 @@ const lumenOutcomes = [
 ]
 
 for (const javaScriptEnabled of [true, false]) {
-  test(`unified evidence preserves both outcome fragments and each claim once with JavaScript ${javaScriptEnabled}`, async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled, reducedMotion: 'reduce', viewport: { width: 390, height: 900 } })
+  test(`unified evidence preserves both outcome fragments and each claim once with JavaScript ${javaScriptEnabled}`, async ({
+    browser
+  }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled,
+      reducedMotion: 'reduce',
+      viewport: { width: 390, height: 900 }
+    })
     const page = await context.newPage()
 
     try {
@@ -37,7 +43,9 @@ for (const javaScriptEnabled of [true, false]) {
           'First Contentful Paint improved'
         ])
         await expect(page.getByRole('heading', { name: 'Key outcomes', exact: true })).toHaveCount(0)
-        await expect(page.locator('[data-project-desktop-toc] [data-reading-contents] a[href="#key-outcomes"]')).toHaveCount(0)
+        await expect(
+          page.locator('[data-project-desktop-toc] [data-reading-contents] a[href="#key-outcomes"]')
+        ).toHaveCount(0)
         const story = await page.locator('.prose-project').ariaSnapshot()
 
         for (const summary of smithOutcomes) expect(story.split(summary)).toHaveLength(2)
@@ -51,7 +59,9 @@ for (const javaScriptEnabled of [true, false]) {
 for (const theme of ['light', 'dark']) {
   for (const width of [320, 390, 1440]) {
     for (const textSize of [100, 200]) {
-      test(`project outcomes preserve measured and written results at ${width}px, ${textSize}% in ${theme}`, async ({ page }) => {
+      test(`project outcomes preserve measured and written results at ${width}px, ${textSize}% in ${theme}`, async ({
+        page
+      }) => {
         await page.setViewportSize({ width, height: 900 })
         await page.emulateMedia({ reducedMotion: 'reduce' })
         await page.addInitScript(value => {
@@ -87,18 +97,28 @@ for (const theme of ['light', 'dark']) {
             let node = walker.nextNode()
 
             while (node) {
-              if (node.textContent?.trim() && node.parentElement?.checkVisibility() && !node.parentElement.closest('.sr-only')) {
+              if (
+                node.textContent?.trim() &&
+                node.parentElement?.checkVisibility() &&
+                !node.parentElement.closest('.sr-only')
+              ) {
                 const range = document.createRange()
 
                 range.selectNodeContents(node)
-                if ([...range.getClientRects()].some(rect => rect.width > 0 && (
-                  rect.left < bounds.left || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1
-                ))) clipped.push(node.textContent.trim())
+                if (
+                  [...range.getClientRects()].some(
+                    rect =>
+                      rect.width > 0 &&
+                      (rect.left < bounds.left || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1)
+                  )
+                )
+                  clipped.push(node.textContent.trim())
                 for (const match of node.textContent.matchAll(/[A-Za-z]+|\d+(?:\.\d+)?[%+]?/gu)) {
                   range.setStart(node, match.index)
                   range.setEnd(node, match.index + match[0].length)
-                  const lines = new Set([...range.getClientRects()]
-                    .filter(rect => rect.width > 0).map(rect => Math.round(rect.y)))
+                  const lines = new Set(
+                    [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.y))
+                  )
 
                   if (lines.size > 1) broken.push(match[0])
                 }
@@ -133,7 +153,9 @@ for (const theme of ['light', 'dark']) {
   })
 }
 
-test('project outcomes retain qualifiers, count suffixes, and mixed written claims without JavaScript', async ({ browser }) => {
+test('project outcomes retain qualifiers, count suffixes, and mixed written claims without JavaScript', async ({
+  browser
+}) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } })
   const page = await context.newPage()
 
@@ -147,12 +169,16 @@ test('project outcomes retain qualifiers, count suffixes, and mixed written clai
 
     await expect(card.locator('[data-outcome-value]')).toHaveText([...values])
     expect(await card.ariaSnapshot()).toContain(statement)
-    expect(await card.locator('[data-outcome-value]').evaluateAll(elements => elements.every(element => element.scrollWidth <= element.clientWidth + 1))).toBe(true)
+    expect(
+      await card
+        .locator('[data-outcome-value]')
+        .evaluateAll(elements => elements.every(element => element.scrollWidth <= element.clientWidth + 1))
+    ).toBe(true)
   }
   await context.close()
 })
 
-const outcomeName = (project: string) => project === 'tedx-medellin' ? 'Outcome summary' : 'Outcomes'
+const outcomeName = (project: string) => (project === 'tedx-medellin' ? 'Outcome summary' : 'Outcomes')
 
 test('published projects place one Outcomes card in the story instead of the sidebar', async ({ page }) => {
   for (const project of [
@@ -171,6 +197,7 @@ test('published projects place one Outcomes card in the story instead of the sid
     'og',
     'optic-power',
     'pads',
+    'pawl',
     'postlens',
     'quality',
     'react-js-colombia',
@@ -194,13 +221,20 @@ test('published projects place one Outcomes card in the story instead of the sid
   }
 })
 
-test('chapter evidence keeps its owning chapter, gallery order, and legacy fragment without JavaScript', async ({ browser }) => {
+test('chapter evidence keeps its owning chapter, gallery order, and legacy fragment without JavaScript', async ({
+  browser
+}) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const page = await context.newPage()
 
   try {
     for (const { project, before, after, contextLinks } of [
-      { project: 'smith-commerce', before: 'Marcone: rebuilding for a headless future', after: 'Core challenge', contextLinks: 2 },
+      {
+        project: 'smith-commerce',
+        before: 'Marcone: rebuilding for a headless future',
+        after: 'Core challenge',
+        contextLinks: 2
+      },
       { project: 'lumen-ui', before: 'Inside the product', after: 'Goals', contextLinks: 3 },
       { project: 'postlens', before: 'Inside the product', after: 'Goals', contextLinks: 3 }
     ]) {
@@ -208,9 +242,11 @@ test('chapter evidence keeps its owning chapter, gallery order, and legacy fragm
       const heading = page.getByRole('heading', { name: 'Outcomes', exact: true })
 
       await expect(heading).toBeInViewport()
-      const headings = await page.locator('.prose-project h2, .prose-project h3').evaluateAll(elements => elements
-        .filter(element => !element.closest('dialog'))
-        .map(element => element.textContent))
+      const headings = await page
+        .locator('.prose-project h2, .prose-project h3')
+        .evaluateAll(elements =>
+          elements.filter(element => !element.closest('dialog')).map(element => element.textContent)
+        )
       const outcomeIndex = headings.indexOf('Outcomes')
 
       expect(headings[outcomeIndex - 1]).toBe(before)

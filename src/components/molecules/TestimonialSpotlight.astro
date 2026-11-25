@@ -1,9 +1,7 @@
 ---
-import type { HTMLAttributes } from 'astro/types'
-
-import TestimonialCard from '@/components/molecules/TestimonialCard.astro'
-
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import type { HTMLAttributes } from 'astro/types'
+import TestimonialCard from '@/components/molecules/TestimonialCard.astro'
 
 import type { Testimonial } from '@/data/profile'
 
@@ -46,7 +44,7 @@ const { items, class: className = '', ...attributes } = Astro.props
   [data-testimonial-grid] [data-testimonial-item] :global([data-testimonial-body]) { display: block; padding: 0 0 1.5rem; }
   [data-testimonial-grid] [data-testimonial-item] :global([data-testimonial-quote]) { margin-bottom: 0.75rem; }
   [data-testimonial-grid] [data-testimonial-item] :global([data-testimonial-quote] svg) { width: 1.5rem; height: 1.5rem; }
-  [data-testimonial-grid] [data-testimonial-item] :global([data-testimonial] blockquote p) { font-size: 1.0625rem; line-height: 1.75; letter-spacing: -0.025em; }
+  [data-testimonial-grid] [data-testimonial-item] :global([data-testimonial] blockquote p) { font-size: 1.0625rem; line-height: 1.75; letter-spacing: -0.015em; }
   [data-testimonial-grid] [data-testimonial-item] :global([data-testimonial-identity]) {
     grid-template-columns: 2.75rem minmax(0, 1fr);
     align-items: start;
@@ -71,7 +69,7 @@ const { items, class: className = '', ...attributes } = Astro.props
   [data-testimonial-grid] [data-testimonial-item][data-featured] :global([data-testimonial-body]) { padding-bottom: 2.5rem; }
   [data-testimonial-grid] [data-testimonial-item][data-featured] :global([data-testimonial-quote]) { margin-bottom: 1.5rem; }
   [data-testimonial-grid] [data-testimonial-item][data-featured] :global([data-testimonial-quote] svg) { width: 2.5rem; height: 2.5rem; }
-  [data-testimonial-grid] [data-testimonial-item][data-featured] :global([data-testimonial] blockquote p) { font-size: 1.75rem; line-height: 1.5; letter-spacing: -0.04em; }
+  [data-testimonial-grid] [data-testimonial-item][data-featured] :global([data-testimonial] blockquote p) { font-size: 1.75rem; line-height: 1.5; letter-spacing: -0.025em; }
   [data-testimonial-grid] [data-testimonial-item][data-featured] :global([data-testimonial-identity]) { padding-top: 1.5rem; border-top: 1px solid hsl(var(--line) / 0.65); }
   @container testimonial-spread (width < 56rem) {
     [data-testimonial-grid] { grid-template-columns: minmax(0, 1fr); gap: 2rem; }

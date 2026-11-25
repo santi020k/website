@@ -1,0 +1,62 @@
+---
+/**
+ * The series in reading order as numbered index rows: "(01)", a cover frame, the type and date,
+ * the title, the summary, and the reading time. The title's link stretches over the row, so each
+ * row is a single tab stop named by its title. Rows rise in turn, each cover's curtain lifts as
+ * it enters, and the "+" grows into "Read more" on hover (BlogReadPill).
+ */
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import BlogReadPill from '@/components/pages/blog/BlogReadPill.astro'
+import { getLocale, localeLanguage, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { getFormattedDate } from '@/utils/date'
+import { getPostPath } from '@/utils/links'
+import { getReadingTime } from '@/utils/reading-time'
+
+interface Props {
+  /** Already localized for the route. */
+  posts: CollectionEntry<'post'>[]
+}
+
+const { posts } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+---
+
+<ol data-motion-stagger data-series-chapter-list>
+  {posts.map((post, index) => (
+    <li>
+      <article data-arrow-owner data-post-gallery-card data-read-pill-owner data-series-chapter>
+        <span aria-hidden="true" data-series-chapter-index>({String(index + 1).padStart(2, '0')})</span>
+        <span aria-hidden="true" class="mono-frame" data-mono-mask={post.data.coverImage ? '' : undefined} data-series-chapter-frame>
+          {post.data.coverImage && (
+            <Image
+              alt=""
+              format="webp"
+              loading="lazy"
+              quality={78}
+              sizes="(min-width: 64rem) 16rem, 40vw"
+              src={post.data.coverImage.src}
+              widths={[320, 480, 640]}
+            />
+          )}
+        </span>
+        <div data-series-chapter-copy>
+          <p data-series-chapter-meta>
+            <span>{t('collection.part')} {index + 1}</span>
+            <span>{localizeCollectionSource(locale, post.data.postType)}</span>
+            <time datetime={post.data.publishDate.toISOString()}>{getFormattedDate(post.data.publishDate, {}, localeLanguage(locale))}</time>
+          </p>
+          <h3 data-series-chapter-title lang={post.data.contentLocale}>
+            <a data-series-chapter-link href={localizePath(getPostPath(post.id), locale)}>{post.data.title}</a>
+          </h3>
+          <p data-series-chapter-summary lang={post.data.contentLocale}>{post.data.description}</p>
+        </div>
+        <p data-series-chapter-time>{t('reading.duration', { minutes: getReadingTime(post.body) })}</p>
+        <span data-series-chapter-arrow><BlogReadPill compact /></span>
+      </article>
+    </li>
+  ))}
+</ol>

@@ -1,8 +1,7 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
 import Button from '@santi020k/lumen-astro/components/Button'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
 import { getLocale, sharedTranslator } from '@/i18n'
 
@@ -11,7 +10,6 @@ import SearchRecoveryState from './SearchRecoveryState.astro'
 
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
-
 ---
 
 <div class="relative flex shrink-0 items-center" data-site-search>
@@ -168,7 +166,7 @@ const t = sharedTranslator(locale)
     font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.35;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.025em;
   }
 
   #site-search-results :is([data-site-search-active="true"], [data-site-search-result]:hover, [data-site-search-result]:focus-visible) [data-site-search-result-title] {

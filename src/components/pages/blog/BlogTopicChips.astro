@@ -1,0 +1,72 @@
+---
+/**
+ * Topic filters as quiet pills with parenthetical counts. `browse` leads with "All posts"
+ * and marks the current archive; `related` lists neighboring topics on a topic archive.
+ * Same links and current-page rules as the v5 TagFilter. Styles: styles/pages/blog-indexes.css.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
+import { getTagPath } from '@/utils/links'
+import { getBlogTopicLabel } from '@/utils/tags'
+
+interface Props {
+  activeTag?: string
+  tags: [string, number][]
+  totalTopics: number
+  variant?: 'browse' | 'related'
+}
+
+const { activeTag, tags, totalTopics, variant = 'browse' } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const isRelated = variant === 'related'
+const Group = isRelated ? 'nav' : 'div'
+const headingLabel = t(isRelated ? 'topic.related' : 'collection.browseByTopic')
+
+// Later archive pages keep their group selected, but only its first page is the current page.
+const getAriaCurrent = (href: string, isSelected: boolean) => {
+  if (!isSelected) return
+
+  return new URL(localizePath(href, locale), Astro.url).pathname === Astro.url.pathname ? 'page' : 'true'
+}
+
+const chips = [
+  ...(isRelated ? [] : [{ count: undefined, href: '/blog/', label: t('collection.allPosts'), selected: !activeTag }]),
+  ...tags.map(([tag, count]) => ({
+    count,
+    href: getTagPath(tag),
+    label: getBlogTopicLabel(tag),
+    selected: activeTag === tag
+  }))
+]
+
+// A short row of pills rises pill by pill; a long one rises as one group.
+const staggered = chips.length <= 12
+---
+
+<div data-blog-topic-guide data-variant={variant}>
+  <div data-mono-reveal data-topic-guide-heading>
+    <p class="mono-kicker"><span class="mono-label">{headingLabel}</span></p>
+    <a data-topic-guide-catalog data-text-link href={localizePath('/blog/tags/', locale)}>
+      <span data-text-link-label><RollText>{t(totalTopics === 1 ? 'topic.allSingular' : 'topic.all', { total: totalTopics })}</RollText></span>
+      <ArrowExchange direction="up-right" />
+    </a>
+  </div>
+  <Group
+    aria-label={t(isRelated ? 'topic.related' : 'collection.filterByTopic')}
+    data-blog-related-topics={isRelated ? '' : undefined}
+    data-blog-tag-filter
+    data-mono-reveal={staggered ? undefined : ''}
+    data-motion-stagger={staggered ? '' : undefined}
+    role={isRelated ? undefined : 'group'}
+  >
+    {chips.map(chip => (
+      <a aria-current={getAriaCurrent(chip.href, chip.selected)} data-blog-chip href={localizePath(chip.href, locale)}>
+        <span data-blog-chip-label lang={chip.count === undefined ? undefined : 'en'}>{chip.label}</span>
+        {chip.count !== undefined && <span data-blog-chip-count>{chip.count}</span>}
+      </a>
+    ))}
+  </Group>
+</div>

@@ -1,0 +1,40 @@
+---
+/**
+ * Large explore rows, as on /about/: an index, a short kicker, a poster-scale label, and a
+ * round arrow; on hover the row fills with ink from below (data-mono-row-fill). Used to close
+ * the series index, topic archives, and the technologies index.
+ * Styles: styles/pages/blog-indexes.css.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+interface ExploreItem {
+  href: string
+  kicker: string
+  label: string
+  /** Extra attributes for test and script hooks on the link. */
+  attributes?: Record<string, string>
+}
+
+interface Props {
+  items: ExploreItem[]
+  label: string
+}
+
+const { items, label } = Astro.props
+---
+
+<nav aria-label={label} data-blog-explore>
+  <ol data-blog-explore-list data-motion-stagger>
+    {items.map(({ attributes, href, kicker, label: itemLabel }, index) => (
+      <li>
+        <a data-blog-explore-link data-mono-row-fill href={href} {...attributes}>
+          <span aria-hidden="true" data-blog-explore-index data-mono-row-accent>({String(index + 1).padStart(2, '0')})</span>
+          <span data-blog-explore-kicker>{kicker}</span>
+          <span data-blog-explore-label><RollText>{itemLabel}</RollText></span>
+          <span data-blog-explore-arrow><ArrowExchange direction="up-right" /></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

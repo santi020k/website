@@ -1,0 +1,165 @@
+@reference "../global.css";
+
+/* Big explore rows (components/pages/post/PostExplore.astro), as on /about/: an index, a short
+ * kicker, the destination at display size, and a round arrow; on hover the row fills with ink
+ * from below (data-mono-row-fill) and the arrow turns to paper. Articles close
+ * on them, and the series overview uses them for its reading bridge; the component imports this
+ * file, so it loads only on those routes. */
+
+[data-post-explore] {
+  --u: var(--mono-rem);
+}
+
+[data-post-explore-head] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+[data-post-explore-head] > p:not(.mono-kicker) {
+  max-width: calc(34 * var(--u));
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-post-explore-head] h2 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(2.25rem, 4.2vw, calc(4.25 * var(--u)));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+[data-post-explore-list] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-post-explore-link] {
+  display: grid;
+  grid-template-columns: calc(4 * var(--u)) minmax(0, 14rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-post-explore-list] li:last-child [data-post-explore-link] {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-post-explore-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-post-explore-kicker] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+}
+
+[data-post-explore-label] {
+  font-size: clamp(2rem, 5vw, calc(5 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  transition: color 280ms ease;
+}
+
+[data-post-explore-arrow] {
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 4vw, calc(4 * var(--u)));
+  height: clamp(3rem, 4vw, calc(4 * var(--u)));
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  transition:
+    background-color 280ms ease,
+    rotate 480ms var(--ease-mono);
+}
+
+[data-post-explore-arrow] [data-arrow-exchange] {
+  width: 38%;
+  height: 38%;
+}
+
+[data-post-explore-arrow] svg {
+  width: 100%;
+  height: 100%;
+}
+
+[data-post-explore-link]:is(:hover, :focus-visible) [data-post-explore-label] {
+  color: hsl(var(--brand));
+}
+
+[data-post-explore-link]:is(:hover, :focus-visible) [data-post-explore-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+[data-post-explore-link]:is(:hover, :focus-visible) [data-post-explore-arrow][data-direction="forward"] {
+  rotate: 45deg;
+}
+
+[data-post-explore-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+/* Fine pointers: the row fills with ink from below (data-mono-row-fill, mono-page.css), so the
+   label stays the fill's paper colour and the round arrow turns to paper with an ink arrow. */
+@media (hover: hover) and (pointer: fine) {
+  [data-post-explore-link]:is(:hover, :focus-visible) [data-post-explore-label] {
+    color: inherit;
+  }
+
+  [data-post-explore-link]:is(:hover, :focus-visible) [data-post-explore-arrow] {
+    background: hsl(var(--canvas));
+    color: hsl(var(--ink));
+  }
+
+  [data-post-explore-link] [data-post-explore-kicker] {
+    transition: color 420ms var(--ease-mono);
+  }
+}
+
+@container mono-page (width < 44rem) {
+  [data-post-explore-link] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-post-explore-index] {
+    display: none;
+  }
+  [data-post-explore-kicker] {
+    grid-column: 1;
+  }
+  [data-post-explore-label] {
+    grid-column: 1;
+  }
+  [data-post-explore-arrow] {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-post-explore-label],
+  [data-post-explore-arrow] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-post-explore-arrow] {
+    border: 1px solid CanvasText;
+  }
+}

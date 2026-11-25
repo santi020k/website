@@ -6,6 +6,17 @@ issue in the package's repository.
 
 ## `@santi020k/og`
 
+- Make preset typography actually render. `loadPresetFont()` embeds the font as an `@font-face`
+  data URL in the SVG `<style>`, but Sharp's librsvg (rsvg 2.63.2 in Sharp 0.35.5) ignores
+  `@font-face`: a card set in an uninstalled family with an embedded face renders byte-identical to
+  one that names a family that does not exist. Preset text therefore falls back to the machine's
+  default sans (Helvetica on macOS, whatever fontconfig picks on Linux), `typography.file` has no
+  visible effect, and the same card differs between machines, which is why this site's release
+  checklist pinned generation to macOS. Either draw the text as paths (`fontkit` is already a
+  dependency: lay out with `font.layout()` and emit glyph outlines) or render the preset SVG with
+  Resvg and pass the font through `font.fontBuffers` with `loadSystemFonts: false`. A regression
+  test can render one card with two different fonts and assert the bytes differ. The v6 site cards
+  avoid the issue with a Satori renderer (`scripts/js/render-og-card.mjs`).
 - Track a local `preset.brand.logo` as a cache source automatically. `definePresetConfig()` already
   adds `preset.typography.file`, but a changed local logo does not currently invalidate cards unless
   every consumer also lists it in `cache.sources`.

@@ -1,11 +1,5 @@
 ---
 import { WEBMENTION_PINGBACK, WEBMENTION_URL } from 'astro:env/client'
-
-import montserratLatinUrl from '@/assets/fonts/montserrat-variable-font-wght.latin.woff2?url'
-import type { SiteMeta } from '@/types/site'
-import { createSeoDescription, createSeoTitle, serializeStructuredData } from '@/utils/seo'
-import { getSocialImageURL } from '@/utils/social-image'
-
 import MetadataHead from '@santi020k/og/astro/head'
 import type { MetadataTag } from '@santi020k/og/metadata'
 import {
@@ -17,17 +11,15 @@ import {
 } from '@santi020k/og/schema'
 import { defineSite } from '@santi020k/og/site'
 import logoSquareUrl from '@santi020k/theme/assets/logos/logo-square.webp?url'
-
+import interLatinUrl from '@/assets/fonts/inter-variable-font-opsz-wght.latin.woff2?url'
 import { ogManifest } from '@/data/og-manifest'
 import { getFeedPath, getLocale, hasTranslation, localeLanguage, localeOg, localizePath, stripLocale } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
-import {
-  AUTHOR_JOB_TITLE,
-  createSchemaEntityId,
-  sameAsProfiles,
-  siteConfig
-} from '@/site.config'
+import { AUTHOR_JOB_TITLE, createSchemaEntityId, sameAsProfiles, siteConfig } from '@/site.config'
+import type { SiteMeta } from '@/types/site'
+import { createSeoDescription, createSeoTitle, serializeStructuredData } from '@/utils/seo'
+import { getSocialImageURL } from '@/utils/social-image'
 
 type Props = SiteMeta
 
@@ -58,18 +50,18 @@ const hasLocalCanonical = !canonicalUrl || new URL(canonicalUrl, siteOrigin).ori
 const isSingleLanguage = contentLocale !== undefined
 const noindex = pageNoindex || (isSingleLanguage && contentLocale !== locale)
 
-const alternates = hasTranslation(basePath) && !noindex && hasLocalCanonical && !isSingleLanguage ?
-  ['en', 'es'] as const :
-  []
+const alternates =
+  hasTranslation(basePath) && !noindex && hasLocalCanonical && !isSingleLanguage ? (['en', 'es'] as const) : []
 
 const resolvedOgImageAlt = ogImageAlt ?? `${title} — ${siteConfig.title}`
 const socialTitle = title
-const siteTitle = createSeoTitle(locale === 'es' ? `${seoTitle ?? title} · Español` : seoTitle ?? title, siteConfig.title)
+const siteTitle = createSeoTitle(
+  locale === 'es' ? `${seoTitle ?? title} · Español` : (seoTitle ?? title),
+  siteConfig.title
+)
 const metaDescription = createSeoDescription(description)
 
-const canonicalURL = new URL(
-  canonicalUrl ?? Astro.url.pathname, Astro.site ?? 'https://santi020k.com/'
-).href
+const canonicalURL = new URL(canonicalUrl ?? Astro.url.pathname, Astro.site ?? 'https://santi020k.com/').href
 
 const organizationLogoURL = new URL(logoSquareUrl, Astro.site ?? 'https://santi020k.com/').href
 // Non-indexable locale pages reuse the existing default card rather than a missing generated route card.
@@ -81,13 +73,13 @@ const site = defineSite({
   siteUrl: Astro.site ?? 'https://santi020k.com/'
 })
 
-const article = articleDate ?
-    {
+const article = articleDate
+  ? {
       authors: [siteConfig.author],
       ...(articleUpdated ? { modifiedTime: articleUpdated } : {}),
       publishedTime: articleDate
-    } :
-    undefined
+    }
+  : undefined
 
 const page = site.page({
   ...(article ? { article } : {}),
@@ -103,38 +95,49 @@ const page = site.page({
   type: articleDate ? 'article' : 'website'
 })
 
-const transform = (tags: readonly MetadataTag[]) => tags.map(tag => {
-  if (tag.tag === 'title') return { ...tag, content: siteTitle }
+const transform = (tags: readonly MetadataTag[]) =>
+  tags.map(tag => {
+    if (tag.tag === 'title') return { ...tag, content: siteTitle }
 
-  if (tag.tag === 'meta' && tag.name === 'robots') {
-    return {
-      ...tag,
-      content: noindex ?
-        'noindex, follow' :
-        'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+    if (tag.tag === 'meta' && tag.name === 'robots') {
+      return {
+        ...tag,
+        content: noindex
+          ? 'noindex, follow'
+          : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+      }
     }
-  }
 
-  return tag
-})
+    return tag
+  })
 
 const structuredDataJsonLd = structuredData ? serializeStructuredData(structuredData) : null
 const isHomePage = basePath === '/'
 
-const websiteJsonLd = serializeJsonLd(webSiteSchema({
-  id: createSchemaEntityId('website', Astro.site),
-  inLanguage: localeLanguage(locale),
-  name: siteConfig.siteName,
-  searchAction: { target: `${Astro.site?.href ?? 'https://santi020k.com/'}?q={search_term_string}` },
-  url: Astro.site?.href ?? 'https://santi020k.com/'
-}, { alternateName: siteConfig.author }))
+const websiteJsonLd = serializeJsonLd(
+  webSiteSchema(
+    {
+      id: createSchemaEntityId('website', Astro.site),
+      inLanguage: localeLanguage(locale),
+      name: siteConfig.siteName,
+      searchAction: { target: `${Astro.site?.href ?? 'https://santi020k.com/'}?q={search_term_string}` },
+      url: Astro.site?.href ?? 'https://santi020k.com/'
+    },
+    { alternateName: siteConfig.author }
+  )
+)
 
-const breadcrumbsJsonLd = breadcrumbs && breadcrumbs.length > 0 ?
-  serializeJsonLd(breadcrumbSchema(breadcrumbs.map(crumb => ({
-    name: crumb.name,
-    url: new URL(crumb.url, Astro.site ?? 'https://santi020k.com/').href
-  })))) :
-  null
+const breadcrumbsJsonLd =
+  breadcrumbs && breadcrumbs.length > 0
+    ? serializeJsonLd(
+        breadcrumbSchema(
+          breadcrumbs.map(crumb => ({
+            name: crumb.name,
+            url: new URL(crumb.url, Astro.site ?? 'https://santi020k.com/').href
+          }))
+        )
+      )
+    : null
 ---
 
 <meta charset="utf-8" />
@@ -154,7 +157,7 @@ const breadcrumbsJsonLd = breadcrumbs && breadcrumbs.length > 0 ?
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.webp" type="image/webp" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" type="image/png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<link rel="preload" href={montserratLatinUrl} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={interLatinUrl} as="font" type="font/woff2" crossorigin />
 {
   preloadImage && (
     <link

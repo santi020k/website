@@ -7,10 +7,6 @@
   --ui-card-gap: 0;
 }
 
-@utility site-label {
-  @apply text-sm font-semibold text-ink;
-}
-
 /*
  * santi020k code theme contrast, via Lumen's public code variables. Light
  * strings darken toward ink; the dark keyword reuses the inline-code color,
@@ -42,24 +38,4 @@
   & [role="tab"] {
     @apply rounded-full px-3 py-1.5 text-sm font-semibold text-ink-soft aria-selected:bg-brand-solid aria-selected:text-white;
   }
-}
-
-/* Site pills keep one line when there is room. In narrow containers or with
-   enlarged text, long labels wrap inside the pill instead of widening the row. */
-[data-site-pill] {
-  min-width: 0;
-  /* Keep the count intact; only the consumer-owned label may wrap. */
-  white-space: nowrap;
-}
-
-[data-site-pill-label] {
-  min-width: 0;
-  line-height: 1.25;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-/* Keep branded site pills readable over muted surfaces in the dark theme. */
-:root[data-theme="santi020k-dark"] [data-site-pill][data-variant="brand"] {
-  color: hsl(var(--ink));
 }

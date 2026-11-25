@@ -1,0 +1,51 @@
+---
+/**
+ * Numbered studio rows for profile pages: (01), a category over a large title, then the body
+ * and one text link with an arrow. Used by /now/ (what I am building, what I am open to) and
+ * /developer-experience/ (shipped systems). Styles live in styles/pages/profile.css.
+ * The row's one link covers the whole row, so the shared row fill (`data-mono-row-fill`,
+ * styles/components/mono-page.css) rises behind it on hover or focus.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import '@/styles/pages/profile.css'
+
+interface ProfileRow {
+  body: string
+  category: string
+  href: string
+  linkLabel: string
+  title: string
+}
+
+interface Props {
+  items: readonly ProfileRow[]
+  /** An extra hook on each row, for pages whose tests or links address the rows. */
+  rowHook?: string | undefined
+  /** The list's accessible name, usually the section heading's id. */
+  labelledBy?: string | undefined
+  id?: string | undefined
+}
+
+const { id, items, labelledBy, rowHook } = Astro.props
+---
+
+<ol id={id} aria-labelledby={labelledBy} data-motion-stagger data-profile-rows>
+  {items.map(({ body, category, href, linkLabel, title }, index) => (
+    <li data-mono-row-fill data-profile-row {...(rowHook ? { [rowHook]: '' } : {})}>
+      <span data-profile-row-index data-mono-row-accent aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+      <div data-profile-row-head>
+        <p data-profile-row-category>{category}</p>
+        <h3>{title}</h3>
+      </div>
+      <div data-profile-row-copy>
+        <p>{body}</p>
+        <a data-text-link href={href}>
+          <span data-text-link-label><RollText>{linkLabel}</RollText></span>
+          <ArrowExchange direction="up-right" />
+        </a>
+      </div>
+    </li>
+  ))}
+</ol>

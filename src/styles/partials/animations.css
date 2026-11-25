@@ -50,37 +50,90 @@
   pointer-events: none;
 }
 
-[data-arrow-exchange='up-right'] { --arrow-exit-y: calc(-1 * var(--arrow-step)); }
-[data-arrow-exchange='down-right'] { --arrow-exit-y: var(--arrow-step); }
-[data-arrow-exchange='left'] { --arrow-exit-x: calc(-1 * var(--arrow-step)); }
-[data-arrow-exchange='down'] { --arrow-exit-x: 0%; --arrow-exit-y: var(--arrow-step); }
-[data-arrow-exchange='up'] { --arrow-exit-x: 0%; --arrow-exit-y: calc(-1 * var(--arrow-step)); }
+[data-arrow-exchange="up-right"] {
+  --arrow-exit-y: calc(-1 * var(--arrow-step));
+}
+[data-arrow-exchange="down-right"] {
+  --arrow-exit-y: var(--arrow-step);
+}
+[data-arrow-exchange="left"] {
+  --arrow-exit-x: calc(-1 * var(--arrow-step));
+}
+[data-arrow-exchange="down"] {
+  --arrow-exit-x: 0%;
+  --arrow-exit-y: var(--arrow-step);
+}
+[data-arrow-exchange="up"] {
+  --arrow-exit-x: 0%;
+  --arrow-exit-y: calc(-1 * var(--arrow-step));
+}
 
-[data-arrow-track] { position: relative; display: block; width: 100%; height: 100%; }
-[data-arrow-glyph] { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+[data-arrow-track] {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-arrow-glyph] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
 [data-arrow-incoming] {
   position: absolute;
   inset: 0;
   transform: translate(calc(-1 * var(--arrow-exit-x)), calc(-1 * var(--arrow-exit-y)));
 }
 
-/* A single track keeps the outgoing and incoming arrows in step. Resetting
-   reveals the identical resting arrow, ready for the next interaction. */
-@keyframes arrow-exchange {
-  from { transform: translate(0, 0); }
-  to { transform: translate(var(--arrow-exit-x), var(--arrow-exit-y)); }
+/* The column-mark caret on the v6 stages (home, /about/, the studio and article stages): a
+   terminal's rhythm four times, then steady, matching the crosshair caret in SiteGuides and
+   staying under five seconds (WCAG 2.2.2). The motion engine sets `data-caret-blink` once the
+   marks have landed; /resume/ runs the same keyframes from its own CSS entrance. */
+@keyframes mono-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The home and /about/ stage statements on phones and tablets: a CSS rise in place of the
+   engine's line split, so the largest text paints at once (home.css, about.css). It starts
+   faint rather than invisible: Chrome never counts text whose first frame is fully transparent
+   as painted, even after it fades in, so the page's largest content would wait for the engine
+   to reveal something smaller. */
+@keyframes mono-copy-rise {
+  from {
+    opacity: 0.2;
+    transform: translateY(0.75rem);
+  }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  :is(a, button):not(:disabled, [aria-disabled='true']):focus-visible [data-arrow-track],
-  [data-arrow-owner]:has(a:focus-visible) [data-arrow-track] {
+  [data-caret-blink] {
+    animation: mono-caret-blink 1060ms steps(1, end) 4;
+  }
+}
+
+/* A single track keeps the outgoing and incoming arrows in step. Resetting
+   reveals the identical resting arrow, ready for the next interaction. */
+@keyframes arrow-exchange {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--arrow-exit-x), var(--arrow-exit-y));
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :is(a, button):not(:disabled, [aria-disabled="true"]):focus-visible [data-arrow-track] {
     animation: arrow-exchange 480ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
   }
 }
 
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(a, button):not(:disabled, [aria-disabled='true']):hover [data-arrow-track],
-  [data-arrow-owner]:has(a:hover) [data-arrow-track] {
+  :is(a, button):not(:disabled, [aria-disabled="true"]):hover [data-arrow-track] {
     animation: arrow-exchange 480ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
   }
 }

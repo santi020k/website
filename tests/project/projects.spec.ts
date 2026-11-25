@@ -14,7 +14,10 @@ for (const width of [320, 375, 768, 1440]) {
       const projects = screen.locator('[data-project-gallery-card]')
       expect(await projects.count()).toBeGreaterThan(1)
 
-      const explore = screen.locator('[data-projects-page]').getByRole('navigation', { name: 'Browse projects by purpose' }).getByRole('link', { name: /Developer tools/u })
+      const explore = screen
+        .locator('[data-projects-page]')
+        .getByRole('navigation', { name: 'Browse projects by purpose' })
+        .getByRole('link', { name: /Developer tools/u })
       await explore.focus()
       await expect(explore).toBeFocused()
       await screen.keyboard.press('Enter')
@@ -25,9 +28,11 @@ for (const width of [320, 375, 768, 1440]) {
       await expect(project).toBeFocused()
       await expect(project).toHaveAttribute('href', /\/portfolio\/.+\/$/)
       const image = projects.first().locator('img')
-      await expect.poll(() => image.evaluate(element => (
-        element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0
-      ))).toBe(true)
+      await expect
+        .poll(() =>
+          image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
+        )
+        .toBe(true)
 
       expect(await screen.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       await expectNoUnexpectedAccessibilityViolations(screen)
@@ -60,14 +65,21 @@ for (const javaScriptEnabled of [true, false]) {
         await expect(navigation.getByRole('link')).toHaveCount(categories.length - 1)
         for (const destination of categories.filter(item => item.id !== category.id)) {
           const count = await page.locator(`#${destination.id} [data-project-gallery-card]`).count()
-          const link = navigation.getByRole('link', { name: `${destination.title} ${count} ${count === 1 ? 'project' : 'projects'}`, exact: true })
+          const link = navigation.getByRole('link', {
+            name: `${destination.title} ${count} ${count === 1 ? 'project' : 'projects'}`,
+            exact: true
+          })
           await expect(link).toHaveAttribute('href', `#${destination.id}`)
           await expect(link).not.toHaveAttribute('target', '_blank')
           expect(await link.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
         }
       }
 
-      for (const [from, to] of [['Developer tools', 'apps'], ['Apps', 'experiments'], ['Experiments', 'developer-tools']] as const) {
+      for (const [from, to] of [
+        ['Developer tools', 'apps'],
+        ['Apps', 'experiments'],
+        ['Experiments', 'developer-tools']
+      ] as const) {
         const link = page.getByRole('navigation', { name: `Explore beyond ${from}` }).locator(`a[href="#${to}"]`)
         await link.focus()
         await expect(link).toBeFocused()
@@ -81,20 +93,27 @@ for (const javaScriptEnabled of [true, false]) {
   })
 }
 
-test('product-first cards keep concise copy and distinguish the website from the case study', async ({ page: screen }) => {
+test('product-first cards keep concise copy and distinguish the website from the case study', async ({
+  page: screen
+}) => {
   await screen.goto('/projects/')
   const postlens = screen.locator('[data-project-gallery-card]').filter({
     has: screen.getByRole('heading', { name: 'PostLens', exact: true })
   })
   const project = postlens.getByRole('link', { name: 'Read the case study: PostLens', exact: true })
   await expect(postlens.getByRole('link')).toHaveCount(2)
-  await expect(postlens.getByRole('link', { name: 'Visit PostLens', exact: true })).toHaveAttribute('href', 'https://postlens.santi020k.com/')
+  await expect(postlens.getByRole('link', { name: 'Visit PostLens', exact: true })).toHaveAttribute(
+    'href',
+    'https://postlens.santi020k.com/'
+  )
   await expect(project).toHaveAttribute('href', '/portfolio/postlens/')
   await expect(postlens.locator('p')).toHaveText(
     'A private photo studio for iPhone and iPad. Choose your best shots, refine them, and compose layouts ready to share.'
   )
   await expect(postlens.getByRole('list', { name: 'Core technologies' }).getByRole('listitem')).toHaveText([
-    'Swift', 'SwiftUI', 'iOS'
+    'Swift',
+    'SwiftUI',
+    'iOS'
   ])
   await expect(postlens.locator('[data-site-pill]')).toHaveText('Active')
   // Keep titles and technology labels in accessible HTML, outside the artwork.
@@ -103,10 +122,15 @@ test('product-first cards keep concise copy and distinguish the website from the
 
   // Keep the complete case-study description independent of its short gallery copy.
   await project.click()
-  await expect(screen.locator('meta[name="description"]')).toHaveAttribute('content', /Built a private visual content studio for iPhone and iPad/)
+  await expect(screen.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /Built a private visual content studio for iPhone and iPad/
+  )
 })
 
-test('editorial project cards retain their full text and link at enlarged mobile text sizes', async ({ page: screen }) => {
+test('editorial project cards retain their full text and link at enlarged mobile text sizes', async ({
+  page: screen
+}) => {
   await screen.setViewportSize({ width: 390, height: 844 })
   await screen.emulateMedia({ reducedMotion: 'reduce' })
   await screen.goto('/projects/')
@@ -144,17 +168,20 @@ test('editorial project cards retain their full text and link at enlarged mobile
   await expect(screen).toHaveURL(/\/portfolio\/between-contractions\/$/)
 })
 
-test('product-first destinations open a protected new tab and missing destinations retain a case study', async ({ page, context }) => {
+test('product-first destinations open a protected new tab and missing destinations retain a case study', async ({
+  page,
+  context
+}) => {
   await page.goto('/projects/')
   const destinations = page.locator('[data-project-visit]')
-  await expect(destinations).toHaveCount(13)
+  await expect(destinations).toHaveCount(14)
   for (const destination of await destinations.all()) {
     await expect(destination).toHaveAttribute('target', '_blank')
     const rel = (await destination.getAttribute('rel'))?.split(/\s+/u) ?? []
     expect(rel).toEqual(expect.arrayContaining(['noopener', 'noreferrer']))
   }
   const caseStudies = page.locator('[data-project-case-study]')
-  await expect(caseStudies).toHaveCount(14)
+  await expect(caseStudies).toHaveCount(15)
   for (const caseStudy of await caseStudies.all()) {
     await expect(caseStudy).not.toHaveAttribute('target', '_blank')
   }
@@ -165,17 +192,16 @@ test('product-first destinations open a protected new tab and missing destinatio
   await expect(coolstead.getByRole('link')).toHaveCount(1)
   await expect(coolstead.getByRole('link')).toHaveAttribute('href', '/portfolio/coolstead/')
 
-  await context.route('https://lumen.santi020k.com/', route => route.fulfill({
-    contentType: 'text/html',
-    body: '<title>Lumen destination test</title>'
-  }))
+  await context.route('https://lumen.santi020k.com/', route =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<title>Lumen destination test</title>'
+    })
+  )
   const visit = page.getByRole('link', { name: 'Visit Lumen UI', exact: true })
   await visit.focus()
   await expect(visit).toHaveCSS('outline-style', 'solid')
-  const [popup] = await Promise.all([
-    page.waitForEvent('popup'),
-    page.keyboard.press('Enter')
-  ])
+  const [popup] = await Promise.all([page.waitForEvent('popup'), page.keyboard.press('Enter')])
   await popup.waitForLoadState('domcontentloaded')
   await expect(popup).toHaveURL('https://lumen.santi020k.com/')
   expect(await popup.evaluate(() => window.opener === null)).toBe(true)

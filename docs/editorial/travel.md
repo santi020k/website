@@ -3,8 +3,8 @@
 The `/travel/` page uses the destinations and country visit counts supplied by Santiago on
 October 6, 2026, with Colombia's places and personal notes added from his answers on November 9, 2026.
 Edit `src/data/travel.ts` for country names, places, visits, and residence labels.
-Edit `src/components/pages/travel/TravelMap.astro` for the hero copy and
-`src/pages/travel.astro` for the personal story.
+Edit `src/pages/travel.astro` for the stage and the personal story, and
+`src/components/pages/travel/TravelMap.astro` for the map and its country card.
 
 There are 14 countries visited outside Colombia and 29 country visits. Colombia is the home
 country, with no invented visit count. Medellín is where Santiago lives; Colombia's place list is
@@ -73,59 +73,31 @@ share image and route metadata. The normal build also runs this generator automa
 These files are public-site source, not private drafts: `noindex` controls search discovery,
 not access. Changes appear on the deployed site only through its normal release workflow.
 
-## Map hero interaction
+## Page layout
 
-The dotted Lumen map spans the full viewport width as the page hero, with the same quiet canvas,
-typography, signature eyebrow, and thin rules as the home hero and sculpted navigation.
-The map comes first, directly below the navigation, and extends to both page edges.
-The title, introduction, and visit counts follow beneath it, aligned with the navigation.
-Its country picker, zoom level, and zoom/reset controls share a Map folio below the map:
-an opaque sheet with a large underlined native selector and a softly tinted control row.
-The sheet aligns with the page content, stays compact on desktop, and fills the available
-width on phones. The reset action moves to a separate ruled row when space is limited.
-The hero totals use Margin totals: two ruled definition rows beside an accent margin,
-with labels on the left and larger values on the right. The counts remain derived from
-the notebook data, and the row gap tightens for narrow or enlarged-text layouts.
-Selecting a country opens a Passport folio card: a soft brand-colored cover pairs the country
-name and code with its real silhouette; the body separates a prominent visit count from numbered,
-ruled place rows. Numbers identify notebook entries, not trip order. Home and unlisted countries
-use descriptive labels without invented counts. Residence context stays in the cover and the
-accessible visit label. Partial-list and region notes remain visible beneath the places.
-Desktop cards use the opposite side of the map from the selected country.
-The silhouette reuses the selected country geometry; no city coordinates or travel details are inferred.
-Visitors can browse in either direction, with the next country named in the card and both controls
-naming their destination for assistive technology. Closing or pressing Escape clears the selection
-so the same country can be opened again. Closing a phone card returns focus and the page to the
-map while preserving its zoom and horizontal position.
-The native country selector comes before the zoom buttons in reading and keyboard order.
-The existing Lumen nodes are grouped inside their original map root; selection, zoom state,
-announcements, and navigation cleanup remain owned by Lumen. Its first group
-contains the 15 notebook entries in data order, followed by the other countries. The duplicate
-highlighted-country list is hidden. On phones, the map fills a taller viewport with proportionally larger geography, starts
-around Colombia, and scrolls horizontally to reveal off-screen selections. The card follows the map
-in the page flow, keeping the selected country and zoom controls unobstructed. Pointer selection
-reveals the card; keyboard selection retains focus in the chooser. Enlarged text also moves the
-card below the map when space is limited.
-The story, notebook, and forthcoming stories share the hero’s 72rem alignment.
-The Roots & returns story uses Origin spread: one opaque surface with a full-width heading,
-a larger opening paragraph, and the remaining copy beside an accent rail. Narrow layouts
-stack the paragraphs and turn the rail into a horizontal rule. Keep all three paragraphs
-in their original reading order, with the supplied country and residence details intact.
-The notebook retains thin rules and a quiet canvas. Country entries use Journey ledger:
-a narrow country-code margin, larger names, separate visit labels, and fine rules.
-Places retain their complete names in wrapping lists;
-home, residence, partial-list, and region notes remain explicit. The margin tightens as the
-notebook narrows and stacks above the entry for enlarged text or very narrow layouts.
-The full country notebook sits in a native Lumen disclosure and remains usable without JavaScript.
-Its Index fold opener pairs the derived country count with an accent rail, a larger “countries”
-label, and the supporting line. The full sentence remains the accessible name. At narrow or
-enlarged-text widths, the copy stacks beneath the count; Enter and Space toggle the complete notebook.
-Browsing order is the data order, not a claimed travel timeline.
+The page follows the v6 studio shape in the
+[Monochrome style guide](../monochrome-style-guide.md#studio-pages):
 
-The forthcoming stories invitation uses Story sleeve: a tinted heading cover above an opaque
-body, with the existing copy and a separate, ruled blog link. The link moves below the copy
-on narrow layouts and remains keyboard accessible without JavaScript. Keep the promise of
-future stories and the `/blog/` destination; this invitation does not publish the travel drafts.
+- A `MonoStage` opens with the country count.
+- The atlas band (`#travel-atlas`) puts the dotted Lumen `WorldMap` on a night sheet
+  (`TravelMap.astro`). A hint sits above the map. The country picker and reset share one
+  control card, and selecting a country opens its card with the real silhouette, the visit
+  count, and numbered places. Numbers identify notebook entries, not trip order. Home and
+  unlisted countries use descriptive labels without invented counts; residence, partial-list,
+  and region notes stay visible.
+- The white sheet holds the notebook (`TravelIndex.astro`): one row per country in data order,
+  with its places, visits, and personal score. On a fine pointer the country's silhouette
+  follows the cursor. Rows keep their `#country-xx` ids for links and tests.
+- Roots & returns keeps its three paragraphs in their original order, with the supplied
+  country and residence details intact. A row of travel photos and the forthcoming-stories
+  link to `/blog/` follow, then the shared contact panel. The invitation keeps the promise of
+  future stories and does not publish the travel drafts.
+
+Browsing order is the data order, not a claimed travel timeline. Visitors can browse the
+country card in either direction; closing it or pressing Escape clears the selection so the
+same country can be opened again. The native country selector comes before the zoom controls
+in reading and keyboard order. Selection, zoom state, and announcements remain owned by
+Lumen. No city coordinates or travel details are inferred from the country geometry.
 
 ## Title-only drafts
 

@@ -4,23 +4,33 @@ One page for the release in flight. The [deployment runbook](deployment.md) expl
 evidence from earlier releases lives in [`docs/archive/`](archive/README.md). Record new evidence in the
 pull request rather than growing a log here.
 
-## Current release: v5.3.0
+## Current release: v6.0.0
 
-`release/v5.3.0` supersedes `release/v5.2.1` and builds on the `v5.2.0` integration
-(`#162`). From that branch it carries the `5.2.0` version metadata and changelog,
-homepage `<title>` and contact CTA label alignment, refreshed résumé PDFs and
-locale-catalog fingerprint tracking, and GitHub Actions workflow dependency updates.
+`release/v6.0.0` opens the v6 Monochrome design era from published v5.3.0 (`a068e927`).
+It replaces the home page, opens `/work/` on a Selected work stage and gallery, and moves
+every route to the monochrome palette, Inter typography, the dot-led header, and the night
+footer ([style guide](monochrome-style-guide.md)). Public URLs stay compatible and visitors
+need no migration. The major Changeset requests v6.0.0; the Release workflow generates the
+version bump and changelog after integration into `main`.
 
-It adds Spanish RSS and JSON feeds, a lighter technologies index, the hashed script
-policy in the response header with a separate rule for each archive,
-`Strict-Transport-Security` preload and opener-isolation headers, scheduled publishing,
-Renovate, catalog dependency updates,
-and connected project covers with scroll-driven motion. The historical sites retain
-their pinned Lumen versions and compatibility patches. Public URLs stay compatible and
-visitors need no migration.
+### Design-era gates
 
-The pending minor and patch Changesets request v5.3.0 from v5.2.0. The GitHub
-Release workflow generates the version bump and changelog after integration into `main`.
+- [x] Freeze v5 into `apps/v5` from the last v5 commit on `main`, following the v4 preservation
+  contract in [website history](website-history.md), and assemble it under `/v5/`.
+- [x] Add the v6 chapter and the v5 archive to `/history/` with desktop and mobile captures
+  (`pnpm run history:screenshots`), and update the history copy that names v5 as current.
+- [ ] Recapture the v6 history images (`pnpm run history:screenshots`) once the home page is final,
+  and update `tests/archive/website-history.spec.ts` for the monochrome `/history/` markup.
+- [ ] Regenerate the macOS visual baselines that the new palette, type, and home change:
+  `pnpm exec playwright test --update-snapshots` for the home, about, blog, portfolio,
+  speaking, technologies, not-found, and Spanish visual specs.
+- [ ] Update the specs that still expect the removed footer invitation (every route now has
+  one footer, and content routes close on `MonoContact`): `tests/site/footer.spec.ts`,
+  `tests/site/arrow-exchange.spec.ts`, `tests/i18n/i18n.spec.ts` (`.maker-footer-action`),
+  and `tests/blog/series-index-reading-bridge.spec.ts` (`#footer-heading`).
+- [x] Social images moved to Inter in the studio style (`scripts/js/render-og-card.mjs`).
+  Text is drawn as paths, so the output no longer depends on the machine's fonts.
+- [ ] Review `release/v5.4.0` and rebase whichever release lands second.
 
 ### Before the pull request
 
@@ -37,8 +47,7 @@ Release workflow generates the version bump and changelog after integration into
 
 ### Pull request
 
-- [ ] Push the completed `release/v5.3.0` revision to its existing pull request, #167, into `main`; close the
-  `release/v5.2.1` pull request as superseded.
+- [ ] Push `release/v6.0.0` and open its pull request into `main`.
   The **Quality gate** check covers static checks, the production build, six
   Chromium browser shards and Lighthouse.
 - [ ] Run **E2E Matrix (Weekly/Manual)** once for Firefox, WebKit and the mobile projects.
@@ -51,12 +60,12 @@ Release workflow generates the version bump and changelog after integration into
   [dependency security](dependency-security.md)).
 - [ ] Merge once into `main`; Cloudflare Pages deploys it. Follow [reviewed deployment](deployment.md#reviewed-deployment).
 - [ ] Merge the **Release** workflow's `chore(release): version website` pull request if one opens,
-  then confirm the `v5.3.0` tag and GitHub Release point to the merged version commit.
+  then confirm the `v6.0.0` tag and GitHub Release point to the merged version commit.
 
 ### After deploy
 
 - [ ] Smoke-check `/`, `/es/`, `/blog/`, an article, `/portfolio/`, a case study, `/projects/`,
-  `/travel/`, `/history/`, `/v4/`, `/offline/`, `/sitemap.xml`, `/feed.xml`, `/es/feed.xml` and
+  `/travel/`, `/history/`, `/v4/`, `/v5/`, `/offline/`, `/sitemap.xml`, `/feed.xml`, `/es/feed.xml` and
   `/llms.txt`.
 - [ ] `curl -sI https://santi020k.com/` shows a `content-security-policy` whose `script-src` has
   hashes and no `'unsafe-inline'`; `curl -sI https://santi020k.com/v4/` shows the source policy

@@ -27,20 +27,26 @@ const expectCompleteOutline = async (surface: Locator) => {
   await expect(surface).toHaveCSS('outline-style', 'solid')
   const clipped = await surface.evaluate(element => {
     const style = getComputedStyle(element)
-    const extent = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+    const extent = Number.parseFloat(style.outlineWidth) + Number.parseFloat(style.outlineOffset)
     const bounds = element.getBoundingClientRect()
     let ancestor = element.parentElement
 
-    if (parseFloat(style.outlineWidth) < 2 || style.outlineColor === 'rgba(0, 0, 0, 0)') return true
+    if (Number.parseFloat(style.outlineWidth) < 2 || style.outlineColor === 'rgba(0, 0, 0, 0)') return true
 
     while (ancestor) {
       const parentStyle = getComputedStyle(ancestor)
       const parent = ancestor.getBoundingClientRect()
 
-      if (['hidden', 'clip', 'auto', 'scroll'].includes(parentStyle.overflowX) &&
-        (bounds.left - extent < parent.left || bounds.right + extent > parent.right)) return true
-      if (['hidden', 'clip', 'auto', 'scroll'].includes(parentStyle.overflowY) &&
-        (bounds.top - extent < parent.top || bounds.bottom + extent > parent.bottom)) return true
+      if (
+        ['hidden', 'clip', 'auto', 'scroll'].includes(parentStyle.overflowX) &&
+        (bounds.left - extent < parent.left || bounds.right + extent > parent.right)
+      )
+        return true
+      if (
+        ['hidden', 'clip', 'auto', 'scroll'].includes(parentStyle.overflowY) &&
+        (bounds.top - extent < parent.top || bounds.bottom + extent > parent.bottom)
+      )
+        return true
       ancestor = ancestor.parentElement
     }
     return false
@@ -53,13 +59,22 @@ for (const width of [390, 1440]) {
   for (const textSize of [100, 200]) {
     for (const theme of ['light', 'dark'] as const) {
       test.describe(`Card focus at ${width}px, ${textSize}% text, ${theme}`, () => {
-        test.use({ viewport: { width, height: width === 390 ? 844 : 900 }, colorScheme: theme, reducedMotion: 'reduce' })
+        test.use({
+          viewport: { width, height: width === 390 ? 844 : 900 },
+          colorScheme: theme,
+          reducedMotion: 'reduce'
+        })
 
         for (const forcedColors of ['none', 'active'] as const) {
-          test(`portfolio cards retain one complete keyboard indicator (${forcedColors})`, async ({ page, browserName }) => {
+          test(`portfolio cards retain one complete keyboard indicator (${forcedColors})`, async ({
+            page,
+            browserName
+          }) => {
             await page.emulateMedia({ forcedColors })
             await openWithTextSize(page, '/portfolio/', textSize)
-            expect(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)).toBe(forcedColors === 'active')
+            expect(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)).toBe(
+              forcedColors === 'active'
+            )
 
             for (const variant of ['featured', 'supporting']) {
               const card = page.locator(`[data-portfolio-project="${variant}"]`).first()
@@ -69,7 +84,9 @@ for (const width of [390, 1440]) {
               await link.focus()
               await expect(link).toBeFocused()
               await expectCompleteOutline(card)
-              const radius = await card.evaluate(element => parseFloat(getComputedStyle(element).borderTopLeftRadius))
+              const radius = await card.evaluate(element =>
+                Number.parseFloat(getComputedStyle(element).borderTopLeftRadius)
+              )
 
               expect(radius).toBeGreaterThan(0)
               await expect(link).toHaveCSS('outline-style', 'none')
@@ -82,9 +99,7 @@ for (const width of [390, 1440]) {
           })
         }
 
-        for (const [route, selector] of [
-          ['/technologies/react-js/', '[data-project-gallery-card]']
-        ] as const) {
+        for (const [route, selector] of [['/technologies/react-js/', '[data-project-gallery-card]']] as const) {
           test(`editorial project outlines follow the complete links on ${route}`, async ({ page, browserName }) => {
             await openWithTextSize(page, route, textSize)
             const cards = page.locator(selector)
@@ -119,36 +134,38 @@ for (const width of [390, 1440]) {
           }
         })
 
-        test('homepage cards show a complete keyboard indicator without a pointer-only outline', async ({ page, browserName }) => {
+        test('homepage cards show a complete keyboard indicator without a pointer-only outline', async ({
+          page,
+          browserName
+        }) => {
           await openWithTextSize(page, '/', textSize)
-          const cards = page.locator('.studio-project')
+          const links = page.locator('[data-showcase-row] a')
 
-          await expect(cards.filter({ has: page.locator('[data-showcase-feature]') })).toHaveCount(3)
-          await expect(cards.filter({ has: page.locator('[data-showcase-item]') })).toHaveCount(5)
-          await expect(cards).toHaveCount(8)
-          for (const card of await cards.all()) {
-            const link = card.locator(':scope > a')
-
+          await expect(page.locator('[data-home-showcase="work"] [data-showcase-row] a')).toHaveCount(4)
+          await expect(page.locator('[data-home-showcase="projects"] [data-showcase-row] a')).toHaveCount(4)
+          for (const link of await links.all()) {
             await link.focus()
-            await expectCompleteOutline(card)
-            await expect(link).toHaveCSS('outline-style', 'none')
+            await expectCompleteOutline(link)
             await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
-            await expect(card).toHaveCSS('outline-style', 'none')
+            await expect(link).toHaveCSS('outline-style', 'none')
           }
 
           // Start fresh in pointer modality. Prevent only navigation, so the real
           // mouse event still performs the browser's default focus behavior.
           await page.goto('/')
-          const card = page.locator('.studio-project').first()
-          const link = card.locator(':scope > a')
+          const link = links.first()
 
           await link.evaluate(element => {
-            element.addEventListener('click', event => {
-              event.preventDefault()
-            }, { once: true })
+            element.addEventListener(
+              'click',
+              event => {
+                event.preventDefault()
+              },
+              { once: true }
+            )
           })
           await link.click()
-          await expect(card).toHaveCSS('outline-style', 'none')
+          await expect(link).toHaveCSS('outline-style', 'none')
         })
       })
     }

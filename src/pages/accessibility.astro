@@ -1,24 +1,18 @@
 ---
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
-import PolicyContactCard from '@/components/molecules/PolicyContactCard.astro'
-import PolicySections from '@/components/molecules/PolicySections.astro'
-import PageLayout from '@/layouts/Base.astro'
-
-import Link from '@santi020k/lumen-astro/components/Link'
-
+import LegalPage from '@/components/pages/contact/LegalPage.astro'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
+import PageLayout from '@/layouts/Base.astro'
 import { siteConfig } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 
-const description =
-  t('page.accessibilityCommitmentForSanti020kComWcag')
+const description = t('page.accessibilityCommitmentForSanti020kComWcag')
 
-/** Single source of truth for the review date shown in the hero and the footnote. */
+/** Single source of truth for the review date shown in the stage and the footnote. */
 const lastReviewed = t('page.july262026')
+const reviewedYear = 2026
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', pageLocale) },
@@ -49,43 +43,40 @@ const sections = [
     body: t('page.thisStatementDoesNotReplaceApplicable')
   }
 ]
+
+const related = [
+  { href: localizePath('/privacy/', pageLocale), kicker: t('page.legal'), label: t('page.privacyStatement') },
+  { href: localizePath('/terms/', pageLocale), kicker: t('page.legal'), label: t('page.termsAndConditions') },
+  { href: localizePath('/', pageLocale), kicker: t('v6.utility.homeDescription'), label: t('page.backHome') }
+]
 ---
 
-<PageLayout mainClass="remaining-pages" footerVariant="compact" meta={meta}>
-  <article class="space-y-12">
-    <PageHero
-      description={t('page.wcag22AaIsThe')}
-      eyebrow={t('page.inclusion')}
-      gradientText={t('page.statement')}
-      metaItems={[t('page.keyboardFirst'), t('page.reducedMotion'), `${t('page.reviewed')} ${lastReviewed}`]}
-      title={t('shared.accessibility')}
-    />
-
-    <PolicySections {sections} />
-
-    <PolicyContactCard label={t('page.reportABarrier')} title={t('page.ifSomethingBlocksYouSendThe')}>
-      <p>
-        {t('page.email')}{' '}
-        <Link
-variant="inherit"
-href={localizePath(`mailto:${siteConfig.contact.email}?subject=Accessibility%20issue%20on%20santi020k.com`, pageLocale)}
-        >
-          {siteConfig.contact.email}
-        </Link>
-        {' '}{t('page.withThePageUrlYourBrowser')}
-      </p>
-      <p slot="note">
-        {t('page.lastReviewed')} {lastReviewed}{t('page.iAimToAcknowledgeReportsWithin')}
-      </p>
-    </PolicyContactCard>
-  </article>
-
-  <div class="section-container-wide section-actions">
-    <ButtonLink href={localizePath('/', pageLocale)} showArrow variant="secondary">
-      {t('page.backHome')}
-    </ButtonLink>
-    <ButtonLink href={localizePath('/privacy/', pageLocale)} showArrow variant="ghost">
-      {t('page.privacyStatement')}
-    </ButtonLink>
-  </div>
+<PageLayout
+  backdrop="plain"
+  headerVariant="signature"
+  mainClass="mono-page-main"
+  meta={meta}
+  motion="page"
+>
+  <LegalPage
+    contactLabel={t('page.reportABarrier')}
+    contactTitle={t('page.ifSomethingBlocksYouSendThe')}
+    description={t('page.wcag22AaIsThe')}
+    label={t('page.inclusion')}
+    meta={[t('page.keyboardFirst'), t('page.reducedMotion'), `${t('page.reviewed')} ${lastReviewed}`]}
+    related={related}
+    sections={sections}
+    subtitle={t('page.statement')}
+    title={t('shared.accessibility')}
+    year={reviewedYear}
+  >
+    <p>
+      {t('page.email')}{' '}
+      <a href={localizePath(`mailto:${siteConfig.contact.email}?subject=Accessibility%20issue%20on%20santi020k.com`, pageLocale)}>{siteConfig.contact.email}</a>
+      {' '}{t('page.withThePageUrlYourBrowser')}
+    </p>
+    <p slot="note">
+      {t('page.lastReviewed')} {lastReviewed}{t('page.iAimToAcknowledgeReportsWithin')}
+    </p>
+  </LegalPage>
 </PageLayout>

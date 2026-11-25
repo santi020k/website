@@ -1,7 +1,15 @@
 import { describe, expect, test } from 'vitest'
-
+import {
+  getDiscussionTerm,
+  getFeedPath,
+  getLocale,
+  hasTranslation,
+  localeLanguage,
+  localizePath,
+  sharedTranslator,
+  stripLocale
+} from '..'
 import { localizePageSource } from '../page-copy'
-import { getDiscussionTerm, getFeedPath, getLocale, hasTranslation, localeLanguage, localizePath, sharedTranslator, stripLocale } from '..'
 
 describe('current-site locales', () => {
   test('recognizes complete locale segments without confusing English paths', () => {
@@ -29,7 +37,18 @@ describe('current-site locales', () => {
   })
 
   test('leaves archives, external links, downloads and endpoints unchanged', () => {
-    for (const path of ['/v4/about/', '/pdf/cv.pdf', '/feed.xml', '/search-index.json', '//example.com/', 'https://example.com/', '#chapter', '/unknown/']) {
+    for (const path of [
+      '/v4/about/',
+      '/v5/about/',
+      '/v5/es/about/',
+      '/pdf/cv.pdf',
+      '/feed.xml',
+      '/search-index.json',
+      '//example.com/',
+      'https://example.com/',
+      '#chapter',
+      '/unknown/'
+    ]) {
       expect(hasTranslation(path)).toBe(false)
       expect(localizePath(path, 'es')).toBe(path)
     }
@@ -46,7 +65,9 @@ describe('current-site locales', () => {
     expect(sharedTranslator('en')('search.title')).toBe('Search')
     expect(sharedTranslator('es')('search.title')).toBe('Buscar')
     expect(localizePageSource('es', 'A product name')).toBe('A product name')
-    expect(sharedTranslator('es')('shared.titlePositionOfTotal', { position: 2, title: 'Astro', total: 3 })).toBe('Astro, 2 de 3')
+    expect(sharedTranslator('es')('shared.titlePositionOfTotal', { position: 2, title: 'Astro', total: 3 })).toBe(
+      'Astro, 2 de 3'
+    )
     expect(localizePageSource('es', '{missing}')).toBe('{missing}')
   })
 })

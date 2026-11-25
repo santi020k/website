@@ -1,0 +1,32 @@
+---
+/**
+ * A v6 section heading inside a sheet: the parenthetical label, a display title with an
+ * optional superscript count, and an aside (a short description, a link) that sits at the
+ * right, on the title's baseline, and moves under it on narrow containers.
+ * Styles live in styles/components/mono-page.css.
+ */
+import '@/styles/components/mono-page.css'
+
+interface Props {
+  label: string
+  title: string
+  count?: number | undefined
+  headingId: string
+  /** Heading level; sections inside a page section use h3. */
+  as?: 'h2' | 'h3'
+  /** `title` (default) is display type that rises letter by letter; `statement` is the smaller statement size and stays still. */
+  size?: 'statement' | 'title'
+  class?: string | undefined
+}
+
+const { as: Tag = 'h2', class: className, count, headingId, label, size = 'title', title } = Astro.props
+const hasAside = Astro.slots.has('default')
+---
+
+<div class:list={[className]} data-mono-head data-has-aside={hasAside ? '' : undefined} data-size={size}>
+  <p class="mono-kicker"><span class="mono-label">{label}</span></p>
+  <Tag id={headingId} class={size === 'title' ? 'mono-title' : undefined}>
+    {title}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}
+  </Tag>
+  {hasAside && <div data-mono-head-aside><slot /></div>}
+</div>

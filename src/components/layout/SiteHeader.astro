@@ -1,20 +1,19 @@
 ---
-import AnimatedLogo from '@/components/atoms/AnimatedLogo.astro'
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import ThemeToggle from '@/components/atoms/ThemeToggle.astro'
-import LanguageSwitcher from '@/components/molecules/LanguageSwitcher.astro'
-import SiteSearch from '@/components/search/SiteSearch.astro'
-
-import type { SiteLink } from '@/types/site'
-import { getNavigationCurrent } from '@/utils/links'
-
 import Button from '@santi020k/lumen-astro/components/Button'
 import NavigationLink from '@santi020k/lumen-astro/components/ButtonLink'
 import Icon from '@santi020k/lumen-astro/components/Icon'
-
+import AnimatedLogo from '@/components/atoms/AnimatedLogo.astro'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import ButtonLink from '@/components/atoms/ButtonLink.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import ThemeToggle from '@/components/atoms/ThemeToggle.astro'
+import LanguageSwitcher from '@/components/molecules/LanguageSwitcher.astro'
+import SiteSearch from '@/components/search/SiteSearch.astro'
 import { getLocale, localizePath, sharedTranslator, stripLocale } from '@/i18n'
 import { getMenuLinks, siteConfig } from '@/site.config'
+import type { SiteLink } from '@/types/site'
+import { getCachedPosts, getCachedProjects } from '@/utils/content'
+import { getNavigationCurrent } from '@/utils/links'
 
 interface Props {
   variant?: 'dock' | 'signature'
@@ -23,14 +22,32 @@ interface Props {
 const { variant = 'dock' } = Astro.props
 
 const isAvailableForBanner =
-  siteConfig.availability.trim().toLowerCase().startsWith('open') &&
-  siteConfig.showAvailabilityBanner !== false
+  siteConfig.availability.trim().toLowerCase().startsWith('open') && siteConfig.showAvailabilityBanner !== false
 
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
-const navigationLinks = getMenuLinks(locale).filter(({ path }) => path !== '/speaking/').map(link => ({ ...link, path: localizePath(link.path, locale) }))
+const navigationLinks = getMenuLinks(locale)
+  .filter(({ path }) => path !== '/speaking/')
+  .map(link => ({ ...link, path: localizePath(link.path, locale) }))
 const getAriaCurrent = (path: string) => getNavigationCurrent(stripLocale(Astro.url.pathname), stripLocale(path))
+// Collection counts sit beside their links, as in a studio index: Work (8), Projects (12).
+// They are decorative; each link keeps its plain accessible name.
+const [projects, posts] = await Promise.all([getCachedProjects(), getCachedPosts()])
 
+const navigationCounts = new Map<string, number>([
+  ['/work/', projects.filter(project => project.data.typesId === 'professional').length],
+  ['/projects/', projects.filter(project => project.data.typesId === 'personal').length],
+  ['/blog/', posts.length]
+])
+
+const getNavigationCount = (path: string) => navigationCounts.get(stripLocale(path))
+// The wordmark in a studio title's tones (ink, soft ink, violet stop), one span per letter so
+// it can rise and roll letter by letter.
+const wordmarkLetters = [
+  ...[...'santi'].map(letter => ({ letter, tone: 'name' })),
+  ...[...'020k'].map(letter => ({ letter, tone: 'suffix' })),
+  { letter: '.', tone: 'stop' }
+]
 ---
 
 <header class="site-header">
@@ -96,7 +113,7 @@ class="site-nav-contact"
 href={localizePath(siteConfig.contact.workWithMe, locale)}
 variant="unstyled"
         >
-          <span class="site-nav-contact-label">{t('shared.letSTalk7')}</span>
+          <span class="site-nav-contact-label"><RollText>{t('shared.letSTalk7')}</RollText></span>
           <span class="site-nav-contact-arrow"><ArrowExchange class="size-5" /></span>
         </NavigationLink>
       </div>
@@ -108,36 +125,33 @@ variant="unstyled"
         <a
 aria-label="santi020k — Santiago Molina home"
 class="site-header-brand"
+data-astro-prefetch="load"
 href={localizePath('/', locale)}
         >
-          <span class="
-            site-header-mark
-            dark:hidden
-          "
-          >
-            <AnimatedLogo variant="light" iconOnly class="h-full w-auto" />
-          </span>
-          <span class="
-            hidden site-header-mark
-            dark:block
-          "
-          >
-            <AnimatedLogo variant="dark" iconOnly class="h-full w-auto" />
-          </span>
-          <span class="site-header-wordmark" aria-hidden="true">santi<span>020k</span><span class="
-            site-header-period
-          "
-                                                                                      >.</span></span>
+          <span class="site-header-mark"><AnimatedLogo /></span>
+          <span class="site-header-wordmark" aria-hidden="true">{wordmarkLetters.map(({ letter, tone }, index) => <span data-site-logo-letter={tone} style={`--letter-index: ${index}`}>{letter}</span>)}</span>
         </a>
 
+        {/* Primary pages prefetch as soon as any page loads (the mobile menu repeats these
+            URLs), so moving between them never waits on the network. Their order is also the
+            route map: Base pans between sections the way this row reads. */}
         <nav aria-label={t('shared.mainMenu')} class="site-desktop-nav">
           {navigationLinks.map((link: SiteLink) => (
             <a
               aria-current={getAriaCurrent(link.path)}
               class="site-desktop-nav-link"
+              data-astro-prefetch="load"
+              data-route-section
               href={link.path}
             >
-              {link.title}
+              <span class="site-desktop-nav-dot" aria-hidden="true" />
+              <RollText>{link.title}</RollText>
+              {getNavigationCount(link.path) !== undefined && (
+<span
+class="site-nav-count"
+aria-hidden="true"
+>({getNavigationCount(link.path)})</span>
+)}
             </a>
           ))}
         </nav>
@@ -150,10 +164,11 @@ href={localizePath('/', locale)}
             <NavigationLink
 aria-current={getAriaCurrent(siteConfig.contact.workWithMe)}
 class="site-nav-contact"
+data-astro-prefetch="load"
 href={localizePath(siteConfig.contact.workWithMe, locale)}
 variant="unstyled"
             >
-              <span class="site-nav-contact-label">{t('shared.letSTalk7')}</span>
+              <span class="site-nav-contact-label"><RollText>{t('shared.letSTalk7')}</RollText></span>
               <span class="site-nav-contact-arrow"><ArrowExchange class="size-5" /></span>
             </NavigationLink>
           </div>
@@ -166,7 +181,7 @@ variant="unstyled"
             variant="ghost"
           >
             <span class="site-menu-symbol" aria-hidden="true">
-              <span data-mobile-nav-menu-icon><Icon class="size-5" name="menu" /></span>
+              <span class="site-menu-lines" data-mobile-nav-menu-icon><span /><span /></span>
               <span data-mobile-nav-close-icon hidden><Icon class="size-5" name="x" /></span>
             </span>
             <span class="site-menu-label" data-mobile-nav-toggle-label>{t('shared.menu')}</span>
@@ -199,7 +214,12 @@ variant="unstyled"
                   style={`--nav-item-index: ${index}`}
                 >
                   <span class="site-mobile-nav-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <span>{link.title}</span>
+                  <span>{link.title}{getNavigationCount(link.path) !== undefined && (
+<span
+class="site-nav-count"
+aria-hidden="true"
+>({getNavigationCount(link.path)})</span>
+)}</span>
                   {current === 'page' ?
                     <span class="site-mobile-nav-current" aria-hidden="true">{t('shared.current')}</span> :
                     <ArrowExchange class="site-mobile-nav-arrow" direction="right" />}
@@ -215,7 +235,7 @@ class="site-nav-contact"
 href={localizePath(siteConfig.contact.workWithMe, locale)}
 variant="unstyled"
             >
-              <span class="site-nav-contact-label">{t('shared.letSTalk7')}</span>
+              <span class="site-nav-contact-label"><RollText>{t('shared.letSTalk7')}</RollText></span>
               <span class="site-nav-contact-arrow"><ArrowExchange class="size-5" /></span>
             </NavigationLink>
             <NavigationLink class="site-nav-resume" href={localizePath(siteConfig.contact.resume, locale)} variant="unstyled">

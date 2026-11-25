@@ -3,7 +3,8 @@ import { describe, expect, test } from 'vitest'
 
 import { checkTranslationSource, computeSourceHash, findTranslations, sourcePathFor } from '../translation-source.mjs'
 
-const english = (frontmatter: string, body = 'Body text.\n') => `---\ntitle: "Title"\ndescription: "Description"\n${frontmatter}\n---\n\n${body}`
+const english = (frontmatter: string, body = 'Body text.\n') =>
+  `---\ntitle: "Title"\ndescription: "Description"\n${frontmatter}\n---\n\n${body}`
 const owned = ['title', 'description', 'sourceHash']
 
 describe('translation source hashes', () => {
@@ -12,7 +13,9 @@ describe('translation source hashes', () => {
 
     expect(base).toMatch(/^[\da-f]{12}$/u)
     expect(computeSourceHash(english('publishDate: "2026-01-01"', 'Body text, edited.\n'), owned)).not.toBe(base)
-    expect(computeSourceHash(english('publishDate: "2026-01-01"').replace('"Title"', '"New title"'), owned)).not.toBe(base)
+    expect(computeSourceHash(english('publishDate: "2026-01-01"').replace('"Title"', '"New title"'), owned)).not.toBe(
+      base
+    )
   })
 
   test('ignore fields the translation does not own and formatting-only whitespace', () => {
@@ -46,18 +49,24 @@ describe('translation source hashes', () => {
 
   test('tracks nested translated copy without asset paths or ordering metadata', () => {
     const original = english(`coverImage: { src: "./cover.webp", alt: "Cover description" }
-startHere: { order: 1, label: "Start here", reason: "Useful guide" }
 previews:
   description: "Product previews"
   linkLabel: "View previews"
   images: [{ src: "./preview.webp", alt: "Preview description", title: "Desktop", caption: "Product screen" }]`)
-    const fields = ['coverImage', 'startHere', 'previews']
+    const fields = ['coverImage', 'previews']
     const base = computeSourceHash(original, fields)
 
-    for (const text of ['Cover description', 'Start here', 'Useful guide', 'Product previews', 'View previews', 'Preview description', 'Desktop', 'Product screen']) {
+    for (const text of [
+      'Cover description',
+      'Product previews',
+      'View previews',
+      'Preview description',
+      'Desktop',
+      'Product screen'
+    ]) {
       expect(computeSourceHash(original.replace(text, `${text} revised`), fields)).not.toBe(base)
     }
 
-    expect(computeSourceHash(original.replaceAll('.webp', '.png').replace('order: 1', 'order: 2'), fields)).toBe(base)
+    expect(computeSourceHash(original.replaceAll('.webp', '.png'), fields)).toBe(base)
   })
 })

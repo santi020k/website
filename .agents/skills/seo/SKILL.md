@@ -15,7 +15,7 @@ This site uses `@astrojs/sitemap`, `astro-robots-txt`, and `src/site.config.ts` 
 | Per-page `<head>` | Layout components in `src/layouts/` |
 | Sitemap | `@astrojs/sitemap` in `astro.config.ts` |
 | robots.txt | `astro-robots-txt` in `astro.config.ts` |
-| Open Graph images | Generated via Satori in `src/pages/og/` |
+| Open Graph images | Generated before the build by `scripts/js/generate-og-images.js` into `public/og/` |
 | Structured data | Inline `<script type="application/ld+json">` in layouts |
 | Analytics | None bundled; use Lighthouse CI for lab Web Vitals (`pnpm run ci:verify`) |
 
@@ -141,9 +141,9 @@ For dynamic OG image routes or API endpoints that should never be indexed, add t
 
 ## Open Graph Images
 
-This project generates OG images server-side using Satori. When adding new content types, ensure there is a matching OG image route in `src/pages/og/`. The image should:
+This project generates OG images before the build with `@santi020k/og` and Satori (`pnpm run generate:og`). When adding a new content type or static page, add its cards in `scripts/js/generate-og-images.js` (static pages also need a `pageDisplay` entry); `scripts/js/render-og-card.mjs` draws them. The image should:
 - Be 1200×630px
-- Include the page title and site branding
+- Show the site lockup, the page's label, and a short poster title, not the description
 - Have sufficient contrast for legibility as a thumbnail
 
 ---

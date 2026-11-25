@@ -1,0 +1,44 @@
+---
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import type { CollaborationLane } from '@/data/profile'
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+interface Props {
+  lanes: readonly CollaborationLane[]
+}
+
+const { lanes } = Astro.props
+const t = pageTranslator(getLocale(Astro.url.pathname))
+---
+
+<section id="about-collaboration" class="mono-shell" data-about-lanes aria-labelledby="about-collaboration-heading">
+  <div data-mono-section-heading data-about-section-heading>
+    <p class="mono-kicker"><span class="mono-label">{t('page.collaboration')}</span></p>
+    <h2 id="about-collaboration-heading" class="mono-title">{t('page.rangeWithAClearPurpose')}</h2>
+    <div data-mono-section-aside>
+      <p>{t('page.thePlacesWhereHandsOnEngineering')}</p>
+    </div>
+  </div>
+  <ol data-motion-stagger data-about-lanes-list>
+    {lanes.map(({ description, fit, source, title }, index) => (
+      <li data-about-lane>
+        <span data-about-lane-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+        <h3>{title}</h3>
+        <div data-about-lane-copy>
+          <p>{description}</p>
+          <p data-about-lane-fit>{fit}</p>
+          <p data-about-lane-source>
+            <span>{t('page.seeItInPractice')}</span>
+            <a data-text-link href={source.href}>
+              <span data-text-link-label><RollText>{source.label}</RollText></span>
+              <ArrowExchange direction="up-right" />
+            </a>
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

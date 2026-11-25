@@ -7,7 +7,11 @@ test('Search presents one evidence list and restores every catalog row on clear'
   await page.goto('/technologies/')
   const input = page.getByRole('searchbox', { name: 'Find a technology' })
   const groups = page.locator('[data-technology-group]')
-  const originalOrder = await groups.evaluateAll(elements => elements.map(group => [...group.querySelectorAll<HTMLElement>('[data-technology-item]')].map(item => item.dataset.label)))
+  const originalOrder = await groups.evaluateAll(elements =>
+    elements.map(group =>
+      [...group.querySelectorAll<HTMLElement>('[data-technology-item]')].map(item => item.dataset.label)
+    )
+  )
   const total = await page.locator('[data-technology-item]').count()
   const results = page.getByRole('region', { name: 'Matches for “React”' })
 
@@ -27,7 +31,7 @@ test('Search presents one evidence list and restores every catalog row on clear'
   await expect(input).toBeFocused()
 
   await input.fill('  typescript  ')
-  await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName('TypeScript Core 20 entries')
+  await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName('TypeScript Core 21 entries')
   await expect(page.locator('[data-technology-item]')).toHaveCount(total)
   await input.fill('not-a-technology')
   await expect(page.locator('[data-technology-matches]')).toBeHidden()
@@ -38,7 +42,13 @@ test('Search presents one evidence list and restores every catalog row on clear'
   await expect(page.locator('[data-technology-matches]')).toBeHidden()
   await expect(page.locator('[data-technology-groups]')).toBeVisible()
   await expect(page.locator('[data-technology-item]:visible')).toHaveCount(total)
-  expect(await groups.evaluateAll(elements => elements.map(group => [...group.querySelectorAll<HTMLElement>('[data-technology-item]')].map(item => item.dataset.label)))).toEqual(originalOrder)
+  expect(
+    await groups.evaluateAll(elements =>
+      elements.map(group =>
+        [...group.querySelectorAll<HTMLElement>('[data-technology-item]')].map(item => item.dataset.label)
+      )
+    )
+  ).toEqual(originalOrder)
   await expect(groups.getByRole('link').first()).toHaveAccessibleName('React.js 12 entries')
 })
 
@@ -58,15 +68,21 @@ for (const theme of ['light', 'dark'] as const) {
           await document.fonts.ready
         }, size)
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-        const overflow = await results.evaluate(element => [...element.querySelectorAll('h2,p,a')].filter(copy => {
-          const bounds = copy.getBoundingClientRect()
-          const range = document.createRange()
+        const overflow = await results.evaluate(element =>
+          [...element.querySelectorAll('h2,p,a')]
+            .filter(copy => {
+              const bounds = copy.getBoundingClientRect()
+              const range = document.createRange()
 
-          range.selectNodeContents(copy)
-          return [...range.getClientRects()].some(rect => rect.width > 0 && (
-            rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1
-          ))
-        }).map(copy => copy.textContent))
+              range.selectNodeContents(copy)
+              return [...range.getClientRects()].some(
+                rect =>
+                  rect.width > 0 &&
+                  (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1)
+              )
+            })
+            .map(copy => copy.textContent)
+        )
 
         expect(overflow, `${width}px at ${size}% text`).toEqual([])
       }
@@ -75,15 +91,19 @@ for (const theme of ['light', 'dark'] as const) {
 
     await input.focus()
     await page.keyboard.press(keys.next)
-    await expect(page.locator('[data-technology-opening-actions]').getByRole('link', { name: 'Browse work' })).toBeFocused()
+    await expect(
+      page.locator('[data-technology-opening-actions]').getByRole('link', { name: 'Browse work' })
+    ).toBeFocused()
     await page.keyboard.press(keys.next)
     await page.keyboard.press(keys.next)
     const firstResult = results.getByRole('link').first()
 
     await expect(firstResult).toBeFocused()
     await expect(firstResult).toHaveCSS('outline-style', 'solid')
-    const audit = await new AxeBuilder({ page }).include('[data-technology-catalog]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('[data-technology-catalog]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
     await page.keyboard.press('Enter')

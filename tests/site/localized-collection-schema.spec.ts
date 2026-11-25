@@ -30,7 +30,7 @@ const projectCollectionSchema = z.object({
 
 const readSchemas = async (page: Page, type: string) => {
   const contents = await page.locator('script[type="application/ld+json"]').allTextContents()
-  const documents = contents.map((content): unknown => JSON.parse(content)).flat()
+  const documents = contents.flatMap((content): unknown => JSON.parse(content))
   const nodes = documents.flatMap(document => graphSchema.parse(document)['@graph'] ?? [document])
 
   return nodes.filter(node => {
@@ -57,18 +57,24 @@ test.describe('localized collection structured data', () => {
         await page.goto(path)
 
         const [collection] = z.tuple([projectCollectionSchema]).parse(await readSchemas(page, 'CollectionPage'))
-        const visibleEntries = await page.locator(cards).evaluateAll((elements, options) => elements.map(card => ({
-          name: card.querySelector('h3')?.textContent.trim(),
-          url: new URL(card.querySelector(options.link)?.getAttribute('href') ?? '', options.origin).href
-        })), { link, origin })
+        const visibleEntries = await page.locator(cards).evaluateAll(
+          (elements, options) =>
+            elements.map(card => ({
+              name: card.querySelector('h3')?.textContent.trim(),
+              url: new URL(card.querySelector(options.link)?.getAttribute('href') ?? '', options.origin).href
+            })),
+          { link, origin }
+        )
 
         expect(collection.url).toBe(`${origin}${path}`)
         expect(collection.mainEntity.numberOfItems).toBe(visibleEntries.length)
         expect(collection.mainEntity.itemListElement).toHaveLength(visibleEntries.length)
-        expect(collection.mainEntity.itemListElement.map(({ name, url }) => ({ name, url })))
-          .toEqual(expect.arrayContaining(visibleEntries))
-        expect(collection.mainEntity.itemListElement.map(item => item.position))
-          .toEqual(Array.from({ length: visibleEntries.length }, (_, index) => index + 1))
+        expect(collection.mainEntity.itemListElement.map(({ name, url }) => ({ name, url }))).toEqual(
+          expect.arrayContaining(visibleEntries)
+        )
+        expect(collection.mainEntity.itemListElement.map(item => item.position)).toEqual(
+          Array.from({ length: visibleEntries.length }, (_, index) => index + 1)
+        )
 
         for (const item of collection.mainEntity.itemListElement) {
           expect(new URL(item.url).pathname.startsWith('/es/')).toBe(prefix === '/es')
@@ -77,26 +83,34 @@ test.describe('localized collection structured data', () => {
     }
 
     for (const archive of ['', '2/']) {
-      test(`${prefix || 'English'} blog ${archive || 'first page'} schema matches its article cards`, async ({ page }) => {
+      test(`${prefix || 'English'} blog ${archive || 'first page'} schema matches its article cards`, async ({
+        page
+      }) => {
         await page.goto(`${prefix}/blog/${archive}`)
 
         const schemas = await readSchemas(page, 'Blog')
         const [blog] = z.tuple([blogSchema]).parse(schemas)
 
-        const cards = await page.locator('[data-post-gallery-card]').evaluateAll((elements, siteOrigin) => elements.map((card, index) => ({
-          headline: card.querySelector('h3')?.textContent.trim(),
-          datePublished: card.querySelector('time')?.getAttribute('datetime'),
-          position: index + 1,
-          url: new URL(card.querySelector('a')?.getAttribute('href') ?? '', siteOrigin).href
-        })), origin)
+        const cards = await page.locator('[data-post-gallery-card]').evaluateAll(
+          (elements, siteOrigin) =>
+            elements.map((card, index) => ({
+              headline: card.querySelector('h3')?.textContent.trim(),
+              datePublished: card.querySelector('time')?.getAttribute('datetime'),
+              position: index + 1,
+              url: new URL(card.querySelector('a')?.getAttribute('href') ?? '', siteOrigin).href
+            })),
+          origin
+        )
 
         expect(blog.url).toBe(`${origin}${prefix}/blog/`)
-        expect(blog.blogPost.map(post => ({
-          headline: post.headline,
-          datePublished: post.datePublished,
-          position: post.position,
-          url: post.url
-        }))).toEqual(cards)
+        expect(
+          blog.blogPost.map(post => ({
+            headline: post.headline,
+            datePublished: post.datePublished,
+            position: post.position,
+            url: post.url
+          }))
+        ).toEqual(cards)
 
         for (const post of blog.blogPost) {
           expect(new URL(post.url).pathname).toMatch(articlePath)
@@ -120,16 +134,24 @@ test.describe('localized collection structured data', () => {
       await page.goto(path)
 
       const schemas = await readSchemas(page, 'CollectionPage')
-      const [series] = z.tuple([z.object({
-        url: z.url(),
-        hasPart: z.array(listItemSchema).min(1)
-      })]).parse(schemas)
+      const [series] = z
+        .tuple([
+          z.object({
+            url: z.url(),
+            hasPart: z.array(listItemSchema).min(1)
+          })
+        ])
+        .parse(schemas)
 
-      const chapters = await page.locator('[data-post-gallery-card]').evaluateAll((elements, siteOrigin) => elements.map((card, index) => ({
-        name: card.querySelector('h3')?.textContent.trim(),
-        position: index + 1,
-        url: new URL(card.querySelector('a')?.getAttribute('href') ?? '', siteOrigin).href
-      })), origin)
+      const chapters = await page.locator('[data-post-gallery-card]').evaluateAll(
+        (elements, siteOrigin) =>
+          elements.map((card, index) => ({
+            name: card.querySelector('h3')?.textContent.trim(),
+            position: index + 1,
+            url: new URL(card.querySelector('a')?.getAttribute('href') ?? '', siteOrigin).href
+          })),
+        origin
+      )
 
       expect(series.url).toBe(`${origin}${path}`)
       expect(series.hasPart).toEqual(chapters)
@@ -143,20 +165,25 @@ test.describe('localized collection structured data', () => {
       await page.goto(`${prefix}/`)
 
       const schemas = await readSchemas(page, 'ItemList')
-      const lists = z.array(z.object({ itemListElement: z.array(listItemSchema).min(1) })).length(3).parse(schemas)
+      const lists = z
+        .array(z.object({ itemListElement: z.array(listItemSchema).min(1) }))
+        .length(3)
+        .parse(schemas)
       const visibleLists: z.infer<typeof listItemSchema>[][] = []
 
       for (const selector of [
-        '[data-home-showcase="work"] [data-project-card], [data-home-showcase="work"] [data-showcase-item]',
-        '[data-home-showcase="projects"] [data-project-card], [data-home-showcase="projects"] [data-showcase-item]',
+        '[data-home-showcase="work"] [data-showcase-row] a',
+        '[data-home-showcase="projects"] [data-showcase-row] a',
         '[data-writing-row]'
       ]) {
         const entries = await page.locator(selector).evaluateAll(
-          (elements, siteOrigin) => elements.map((link, index) => ({
-            name: link.querySelector('h3, h4')?.textContent.trim(),
-            position: index + 1,
-            url: new URL(link.getAttribute('href') ?? '', siteOrigin).href
-          })), origin
+          (elements, siteOrigin) =>
+            elements.map((link, index) => ({
+              name: link.querySelector('h3, h4')?.textContent.trim(),
+              position: index + 1,
+              url: new URL(link.getAttribute('href') ?? '', siteOrigin).href
+            })),
+          origin
         )
 
         visibleLists.push(z.array(listItemSchema).min(1).parse(entries))

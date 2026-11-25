@@ -14,17 +14,17 @@ test.describe('Index filters', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Browse by topic.')
     await expect(opening.locator('[data-topic-total]')).toHaveText(`${totalTopics} topics`)
     await expect(opening.getByRole('link', { name: 'Back to blog' })).toHaveAttribute('href', '/blog/')
-    await expect(opening.getByRole('link', { name: 'Prefer a connected reading path?' }))
-      .toHaveAttribute('href', '/blog/series/')
+    await expect(opening.getByRole('link', { name: 'Prefer a connected reading path?' })).toHaveAttribute(
+      'href',
+      '/blog/series/'
+    )
 
     await page.getByRole('searchbox', { name: 'Find a topic' }).fill('accessibility')
     await expect(opening.locator('[data-topic-total]')).toHaveText(`${totalTopics} topics`)
 
     await expect(page.locator('#tag-filter-status')).toHaveText('1 topic found.')
     await expect(page.locator('#tags-list > [data-label]:visible')).toHaveCount(1)
-    await expect(page.locator('#tags-list > [data-label]:visible')).toHaveAttribute(
-      'data-label', 'accessibility'
-    )
+    await expect(page.locator('#tags-list > [data-label]:visible')).toHaveAttribute('data-label', 'accessibility')
 
     const search = page.getByRole('searchbox', { name: 'Find a topic' })
     await search.fill('not-a-real-topic')
@@ -63,7 +63,9 @@ test.describe('Index filters', () => {
     }
     await search.fill('')
     await page.getByRole('button', { name: 'A → Z' }).press('Enter')
-    const names = await entries.locator('[data-topic-name]').evaluateAll(elements => elements.map(element => element.textContent))
+    const names = await entries
+      .locator('[data-topic-name]')
+      .evaluateAll(elements => elements.map(element => element.textContent))
 
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
     await page.getByRole('button', { name: 'By count' }).press('Enter')
@@ -118,7 +120,7 @@ test.describe('Index filters', () => {
 
     await expect(page.locator('#technology-filter-status')).toHaveText('1 technology found.')
     await expect(page.locator('[data-technology-item]:visible')).toHaveCount(1)
-    await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName('TypeScript Core 20 entries')
+    await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName('TypeScript Core 21 entries')
     await expect(page.locator('[data-technology-groups]')).toBeHidden()
 
     await search.fill('not-a-real-technology')
@@ -126,7 +128,9 @@ test.describe('Index filters', () => {
     await expect(page.locator('#technology-filter-status')).toHaveText('0 technologies found.')
     await expect(page.locator('[data-technologies-empty]')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'No technologies match that search.' })).toBeVisible()
-    await expect(page.locator('[data-technologies-empty] p')).toHaveText('Try a broader term or clear the search field.')
+    await expect(page.locator('[data-technologies-empty] p')).toHaveText(
+      'Try a broader term or clear the search field.'
+    )
     await expect(search).toBeFocused()
     await expect(page.locator('[data-technology-group]:visible')).toHaveCount(0)
     await expect(page.locator('[data-technology-item]:visible')).toHaveCount(0)
@@ -135,10 +139,14 @@ test.describe('Index filters', () => {
     await expect(page.locator('[data-technology-group]:visible')).toHaveCount(3)
     const items = page.locator('[data-technology-item]:visible')
 
-    await expect(page.locator('#technology-filter-status')).toHaveText(`Showing all ${await items.count()} technologies.`)
+    await expect(page.locator('#technology-filter-status')).toHaveText(
+      `Showing all ${await items.count()} technologies.`
+    )
   })
 
-  test('finds the topic for prefixed, padded, and plain accessibility queries, then restores all on clear', async ({ page }) => {
+  test('finds the topic for prefixed, padded, and plain accessibility queries, then restores all on clear', async ({
+    page
+  }) => {
     await page.goto('/blog/tags/')
 
     const search = page.getByRole('searchbox', { name: 'Find a topic' })
@@ -196,7 +204,8 @@ test.describe('Index filters', () => {
     const imageURL = z.string().parse(getRouteManifestImage(manifest, '/technologies/ci-cd/')?.url)
 
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-      'content', new URL(imageURL, 'https://santi020k.com').href
+      'content',
+      new URL(imageURL, 'https://santi020k.com').href
     )
     const imageResponse = await page.request.get(imageURL)
 

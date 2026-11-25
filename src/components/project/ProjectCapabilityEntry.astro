@@ -14,18 +14,20 @@ const { number, title } = Astro.props
 </li>
 
 <style>
+  /* v6: an ink rule, the (nn) index in the brand, the title at reading-display size. */
   [data-project-capability] {
-    --capability-accent: var(--brand);
     min-width: 0;
     margin: 0;
-    border-top: 1px solid hsl(var(--line));
-    padding-top: 1.5rem;
+    border-top: 1px solid hsl(var(--ink));
+    padding-top: 1.125rem;
     overflow-wrap: anywhere;
   }
-  :global([data-theme='santi020k-dark']) [data-project-capability] { --capability-accent: var(--accent); }
-  [data-capability-number] { display: block; margin-bottom: 0.75rem; color: hsl(var(--capability-accent)); font-size: 0.75rem; line-height: 1.5; font-weight: 500; }
-  [data-project-capability] h4 { margin: 0 0 0.75rem; color: hsl(var(--ink)); font: 500 1.25rem/1.4 var(--font-sans); letter-spacing: -0.02em; }
-  [data-capability-copy] :global(p) { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.733; }
-  [data-capability-copy] :global(code) { border-radius: 0.25rem; background: hsl(var(--brand-soft)); padding: 0.125rem 0.25rem; color: hsl(var(--capability-accent)); font-size: 0.9em; overflow-wrap: anywhere; }
-  :global([data-theme='santi020k-dark']) [data-capability-copy] :global(code) { color: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink))); }
+  [data-capability-number] { display: block; margin-bottom: 1.25rem; color: hsl(var(--brand)); font-size: 0.8125rem; line-height: 1.5; font-weight: 500; font-variant-numeric: tabular-nums; }
+  [data-capability-number]::before { content: "(" / ""; }
+  [data-capability-number]::after { content: ")" / ""; }
+  [data-project-capability] h4 { margin: 0 0 0.625rem; color: hsl(var(--ink)); font: 600 1.3125rem/1.2 var(--font-sans); letter-spacing: -0.035em; text-wrap: balance; }
+  [data-capability-copy] :global(p) { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.65; }
+  [data-capability-copy] :global(code) { border-radius: 999px; background: hsl(var(--surface)); padding: 0.0625rem 0.4375rem; color: hsl(var(--ink)); font-size: 0.85em; overflow-wrap: anywhere; }
+  :global(:root[data-theme='santi020k-dark']) [data-project-capability] { border-top-color: hsl(var(--line)); }
+  :global(:root[data-theme='santi020k-dark']) [data-capability-copy] :global(code) { background: hsl(var(--surface-strong)); }
 </style>
