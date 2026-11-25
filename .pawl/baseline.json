@@ -44,9 +44,6 @@
       "pawl/format": 1,
       "turbo/no-undeclared-env-vars": 1
     },
-    "apps/motion/README.md": {
-      "pawl/format": 1
-    },
     "apps/motion/scripts/prepare-assets.mjs": {
       "pawl/format": 1
     },
@@ -55,9 +52,6 @@
       "pawl/format": 1
     },
     "apps/motion/src/components/ProductFilm.astro": {
-      "pawl/format": 1
-    },
-    "apps/motion/src/composition.ts": {
       "pawl/format": 1
     },
     "apps/motion/src/pages/[format].astro": {
@@ -71,7 +65,6 @@
       "pawl/format": 1
     },
     "apps/motion/src/scripts/timeline.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-void": 2,
       "pawl/format": 1
     },
@@ -317,14 +310,9 @@
       "pawl/organize-imports": 1
     },
     "apps/v1/src/plugins/remark-admonitions.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
       "pawl/format": 1
     },
-    "apps/v1/src/plugins/remark-reading-time.ts": {
-      "@typescript-eslint/consistent-type-imports": 2
-    },
     "apps/v1/src/site.config.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v1/src/styles/global.css": {
@@ -335,11 +323,9 @@
       "pawl/format": 1
     },
     "apps/v1/src/utils/date.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v1/src/utils/generate-toc.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v1/src/utils/truncate-title.ts": {
@@ -549,29 +535,22 @@
       "pawl/format": 1
     },
     "apps/v2/src/data/medium-cache.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/data/medium.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/data/profile.ts": {
       "pawl/format": 1
     },
     "apps/v2/src/data/project.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/data/series.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/data/social-pages.ts": {
       "pawl/format": 1
-    },
-    "apps/v2/src/data/types.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
     },
     "apps/v2/src/layouts/Base.astro": {
       "unicorn/no-negated-condition": 6
@@ -608,11 +587,9 @@
       "pawl/organize-imports": 1
     },
     "apps/v2/src/pages/feed.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/pages/feed.xml.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/pages/index.astro": {
@@ -627,7 +604,6 @@
       "pawl/organize-imports": 1
     },
     "apps/v2/src/pages/search-index.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -649,14 +625,9 @@
       "pawl/organize-imports": 1
     },
     "apps/v2/src/plugins/remark-admonitions.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
       "pawl/format": 1
     },
-    "apps/v2/src/plugins/remark-reading-time.ts": {
-      "@typescript-eslint/consistent-type-imports": 2
-    },
     "apps/v2/src/site.config.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/styles/global.css": {
@@ -695,14 +666,12 @@
       "pawl/format": 1
     },
     "apps/v2/src/utils/date.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/utils/dom-element.ts": {
       "pawl/format": 1
     },
     "apps/v2/src/utils/generate-toc.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v2/src/utils/series.ts": {
@@ -1115,30 +1084,23 @@
       "pawl/format": 1
     },
     "apps/v3/src/data/medium-cache.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v3/src/data/medium.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v3/src/data/profile.ts": {
       "pawl/format": 1
     },
     "apps/v3/src/data/project.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v3/src/data/series.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v3/src/data/social-pages.ts": {
       "pawl/format": 1,
       "pawl/organize-imports": 1
-    },
-    "apps/v3/src/data/types.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
     },
     "apps/v3/src/env.d.ts": {
       "@typescript-eslint/no-namespace": 1
@@ -1187,11 +1149,7 @@
       "pawl/organize-imports": 1
     },
     "apps/v3/src/pages/feed.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
-    },
-    "apps/v3/src/pages/feed.xml.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
     },
     "apps/v3/src/pages/index.astro": {
       "pawl/format": 1,
@@ -1220,7 +1178,6 @@
       "pawl/organize-imports": 1
     },
     "apps/v3/src/pages/search-index.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -1245,18 +1202,12 @@
       "pawl/organize-imports": 1
     },
     "apps/v3/src/plugins/rehype-lumen-code.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
       "pawl/format": 1
     },
     "apps/v3/src/plugins/remark-admonitions.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
       "pawl/format": 1
     },
-    "apps/v3/src/plugins/remark-reading-time.ts": {
-      "@typescript-eslint/consistent-type-imports": 2
-    },
     "apps/v3/src/site.config.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v3/src/styles/global.css": {
@@ -1285,14 +1236,12 @@
       "pawl/format": 1
     },
     "apps/v3/src/utils/date.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v3/src/utils/dom-element.ts": {
       "pawl/format": 1
     },
     "apps/v3/src/utils/generate-toc.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v3/src/utils/git.ts": {
@@ -1759,11 +1708,9 @@
       "pawl/format": 1
     },
     "apps/v4/src/data/medium-cache.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v4/src/data/medium.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v4/src/data/og-manifest.ts": {
@@ -1773,11 +1720,9 @@
       "pawl/format": 1
     },
     "apps/v4/src/data/project.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v4/src/data/series.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v4/src/data/social-pages.ts": {
@@ -1786,9 +1731,6 @@
     },
     "apps/v4/src/data/travel.ts": {
       "pawl/format": 1
-    },
-    "apps/v4/src/data/types.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
     },
     "apps/v4/src/env.d.ts": {
       "@typescript-eslint/no-namespace": 1
@@ -1837,11 +1779,7 @@
       "pawl/organize-imports": 1
     },
     "apps/v4/src/pages/feed.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
-    },
-    "apps/v4/src/pages/feed.xml.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
     },
     "apps/v4/src/pages/index.astro": {
       "pawl/format": 1,
@@ -1870,7 +1808,6 @@
       "pawl/organize-imports": 1
     },
     "apps/v4/src/pages/search-index.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -1899,18 +1836,12 @@
       "pawl/organize-imports": 1
     },
     "apps/v4/src/plugins/rehype-lumen-code.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
       "pawl/format": 1
     },
     "apps/v4/src/plugins/remark-admonitions.ts": {
-      "@typescript-eslint/consistent-type-imports": 4,
       "pawl/format": 1
     },
-    "apps/v4/src/plugins/remark-reading-time.ts": {
-      "@typescript-eslint/consistent-type-imports": 2
-    },
     "apps/v4/src/site.config.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v4/src/styles/global.css": {
@@ -1968,14 +1899,12 @@
       "pawl/format": 1
     },
     "apps/v4/src/utils/date.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v4/src/utils/dom-element.ts": {
       "pawl/format": 1
     },
     "apps/v4/src/utils/generate-toc.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "apps/v4/src/utils/git.ts": {
@@ -2012,7 +1941,6 @@
       "pawl/format": 1
     },
     "apps/v4/src/utils/webmentions-fetch.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -2028,341 +1956,18 @@
     "apps/v5/src/assets/photos/portraits/README.md": {
       "pawl/format": 1
     },
-    "apps/v5/src/components/article/ArticleCodeRecovery.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/article/ArticleLinkAction.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/ArticlePrintAction.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/article/ArticlePublicationImprint.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/ArticleSectionReferences.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/PostHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/PostsGallery.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/article/reading-chapter-opener.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/article/reading-contents.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/article/ReadingChapterOpener.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/ReadingContents.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/RelatedPosts.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/SeriesCard.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/SeriesFocusCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/SeriesNavigator.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/ShareButtons.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/article/StartHereCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/atoms/ArrowExchange.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/atoms/ArrowSprite.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/atoms/BackToTop.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/atoms/Button.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/atoms/ButtonLink.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/atoms/FormattedDate.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/atoms/HoverableCover.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/atoms/SculptedTag.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/atoms/ThemeToggle.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/layout/SiteFooter.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/layout/SiteHeader.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/gallery-viewer.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/molecules/GalleryViewer.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/LanguageSwitcher.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/molecules/NewsletterSignup.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/OrganizationLogoRail.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/PageHero.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/molecules/Pagination.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/PrincipleCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/ResumeEvidenceNote.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/SectionHeader.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/StatCard.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/TagFilter.astro": {
-      "pawl/organize-imports": 1,
-      "unicorn/no-useless-undefined": 1
-    },
-    "apps/v5/src/components/molecules/TalkCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/TestimonialSpotlight.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/molecules/WhatsAppIntake.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/organisms/CareerTimeline.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/about/AboutHero.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/blog/BlogHero.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/contact/ContactHero.astro": {
-      "pawl/organize-imports": 1
-    },
     "apps/v5/src/components/pages/home/home-product-film.ts": {
-      "no-void": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/pages/home/HomeCommunity.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/home/HomeFeaturedWork.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/home/HomeHero.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/home/HomeLife.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/home/HomeLogoStrip.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/home/HomeProductCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/home/HomeSectionHeading.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/home/HomeStats.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/pages/home/HomeSupportingProject.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/home/HomeWriting.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/speaking/SpeakingHero.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/speaking/SpeakingTimeline.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/pages/travel/TravelMap.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/project/PortfolioCollectionHeading.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/PortfolioProjectSpotlight.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectComparison.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectConsumerTrail.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectContextExhibit.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectContextLead.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectEvidenceBrief.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectFooterNav.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectHeroDestinations.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectHeroStack.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectOutcomesCard.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectPreviews.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectPreviewViewer.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/project/ProjectReleaseNote.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectReplacementNotice.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectsGallery.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectSidebar.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectStoryPair.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectSynthesis.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/project/ProjectTechnicalHighlights.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ProjectTimeline.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/project/RelatedProjectCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/project/ShippedSystemCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/search/dom.ts": {
-      "pawl/format": 1
+      "no-void": 1
     },
     "apps/v5/src/components/search/index-loader.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
       "require-await": 1
     },
-    "apps/v5/src/components/search/results-view.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/search/SearchDialog.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/components/search/SearchRecoveryState.astro": {
-      "pawl/format": 1
-    },
     "apps/v5/src/components/search/site-search.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-shadow": 1,
-      "no-void": 6,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/search/SiteSearch.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/shared/BaseHead.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/technology/TechnologyEvidenceLedger.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/technology/TechnologyPillGrid.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/components/technology/TechnologyStackConnections.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/content-translations.ts": {
-      "pawl/format": 1
+      "no-void": 6
     },
     "apps/v5/src/content.config.ts": {
-      "no-shadow": 2,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "no-shadow": 2
     },
     "apps/v5/src/content/country/argentina.md": {
       "pawl/format": 1
@@ -2835,541 +2440,80 @@
     "apps/v5/src/content/talk/surviving-technical-interviews-in-react.md": {
       "pawl/format": 1
     },
-    "apps/v5/src/data/og-manifest.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/data/profile.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/data/project-purposes.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/data/project.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/data/resume.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/data/series.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
-      "unicorn/no-useless-undefined": 1
-    },
-    "apps/v5/src/data/social-pages.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/data/travel.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/data/work-with-me.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
     "apps/v5/src/env.d.ts": {
       "@typescript-eslint/no-namespace": 1
     },
-    "apps/v5/src/i18n/article-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/catalogs/article.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/catalogs/collection.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/catalogs/page.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/catalogs/shared.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/catalogs/topic-notes.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/collection-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/country-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
     "apps/v5/src/i18n/index.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1,
       "unicorn/prefer-string-slice": 1
     },
-    "apps/v5/src/i18n/intake.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/i18n/locale.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/messages.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/page-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/i18n/profile.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/i18n/project-story.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/i18n/topic-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/i18n/travel.ts": {
-      "@typescript-eslint/consistent-type-imports": 2
-    },
-    "apps/v5/src/i18n/work-with-me.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/layouts/Base.astro": {
-      "unicorn/no-negated-condition": 11
-    },
-    "apps/v5/src/layouts/Post.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/layouts/Projects.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/loaders/projects.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/loaders/resume.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/loaders/speaking.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/pages/404.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/about.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/accessibility.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/blog/[...page].astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
     "apps/v5/src/pages/blog/[slug].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/blog/series/index.astro": {
-      "pawl/organize-imports": 1
+      "no-shadow": 1
     },
     "apps/v5/src/pages/blog/tags/[tag]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/blog/tags/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/developer-experience.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/es/feed.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/pages/es/feed.xml.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/pages/es/search-index.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/pages/feed.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/pages/feed.xml.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/pages/history.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/index.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/pages/now.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/offline.astro": {
-      "pawl/organize-imports": 1
+      "no-shadow": 1
     },
     "apps/v5/src/pages/portfolio/[...slug].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/portfolio/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/privacy.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/projects/index.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/pages/resume.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/pages/search-index.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/speaking.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "no-shadow": 1
     },
     "apps/v5/src/pages/technologies/[technology]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/technologies/index.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/pages/terms.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/travel.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "no-shadow": 1
     },
     "apps/v5/src/pages/travel/[slug].astro": {
-      "no-shadow": 2,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/uses.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/work-with-me/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/work-with-me/sent.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/pages/work/index.astro": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/code-highlighting.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/plugins/external-link-rel.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/lumen-scroll-cue.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-article-checklists.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-article-figures.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-article-headings.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-article-opening.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-article-quotes.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-article-references.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-code-token-classes.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-lumen-code.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-print-references.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-project-ledger.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/rehype-readable-tables.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/plugins/remark-admonitions.ts": {
-      "@typescript-eslint/consistent-type-imports": 4,
-      "pawl/format": 1
-    },
-    "apps/v5/src/site.config.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
+      "no-shadow": 2
     },
     "apps/v5/src/styles/article-print.css": {
-      "biome:complexity/noImportantStyles": 3,
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/components/package-manager-code-tabs.css": {
-      "pawl/format": 1
+      "biome:complexity/noImportantStyles": 3
     },
     "apps/v5/src/styles/pages/about.css": {
-      "biome:style/noDescendingSpecificity": 6,
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 6
     },
     "apps/v5/src/styles/pages/history.css": {
-      "biome:style/noDescendingSpecificity": 1,
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 1
     },
     "apps/v5/src/styles/pages/home.css": {
-      "biome:style/noDescendingSpecificity": 3,
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/pages/projects.css": {
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 3
     },
     "apps/v5/src/styles/pages/resume.css": {
-      "biome:style/noDescendingSpecificity": 11,
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/pages/series.css": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/pages/technologies.css": {
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 11
     },
     "apps/v5/src/styles/pages/travel-country.css": {
-      "biome:style/noDescendingSpecificity": 1,
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 1
     },
     "apps/v5/src/styles/pages/work.css": {
-      "biome:style/noDescendingSpecificity": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/partials/about.css": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/partials/animations.css": {
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 1
     },
     "apps/v5/src/styles/partials/base.css": {
-      "biome:complexity/noImportantStyles": 1,
-      "pawl/format": 1
+      "biome:complexity/noImportantStyles": 1
     },
     "apps/v5/src/styles/partials/footer.css": {
-      "biome:style/noDescendingSpecificity": 4,
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/partials/history.css": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/partials/home-hero.css": {
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 4
     },
     "apps/v5/src/styles/partials/nav.css": {
-      "biome:style/noDescendingSpecificity": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/partials/projects.css": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/partials/remaining-pages.css": {
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 1
     },
     "apps/v5/src/styles/partials/utilities.css": {
-      "biome:style/noDescendingSpecificity": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/partials/view-transitions.css": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/styles/partials/work.css": {
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 1
     },
     "apps/v5/src/styles/posts-gallery.css": {
-      "biome:style/noDescendingSpecificity": 2,
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 2
     },
     "apps/v5/src/styles/prose.css": {
-      "biome:style/noDescendingSpecificity": 9,
-      "pawl/format": 1
-    },
-    "apps/v5/src/types/content.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/types/index.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/types/site.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/arrow-sprite.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/article-code.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/organize-imports": 1
-    },
-    "apps/v5/src/utils/article-control-language.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/article-page-imprint.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/article-publication.ts": {
-      "@typescript-eslint/consistent-type-imports": 2
+      "biome:style/noDescendingSpecificity": 9
     },
     "apps/v5/src/utils/content-translations.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "no-shadow": 1,
-      "pawl/format": 1,
       "require-await": 1
     },
-    "apps/v5/src/utils/content.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/date.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
-    },
     "apps/v5/src/utils/feed-content.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "@typescript-eslint/no-misused-promises": 1,
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/feed-html.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
+      "@typescript-eslint/no-misused-promises": 1
     },
     "apps/v5/src/utils/full-text-search.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "@typescript-eslint/no-misused-promises": 1,
-      "pawl/format": 1,
       "prefer-template": 1,
-      "require-await": 1,
-      "unicorn/no-useless-undefined": 1
-    },
-    "apps/v5/src/utils/git.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/links.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/pagination.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/portfolio-metric.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/project-brand.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/project-destinations.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "unicorn/no-useless-undefined": 1
-    },
-    "apps/v5/src/utils/project-meta.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/project-reading-brief.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/reading-chapters.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "apps/v5/src/utils/reading-time.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/responsive-image.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1
+      "require-await": 1
     },
     "apps/v5/src/utils/search.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
-      "pawl/format": 1,
       "unicorn/prefer-includes": 2
-    },
-    "apps/v5/src/utils/seo.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/series.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/social-image.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/start-here.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/tags.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/technologies.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/src/utils/translated-headings.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
-      "pawl/format": 1
-    },
-    "apps/v5/tests/accessibility-guide/dialog.spec.ts": {
-      "pawl/format": 1
-    },
-    "apps/v5/tests/accessibility-guide/skip-link.spec.ts": {
-      "pawl/format": 1
     },
     "astro.config.ts": {
       "pawl/format": 1
@@ -3818,7 +2962,6 @@
       "unicorn/no-useless-undefined": 1
     },
     "src/components/pages/blog/technology-writing.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/components/pages/blog/TechnologyProjectRows.astro": {
@@ -3974,13 +3117,11 @@
       "pawl/format": 1
     },
     "src/components/search/index-loader.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1,
       "require-await": 1
     },
     "src/components/search/results-view.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -3991,7 +3132,6 @@
       "pawl/format": 1
     },
     "src/components/search/site-search.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-shadow": 1,
       "no-void": 6,
       "pawl/format": 1,
@@ -4495,13 +3635,11 @@
       "pawl/format": 1
     },
     "src/data/__tests__/project.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1,
       "prefer-template": 1
     },
     "src/data/__tests__/series.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/data/__tests__/social-pages.test.ts": {
@@ -4514,14 +3652,12 @@
       "pawl/format": 1
     },
     "src/data/profile.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/data/project-purposes.ts": {
       "pawl/format": 1
     },
     "src/data/project.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -4529,7 +3665,6 @@
       "pawl/format": 1
     },
     "src/data/series.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1,
       "pawl/organize-imports": 1,
       "unicorn/no-useless-undefined": 1
@@ -4542,18 +3677,15 @@
       "pawl/format": 1
     },
     "src/data/work-with-me.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/env.d.ts": {
       "@typescript-eslint/no-namespace": 1
     },
     "src/i18n/__tests__/collection-copy.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/__tests__/messages.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1,
       "pawl/organize-imports": 1,
       "vitest/no-duplicate-hooks": 2
@@ -4579,70 +3711,43 @@
       "pawl/organize-imports": 1
     },
     "src/i18n/article-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/catalogs/article.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/catalogs/collection.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/catalogs/page.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/catalogs/shared.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/catalogs/topic-notes.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/collection-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/country-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/i18n/index.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "unicorn/prefer-string-slice": 1
-    },
-    "src/i18n/intake.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
     },
     "src/i18n/locale.ts": {
       "pawl/format": 1
     },
     "src/i18n/messages.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
-    },
-    "src/i18n/page-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "src/i18n/profile.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
     },
     "src/i18n/project-story.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
-    "src/i18n/topic-copy.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "src/i18n/travel.ts": {
-      "@typescript-eslint/consistent-type-imports": 2
-    },
     "src/i18n/work-with-me.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/organize-imports": 1
     },
     "src/layouts/Base.astro": {
@@ -4660,16 +3765,11 @@
     "src/loaders/__tests__/loaders.test.ts": {
       "pawl/format": 1
     },
-    "src/loaders/projects.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
     "src/loaders/resume.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
     "src/loaders/speaking.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/pages/.well-known/security.txt.ts": {
@@ -4711,33 +3811,17 @@
     "src/pages/developer-experience.astro": {
       "pawl/format": 1
     },
-    "src/pages/es/feed.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "src/pages/es/feed.xml.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
-    "src/pages/es/search-index.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
     "src/pages/feed.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/pages/feed.xml.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
-    },
-    "src/pages/history.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
     },
     "src/pages/index.astro": {
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
     "src/pages/llms.txt.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -4769,7 +3853,6 @@
       "pawl/format": 1
     },
     "src/pages/search-index.json.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -4809,120 +3892,91 @@
       "pawl/format": 1
     },
     "src/plugins/__tests__/article-checklists.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/article-figures.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/article-headings.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/article-opening.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/article-quotes.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/article-references.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/code-token-classes.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/external-link-rel.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/lumen-code.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/plugins.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/__tests__/print-references.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/project-ledger.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/__tests__/readable-tables.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/code-highlighting.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
     "src/plugins/external-link-rel.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/lumen-scroll-cue.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/plugins/rehype-article-checklists.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-article-figures.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-article-headings.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-article-opening.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-article-quotes.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-article-references.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-code-token-classes.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-lumen-code.ts": {
-      "@typescript-eslint/consistent-type-imports": 3,
       "pawl/format": 1
     },
     "src/plugins/rehype-print-references.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-project-ledger.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/rehype-readable-tables.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/plugins/remark-admonitions.ts": {
-      "@typescript-eslint/consistent-type-imports": 4,
       "pawl/format": 1
     },
     "src/site.config.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/styles/article-print.css": {
@@ -4965,9 +4019,6 @@
     "src/styles/pages/contact.css": {
       "biome:style/noDescendingSpecificity": 7,
       "biome:suspicious/noDuplicateProperties": 3,
-      "pawl/format": 1
-    },
-    "src/styles/pages/history.css": {
       "pawl/format": 1
     },
     "src/styles/pages/home.css": {
@@ -5081,15 +4132,11 @@
       "biome:style/noDescendingSpecificity": 9,
       "pawl/format": 1
     },
-    "src/types/content.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
-    },
     "src/types/index.ts": {
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
     "src/types/site.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/utils/__tests__/article-control-language.test.ts": {
@@ -5112,18 +4159,15 @@
       "pawl/format": 1
     },
     "src/utils/__tests__/content-translations.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/utils/__tests__/content.test.ts": {
       "pawl/format": 1
     },
     "src/utils/__tests__/date.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/utils/__tests__/feed-content.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 4,
       "no-shadow": 1,
       "pawl/format": 1
     },
@@ -5131,7 +4175,6 @@
       "pawl/format": 1
     },
     "src/utils/__tests__/full-text-search.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-empty": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
@@ -5180,7 +4223,6 @@
       "pawl/format": 1
     },
     "src/utils/__tests__/reading-chapters.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -5197,7 +4239,6 @@
       "pawl/format": 1
     },
     "src/utils/__tests__/search.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -5220,7 +4261,6 @@
       "unicorn/no-useless-undefined": 7
     },
     "src/utils/__tests__/social-image.test.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/utils/__tests__/tags.test.ts": {
@@ -5246,24 +4286,18 @@
       "pawl/format": 1
     },
     "src/utils/article-code.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/organize-imports": 1
     },
     "src/utils/article-control-language.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/utils/article-page-imprint.ts": {
       "pawl/format": 1
     },
-    "src/utils/article-publication.ts": {
-      "@typescript-eslint/consistent-type-imports": 2
-    },
     "src/utils/built-page.ts": {
       "pawl/format": 1
     },
     "src/utils/content-translations.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "no-shadow": 1,
       "pawl/format": 1,
       "require-await": 1
@@ -5272,20 +4306,16 @@
       "pawl/format": 1
     },
     "src/utils/date.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/utils/feed-content.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "@typescript-eslint/no-misused-promises": 1,
       "pawl/format": 1
     },
     "src/utils/feed-html.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/utils/full-text-search.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "@typescript-eslint/no-misused-promises": 1,
       "pawl/format": 1,
       "prefer-template": 1,
@@ -5302,7 +4332,6 @@
       "pawl/format": 1
     },
     "src/utils/logo-optics.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/utils/pagination.ts": {
@@ -5315,31 +4344,24 @@
       "pawl/format": 1
     },
     "src/utils/project-destinations.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "unicorn/no-useless-undefined": 1
     },
     "src/utils/project-meta.ts": {
       "pawl/format": 1
     },
     "src/utils/project-reading-brief.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
-    },
-    "src/utils/reading-chapters.ts": {
-      "@typescript-eslint/consistent-type-imports": 1
     },
     "src/utils/reading-time.ts": {
       "pawl/format": 1
     },
     "src/utils/responsive-image.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "src/utils/route-motion.ts": {
       "pawl/format": 1
     },
     "src/utils/search.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1,
       "unicorn/prefer-includes": 2
     },
@@ -5359,11 +4381,9 @@
       "pawl/format": 1
     },
     "src/utils/translated-headings.ts": {
-      "@typescript-eslint/consistent-type-imports": 2,
       "pawl/format": 1
     },
     "src/utils/webmentions-fetch.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-await-in-loop": 1,
       "no-void": 1,
       "pawl/format": 1,
@@ -5419,16 +4439,13 @@
       "pawl/format": 1
     },
     "tests/archive/archive-keyboard.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/archive/archive-top-banner.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/archive/archive-utility-controls.spec.ts": {
-      "no-await-in-loop": 6,
-      "pawl/format": 1
+      "no-await-in-loop": 6
     },
     "tests/archive/legacy-article-content.spec.ts": {
       "no-shadow": 2,
@@ -5453,8 +4470,7 @@
     },
     "tests/archive/website-history.spec.ts": {
       "no-await-in-loop": 3,
-      "no-shadow": 2,
-      "pawl/format": 1
+      "no-shadow": 2
     },
     "tests/article/article-chapter-companion.spec.ts": {
       "pawl/format": 1
@@ -5550,7 +4566,6 @@
       "unicorn/prefer-number-properties": 1
     },
     "tests/article/article-reading-imprint.spec.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-await-in-loop": 1,
       "pawl/format": 1
     },
@@ -5832,7 +4847,6 @@
       "pawl/format": 1
     },
     "tests/i18n/i18n-contact.spec.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "pawl/format": 1
     },
     "tests/i18n/i18n-search-recovery.spec.ts": {
@@ -5975,12 +4989,10 @@
       "pawl/format": 1
     },
     "tests/project/project-fragment-spacing.spec.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-await-in-loop": 1,
       "pawl/format": 1
     },
     "tests/project/project-gallery-sizing.spec.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-await-in-loop": 1,
       "pawl/format": 1
     },
@@ -6156,7 +5168,6 @@
       "pawl/format": 1
     },
     "tests/site/lumen-outcome-chapter.spec.ts": {
-      "@typescript-eslint/consistent-type-imports": 1,
       "no-await-in-loop": 4,
       "pawl/format": 1
     },
@@ -6844,11 +5855,11 @@
       "skipped": 0
     },
     "tests/archive/archive-top-banner.spec.ts": {
-      "assertions": 37,
+      "assertions": 34,
       "skipped": 0
     },
     "tests/archive/archive-utility-controls.spec.ts": {
-      "assertions": 63,
+      "assertions": 57,
       "skipped": 0
     },
     "tests/archive/legacy-article-content.spec.ts": {

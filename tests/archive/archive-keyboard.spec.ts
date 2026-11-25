@@ -1,29 +1,40 @@
 import { expect, type Page, test } from '@playwright/test'
 
-const eras = ['v1', 'v2', 'v3', 'v4'] as const
+const eras = ['v1', 'v2', 'v3', 'v4', 'v5'] as const
 
-type Era = typeof eras[number]
+type Era = (typeof eras)[number]
 
 const controls = (page: Page, era: Era) => ({
   toggle: page.locator(era === 'v1' ? '#toggle-nav-menu-mobile' : '[data-mobile-nav-toggle]'),
   panel: page.locator(era === 'v1' ? '#drawer' : '[data-mobile-nav-panel]'),
-  theme: page.locator((era === 'v3' || era === 'v4') ? 'header [data-theme-toggle-btn]' : 'header theme-toggle button')
+  theme: page.locator(
+    era === 'v3' || era === 'v4' || era === 'v5' ? 'header [data-theme-toggle-btn]' : 'header theme-toggle button'
+  )
 })
 
+// V5 kept its santi020k-prefixed theme names; earlier eras use plain light/dark.
+const themeName = (era: Era, theme: 'light' | 'dark') => (era === 'v5' ? `santi020k-${theme}` : theme)
+
 const expectVisibleFocus = async (page: Page) => {
-  expect(await page.evaluate(() => {
-    const element = document.activeElement
+  expect(
+    await page.evaluate(() => {
+      const element = document.activeElement
 
-    if (!(element instanceof HTMLElement) || element === document.body) return false
+      if (!(element instanceof HTMLElement) || element === document.body) return false
 
-    const rect = element.getBoundingClientRect()
-    const style = getComputedStyle(element)
+      const rect = element.getBoundingClientRect()
+      const style = getComputedStyle(element)
 
-    return rect.width > 0 && rect.height > 0 &&
-      rect.top >= 0 && rect.bottom <= innerHeight + 1 &&
-      style.visibility === 'visible' &&
-      !element.closest('[hidden], [inert], [aria-hidden="true"]')
-  })).toBe(true)
+      return (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.top >= 0 &&
+        rect.bottom <= innerHeight + 1 &&
+        style.visibility === 'visible' &&
+        !element.closest('[hidden], [inert], [aria-hidden="true"]')
+      )
+    })
+  ).toBe(true)
 }
 
 for (const era of eras) {
@@ -93,7 +104,10 @@ for (const era of eras) {
     await page.keyboard.press('Shift+Tab')
     await expect(theme).toBeFocused()
     await page.keyboard.press('Space')
-    await expect(page.locator('html')).toHaveAttribute('data-theme', initialTheme === 'dark' ? 'light' : 'dark')
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-theme',
+      initialTheme === themeName(era, 'dark') ? themeName(era, 'light') : themeName(era, 'dark')
+    )
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
   })
 
@@ -149,9 +163,12 @@ for (const era of eras) {
     })
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
     // Cross the old close fallback deadline without waiting for arbitrary network activity.
-    await page.evaluate(() => new Promise<void>(resolve => {
-      window.setTimeout(resolve, 400)
-    }))
+    await page.evaluate(
+      () =>
+        new Promise<void>(resolve => {
+          window.setTimeout(resolve, 400)
+        })
+    )
     await expect(panel).toBeVisible()
     await expect(panel).toHaveAttribute('aria-hidden', 'false')
     await page.keyboard.press('Escape')
@@ -160,7 +177,7 @@ for (const era of eras) {
   })
 }
 
-for (const era of ['v2', 'v3', 'v4'] as const) {
+for (const era of ['v2', 'v3', 'v4', 'v5'] as const) {
   test(`${era} search retains keyboard ownership above mobile navigation`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ reducedMotion: 'reduce' })

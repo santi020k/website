@@ -1,35 +1,33 @@
 # Website history
 
-The current website stays at `/`. `/history/` is an indexable timeline of five
+The current website stays at `/`. `/history/` is an indexable timeline of six
 visual eras, with authentic desktop and mobile captures and usable archives.
 
-The Chapter spread hero leads with the complete current-era capture and a joined
-caption, followed by two smaller archive previews. One fine border and sculpted
-frame contain the capture and its ruled footer. The compact version label and
-the shared branded Today pill align on a baseline and wrap when space is limited.
-Images remain in normal flow with native figure captions and responsive sources.
-Narrow and enlarged-text layouts reflow the previews without cropping or overlapping them.
+The page follows the v6 studio shape (`docs/monochrome-style-guide.md`,
+"Studio pages"). A `MonoStage` opens with the title, the introduction, and an
+Explore the versions pill. Its aside is a `ProfileIndex` of every era, oldest
+first, with each month and year and the current era marked. The stage meta
+counts the chapters from the data, so the number never needs editing.
 
-The Timeline index shortcuts follow the hero in chronological order. Each native
-fragment link pairs its version with a date, chapter description, and directional
-arrow. A shared rule connects the five eras; the current era uses the accent.
-The index reflows into two columns at intermediate widths and compact linked rows
-on phones. Each row keeps the version beside its date and chapter description.
+The timeline sits on the page sheet under a `MonoHeading`, newest first. Each era
+is one ruled row: a drawn rule, the chapter number, the version at title size,
+and its `YearMark`. The detail column holds the status (current or preserved
+chapter), the title and description, the facts (date, release, address), and
+the action. The current era links to the homepage; each archive opens with a
+full document load, because archived sites keep their own script policy. The
+desktop and mobile captures sit in mono frames, with a version chip on the
+desktop capture and the capture size in each caption. Where motion runs, version
+numbers rise letter by letter, rules draw, and captures drift. The chapter
+anchors and archive links work without JavaScript.
 
-Each chapter uses the Stacked sheets introduction: version, date, and chapter
-status share a paper-like card with its title and description. The Split exhibit
-below pairs the complete desktop and mobile captures in one sculpted surface,
-with a version/address header and separate device captions. On phones, the introduction and exhibit share one continuous surface. The
-complete captures sit side by side at more equal widths, and stack when enlarged
-text or a narrow exhibit needs more room. The archive action follows the exhibit. On phones, the current chapter stacks the
-full-width desktop capture above a centered phone capture in a shared mount.
-Its homepage link sits in the chapter footer. The chapter anchors and
-full-document archive links remain usable without JavaScript.
+A note on preservation closes the sheet, followed by the shared contact band.
 
-The Archive colophon closes the timeline with the preservation heading and a
-book seal beside the unchanged explanatory copy. A fine accent rail separates
-the two columns, becoming a top rule when the note stacks on narrow screens.
-The original preservation contract remains visible as native aside content.
+Eras come from `packages/website-history`: `current.json` is the live chapter
+and `versions.json` lists every archive. A new era needs no change to
+`src/pages/history.astro`. It needs its desktop and mobile captures in
+`src/assets/website-history/` (`pnpm run history:screenshots`), Spanish copy for
+its title and description in `src/i18n/catalogs/page.ts`, and an update to the
+release list in the preservation note (`page.v1AndV2AreCuratedDesign`).
 
 ## Preservation contract
 
@@ -41,8 +39,9 @@ The archive labels are curated eras, not retroactive release tags:
 | `apps/v2` | 2026-05-01 | `088440c28dfcafaf50042421f5ecbd4ffcb75021` | Final stable main snapshot before the v3 visual expansion |
 | `apps/v3` | 2026-09-25 | `8dd64f95a18878638bfc08d39196718d3e5f1d46` | Final v3.11.0 snapshot before v4 |
 | `apps/v4` | 2026-10-08 | `2e8171e9e4c8bd7b3229aae9fdf94833a33a86a4` | Published v4.0.0 before the v5 editorial redesign |
+| `apps/v5` | 2026-11-16 | `a068e927f18a2ae2c918d0881cf43f9cdb78c7df` | Published v5.3.0, the last v5 commit on `main` before the v6 monochrome redesign |
 
-V5 is the current chapter. V3, V4, and V5 show their release versions; V1 and V2
+V6 is the current chapter. V3, V4, V5, and V6 show their release versions; V1 and V2
 remain curated era labels. The current metadata date records the design chapter,
 not proof of a production deployment.
 
@@ -59,7 +58,13 @@ Archives contain no analytics, service-worker registration, live comments,
 Webmention requests, or working newsletter submissions. No newsletter RSS snapshot
 was stored for v3, so that page keeps its empty-state behavior instead of showing
 present-day issues. v1's Alpine tabs use native keyboard navigation. All versions
-use distinct theme, search-history, and package-manager storage keys where relevant.
+use distinct theme, search-history, and package-manager storage keys where relevant
+(v5 uses `website-v5-theme`, `website-v5-search-recent`, and `website-v5-package-manager`).
+V5 also drops its sitemap, `robots.txt`, `llms.txt`, `security.txt`, and web manifest,
+freezes its publication clock at the snapshot date, and leaves the WhatsApp intake inert.
+Its locale detection, search index, and Pagefind bundle are scoped to `/v5/`. It keeps
+its own frozen timeline (v1–v4, with v5 as the then-current chapter), whose archive
+links leave with a full document load.
 
 Keyboard maintenance preserves the original appearance of each era. Mobile
 navigation supports Enter and Space activation, Tab and Shift+Tab through the
@@ -107,7 +112,7 @@ and deployment paths. Archive apps live in `apps/`; their shared Astro setup,
 metadata, and output transformations live in `packages/website-history`.
 
 - `pnpm install`: install the entire workspace with Node 24 and pnpm 11.
-- `pnpm run build`: generate current assets, build all five apps with Turborepo,
+- `pnpm run build`: generate current assets, build all six apps with Turborepo,
   then assemble one static `dist/` deployment. Each archive's `apps/vN/turbo.json`
   caches its `dist/`, so a rebuild replays an unchanged era in under a second. The
   cache key covers the app's tracked files, its resolved dependencies,
@@ -120,8 +125,8 @@ metadata, and output transformations live in `packages/website-history`.
   archive URL rewriting, notices, disabled forms, and version switching.
 - `pnpm run lint` and `pnpm run check`: validate current and archive apps.
 
-Staged checks run in small serial batches so importing a complete historical era
-does not exhaust a single ESLint process. All lint and type checks remain enabled.
+`pnpm run lint` runs pawl once from the root, so it covers the current site, every archive and the
+motion workspace in one Biome pass. Type checks still run per app. All lint and type checks remain enabled.
 
 Archive builds use Astro's `/vN/` base for generated assets. The shared build hook
 prefixes historical root-relative navigation, media, CSS URLs, and search indexes.

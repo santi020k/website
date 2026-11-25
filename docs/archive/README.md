@@ -1,8 +1,8 @@
 # Archived records
 
-Release logs and audits kept as history. They describe the commits and dates they name, not the
-current site; use the [release checklist](../release-checklist.md) and the other guides in `docs/`
-for current work.
+Release logs, audits, and retired assets kept as history. They describe the commits and dates
+they name, not the current site; use the [release checklist](../release-checklist.md) and the
+other guides in `docs/` for current work.
 
 | Record | Covers |
 | --- | --- |
@@ -10,3 +10,7 @@ for current work.
 | [v4.1 readiness](v4.1-release-readiness.md) | The unpublished v4.1 preparation that v5.0.0 superseded. |
 | [v4 readiness](v4-release-readiness.md) | The v4.0.0 release review (October 7, 2026) and its completeness audit. |
 | [UX/UI audit, July 26 2026](ux-ui-audit-2026-07-26.md) | UX, UI, copy and responsive review of every page template in that production build. |
+| [v5 sculpted style guide](v5-sculpted-style-guide.md) | The v5 design guide that the v6 Monochrome style guide replaced. |
+| [v5 Lumen compositions](v5-lumen-compositions.md) | v5 page compositions moved out of the Lumen integration guide. |
+| [v4 remaining page designs](v4-remaining-page-designs.md) | The v4 route-by-route design pass and its validation. |
+| [Archived images](images/README.md) | Photos and artwork that no page uses after the v6 redesign, kept for reuse. |

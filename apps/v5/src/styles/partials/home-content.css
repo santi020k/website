@@ -1,0 +1,167 @@
+@utility studio-home {
+  container: home-content / inline-size;
+  --studio-rule: hsl(var(--line) / 0.65);
+  --studio-emphasis: hsl(var(--brand));
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  color: hsl(var(--ink));
+  letter-spacing: -0.02em;
+}
+
+@utility studio-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  padding-top: max(0px, calc(7rem - var(--page-flow-gap)));
+  scroll-margin-top: 8rem;
+}
+
+@utility studio-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+@utility studio-stat-metric {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  color: var(--studio-emphasis);
+}
+
+@utility studio-stat-value {
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+}
+
+@utility studio-stat-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: hsl(var(--ink-soft));
+}
+
+@utility studio-section {
+  padding-top: 7rem;
+  scroll-margin-top: 8rem;
+}
+
+@utility studio-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 4rem;
+  margin-bottom: 2.5rem;
+}
+
+@utility studio-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+@utility studio-title {
+  max-width: 10.5em;
+  margin-top: 1.25rem;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+@utility studio-section-intro {
+  max-width: 23rem;
+  justify-self: end;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+
+@utility studio-text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  color: hsl(var(--ink));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+@utility studio-feature-grid {
+  display: grid;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+@utility studio-feature-grid-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@utility studio-project {
+  overflow: hidden;
+  border: 1px solid var(--studio-rule);
+  border-radius: 1.5rem;
+  background: hsl(var(--surface));
+  box-shadow: none;
+}
+
+/* The rounded card owns the indicator outside its clipped cover. */
+
+@utility studio-project-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+@utility studio-project-list {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+@utility studio-project-list-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@utility studio-writing-follow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--studio-rule);
+  color: hsl(var(--ink-soft));
+  font-size: 0.75rem;
+}
+
+/* Shared introductions follow available reading width, including enlarged text. */
+
+/* Give enlarged text the same open reading space as the full-size layout. */

@@ -4,7 +4,7 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 const readingPreferences = async (page: Page, scale: number) => {
   await page.addInitScript(value => {
     document.addEventListener('DOMContentLoaded', () => {
-      document.documentElement.style.fontSize = `${Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * value / 100}px`
+      document.documentElement.style.fontSize = `${(Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * value) / 100}px`
     })
     document.addEventListener('astro:before-swap', event => {
       event.newDocument.documentElement.style.fontSize = document.documentElement.style.fontSize
@@ -16,9 +16,13 @@ const openArchive = async (page: Page, route: string) => {
   await page.goto(route)
   await page.evaluate(async () => {
     await document.fonts.ready
-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    })))
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
+    )
   })
 }
 
@@ -30,46 +34,64 @@ const activatePointer = async (page: Page, x: number, y: number, isMobile: boole
   }
   await page.mouse.move(x, y)
   await page.mouse.down()
-  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-    resolve()
-  }))))
+  await page.evaluate(
+    () =>
+      new Promise<void>(resolve =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            resolve()
+          })
+        )
+      )
+  )
   await page.mouse.up()
 }
 
 const expectTextFits = async (target: Locator) => {
-  const clipped = await target.evaluateAll(elements => elements.flatMap(element => {
-    const failures: string[] = []
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    let node = walker.nextNode()
+  const clipped = await target.evaluateAll(elements =>
+    elements.flatMap(element => {
+      const failures: string[] = []
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      let node = walker.nextNode()
 
-    while (node) {
-      const parent = node.parentElement
-      const text = node.textContent?.trim()
+      while (node) {
+        const parent = node.parentElement
+        const text = node.textContent?.trim()
 
-      if (text && parent?.checkVisibility() && !parent.closest('script, style, .sr-only, .ui-sr-only, [hidden]')) {
-        const range = document.createRange()
+        if (text && parent?.checkVisibility() && !parent.closest('script, style, .sr-only, .ui-sr-only, [hidden]')) {
+          const range = document.createRange()
 
-        range.selectNodeContents(node)
-        const bounds = element.getBoundingClientRect()
+          range.selectNodeContents(node)
+          const bounds = element.getBoundingClientRect()
 
-        if ([...range.getClientRects()].some(rect => rect.width > 0 && (
-          rect.left < Math.max(0, bounds.left) - 1 || rect.right > Math.min(innerWidth, bounds.right) + 1
-        ))) failures.push(text)
+          if (
+            [...range.getClientRects()].some(
+              rect =>
+                rect.width > 0 &&
+                (rect.left < Math.max(0, bounds.left) - 1 || rect.right > Math.min(innerWidth, bounds.right) + 1)
+            )
+          )
+            failures.push(text)
+        }
+        node = walker.nextNode()
       }
-      node = walker.nextNode()
-    }
-    return failures
-  }))
+      return failures
+    })
+  )
 
   expect(clipped).toEqual([])
 }
 
 const expectClickable = async (target: Locator) => {
-  await expect.poll(() => target.evaluate(element => {
-    const bounds = element.getBoundingClientRect()
+  await expect
+    .poll(() =>
+      target.evaluate(element => {
+        const bounds = element.getBoundingClientRect()
 
-    return element.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2))
-  })).toBe(true)
+        return element.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2))
+      })
+    )
+    .toBe(true)
 }
 
 const activateWithoutScripts = async (page: Page, target: Locator, isMobile: boolean) => {
@@ -90,13 +112,17 @@ const activateWithoutScripts = async (page: Page, target: Locator, isMobile: boo
 
 const expectNoticeAboveNavigation = async (page: Page, notice: Locator) => {
   await expect(notice).toHaveCSS('position', 'static')
-  await expect.poll(() => notice.evaluate(element => {
-    const header = document.querySelector('header')
+  await expect
+    .poll(() =>
+      notice.evaluate(element => {
+        const header = document.querySelector('header')
 
-    if (!header) throw new Error('Missing archive navigation')
+        if (!header) throw new Error('Missing archive navigation')
 
-    return header.getBoundingClientRect().top - element.getBoundingClientRect().bottom
-  })).toBeGreaterThanOrEqual(-1)
+        return header.getBoundingClientRect().top - element.getBoundingClientRect().bottom
+      })
+    )
+    .toBeGreaterThanOrEqual(-1)
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 }
 
@@ -108,7 +134,7 @@ for (const width of [320, 390, 1440]) {
 
         test.beforeEach(async ({ page }) => readingPreferences(page, scale))
 
-        for (const era of ['v1', 'v2', 'v3', 'v4']) {
+        for (const era of ['v1', 'v2', 'v3', 'v4', 'v5']) {
           test(`${era} notice grows with text and leaves its links reachable`, async ({ page }) => {
             await openArchive(page, `/${era}/portfolio/`)
             const notice = page.getByRole('complementary', { name: 'Website archive' })
@@ -117,12 +143,16 @@ for (const width of [320, 390, 1440]) {
             await expect(links).toHaveText(['View current page', 'Current homepage', 'Website history'])
             await expectTextFits(notice)
             await expectTextFits(links)
-            await expect.poll(() => notice.evaluate(element => {
-              const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
-              const font = Number.parseFloat(getComputedStyle(element).fontSize)
+            await expect
+              .poll(() =>
+                notice.evaluate(element => {
+                  const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
+                  const font = Number.parseFloat(getComputedStyle(element).fontSize)
 
-              return font / root
-            })).toBeCloseTo(0.875, 2)
+                  return font / root
+                })
+              )
+              .toBeCloseTo(0.875, 2)
             await expectNoticeAboveNavigation(page, notice)
             const scan = await new AxeBuilder({ page }).include('.website-archive-banner').analyze()
 
@@ -145,7 +175,11 @@ for (const width of [390, 1440]) {
   for (const scale of [100, 200]) {
     for (const theme of ['light', 'dark'] as const) {
       test.describe(`Archive utilities ${width}px / ${scale}% / ${theme}`, () => {
-        test.use({ viewport: { width, height: width === 390 ? 844 : 900 }, colorScheme: theme, reducedMotion: 'reduce' })
+        test.use({
+          viewport: { width, height: width === 390 ? 844 : 900 },
+          colorScheme: theme,
+          reducedMotion: 'reduce'
+        })
 
         test.beforeEach(async ({ page }) => readingPreferences(page, scale))
 
@@ -165,7 +199,11 @@ for (const width of [390, 1440]) {
             await expect(button).not.toHaveAttribute('inert')
             await expectClickable(button)
             await expect(button).toBeInViewport()
-            await expect.poll(() => page.locator('.website-archive-banner').evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0)
+            await expect
+              .poll(() =>
+                page.locator('.website-archive-banner').evaluate(element => element.getBoundingClientRect().bottom)
+              )
+              .toBeLessThanOrEqual(0)
             await button.focus()
             await page.keyboard.press('Enter')
             await expect(page.locator('#main')).toBeFocused()
@@ -216,41 +254,49 @@ for (const width of [390, 1440]) {
 test.describe('Without JavaScript', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 844 } })
   for (const theme of ['light', 'dark'] as const) {
-    for (const era of ['v1', 'v2', 'v3', 'v4']) {
+    for (const era of ['v1', 'v2', 'v3', 'v4', 'v5']) {
       test(`${era} enlarged notice remains usable without JavaScript in ${theme}`, async ({ page, isMobile }) => {
         await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
         await page.goto(`/${era}/`)
         const notice = page.getByRole('complementary', { name: 'Website archive' })
-        const enlargedFontSizes = await notice.evaluate(element => (
-          [document.documentElement, element, ...element.querySelectorAll('*')]
-            .map(node => Number.parseFloat(getComputedStyle(node).fontSize) * 2)
-        ))
+        const enlargedFontSizes = await notice.evaluate(element =>
+          [document.documentElement, element, ...element.querySelectorAll('*')].map(
+            node => Number.parseFloat(getComputedStyle(node).fontSize) * 2
+          )
+        )
 
         await page.evaluate(() => {
           document.documentElement.style.fontSize = `${Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 2}px`
         })
         // Legacy reduced-motion styles still transition inherited font sizes for 1ms.
         // Check the notice itself: unrelated page transitions can continue in WebKit.
-        await expect.poll(() => notice.evaluate(element => (
-          [document.documentElement, element, ...element.querySelectorAll('*')]
-            .map(node => Number.parseFloat(getComputedStyle(node).fontSize))
-        ))).toEqual(enlargedFontSizes)
+        await expect
+          .poll(() =>
+            notice.evaluate(element =>
+              [document.documentElement, element, ...element.querySelectorAll('*')].map(node =>
+                Number.parseFloat(getComputedStyle(node).fontSize)
+              )
+            )
+          )
+          .toEqual(enlargedFontSizes)
         let previousBounds: number[] = []
 
-        await expect.poll(async () => {
-          const bounds = await notice.evaluate(element => (
-            [element, ...element.querySelectorAll('a')].flatMap(node => {
-              const { x, y, width, height } = node.getBoundingClientRect()
+        await expect
+          .poll(async () => {
+            const bounds = await notice.evaluate(element =>
+              [element, ...element.querySelectorAll('a')].flatMap(node => {
+                const { x, y, width, height } = node.getBoundingClientRect()
 
-              return [x, y, width, height]
-            })
-          ))
-          const stable = bounds.length === previousBounds.length &&
-            bounds.every((value, index) => value === previousBounds[index])
+                return [x, y, width, height]
+              })
+            )
+            const stable =
+              bounds.length === previousBounds.length && bounds.every((value, index) => value === previousBounds[index])
 
-          previousBounds = bounds
-          return stable
-        }).toBe(true)
+            previousBounds = bounds
+            return stable
+          })
+          .toBe(true)
 
         await expectNoticeAboveNavigation(page, notice)
         await expectTextFits(notice)
@@ -264,7 +310,8 @@ test.describe('Without JavaScript', () => {
 })
 
 // macOS WebKit uses Option+Tab to include links in keyboard navigation.
-const archiveTabKey = (browserName: string) => browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
+const archiveTabKey = (browserName: string) =>
+  browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
 
 test('archive notice reflows after resize and client navigation', async ({ page, browserName }) => {
   const tab = archiveTabKey(browserName)
@@ -277,7 +324,10 @@ test('archive notice reflows after resize and client navigation', async ({ page,
   await expect(page).toHaveURL('/v2/portfolio/')
   expect(await originalDocument.evaluate(initial => initial === document)).toBe(true)
   await expect(page.locator('html')).toHaveCSS('font-size', '32px')
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 320 }]) {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 320 }
+  ]) {
     await page.setViewportSize(viewport)
     const notice = page.getByRole('complementary', { name: 'Website archive' })
 
@@ -286,7 +336,10 @@ test('archive notice reflows after resize and client navigation', async ({ page,
     })
     await expectNoticeAboveNavigation(page, notice)
     await expectTextFits(notice)
-    await expect(notice.getByRole('link', { name: 'View current page', exact: true })).toHaveAttribute('href', '/portfolio/')
+    await expect(notice.getByRole('link', { name: 'View current page', exact: true })).toHaveAttribute(
+      'href',
+      '/portfolio/'
+    )
     await page.getByRole('link', { name: 'Skip to content', exact: true }).focus()
     for (const link of await notice.getByRole('link').all()) {
       await page.keyboard.press(tab)
@@ -303,14 +356,17 @@ for (const result of ['success', 'denied', 'unavailable'] as const) {
     await page.addInitScript(outcome => {
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
-        value: outcome === 'unavailable' ?
-          undefined :
-          {
-            writeText: (text: string) => {
-              sessionStorage.setItem('test-copy-value', text)
-              return outcome === 'success' ? Promise.resolve() : Promise.reject(new DOMException('Test denial', 'NotAllowedError'))
-            }
-          }
+        value:
+          outcome === 'unavailable'
+            ? undefined
+            : {
+                writeText: (text: string) => {
+                  sessionStorage.setItem('test-copy-value', text)
+                  return outcome === 'success'
+                    ? Promise.resolve()
+                    : Promise.reject(new DOMException('Test denial', 'NotAllowedError'))
+                }
+              }
       })
     }, result)
     await openArchive(page, '/v2/offline/')
@@ -320,7 +376,9 @@ for (const result of ['success', 'denied', 'unavailable'] as const) {
     await page.keyboard.press('Enter')
     const status = page.locator('#contact').getByRole('status')
 
-    await expect(status).toHaveText(result === 'success' ? 'Email address copied.' : 'Could not copy. Select the email address to copy it.')
+    await expect(status).toHaveText(
+      result === 'success' ? 'Email address copied.' : 'Could not copy. Select the email address to copy it.'
+    )
     await expect(button).toBeFocused()
     await expect(button).toHaveAccessibleName('Copy email address')
     await expectTextFits(status)
@@ -353,7 +411,10 @@ test('v2 email copying has one handler after repeated client navigation', async 
     copies += 1
     expect(await page.evaluate(() => Number(sessionStorage.getItem('test-copy-count')))).toBe(copies)
 
-    await page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: destination, exact: true }).click()
+    await page
+      .getByRole('navigation', { name: 'Footer navigation' })
+      .getByRole('link', { name: destination, exact: true })
+      .click()
     await expect(page).toHaveURL(destination === 'About' ? '/v2/about/' : '/v2/')
     expect(await originalDocument.evaluate(initial => initial === document)).toBe(true)
     await expect(page.locator('#contact').getByRole('status')).toBeEmpty()
@@ -363,7 +424,9 @@ test('v2 email copying has one handler after repeated client navigation', async 
 test('normal desktop archive layouts retain their columns and contact rows', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await openArchive(page, '/v3/offline/')
-  const columns = await page.locator('[data-footer-directory]').evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length)
+  const columns = await page
+    .locator('[data-footer-directory]')
+    .evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length)
 
   expect(columns).toBe(3)
   await openArchive(page, '/v2/offline/')
@@ -419,14 +482,19 @@ test('pointer activation near the fixed header keeps the link reachable', async 
   await page.setViewportSize({ width: 390, height: 844 })
   await readingPreferences(page, 200)
   await openArchive(page, '/v3/offline/')
-  const link = page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: 'About', exact: true })
+  const link = page
+    .getByRole('navigation', { name: 'Footer navigation' })
+    .getByRole('link', { name: 'About', exact: true })
 
   await link.scrollIntoViewIfNeeded()
   await link.evaluate(element => {
     const header = document.querySelector('header')
 
     if (!header) throw new Error('Missing archive header')
-    window.scrollTo({ top: scrollY + element.getBoundingClientRect().top - header.getBoundingClientRect().bottom + 16, behavior: 'instant' })
+    window.scrollTo({
+      top: scrollY + element.getBoundingClientRect().top - header.getBoundingClientRect().bottom + 16,
+      behavior: 'instant'
+    })
   })
   await expectClickable(link)
   const box = await link.evaluate(element => {
@@ -438,7 +506,7 @@ test('pointer activation near the fixed header keeps the link reachable', async 
   await expect(page).toHaveURL('/v3/about/')
 })
 
-for (const era of ['v1', 'v2', 'v3', 'v4']) {
+for (const era of ['v1', 'v2', 'v3', 'v4', 'v5']) {
   test(`${era} focusing the fixed skip link does not scroll the document`, async ({ page }) => {
     await openArchive(page, `/${era}/`)
     const skipLink = page.locator('a[href="#main"]').first()
@@ -448,9 +516,16 @@ for (const era of ['v1', 'v2', 'v3', 'v4']) {
     await expect(skipLink).not.toBeFocused()
     // Let the archive notice's queued focus adjustment finish before moving
     // away from its focused link and recording the skip-link scroll baseline.
-    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    }))))
+    await page.evaluate(
+      () =>
+        new Promise<void>(resolve =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              resolve()
+            })
+          )
+        )
+    )
     await page.evaluate(() => {
       window.scrollTo({ top: 1000, behavior: 'instant' })
     })
@@ -459,9 +534,16 @@ for (const era of ['v1', 'v2', 'v3', 'v4']) {
     await skipLink.focus()
     await expect(skipLink).toBeFocused()
     await expect(skipLink).toHaveCSS('position', 'fixed')
-    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    }))))
+    await page.evaluate(
+      () =>
+        new Promise<void>(resolve =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              resolve()
+            })
+          )
+        )
+    )
     expect(await page.evaluate(() => scrollY)).toBeCloseTo(before, 0)
   })
 }

@@ -1,0 +1,280 @@
+---
+
+import MetadataHead from '@santi020k/og/astro/head'
+import type { MetadataTag } from '@santi020k/og/metadata'
+import {
+  breadcrumbSchema,
+  organizationSchema,
+  personSchema,
+  serializeJsonLd,
+  webSiteSchema
+} from '@santi020k/og/schema'
+import { defineSite } from '@santi020k/og/site'
+import logoSquareUrl from '@santi020k/theme/assets/logos/logo-square.webp?url'
+import montserratLatinUrl from '@/assets/fonts/montserrat-variable-font-wght.latin.woff2?url'
+import { ogManifest } from '@/data/og-manifest'
+import { getFeedPath, getLocale, hasTranslation, localeLanguage, localeOg, localizePath, stripLocale } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import { AUTHOR_JOB_TITLE, createSchemaEntityId, sameAsProfiles, siteConfig } from '@/site.config'
+import type { SiteMeta } from '@/types/site'
+import { createSeoDescription, createSeoTitle, serializeStructuredData } from '@/utils/seo'
+import { getSocialImageURL } from '@/utils/social-image'
+
+type Props = SiteMeta
+
+const {
+  articleDate,
+  articleUpdated,
+  breadcrumbs,
+  canonicalUrl,
+  contentLocale,
+  description = siteConfig.description,
+  noindex: pageNoindex = false,
+  ogImage,
+  ogImageAlt,
+  preloadImage,
+  seoTitle,
+  structuredData,
+  title
+} = Astro.props
+
+const locale = getLocale(Astro.url.pathname)
+const tPage = pageTranslator(locale)
+const tCollection = collectionTranslator(locale)
+const basePath = stripLocale(Astro.url.pathname)
+const siteOrigin = new URL(Astro.site ?? 'https://santi020k.com/').origin
+const hasLocalCanonical = !canonicalUrl || new URL(canonicalUrl, siteOrigin).origin === siteOrigin
+// Single-language content has no translation to announce, and its other-locale shells repeat
+// the original's main content, so only the original stays indexable.
+const isSingleLanguage = contentLocale !== undefined
+const noindex = pageNoindex || (isSingleLanguage && contentLocale !== locale)
+
+const alternates =
+  hasTranslation(basePath) && !noindex && hasLocalCanonical && !isSingleLanguage ? (['en', 'es'] as const) : []
+
+const resolvedOgImageAlt = ogImageAlt ?? `${title} — ${siteConfig.title}`
+const socialTitle = title
+const siteTitle = createSeoTitle(
+  locale === 'es' ? `${seoTitle ?? title} · Español` : (seoTitle ?? title),
+  siteConfig.title
+)
+const metaDescription = createSeoDescription(description)
+
+const canonicalURL = new URL(
+  // Archive maintenance: the English recovery page is built as /v5/404.html.
+  canonicalUrl ?? (Astro.url.pathname === '/v5/404/' ? '/v5/404.html' : Astro.url.pathname),
+  Astro.site ?? 'https://santi020k.com/'
+).href
+
+const organizationLogoURL = new URL(logoSquareUrl, Astro.site ?? 'https://santi020k.com/').href
+// Non-indexable locale pages reuse the existing default card rather than a missing generated route card.
+const socialImagePath = locale === 'es' && !ogManifest.routes[Astro.url.pathname] ? basePath : Astro.url.pathname
+const socialImageURL = getSocialImageURL(socialImagePath, Astro.site ?? Astro.url, ogImage, ogManifest)
+
+const site = defineSite({
+  siteName: siteConfig.siteName,
+  siteUrl: Astro.site ?? 'https://santi020k.com/'
+})
+
+const article = articleDate
+  ? {
+      authors: [siteConfig.author],
+      ...(articleUpdated ? { modifiedTime: articleUpdated } : {}),
+      publishedTime: articleDate
+    }
+  : undefined
+
+const page = site.page({
+  ...(article ? { article } : {}),
+  authors: [siteConfig.author],
+  canonical: canonicalURL,
+  description: metaDescription,
+  image: { alt: resolvedOgImageAlt, url: socialImageURL },
+  locale: localeOg(locale),
+  pathname: Astro.url.pathname,
+  robots: { index: !noindex },
+  title: socialTitle,
+  twitter: { creator: '@santi020k', site: '@santi020k' },
+  type: articleDate ? 'article' : 'website'
+})
+
+const transform = (tags: readonly MetadataTag[]) =>
+  tags.map(tag => {
+    if (tag.tag === 'title') return { ...tag, content: siteTitle }
+
+    if (tag.tag === 'meta' && tag.name === 'robots') {
+      return {
+        ...tag,
+        content: noindex
+          ? 'noindex, follow'
+          : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+      }
+    }
+
+    return tag
+  })
+
+const structuredDataJsonLd = structuredData ? serializeStructuredData(structuredData) : null
+const isHomePage = basePath === '/'
+
+const websiteJsonLd = serializeJsonLd(
+  webSiteSchema(
+    {
+      id: createSchemaEntityId('website', Astro.site),
+      inLanguage: localeLanguage(locale),
+      name: siteConfig.siteName,
+      searchAction: { target: `${Astro.site?.href ?? 'https://santi020k.com/'}?q={search_term_string}` },
+      url: Astro.site?.href ?? 'https://santi020k.com/'
+    },
+    { alternateName: siteConfig.author }
+  )
+)
+
+const breadcrumbsJsonLd =
+  breadcrumbs && breadcrumbs.length > 0
+    ? serializeJsonLd(
+        breadcrumbSchema(
+          breadcrumbs.map(crumb => ({
+            name: crumb.name,
+            url: new URL(crumb.url, Astro.site ?? 'https://santi020k.com/').href
+          }))
+        )
+      )
+    : null
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<MetadataHead {page} site={site.options} {transform} />
+{alternates.map(language => (
+  <link rel="alternate" hreflang={language} href={new URL(localizePath(basePath, language), Astro.site ?? 'https://santi020k.com/').href} />
+))}
+{alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(basePath, Astro.site ?? 'https://santi020k.com/').href} />}
+
+{/* Icons */}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.webp" sizes="32x32" type="image/webp" />
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.webp" type="image/webp" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" type="image/png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="preload" href={montserratLatinUrl} as="font" type="font/woff2" crossorigin />
+{
+  preloadImage && (
+    <link
+      rel="preload"
+      as="image"
+      href={preloadImage.href}
+      media={preloadImage.media}
+      imagesizes={preloadImage.imagesizes}
+      imagesrcset={preloadImage.imagesrcset}
+      type={preloadImage.type}
+      fetchpriority="high"
+    />
+  )
+}
+
+{/* Canonical */}
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={tCollection('feed.rssLink', { title: siteConfig.title })}
+  href={getFeedPath(locale)}
+/>
+<link
+  rel="alternate"
+  type="application/feed+json"
+  title={tCollection('feed.jsonLink', { title: siteConfig.title })}
+  href={getFeedPath(locale, 'json')}
+/>
+
+<!-- Sitemap -->
+<link rel="sitemap" href="/sitemap.xml" />
+
+{/* Primary Meta */}
+<meta name="title" content={siteTitle} />
+<meta name="color-scheme" content="light dark" />
+{/* Keep the browser chrome colors aligned with the santi020k canvas tokens. */}
+<meta name="theme-color" content="hsl(257 64% 98%)" media="(prefers-color-scheme: light)" data-site-theme="santi020k-light" />
+<meta name="theme-color" content="hsl(258 41% 8%)" media="(prefers-color-scheme: dark)" data-site-theme="santi020k-dark" />
+
+{/* SEO Improvements */}
+<meta name="twitter:url" content={canonicalURL} />
+
+{/* IndieAuth.com — hosted authorization + token (Micropub / IndieAuth clients) */}
+<link rel="authorization_endpoint" href="https://indieauth.com/auth" />
+<link rel="token_endpoint" href="https://tokens.indieauth.com/token" />
+<link rel="me" href={`mailto:${siteConfig.contact.email}`} />
+
+<meta name="generator" content={Astro.generator} />
+
+{isHomePage && (
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={websiteJsonLd}
+  />
+)}
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={serializeJsonLd(personSchema({
+    id: createSchemaEntityId('person', Astro.site),
+    name: siteConfig.author,
+    url: new URL(localizePath('/about/', locale), Astro.site ?? 'https://santi020k.com/').href
+  }, {
+    alternateName: 'santi020k',
+    jobTitle: locale === 'es' ? tPage('page.engineeringLeaderAndFullStackArchitect') : AUTHOR_JOB_TITLE,
+    description: locale === 'es' ? tPage('page.santiagoMolinaKnownOnlineAsSanti020k') : siteConfig.description,
+    sameAs: sameAsProfiles,
+    knowsAbout: [
+      'Full-Stack Engineering',
+      'Software Architecture',
+      'Technical Leadership',
+      'Developer Experience',
+      'Automation Systems'
+    ]
+  }))}
+/>
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={serializeJsonLd(organizationSchema({
+    id: createSchemaEntityId('organization', Astro.site),
+    name: siteConfig.siteName,
+    url: Astro.site?.href ?? 'https://santi020k.com/'
+  }, {
+    logo: {
+      '@type': 'ImageObject',
+      url: organizationLogoURL,
+      width: 512,
+      height: 512
+    },
+    founder: {
+      '@type': 'Person',
+      '@id': createSchemaEntityId('person', Astro.site),
+      name: siteConfig.author
+    },
+    sameAs: sameAsProfiles,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: siteConfig.contact.email,
+      telephone: `+${siteConfig.contact.whatsappPhone}`,
+      url: siteConfig.contact.whatsapp,
+      contactType: 'professional inquiries'
+    }
+  }))}
+/>
+
+{structuredDataJsonLd && (
+  <script type="application/ld+json" is:inline set:html={structuredDataJsonLd} />
+)}
+
+{breadcrumbsJsonLd && (
+  <script type="application/ld+json" is:inline set:html={breadcrumbsJsonLd} />
+)}

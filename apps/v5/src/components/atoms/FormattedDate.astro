@@ -1,0 +1,16 @@
+---
+import FormattedDate from '@santi020k/lumen-astro/components/FormattedDate'
+import { getLocale, localeLanguage } from '@/i18n'
+import { getFormattedDate } from '@/utils/date'
+
+interface Props {
+  date: Date
+  dateTimeOptions?: Intl.DateTimeFormatOptions
+}
+
+const { date, dateTimeOptions } = Astro.props
+const postDate = getFormattedDate(date, dateTimeOptions, localeLanguage(getLocale(Astro.url.pathname)))
+const ISO = date.toISOString()
+---
+
+<FormattedDate datetime={ISO} title={ISO}>{postDate}</FormattedDate>

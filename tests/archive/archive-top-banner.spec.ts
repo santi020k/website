@@ -27,23 +27,33 @@ for (const width of [320, 390]) {
     expect(headerBounds.x).toBeCloseTo(0, 0)
     expect(headerBounds.width).toBeCloseTo(width, 0)
     await toggle.scrollIntoViewIfNeeded()
-    await expect.poll(() => toggle.evaluate(element => {
-      const bounds = element.getBoundingClientRect()
-      const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await expect
+      .poll(() =>
+        toggle.evaluate(element => {
+          const bounds = element.getBoundingClientRect()
+          const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
 
-      return bounds.width > 0 && bounds.height > 0 && element.contains(hit)
-    })).toBe(true)
+          return bounds.width > 0 && bounds.height > 0 && element.contains(hit)
+        })
+      )
+      .toBe(true)
     await toggle.focus()
     await page.keyboard.press('Enter')
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
     await expect(menuLinks).toHaveCount(3)
     await expect(drawer.getByRole('link', { name: 'Blog', exact: true })).toBeVisible()
-    await expect.poll(() => menuLinks.evaluateAll(links => links.flatMap(link => {
-      const bounds = link.getBoundingClientRect()
-      const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await expect
+      .poll(() =>
+        menuLinks.evaluateAll(links =>
+          links.flatMap(link => {
+            const bounds = link.getBoundingClientRect()
+            const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
 
-      return link.contains(hit) ? [] : [link.textContent.trim()]
-    }))).toEqual([])
+            return link.contains(hit) ? [] : [link.textContent.trim()]
+          })
+        )
+      )
+      .toEqual([])
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     for (const link of await menuLinks.all()) {
       await page.keyboard.press('Tab')
@@ -56,13 +66,17 @@ for (const width of [320, 390]) {
     await page.evaluate(() => {
       window.scrollTo({ top: 0, behavior: 'instant' })
     })
-    await expect.poll(() => page.locator('#main-header').evaluate(header => {
-      const notice = document.querySelector('.website-archive-banner')
+    await expect
+      .poll(() =>
+        page.locator('#main-header').evaluate(header => {
+          const notice = document.querySelector('.website-archive-banner')
 
-      if (!notice) throw new Error('Missing archive notice')
+          if (!notice) throw new Error('Missing archive notice')
 
-      return header.getBoundingClientRect().top - notice.getBoundingClientRect().bottom
-    })).toBeGreaterThanOrEqual(-1)
+          return header.getBoundingClientRect().top - notice.getBoundingClientRect().bottom
+        })
+      )
+      .toBeGreaterThanOrEqual(-1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.keyboard.press('Space')
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
@@ -73,7 +87,7 @@ for (const width of [320, 390]) {
   })
 }
 
-for (const era of ['v1', 'v2', 'v3', 'v4']) {
+for (const era of ['v1', 'v2', 'v3', 'v4', 'v5']) {
   test(`${era} top notice follows the skip link and offers current destinations`, async ({ page, browserName }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(`/${era}/portfolio/`)
@@ -92,7 +106,10 @@ for (const era of ['v1', 'v2', 'v3', 'v4']) {
       expect(height).toBeGreaterThanOrEqual(44)
     }
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow')
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://santi020k.com/${era}/portfolio/`)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `https://santi020k.com/${era}/portfolio/`
+    )
     await page.keyboard.press(nextTab[browserName])
     await expect(page.locator('a[href="#main"]').first()).toBeFocused()
     await page.keyboard.press(nextTab[browserName])
@@ -110,7 +127,10 @@ for (const era of ['v1', 'v2', 'v3', 'v4']) {
         await page.evaluate(() => {
           Reflect.set(window, 'archiveExitDocument', true)
         })
-        await page.getByRole('complementary', { name: 'Website archive' }).getByRole('link', { name: label, exact: true }).click()
+        await page
+          .getByRole('complementary', { name: 'Website archive' })
+          .getByRole('link', { name: label, exact: true })
+          .click()
         await expect(page).toHaveURL(destination)
         expect(await page.evaluate(() => 'archiveExitDocument' in window)).toBe(false)
         await expect(page.locator('.website-archive-banner')).toHaveCount(0)
@@ -126,7 +146,10 @@ for (const era of ['v1', 'v2', 'v3', 'v4']) {
 
       await expect(notice.getByRole('link')).toHaveText(['Current homepage', 'Website history'])
       await expect(notice.getByRole('link', { name: 'Current homepage', exact: true })).toHaveAttribute('href', '/')
-      await expect(notice.getByRole('link', { name: 'Website history', exact: true })).toHaveAttribute('href', '/history/')
+      await expect(notice.getByRole('link', { name: 'Website history', exact: true })).toHaveAttribute(
+        'href',
+        '/history/'
+      )
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow')
     }
   })
