@@ -79,11 +79,12 @@
     "version-packages": "changeset version"
   },
   "lint-staged": {
-    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,astro,json,jsonc,css,md,mdx}": [
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,astro,json,jsonc,css}": [
       "pawl fix",
       "pawl check"
     ],
     "*.{md,mdx}": [
+      "pawl check",
       "cspell --quiet --no-must-find-files"
     ]
   },

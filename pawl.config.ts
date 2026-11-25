@@ -9,6 +9,9 @@ export default definePolicy({
   },
   biomeOptions: {
     // Vitest and Playwright tests here call `test`, inside `describe` blocks too.
-    'vitest/consistent-test-it': { function: 'test', withinDescribe: 'test' }
+    'vitest/consistent-test-it': { function: 'test', withinDescribe: 'test' },
+    // Astro's tsconfig turns on verbatimModuleSyntax, so `import { type Root } from 'hast'` keeps a
+    // runtime import of a types-only package. Keep `import type` when every specifier is a type.
+    '@typescript-eslint/consistent-type-imports': { style: 'auto' }
   }
 })

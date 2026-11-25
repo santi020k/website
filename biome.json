@@ -58,7 +58,7 @@
         "useImportType": {
           "level": "error",
           "options": {
-            "style": "inlineType"
+            "style": "auto"
           }
         },
         "useThrowNewError": "error"
