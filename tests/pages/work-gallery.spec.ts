@@ -8,7 +8,7 @@ for (const route of ['/work/', '/es/work/']) {
     await page.goto(route)
 
     const heading = page.getByRole('heading', { level: 1 })
-    const timelineRows = await page.locator('[data-career-timeline] [data-timeline-row]').count()
+    const timelineRows = await page.locator('[data-work-timeline] [data-work-row-item]').count()
     const cards = page.locator('[data-work-gallery] a')
 
     await expect(heading).toHaveAccessibleName(route.startsWith('/es/') ? 'Trabajo destacado' : 'Selected work')
@@ -23,7 +23,7 @@ for (const route of ['/work/', '/es/work/']) {
       await expect(card.locator('img')).toHaveAttribute('alt', '')
     }
 
-    await expect(page.locator('[data-site-guides]')).toHaveCount(1)
+    await expect(page.locator('site-guides')).toHaveCount(1)
     await expectNoUnexpectedAccessibilityViolations(page)
   })
 }

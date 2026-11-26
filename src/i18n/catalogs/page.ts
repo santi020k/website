@@ -275,6 +275,11 @@ export const pageMessages = {
     en: 'Santiago and his partner smiling at each other while he holds their baby son, in a corridor lined with backlit wine bottles.',
     es: 'Santiago y su pareja sonriéndose mientras él sostiene a su hijo bebé, en un pasillo con botellas de vino iluminadas.'
   },
+  'home.photo.newborn': { en: 'Aarón', es: 'Aarón' },
+  'home.photo.newbornAlt': {
+    en: 'Close-up of Aarón’s newborn feet peeking out of a green knitted wrap.',
+    es: 'Primer plano de los pies de Aarón recién nacido, asomando de una manta verde tejida.'
+  },
   'home.photo.night': { en: 'Cities after dark', es: 'Ciudades de noche' },
   'home.photo.nightAlt': {
     en: 'City lights reflected across still water at night.',
@@ -421,8 +426,8 @@ export const pageMessages = {
   'nav.speakingCommunity': sharedMessages['nav.speakingCommunity'],
   'nav.travel': sharedMessages['nav.travel'],
   'nav.work': sharedMessages['nav.work'],
-  'work.chapterExperience': { en: '01 / Experience', es: '01 / Experiencia' },
-  'work.chapterToolkit': { en: '02 / Toolkit', es: '02 / Herramientas' },
+  'work.chapterExperience': { en: 'Experience', es: 'Experiencia' },
+  'work.chapterToolkit': { en: 'Toolkit', es: 'Herramientas' },
   'metrics.marconeAccessibility': {
     en: "100% accessibility score on Marcone's rebuilt storefront",
     es: '100% de accesibilidad en la tienda reconstruida de Marcone'
@@ -836,7 +841,6 @@ export const pageMessages = {
   'page.contactForm': { en: 'Contact form', es: 'Formulario de contacto' },
   'page.context': { en: 'Context', es: 'Contexto' },
   'page.continueExploring': { en: 'Continue exploring', es: 'Seguir explorando' },
-  'page.continueExploringWork': { en: 'Continue exploring work', es: 'Seguir explorando el trabajo' },
   'page.coOrganizeOneOfMedellinS': {
     en: "Co-organize one of Medellin's most active React communities, sustaining free meetups and workshops that drew 100+ participants at peak sessions.",
     es: 'Coorganizo una de las comunidades de React más activas de Medellín, con encuentros y talleres gratuitos que han reunido a más de 100 participantes.'
@@ -1788,7 +1792,6 @@ export const pageMessages = {
   },
   'page.technicalTalks': { en: 'Technical talks.', es: 'Charlas técnicas.' },
   'page.technology': { en: 'Technology', es: 'Tecnología' },
-  'page.technologyIndex': { en: 'Technology index', es: 'Índice de tecnologías' },
   'page.techTalks': { en: 'Tech talks', es: 'Charlas técnicas' },
   'page.techTalksAndWorkshops': { en: 'Tech talks and workshops', es: 'Charlas técnicas y talleres' },
   'page.techTalksAndWorkshopsFullTime': {
@@ -2172,7 +2175,7 @@ export const pageMessages = {
   'v6.profile.uses.notes': { en: 'Notes', es: 'Notas' },
   'v6.profile.dx.browseAll': {
     en: 'Browse every developer experience post',
-    es: 'Ver todas las publicaciones sobre experiencia de desarrollo'
+    es: 'Ver todo sobre experiencia de desarrollo'
   },
   'v6.profile.history.chapters': { en: '{count} chapters.', es: '{count} capítulos.' },
   'v6.profile.history.label': { en: 'Chapters', es: 'Capítulos' },

@@ -3,32 +3,33 @@ import { Image } from 'astro:assets'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
-import SculptedTag from '@/components/atoms/SculptedTag.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
-import CareerTimeline from '@/components/organisms/CareerTimeline.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import ToolkitLanes, { type ToolkitLane } from '@/components/molecules/ToolkitLanes.astro'
+import ContactRows from '@/components/pages/contact/ContactRows.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
+import WorkTimeline from '@/components/pages/work/WorkTimeline.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { collectionDateSortProjects } from '@/utils/date'
-import { getPortfolioPath, getTechnologyPath } from '@/utils/links'
+import { getPortfolioPath } from '@/utils/links'
 import { sortTechnologyCountsByInterest } from '@/utils/technologies'
 
 import '@/styles/pages/work.css'
 
-import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
-import Card from '@santi020k/lumen-astro/components/Card'
-import Link from '@santi020k/lumen-astro/components/Link'
-import Stat from '@santi020k/lumen-astro/components/Stat'
+import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
 
 import { createProjectCollectionSchema, getUniqueTechnologiesWithCount } from '@/data/project'
 import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
 import { CAREER_START_YEAR, siteConfig } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
+const tc = collectionTranslator(pageLocale)
 const allProjects = (await getCachedProjects()).sort(collectionDateSortProjects)
 const workProjects = await Promise.all(
   allProjects.filter(p => p.data.typesId === 'professional').map(project => localizeProject(project, pageLocale))
@@ -59,7 +60,7 @@ const toolkitLanes = [
 
 const groupedTechnologyNames = new Set(toolkitLanes.flatMap(lane => lane.names))
 
-const toolkitGroups = [
+const toolkitGroups: ToolkitLane[] = [
   ...toolkitLanes.map(lane => ({
     id: lane.id,
     title: lane.title,
@@ -75,46 +76,53 @@ const toolkitGroups = [
 const careerStats = [
   {
     label: t('page.professionalRoles'),
-    value: String(workProjects.length),
+    value: workProjects.length,
+    suffix: '',
     description: t('page.acrossCommerceGamingAgenciesAndSaas'),
     source: { href: '#experience-heading', label: t('page.exploreTheTimeline') }
   },
   {
     label: t('page.largestTeamLed'),
-    value: '14',
+    value: 14,
+    suffix: '',
     description: t('page.productDesignFrontendAndBackend'),
     source: { href: localizePath('/portfolio/void/#what-i-led', pageLocale), label: t('page.voidGgWhatILed') }
   },
   {
     label: t('page.productionTechnologies'),
-    value: String(allTechnologies.length),
+    value: allTechnologies.length,
+    suffix: '',
     description: t('page.toolsChosenToFitTheProduct'),
     source: { href: '#tools-heading', label: t('page.exploreTheToolkit') }
   },
   {
     label: t('page.fasterDeployments'),
-    value: '60%',
+    value: 60,
+    suffix: '%',
     description: t('page.throughCiCdAndImprovedRelease'),
     source: { href: localizePath('/portfolio/void/#key-outcomes', pageLocale), label: t('page.voidGgKeyOutcomes') }
   }
 ]
 
+// The way on: the résumé and the technology index, as the large studio rows that close the
+// legal pages and /sent/.
 const careerDestinations = [
   {
-    id: 'resume',
-    category: t('shared.experience'),
-    title: t('page.openResume'),
-    description: t('page.rolesProjectsAndSkillsInOne'),
-    href: siteConfig.contact.resume
+    label: t('page.openResume'),
+    kicker: t('page.rolesProjectsAndSkillsInOne'),
+    href: localizePath(siteConfig.contact.resume, pageLocale),
+    arrow: 'right' as const,
+    attributes: { 'data-work-destination': 'resume' }
   },
   {
-    id: 'technologies',
-    category: t('page.technologyIndex'),
-    title: t('page.exploreTheFullToolkit'),
-    description: t('page.browseTheToolsUsedAcrossAll'),
-    href: localizePath('/technologies/', pageLocale)
+    label: t('page.exploreTheFullToolkit'),
+    kicker: t('page.browseTheToolsUsedAcrossAll'),
+    href: localizePath('/technologies/', pageLocale),
+    arrow: 'right' as const,
+    attributes: { 'data-work-destination': 'technologies' }
   }
 ]
+const withoutStop = (text: string) => (text.endsWith('.') ? text.slice(0, -1) : text)
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', pageLocale) },
@@ -191,99 +199,50 @@ aria-hidden="true"
         </ul>
       </section>
 
-    <div class="mono-shell work-intro">
-      <section
-id="career-at-a-glance"
-aria-label={t('page.careerAtAGlance')}
-class="work-stats"
-      >
-        {careerStats.map(({ description, label, source, value }, index) => (
-          <Stat as="article" variant="bare" aria-labelledby={`work-stat-${index}`}>
-            <p class="work-stat-value">{value}</p>
-            <div data-work-stat-copy>
-              <h2 id={`work-stat-${index}`}>{label}</h2>
-              <p>{description}</p>
+      {/* The numbers, as home's counters: a whitesmoke tile each, with the label, an index, the
+          figure counting up, a caption, and where it comes from. */}
+      <section id="career-at-a-glance" aria-label={t('page.careerAtAGlance')} class="mono-shell" data-work-numbers>
+        <ul data-motion-stagger data-work-stats>
+          {careerStats.map(({ description, label, source, suffix, value }, index) => (
+            <li data-work-stat>
+              <p class="mono-kicker" data-work-stat-label><span class="mono-label">{label}</span></p>
+              <span aria-hidden="true" data-work-stat-index>({String(index + 1).padStart(3, '0')})</span>
+              <AnimatedNumber data-work-stat-value locale="en-US" suffix={suffix} value={value} />
+              <p data-work-stat-description>{description}</p>
               {source && (
-                <ButtonLink data-work-stat-source href={localizePath(source.href, pageLocale)} variant="unstyled">
-                  <span>{source.label}</span><ArrowExchange direction={source.href.startsWith('#') ? 'down' : 'right'} />
-                </ButtonLink>
+                <a class="mono-text-link" data-text-link data-work-stat-source href={localizePath(source.href, pageLocale)}>
+                  <span data-text-link-label><RollText>{source.label}</RollText></span>
+                  <ArrowExchange direction={source.href.startsWith('#') ? 'down' : 'right'} />
+                </a>
               )}
-            </div>
-          </Stat>
-        ))}
+            </li>
+          ))}
+        </ul>
       </section>
 
-    </div>
+      <section id="experience" aria-labelledby="experience-heading" class="mono-shell" data-work-experience>
+        <MonoHeading count={workProjects.length} headingId="experience-heading" label={t('work.chapterExperience')} title={withoutStop(t('page.theWorkOverTime'))}>
+          <p>{t('page.clientAndProductWorkWhereArchitecture')}</p>
+        </MonoHeading>
+        <WorkTimeline projects={workProjects} />
+      </section>
 
-    <div class="mono-shell" data-work-chapters>
-    <section
-aria-labelledby="experience-heading"
-class="
-  pt-16
-  sm:pt-20
-"
-    >
-      <div class="work-section-heading">
-        <div><p class="maker-hero-eyebrow mb-4">{t('work.chapterExperience')}</p><h2
-id="experience-heading"
-class="
-  text-3xl/tight font-semibold tracking-tighter text-ink
-  sm:text-4xl
-"
-                                                                                 >{t('page.theWorkOverTime')}</h2></div>
-        <p class="max-w-sm text-sm/7 text-ink-soft">{t('page.clientAndProductWorkWhereArchitecture')}</p>
-      </div>
-      <CareerTimeline projects={workProjects} />
-    </section>
+      <section id="toolkit" aria-labelledby="tools-heading" class="mono-shell" data-work-toolkit>
+        <MonoHeading count={allTechnologies.length} headingId="tools-heading" label={t('work.chapterToolkit')} title={withoutStop(t('page.theToolsBehindTheWork'))}>
+          <p>{t('page.reactAndTypescriptAtTheCenter')}</p>
+          <a class="mono-text-link" data-text-link href={localizePath('/technologies/', pageLocale)}>
+            <span data-text-link-label><RollText>{tc('collection.allTechnologies')}</RollText></span>
+            <ArrowExchange direction="right" />
+          </a>
+        </MonoHeading>
+        <ToolkitLanes idPrefix="work-toolkit" lanes={toolkitGroups} />
+        <p data-work-toolkit-note>{t('page.numbersIndicateTheProfessionalProjectsUsing')}</p>
+      </section>
 
-    <section
-aria-labelledby="tools-heading"
-class="
-  border-t border-line/65 pt-12
-  sm:pt-16
-"
-    >
-      <div class="work-section-heading">
-        <div><p class="maker-hero-eyebrow mb-4">{t('work.chapterToolkit')}</p><h2
-id="tools-heading"
-class="
-  text-3xl/tight font-semibold tracking-tighter text-ink
-  sm:text-4xl
-"
-                                                                              >{t('page.theToolsBehindTheWork')}</h2></div>
-        <p class="max-w-sm text-sm/7 text-ink-soft">{t('page.reactAndTypescriptAtTheCenter')}</p>
-      </div>
-      <div data-work-stack>
-        {toolkitGroups.map((group, index) => (
-          <section class="work-toolkit-lane" aria-labelledby={`work-toolkit-${group.id}`}>
-            <div class="work-toolkit-heading">
-              <span class="work-toolkit-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <h3 id={`work-toolkit-${group.id}`}>{group.title}</h3>
-            </div>
-            <ul
-aria-label={`${group.title} technologies`}
-class="@container/sculpted-tags flex flex-wrap gap-2.5"
-            >
-              {group.items.map(([name, count]) => <li class="max-w-full min-w-0"><SculptedTag count={count} href={localizePath(getTechnologyPath(name), pageLocale)} label={name} /></li>)}
-            </ul>
-          </section>
-        ))}
-      </div>
-      <p class="mt-7 text-xs/6 text-ink-soft">{t('page.numbersIndicateTheProfessionalProjectsUsing')}</p>
-      <nav id="work-next-steps" class="work-close" aria-label={t('page.continueExploringWork')} data-work-close>
-        {careerDestinations.map(destination => (
-          <Link class="work-close-link" href={localizePath(destination.href, pageLocale)} variant="inherit">
-            <Card as="div" variant="unstyled" data-work-close-card={destination.id}>
-              <p data-work-close-category>{destination.category}</p>
-              <h3 id={`work-close-${destination.id}`}>{destination.title}</h3>
-              <p data-work-close-description>{destination.description}</p>
-              <span data-work-close-arrow><ArrowExchange direction="right" /></span>
-            </Card>
-          </Link>
-        ))}
+      <nav id="work-next-steps" aria-labelledby="work-next-steps-label" class="mono-shell" data-work-close>
+        <p id="work-next-steps-label" class="mono-kicker"><span class="mono-label">{t('page.keepExploring')}</span></p>
+        <ContactRows rows={careerDestinations} />
       </nav>
-    </section>
-    </div>
     </div>
   </div>
   <MonoContact />

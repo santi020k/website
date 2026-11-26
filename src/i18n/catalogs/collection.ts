@@ -164,7 +164,6 @@ export const collectionMessages = {
   },
   'collection.communityStory': { en: 'Community story', es: 'Historia de comunidad' },
   'collection.communityWork': { en: 'Community work', es: 'Trabajo comunitario' },
-  'collection.completed': { en: 'Completed', es: 'Finalizado' },
   'collection.completedExperiment': { en: 'Completed experiment', es: 'Experimento finalizado' },
   'collection.completedProject': { en: 'Completed project', es: 'Proyecto finalizado' },
   'collection.completedWork': { en: 'Completed work', es: 'Trabajo finalizado' },

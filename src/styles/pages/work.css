@@ -4,288 +4,6 @@
  * stay out of the render-blocking Base bundle that every page loads (and /es/ routes reuse the
  * same page component). Rules shared across routes belong in ../partials. */
 
-/* ─── Moved from partials/work.css ─── */
-
-.work-section-heading .maker-hero-eyebrow {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.work-stats [data-slot="stat"] {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  min-width: 0;
-  padding: 2rem 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.work-stats [data-work-stat-copy] {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-}
-
-.work-stats h2 {
-  color: hsl(var(--ink));
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-.work-stats [data-work-stat-copy] > p {
-  margin-top: 0.5rem;
-  color: hsl(var(--ink-soft));
-  font-size: 0.75rem;
-  line-height: 1.85;
-}
-
-.work-stats [data-work-stat-source] {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: fit-content;
-  max-width: 100%;
-  min-height: 2.75rem;
-  margin-top: auto;
-  padding-top: 0.5rem;
-  color: var(--work-accent);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.7;
-  text-decoration: none;
-}
-
-.work-stats [data-work-stat-source] > span {
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.work-stats [data-work-stat-source] > svg {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-}
-
-.work-stats [data-work-stat-source]:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
-}
-
-.work-stats [data-work-stat-source]:focus-visible {
-  outline: 2px solid var(--work-accent);
-  outline-offset: 4px;
-  border-radius: 0.125rem;
-}
-
-:root[data-theme="santi020k-dark"] .work-page {
-  --work-accent: hsl(var(--accent));
-}
-
-@container work-intro (width < 53.125rem) {
-  .work-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .work-stats [data-slot="stat"]:nth-child(n + 3) {
-    border-top: 1px solid hsl(var(--line) / 0.65);
-  }
-}
-
-@container work-intro (width < 32rem) {
-  .work-stats {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .work-stats [data-slot="stat"] {
-    display: grid;
-    grid-template-columns: 5.75rem minmax(0, 1fr);
-    align-items: start;
-    gap: 1.25rem;
-    padding-block: 1.5rem;
-  }
-  .work-stats [data-slot="stat"] + [data-slot="stat"] {
-    border-top: 1px solid hsl(var(--line) / 0.65);
-  }
-  .work-stat-value {
-    font-size: 2.75rem;
-  }
-}
-
-@container work-intro (width < 17.5rem) {
-  .work-stats [data-slot="stat"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@container work-intro (width < 14rem) {
-  .work-stat-value {
-    font-size: min(3rem, 22cqi);
-  }
-  .work-stats h2 {
-    overflow-wrap: break-word;
-  }
-}
-
-.work-section-heading h2 {
-  font-size: 3rem;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.034em;
-  text-wrap: balance;
-}
-
-@container work-page (width < 40rem) {
-  .work-section-heading h2 {
-    font-size: 2.25rem;
-  }
-}
-
-@container work-page (width < 16rem) {
-  .work-section-heading h2 {
-    font-size: 1.5rem;
-  }
-}
-
-/* The heading and its summary share a row while both fit in root-relative units;
-   enlarged text moves the summary below instead of squeezing the heading. */
-.work-section-heading > div {
-  flex: 1 1 16rem;
-  min-width: 0;
-}
-
-.work-section-heading > p {
-  flex: 0 1 24rem;
-  min-width: 0;
-}
-
-.work-toolkit-heading h3 {
-  color: hsl(var(--ink));
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.022em;
-  overflow-wrap: break-word;
-}
-
-.work-toolkit-lane > ul {
-  min-width: 0;
-  align-items: start;
-}
-
-@container work-page (width < 36rem) {
-  .work-toolkit-lane {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    padding-block: 1.25rem;
-  }
-  .work-toolkit-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.75rem;
-  }
-  .work-toolkit-number {
-    margin-bottom: 0;
-  }
-}
-
-.work-close [data-work-close-card] {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-  min-height: 15rem;
-  padding: 2rem;
-  border: 1px solid hsl(var(--line));
-  border-radius: var(--radius-sheet);
-  background: hsl(var(--surface));
-}
-
-.work-close [data-work-close-card="resume"] {
-  background: hsl(var(--brand-soft));
-}
-
-:root[data-theme="santi020k-dark"] .work-close [data-work-close-card="resume"] {
-  background: color-mix(in srgb, hsl(var(--brand-soft)) 55%, hsl(var(--surface)));
-}
-
-.work-close [data-work-close-category] {
-  color: var(--work-accent);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.7;
-}
-
-:root[data-theme="santi020k-dark"] .work-close [data-work-close-category] {
-  color: color-mix(in srgb, hsl(var(--accent)) 85%, hsl(var(--ink)));
-}
-
-.work-close h3 {
-  margin-top: 0.875rem;
-  color: hsl(var(--ink));
-  font-size: 2rem;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.028em;
-  overflow-wrap: break-word;
-}
-
-.work-close [data-work-close-description] {
-  margin-block: 0.75rem 1.375rem;
-  color: hsl(var(--ink-soft));
-  font-size: 0.875rem;
-  line-height: 1.85;
-}
-
-.work-close [data-work-close-arrow] {
-  align-self: end;
-  margin-top: auto;
-  color: var(--work-accent);
-}
-
-.work-close [data-work-close-arrow] svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.work-close-link:focus-visible {
-  outline: 2px solid var(--work-accent);
-  outline-offset: 4px;
-}
-
-@container work-page (width < 36rem) {
-  .work-close {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@container work-page (width < 20rem) {
-  .work-close [data-work-close-card] {
-    min-height: 13rem;
-    padding: 1.25rem;
-  }
-}
-
-@media (max-width: 39.999rem) {
-  .work-section-heading {
-    gap: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .work-close [data-work-close-card],
-  .work-close h3 {
-    transition:
-      border-color 480ms ease,
-      color 480ms ease;
-  }
-}
-
 /* ─── v6 Monochrome: the work stage and gallery ───────────────────────────────
  * A whitesmoke stage with the title at poster scale, a white sheet that rises over it,
  * and every client role with cover art in the two-column grid before the chapters. */
@@ -295,11 +13,6 @@
   max-width: none;
   padding: 0;
   gap: 0;
-}
-
-.work-page {
-  max-width: none;
-  --work-accent: hsl(var(--ink));
 }
 
 /* Sized in --mono-rem (mono.css), so the stage scales with the measure on ultrawide screens. */
@@ -449,80 +162,400 @@
   outline-offset: 6px;
 }
 
-.work-intro {
-  margin-top: clamp(4rem, 8vw, 7rem);
+/* Chapters on the sheet keep the studio pages' rhythm (mono-page.css). */
+[data-work-sheet] > * + * {
+  margin-top: clamp(5rem, 10vw, calc(9 * var(--mono-rem)));
 }
 
-.work-stats {
+[data-work-sheet] :is([data-work-experience], [data-work-toolkit], [data-work-close]) {
+  scroll-margin-top: 6rem;
+}
+
+/* ─── Numbers: home's counters (pages/home.css) ────────────────────────────── */
+[data-work-numbers] {
+  container: work-numbers / inline-size;
+}
+
+[data-work-stats] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--mono-gutter);
-  border-top: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.work-stats [data-slot="stat"] {
+[data-work-stat] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 17rem;
   padding: 1.5rem;
   border-radius: var(--radius-mono);
   background: hsl(var(--surface));
 }
 
-.work-stat-value {
-  font-size: clamp(3rem, 5vw, 4.5rem);
+[data-work-stat-label] {
+  margin: 0;
+  padding-right: 3.5rem;
+  color: hsl(var(--ink-soft));
+}
+
+[data-work-stat-index] {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: hsl(var(--brand));
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A fixed distance from the label, so a one-line caption never drops its number below the
+   others in the row. */
+[data-work-stat-value] {
+  margin-top: clamp(3rem, 5.5vw, 5rem);
+  color: hsl(var(--ink));
+  font-size: clamp(3rem, 5vw, 4.75rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
   letter-spacing: -0.05em;
 }
 
-[data-work-chapters] {
-  padding-bottom: 2rem;
-}
-
-.work-section-heading .maker-hero-eyebrow {
-  display: block;
-  color: hsl(var(--ink));
+[data-work-stat-description] {
+  max-width: 16rem;
+  margin: 0.875rem 0 0;
+  color: hsl(var(--ink-soft));
   font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+[data-work-stat-source] {
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: 0.8125rem;
+}
+
+[data-work-stat-source] svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+:root[data-theme="santi020k-dark"] [data-work-stat] {
+  background: hsl(var(--surface-strong));
+}
+
+@container work-numbers (width < 64rem) {
+  [data-work-stats] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container work-numbers (width < 30rem) {
+  [data-work-stats] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-work-stat] {
+    min-height: 13rem;
+  }
+}
+
+/* ─── The work, over time: résumé columns as linked rows ──────────────────────
+ * components/pages/work/WorkTimeline.astro. (Years) holds the year mark and the dates,
+ * (Company) the name and its main technologies, (Role) the role, the summary, and the way to
+ * the case study; a round arrow closes the row. Hover and focus follow /portfolio/'s rows. */
+[data-work-timeline-wrap] {
+  --u: var(--mono-rem);
+  --timeline-columns: minmax(0, 0.9fr) minmax(0, 1.05fr) minmax(0, 2fr) calc(3 * var(--u));
+  container: work-timeline / inline-size;
+}
+
+[data-work-timeline-head] {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--timeline-columns);
+  align-items: end;
+  gap: 0 var(--mono-gutter);
+  padding-bottom: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
   font-weight: 500;
-  letter-spacing: -0.005em;
-  text-transform: none;
+  line-height: 1.4;
 }
 
-.work-section-heading .maker-hero-eyebrow::before {
-  content: "(";
-  content: "(" / "";
+/* The header's rule is its own element, so it can draw in from the left (data-motion-rule). */
+[data-work-timeline-rule] {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: hsl(var(--ink));
 }
 
-.work-section-heading .maker-hero-eyebrow::after {
-  content: ")";
-  content: ")" / "";
+[data-work-timeline] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.work-section-heading h2 {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+[data-work-row] {
+  display: grid;
+  grid-template-columns: var(--timeline-columns);
+  align-items: start;
+  gap: 1.25rem var(--mono-gutter);
+  padding-block: clamp(1.75rem, 3vw, calc(2.75 * var(--u)));
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-work-row-years] {
+  display: grid;
+  justify-items: start;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+[data-work-row-year] {
+  color: hsl(var(--ink));
+  font-size: min(clamp(2rem, 3.4vw, calc(3.25 * var(--u))), 14cqi);
   font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+[data-work-row-span] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
+}
+
+[data-work-row-present] {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-work-row-company] {
+  display: grid;
+  align-content: start;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+/* Capped by the timeline's width (cqi), so enlarged text on a phone still keeps each word of a
+   company name on one line. */
+[data-work-row-title] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: min(clamp(1.625rem, 2.6vw, calc(2.5 * var(--u))), 11cqi);
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.045em;
+  overflow-wrap: break-word;
+  transition:
+    color 280ms ease,
+    translate 520ms var(--ease-mono);
 }
 
-.work-close [data-work-close-card] {
-  border: 0;
+[data-work-row-tech] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
+}
+
+[data-work-row-copy] {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.625rem;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+[data-work-row-role] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: calc(1.25 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+[data-work-row-description] {
+  max-width: 44rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-work-row-action] {
+  margin-top: 0.375rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--line));
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 280ms ease;
+}
+
+[data-work-row-arrow] {
+  display: grid;
+  justify-self: end;
+  place-items: center;
+  width: calc(2.5 * var(--u));
+  height: calc(2.5 * var(--u));
+  border-radius: 50%;
+  background: hsl(var(--surface));
+  color: hsl(var(--ink));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    rotate 520ms var(--ease-mono);
+}
+
+[data-work-row-arrow] svg {
+  width: var(--u);
+  height: var(--u);
+}
+
+[data-work-row]:is(:hover, :focus-visible) [data-work-row-title] {
+  color: hsl(var(--brand));
+}
+
+[data-work-row]:is(:hover, :focus-visible) [data-work-row-action] {
+  text-decoration-color: currentColor;
+}
+
+[data-work-row]:is(:hover, :focus-visible) [data-work-row-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  rotate: 45deg;
+}
+
+/* Other rows step back while one is read; --ink-muted still passes AA. */
+[data-work-timeline]:has([data-work-row]:hover) [data-work-row]:not(:hover) [data-work-row-title] {
+  color: hsl(var(--ink-muted));
+}
+
+[data-work-row]:focus-visible {
   border-radius: var(--radius-mono);
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
 }
 
-.work-close [data-work-close-card="resume"] {
-  background: hsl(var(--ink));
-  color: hsl(var(--canvas));
+:root[data-theme="santi020k-dark"] [data-work-row-arrow] {
+  background: hsl(var(--surface-strong));
 }
 
-.work-close
-  [data-work-close-card="resume"]
-  :is(h3, [data-work-close-category], [data-work-close-description], [data-work-close-arrow]) {
-  color: hsl(var(--canvas));
+@media (hover: hover) and (pointer: fine) {
+  [data-work-row]:is(:hover, :focus-visible) [data-work-row-title] {
+    translate: calc(0.5 * var(--u)) 0;
+  }
 }
 
-:root[data-theme="santi020k-dark"] .work-close [data-work-close-card="resume"] {
-  background: hsl(var(--ink));
+/* Mid widths: the role and summary move under the company, beside the years. */
+@container work-timeline (width < 60rem) {
+  /* A container can't query itself, so the columns are set on its children. */
+  :is([data-work-timeline-head], [data-work-row]) {
+    --timeline-columns: minmax(0, 9rem) minmax(0, 1fr) calc(3 * var(--u));
+  }
+  [data-work-timeline-head] > :nth-child(3) {
+    display: none;
+  }
+  [data-work-row] {
+    grid-template-areas:
+      "years company arrow"
+      "years copy copy";
+  }
+  [data-work-row-years] {
+    grid-area: years;
+  }
+  [data-work-row-company] {
+    grid-area: company;
+  }
+  [data-work-row-copy] {
+    grid-area: copy;
+    padding-top: 0;
+  }
+  [data-work-row-arrow] {
+    grid-area: arrow;
+  }
 }
 
-:root[data-theme="santi020k-dark"]
-  .work-close
-  [data-work-close-card="resume"]
-  :is(h3, [data-work-close-category], [data-work-close-description], [data-work-close-arrow]) {
-  color: hsl(var(--canvas));
+/* Phones: one column; the year mark and the dates share a line. */
+@container work-timeline (width < 36rem) {
+  [data-work-timeline-head] {
+    display: none;
+  }
+  [data-work-timeline] {
+    border-top: 1px solid hsl(var(--ink));
+  }
+  [data-work-row] {
+    grid-template-areas:
+      "years arrow"
+      "company company"
+      "copy copy";
+    grid-template-columns: minmax(0, 1fr) calc(3 * var(--u));
+  }
+  /* The dates sit beside the year mark when they fit and drop under it when they don't
+     (enlarged text on a small phone). */
+  [data-work-row-years] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+}
+
+/* ─── Toolkit ─────────────────────────────────────────────────────────────── */
+/* The lanes come from molecules/ToolkitLanes.astro (components/toolkit-lanes.css). */
+[data-work-toolkit-note] {
+  margin: 1.25rem 0 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* ─── Keep exploring ──────────────────────────────────────────────────────── */
+[data-work-close] {
+  display: grid;
+  gap: 1.5rem;
+}
+
+[data-work-close] > .mono-kicker {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-work-row-title],
+  [data-work-row-arrow],
+  [data-work-row-action] {
+    transition: none;
+  }
+  [data-work-row]:is(:hover, :focus-visible) [data-work-row-arrow] {
+    rotate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-work-stat],
+  [data-work-row-arrow] {
+    border: 1px solid CanvasText;
+  }
+  [data-work-timeline-rule] {
+    background: CanvasText;
+  }
 }
 
 :root[data-theme="santi020k-dark"] [data-work-stage] {
@@ -533,16 +566,9 @@
   background: hsl(var(--surface));
 }
 
-:root[data-theme="santi020k-dark"] .work-stats [data-slot="stat"] {
-  background: hsl(var(--surface-strong));
-}
-
 @container work-page (width < 48rem) {
   [data-work-gallery-grid] {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .work-stats [data-slot="stat"] {
-    padding: 1.25rem;
   }
 }
 

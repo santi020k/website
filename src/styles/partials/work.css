@@ -1,15 +1,8 @@
 @utility work-page {
-  --hero-radius: 1rem;
-  --work-accent: hsl(var(--brand));
   container: work-page / inline-size;
   width: 100%;
-  max-width: 72rem;
+  max-width: none;
   margin-inline: auto;
-}
-
-@utility work-intro {
-  padding-bottom: 0;
-  container: work-intro / inline-size;
 }
 
 @utility work-heading {
@@ -19,71 +12,4 @@
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.045em;
-}
-
-@utility work-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 2rem;
-  border-top: 1px solid hsl(var(--line));
-}
-@utility work-stat-value {
-  min-width: 0;
-  color: var(--work-accent);
-  font-size: 3.5rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-@utility work-section-heading {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-@utility work-toolkit-lane {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  align-items: start;
-  gap: 1.75rem;
-  padding-block: 1.75rem;
-  border-top: 1px solid hsl(var(--line) / 0.65);
-}
-@utility work-toolkit-heading {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.75rem;
-}
-@utility work-toolkit-number {
-  display: block;
-  margin-bottom: 0.25rem;
-  color: var(--work-accent);
-  font-size: 0.75rem;
-  line-height: 1.7;
-}
-
-@utility work-close {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-@utility work-close-link {
-  display: flex;
-  min-width: 0;
-  color: hsl(var(--ink));
-  text-decoration: none;
-  border-radius: var(--radius-sheet);
-}
-.work-close-link:is(:hover, :focus-visible) [data-work-close-card] {
-  border-color: var(--work-accent);
-}
-.work-close-link:is(:hover, :focus-visible) h3 {
-  color: var(--work-accent);
 }

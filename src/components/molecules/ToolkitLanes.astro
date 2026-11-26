@@ -1,0 +1,51 @@
+---
+/**
+ * Technologies grouped into ruled lanes: an `(01)` index, the lane's name and an optional line,
+ * then its technologies as chips with project counts. Shared by the toolkit on /work/ and the
+ * stack on /projects/. Styles live in styles/components/toolkit-lanes.css.
+ */
+import ToolChip from '@/components/atoms/ToolChip.astro'
+
+import { getTechnologyPath } from '@/utils/links'
+
+import '@/styles/components/toolkit-lanes.css'
+
+import { getLocale, localizePath } from '@/i18n'
+
+export interface ToolkitLane {
+  id: string
+  title: string
+  description?: string | undefined
+  /** [technology, number of projects] pairs, in display order. */
+  items: readonly (readonly [string, number])[]
+  /** Accessible name of the chip list; defaults to the lane's title. */
+  listLabel?: string | undefined
+}
+
+interface Props {
+  lanes: readonly ToolkitLane[]
+  /** Prefix for the lane heading ids, unique on the page. */
+  idPrefix: string
+}
+
+const { idPrefix, lanes } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+---
+
+<div data-toolkit-lanes>
+  {lanes.map((lane, index) => (
+    <section aria-labelledby={`${idPrefix}-${lane.id}`} data-toolkit-lane={lane.id}>
+      <div data-toolkit-lane-head>
+        <span aria-hidden="true" data-toolkit-lane-index>({String(index + 1).padStart(2, '0')})</span>
+        <h3 id={`${idPrefix}-${lane.id}`}>{lane.title}</h3>
+        {lane.description && <p>{lane.description}</p>}
+      </div>
+      {/* A short lane rises chip by chip; a long one would take too long, so it stays put. */}
+      <ul aria-label={lane.listLabel ?? lane.title} data-motion-stagger={lane.items.length <= 12 ? '' : undefined} data-toolkit-lane-tags>
+        {lane.items.map(([name, count]) => (
+          <li><ToolChip count={count} href={localizePath(getTechnologyPath(name), locale)} label={name} /></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

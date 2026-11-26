@@ -1,9 +1,9 @@
 ---
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
-import SculptedTag from '@/components/atoms/SculptedTag.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import ToolkitLanes from '@/components/molecules/ToolkitLanes.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import ProjectStack from '@/components/pages/projects/ProjectStack.astro'
 import PageLayout from '@/layouts/Base.astro'
@@ -11,7 +11,6 @@ import PageLayout from '@/layouts/Base.astro'
 import { getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { collectionDateSortProjects, collectionRelevanceSortProjects } from '@/utils/date'
-import { getTechnologyPath } from '@/utils/links'
 import { sortTechnologyCountsByInterest } from '@/utils/technologies'
 
 import '@/styles/pages/projects.css'
@@ -180,22 +179,7 @@ const projectsListSchema = createProjectCollectionSchema(
           <p>{t(snapshotKey, { count: technologies.length, projects: sideProjects.length })}</p>
           <a class="mono-text-link" href={localizePath('/technologies/', locale)}><RollText>{t('collection.allTechnologies')}</RollText> <ArrowExchange direction="right" /></a>
         </MonoHeading>
-        <div data-projects-lanes>
-          {toolkitLanes.map((lane, index) => (
-            <section aria-labelledby={`projects-lane-${lane.id}`} data-projects-lane>
-              <div data-projects-lane-head>
-                <span aria-hidden="true" data-projects-lane-index>({String(index + 1).padStart(2, '0')})</span>
-                <h3 id={`projects-lane-${lane.id}`}>{lane.title}</h3>
-                <p>{lane.description}</p>
-              </div>
-              <ul class="@container/sculpted-tags" data-projects-lane-tags>
-                {lane.items.map(([name, count]) => (
-                  <li><SculptedTag count={count} href={localizePath(getTechnologyPath(name), locale)} label={name} /></li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <ToolkitLanes idPrefix="projects-lane" lanes={toolkitLanes} />
       </section>
     )}
   </div>
