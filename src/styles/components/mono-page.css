@@ -67,6 +67,7 @@
 
 [data-mono-stage-intro] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-column: 3 / 5;
   align-content: start;
   gap: calc(1.5 * var(--u));
@@ -75,6 +76,7 @@
 
 [data-mono-stage-copy] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(0.75 * var(--u));
 }
 
@@ -178,23 +180,7 @@
   font-size: max(0.875rem, 0.17em);
 }
 
-/* A count beside a title that wraps sits level with the last line's capitals instead of
-   floating between the lines: the title's size is registered as a length, so the count can
-   read it in its own units and raise its baseline to the title's cap height. */
-@property --mono-head-size {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-:is([data-mono-stage-title], [data-mono-head] > :is(h2, h3)) {
-  --mono-head-size: 1em;
-}
-
-:is([data-mono-stage-title], [data-mono-head] > :is(h2, h3)) > .mono-count {
-  line-height: 1;
-  vertical-align: calc(0.6 * var(--mono-head-size) - 0.7em);
-}
+/* Counts beside titles: see the `.mono-count` alignment in partials/mono.css. */
 
 /* Centre: one column, like the /work/ stage. */
 [data-mono-stage][data-layout="center"] {
@@ -457,6 +443,16 @@ html[data-motion="pending"]
 [data-mono-head] > :is(h2, h3) {
   grid-column: 1;
   margin: 0;
+}
+
+/* The display size yields to the longest word (MonoHeading --title-word), as on the stage:
+   the sheet's width less its gutters, shared by that many letters. Zero specificity beyond the
+   class, so a page that sets its own title size keeps it. */
+:where([data-mono-head][data-size="title"]) > .mono-title {
+  font-size: min(
+    clamp(3rem, 7.5vw, calc(7.5 * var(--mono-rem))),
+    calc((100cqi - 2 * var(--mono-gutter)) / (var(--title-word, 1) * 0.55))
+  );
 }
 
 [data-mono-head][data-size="statement"] > :is(h2, h3) {

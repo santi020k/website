@@ -202,7 +202,9 @@
    label repeats the link's purpose, so it is generated content, hidden from assistive
    technology and kept out of the page's copy. */
 [data-contact-email-pill] {
-  --pill-size: calc(0.62 * var(--email-size));
+  /* On phones the address shrinks to fit the line; the circle and its arrow keep a floor so
+     the arrow still reads as one instead of a speck. */
+  --pill-size: max(1.75rem, calc(0.62 * var(--email-size)));
   position: relative;
   display: block;
   width: var(--pill-size);
@@ -248,7 +250,7 @@
   width: var(--pill-size);
   height: var(--pill-size);
   flex-shrink: 0;
-  font-size: calc(0.25 * var(--email-size));
+  font-size: max(0.75rem, calc(0.25 * var(--email-size)));
 }
 
 [data-contact-email-arrow] svg {

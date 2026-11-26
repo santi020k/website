@@ -198,11 +198,14 @@
   outline-offset: 3px;
 }
 
+/* Capped by the panel's width (cqi), so a long Spanish word such as "Construyendo" still fits a
+   small phone with enlarged text. */
 [data-mono-contact-banner] {
   justify-self: end;
   max-width: 30rem;
   color: #fff;
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-size: min(clamp(1.75rem, 2.6vw, 2.5rem), 9cqi);
+  overflow-wrap: break-word;
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -210,7 +213,10 @@
   text-wrap: balance;
 }
 
-@container home-contact (width < 64rem) {
+/* Three columns need room for the banner beside the 20rem portrait and the 27rem card: below
+   about 76rem its column fell under 11rem and the line broke into eight short rows, so the
+   banner takes its own row instead. */
+@container home-contact (width < 76rem) {
   [data-mono-contact-grid] {
     grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
   }

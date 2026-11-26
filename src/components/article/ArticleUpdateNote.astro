@@ -20,21 +20,21 @@ const { title } = Astro.props
 </Callout>
 
 <style>
+  /* v6: a ruled note between ink and hairline rules, its title as a (Label), the way the
+     studio pages set an aside. No lavender folio. */
   :global([data-article-update-note]) {
-    --update-note-accent: hsl(var(--brand));
+    --update-note-accent: hsl(var(--ink));
     container: update-note / inline-size;
     display: block;
     margin-block: 2.5rem;
     padding: 0;
-    border: 1px solid hsl(var(--line));
-    border-radius: 0.375rem 1.75rem 1.75rem 1.75rem;
-    background: hsl(var(--surface));
+    border: 0;
+    border-top: 1px solid hsl(var(--ink));
+    border-bottom: 1px solid hsl(var(--line));
+    border-radius: 0;
+    background: transparent;
     color: hsl(var(--ink));
     box-shadow: none;
-  }
-
-  :global(:root[data-theme="santi020k-dark"] [data-article-update-note]) {
-    --update-note-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
   }
 
   [data-update-note-header] {
@@ -42,18 +42,27 @@ const { title } = Astro.props
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem;
-    padding: 1.1875rem 1.625rem;
-    border-radius: 0.3125rem 1.6875rem 0 0;
-    background: hsl(var(--brand-soft));
-    color: var(--update-note-accent);
+    padding: 1rem 0 0;
+    color: hsl(var(--ink-soft));
   }
 
   [data-update-note-header] p {
     min-width: 0;
     margin: 0;
-    color: inherit;
-    font: 500 0.875rem/1.6 var(--font-sans);
+    color: hsl(var(--ink));
+    font: 500 0.8125rem/1.6 var(--font-sans);
+    letter-spacing: -0.005em;
     overflow-wrap: anywhere;
+  }
+
+  [data-update-note-header] p::before {
+    content: "(" / "";
+    color: hsl(var(--brand-solid));
+  }
+
+  [data-update-note-header] p::after {
+    content: ")" / "";
+    color: hsl(var(--brand-solid));
   }
 
   [data-update-note-header] :global(svg) {
@@ -63,7 +72,7 @@ const { title } = Astro.props
   }
 
   [data-update-note-body] {
-    padding: 1.5625rem 1.75rem 1.75rem;
+    padding: 1rem 0 1.5rem;
     font: 400 1.125rem/1.8 var(--font-sans);
     overflow-wrap: anywhere;
   }
@@ -88,13 +97,7 @@ const { title } = Astro.props
     text-decoration-thickness: 2px;
   }
 
-  @container update-note (width < 30rem) {
-    [data-update-note-header] { padding: 1.125rem 1.25rem; }
-    [data-update-note-body] { padding: 1.375rem; }
-  }
-
   @container update-note (width < 18rem) {
-    [data-update-note-header] { gap: 0.75rem; padding: 1rem; }
-    [data-update-note-body] { padding: 1.125rem; }
+    [data-update-note-header] { gap: 0.75rem; }
   }
 </style>

@@ -98,24 +98,8 @@
   font-size: min(clamp(1.75rem, 3.4vw, calc(3.25 * var(--u))), 8.5cqi);
 }
 
-/* A count beside a title that wraps sits level with the last line's capitals, not between the
-   lines: the heading's size is registered as a length, so the count can read it in pixels. */
-@property --mono-head-size {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-[data-country-sheet] [data-mono-head] > :is(h2, h3),
-[data-mono-stage]:has([data-country-cover]) [data-mono-stage-title] {
-  --mono-head-size: 1em;
-}
-
-[data-country-sheet] [data-mono-head] .mono-count,
-[data-mono-stage]:has([data-country-cover]) [data-mono-stage-title] > .mono-count {
-  line-height: 1;
-  vertical-align: calc(0.6 * var(--mono-head-size) - 0.7em);
-}
+/* Counts beside display titles sit on the x-height of the last line: see `.mono-count` in
+   partials/mono.css. */
 
 [data-country-place-note] {
   max-width: 40ch;

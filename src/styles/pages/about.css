@@ -1106,10 +1106,11 @@
   }
 }
 
-/* Life: two photographs at sizes their sources can fill sharply. */
+/* Life: three photographs at sizes their sources can fill sharply. The wide night photo and the
+   two 4:5 portraits share one row, and their heights nearly match at these proportions. */
 [data-about-life-photos] {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1fr);
   align-items: end;
   gap: var(--mono-gutter);
   max-width: calc(76 * var(--u));
@@ -1123,7 +1124,8 @@
   aspect-ratio: 16 / 10;
 }
 
-[data-about-life-photo="family"] .mono-frame {
+[data-about-life-photo="family"] .mono-frame,
+[data-about-life-photo="newborn"] .mono-frame {
   aspect-ratio: 4 / 5;
 }
 
@@ -1146,12 +1148,14 @@
   height: 1rem;
 }
 
-@container about-content (width < 40rem) {
+/* Narrower: the night photo spans its own row and the two portraits stay side by side, so the
+   full-length family photo keeps its 4:5 frame instead of a crop that cuts heads or feet. */
+@container about-content (width < 56rem) {
   [data-about-life-photos] {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  [data-about-life-photo="family"] {
-    width: min(100%, 20rem);
+  [data-about-life-photo="city"] {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1226,9 +1230,16 @@
     rotate 520ms var(--ease-mono);
 }
 
-[data-about-explore-arrow] svg {
+/* Size the arrow's own box, not every SVG inside it: the glyph's nested SVGs fill that box,
+   so a percentage on them alone shrank the arrow to a speck. */
+[data-about-explore-arrow] [data-arrow-exchange] {
   width: 40%;
   height: 40%;
+}
+
+[data-about-explore-arrow] svg {
+  width: 100%;
+  height: 100%;
 }
 
 [data-about-explore-link]:is(:hover, :focus-visible) [data-about-explore-label] {

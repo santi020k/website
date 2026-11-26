@@ -151,11 +151,5 @@
   }
 }
 
-/* A wrapped display title sets its count at the top of the last line, where the tight
-   leading meets the line above: set it on that line's cap height instead. The title size is
-   mono-title's, so the offset follows it. */
-:is([data-portfolio-group], [data-project-purpose-group]) [data-mono-head] > .mono-title > .mono-count {
-  position: relative;
-  top: calc(0.97em - 0.72 * clamp(3rem, 7.5vw, calc(7.5 * var(--mono-rem))));
-  vertical-align: baseline;
-}
+/* Counts beside display titles sit on the x-height of the last line: see `.mono-count` in
+   partials/mono.css. */

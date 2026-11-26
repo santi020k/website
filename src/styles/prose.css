@@ -624,13 +624,19 @@
       @apply text-base leading-relaxed sm:text-lg;
     }
     @apply prose-th:whitespace-nowrap prose-th:text-ink prose-td:text-ink-soft;
+    /* v6: tables are ruled like the studio's index rows: an ink rule above the column
+       labels, hairlines between rows, and no folio, fill, or sculpted corner. Sticky row
+       labels take the sheet's colour so values scroll beneath them. */
     & :is([data-article-table-folio], [data-prose-table]) {
       --table-folio-accent: hsl(var(--brand));
+      --table-sheet: hsl(var(--canvas));
       container: table-folio / inline-size;
       margin-block: 2em;
-      border: 1px solid hsl(var(--line));
-      border-radius: 0.375rem 1.75rem 0.375rem 1.75rem;
-      background: hsl(var(--surface));
+      border: 0;
+      border-top: 1px solid hsl(var(--ink));
+      border-bottom: 1px solid hsl(var(--line));
+      border-radius: 0;
+      background: transparent;
       box-shadow: none;
       overscroll-behavior-inline: contain;
     }
@@ -653,8 +659,9 @@
     }
 
     @variant dark {
-      & [data-prose-table] {
+      & :is([data-article-table-folio], [data-prose-table]) {
         --table-folio-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
+        --table-sheet: hsl(var(--surface));
       }
     }
 
@@ -668,12 +675,13 @@
 
     & [data-prose-table] thead {
       border-bottom: 0;
-      background: hsl(var(--brand-soft));
+      background: transparent;
     }
 
     & [data-prose-table] thead th {
-      padding: 1.0625rem 1.25rem;
-      color: var(--table-folio-accent);
+      padding: 0.875rem 1.25rem;
+      color: hsl(var(--ink-soft));
+      font-size: 0.8125rem;
       font-weight: 500;
       vertical-align: top;
     }
@@ -692,9 +700,13 @@
     }
 
     & [data-prose-table] tbody :is(td, th):first-child {
-      background: color-mix(in srgb, hsl(var(--brand-soft)) 28%, hsl(var(--surface)));
+      background: var(--table-sheet);
       color: hsl(var(--ink));
       font-weight: 500;
+    }
+
+    & [data-prose-table] :is(thead, tbody, tfoot) :is(td, th):first-child {
+      padding-inline-start: 0;
     }
 
     /* Anchored comparison keeps row labels beside the values during native scrolling. */
@@ -713,10 +725,10 @@
       border-inline-end: 1px solid hsl(var(--line));
     }
     & [data-article-table-folio] thead th:first-child {
-      background: hsl(var(--brand-soft));
+      background: var(--table-sheet);
     }
     & [data-article-table-folio] tfoot :is(td, th):first-child {
-      background: hsl(var(--surface));
+      background: var(--table-sheet);
     }
 
     /* At enlarged text sizes, leave the full viewport available to each column. */
@@ -752,7 +764,7 @@
     }
 
     & [data-prose-table]:focus-visible {
-      outline: 2px solid hsl(var(--accent));
+      outline: 2px solid hsl(var(--ink));
       outline-offset: 4px;
     }
     & :is([data-project-ledger], [data-checklist-ledger]) {

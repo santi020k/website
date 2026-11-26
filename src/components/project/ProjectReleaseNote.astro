@@ -51,7 +51,7 @@ const { labelledBy, states } = Astro.props
   :global([data-theme='santi020k-dark']) [data-project-release-note] { --release-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink))); }
   [data-release-lead] { margin: 0 0 1rem; font-size: 1.75rem; line-height: 1.5; letter-spacing: -0.015em; overflow-wrap: anywhere; }
   [data-release-lead] strong { font-weight: 500; color: var(--release-accent); }
-  [data-release-pending] { margin-top: 1.625rem; padding: 1.5rem; border-radius: 1.75rem 0.3125rem 1.75rem 0.3125rem; background: hsl(var(--brand-soft)); }
+  [data-release-pending] { margin-top: 1.625rem; padding: 1.5rem; border-radius: var(--radius-mono); background: hsl(var(--brand-soft)); }
   [data-release-label] { margin: 0 0 0.875rem; color: var(--release-accent); font-size: 0.75rem; font-weight: 500; line-height: 1.6; }
   h4 { margin: 0 0 1rem; font-size: 1.375rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.022em; overflow-wrap: anywhere; }
   [data-release-description] { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.8; }

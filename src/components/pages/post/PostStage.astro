@@ -144,7 +144,7 @@ const hasCover = Boolean(post.data.coverImage)
 
       {tags.length > 0 && (
         <div data-article-topics-container data-post-fact>
-          <h2 id="article-topics-heading"><span class="mono-label">{t('collection.topics')}</span></h2>
+          <h2 id="article-topics-heading" class="sr-only"><span class="mono-label">{t('collection.topics')}</span></h2>
           <nav aria-labelledby="article-topics-heading" data-article-topics>
             <ul>
               {tags.map(tag => (

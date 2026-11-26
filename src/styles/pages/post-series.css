@@ -236,6 +236,7 @@ a[data-focus-row]:focus-visible {
 
 [data-series-chapter-copy] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   min-width: 0;
 }
@@ -390,9 +391,12 @@ a[data-focus-row]:focus-visible {
     grid-row: auto;
     align-self: center;
   }
+  /* The open pill's reserved width would outgrow a phone row at enlarged text sizes; here
+     it opens into the reading-time row instead. */
   [data-series-chapter-arrow] {
     grid-column: 2;
     grid-row: auto;
+    min-width: 0;
   }
 }
 

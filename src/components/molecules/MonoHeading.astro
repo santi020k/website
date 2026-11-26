@@ -21,9 +21,25 @@ interface Props {
 
 const { as: Tag = 'h2', class: className, count, headingId, label, size = 'title', title } = Astro.props
 const hasAside = Astro.slots.has('default')
+// Like MonoStage, the display size yields to the longest word, so a long Spanish word
+// ("retroalimentación", "independientes") stays whole on a phone instead of breaking.
+const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
+const longestWord = Math.max(
+  ...title
+    .replace(/\.$/u, '')
+    .split(/\s+/u)
+    .map(word => Array.from(graphemes.segment(word)).length),
+  4
+)
 ---
 
-<div class:list={[className]} data-mono-head data-has-aside={hasAside ? '' : undefined} data-size={size}>
+<div
+  class:list={[className]}
+  data-mono-head
+  data-has-aside={hasAside ? '' : undefined}
+  data-size={size}
+  style={size === 'title' ? `--title-word: ${longestWord}` : undefined}
+>
   <p class="mono-kicker"><span class="mono-label">{label}</span></p>
   <Tag id={headingId} class={size === 'title' ? 'mono-title' : undefined}>
     {title}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}

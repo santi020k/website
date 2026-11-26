@@ -32,13 +32,21 @@ interface Props {
   rows: readonly ContactRow[]
   /** `large` (default) for destinations; `compact` for denser lists such as next steps. */
   size?: 'compact' | 'large'
+  /** `stacked` keeps the label over its kicker at every width, for rows in a half column. */
+  layout?: 'auto' | 'stacked'
   class?: string | undefined
 }
 
-const { class: className, rows, size = 'large' } = Astro.props
+const { class: className, layout = 'auto', rows, size = 'large' } = Astro.props
 ---
 
-<ol class:list={[className]} data-contact-rows data-motion-stagger data-size={size}>
+<ol
+  class:list={[className]}
+  data-contact-rows
+  data-layout={layout === 'stacked' ? 'stacked' : undefined}
+  data-motion-stagger
+  data-size={size}
+>
   {rows.map(({ arrow = 'up-right', attributes = {}, href, itemAttributes = {}, kicker, label, newTab }, index) => (
     <li {...itemAttributes}>
       {href === undefined ?

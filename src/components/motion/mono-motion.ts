@@ -185,7 +185,24 @@ const splitHeading = (heading: HTMLElement) => {
   for (const hidden of copy.querySelectorAll('[aria-hidden="true"]')) hidden.remove()
 
   const name = copy.textContent?.replaceAll(/\s+/g, ' ').trim()
+
+  // A count stays out of the split. Inside a word mask (an inline block with `vertical-align:
+  // top`) it would ride up to the top of the line box and float well above the title, instead
+  // of sitting level with the capitals where mono-page.css places it. A comment holds its place
+  // while the words are wrapped; callers fade it in with headingCounts().
+  const counts = all(':scope > .mono-count', heading)
+  const markers = counts.map(count => {
+    const marker = document.createComment('')
+
+    count.replaceWith(marker)
+
+    return marker
+  })
   const chars = split(heading, 'chars')
+
+  markers.forEach((marker, index) => {
+    marker.replaceWith(counts[index] as HTMLElement)
+  })
 
   if (name && !heading.hasAttribute('aria-label')) {
     heading.setAttribute('aria-label', name)
@@ -198,6 +215,9 @@ const splitHeading = (heading: HTMLElement) => {
 
   return chars
 }
+
+// The counts splitHeading leaves whole; they fade in as the letters land.
+const headingCounts = (heading: HTMLElement | null | undefined) => (heading ? all(':scope > .mono-count', heading) : [])
 
 /* ─── Greeting hand-off ───────────────────────────────────────────────────── */
 // MonoPreloader.astro owns the greeting; the opening starts as its panel lifts.
@@ -325,9 +345,14 @@ const workOpening = () => {
   gsap.set(lines, { yPercent: 105 })
   gsap.set(all('.mono-kicker, [data-work-stage-actions] > *', stage), { autoAlpha: 0, y: 16 })
 
+  const counts = headingCounts(heading)
+
+  gsap.set(counts, { autoAlpha: 0 })
+
   timeline
     .to(letters, { yPercent: 0, duration: 0.9, stagger: 0.022 })
     .to(lines, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.12)
+    .to(counts, { autoAlpha: 1, duration: 0.6 }, 0.45)
     .to(
       all('.mono-kicker, [data-work-stage-actions] > *', stage),
       { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05 },
@@ -375,6 +400,8 @@ const pageOpening = () => {
   const letterStagger = Math.min(0.02, 0.5 / Math.max(letters.length, 1))
 
   step(letters, { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: letterStagger }, 0)
+
+  step(headingCounts(title), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.45)
 
   step(lines, { yPercent: 105 }, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.1)
 
@@ -602,15 +629,15 @@ const revealTitles = () => {
 
     queue(title, () => {
       const chars = splitHeading(title)
+      const counts = headingCounts(title)
 
-      return () =>
-        gsap.from(chars, {
-          yPercent: 115,
-          duration: 1,
-          ease: ease.out,
-          stagger: 0.022,
-          scrollTrigger: { trigger: title, start: 'top 85%' }
-        })
+      return () => {
+        const scrollTrigger = { trigger: title, start: 'top 85%' }
+
+        gsap.from(chars, { yPercent: 115, duration: 1, ease: ease.out, stagger: 0.022, scrollTrigger })
+
+        if (counts.length > 0) gsap.from(counts, { autoAlpha: 0, duration: 0.6, delay: 0.45, scrollTrigger })
+      }
     })
   }
 

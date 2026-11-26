@@ -109,24 +109,8 @@
   font-size: min(clamp(2.5rem, 7.5vw, calc(7.5 * var(--u))), 12cqi);
 }
 
-/* A count beside a title that wraps sits level with the last line's capitals, not between the
-   lines: the heading's size is registered as a length, so the count can read it in pixels. */
-@property --mono-head-size {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-[data-speaking-sheet] :is([data-mono-head] > :is(h2, h3), [data-speaking-sticky-heading] > h2),
-[data-mono-stage]:has([data-speaking-guide]) [data-mono-stage-title] {
-  --mono-head-size: 1em;
-}
-
-[data-speaking-sheet] :is([data-mono-head], [data-speaking-sticky-heading] > h2) .mono-count,
-[data-mono-stage]:has([data-speaking-guide]) [data-mono-stage-title] > .mono-count {
-  line-height: 1;
-  vertical-align: calc(0.6 * var(--mono-head-size) - 0.7em);
-}
+/* Counts beside display titles sit on the x-height of the last line: see `.mono-count` in
+   partials/mono.css. */
 
 [data-speaking-index] {
   color: hsl(var(--brand));

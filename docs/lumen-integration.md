@@ -62,10 +62,8 @@ homepage, Work, Portfolio, Projects, technology and blog indexes, and covers are
 
 Lumen primitives the v6 pages still compose:
 
-- `/work/` results use `Stat` with `variant="bare"`; `CareerTimeline` uses `Timeline`
-  with one unstyled `Card` per linked role.
-- `SculptedTag` wraps `Link` with `variant="inherit"` for topic and technology links on
-  `/work/` and `/projects/`.
+- `/work/` counts up its numbers with `AnimatedNumber`; its career rows and the toolkit
+  chips (`ToolChip`, shared with `/projects/`) are native links.
 - The blog topic index uses `Input` and `Toggle` for search and sort; the technology index
   uses `Input` for its search.
 
@@ -131,7 +129,7 @@ composition and content reports belong in this repository. Security reports foll
   text resizing, shifting reading targets or separating joined frames. A single
   override in `base.css` keeps their geometry synchronized; remove it when the
   shared reset no longer creates these implicit transitions.
-- Linked topics and technology counts use `SculptedTag`.
+- Linked technology counts use `ToolChip` (a native link); topic filters use the blog chips.
 - The Projects technology snapshot composes Connected stack from an unstyled Lumen
   `Card`, one `AnimatedNumber` total, native linked lists, and a Lumen `Link` with a
   decorative `Icon` in its footer. The heading and count explanation replace the outer
@@ -243,7 +241,7 @@ composition and content reports belong in this repository. Security reports foll
   stack them at narrow widths. A single eligible post fills the row, and no eligible posts
   produce no section. Explicit collection references preserve editorial intent, while the
   shared resolver excludes drafts and scheduled posts even in development.
-- `ProjectReleaseNote` uses a prominent current-release lead and a sculpted pending-state
+- `ProjectReleaseNote` uses a prominent current-release lead and a rounded (`--radius-mono`) pending-state
   note, with native Lumen links. Both states retain their authored availability qualifications;
   platform preparation and provider approval never become active publishing controls.
 - `ProjectSynthesis` composes Synthesis spread with a named semantic section, a Markdown
@@ -330,8 +328,8 @@ composition and content reports belong in this repository. Security reports foll
   this grid and hide its headers so all commands remain readable in document order.
 - Organization carousel controls use Lumen `Button` with `size="icon"` and `variant="secondary"`.
   The site retains its responsive pagination and focused-link visibility controller.
-- Blog topic links delegate `aria-current="page"` through `SculptedTag` to Lumen `Link`,
-  so the selected topic and All posts link expose their current-page state.
+- Blog topic chips set `aria-current` on the selected topic and the All posts link, so
+  they expose their current-page state.
 - The resume print stylesheet hides Lumen's `SkipLink` through its documented `data-slot`
   attribute (`[data-slot="skip-link"]`) rather than the private `.ui-skip-link` class Lumen
   happens to render it with.
@@ -723,8 +721,7 @@ ThemeToggle uses the public sun and moon slots. TravelMap uses `world-map`,
 `world-map-frame`, and `world-map-zoom-controls` slots, plus public `data-ui-world-map-*`
 hooks for the viewport, countries, selection control, inspection, and highlights. Its plot,
 selection overlay, and select-label wrapper still require scoped internal selectors because
-5.0.0 does not expose matching public parts. The career timeline uses consumer-owned
-rows inside `Timeline`; it does not depend on `TimelineItem` internals.
+5.0.0 does not expose matching public parts.
 
 The product film adopts v5's deferred caption tracks, loading feedback, explicit retry, and
 page lifecycle cleanup while retaining responsive sources, native controls, the transcript,

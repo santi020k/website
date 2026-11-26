@@ -55,7 +55,9 @@
   text-wrap: pretty;
 }
 
-@container about-content (width < 44rem) {
+/* The year column is what is left beside the 30u beat, and the year mark is about a third of
+   the sheet wide: below 50rem it no longer fits, and its period ran into the beat (768px). */
+@container about-content (width < 50rem) {
   [data-about-year] {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;

@@ -441,8 +441,9 @@ Always add `aria-hidden="true"` on decorative icons. For standalone icon buttons
 ### Badges
 
 Use the `mono-pill` utility (`src/styles/partials/mono.css`) for calls to action and labels,
-and `SculptedTag` for linked topics and technology counts; it preserves the current-page
-state through Lumen `Link`.
+and `ToolChip` (`src/components/atoms/ToolChip.astro`) for linked technology counts: an outline
+pill with a parenthetical count that fills violet on hover or focus, or when `aria-current`
+is set.
 
 ### Cards
 

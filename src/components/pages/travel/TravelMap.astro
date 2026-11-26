@@ -48,7 +48,7 @@ const labels =
     />
     <Card variant="unstyled" data-travel-controls data-lenis-prevent hidden>
       <div data-travel-picker>
-        <p id="travel-picker-label" data-travel-picker-label><span>{t('page.exploreACountry')}</span><Icon name="globe-2" data-travel-controls-globe /></p>
+        <p id="travel-picker-label" data-travel-picker-label><span class="mono-label">{t('page.exploreACountry')}</span><Icon name="globe-2" data-travel-controls-globe /></p>
         <Select aria-labelledby="travel-picker-label" id="travel-country-picker" options={pickerOptions} placeholder={controlCopy.placeholder} />
       </div>
       <Icon name="rotate-ccw" data-travel-controls-reset />
@@ -143,7 +143,7 @@ const labels =
     max-width: min(19rem, calc(100% - 2 * var(--travel-inset)));
     padding: 0.5rem 1.125rem 0.5rem 0.5rem;
     border: 1px solid hsl(0 0% 100% / 0.12);
-    border-radius: .375rem 1.25rem .375rem 1.25rem;
+    border-radius: 999px;
     background: color-mix(in srgb, var(--color-mono-night) 72%, transparent);
     box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.06);
     -webkit-backdrop-filter: blur(12px);
@@ -159,7 +159,7 @@ const labels =
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: .25rem .75rem .25rem .75rem;
+    border-radius: 50%;
     background: color-mix(in srgb, var(--color-mono-violet) 12%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-mono-violet) 28%, transparent);
   }
@@ -224,7 +224,7 @@ const labels =
     translate: calc(var(--travel-tip-x, 0px) - 50%) calc(var(--travel-tip-y, 0px) - 100%);
     padding: .375rem .625rem;
     border: 1px solid hsl(var(--line));
-    border-radius: .3125rem .875rem .3125rem .875rem;
+    border-radius: var(--radius-mono);
     background: hsl(var(--surface));
     box-shadow: var(--shadow-sm);
     color: hsl(var(--ink));
@@ -247,9 +247,10 @@ const labels =
     padding: 0;
     color: hsl(var(--ink));
     border: 1px solid hsl(var(--line));
-    border-radius: .375rem 2rem .375rem 2rem;
-    background: hsl(var(--surface));
+    border-radius: 1.5rem;
+    background: hsl(var(--canvas));
     box-shadow: none;
+    overflow: clip;
   }
 
   [data-travel-controls][hidden] { display: none; }
@@ -269,8 +270,8 @@ const labels =
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem;
-    color: hsl(var(--travel-navigation-accent));
-    font-size: .75rem;
+    color: hsl(var(--ink));
+    font-size: .8125rem;
     font-weight: 500;
     line-height: 1.5;
   }
@@ -289,7 +290,7 @@ const labels =
     border: 0;
     border-bottom: 1px solid hsl(var(--line));
     border-radius: 0;
-    background-color: hsl(var(--surface));
+    background-color: transparent;
     box-shadow: none;
     color: hsl(var(--ink));
     font-size: 1.5625rem;
@@ -309,8 +310,8 @@ const labels =
     max-height: min(22rem, 55vh);
     padding: .375rem;
     border-color: hsl(var(--line));
-    border-radius: .375rem 1.25rem .375rem 1.25rem;
-    background: hsl(var(--surface));
+    border-radius: 1rem;
+    background: hsl(var(--canvas));
     /* It can float over the light notebook sheet, so it needs a clear lift. */
     box-shadow: 0 .375rem 1rem -.25rem hsl(258 41% 8% / 0.18), 0 1.75rem 3.5rem -1rem hsl(258 41% 8% / 0.38);
     overscroll-behavior: contain;
@@ -323,7 +324,7 @@ const labels =
     gap: .75rem;
     min-height: 2.75rem;
     padding: .5rem .75rem;
-    border-radius: .3125rem .875rem .3125rem .875rem;
+    border-radius: var(--radius-mono);
     color: hsl(var(--ink));
     font-size: .9375rem;
     font-weight: 500;
@@ -337,8 +338,8 @@ const labels =
     font-size: .6875rem;
     letter-spacing: .14em;
   }
-  [data-travel-picker] :global([data-ui-select-option]:is(:hover, :focus-visible)) { background: hsl(var(--brand-soft)); color: hsl(var(--ink)); }
-  [data-travel-picker] :global([data-ui-select-option][aria-selected="true"]) { background: hsl(var(--brand-soft)); color: hsl(var(--travel-navigation-accent)); }
+  [data-travel-picker] :global([data-ui-select-option]:is(:hover, :focus-visible)) { background: hsl(var(--surface-muted)); color: hsl(var(--ink)); }
+  [data-travel-picker] :global([data-ui-select-option][aria-selected="true"]) { background: hsl(var(--surface-muted)); color: hsl(var(--travel-navigation-accent)); }
   [data-travel-picker] :global([data-ui-select-option][aria-selected="true"]::before) { color: hsl(var(--travel-navigation-accent)); }
   [data-travel-picker] :global([data-ui-select-option]:focus-visible) { outline: 2px solid hsl(var(--travel-navigation-accent)); outline-offset: -2px; }
 
@@ -361,8 +362,8 @@ const labels =
     padding: .625rem 1.25rem;
     border: 0;
     border-top: 1px solid hsl(var(--line));
-    border-radius: 0 0 .3125rem 1.9375rem;
-    background: hsl(var(--brand-soft));
+    border-radius: 0;
+    background: transparent;
   }
 
   [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] button) {
@@ -370,8 +371,8 @@ const labels =
     min-width: 44px;
     min-height: 44px;
     border-color: hsl(var(--line));
-    border-radius: .4375rem .875rem .4375rem .875rem;
-    background: hsl(var(--surface));
+    border-radius: 999px;
+    background: hsl(var(--canvas));
     color: hsl(var(--ink));
     font-size: .8125rem;
     font-weight: 500;
@@ -381,7 +382,7 @@ const labels =
   [data-travel-explorer] :global([data-ui-world-map-zoom="in"]),
   [data-travel-explorer] :global([data-ui-world-map-zoom="out"]) { width: 44px; height: 44px; }
   [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] [data-ui-world-map-zoom="reset"]) { gap: .5rem; margin-left: auto; border-color: transparent; background: transparent; white-space: normal; }
-  [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] [data-ui-world-map-zoom="reset"]:hover:not(:disabled)) { background: hsl(var(--surface)); }
+  [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] [data-ui-world-map-zoom="reset"]:hover:not(:disabled)) { background: hsl(var(--surface-muted)); }
 
   /* Beside the controls sheet, level with its top edge. */
   @container travel-atlas (width >= 64rem) {
@@ -406,8 +407,8 @@ const labels =
     overscroll-behavior: contain;
     padding: 0;
     border: 1px solid hsl(var(--line) / 0.65);
-    border-radius: 1.75rem 1.75rem 0.5rem 1.75rem;
-    background: hsl(var(--surface));
+    border-radius: 1.5rem;
+    background: hsl(var(--canvas));
     box-shadow: 0 2rem 4rem -1.5rem hsl(0 0% 0% / 0.6);
     color: hsl(var(--ink));
     scroll-margin-block: 7rem 5rem;
@@ -415,21 +416,24 @@ const labels =
 
   [data-travel-selection]:where([data-placement="left"]) { left: var(--travel-inset); right: auto; }
 
-  [data-travel-cover] { padding: 1.5rem 1.5rem 1.75rem; border-radius: 1.6875rem 1.6875rem 0 0; background: hsl(var(--brand-soft)); }
+  [data-travel-cover] { padding: 1.5rem 1.5rem 1.75rem; border-radius: calc(1.5rem - 1px) calc(1.5rem - 1px) 0 0; background: hsl(var(--surface)); }
   [data-travel-selection-body] { padding: 0 1.5rem 0.5rem; }
   [data-travel-selection-header] { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-  [data-travel-category] { color: hsl(var(--ink-soft)); font-size: 0.625rem; font-weight: 500; line-height: 1.6; letter-spacing: 0.1em; text-transform: uppercase; }
+  /* Labels read as the studio's (Labels): sentence case between violet parentheses. */
+  [data-travel-category] { color: hsl(var(--ink)); font-size: 0.8125rem; font-weight: 500; line-height: 1.6; letter-spacing: -0.005em; }
+  :is([data-travel-category], [data-travel-places-heading])::before { content: "(" / ""; color: hsl(var(--brand-solid)); }
+  :is([data-travel-category], [data-travel-places-heading])::after { content: ")" / ""; color: hsl(var(--brand-solid)); }
   [data-travel-destination] { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-top: 0.75rem; }
   [data-travel-destination] > div { min-width: 0; }
   [data-travel-code] { display: inline-block; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid hsl(var(--line)); color: hsl(var(--travel-navigation-accent)); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; }
-  [data-travel-country] { margin: 0; font-size: 2rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.034em; overflow-wrap: break-word; }
+  [data-travel-country] { margin: 0; font-size: 2.25rem; font-weight: 600; line-height: 1; letter-spacing: -0.05em; overflow-wrap: break-word; }
   [data-travel-silhouette] { flex-shrink: 0; width: 5.5rem; height: 5.5rem; fill: hsl(var(--surface)); stroke: hsl(var(--travel-navigation-accent)); stroke-width: 1; }
   [data-travel-silhouette] path { vector-effect: non-scaling-stroke; }
   [data-travel-ledger] { padding-block: 1.375rem; border-bottom: 1px solid hsl(var(--line)); }
   [data-travel-visits] { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; color: hsl(var(--ink)); font-size: 0.8125rem; line-height: 1.7; }
   [data-travel-visit-total] { color: hsl(var(--travel-navigation-accent)); font-size: 3rem; line-height: 1; font-weight: 500; letter-spacing: -0.025em; }
   [data-travel-places-section] { padding-block: 1.25rem; }
-  [data-travel-places-heading] { margin-bottom: 0.75rem; color: hsl(var(--ink-soft)); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+  [data-travel-places-heading] { margin-bottom: 0.75rem; color: hsl(var(--ink)); font-size: 0.8125rem; font-weight: 500; letter-spacing: -0.005em; }
   [data-travel-places] { padding: 0; list-style: none; }
   [data-travel-places] :global(li) { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.625rem; border-bottom: 1px solid hsl(var(--line)); color: hsl(var(--ink)); font-size: 0.875rem; line-height: 1.6; overflow-wrap: break-word; }
   [data-travel-places] :global(li:last-child) { padding-bottom: 0; border-bottom: 0; }
@@ -438,14 +442,14 @@ const labels =
   [data-travel-empty], [data-travel-note] { color: hsl(var(--ink-soft)); font-size: 0.75rem; line-height: 1.8; }
   [data-travel-note] { margin-top: 0.875rem; }
   [data-travel-selection-footer] { display: flex; align-items: center; gap: 0.75rem; border-top: 1px solid hsl(var(--line) / 0.65); }
-  [data-travel-explorer] :global([data-travel-close]) { flex-shrink: 0; width: 2.75rem; min-width: 2.75rem; height: 2.75rem; border-radius: 0.875rem; background: hsl(var(--surface)); }
-  [data-travel-explorer] :global([data-travel-next]) { position: relative; display: flex; justify-content: start; gap: 1rem; min-width: 0; width: 100%; max-width: 100%; min-height: 4.5rem; padding: 0.75rem 3.25rem 0.75rem 0.5rem; border-radius: 0.875rem; background: transparent; transform: none; scroll-margin-block: 1rem; color: hsl(var(--ink)); font-size: 0.75rem; font-weight: 500; text-align: left; white-space: normal; }
-  [data-travel-explorer] :global([data-travel-previous]) { flex-shrink: 0; width: 2.75rem; height: 2.75rem; border: 1px solid hsl(var(--line) / 0.65); border-radius: 0.875rem; color: hsl(var(--ink)); scroll-margin-block: 1rem; }
+  [data-travel-explorer] :global([data-travel-close]) { flex-shrink: 0; width: 2.75rem; min-width: 2.75rem; height: 2.75rem; border-radius: 50%; background: hsl(var(--surface-muted)); }
+  [data-travel-explorer] :global([data-travel-next]) { position: relative; display: flex; justify-content: start; gap: 1rem; min-width: 0; width: 100%; max-width: 100%; min-height: 4.5rem; padding: 0.75rem 3.25rem 0.75rem 0.5rem; border-radius: var(--radius-mono); background: transparent; transform: none; scroll-margin-block: 1rem; color: hsl(var(--ink)); font-size: 0.75rem; font-weight: 500; text-align: left; white-space: normal; }
+  [data-travel-explorer] :global([data-travel-previous]) { flex-shrink: 0; width: 2.75rem; height: 2.75rem; border: 1px solid hsl(var(--line) / 0.65); border-radius: 50%; color: hsl(var(--ink)); scroll-margin-block: 1rem; }
   [data-travel-previous-label] { display: none; }
   [data-travel-next-copy] { display: grid; gap: 0.25rem; }
   [data-travel-next-copy] > :first-child { color: hsl(var(--ink-soft)); font-size: 0.625rem; font-weight: 400; }
   [data-travel-next-country] { font-size: 0.875rem; }
-  [data-travel-next-arrow] { position: absolute; top: 50%; right: 0.5rem; transform: translateY(-50%); display: grid; flex-shrink: 0; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; color: hsl(var(--travel-navigation-accent)); background: hsl(var(--brand-soft)); transition: background-color 160ms ease, color 160ms ease; }
+  [data-travel-next-arrow] { position: absolute; top: 50%; right: 0.5rem; transform: translateY(-50%); display: grid; flex-shrink: 0; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: hsl(var(--ink)); background: hsl(var(--surface-muted)); transition: background-color 160ms ease, color 160ms ease; }
   [data-travel-explorer] :global([data-travel-next]:is(:hover, :focus-visible)) { color: hsl(var(--travel-navigation-accent)); }
   [data-travel-explorer] :global([data-travel-next]:is(:hover, :focus-visible)) [data-travel-next-country] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
   [data-travel-explorer] :global([data-travel-next]:is(:hover, :focus-visible)) [data-travel-next-arrow] { color: hsl(var(--on-brand)); background: hsl(var(--brand-solid)); }

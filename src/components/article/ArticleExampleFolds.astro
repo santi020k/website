@@ -86,9 +86,9 @@ const locale = getLocale(Astro.url.pathname)
     min-height: 44px;
     max-width: 100%;
     margin-inline-start: auto;
-    padding: .5rem .75rem;
-    border-radius: .75rem .75rem .25rem .75rem;
-    color: var(--folio-accent);
+    padding: .5rem 1rem;
+    border-radius: 999px;
+    color: hsl(var(--ink));
     background: hsl(var(--canvas));
     white-space: normal;
     font: 500 .8125rem/1.6 var(--font-sans);
@@ -107,8 +107,9 @@ const locale = getLocale(Astro.url.pathname)
   }
 
   :global([data-article-prose] [data-fold-return]:hover) {
-    border-color: currentColor;
-    background: hsl(var(--brand-soft));
+    border-color: hsl(var(--ink));
+    background: hsl(var(--ink));
+    color: hsl(var(--canvas));
   }
 
   @container code-folio (width < 27rem) {

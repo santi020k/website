@@ -48,7 +48,7 @@ test.describe('localized collection structured data', () => {
 
     for (const { route, cards, link } of [
       { route: '/projects/', cards: '[data-project-gallery-card]', link: '[data-project-case-study]' },
-      { route: '/work/', cards: '[data-career-row]', link: '[data-career-link]' },
+      { route: '/work/', cards: '[data-work-row-item]', link: '[data-work-row]' },
       { route: '/technologies/typescript/', cards: '[data-project-gallery-card]', link: 'a.projects-editorial-link' }
     ]) {
       test(`${prefix || 'English'} ${route} schema matches its visible project destinations`, async ({ page }) => {

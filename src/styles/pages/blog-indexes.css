@@ -325,6 +325,7 @@
 
 [data-blog-row-main] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
   min-width: 0;
 }
@@ -485,10 +486,13 @@
     grid-row: 3;
     padding: 0;
   }
+  /* The open pill's reserved width would outgrow a phone row at enlarged text sizes; here
+     it opens over the meta line instead. */
   [data-blog-row-arrow] {
     grid-column: 2;
     grid-row: 1;
     align-self: center;
+    min-width: 0;
   }
   [data-blog-row-arrow] [data-read-pill] {
     --read-pill-size: 2.25rem;
@@ -618,9 +622,11 @@ a[data-pager-previous]:hover {
   min-width: 0;
 }
 
+/* The floor gives way to the container on narrow screens, so "Production" still fits a phone at
+   enlarged text sizes. */
 [data-blog-series-main] h3 {
   margin: 0;
-  font-size: clamp(2rem, 4.4cqi, calc(4 * var(--u)));
+  font-size: clamp(min(2rem, 10cqi), 4.4cqi, calc(4 * var(--u)));
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.05em;
@@ -1434,6 +1440,7 @@ a[data-pager-previous]:hover {
   position: sticky;
   top: 7rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 0.75rem;
 }
@@ -1447,7 +1454,8 @@ a[data-pager-previous]:hover {
 [data-technology-intro] h3 {
   margin: 0;
   color: hsl(var(--ink));
-  font-size: clamp(2.5rem, 5cqi, calc(4.5 * var(--u)));
+  /* The floor gives way on a phone with enlarged text, so "Específicas" and its count still fit the sheet. */
+  font-size: clamp(min(2.5rem, 14cqi), 5cqi, calc(4.5 * var(--u)));
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.05em;
@@ -1660,6 +1668,41 @@ a[data-pager-previous]:hover {
   [data-technology-search-counter] {
     padding: 0;
     text-align: start;
+  }
+}
+
+/* Very narrow tables (a small phone, or enlarged text): three right-aligned figure columns no longer
+   fit their labels, so the header steps aside and each row reads as a sentence. The name takes its
+   own line and the figures follow with their words, the same words screen readers already hear. */
+@container technology-table (width < 18rem) {
+  [data-technology-head] {
+    display: none;
+  }
+  [data-technology-item] > a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+  [data-technology-label],
+  [data-technology-match-group] {
+    flex-basis: 100%;
+  }
+  :is([data-technology-project-count], [data-technology-post-count], [data-technology-since]) {
+    text-align: start;
+  }
+  :is([data-technology-project-count], [data-technology-post-count], [data-technology-since]) > .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  [data-technology-post-count] > [aria-hidden="true"] {
+    display: none;
   }
 }
 

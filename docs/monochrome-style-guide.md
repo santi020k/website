@@ -113,6 +113,17 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
 - **Hover roll**: `RollText` wraps short labels in links and pills; on hover the words
   slide up and a text-shadow twin rises into place, so the label is read once. Fine
   pointers only, single-line, never in forced colors.
+- **Search**: the header's dialog (`components/search/`) on the canvas, with "(Site index)",
+  a pill field with an ink focus ring, and "(Labels)" for groups and result types. Each open
+  replays its opening: the title rises letter by letter in masks, the label and copy fade
+  up, the close button turns in, and the field opens from its start like a typed line.
+  Rows rise in turn, but only the ones that were not already showing, so typing never
+  replays the list (`row-entrances.ts`). The highlighted result, moved by pointer or keys,
+  takes a violet row fill that rises from below, with paper text; its ringed "+" turns into
+  the arrow on a paper disc (touch keeps the arrow) and its cover leans in. New covers lift
+  a tile-coloured curtain once they load and settle from 1.15. Suggestions fill and roll on
+  hover; the recovery action rolls and its icon turns. Reduced motion shows the dialog at
+  rest and cross-fades the fill; forced colors outline the highlighted result.
 - **Footer**: one footer on every route, the night sheet on a shallow arc: the wordmark,
   tagline, location, and résumé link, the "Explore" and "Elsewhere" columns with dot-led
   links, and the colophon. It carries no invitation of its own; content routes close on the
@@ -193,7 +204,20 @@ the engine or the greeting never arrives.
 
 A centered stage with the career span, `Selected work (n)`, the summary, and the three
 existing actions; then a white sheet with every client role that has cover art in a
-two-column grid, followed by the v5 counters, timeline, and toolkit in the wider measure.
+two-column grid. The rest of the sheet speaks the studio voice:
+
+- **Numbers:** home's counter tiles (label, `(00n)` index, the figure counting up, a caption,
+  and its source as a text link).
+- **The work, over time:** `MonoHeading`, then `pages/work/WorkTimeline.astro`: the résumé's
+  (Years) / (Company) / (Role) columns as linked rows: the year mark and dates, the company
+  with its main technologies, the role and summary, and a round arrow. Hover and focus
+  follow `/portfolio/`'s rows (the company turns violet, the arrow fills and turns, the other
+  rows step back); the crosshair opens "View case study". Under 60rem the copy moves under
+  the company; under 36rem the row is one column.
+- **Toolkit:** `MonoHeading` and `molecules/ToolkitLanes.astro`, shared with `/projects/`:
+  ruled lanes with an `(01)` index and `atoms/ToolChip.astro` chips (outline pills with a
+  parenthetical count that fill violet on hover or focus).
+- **Keep exploring:** the résumé and the technology index as `ContactRows`.
 
 ## About
 
@@ -250,8 +274,11 @@ Section ids stay stable for links from other pages, for example `#about-recommen
 ## Year mark
 
 Every project, talk, and story year uses `atoms/YearMark.astro`: the full year with the
-century at 40% opacity, the last two digits on odometer reels one line tall, and the brand
-period. Where the motion engine runs, the reels wait at zero and roll into place the first
+century set soft, the last two digits on odometer reels one line tall, and the brand
+period. The soft century still meets WCAG AA: 60% opacity on text-size marks (4.5:1), 50% on
+display-size marks of 24px and up (3:1), and 80% where the mark is already violet or soft
+ink. Hosts set `--year-mark-soft`; the list lives beside the mark's rules in `mono.css`.
+Inside a paper chip the mark takes the chip's ink. Where the motion engine runs, the reels wait at zero and roll into place the first
 time the mark is in view (an IntersectionObserver, so marks in sideways tracks roll when
 seen). Inside a link the reels spin one more turn on hover or keyboard focus and snap back to
 the same digit. The year is read once as text; the reels are hidden from assistive
@@ -367,10 +394,11 @@ metadata.
   blog cover, the series' first article's cover, or the project's landscape cover in a 16:9
   12px-radius frame at lower right (520×293, about half the card), both on the same bottom margin.
   The label sits in the bar at the top right, as on every other card: the post type,
-  "Blog series", or the project type and years. A case study takes its
-  project's primary color, darkened to 4.5:1 on the stage, for the parentheses and a stop after
-  plain names ("Astro Doctor."); package and domain names (`eslint-config-basic`, `Justbit.site`)
-  keep their spelling and take no stop.
+  "Blog series", or the project type and years. A case study takes its project's primary color,
+  darkened to 4.5:1 on the stage, for the parentheses and the stop. Case-study and series titles
+  always end with the stop, as on their pages ("ESLint Config Basic.", "ESLint in Practice.");
+  article titles keep their own punctuation, like the article stage. Project titles are natural
+  names, not package or domain names (the package name belongs in the case study's body).
 - **Home**: "Santiago / Molina." at poster scale on the night panel with the violet glow, beside
   the home portrait in the same frame as the Work with me card. Without a photo, `homeCard` falls
   back to the lavender stage with the column marks.
@@ -392,4 +420,8 @@ same display from the Spanish catalogs.
 - Letter-split headings are named by their words (`aria-label` set from the visible text,
   decorative counts excluded) and their letter spans are hidden.
 - No horizontal overflow at 320px or with 200% text; display type is container-sized.
+- Rows reflow rather than clip: grid tracks are `minmax(0, 1fr)`, display-size floors give way to
+  `cqi` on phones, and a row's open read pill gives up its reserved width. Under 18rem the
+  technology table drops its header and each row reads as a sentence ("12 projects", "9 posts",
+  "Since 2017"), using the words screen readers already hear.
 - Contrast: `--ink-muted` (36% lightness) passes AA on white and whitesmoke.

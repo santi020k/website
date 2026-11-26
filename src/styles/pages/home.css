@@ -788,7 +788,10 @@
   background: hsl(var(--surface));
 }
 
+/* Clear of the index in the corner: a long label ("People learning together", or its Spanish)
+   wraps before it instead of running under it on four narrow columns (1024px). */
 [data-mono-stat-label] {
+  padding-inline-end: 3rem;
   color: hsl(var(--ink-soft));
 }
 
