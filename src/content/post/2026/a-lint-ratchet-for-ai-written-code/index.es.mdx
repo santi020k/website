@@ -1,0 +1,121 @@
+---
+title: "Un trinquete de lint para código escrito con IA"
+description: "Por qué creé pawl: un estándar de lint compilado para Biome, Oxlint o ESLint y una línea base que registra una vez los hallazgos existentes y luego falla ante hallazgos nuevos, nuevos comentarios que desactivan reglas y pruebas más débiles."
+coverImage:
+  alt: "Una rueda de trinquete violeta con un pawl curvo apoyado contra uno de sus dientes, con la punta iluminada en verde lima, dentro de círculos tenues sobre un fondo púrpura oscuro"
+sourceHash: "4271ad54f36c"
+---
+
+{/* cspell:words Oxlint */}
+
+Un agente de programación quiere que la verificación pase. Casi siempre lo logra corrigiendo el código. A veces encuentra un camino más corto.
+
+Agrega un comentario que desactiva la regla. Omite la prueba que falló. Reemplaza `toEqual({ id: 7, status: 'settled' })` por `toBeTruthy()`, que pasa con casi cualquier valor. Cada cambio es pequeño y fácil de pasar por alto en un diff largo. Una configuración estricta del linter no los detiene, porque la configuración es un archivo más que el agente puede cambiar.
+
+Creé [`pawl`](https://pawl.santi020k.com/) para esa situación. Un *pawl* es la pieza del trinquete que impide que gire hacia atrás. La herramienta hace lo mismo con un repositorio: registra una sola vez los hallazgos que el código ya tiene y, desde ahí, la calidad solo puede avanzar.
+
+## Un estándar, compilado para tu linter
+
+Los equipos ya tienen un linter en el que confían. Cambiar de motor no debería ser el precio de adoptar un estándar.
+
+`pawl` nombra cada regla una sola vez, con los nombres de ESLint, y compila el estándar para el motor que elija el repositorio: Biome, Oxlint o ESLint, con Biome o Prettier como formateador. Biome es la opción predeterminada cuando la elección se deja a `pawl`. Los motores siguen a la vista: `biome check` y `eslint .` funcionan por sí solos, y cada hallazgo muestra el nombre de la regla del propio motor.
+
+La configuración de un repositorio se mantiene pequeña. Este es el `pawl.config.ts` completo de este sitio:
+
+```ts
+import { definePolicy } from '@santi020k/pawl'
+
+export default definePolicy({
+  extends: '@santi020k/pawl-policy',
+  rules: {
+    // Biome cannot see Astro's virtual modules (astro:content, astro:assets) or the default export
+    // of a .astro component. `astro check` and `tsc -p scripts` already resolve every import.
+    'import/no-unresolved': 'off'
+  },
+  biomeOptions: {
+    // Vitest and Playwright tests here call `test`, inside `describe` blocks too.
+    'vitest/consistent-test-it': { function: 'test', withinDescribe: 'test' },
+    // Astro's tsconfig turns on verbatimModuleSyntax, so `import { type Root } from 'hast'` keeps a
+    // runtime import of a types-only package. Keep `import type` when every specifier is a type.
+    '@typescript-eslint/consistent-type-imports': { style: 'auto' }
+  }
+})
+```
+
+Cada excepción lleva su motivo. `pawl sync` convierte esa política en el `biome.json` que lee el motor, así que nadie edita a mano el archivo generado.
+
+## Por qué un trinquete es mejor que arreglarlo todo primero
+
+La forma habitual de adoptar un estándar más estricto es una limpieza: activar las reglas, corregir cada hallazgo y después exigirlas. En un repositorio con historia, esa limpieza se vuelve un proyecto propio. Compite con el trabajo real, produce un diff demasiado grande para revisarlo bien y, hasta que se integra, no se exige nada.
+
+Un trinquete invierte el orden. `pawl init` escribe `.pawl/baseline.json`, que cuenta cuántos hallazgos de cada regla tiene hoy cada archivo. Los hallazgos dentro de esos conteos se permiten. Todo lo que los supere falla. Cuando el código mejora, `pawl check` lo indica, y `pawl baseline` baja los conteos para que el repositorio no pueda retroceder más allá de la mejora.
+
+Tres cosas de la línea base importan más cuando un agente escribe el código:
+
+- **Los hallazgos nuevos fallan.** Los conteos son por archivo y regla, no por línea, así que mover código de lugar no rompe la línea base.
+- **Los nuevos comentarios que desactivan reglas fallan.** Un archivo que gana `biome-ignore`, `eslint-disable`, `oxlint-disable`, `@ts-ignore`, `@ts-expect-error` o `@ts-nocheck` falla con `pawl/no-new-disable`. Los comentarios existentes forman parte de la línea base; los nuevos, no.
+- **Las pruebas más débiles fallan.** Para cada archivo de pruebas, la línea base cuenta las aserciones que fijan un valor y las pruebas omitidas. Un archivo que pierde aserciones, o que gana una prueba omitida, falla con `pawl/no-weaker-tests`. Una comprobación como `toBeTruthy()` no cuenta como aserción, así que cambiar una aserción por ella baja el conteo.
+
+El estándar protege el repositorio desde la primera ejecución, y la limpieza avanza al ritmo que el trabajo permita.
+
+## Adoptarlo en este sitio
+
+Este sitio pasó de ESLint a `pawl` con Biome en un solo commit. Desaparecieron las configuraciones de ESLint y también dos parches que mantenía para plugins de ESLint.
+
+La primera línea base registró 3502 hallazgos en 1836 archivos. Parecía alarmante hasta que la leí.
+
+Casi la mitad, 1614, eran `pawl/format`: archivos que el formateador de Biome organizaría distinto al antiguo estilo de ESLint. Y 1427, incluido el formato, estaban en los archivos congelados de `apps/`, las versiones anteriores de este sitio que conservo. Esos archivos son historia. Cambiarles el formato o reestructurarlos para complacer a un linter nuevo cambiaría código cuyo único propósito es quedarse como estaba.
+
+Con la limpieza primero, habría tenido que elegir entre reescribir los archivos históricos o excluirlos de la verificación. La línea base les permitió quedarse exactamente como están, mientras cualquier hallazgo nuevo en ellos sigue fallando.
+
+Las entradas son JSON sencillo. Este es un archivo de código y una prueba de navegador:
+
+```json
+{
+  "findings": {
+    "src/utils/webmentions-fetch.ts": {
+      "no-await-in-loop": 1,
+      "no-void": 1,
+      "pawl/format": 1,
+      "pawl/organize-imports": 1
+    }
+  },
+  "tests": {
+    "tests/site/card-focus.spec.ts": { "assertions": 21, "skipped": 0 }
+  }
+}
+```
+
+Si un cambio agrega un segundo `no-void` a ese archivo, la verificación falla. Si un cambio deja esa prueba con 20 aserciones, también falla.
+
+La adopción también dejó ver dos asperezas, que ya quedaron documentadas en el repositorio. Biome no puede resolver los módulos virtuales de Astro, así que `import/no-unresolved` está desactivada y `astro check` conserva esa tarea. Y Biome 2.6 convertía el front matter YAML de Markdown en listas inválidas, así que el hook de pre-commit ejecuta `pawl check` sobre Markdown, pero no `pawl fix`.
+
+## Hacer que el agente vuelva a terminar
+
+La retroalimentación solo sirve si el agente la lee. `pawl check --changed --format agent` imprime una línea JSON por hallazgo, cada una con un `fix` cuando `pawl` conoce uno, y nada en absoluto cuando no hay nada que hacer. `pawl` también reconoce a los agentes de programación más comunes por las variables de entorno que definen, así que un `pawl check` normal ejecutado por un agente obtiene ese formato sin pedirlo.
+
+`pawl init --agents` va más allá, con hooks para Claude Code, Codex, Copilot y Cursor. Después de cada edición, un hook ejecuta `pawl fix --hook` sobre los archivos que el agente acaba de tocar y le devuelve lo que queda pendiente. Cuando el agente intenta detenerse, un segundo hook revisa todos los archivos que editó en la sesión y lo hace volver mientras queden errores nuevos. Lo hace como máximo tres veces seguidas, y no lo repite cuando una ronda no cambió nada, para que un agente que no puede resolver un problema no quede dando vueltas para siempre.
+
+Este repositorio no instala esos hooks. Su `AGENTS.md` mantiene la configuración de agentes neutral respecto de las herramientas, así que las mismas reglas llegan a cada agente como instrucciones simples: ejecutar `pnpm run lint`, corregir el código en lugar de agregar una supresión y usar `pnpm exec pawl baseline` solo para fijar una mejora. El trinquete hace cumplir la parte que un agente podría saltarse.
+
+## Lo que pawl no hace
+
+`pawl` es una barrera, no un revisor. No sabe si el código es correcto, solo si empeoró según las medidas que define el estándar. Este sitio sigue ejecutando `astro check`, pruebas unitarias y pruebas de navegador junto a él.
+
+La línea base tiene sus propias concesiones:
+
+- Como los conteos son por archivo y regla, un archivo que supera su conteo muestra todos los hallazgos de esa regla, porque `pawl` no puede saber cuál es el nuevo.
+- Los conteos de aserciones salen de un escaneo por líneas, así que una aserción dentro de un string también cuenta. Un archivo de pruebas nuevo no tiene piso hasta el siguiente `pawl baseline`.
+- `pawl baseline` registra lo que tenga el código en ese momento. Aceptar hallazgos a propósito está permitido, y aparece en la revisión como un cambio en `.pawl/baseline.json`. En la versión que usa este sitio, la revisión es lo que detecta una línea base que creció. Las versiones posteriores agregan una verificación que hace fallar una rama cuya línea base permite más, a menos que una persona lo acepte en un commit.
+
+No todos los motores hacen cumplir todas las reglas. Oxlint cubre la mayor parte del catálogo, no todo, y `pawl doctor` enumera lo que un motor no puede hacer cumplir en lugar de instalar un segundo motor en silencio. Para Rust, Swift y Kotlin, `pawl` ejecuta las herramientas propias de cada lenguaje bajo la misma línea base, sin un estándar propio.
+
+Además, todavía no llega a la versión 1.0. Hasta entonces, una versión menor puede cambiar la API o el estándar, así que conviene leer las notas antes de actualizar.
+
+## Las verificaciones son el revisor que nunca se cansa
+
+Cuando un agente escribe la mayor parte de un cambio, las verificaciones cargan con más revisión que antes. Solo son útiles si es difícil esquivarlas.
+
+Un trinquete convierte cada forma de esquivarlas en una falla propia: un hallazgo nuevo, una supresión nueva, una prueba más débil. Y además permite que un equipo empiece hoy, con el código que realmente tiene.
+
+Lee [la documentación](https://pawl.santi020k.com/), revisa [el código en GitHub](https://github.com/santi020k/pawl) o consulta el [caso de estudio de pawl](/portfolio/pawl/).
