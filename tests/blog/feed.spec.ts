@@ -18,10 +18,8 @@ interface JsonFeed {
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 
-const isJsonFeed = (value: unknown): value is JsonFeed => isRecord(value) &&
-  typeof value.version === 'string' &&
-  Array.isArray(value.items) &&
-  value.items.every(isRecord)
+const isJsonFeed = (value: unknown): value is JsonFeed =>
+  isRecord(value) && typeof value.version === 'string' && Array.isArray(value.items) && value.items.every(isRecord)
 
 const assertJsonFeed: (value: unknown) => asserts value is JsonFeed = value => {
   if (!isJsonFeed(value)) {
@@ -104,15 +102,19 @@ test.describe('RSS feed', () => {
       const feed = new DOMParser().parseFromString(await (await fetch('/feed.xml')).text(), 'application/xml')
 
       return [...feed.querySelectorAll('item')].map(item => {
-        const encoded = item.getElementsByTagNameNS('http://purl.org/rss/1.0/modules/content/', 'encoded')[0]?.textContent ?? ''
+        const encoded =
+          item.getElementsByTagNameNS('http://purl.org/rss/1.0/modules/content/', 'encoded')[0]?.textContent ?? ''
         const body = new DOMParser().parseFromString(encoded, 'text/html').body
         const elements = [...body.querySelectorAll('*')]
 
         return {
           controls: body.querySelectorAll('button, input, script, style, svg, template').length,
-          relativeUrls: elements.flatMap(element => [element.getAttribute('href'), element.getAttribute('src')])
+          relativeUrls: elements
+            .flatMap(element => [element.getAttribute('href'), element.getAttribute('src')])
             .filter(url => url !== null && !/^(?:https:|mailto:)/u.test(url)),
-          styled: elements.filter(element => [...element.attributes].some(({ name }) => name === 'class' || name === 'style' || name.startsWith('data-'))).length,
+          styled: elements.filter(element =>
+            [...element.attributes].some(({ name }) => name === 'class' || name === 'style' || name.startsWith('data-'))
+          ).length,
           textLength: body.textContent.trim().length
         }
       })
@@ -181,7 +183,7 @@ test.describe('Spanish feeds', () => {
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type'] ?? '').toMatch(/(feed\+)?json/u)
 
-    const feed = await response.json() as {
+    const feed = (await response.json()) as {
       feed_url: string
       home_page_url: string
       items: { url: string }[]
@@ -199,13 +201,21 @@ test.describe('Spanish feeds', () => {
 
   test('Spanish pages advertise the Spanish feeds and English pages keep theirs', async ({ page }) => {
     await page.goto('/es/')
-    await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', '/es/feed.xml')
-    await expect(page.locator('link[rel="alternate"][type="application/feed+json"]')).toHaveAttribute('href', '/es/feed.json')
+    await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute(
+      'href',
+      '/es/feed.xml'
+    )
+    await expect(page.locator('link[rel="alternate"][type="application/feed+json"]')).toHaveAttribute(
+      'href',
+      '/es/feed.json'
+    )
 
     await page.goto('/blog/')
     await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', '/feed.xml')
 
-    await page.goto('/es/')
-    await expect(page.getByRole('link', { name: 'Sígueme por RSS' })).toHaveAttribute('href', '/es/feed.xml')
+    // v6 home has no feed link; the Spanish blog stage carries the visible RSS destination.
+    await page.goto('/es/blog/')
+    await expect(page.locator('[data-blog-stage-feed]').getByText('Feed RSS')).toBeVisible()
+    await expect(page.locator('[data-blog-stage-feed]')).toHaveAttribute('href', '/es/feed.xml')
   })
 })

@@ -8,10 +8,15 @@ test.use({ reducedMotion: 'reduce' })
 
 for (const prefix of ['', '/es']) {
   const required = prefix ? 'Ingresa tu correo electrónico para continuar.' : 'Enter your email address to continue.'
-  const invalid = prefix ? 'Usa un correo electrónico como nombre@ejemplo.com.' : 'Use an email address like name@example.com.'
+  const invalid = prefix
+    ? 'Usa un correo electrónico como nombre@ejemplo.com.'
+    : 'Use an email address like name@example.com.'
 
   for (const route of ['/blog/', article]) {
-    test(`${prefix || 'English'} ${route} reveals email recovery only after invalid submission and permits correction`, async ({ context, page }) => {
+    test(`${prefix || 'English'} ${route} reveals email recovery only after invalid submission and permits correction`, async ({
+      context,
+      page
+    }) => {
       const requests: string[] = []
       await context.route('https://buttondown.com/**', async route => {
         requests.push(route.request().postData() ?? '')
@@ -78,7 +83,9 @@ for (const prefix of ['', '/es']) {
   }
 }
 
-test('email recovery has no detected card accessibility violations and keeps the submit button aligned', async ({ page }) => {
+test('email recovery has no detected card accessibility violations and keeps the submit button aligned', async ({
+  page
+}) => {
   await page.goto('/es/blog/')
   const error = page.locator('[data-newsletter-error]')
   const field = page.locator('[data-newsletter-email]')

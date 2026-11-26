@@ -43,40 +43,47 @@ test('a newer navigation prevents an outgoing topic page from moving the viewpor
   await page.route('**/about/', () => new Promise<void>(() => undefined))
 
   try {
-    const positions = await page.evaluate(() => new Promise<number[]>((resolve, reject) => {
-      const topic = document.querySelector<HTMLAnchorElement>('[data-blog-tag-filter] a[href="/blog/tags/react/"]')
+    const positions = await page.evaluate(
+      () =>
+        new Promise<number[]>((resolve, reject) => {
+          const topic = document.querySelector<HTMLAnchorElement>('[data-blog-tag-filter] a[href="/blog/tags/react/"]')
 
-      if (!topic) {
-        reject(new Error('React topic is missing'))
+          if (!topic) {
+            reject(new Error('React topic is missing'))
 
-        return
-      }
+            return
+          }
 
-      document.addEventListener('astro:page-load', () => {
-        const about = document.querySelector<HTMLAnchorElement>('nav[aria-label="Main menu"] a[href="/about/"]')
+          document.addEventListener(
+            'astro:page-load',
+            () => {
+              const about = document.querySelector<HTMLAnchorElement>('nav[aria-label="Main menu"] a[href="/about/"]')
 
-        if (!about) {
-          reject(new Error('About navigation link is missing'))
+              if (!about) {
+                reject(new Error('About navigation link is missing'))
 
-          return
-        }
+                return
+              }
 
-        about.click()
-        window.scrollTo({ behavior: 'instant', top: 0 })
+              about.click()
+              window.scrollTo({ behavior: 'instant', top: 0 })
 
-        const samples: number[] = []
-        const sample = () => {
-          samples.push(window.scrollY)
+              const samples: number[] = []
+              const sample = () => {
+                samples.push(window.scrollY)
 
-          if (samples.length === 4) resolve(samples)
-          else requestAnimationFrame(sample)
-        }
+                if (samples.length === 4) resolve(samples)
+                else requestAnimationFrame(sample)
+              }
 
-        requestAnimationFrame(sample)
-      }, { once: true })
+              requestAnimationFrame(sample)
+            },
+            { once: true }
+          )
 
-      topic.click()
-    }))
+          topic.click()
+        })
+    )
 
     await expect(page).toHaveURL(/\/blog\/tags\/react\/$/u)
     expect(positions).toEqual([0, 0, 0, 0])
@@ -92,14 +99,20 @@ test('a topic chosen during an earlier page swap settles at the newer archive he
 
   try {
     await page.evaluate(() => {
-      document.addEventListener('astro:after-swap', () => {
-        const next = document.querySelector<HTMLAnchorElement>('[data-blog-related-topics] a[href="/blog/tags/typescript/"]')
+      document.addEventListener(
+        'astro:after-swap',
+        () => {
+          const next = document.querySelector<HTMLAnchorElement>(
+            '[data-blog-related-topics] a[href="/blog/tags/typescript/"]'
+          )
 
-        if (!next) throw new Error('Related TypeScript link is missing')
+          if (!next) throw new Error('Related TypeScript link is missing')
 
-        next.scrollIntoView({ block: 'center', behavior: 'instant' })
-        next.click()
-      }, { once: true })
+          next.scrollIntoView({ block: 'center', behavior: 'instant' })
+          next.click()
+        },
+        { once: true }
+      )
     })
     await page.locator('[data-blog-tag-filter] a[href="/blog/tags/react/"]').click()
     await expect(page).toHaveURL('/blog/tags/react/')
@@ -107,7 +120,7 @@ test('a topic chosen during an earlier page swap settles at the newer archive he
     await expect(page).toHaveURL('/blog/tags/typescript/')
     await expect(page.locator('#nav-progress')).toHaveClass(/is-complete/u)
     await expect(page.locator('#main')).toBeFocused()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('TypeScript')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('TypeScript.')
     await expect(page.locator('[data-blog-related-topics] [aria-current]')).toHaveCount(0)
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   } finally {
@@ -122,14 +135,18 @@ test('repeated mixed-feed navigation does not restore an outgoing topic position
 
   try {
     await page.evaluate(() => {
-      document.addEventListener('astro:after-swap', () => {
-        const current = document.querySelector<HTMLAnchorElement>('[data-blog-tag-filter] a[href="/blog/"]')
+      document.addEventListener(
+        'astro:after-swap',
+        () => {
+          const current = document.querySelector<HTMLAnchorElement>('[data-blog-tag-filter] a[href="/blog/"]')
 
-        if (!current) throw new Error('All posts link is missing')
+          if (!current) throw new Error('All posts link is missing')
 
-        current.scrollIntoView({ block: 'center', behavior: 'instant' })
-        current.click()
-      }, { once: true })
+          current.scrollIntoView({ block: 'center', behavior: 'instant' })
+          current.click()
+        },
+        { once: true }
+      )
     })
     await page.locator('[data-blog-tag-filter] a[href="/blog/"]').click()
     await held.release()
