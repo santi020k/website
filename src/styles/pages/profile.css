@@ -119,7 +119,7 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.045em;
-  text-wrap: balance;
+  text-wrap: pretty;
   overflow-wrap: break-word;
 }
 
@@ -232,7 +232,7 @@
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.03em;
-  text-wrap: balance;
+  text-wrap: pretty;
   overflow-wrap: break-word;
 }
 
@@ -471,7 +471,7 @@
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.05em;
-  text-wrap: balance;
+  text-wrap: pretty;
   overflow-wrap: break-word;
 }
 

@@ -43,7 +43,7 @@ const { label, introduction, adapters = [] } = Astro.props
   [data-architecture-label] { margin: 0 0 1rem; color: hsl(var(--ink)); font-size: 0.8125rem; font-weight: 500; line-height: 1.5; }
   [data-architecture-label]::before { color: hsl(var(--brand)); content: "(" / ""; }
   [data-architecture-label]::after { color: hsl(var(--brand)); content: ")" / ""; }
-  [data-architecture-introduction] { max-width: 24em; margin: 0; color: hsl(var(--ink)); font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; }
+  [data-architecture-introduction] { max-width: 24em; margin: 0; color: hsl(var(--ink)); font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; text-wrap: pretty; overflow-wrap: anywhere; }
   [data-architecture-adapters] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
   [data-architecture-adapters] li { min-width: 0; border-top: 1px solid hsl(var(--line)); padding-top: 0.875rem; }
   [data-architecture-adapters] span { display: block; margin-bottom: 0.375rem; color: hsl(var(--ink)); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; overflow-wrap: anywhere; }
