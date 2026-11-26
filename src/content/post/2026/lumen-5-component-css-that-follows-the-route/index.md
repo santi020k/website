@@ -1,10 +1,10 @@
 ---
 title: "Lumen 5: Component CSS That Follows the Route"
 description: "What changed when this site moved to Lumen 5: per-component styles, an asynchronous runtime, public styling hooks, and the checks I ran before removing the full stylesheet."
-publishDate: "2026-12-22T15:00:00.000Z"
+publishDate: "2026-12-10T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "Three floating component blocks, each carrying its own thin violet style layer, send glowing lines only to the page panels that display them, above a slim shared foundation slab"
   src: "./cover.webp"
 tags: ["design-systems", "astro", "performance", "open-source", "accessibility"]
 postType: "Deep Dive"
@@ -88,11 +88,11 @@ Reveals needed their own look. Lumen 5 honors the requested visibility ratio and
 
 The shared stylesheet on this site went from about 62 KB compressed after my own cleanup to about 30 KB after adopting component CSS.
 
-The caveat is that a page now loads several smaller stylesheets. The home page links seven, and a long code article links twelve. The total a visitor downloads on one page dropped less than the shared file did. What improved most is that a route no longer pays for components it does not show.
+The caveat is that a page now loads several smaller stylesheets. When I measured the v5 design, the home page linked seven, and a long code article linked twelve. The total a visitor downloads on one page dropped less than the shared file did. What improved most is that a route no longer pays for components it does not show.
 
 ## The archives stayed where they were
 
-The four archived versions of this site still run Lumen 4 with their original palette. Lumen 5 refreshed the default palettes, and an archive should not change color because the current site upgraded.
+The archived v3 and v4 sites still run Lumen 4 with their original palette; v1 and v2 predate Lumen. Lumen 5 refreshed the default palettes, and an archive should not change color because the current site upgraded.
 
 The workspace pins both versions side by side, so the current site and the archives resolve different majors of the same packages.
 
