@@ -27,6 +27,10 @@ test.describe('Privacy page', () => {
   })
 
   test('should not have unexpected accessibility violations', async ({ page }) => {
+    // The contact line scrubs in and the footer rises as they are scrolled to; reduced motion
+    // audits both at rest.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.reload()
     await expect(page.locator('body')).toBeVisible()
     await expectNoUnexpectedAccessibilityViolations(page)
   })
