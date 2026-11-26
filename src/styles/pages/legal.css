@@ -138,10 +138,12 @@
   line-height: 2.2;
 }
 
+/* The floor gives way to the page width (cqi) on a phone with enlarged text, so a long word
+   such as "Webmentions" or "governing" keeps one line instead of splitting. */
 [data-policy-row] h2 {
   margin: 0;
   color: hsl(var(--ink));
-  font-size: clamp(1.375rem, 2.2vw, calc(2.125 * var(--u)));
+  font-size: clamp(min(1.375rem, 8cqi), 2.2vw, calc(2.125 * var(--u)));
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -277,6 +279,23 @@
   [data-policy-contact-label] > span {
     grid-row: auto;
     line-height: 1.4;
+  }
+}
+
+/* A phone with enlarged text (the query's rem follows the text size): the contact block reaches
+   into the gutters with a slim inset, and its line and copy step down, so every word and the
+   email address keep one line. */
+@container mono-page (width < 20rem) {
+  [data-policy-contact] {
+    margin-inline: -1rem;
+    padding-inline: 0.375rem;
+  }
+  [data-policy-contact] h2 {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  [data-policy-contact-copy] {
+    font-size: 0.875rem;
   }
 }
 

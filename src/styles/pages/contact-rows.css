@@ -209,6 +209,27 @@
   grid-row: 1 / 3;
 }
 
+/* A phone with enlarged text (the query's rem follows the text size): one column, so the
+   label and kicker take the full width and the arrow sits under them, and the display floor
+   gives way to the list's width, so a destination such as "Portfolio" keeps one line. It
+   comes after the stacked layout and matches its weight (every list carries data-size). */
+@container contact-rows (width < 20rem) {
+  [data-contact-rows][data-size] > li > [data-contact-row] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-contact-rows][data-size] > li > [data-contact-row] > [data-contact-row-label] {
+    font-size: min(2rem, 16cqi);
+  }
+  [data-contact-rows][data-size="compact"] > li > [data-contact-row] > [data-contact-row-label] {
+    font-size: min(1.5rem, 12cqi);
+  }
+  [data-contact-rows][data-size] > li > [data-contact-row] > [data-contact-row-arrow] {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+  }
+}
+
 @media (forced-colors: active) {
   [data-contact-row-arrow] {
     border: 1px solid CanvasText;
