@@ -22,6 +22,9 @@ const navigateFromMobileMenu = async (
 
 test('homepage has branded search metadata and main sections', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 })
+  // v6 reveals frames and copy with scroll-scrubbed motion that the shared animation wait cannot
+  // settle, so the audit measures the settled page under reduced motion.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
   await expect(page).toHaveTitle('Santiago Molina — Engineering Leader & Architect | santi020k')

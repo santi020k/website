@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
@@ -12,14 +12,15 @@ test('the stage names Santiago and keeps the statement, disciplines, and actions
   const heading = hero.getByRole('heading', { level: 1 })
 
   await expect(heading).toHaveAccessibleName('Santiago Molina')
-  await expect(heading.locator('[data-mono-hero-line]')).toHaveText(['Santiago', 'Molina'])
+  // The closing period takes the brand violet inside the second line.
+  await expect(heading.locator('[data-mono-hero-line]')).toHaveText(['Santiago', 'Molina.'])
   await expect(heading.locator('[data-mono-hero-line]').first()).toHaveAttribute('aria-hidden', 'true')
   await expect(hero.getByText('I build products. And the tools behind them.')).toBeVisible()
   await expect(hero.getByRole('list', { name: 'What I do' }).getByRole('listitem')).toHaveCount(5)
   await expect(hero.getByRole('link', { name: 'Let’s talk', exact: true })).toHaveAttribute('href', '/work-with-me/')
   await expect(hero.getByRole('link', { name: 'See selected work' })).toHaveAttribute('href', '/portfolio/')
   await expect(hero.getByRole('link', { name: 'Scroll down' })).toHaveAttribute('href', '#home-work')
-  await expect(hero.getByRole('img', { name: /Portrait of Santiago Molina/u })).toBeVisible()
+  await expect(hero.getByRole('img', { name: 'Santiago Molina holding his baby son.' })).toBeVisible()
 })
 
 test('the sheet connects real work, writing, and contact destinations', async ({ page }) => {
@@ -136,30 +137,47 @@ test('the Spanish home translates the studio labels', async ({ page }) => {
   )
 })
 
+// The motion engine (GSAP) moves the letters with inline transforms rather than Web Animations,
+// so sample the first letter while it rises: it moves up into place without ever fading.
+const heroLetter = '[data-mono-hero-line] > span'
+
+const letterState = (page: Page) =>
+  page
+    .locator(heroLetter)
+    .first()
+    .evaluate(letter => {
+      const style = getComputedStyle(letter)
+
+      return { offset: new DOMMatrixReadOnly(style.transform).m42, opacity: style.opacity }
+    })
+
 test('the name rises at full opacity and rests without motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/')
 
-  const keyframes = await page
-    .locator('[data-mono-hero-line] > span')
-    .first()
-    .evaluate(letter =>
-      letter
-        .getAnimations()
-        .flatMap(animation => (animation.effect instanceof KeyframeEffect ? animation.effect.getKeyframes() : []))
-    )
+  const samples: { offset: number; opacity: string }[] = []
+  const sample = async () => {
+    const state = await letterState(page)
 
-  expect(keyframes.length).toBeGreaterThan(0)
-  expect(keyframes.filter(frame => frame.opacity !== undefined)).toEqual([])
+    samples.push(state)
+    return state.offset
+  }
+  const isRising = async () => (await sample()) > 0
+
+  await expect.poll(isRising, { intervals: [16] }).toBe(true)
+  await expect.poll(sample, { intervals: [50] }).toBe(0)
+
+  expect(samples.length).toBeGreaterThan(1)
+  expect(samples.filter(state => state.opacity !== '1')).toEqual([])
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
   expect(
     await page
-      .locator('[data-mono-hero-line] > span')
+      .locator(heroLetter)
       .first()
-      .evaluate(letter => letter.getAnimations().length)
-  ).toBe(0)
+      .evaluate(letter => getComputedStyle(letter).transform)
+  ).toBe('none')
   await expect(page.locator('[data-mono-reveal]').first()).toHaveCSS('opacity', '1')
 })
 
@@ -168,11 +186,10 @@ test('sections ease in as they enter and are settled once read', async ({ page }
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
 
-  const services = page.locator('[data-home-services] [data-mono-reveal]').first()
-  // Scroll-driven entrances are progressive: browsers without view timelines paint at rest.
-  const timelines = await page.evaluate(() => CSS.supports('animation-timeline: view()'))
+  // The engine fades a reveal group's children in as the group enters, not the group itself.
+  const services = page.locator('[data-home-services] [data-mono-reveal] > *').first()
 
-  await expect(services).toHaveCSS('opacity', timelines ? '0' : '1')
+  await expect(services).toHaveCSS('opacity', '0')
   await services.evaluate(element => {
     element.scrollIntoView({ block: 'center' })
   })
@@ -182,7 +199,7 @@ test('sections ease in as they enter and are settled once read', async ({ page }
 test('the fixed guides are decorative and never take input', async ({ page }) => {
   await page.goto('/')
 
-  const guides = page.locator('[data-site-guides]')
+  const guides = page.locator('site-guides')
 
   await expect(guides).toHaveAttribute('aria-hidden', 'true')
   for (const guide of await guides.locator('[data-site-guide]').all()) {
@@ -190,8 +207,9 @@ test('the fixed guides are decorative and never take input', async ({ page }) =>
     await expect(guide).toHaveCSS('position', 'fixed')
   }
 
-  await page.goto('/blog/')
-  await expect(page.locator('[data-site-guides]')).toHaveCount(0)
+  // Studio pages opt in to the guides; reading and utility pages such as the legal ones do not.
+  await page.goto('/privacy/')
+  await expect(page.locator('site-guides')).toHaveCount(0)
 })
 
 test('work frames show a pointer label that assistive technology never reads', async ({ page }) => {
@@ -199,16 +217,17 @@ test('work frames show a pointer label that assistive technology never reads', a
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
 
-  const cursor = page.locator('mono-cursor')
+  // The crosshair's dot opens into the label pill and types the label in behind a caret.
+  const cursor = page.locator('site-guides')
   const card = page.locator('[data-home-showcase="work"] [data-showcase-row] a').first()
 
   await expect(cursor).toHaveAttribute('aria-hidden', 'true')
   await card.scrollIntoViewIfNeeded()
   await card.hover()
-  await expect(cursor).toHaveAttribute('data-active', '')
-  await expect(cursor).toHaveText('View case study')
+  await expect(cursor).toHaveAttribute('data-label', '')
+  await expect(cursor.locator('[data-site-guide-text]')).toHaveText('View case study')
   await page.mouse.move(4, 4)
-  await expect(cursor).not.toHaveAttribute('data-active')
+  await expect(cursor).not.toHaveAttribute('data-label')
 })
 
 test.describe('the home without JavaScript', () => {
