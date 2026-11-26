@@ -23,7 +23,8 @@ try {
       const url = `${baseUrl}${id === current.id ? '/' : `/${id}/`}`
       const response = await page.goto(url, { waitUntil: 'networkidle' })
 
-      if (!response?.ok()) throw new Error(`${id}: ${url} returned ${response ? `HTTP ${response.status()}` : 'no response'}`)
+      if (!response?.ok())
+        throw new Error(`${id}: ${url} returned ${response ? `HTTP ${response.status()}` : 'no response'}`)
 
       // Archives must carry their own assembled notice, so a stale or wrong build cannot pass as this era.
       const archive = versions.find(version => version.id === id)
@@ -32,29 +33,44 @@ try {
         const notice = page.locator('.website-archive-banner strong')
         const expected = `${archive.id.toUpperCase()} · ${archive.date}`
 
-        if (await notice.count() !== 1 || await notice.textContent() !== expected) throw new Error(`${id}: ${url} is missing the "${expected}" archive notice`)
-      } else if (await page.locator('.website-archive-banner').count() > 0) {
+        if ((await notice.count()) !== 1 || (await notice.textContent()) !== expected)
+          throw new Error(`${id}: ${url} is missing the "${expected}" archive notice`)
+      } else if ((await page.locator('.website-archive-banner').count()) > 0) {
         throw new Error(`${id}: ${url} current homepage contains an archive notice`)
       }
 
       await page.evaluate(async () => {
         await document.fonts.ready
 
-        await Promise.all([...document.images].map(async image => {
-          image.loading = 'eager'
+        await Promise.all(
+          [...document.images].map(async image => {
+            image.loading = 'eager'
 
-          await image.decode().catch(() => undefined)
-        }))
+            await image.decode().catch(() => undefined)
+          })
+        )
       })
 
-      const failedImages = await page.locator('img').evaluateAll(images => images.filter(image => image instanceof HTMLImageElement && (!image.complete || image.naturalWidth === 0)).map(image => image instanceof HTMLImageElement ? image.src : ''))
+      const failedImages = await page
+        .locator('img')
+        .evaluateAll(images =>
+          images
+            .filter(image => image instanceof HTMLImageElement && (!image.complete || image.naturalWidth === 0))
+            .map(image => (image instanceof HTMLImageElement ? image.src : ''))
+        )
 
       if (failedImages.length > 0) throw new Error(`${id}: images did not load: ${failedImages.join(', ')}`)
 
-      // The exhibit captures the design; the archive notice remains visible in the usable app.
-      await page.addStyleTag({ content: '.website-archive-banner{visibility:hidden!important}' })
+      // The exhibit captures the design; the archive notice remains visible in the usable app. The
+      // notice sits in document flow, and archive pages carry a style policy, so remove it from the
+      // DOM rather than injecting a stylesheet that would leave its space or be blocked.
+      await page.locator('.website-archive-banner').evaluateAll(banners => {
+        for (const banner of banners) banner.remove()
+      })
 
-      await sharp(await page.screenshot({ animations: 'disabled' })).webp({ quality: 86 }).toFile(resolve(output, `${id}-${device}.webp`))
+      await sharp(await page.screenshot({ animations: 'disabled' }))
+        .webp({ quality: 86 })
+        .toFile(resolve(output, `${id}-${device}.webp`))
 
       await page.close()
 
