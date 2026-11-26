@@ -22,6 +22,10 @@ test.describe('Accessibility statement page', () => {
   })
 
   test('should not have unexpected accessibility violations', async ({ page }) => {
+    // v6 reveals copy, covers and the footer with scroll-scrubbed motion that the shared
+    // animation wait cannot settle, so the audit measures the settled page under reduced motion.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.reload()
     await expect(page.locator('body')).toBeVisible()
     await expectNoUnexpectedAccessibilityViolations(page)
   })
