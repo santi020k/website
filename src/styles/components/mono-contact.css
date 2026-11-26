@@ -96,10 +96,13 @@
   color: var(--color-mono-violet);
 }
 
+/* The last cap measures the shell's text column (the panel less both gutters, which grow with
+   enlarged text), so the longest localized title, "Conversemos." at about 5.8em, keeps one line
+   on a 320px phone at 200% text. It only binds there; elsewhere the first two caps are smaller. */
 [data-mono-contact-title] {
   margin: 0.5rem 0 0 -0.04em;
   color: #fff;
-  font-size: min(calc(15 * var(--mono-rem)), 13.5cqi);
+  font-size: min(calc(15 * var(--mono-rem)), 13.5cqi, calc((100cqi - 2 * var(--mono-gutter)) / 6));
   font-weight: 600;
   line-height: 0.88;
   letter-spacing: -0.06em;
