@@ -857,10 +857,6 @@ a[data-pager-previous]:hover {
   padding: 0;
 }
 
-[data-blog-newsletter] [data-newsletter] [data-newsletter-controls] {
-  align-items: stretch;
-}
-
 [data-blog-newsletter] [data-newsletter] [data-newsletter-email] {
   min-height: 3rem;
   padding-inline: 1.25rem;
