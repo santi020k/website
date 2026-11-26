@@ -280,13 +280,16 @@ test.describe('Blog page', () => {
       has: page.locator('a[href="/blog/open-sourcing-santi020k-auth-cloudflare/"]')
     })
 
+    // The curtain reveal settles the cover from 1.2x; measure it once it rests.
+    const untransformed = /^(?:none|matrix\(1, 0, 0, 1, 0, 0\))$/u
+    const coverTransform = () => image.evaluate(element => getComputedStyle(element).transform)
     await latest.scrollIntoViewIfNeeded()
     await expect(image).toBeVisible()
+    await expect.poll(coverTransform).toMatch(untransformed)
     const originalBounds = await image.boundingBox()
-    const originalTransform = await image.evaluate(element => getComputedStyle(element).transform)
 
     await latest.hover()
-    await expect(image).toHaveCSS('transform', originalTransform)
+    await expect(image).toHaveCSS('transform', untransformed)
     expect(await image.boundingBox()).toEqual(originalBounds)
     await card.scrollIntoViewIfNeeded()
     await expect(card.locator('[data-blog-row-excerpt]')).toHaveText(

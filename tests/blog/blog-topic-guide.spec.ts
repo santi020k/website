@@ -16,12 +16,15 @@ for (const theme of ['light', 'dark']) {
     const topic = filter.getByRole('link', { name: /TypeScript/u })
     const count = topic.locator('[data-blog-chip-count]')
     const runningAnimations = () => topic.evaluate(element => element.getAnimations({ subtree: true }).length)
+    // The pills rise in turn as the guide scrolls in; measure them once the entrance has settled.
+    const untransformed = /^(?:none|matrix\(1, 0, 0, 1, 0, 0\))$/u
+    const restingTransform = () => topic.evaluate(element => getComputedStyle(element).transform)
     await guide.scrollIntoViewIfNeeded()
+    await expect.poll(restingTransform).toMatch(untransformed)
     const restingBounds = await topic.boundingBox()
     const resting = await topic.evaluate(element => ({
       background: getComputedStyle(element).backgroundColor,
-      shadow: getComputedStyle(element).boxShadow,
-      transform: getComputedStyle(element).transform
+      shadow: getComputedStyle(element).boxShadow
     }))
     const restingCount = await count.evaluate(element => getComputedStyle(element).color)
 
@@ -30,7 +33,7 @@ for (const theme of ['light', 'dark']) {
     await expect(topic).not.toHaveCSS('box-shadow', resting.shadow)
     await expect(count).toHaveCSS('color', restingCount)
     await expect(topic.locator('[data-blog-chip-label]')).toHaveCSS('text-decoration-line', 'none')
-    await expect(topic).toHaveCSS('transform', resting.transform)
+    await expect(topic).toHaveCSS('transform', untransformed)
     expect(await topic.boundingBox()).toEqual(restingBounds)
     await expect.poll(runningAnimations).toBe(0)
     const hoverCount = await count.evaluate(element => getComputedStyle(element).color)
@@ -61,7 +64,7 @@ for (const theme of ['light', 'dark']) {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await expect(topic).toHaveCSS('transition-property', 'none')
     await expect(count).toHaveCSS('transition-duration', '0.001s')
-    await expect(topic).toHaveCSS('transform', resting.transform)
+    await expect(topic).toHaveCSS('transform', untransformed)
     const selected = filter.getByRole('link', { name: 'All posts', exact: true })
     const selectedSurface = await selected.evaluate(element => getComputedStyle(element).backgroundColor)
     await selected.hover()
