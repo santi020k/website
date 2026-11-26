@@ -148,7 +148,9 @@ const runJobs = async (context: gsap.Context, cancelled: () => boolean) => {
 
 /* ─── Smooth scrolling ─────────────────────────────────────────────────────── */
 const startLenis = () => {
-  lenis = new Lenis({ anchors: { offset: -96 }, autoRaf: false, lerp: 0.085, wheelMultiplier: 0.9 })
+  // Anchors land where native scrolling does: Lenis already honours the page's scroll-padding-top,
+  // so an extra offset here would push every heading a header-height lower than reduced motion.
+  lenis = new Lenis({ anchors: true, autoRaf: false, lerp: 0.085, wheelMultiplier: 0.9 })
   lenis.on('scroll', ScrollTrigger.update)
   tickerCallback = time => lenis?.raf(time * 1000)
   gsap.ticker.add(tickerCallback)
