@@ -887,6 +887,14 @@
   }
 }
 
+/* A phone with enlarged text (the query's rem follows the text size): the brief keeps a slim
+   inset, so its pills wrap between words ("Message on / WhatsApp") instead of inside one. */
+@container mono-page (width < 20rem) {
+  [data-speaking-brief] {
+    padding-inline: 0.75rem;
+  }
+}
+
 /* Narrow or zoomed columns: the numbers sit above each item, so links keep the full width. */
 @container mono-page (width < 30rem) {
   [data-speaking-topic],
