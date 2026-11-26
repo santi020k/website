@@ -47,9 +47,13 @@ test.describe('localized collection structured data', () => {
     const articlePath = prefix ? /^\/es\/blog\//u : /^\/blog\//u
 
     for (const { route, cards, link } of [
-      { route: '/projects/', cards: '[data-project-gallery-card]', link: '[data-project-case-study]' },
+      { route: '/projects/', cards: '[data-project-stack-item]', link: '[data-project-card]' },
       { route: '/work/', cards: '[data-work-row-item]', link: '[data-work-row]' },
-      { route: '/technologies/typescript/', cards: '[data-project-gallery-card]', link: 'a.projects-editorial-link' }
+      {
+        route: '/technologies/typescript/',
+        cards: '[data-technology-projects] > li',
+        link: '[data-technology-project]'
+      }
     ]) {
       test(`${prefix || 'English'} ${route} schema matches its visible project destinations`, async ({ page }) => {
         const path = `${prefix}${route}`
@@ -59,10 +63,18 @@ test.describe('localized collection structured data', () => {
         const [collection] = z.tuple([projectCollectionSchema]).parse(await readSchemas(page, 'CollectionPage'))
         const visibleEntries = await page.locator(cards).evaluateAll(
           (elements, options) =>
-            elements.map(card => ({
-              name: card.querySelector('h3')?.textContent.trim(),
-              url: new URL(card.querySelector(options.link)?.getAttribute('href') ?? '', options.origin).href
-            })),
+            elements.map(card => {
+              // Year marks inside a title are decorative (aria-hidden); the name is the visible title.
+              const clone = card.querySelector('h3')?.cloneNode(true)
+              const title = clone instanceof Element ? clone : undefined
+
+              for (const decoration of title?.querySelectorAll('[aria-hidden="true"]') ?? []) decoration.remove()
+
+              return {
+                name: title?.textContent.trim(),
+                url: new URL(card.querySelector(options.link)?.getAttribute('href') ?? '', options.origin).href
+              }
+            }),
           { link, origin }
         )
 
@@ -91,13 +103,14 @@ test.describe('localized collection structured data', () => {
         const schemas = await readSchemas(page, 'Blog')
         const [blog] = z.tuple([blogSchema]).parse(schemas)
 
-        const cards = await page.locator('[data-post-gallery-card]').evaluateAll(
+        // The first page leads with the newest post, then the archive rows follow in order.
+        const cards = await page.locator('[data-latest-link], [data-blog-row]').evaluateAll(
           (elements, siteOrigin) =>
-            elements.map((card, index) => ({
-              headline: card.querySelector('h3')?.textContent.trim(),
-              datePublished: card.querySelector('time')?.getAttribute('datetime'),
+            elements.map((link, index) => ({
+              headline: link.querySelector('h2, h3')?.textContent.trim(),
+              datePublished: link.querySelector('time')?.getAttribute('datetime'),
               position: index + 1,
-              url: new URL(card.querySelector('a')?.getAttribute('href') ?? '', siteOrigin).href
+              url: new URL(link.getAttribute('href') ?? '', siteOrigin).href
             })),
           origin
         )
@@ -125,7 +138,7 @@ test.describe('localized collection structured data', () => {
       const firstPost = blogPostSchema.parse(blog.blogPost[0])
 
       await expect(page.locator('[data-latest-link] h2')).toHaveText(firstPost.headline)
-      await expect(page.locator('[data-latest-description]')).toHaveText(firstPost.description)
+      await expect(page.locator('[data-blog-latest-description]')).toHaveText(firstPost.description)
     })
 
     test(`${prefix || 'English'} series schema matches its chapter cards`, async ({ page }) => {

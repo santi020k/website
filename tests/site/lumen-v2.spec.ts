@@ -4,7 +4,8 @@ import { expectClipboardContains } from '../helpers/clipboard'
 
 test.describe('Lumen integration', () => {
   test('enhances repeated content with the shared reveal runtime', async ({ page }) => {
-    await page.goto('/blog/')
+    // v6 lists use the site's motion engine; Lumen's reveal runtime still stages the testimonials.
+    await page.goto('/speaking/')
 
     const revealGroups = page.locator('[data-ui-reveal-group]')
 
@@ -28,33 +29,40 @@ test.describe('Lumen integration', () => {
 
     await expect(copyButton).toHaveAccessibleName('Copy code to clipboard')
     await page.clock.install()
-    const copyResult = figure.evaluate(root => new Promise<{
-      ariaLabel: string | null
-      copiedLabelVisible: boolean
-      state: string | undefined
-    }>((resolve, reject) => {
-      const button = root.querySelector<HTMLButtonElement>('[data-ui-code-copy]')
+    const copyResult = figure.evaluate(
+      root =>
+        new Promise<{
+          ariaLabel: string | null
+          copiedLabelVisible: boolean
+          state: string | undefined
+        }>((resolve, reject) => {
+          const button = root.querySelector<HTMLButtonElement>('[data-ui-code-copy]')
 
-      if (!button) {
-        reject(new Error('Copy button not found'))
+          if (!button) {
+            reject(new Error('Copy button not found'))
 
-        return
-      }
+            return
+          }
 
-      button.addEventListener('ui:copy-success', () => {
-        const copiedLabel = button.querySelector<HTMLElement>('[data-slot="copy-copied"]')
+          button.addEventListener(
+            'ui:copy-success',
+            () => {
+              const copiedLabel = button.querySelector<HTMLElement>('[data-slot="copy-copied"]')
 
-        resolve({
-          ariaLabel: button.getAttribute('aria-label'),
-          copiedLabelVisible: copiedLabel?.checkVisibility() ?? false,
-          state: button.dataset.state
+              resolve({
+                ariaLabel: button.getAttribute('aria-label'),
+                copiedLabelVisible: copiedLabel?.checkVisibility() ?? false,
+                state: button.dataset.state
+              })
+            },
+            { once: true }
+          )
+
+          setTimeout(() => {
+            reject(new Error('Copy success event not emitted'))
+          }, 5000)
         })
-      }, { once: true })
-
-      setTimeout(() => {
-        reject(new Error('Copy success event not emitted'))
-      }, 5000)
-    }))
+    )
 
     await copyButton.click()
 

@@ -29,28 +29,41 @@ test('topic sorting animates stable identities and retains control focus', async
   const list = page.locator('#tags-list[data-ui-motion-group]')
   const sort = page.locator('[data-sort-btn="alpha"]')
   await expect(list).toBeVisible()
-  const keys = await list.locator(':scope > [data-ui-motion-key]').evaluateAll(items => items.map(item => item.getAttribute('data-ui-motion-key')))
+  const keys = await list
+    .locator(':scope > [data-ui-motion-key]')
+    .evaluateAll(items => items.map(item => item.getAttribute('data-ui-motion-key')))
   expect(new Set(keys).size).toBe(keys.length)
-  await expect.poll(() => page.evaluate(async () => {
-    const control = document.querySelector<HTMLButtonElement>('[data-sort-btn="alpha"]')
-    if (!control) throw new Error('Missing topic sort control')
-    const countControl = document.querySelector<HTMLButtonElement>('[data-sort-btn="count"]')
-    if (!countControl) throw new Error('Missing topic count control')
-    countControl.click()
-    await new Promise<void>(resolve => requestAnimationFrame(() => {
-      resolve()
-    }))
-    control.click()
-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    })))
-    return Number(document.getElementById('tags-list')?.dataset.observedMotionCount ?? 0) > 0
-  })).toBe(true)
+  const sortingAnimates = () =>
+    page.evaluate(async () => {
+      const control = document.querySelector<HTMLButtonElement>('[data-sort-btn="alpha"]')
+      if (!control) throw new Error('Missing topic sort control')
+      const countControl = document.querySelector<HTMLButtonElement>('[data-sort-btn="count"]')
+      if (!countControl) throw new Error('Missing topic count control')
+      countControl.click()
+      await new Promise<void>(resolve =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
+      control.click()
+      await new Promise<void>(resolve =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            resolve()
+          })
+        )
+      )
+      return Number(document.getElementById('tags-list')?.dataset.observedMotionCount ?? 0) > 0
+    })
+
+  await expect.poll(sortingAnimates).toBe(true)
   await page.locator('[data-sort-btn="count"]').click()
   await sort.focus()
   await page.keyboard.press('Enter')
   await expect(sort).toBeFocused()
-  const sorted = await list.locator(':scope > [data-label]:not([data-ui-motion-ghost])').evaluateAll(items => items.map(item => item.getAttribute('data-name') ?? ''))
+  const sorted = await list
+    .locator(':scope > [data-label]:not([data-ui-motion-ghost])')
+    .evaluateAll(items => items.map(item => item.getAttribute('data-name') ?? ''))
   expect(sorted).toEqual([...sorted].sort((a, b) => a.localeCompare(b)))
   await page.locator('#tag-filter').fill('accessibility')
   await expect(page.locator('#tag-filter-status')).toHaveText('1 topic found.')
@@ -62,16 +75,22 @@ test('metrics and disclosures retain final content with reduced motion', async (
   await page.goto('/')
   const outputs = page.locator('#home-stats [data-ui-animated-number-output]')
   await expect(outputs).toHaveText(['12+', '14', '-75%', '100+'])
-  await expect(page.locator('#home-stats [data-ui-animated-number] .ui-sr-only'))
-    .toHaveText(['12+', '14', '-75%', '100+'])
+  await expect(page.locator('#home-stats [data-ui-animated-number] .ui-sr-only')).toHaveText([
+    '12+',
+    '14',
+    '-75%',
+    '100+'
+  ])
   await page.goto('/blog/tags/')
   await page.locator('[data-sort-btn="alpha"]').click()
   expect(await page.locator('#tags-list').getAttribute('data-observed-motion-count')).toBeNull()
   await page.goto('/portfolio/lumen-ui/')
-  const disclosure = page.locator('[data-project-stack] details')
+  const disclosure = page.locator('details[data-case-stack-more]')
   await disclosure.locator('summary').click()
   await expect(disclosure).toHaveAttribute('open', '')
-  expect(await disclosure.evaluate(element => getComputedStyle(element, '::details-content').transitionDuration)).toMatch(/^0s(?:, 0s)*$/)
+  expect(
+    await disclosure.evaluate(element => getComputedStyle(element, '::details-content').transitionDuration)
+  ).toMatch(/^0s(?:, 0s)*$/)
 })
 
 test('animated metrics and framed product image remain readable without JavaScript', async ({ browser }) => {
@@ -83,9 +102,10 @@ test('animated metrics and framed product image remain readable without JavaScri
   const image = page.locator('[data-ui-device-screen] img[alt="Void home experience"]')
   await expect(image).toBeVisible()
   await image.scrollIntoViewIfNeeded()
-  await expect.poll(() => image.evaluate(element => (
-    element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0
-  ))).toBe(true)
+  const imageLoaded = () =>
+    image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
+
+  await expect.poll(imageLoaded).toBe(true)
   const geometry = await image.evaluate(element => {
     const screen = element.closest('[data-ui-device-screen]')
     if (!screen) throw new Error('Product screenshot must be inside its device screen')
