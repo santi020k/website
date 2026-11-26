@@ -12,10 +12,12 @@ interface Navigation {
 }
 
 interface Capture {
+  /** Archive notices still in the document when each screenshot is taken. */
+  bannersAtScreenshot: number[]
   closedPages: string[]
   navigations: Map<string, Navigation>
   screenshots: string[]
-  written: { file: string, input: string, quality: number }[]
+  written: { file: string; input: string; quality: number }[]
 }
 
 const [firstArchive, secondArchive] = versions
@@ -31,13 +33,16 @@ const urlFor = (id: string) => `${baseUrl}${id === current.id ? '/' : `/${id}/`}
 const currentDocument = '<head><title>Santiago Molina</title></head><body><main><h1>Current website</h1></main></body>'
 
 // Mirrors the head and body injections of scripts/js/assemble-website-history.mjs.
-const archiveDocument = ({ date, id, title }: { date: string, id: string, title: string }) => `<head><title>${title}</title><style data-website-archive>.website-archive-banner{display:flex}</style><script type="module" src="/${id}/archive-banner.js" data-website-archive></script></head><body><a href="#main">Skip to content</a><aside class="website-archive-banner" aria-label="Website archive"><div class="website-archive-inner"><p><span class="website-archive-heading">Archived website</span><strong><span class="website-archive-version">${id.toUpperCase()}</span> · <time datetime="${date}">${date}</time></strong><small>Forms and comments are disabled.</small></p><nav aria-label="Leave this archive"><a href="/" data-astro-reload>Current homepage</a><a href="/history/" data-astro-reload>Website history</a></nav></div></aside><main id="main"><h1>${title}</h1></main></body>`
+const archiveDocument = ({ date, id, title }: { date: string; id: string; title: string }) =>
+  `<head><title>${title}</title><style data-website-archive>.website-archive-banner{display:flex}</style><script type="module" src="/${id}/archive-banner.js" data-website-archive></script></head><body><a href="#main">Skip to content</a><aside class="website-archive-banner" aria-label="Website archive"><div class="website-archive-inner"><p><span class="website-archive-heading">Archived website</span><strong><span class="website-archive-version">${id.toUpperCase()}</span> · <time datetime="${date}">${date}</time></strong><small>Forms and comments are disabled.</small></p><nav aria-label="Leave this archive"><a href="/" data-astro-reload>Current homepage</a><a href="/history/" data-astro-reload>Website history</a></nav></div></aside><main id="main"><h1>${title}</h1></main></body>`
 
 const createCapture = (overrides: [string, Navigation][] = []): Capture => ({
+  bannersAtScreenshot: [],
   closedPages: [],
   navigations: new Map<string, Navigation>([
     ...versions.map((version): [string, Navigation] => [
-      urlFor(version.id), { html: archiveDocument(version), status: 200 }
+      urlFor(version.id),
+      { html: archiveDocument(version), status: 200 }
     ]),
     [urlFor(current.id), { html: currentDocument, status: 200 }],
     ...overrides
@@ -51,14 +56,6 @@ const createPage = (capture: Capture) => {
   let url = ''
 
   return {
-    addStyleTag: ({ content }: { content: string }) => {
-      const style = document.createElement('style')
-
-      style.textContent = content
-      document.head.append(style)
-
-      return Promise.resolve()
-    },
     close: () => {
       capture.closedPages.push(url)
 
@@ -77,9 +74,8 @@ const createPage = (capture: Capture) => {
     },
     locator: (selector: string) => ({
       count: () => Promise.resolve(document.querySelectorAll(selector).length),
-      evaluateAll: (script: (elements: Element[]) => unknown) => Promise.resolve(script([
-        ...document.querySelectorAll(selector)
-      ])),
+      evaluateAll: (script: (elements: Element[]) => unknown) =>
+        Promise.resolve(script([...document.querySelectorAll(selector)])),
       textContent: () => {
         const elements = [...document.querySelectorAll(selector)]
         const [element] = elements
@@ -90,6 +86,7 @@ const createPage = (capture: Capture) => {
       }
     }),
     screenshot: () => {
+      capture.bannersAtScreenshot.push(document.querySelectorAll('.website-archive-banner').length)
       capture.screenshots.push(url)
 
       return Promise.resolve(Buffer.from(url))
@@ -145,7 +142,9 @@ describe('website history capture', () => {
 
     await run
 
-    const expected = ids.flatMap(id => devices.map(device => ({ file: resolve(output, `${id}-${device}.webp`), input: urlFor(id), quality: 86 })))
+    const expected = ids.flatMap(id =>
+      devices.map(device => ({ file: resolve(output, `${id}-${device}.webp`), input: urlFor(id), quality: 86 }))
+    )
 
     expect(launch).toHaveBeenCalledOnce()
     expect(mkdir).toHaveBeenCalledWith(output, { recursive: true })
@@ -153,17 +152,48 @@ describe('website history capture', () => {
     expect(capture.screenshots).toEqual(expected.map(({ input }) => input))
     expect(capture.written).toEqual(expected)
     expect(capture.closedPages).toEqual(expected.map(({ input }) => input))
+    expect(capture.bannersAtScreenshot).toEqual(expected.map(() => 0))
     expect(browser.newPage).toHaveBeenCalledTimes(expected.length)
     expect(browser.close).toHaveBeenCalledOnce()
   })
 
   test.each([
-    { name: 'an HTTP 404 archive response', id: firstArchive.id, navigation: { html: archiveDocument(firstArchive), status: 404 }, error: 'HTTP 404' },
-    { name: 'an HTTP 404 current homepage', id: current.id, navigation: { html: currentDocument, status: 404 }, error: 'HTTP 404' },
-    { name: 'a navigation without a response', id: firstArchive.id, navigation: { html: archiveDocument(firstArchive), status: null }, error: 'no response' },
-    { name: 'a 200 page without the archive notice', id: firstArchive.id, navigation: { html: currentDocument, status: 200 }, error: `missing the "${firstArchive.id.toUpperCase()} · ${firstArchive.date}" archive notice` },
-    { name: 'a 200 archive of another version', id: firstArchive.id, navigation: { html: archiveDocument(secondArchive), status: 200 }, error: `missing the "${firstArchive.id.toUpperCase()} · ${firstArchive.date}" archive notice` },
-    { name: 'an archive mounted as the current homepage', id: current.id, navigation: { html: archiveDocument(firstArchive), status: 200 }, error: 'current homepage contains an archive notice' }
+    {
+      name: 'an HTTP 404 archive response',
+      id: firstArchive.id,
+      navigation: { html: archiveDocument(firstArchive), status: 404 },
+      error: 'HTTP 404'
+    },
+    {
+      name: 'an HTTP 404 current homepage',
+      id: current.id,
+      navigation: { html: currentDocument, status: 404 },
+      error: 'HTTP 404'
+    },
+    {
+      name: 'a navigation without a response',
+      id: firstArchive.id,
+      navigation: { html: archiveDocument(firstArchive), status: null },
+      error: 'no response'
+    },
+    {
+      name: 'a 200 page without the archive notice',
+      id: firstArchive.id,
+      navigation: { html: currentDocument, status: 200 },
+      error: `missing the "${firstArchive.id.toUpperCase()} · ${firstArchive.date}" archive notice`
+    },
+    {
+      name: 'a 200 archive of another version',
+      id: firstArchive.id,
+      navigation: { html: archiveDocument(secondArchive), status: 200 },
+      error: `missing the "${firstArchive.id.toUpperCase()} · ${firstArchive.date}" archive notice`
+    },
+    {
+      name: 'an archive mounted as the current homepage',
+      id: current.id,
+      navigation: { html: archiveDocument(firstArchive), status: 200 },
+      error: 'current homepage contains an archive notice'
+    }
   ])('rejects $name before capturing it', async ({ id, navigation, error }) => {
     const url = urlFor(id)
     const capture = createCapture([[url, navigation]])
