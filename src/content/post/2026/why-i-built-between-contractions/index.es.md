@@ -3,7 +3,7 @@ title: "Por qué construí Between Contractions"
 description: "Cómo la espera de Aarón se convirtió en un temporizador de contracciones tranquilo y privado para web, iOS, Android, relojes, widgets y dispositivos de acompañantes."
 coverImage:
   alt: "Dos pulsos rítmicos de tiempo se sincronizan entre dispositivos privados alrededor de una luz central cálida"
-sourceHash: "e7ab015fa542"
+sourceHash: "6007b63fe2e1"
 ---
 
 Algunos proyectos nacen de una oportunidad de mercado. Between Contractions nació mientras Alejandra y yo esperábamos a nuestro hijo, Aarón.
@@ -53,6 +53,8 @@ Ese límite es especialmente importante en un producto creado para un momento de
 [Aaronmgz](/es/blog/building-aaronmgz-as-a-family-platform/) y Between Contractions son productos distintos, pero pertenecen a la misma historia familiar.
 
 Uno es un hogar digital duradero para Aarón. El otro es una herramienta enfocada que construí mientras nos preparábamos para su llegada. Conectarlos hace visible la motivación sin mezclar sus funciones ni sus datos.
+
+![Las manos de Santiago y Alejandra rodean los pies de Aarón recién nacido.](./parents-hands.webp "Aarón, cuando terminó la espera.")
 
 El temporizador del navegador [ya está disponible](https://between.santi020k.com/app/). Las aplicaciones de iOS y Android están preparadas para publicarse, y su disponibilidad depende de los tiempos de revisión de App Store y Google Play.
 

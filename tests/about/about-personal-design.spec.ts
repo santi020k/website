@@ -4,8 +4,20 @@ import { getTestimonials } from '../../src/data/profile'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
 const locales = [
-  { route: '/about/', locale: 'en', lifeLabel: 'Outside work', lifeHeading: 'Life beyond the screen.', travel: '/travel/' },
-  { route: '/es/about/', locale: 'es', lifeLabel: 'Fuera del trabajo', lifeHeading: 'La vida fuera de la pantalla.', travel: '/es/travel/' }
+  {
+    route: '/about/',
+    locale: 'en',
+    lifeLabel: 'Outside work',
+    lifeHeading: 'Life beyond the screen.',
+    travel: '/travel/'
+  },
+  {
+    route: '/es/about/',
+    locale: 'es',
+    lifeLabel: 'Fuera del trabajo',
+    lifeHeading: 'La vida fuera de la pantalla.',
+    travel: '/es/travel/'
+  }
 ] as const
 const motionGroups = '[data-about-life-photos], [data-about-testimonials]'
 const layouts = [
@@ -19,32 +31,39 @@ const layouts = [
   { width: 1440, textSize: 200 }
 ]
 
+const isPainted = (group: Locator) =>
+  group.evaluate(element => [...element.children].every(child => getComputedStyle(child).opacity === '1'))
+
+const isLoaded = (photograph: Locator) =>
+  photograph.evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
+
 const expectPainted = async (group: Locator) => {
-  await expect.poll(() => group.evaluate(element => [...element.children].every(child => (
-    getComputedStyle(child).opacity === '1'
-  )))).toBe(true)
+  await expect.poll(() => isPainted(group)).toBe(true)
 }
 
 for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
   for (const theme of ['light', 'dark'] as const) {
-    test(`About personal chapters keep photos, full quotes and links readable in ${locale}, ${theme}`, async ({ page }) => {
+    test(`About personal chapters keep photos, full quotes and links readable in ${locale}, ${theme}`, async ({
+      page
+    }) => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.goto(route)
       const portrait = page.locator('[data-about-hero-portrait] img')
       const life = page.locator('#about-life')
 
       await expect(life.getByRole('heading', { level: 2 })).toHaveText(lifeHeading)
-      await expect(page.locator('#about-guide').getByRole('link', { name: lifeLabel, exact: true })).toHaveAttribute('href', '#about-life')
+      await expect(page.locator('#about-guide').getByRole('link', { name: lifeLabel, exact: true })).toHaveAttribute(
+        'href',
+        '#about-life'
+      )
       await expect(life.getByRole('link')).toHaveAttribute('href', travel)
       const photographs = page.locator('[data-about-hero-portrait] img, #about-life img')
 
-      await expect(photographs).toHaveCount(3)
+      await expect(photographs).toHaveCount(4)
       for (const photograph of await photographs.all()) {
         await expect(photograph).not.toHaveAttribute('alt', '')
         await photograph.scrollIntoViewIfNeeded()
-        await expect.poll(() => photograph.evaluate(image => (
-          image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0
-        ))).toBe(true)
+        await expect.poll(() => isLoaded(photograph)).toBe(true)
       }
 
       await expect(portrait).toHaveAttribute('src', /^\//u)
@@ -74,20 +93,28 @@ for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
           document.documentElement.style.fontSize = `${size}%`
           await document.fonts.ready
         }, textSize)
-        const clipped = await page.locator('[data-about-hero], #about-life, #about-recommendations').evaluateAll(sections => sections.flatMap(section => {
-          const bounds = section.getBoundingClientRect()
+        const clipped = await page
+          .locator('[data-about-hero], #about-life, #about-recommendations')
+          .evaluateAll(sections =>
+            sections.flatMap(section => {
+              const bounds = section.getBoundingClientRect()
 
-          return [...section.querySelectorAll('h1, h2, p, figcaption, a')].filter(element => {
-            const range = document.createRange()
+              return [...section.querySelectorAll('h1, h2, p, figcaption, a')]
+                .filter(element => {
+                  const range = document.createRange()
 
-            range.selectNodeContents(element)
-            return [...range.getClientRects()].some(rect => rect.width > 0 && (
-              rect.left < Math.max(0, bounds.left) - 1 ||
-              rect.right > Math.min(innerWidth, bounds.right) + 1 ||
-              rect.bottom > bounds.bottom + 1
-            ))
-          }).map(element => element.textContent)
-        }))
+                  range.selectNodeContents(element)
+                  return [...range.getClientRects()].some(
+                    rect =>
+                      rect.width > 0 &&
+                      (rect.left < Math.max(0, bounds.left) - 1 ||
+                        rect.right > Math.min(innerWidth, bounds.right) + 1 ||
+                        rect.bottom > bounds.bottom + 1)
+                  )
+                })
+                .map(element => element.textContent)
+            })
+          )
 
         const splitWords = await page.locator('[data-about-hero-heading]').evaluate(heading => {
           const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
@@ -120,7 +147,10 @@ for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
   }
 }
 
-for (const { width, textSize } of [{ width: 1440, textSize: 100 }, { width: 390, textSize: 200 }]) {
+for (const { width, textSize } of [
+  { width: 1440, textSize: 100 },
+  { width: 390, textSize: 200 }
+]) {
   test(`About entrances reveal every child at ${width}px and ${textSize}% text`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.setViewportSize({ width, height: 844 })
@@ -160,7 +190,9 @@ test.describe('About personal chapter without JavaScript', () => {
     test(`keeps complete quotes and native photo-chapter navigation in ${locale}`, async ({ page }) => {
       await page.goto(route)
       for (const group of await page.locator(motionGroups).all()) await expectPainted(group)
-      await expect(page.locator('#about-recommendations blockquote')).toHaveText(getTestimonials(locale).map(({ quote }) => `“${quote}”`))
+      await expect(page.locator('#about-recommendations blockquote')).toHaveText(
+        getTestimonials(locale).map(({ quote }) => `“${quote}”`)
+      )
       const chapterLink = page.locator('#about-guide').getByRole('link', { name: lifeLabel, exact: true })
 
       // Complete the setup scroll before native activation starts its own smooth scroll.

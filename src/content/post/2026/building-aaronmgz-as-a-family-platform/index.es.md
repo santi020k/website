@@ -3,12 +3,14 @@ title: "Construir Aaronmgz como plataforma familiar"
 description: "Cómo un sitio personal de inspiración náutica se convirtió en una plataforma familiar compartida para mensajes, invitaciones, administración y un hogar digital duradero."
 coverImage:
   alt: "Un barco de papel se acerca a un puerto digital acogedor con un faro y espacios familiares conectados"
-sourceHash: "deef40b5f448"
+sourceHash: "70405df7078e"
 ---
 
 Algunos proyectos comienzan con una oportunidad de mercado. Aaronmgz comenzó con una persona.
 
 Quería crear un espacio personal en la web para mi hijo, Aaron: algo lo bastante lúdico para que lo sintiera suyo, lo bastante útil para acompañar los momentos familiares de hoy y lo bastante flexible para seguir cambiando a medida que crece.
+
+![Los pies de Aaron recién nacido asoman de una manta verde tejida en un nido de ramas, junto a huevos de dinosaurio verdes de juguete.](./newborn-nest.webp "Aaron, la persona para quien es esta plataforma.")
 
 Esa misma etapa familiar inspiró después [Between Contractions](/es/blog/why-i-built-between-contractions/), un contador independiente que prioriza la privacidad y ayuda con el lado práctico de prepararnos para su llegada.
 

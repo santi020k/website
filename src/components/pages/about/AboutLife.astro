@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import City from '@/assets/photos/home/city-after-dark.webp'
 import Family from '@/assets/photos/home/family-portrait.webp'
+import NewbornFeet from '@/assets/photos/home/newborn-feet.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -11,7 +12,7 @@ import { pageTranslator } from '@/i18n/page-copy'
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 
-// The sources are 1600 and 584 pixels wide, so the frames stay at sizes they can fill.
+// The sources are 1600, 584 and 1200 pixels wide, so the frames stay at sizes they can fill.
 const photographs = [
   {
     image: City,
@@ -25,7 +26,14 @@ const photographs = [
     alt: t('home.photo.familyAlt'),
     caption: t('home.photo.family'),
     kind: 'family',
-    sizes: '(min-width: 64rem) 24rem, 92vw'
+    sizes: '(min-width: 64rem) 19rem, 46vw'
+  },
+  {
+    image: NewbornFeet,
+    alt: t('home.photo.newbornAlt'),
+    caption: t('home.photo.newborn'),
+    kind: 'newborn',
+    sizes: '(min-width: 64rem) 19rem, 46vw'
   }
 ]
 ---

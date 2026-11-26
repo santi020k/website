@@ -57,6 +57,8 @@ That boundary is especially important in a product built for a medically signifi
 
 One is a long-lived digital home for Aarón. The other is a focused tool built while preparing for his arrival. Connecting them makes the motivation visible without mixing their jobs or their data.
 
+![Santiago's and Alejandra's hands cupped around Aarón's newborn feet.](./parents-hands.webp "Aarón, after the waiting was over.")
+
 The browser timer is [available now](https://between.santi020k.com/app/). The iOS and Android applications are prepared for release, with availability depending on the App Store and Google Play review timelines.
 
 The shape of the project became large. Its promise stayed small: help a family keep time without taking over the moment.

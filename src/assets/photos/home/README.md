@@ -11,6 +11,7 @@ is intentionally retained.
 | `santiago-with-son-calm.webp` | Photos library, Nov 21, 2026 | Natural photo; crop and tonal correction only; no generative retouching; metadata stripped. |
 | `santiago-with-son-smiling.webp` | Photos library, Nov 21, 2026 | Natural photo; crop and tonal correction only; no generative retouching; metadata stripped. |
 | `family-portrait.webp` | Photos library, Nov 21, 2026 | Natural photo; crop and tonal correction only; no generative retouching; metadata stripped. |
+| `newborn-feet.webp` | Newborn session, Nov 2026 (`VIC01424`) | Professional photo; 4:5 crop only, no tonal or generative edits; metadata stripped. Chosen because it shows no face. |
 | `santiago-smiling.webp` | `IMG_1439` | Confirmed portrait; natural image, no generative retouching. |
 | `city-in-the-clouds.webp` | `IMG_3403` | Original travel photograph. |
 | `city-after-dark.webp` | `IMG_1296` | Original travel photograph. |
