@@ -1,6 +1,6 @@
 ---
 title: "Lumen 4: From primitives to product workflows"
-description: "Inside the Lumen 4 candidate: richer charts, media workspaces, motion, native refinements, and a deliberate migration from v3."
+description: "What Lumen 4 added: richer charts, media workspaces, motion, native refinements, and a deliberate migration from v3."
 publishDate: "2026-10-06T15:00:00.000Z"
 draft: true
 coverImage:
@@ -18,7 +18,7 @@ Still, the scope reflects a real change in what I want [Lumen](https://lumen.san
 
 The first version established a shared UI language for Astro, React, and Web Components. Native adapters carried that language into React Native, SwiftUI, and Jetpack Compose. With version 4, the work moves deeper into the interfaces products actually need: analytical dashboards, localized forms, media workspaces, and interactions that stay usable as state changes.
 
-**This is a preview of the v4 candidate.** As of October 6, 2026, [the release PR](https://github.com/santi020k/lumen/pull/95) is open. The features described here belong to that candidate; package publication, documentation deployment, and store updates are separate steps.
+**Lumen 4 shipped on October 7, 2026.** I wrote this the day before, from [the release PR](https://github.com/santi020k/lumen/pull/95), and the features below are the ones that shipped. Lumen 5 followed in November with route-scoped component CSS; the ideas here still describe the product layer it builds on.
 
 ## Real applications shaped the release
 
@@ -86,7 +86,7 @@ V4 includes native chart and layout refinements, appearance changes, and updated
 
 SwiftUI should still feel like SwiftUI. Compose should still use Android conventions. React Native should still follow its own interaction model.
 
-The candidate's native changes also require consumers to rebuild. A source call that continues to compile does not prove binary compatibility, and a repository preview does not prove that a store build contains the same revision.
+The release's native changes also require consumers to rebuild. A source call that continues to compile does not prove binary compatibility, and a repository preview does not prove that a store build contains the same revision.
 
 ## A major version needs a deliberate migration
 
@@ -116,4 +116,4 @@ The size of the PR is striking, but the outcome I care about is simpler: more of
 
 Lumen 4 brings those blocks closer to complete product workflows while keeping business rules, data ownership, and platform structure with the application.
 
-You can [follow the release PR](https://github.com/santi020k/lumen/pull/95), [explore Lumen](https://lumen.santi020k.com/), or read the candidate's [consumer audit](https://github.com/santi020k/lumen/blob/release/v4.0.0/docs/lumen-4-consumer-audit.md). When the release is published, start with the migration guide and verify the actual package versions before upgrading a production app.
+You can [read the release PR](https://github.com/santi020k/lumen/pull/95), [explore Lumen](https://lumen.santi020k.com/), or read the [consumer audit](https://github.com/santi020k/lumen/blob/v4.0.0/docs/lumen-4-consumer-audit.md). If you are still on v3, start with the [v3 to v4 migration guide](https://github.com/santi020k/lumen/blob/v4.0.0/docs/migrating-v3-to-v4.md) and verify the actual package versions before upgrading a production app.

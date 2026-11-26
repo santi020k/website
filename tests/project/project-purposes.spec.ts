@@ -57,7 +57,7 @@ test('purpose groups show every published personal project once and match struct
   const cards = page.locator('[data-project-gallery-card]')
   await expect(cards).toHaveCount(15)
   await expect(cards.first().getByRole('heading')).toHaveText('Lumen UI')
-  await expect(page.getByRole('heading', { name: 'Workspace Organizer', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(0)
   await expect(page.locator('[data-projects-page] .maker-hero-eyebrow')).toContainText('15 projects')
 
   const visibleDestinations = await cards

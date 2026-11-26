@@ -1,17 +1,18 @@
 ---
-title: "Workspace Organizer"
-description: "Creé una aplicación nativa para macOS que agrupa ventanas individuales en espacios de trabajo enfocados, restaura distribuciones, cambia de contexto y mantiene privados los datos."
+title: "Workscene"
+description: "Creé una aplicación nativa para macOS que organiza ventanas individuales en espacios de trabajo por proyecto y escenas enfocadas, y recupera las ventanas, aplicaciones y distribuciones correctas en cada cambio."
 coverImage:
-  alt: "Logotipo de Workspace Organizer sobre una portada índigo con acentos azules"
-impactMetrics: ["Organiza ventanas individuales sin obligar a que todas las ventanas de una aplicación compartan el mismo contexto", "Restaura distribuciones adaptables cuando cambia la disposición de las pantallas", "Ofrece flujos desde la barra de menús, el teclado, Atajos, un esquema de URL y una CLI que protege la privacidad"]
+  alt: "Logotipo de Workscene sobre una portada índigo con acentos azules"
+impactMetrics: ["Organiza ventanas individuales sin obligar a que todas las ventanas de una aplicación compartan el mismo contexto", "Restaura distribuciones adaptables cuando cambia la disposición de las pantallas", "Cambia de contexto desde la barra de menús, un selector de uso reciente, un buscador de ventanas, Atajos, un esquema de URL o una CLI que protege la privacidad"]
 focusAreas:
   - label: "Grupos de ventanas"
-    description: "Espacios enfocados para ventanas individuales de las aplicaciones"
+    description: "Espacios de trabajo por proyecto y escenas enfocadas para ventanas individuales"
   - label: "Recuperación de contexto"
-    description: "Distribuciones adaptadas a las pantallas y cambio rápido de espacio de trabajo"
+    description: "Distribuciones adaptadas a las pantallas, Save & Close y cambio rápido"
   - label: "Control local"
     description: "Datos privados, sugerencias explicables y automatización"
-sourceHash: "970fd94e4ab0"
+relatedWritingLabels: ["Notas de ingeniería"]
+sourceHash: "3b3d8b2b2866"
 ---
 
 import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
@@ -23,11 +24,11 @@ import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
 import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
 import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
 
-<ProjectContextLead projectId="workspace-organizer" headingId="organizing-contexts-at-the-window-level">
+<ProjectContextLead projectId="workscene" headingId="organizing-contexts-at-the-window-level">
 
 ## Organizar contextos a nivel de ventana
 
-Workspace Organizer es una aplicación nativa para macOS que agrupa ventanas individuales de las aplicaciones en espacios enfocados dentro de espacios de trabajo con nombre. Un espacio de trabajo puede representar lo personal, el trabajo o un proyecto específico, mientras que espacios como Navegador, Código e IA mantienen juntas las ventanas correspondientes.
+Workscene es una aplicación nativa para macOS que organiza ventanas individuales de las aplicaciones en espacios de trabajo duraderos por proyecto y luego recupera las ventanas, aplicaciones y distribuciones correctas cada vez que cambio de contexto. Un espacio de trabajo puede representar lo personal, el trabajo o un proyecto específico, mientras que escenas opcionales como Navegador, Código e IA mantienen distribuciones enfocadas dentro de él.
 
 La distinción a nivel de ventana es la idea central. Una ventana de Safari para navegar por asuntos personales no debería tener que moverse junto con otra dedicada al trabajo de un cliente solo porque ambas pertenecen a la misma aplicación.
 
@@ -41,7 +42,7 @@ La distinción a nivel de ventana es la idea central. Una ventana de Safari para
   ]}
   headingId="outcomes"
   id="sidebar-outcomes"
-  projectId="workspace-organizer"
+  projectId="workscene"
 >
 
 ### Impacto
@@ -96,15 +97,15 @@ que descubre ventanas estándar mediante la API pública de accesibilidad de mac
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={2} title={"Espacios de trabajo y espacios anidados"}>
+<ProjectCapabilityEntry number={2} title={"Espacios de trabajo con escenas enfocadas"}>
 
-con asignaciones, distribuciones guardadas, elementos de inicio, reordenamiento, duplicación y atajos configurables.
+con asignaciones de ventanas, distribuciones guardadas, elementos de inicio, reordenamiento, duplicados reutilizables y **Save & Close** para retomar un proyecto completo más tarde.
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={3} title={"Smart Assist"}>
+<ProjectCapabilityEntry number={3} title={"Smart Organize y Smart Assist"}>
 
-para sugerencias locales de asignación explicables, planes de organización editables, aprendizaje a partir de decisiones aceptadas y la posibilidad de deshacer.
+para una primera organización con un clic, sugerencias locales de asignación explicables, aprendizaje a partir de decisiones aceptadas y la posibilidad de deshacer de forma persistente.
 
 </ProjectCapabilityEntry>
 
@@ -114,15 +115,15 @@ ante cambios de pantalla, con protecciones contra distribuciones de respaldo que
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={5} title={"Interfaces de automatización"}>
+<ProjectCapabilityEntry number={5} title={"Interfaces de cambio y automatización"}>
 
-mediante App Intents, Atajos de Apple, un esquema de URL validado, programaciones, eventos de pantalla y una CLI que protege la privacidad.
+con un selector en la barra de menús, un selector rápido de uso reciente, un buscador de ventanas, App Intents para Atajos de Apple, un esquema de URL `workscene://` validado, programaciones, eventos de pantalla y una CLI que protege la privacidad.
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={6} title={"Distribución comercial"}>
+<ProjectCapabilityEntry number={6} title={"Un proceso de distribución comercial"}>
 
-con prueba gratuita, licencias, versiones firmadas y notarizadas, actualizaciones mediante Sparkle, instalación con Homebrew y un sitio del producto hecho con Astro.
+con una prueba local completa, activación de una licencia de pago único, un flujo basado en etiquetas que firma y notariza las versiones, canales de actualización con Sparkle y Homebrew, y un sitio del producto hecho con Astro.
 
 </ProjectCapabilityEntry>
 
@@ -149,7 +150,7 @@ Accessibility, AppKit, SwiftUI, App Intents, iCloud Drive y automatización púb
   <dt>Cambio de contexto</dt>
   <dd>
 
-ocultar aplicaciones, traer ventanas al frente, restaurar distribuciones, delimitar pantallas y navegar por contexto.
+ocultar aplicaciones, traer ventanas al frente, restaurar distribuciones, delimitar pantallas y navegar por contexto en el escritorio actual de macOS.
 
   </dd>
 </div>
@@ -167,7 +168,7 @@ datos de espacios de trabajo prioritariamente locales, exportación y sincroniza
   <dt>Distribución</dt>
   <dd>
 
-paquetes de aplicación firmados, appcasts de Sparkle, casks de Homebrew, licencias con Lemon Squeezy y contenido de marketing alojado en Cloudflare.
+firma con Developer ID y notarización, appcasts de Sparkle firmados con EdDSA, actualizaciones del cask de Homebrew, activación de licencias con Lemon Squeezy y un sitio del producto en Cloudflare Workers.
 
   </dd>
 </div>
@@ -184,6 +185,8 @@ paquetes de aplicación firmados, appcasts de Sparkle, casks de Homebrew, licenc
 - **Varias formas de retomar un contexto** sin imponer un único modelo de interacción.
 - **Un proceso completo de producto independiente**, desde la aplicación nativa y las pruebas hasta las licencias, las actualizaciones, la documentación y la distribución.
 
+El [sitio del producto](https://workscene.santi020k.com/) ya está publicado. La primera versión pública de la aplicación todavía está en verificación, así que la descarga de prueba, las actualizaciones con Sparkle y el cask de Homebrew estarán disponibles con esa versión.
+
 <ProjectSectionHeading>
 
 ### Por qué importa
@@ -192,6 +195,6 @@ paquetes de aplicación firmados, appcasts de Sparkle, casks de Homebrew, licenc
 
 <ProjectPrincipleClose lead={"El trabajo moderno ocurre en muchas ventanas de unas pocas aplicaciones."}>
 
-Workspace Organizer considera el contexto como la unidad importante y lo reconstruye sin usar API privadas del sistema ni subir los detalles de aquello en lo que estás trabajando.
+Workscene considera el contexto como la unidad importante y lo reconstruye sin usar API privadas del sistema ni subir los detalles de aquello en lo que estás trabajando.
 
 </ProjectPrincipleClose>
