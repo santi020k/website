@@ -15,7 +15,7 @@ test.describe('Blog series index page', () => {
 
   test('should derive its two totals from the visible series', async ({ page }) => {
     const cards = page.locator('[data-series-card]')
-    const counts = await cards.locator('[data-series-card-meta] > span:last-child').allTextContents()
+    const counts = await cards.locator('[data-blog-series-count]').allTextContents()
     const articles = counts.reduce((total, label) => total + Number.parseInt(label, 10), 0)
     const totals = page.locator('[data-series-index-totals]')
 
@@ -25,9 +25,9 @@ test.describe('Blog series index page', () => {
   })
 
   test('should render at least one series card', async ({ page }) => {
-    const seriesSection = page.getByRole('heading', { name: 'Choose a series', exact: true })
+    const seriesSection = page.getByRole('heading', { name: 'Choose a series.', exact: true })
     await expect(seriesSection).toBeVisible()
-    const cards = page.locator('section').filter({ has: seriesSection }).locator('article')
+    const cards = page.locator('section').filter({ has: seriesSection }).locator('[data-series-card]')
     await expect(cards.first()).toBeVisible()
   })
 
@@ -61,22 +61,32 @@ for (const locale of ['en', 'es'] as const) {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`${prefix}/blog/series/`)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
-      await expect(page.locator('[data-series-index-totals] dt')).toHaveText(locale === 'es' ? ['Series activas', 'Artículos para explorar'] : ['Active series', 'Articles to explore'])
-      const destinations = await page.locator('[data-series-card] a').evaluateAll(links => links.map(link => link.getAttribute('href')))
+      await expect(page.locator('[data-series-index-totals] dt')).toHaveText(
+        locale === 'es' ? ['Series activas', 'Artículos para explorar'] : ['Active series', 'Articles to explore']
+      )
+      const destinations = await page
+        .locator('[data-series-card] a')
+        .evaluateAll(links => links.map(link => link.getAttribute('href')))
 
-      for (const [width, size, sideBySide] of [[1440, '100%', true], [768, '100%', true], [390, '100%', false], [320, '200%', false]] as const) {
+      for (const [width, size, sideBySide] of [
+        [1440, '100%', true],
+        [1024, '100%', true],
+        [768, '100%', false],
+        [390, '100%', false],
+        [320, '200%', false]
+      ] as const) {
         await page.setViewportSize({ width, height: 1100 })
         await page.evaluate(value => {
           document.documentElement.style.fontSize = value
         }, size)
-        const geometry = await page.locator('[data-series-index-spread]').evaluate(element => {
-          const intro = element.firstElementChild?.getBoundingClientRect()
-          const totals = element.querySelector('dl')?.getBoundingClientRect()
+        const geometry = await page.locator('[data-mono-stage]').evaluate(element => {
+          const intro = element.querySelector('[data-mono-stage-intro]')?.getBoundingClientRect()
+          const totals = element.querySelector('dl[data-series-index-totals]')?.getBoundingClientRect()
           if (!intro || !totals) throw new Error('Missing Series brief columns')
 
           return {
-            sideBySide: totals.left > intro.right,
-            stacked: totals.top > intro.bottom,
+            sideBySide: intro.left > totals.right,
+            stacked: intro.top > totals.bottom,
             fits: [...element.querySelectorAll('h1,p,dt,dd')].every(copy => copy.scrollWidth <= copy.clientWidth + 1)
           }
         })
@@ -85,7 +95,9 @@ for (const locale of ['en', 'es'] as const) {
         expect(geometry.fits).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }
-      expect(await page.locator('[data-series-card] a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(destinations)
+      expect(
+        await page.locator('[data-series-card] a').evaluateAll(links => links.map(link => link.getAttribute('href')))
+      ).toEqual(destinations)
       await expectNoUnexpectedAccessibilityViolations(page)
       const back = page.locator('[data-series-index-return]')
       await back.focus()
@@ -133,7 +145,9 @@ for (const route of ['/blog/', '/blog/series/']) {
     expect(await cards.count()).toBeGreaterThan(0)
     for (const card of await cards.all()) {
       await expect(card.getByRole('link')).toHaveCount(2)
-      await expect(card.locator('[data-series-card-link]')).toHaveAccessibleName(/Explore the \d+ articles/u)
+      await expect(card.locator('[data-series-card-link]')).toHaveAccessibleName(
+        (await card.getByRole('heading').textContent())?.trim() ?? ''
+      )
       await expect(card.locator('[data-series-card-start]')).toHaveAccessibleName(/Start with article 1/u)
       await expect(card.getByRole('list', { name: 'Focus areas' })).toBeVisible()
     }
@@ -145,7 +159,7 @@ for (const route of ['/blog/', '/blog/series/']) {
     expect(href).toMatch(/^\/blog\/series\/[^/]+\/$/u)
     await page.keyboard.press('Tab')
     await link.focus()
-    await expect(link).toHaveCSS('outline-style', 'solid')
+    await expect(card).toHaveCSS('outline-style', 'solid')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(href ?? '')
     await expect(page.getByRole('heading', { level: 1 })).toContainText(title)

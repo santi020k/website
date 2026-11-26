@@ -6,7 +6,11 @@ import { requireValue } from '../helpers/assertions'
 const samples = [
   { plain: [], slug: 'building-a-production-nextjs-app', topics: ['nextjs', 'testing', 'ci-cd', 'architecture'] },
   { plain: [], slug: 'eslint-in-practice', topics: ['eslint', 'developer-experience', 'typescript'] },
-  { plain: ['Delivery Systems'], slug: 'the-santi020k-way', topics: ['engineering-culture', 'code-quality', 'code-review'] }
+  {
+    plain: ['Delivery Systems'],
+    slug: 'the-santi020k-way',
+    topics: ['engineering-culture', 'code-quality', 'code-review']
+  }
 ]
 
 for (const locale of ['en', 'es']) {
@@ -14,24 +18,35 @@ for (const locale of ['en', 'es']) {
 
   for (const theme of ['light', 'dark'] as const) {
     for (const { plain, slug, topics } of samples) {
-      test(`series focus topics remain usable: ${slug}, ${locale}, ${theme}`, async ({ page, request, browserName }) => {
+      test(`series focus topics remain usable: ${slug}, ${locale}, ${theme}`, async ({
+        page,
+        request,
+        browserName
+      }) => {
         await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
         await page.goto(`${prefix}/blog/series/${slug}/`)
         const focus = page.locator('[data-series-focus]')
         const links = focus.getByRole('link')
         const paths = topics.map(topic => `${prefix}/blog/tags/${topic}/`)
 
-        await expect(focus.locator('[data-focus-guidance]')).toHaveText(locale === 'es' ?
-          'Explora estos temas en el Blog.' :
-          'Explore these topics across the Blog.')
-        expect(await links.evaluateAll(elements => elements.map(element => element.getAttribute('href')))).toEqual(paths)
+        await expect(focus.locator('[data-focus-guidance]')).toHaveText(
+          locale === 'es' ? 'Explora estos temas en el Blog.' : 'Explore these topics across the Blog.'
+        )
+        expect(await links.evaluateAll(elements => elements.map(element => element.getAttribute('href')))).toEqual(
+          paths
+        )
         for (const path of paths) expect((await request.get(path)).status()).toBe(200)
-        const unmatched = focus.locator('div[data-focus-row]')
+        const unmatched = focus.locator('span[data-focus-row]')
 
         await expect(unmatched.locator('[data-focus-name]')).toHaveText(plain)
         await expect(unmatched.getByRole('link')).toHaveCount(0)
         await expect(unmatched.locator('[data-arrow-exchange]')).toHaveCount(0)
-        for (const [width, textSize] of [[1440, 100], [768, 100], [390, 100], [320, 200]] as const) {
+        for (const [width, textSize] of [
+          [1440, 100],
+          [768, 100],
+          [390, 100],
+          [320, 200]
+        ] as const) {
           await page.setViewportSize({ width, height: 1000 })
           await page.evaluate(size => {
             document.documentElement.style.fontSize = `${size}%`
