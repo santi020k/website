@@ -2,7 +2,9 @@
 /**
  * Archive pagination in the studio language: page numbers set as a quiet index on the left,
  * a round previous arrow and the black "Next page" pill on the right. Same URLs, rel links,
- * labels, and current-page marking as molecules/Pagination. Styles: styles/pages/blog-indexes.css.
+ * labels, and current-page marking as molecules/Pagination. Numbers read as "01": the leading zero is a
+ * CSS pseudo-element with empty alternative text, so the visible text stays inside the "Page 1" name
+ * (WCAG 2.5.3). Styles: styles/pages/blog-indexes.css.
  */
 import type { Page } from 'astro'
 
@@ -38,8 +40,9 @@ const nextUrl = currentPage < lastPage ? localizePath(getArchivePageUrl(baseUrl,
             aria-current={item === currentPage ? 'page' : undefined}
             aria-label={t('pagination.page', { page: item })}
             data-pager-number
+            data-pager-pad={item < 10 ? '' : undefined}
             href={localizePath(getArchivePageUrl(baseUrl, item), locale)}
-          >{String(item).padStart(2, '0')}</a>
+          >{item}</a>
         ))}
     </div>
     <div data-pager-actions>
