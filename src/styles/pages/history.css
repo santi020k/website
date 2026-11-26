@@ -154,7 +154,9 @@
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.045em;
-  text-wrap: balance;
+  /* Not `balance`: it narrows the line box, and with break-word Chromium then splits a word
+     ("monochrome", "original") on a 320px phone at 200% text. */
+  text-wrap: pretty;
   overflow-wrap: break-word;
 }
 
