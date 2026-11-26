@@ -634,8 +634,8 @@ const postDisplay = ({ image, postType, title }, locale) => {
 
 /**
  * A case study: its type and years, its name with a stop in the project's own color, and its
- * landscape cover. Names that are package or domain names (`eslint-config-basic`, `Justbit.site`)
- * keep their exact spelling and take no stop.
+ * landscape cover. Like the case-study stage (`layouts/Projects.astro`), every name ends with the
+ * stop, so project titles stay natural names ("ESLint Config Basic", not the package name).
  * @param {{ typeLabel: string, span: string, title: string, image?: string, accent?: string }} options
  * @param {Locale} locale
  * @returns {OgCardDisplay}
@@ -646,8 +646,15 @@ const projectDisplay = ({ accent, image, span, title, typeLabel }, locale) => ({
   label: `${translateSource(locale, typeLabel)} ${span}`,
   layout: image ? 'cover' : 'stage',
   size: 'display',
-  title: /^[\p{L}\p{N} ]+$/u.test(title) ? `${title}.` : title
+  title: withStop(title)
 })
+
+/**
+ * Close a poster title with the brand stop unless it already ends with its own punctuation, as the
+ * series and case-study stages do. Article titles keep their own punctuation, like the article stage.
+ * @param {string} title
+ */
+const withStop = title => (/[.!?…]$/u.test(title) ? title : `${title}.`)
 
 /**
  * The project's primary brand color, darkened until it reads on the lavender stage (4.5:1).
@@ -1078,7 +1085,7 @@ export const collectCards = async () => {
         label: collectionTranslator(locale)('collection.blogSeries'),
         layout: cover ? 'cover' : 'stage',
         size: /** @type {const} */ ('display'),
-        title: translateSource(locale, name)
+        title: withStop(translateSource(locale, name))
       })
 
       displayBuilders.set(`pages/${getSocialImageFileName(`/blog/series/${entry.slug}/`)}`, display)

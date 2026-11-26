@@ -316,14 +316,25 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     expect(display('/travel/colombia/')?.images).toBeUndefined()
   })
 
-  test('gives case studies a readable project accent and a stop only on plain names', async () => {
+  test('closes case-study and series titles with the stop, like their pages', async () => {
     const cards = await collectCards()
     const display = (pathname: string) =>
       cards.find(card => card.route?.pathname === pathname)?.data.display as CardDisplay | undefined
 
     expect(display('/portfolio/astro-doctor/')?.title).toBe('Astro Doctor.')
     expect(display('/portfolio/astro-doctor/')?.accent).toMatch(/^#[\da-f]{6}$/u)
-    expect(display('/portfolio/eslint-config-basic/')?.title).toBe('eslint-config-basic')
+    expect(display('/portfolio/eslint-config-basic/')?.title).toBe('ESLint Config Basic.')
+    expect(display('/es/portfolio/eslint-config-basic/')?.title).toBe('ESLint Config Basic.')
+    expect(display('/blog/series/eslint-in-practice/')?.title).toBe('ESLint in Practice.')
+  })
+
+  test('keeps every case-study name natural rather than a package or domain name', async () => {
+    const cards = await collectCards()
+    const names = cards
+      .filter(card => card.output.startsWith('portfolio/'))
+      .map(card => (card.data.display as CardDisplay).title)
+
+    for (const name of names) expect(name).not.toMatch(/^[@a-z]|[/-]\w|\.(?:site|com)\.$/u)
   })
 
   test('lists every drawn image among the card sources', async () => {

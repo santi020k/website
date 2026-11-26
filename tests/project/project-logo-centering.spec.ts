@@ -43,12 +43,18 @@ for (const width of [375, 1440]) {
       await page.goto('/portfolio/lumen-ui/')
       await page.evaluate(() => document.fonts.ready)
 
-      const card = page.locator('[data-related-project]').filter({ has: page.getByRole('heading', { name: '@santi020k/og', exact: true }) })
+      const card = page
+        .locator('[data-related-project]')
+        .filter({ has: page.getByRole('heading', { name: 'Santi020k OG', exact: true }) })
       const artwork = card.locator('[data-related-artwork]')
 
       await artwork.scrollIntoViewIfNeeded()
-      await expect(card.locator('img')).toBeVisible()
-      await expect.poll(() => card.locator('img').evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)).toBe(true)
+      const image = card.locator('img')
+      const isLoaded = () =>
+        image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
+
+      await expect(image).toBeVisible()
+      await expect.poll(isLoaded).toBe(true)
       await card.screenshot({ path: testInfo.outputPath('project-card.png') })
 
       const logo = await measureLogo(await artwork.screenshot({ scale: 'css' }))

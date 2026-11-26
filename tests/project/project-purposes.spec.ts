@@ -119,7 +119,7 @@ test.describe('without JavaScript', () => {
       await navigation.getByRole('link', { name: new RegExp(experimentLabel, 'u') }).click()
       await expect(page).toHaveURL(`${prefix}/projects/#experiments`)
       const experiment = page.getByRole('region', { name: experimentLabel, exact: true })
-      await expect(experiment.getByRole('heading', { name: 'santi020k auth', level: 3 })).toBeVisible()
+      await expect(experiment.getByRole('heading', { name: 'Santi020k Auth', level: 3 })).toBeVisible()
       const cards = page.locator('[data-project-gallery-card]')
       await expect(cards).toHaveCount(15)
       for (const card of await cards.all()) {
@@ -128,9 +128,9 @@ test.describe('without JavaScript', () => {
         await expect(link).toHaveText(caseStudyLabel)
         await expect(link).toHaveAccessibleName(`${caseStudyLabel}: ${title}`)
       }
-      await experiment.getByRole('link', { name: `${caseStudyLabel}: santi020k auth`, exact: true }).click()
+      await experiment.getByRole('link', { name: `${caseStudyLabel}: Santi020k Auth`, exact: true }).click()
       await expect(page).toHaveURL(`${prefix}/portfolio/auth/`)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('santi020k auth')
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Santi020k Auth')
     })
   }
 })

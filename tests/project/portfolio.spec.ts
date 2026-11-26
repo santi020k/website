@@ -163,8 +163,8 @@ test.describe('Portfolio page', () => {
   test('technology index link should open the full toolkit', async ({ page }) => {
     await page.goto('/work/')
 
-    const technologyIndexLink = page.getByRole('navigation', { name: 'Continue exploring work' }).getByRole('link', {
-      name: 'Technology index Explore the full toolkit Browse the tools used across all projects.',
+    const technologyIndexLink = page.getByRole('navigation', { name: 'Keep exploring' }).getByRole('link', {
+      name: 'Explore the full toolkit Browse the tools used across all projects.',
       exact: true
     })
 
@@ -176,21 +176,21 @@ test.describe('Portfolio page', () => {
     ).toBeVisible()
   })
 
-  test('work timeline should render chronological folios', async ({ page }) => {
+  test('work timeline should render chronological rows', async ({ page }) => {
     await page.goto('/work/')
 
-    const timelineRows = page.locator('[data-career-timeline] [data-timeline-row]')
+    const timelineRows = page.locator('[data-work-timeline] [data-work-row-item]')
     const timelineRowCount = await timelineRows.count()
 
     expect(timelineRowCount).toBeGreaterThan(0)
-    await expect(timelineRows.first()).toContainText('Current')
-    await expect(timelineRows.first()).toContainText('May 2025 - Present')
-    // Company marks are decorative; the row text already names each company.
-    await expect(timelineRows.locator('img:not([alt=""])')).toHaveCount(0)
+    await expect(timelineRows.first()).toHaveAttribute('data-work-row-item', 'current')
+    await expect(timelineRows.first()).toContainText('May 2025 – Present')
+    // The rows are text-first: the covers live in the gallery above them.
+    await expect(timelineRows.locator('img')).toHaveCount(0)
 
     const activeRowGeometry = await timelineRows.first().evaluate(row => {
       const link = row.querySelector('a')
-      const timeline = row.closest('[data-career-timeline]')
+      const timeline = row.closest('[data-work-timeline]')
 
       if (!(link instanceof HTMLAnchorElement) || !(timeline instanceof HTMLOListElement)) {
         throw new TypeError('Expected a linked timeline row inside an ordered timeline')
@@ -208,8 +208,8 @@ test.describe('Portfolio page', () => {
     expect(activeRowGeometry.leftOffset).toBeLessThanOrEqual(1)
     expect(activeRowGeometry.widthDifference).toBeLessThanOrEqual(2)
 
-    const activeLink = timelineRows.first().locator('[data-career-link]')
-    const title = activeLink.locator('[data-career-title]')
+    const activeLink = timelineRows.first().locator('[data-work-row]')
+    const title = activeLink.locator('[data-work-row-title]')
     const restingColor = await title.evaluate(element => getComputedStyle(element).color)
 
     await activeLink.hover()
@@ -220,11 +220,11 @@ test.describe('Portfolio page', () => {
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/work/')
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Products shipped. Teams led.' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Selected work' })).toBeVisible()
     await expect(page.getByRole('region', { name: 'Career at a glance' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Open resume', exact: true })).toHaveAttribute('href', '/resume/')
 
-    const firstCaseStudy = page.locator('[data-career-link]').first()
+    const firstCaseStudy = page.locator('[data-work-row]').first()
     await firstCaseStudy.focus()
     await expect(firstCaseStudy).toBeFocused()
     await firstCaseStudy.press('Enter')
