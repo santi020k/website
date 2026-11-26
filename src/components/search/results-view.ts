@@ -1,11 +1,33 @@
-import type { SearchIndexEntry } from '@/types/search'
-
 import { getLocale, localizePath } from '@/i18n'
+import type { SearchIndexEntry } from '@/types/search'
 
 import { t } from './copy'
 import { getResultLinks, prefersReducedMotion, setStatusMessage } from './dom'
 
 /** DOM rendering for the search results list. The controller owns state; these only draw it. */
+
+/** Longer suggestions may wrap, so they keep a plain label instead of the hover roll. */
+const ROLL_MAX_LENGTH = 28
+
+/** A cover that never answers still lifts its curtain, onto the placeholder. */
+const THUMB_SETTLE_TIMEOUT_MS = 1600
+
+/**
+ * The studio hover roll (atoms/RollText.astro): the label is drawn once and its twin is a text
+ * shadow, so assistive technology reads it once. Styles: `[data-roll]` in styles/partials/mono.css.
+ */
+const rollLabel = (text: string) => {
+  const roll = document.createElement('span')
+  const line = document.createElement('span')
+
+  roll.setAttribute('data-roll', '')
+
+  line.textContent = text
+
+  roll.append(line)
+
+  return roll
+}
 
 /** Marks the selected result and keeps it in view; `-1` clears the selection. */
 export const syncResultSelection = (results: HTMLElement, selectedIndex: number) => {
@@ -47,7 +69,7 @@ export const renderRecoveryCard = (results: HTMLElement, kind: 'empty' | 'idle' 
  */
 export const renderEmptyState = (
   results: HTMLElement,
-  { popularTopics, recentSearches }: { popularTopics: readonly string[], recentSearches: readonly string[] }
+  { popularTopics, recentSearches }: { popularTopics: readonly string[]; recentSearches: readonly string[] }
 ) => {
   const hasRecentSearches = recentSearches.length > 0
   const items = hasRecentSearches ? recentSearches : popularTopics
@@ -92,7 +114,11 @@ export const renderEmptyState = (
 
     const text = document.createElement('span')
 
-    text.textContent = item
+    if (item.length <= ROLL_MAX_LENGTH) {
+      text.append(rollLabel(item))
+    } else {
+      text.textContent = item
+    }
 
     chip.append(number, text)
 
@@ -112,6 +138,8 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
   const arrowTemplate = document.querySelector('[data-site-search-result-arrow-template]')
   const li = document.createElement('li')
   const a = document.createElement('a')
+
+  li.setAttribute('data-site-search-result-row', '')
 
   a.href = localizePath(e.path, getLocale(window.location.pathname))
 
@@ -155,10 +183,26 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
 
     img.setAttribute('data-site-search-thumb-state', 'loading')
 
+    // Rows that rise in keep a curtain over the cover until it settles. Two frames let the
+    // covered state paint first, so even a cached cover is revealed rather than popped in.
+    let settleTimer = 0
+
+    const settle = () => {
+      window.clearTimeout(settleTimer)
+
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => thumbHost.setAttribute('data-site-search-thumb-settled', ''))
+      })
+    }
+
+    settleTimer = window.setTimeout(settle, THUMB_SETTLE_TIMEOUT_MS)
+
     img.addEventListener('load', () => {
       img.setAttribute('data-site-search-thumb-state', 'loaded')
 
       thumbHost.setAttribute('data-site-search-thumb-loaded', 'true')
+
+      settle()
     })
 
     img.addEventListener('error', () => {
@@ -167,6 +211,8 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
       thumbHost.removeAttribute('data-site-search-thumb-loaded')
 
       img.alt = ''
+
+      settle()
     })
 
     picture.appendChild(img)
@@ -229,7 +275,12 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
 
     arrow.setAttribute('aria-hidden', 'true')
 
-    arrow.append(arrowTemplate.content.cloneNode(true))
+    // The "+" that turns into the arrow on the highlighted result (after BlogReadPill).
+    const plus = document.createElement('span')
+
+    plus.setAttribute('data-site-search-result-plus', '')
+
+    arrow.append(plus, arrowTemplate.content.cloneNode(true))
 
     a.append(arrow)
   }
