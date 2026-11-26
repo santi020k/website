@@ -5,9 +5,13 @@ appearances. The selective `@santi020k/lumen-astro/styles/themes/santi020k.css` 
 loads this palette and its editorial component styling alongside `styles/foundation.css`. Lumen generates the colors from the shared
 `@santi020k/theme/site.css` source; do not import a second color palette over it.
 
-`src/styles/global.css` loads the adapter's `tailwind.css` bridge and
-`@santi020k/theme/typography.css`. The Theme package still owns fonts, brand assets,
-syntax highlighting, and product URLs. Website-only extensions live in
+`src/styles/global.css` loads the adapter's `tailwind.css` bridge. The Theme package still owns
+brand assets, syntax highlighting, and product URLs. The site declares its own font faces in
+`src/styles/partials/base.css`, each limited by `unicode-range` to the characters it ships, and
+its font stacks in `src/styles/partials/tokens.css`. Do not import
+`@santi020k/theme/typography.css`: its Montserrat faces have no `unicode-range`, so any character
+outside the site's faces downloads a 200 KB file (see
+[upstream improvements](upstream-improvements.md)). Website-only extensions live in
 `src/styles/partials/tokens.css`.
 
 ## Shared Monochrome design

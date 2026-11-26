@@ -125,22 +125,23 @@ variant="unstyled"
         <a
 aria-label="santi020k — Santiago Molina home"
 class="site-header-brand"
-data-astro-prefetch="load"
+data-warm-prefetch
 href={localizePath('/', locale)}
         >
           <span class="site-header-mark"><AnimatedLogo /></span>
           <span class="site-header-wordmark" aria-hidden="true">{wordmarkLetters.map(({ letter, tone }, index) => <span data-site-logo-letter={tone} style={`--letter-index: ${index}`}>{letter}</span>)}</span>
         </a>
 
-        {/* Primary pages prefetch as soon as any page loads (the mobile menu repeats these
-            URLs), so moving between them never waits on the network. Their order is also the
+        {/* Primary pages prefetch once each page has loaded and the browser is idle (Base.astro;
+            the mobile menu repeats these URLs), so moving between them never waits on the network
+            and the warm-up never competes with the page being opened. Their order is also the
             route map: Base pans between sections the way this row reads. */}
         <nav aria-label={t('shared.mainMenu')} class="site-desktop-nav">
           {navigationLinks.map((link: SiteLink) => (
             <a
               aria-current={getAriaCurrent(link.path)}
               class="site-desktop-nav-link"
-              data-astro-prefetch="load"
+              data-warm-prefetch
               data-route-section
               href={link.path}
             >
@@ -164,7 +165,7 @@ aria-hidden="true"
             <NavigationLink
 aria-current={getAriaCurrent(siteConfig.contact.workWithMe)}
 class="site-nav-contact"
-data-astro-prefetch="load"
+data-warm-prefetch
 href={localizePath(siteConfig.contact.workWithMe, locale)}
 variant="unstyled"
             >

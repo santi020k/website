@@ -253,18 +253,51 @@
 html[data-motion="pending"]
   [data-mono-stage]
   :is(
-    [data-mono-stage-title],
     [data-mono-stage-lead] > *,
     [data-mono-stage-kicker],
-    [data-mono-stage-copy] > p,
     [data-mono-stage-actions] > *,
     [data-mono-stage-meta] > *,
     [data-mono-stage-dots] > span,
     [data-post-stage-crumbs],
     [data-post-stage-byline],
-    [data-post-stage-intro] > *
+    [data-post-stage-intro] > :not(p)
   ) {
   opacity: 0;
+}
+
+@media (min-width: 64rem) {
+  html[data-motion="pending"]
+    [data-mono-stage]
+    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
+    opacity: 0;
+  }
+}
+
+/* On phones and tablets the title and introduction open here rather than letter by letter and
+   line by line in the engine (pageOpening in mono-motion.ts), as on home and /about/. They are
+   the largest text on the screen, so they paint with the first frame instead of waiting for the
+   engine to load, split, and play. Only pages that run the engine open this way; the others
+   keep their stage at rest. */
+@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
+  body:not([data-client-navigation]):has([data-motion-page])
+    [data-mono-stage]
+    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
+    animation: mono-copy-rise 900ms var(--ease-mono) both;
+  }
+
+  body:not([data-client-navigation]):has([data-motion-page])
+    [data-mono-stage]
+    :is([data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
+    animation-delay: 100ms;
+  }
+
+  /* At least as specific as the rise above, whose shorthand would otherwise reset the state. */
+  html[data-intro=""]
+    body:has([data-motion-page])
+    [data-mono-stage]
+    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
+    animation-play-state: paused;
+  }
 }
 
 /* ─── Sheet ─────────────────────────────────────────────────────────────────── */

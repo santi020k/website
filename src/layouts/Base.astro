@@ -306,6 +306,7 @@ const cloudflareBeacon =
     {import.meta.env.PROD && <ServiceWorkerRegistration />}
 
     <script>
+      import { prefetch } from 'astro:prefetch'
       import { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
       import { getRouteMove } from '@/utils/route-motion'
@@ -510,8 +511,26 @@ const cloudflareBeacon =
         })
       }
 
-      if ('requestIdleCallback' in window) requestIdleCallback(warmMotion, { timeout: 5000 })
-      else setTimeout(warmMotion, 3000)
+      const whenIdle = (callback: () => void) => {
+        if ('requestIdleCallback' in window) requestIdleCallback(callback, { timeout: 5000 })
+        else setTimeout(callback, 3000)
+      }
+
+      whenIdle(warmMotion)
+
+      // The header's primary pages (`data-warm-prefetch`) are fetched ahead of the first click,
+      // but only after the page's own load and once the browser is idle. Astro's `load` strategy
+      // fetched them as its script ran, so six documents competed with the fonts, images, and
+      // scripts of the page being opened. Hover and focus still prefetch any link at once, and
+      // `prefetch()` skips repeats, the current page, and Data Saver connections.
+      const warmNavigation = () => {
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-warm-prefetch]')) prefetch(link.href)
+      }
+
+      document.addEventListener('astro:page-load', () => {
+        if (document.readyState === 'complete') whenIdle(warmNavigation)
+        else window.addEventListener('load', () => whenIdle(warmNavigation), { once: true })
+      })
     </script>
 
   </body>

@@ -69,6 +69,14 @@ issue in the package's repository.
   site already shares one arrow symbol through `<use>` (`src/utils/arrow-sprite.ts`), which could
   be a library feature: one `<symbol>` per icon name per page, referenced by every instance.
 
+## `@santi020k/theme`
+
+- Limit the `typography.css` Montserrat faces with `unicode-range`. Both faces cover every
+  character, so a page that uses one glyph Montserrat lacks (the v6 home marquee's ✦, U+2726)
+  downloads the full 200 KB normal face and still renders the glyph from a system font. The site
+  dropped the import and declares scoped faces in `src/styles/partials/base.css`; shipping Latin and
+  extended subsets with ranges, as that file does, would let consumers import the package again.
+
 ## Quality CLI
 
 - Add a first-class `santi-og` adapter that can run `check` before a build and parse `audit` output

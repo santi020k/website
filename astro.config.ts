@@ -121,9 +121,10 @@ export default defineConfig({
     })
   },
   // https://docs.astro.build/en/guides/prefetch/
-  // Every internal link prefetches on hover or focus; the header's primary navigation opts
-  // into `load` (SiteHeader.astro) so its pages are warm before the first click, touch
-  // screens included. Set explicitly so it never depends on which script calls init first.
+  // Every internal link prefetches on hover or focus; the header's primary navigation is
+  // also warmed once the page has loaded and the browser is idle (`data-warm-prefetch`,
+  // Base.astro), so its pages are ready before the first tap without competing with the page
+  // being opened. Set explicitly so it never depends on which script calls init first.
   prefetch: {
     defaultStrategy: 'hover',
     prefetchAll: true

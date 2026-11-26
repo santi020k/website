@@ -191,8 +191,8 @@ click, key, wheel, or touch lifts it at once. It runs inline on the Web Animatio
 words take turns on the compositor, so they keep their rhythm while scripts start),
 independent of the engine, and hands off with `santi020k:intro-lift`. If the engine has not
 arrived after 2.5s, the stage shows at rest and a late engine skips the opening rather than
-hide it again. Primary navigation is prefetched and
-the engine loads in idle time on every page, so later page changes swap in without a
+hide it again. Primary navigation is prefetched once the page has loaded, and it and
+the engine load in idle time on every page, so later page changes swap in without a
 wait. Those changes move as one connected map (`view-transitions.css`, directions from
 `src/utils/route-motion.ts`): the header's sections pan in menu order while the brand dot
 glides to the chosen link, opened pages rise over the page they came from, and going back
@@ -312,7 +312,10 @@ and `/work/`:
   `mono-motion.ts`), with home's and `/about/`'s rhythm: the title rises letter by letter, the
   introduction line by line, the label, aside, actions, and meta follow, and the column marks
   type in before the last one blinks as the caret. It covers `MonoStage`, the article stage,
-  and the series stage. Below 52rem the marks stay as four across, like home on phones; the
+  and the series stage. Below 64rem the title and introduction instead rise whole in CSS
+  (`mono-copy-rise`, as home's and `/about/`'s statements do, and `/work/`'s heading and
+  summary): they are the largest text on a phone, so they paint with the first frame instead of
+  waiting for the engine. Below 52rem the marks stay as four across, like home on phones; the
   article stage swaps them for its meta hairline there.
 - `/resume/` is the PDF source, so it never runs the engine: its stage has the same column
   marks and a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for

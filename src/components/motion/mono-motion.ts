@@ -248,11 +248,17 @@ const blinkCaret = (marks: HTMLElement[]) => {
   marks.at(-1)?.setAttribute('data-caret-blink', '')
 }
 
-// The home and /about/ statements rise line by line on desktop. On phones and tablets they
-// open in CSS instead (home.css, about.css) and paint with the first frame: they are the
-// largest text on the screen, so they never wait for the engine to load, split, and play.
+// Opening copy rises line by line (and titles letter by letter) on desktop. On phones and
+// tablets it opens in CSS instead (home.css, about.css, mono-page.css, work.css) and paints with
+// the first frame: it is the largest text on the screen, so it never waits for the engine to
+// load, split, and play.
+const isDesktop = () => window.matchMedia(desktopQuery).matches
+
 const openingLines = (elements: HTMLElement[]) =>
-  window.matchMedia(desktopQuery).matches ? elements.flatMap(element => split(element, 'lines')) : []
+  isDesktop() ? elements.flatMap(element => split(element, 'lines')) : []
+
+// A title the opening splits letter by letter on desktop, or null where CSS opens it whole.
+const openingTitle = (title: HTMLElement | null) => (title && isDesktop() ? title : null)
 
 const homeOpening = () => {
   const hero = document.querySelector<HTMLElement>('[data-home-hero]')
@@ -331,33 +337,46 @@ const aboutOpening = () => {
   return timeline
 }
 
+// Stages differ (the centred layout has no marks, some have no introduction, and phones open
+// the title and copy in CSS), and GSAP warns about empty targets, so each part joins an
+// opening's timeline only when the page has it.
+const openingStep = (
+  timeline: gsap.core.Timeline,
+  targets: Element[],
+  from: gsap.TweenVars,
+  to: gsap.TweenVars,
+  position?: number
+) => {
+  if (targets.length === 0) return false
+
+  gsap.set(targets, from)
+
+  timeline.to(targets, to, position)
+
+  return true
+}
+
 const workOpening = () => {
   const stage = document.querySelector<HTMLElement>('[data-work-stage]')
 
   if (!stage) return
 
-  const heading = stage.querySelector<HTMLElement>('#work-heading')
+  const heading = openingTitle(stage.querySelector<HTMLElement>('#work-heading'))
   const letters = heading ? splitHeading(heading) : []
-  const lines = all('[data-work-stage-summary] p', stage).flatMap(element => split(element, 'lines'))
+  const lines = openingLines(all('[data-work-stage-summary] p', stage))
   const timeline = gsap.timeline({ paused: true, defaults: { ease: ease.out } })
 
-  gsap.set(letters, { yPercent: 115 })
-  gsap.set(lines, { yPercent: 105 })
-  gsap.set(all('.mono-kicker, [data-work-stage-actions] > *', stage), { autoAlpha: 0, y: 16 })
-
-  const counts = headingCounts(heading)
-
-  gsap.set(counts, { autoAlpha: 0 })
-
-  timeline
-    .to(letters, { yPercent: 0, duration: 0.9, stagger: 0.022 })
-    .to(lines, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.12)
-    .to(counts, { autoAlpha: 1, duration: 0.6 }, 0.45)
-    .to(
-      all('.mono-kicker, [data-work-stage-actions] > *', stage),
-      { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05 },
-      0.2
-    )
+  openingStep(timeline, letters, { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.022 }, 0)
+  openingStep(timeline, lines, { yPercent: 105 }, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.12)
+  // Where CSS opens the heading whole, its count rises with it.
+  openingStep(timeline, headingCounts(heading), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.45)
+  openingStep(
+    timeline,
+    all('.mono-kicker, [data-work-stage-actions] > *', stage),
+    { autoAlpha: 0, y: 16 },
+    { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05 },
+    0.2
+  )
 
   return timeline
 }
@@ -372,28 +391,17 @@ const pageOpening = () => {
   if (!stage) return
 
   const title = stage.querySelector<HTMLElement>('[data-mono-stage-title]')
-  const letters = title ? splitHeading(title) : []
-  const lines = all('[data-mono-stage-copy] > p, [data-post-stage-intro] > p', stage).flatMap(element =>
-    split(element, 'lines')
-  )
+  const splitTitle = openingTitle(title)
+  const letters = splitTitle ? splitHeading(splitTitle) : []
+  const lines = openingLines(all('[data-mono-stage-copy] > p, [data-post-stage-intro] > p', stage))
   const details = all(
     '[data-mono-stage-lead] > *, [data-mono-stage-kicker], [data-post-stage-crumbs], [data-post-stage-byline], [data-mono-stage-actions] > *, [data-post-stage-actions] > *, [data-mono-stage-meta] > *',
     stage
   )
   const marks = all('[data-mono-stage-dots] > span', stage)
   const timeline = gsap.timeline({ paused: true, defaults: { ease: ease.out } })
-
-  // Stages differ (the centred layout has no marks, some have no introduction), and GSAP
-  // warns about empty targets, so each part joins the timeline only when the page has it.
-  const step = (targets: Element[], from: gsap.TweenVars, to: gsap.TweenVars, position: number) => {
-    if (targets.length === 0) return false
-
-    gsap.set(targets, from)
-
-    timeline.to(targets, to, position)
-
-    return true
-  }
+  const step = (targets: Element[], from: gsap.TweenVars, to: gsap.TweenVars, position: number) =>
+    openingStep(timeline, targets, from, to, position)
 
   if (title) openedTitles.add(title)
 
@@ -401,7 +409,8 @@ const pageOpening = () => {
 
   step(letters, { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: letterStagger }, 0)
 
-  step(headingCounts(title), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.45)
+  // Where CSS opens the title whole, its count rises with it.
+  step(headingCounts(splitTitle), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.45)
 
   step(lines, { yPercent: 105 }, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.1)
 

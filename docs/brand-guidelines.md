@@ -115,7 +115,7 @@ The logo is a custom WebP wordmark with a stylised "S2K" letterform representing
 
 The palette follows Lumen 5's `santi020k-light` and `santi020k-dark` appearances on
 `<html>`, generated from the shared Theme website palette. The selective Astro foundation and santi020k theme styles own
-colors; `@santi020k/theme/typography.css` supplies fonts. Site-only shapes, shadows, and
+colors; `src/styles/partials/base.css` declares the font faces. Site-only shapes, shadows, and
 animation tokens live in `src/styles/partials/tokens.css`. See [theming](theming.md).
 
 **Rule:** Always use semantic CSS custom property tokens in components — never hardcode hex or raw HSL values.
@@ -831,7 +831,7 @@ All internal links use trailing slashes.
 | File | Purpose |
 | :----------------------------------- | :---------- |
 | `@santi020k/lumen-astro/styles/themes/santi020k.css` | Shared colors and named santi020k appearance |
-| `@santi020k/theme/typography.css` | Shared font stacks |
+| `src/styles/partials/base.css` | Font faces, each limited to the characters it ships |
 | `src/styles/partials/tokens.css` | Site-only status colors and animation shorthands |
 | `src/styles/global.css` | Entry stylesheet: imports shared tokens, partials, utilities, and plugins |
 | `src/site.config.ts` | Site-wide metadata — title, description, author, nav links |

@@ -22,7 +22,6 @@ shared stylesheet so Tailwind utilities can override component defaults:
 @import "@santi020k/lumen-astro/styles/themes/santi020k.css";
 @import "@santi020k/lumen-core/styles/motion.css";
 @import "@santi020k/lumen-astro/tailwind.css";
-@import "@santi020k/theme/typography.css";
 ```
 
 `Base.astro` imports that global stylesheet and mounts `UIPrimitives` once. Import each
@@ -31,7 +30,8 @@ primitive from its public component entry, for example
 re-exports every component; Astro can follow that shared import when assigning
 component styles to pages, linking unrelated styles on routes that never render
 them. Direct imports keep the component styles with the routes that use them.
-The named santi020k appearance owns colors; Theme supplies typography without overriding the palette.
+The named santi020k appearance owns colors. The site's own font faces and stacks live in
+`src/styles/partials/base.css` and `tokens.css` ([theming](theming.md)).
 
 The current site loads the foundation and named santi020k appearance. Astro primitives import
 their component styles automatically. `src/styles/prose.css` explicitly imports the public

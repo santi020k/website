@@ -178,14 +178,16 @@ aria-hidden="true"
     <div class="mono-sheet" data-work-sheet data-mono-sheet data-mono-sheet-end>
       <section aria-label={t('work.mono.gallery')} class="mono-shell" data-work-gallery>
         <ul data-work-gallery-grid>
-          {coveredProjects.map(project => {
+          {coveredProjects.map((project, index) => {
             const cover = project.data.coverImage?.horizontal ?? project.data.coverImage?.src
+            // On phones the first cover sits in the opening viewport, under the stage.
+            const loading = index === 0 ? 'eager' : 'lazy'
 
             return (
               <li>
                 <a data-work-gallery-card data-mono-cursor={t('work.mono.cursor')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
                   <div class="mono-frame" data-work-gallery-frame data-mono-mask>
-                    {cover && <Image alt="" src={cover} widths={[480, 720, 960, 1280]} sizes="(min-width: 48rem) 48vw, 100vw" loading="lazy" />}
+                    {cover && <Image alt="" src={cover} widths={[480, 720, 960, 1280]} sizes="(min-width: 48rem) 48vw, 100vw" loading={loading} />}
                   </div>
                   <div data-work-gallery-caption>
                     <h2>{project.data.title}</h2>

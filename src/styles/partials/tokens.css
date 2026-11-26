@@ -11,10 +11,14 @@
 }
 
 :root {
-  /* v6 sets Inter through the theme and Lumen typography tokens, so components follow. */
+  /* v6 sets Inter through the theme and Lumen typography tokens, so components follow. The
+     faces live in base.css, each limited to the characters it ships. Theme's typography.css is
+     not imported: its Montserrat faces cover every character, so one glyph no font here has
+     (the marquee's ✦) downloaded a 200 KB file and still fell back to a system font. */
   --santi020k-font-sans:
     "Inter Variable", "Inter", "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --santi020k-font-display: var(--santi020k-font-sans);
+  --santi020k-font-mono: "Fira Code", "SFMono-Regular", "SF Mono", monospace;
   --ui-font: var(--santi020k-font-sans);
   /* Preserve the website's backdrop API while using Lumen's semantic palette. */
   --theme-bg: var(--canvas);
