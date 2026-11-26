@@ -25,27 +25,17 @@ for (const theme of ['light', 'dark']) {
   })
 }
 
-test('footer preserves contact destinations, profile identity, and keyboard navigation', async ({
-  page,
-  browserName
-}) => {
+test('footer preserves profile identity, source links, and navigation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  // The home page uses the compact footer; its own contact section carries the invitation.
   await page.goto('/speaking/')
   const footer = page.locator('[data-site-footer]')
-  const contact = footer.locator('.maker-footer-action')
-  await expect(footer.locator('.maker-footer-invitation')).toContainText(
-    'Invite me to give a talk, tell me about an engineering role, or let’s grow your team with better code quality and practical AI.'
-  )
-  await expect(contact).toHaveAccessibleName('Let’s talk Pick a topic and message me on WhatsApp')
-  await expect(contact).toHaveAttribute('href', '/work-with-me/#start')
-  await expect(footer.locator('a[href="mailto:hi@santi020k.com"]')).toBeVisible()
-  await expect(footer.locator('a[href="https://calendar.app.google/pQyPiv1yMViZUEcj8"]')).toHaveAttribute(
-    'rel',
-    /noopener/
-  )
+
+  // v6 moved the invitation out of the footer and into the contact panel that closes each content route.
+  await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(0)
+  await expect(footer.locator('a[href*="/work-with-me/#start"]')).toHaveCount(0)
   await expect(footer.locator('a[href="https://santi020k.com"]')).toHaveAccessibleName('Santiago Molina — santi020k')
   await expect(footer.locator('a[href="https://github.com/santi020k"]')).toHaveAttribute('rel', /\bme\b/)
+  await expect(footer.locator('.maker-footer-resume')).toHaveAttribute('href', '/resume/')
   const versionLink = footer.locator('.maker-footer-version')
   const visibleVersion = (await versionLink.innerText()).trim()
 
@@ -59,33 +49,64 @@ test('footer preserves contact destinations, profile identity, and keyboard navi
   await reportIssue.focus()
   await expect(reportIssue).toBeFocused()
 
-  await contact.focus()
-  await expect(contact).toBeFocused()
-  // Safari on macOS uses Option-Tab to include links in keyboard navigation.
-  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
-  await expect(footer.locator('a[href="https://calendar.app.google/pQyPiv1yMViZUEcj8"]')).toBeFocused()
-  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
-  await expect(footer.locator('a[href="mailto:hi@santi020k.com"]')).toBeFocused()
   await footer.locator('a[href="/about/"]').click()
   await expect(page).toHaveURL(/\/about\/$/)
   await expect(footer.locator('a[aria-current="page"]')).toHaveText('About')
 })
 
-test('compact footer keeps the directory and legal links without a repeated contact pitch', async ({ page }) => {
+test('contact panel above the footer preserves contact destinations and keyboard order', async ({
+  page,
+  browserName
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/speaking/')
+  const contact = page.getByRole('region', { name: 'Let’s talk.' })
+  const start = contact.getByRole('link', { name: 'Start a conversation' })
+  const calendar = contact.locator('a[href="https://calendar.app.google/pQyPiv1yMViZUEcj8"]')
+  const email = contact.locator('a[href="mailto:hi@santi020k.com"]')
+
+  await expect(page.locator('[data-mono-contact]')).toHaveCount(1)
+  await expect(start).toHaveAttribute('href', '/work-with-me/#start')
+  await expect(calendar).toHaveAttribute('rel', /noopener/)
+  await expect(calendar).toHaveAttribute('target', '_blank')
+  await expect(email).toBeVisible()
+
+  // The panel is the last section before the footer, which rises over its foot.
+  const followedByFooter = await contact.evaluate(element => {
+    const footer = document.querySelector('[data-site-footer]')
+    const panelTop = element.getBoundingClientRect().top
+    return (
+      footer !== null &&
+      Boolean(element.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      footer.getBoundingClientRect().top > panelTop
+    )
+  })
+  expect(followedByFooter).toBe(true)
+
+  await start.focus()
+  await expect(start).toBeFocused()
+  // Safari on macOS uses Option-Tab to include links in keyboard navigation.
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
+  await expect(calendar).toBeFocused()
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
+  await expect(email).toBeFocused()
+})
+
+test('utility routes end on the footer alone, with the directory and legal links', async ({ page }) => {
   await page.goto('/privacy/')
   const footer = page.locator('[data-site-footer]')
-  await expect(footer).toHaveAttribute('data-variant', 'compact')
-  await expect(footer.locator('#footer-heading')).toHaveCount(0)
+  await expect(page.locator('[data-mono-contact]')).toHaveCount(0)
+  await expect(page.locator('[data-site-footer]')).toHaveCount(1)
   await expect(footer.locator('a[href="/speaking/"]')).toBeVisible()
-  await expect(footer.locator('a[href="/resume/"]')).toBeVisible()
+  await expect(footer.locator('a[href="/resume/"]').first()).toBeVisible()
   await expect(footer.locator('a[aria-current="page"]')).toHaveText('Privacy')
 })
 
-test.describe('Footer pointer feedback', () => {
+test.describe('Contact panel pointer feedback', () => {
   test.use({ isMobile: false, hasTouch: false })
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`footer contact rows stay stationary and support keyboard and reduced motion in ${theme}`, async ({
+    test(`contact rows stay stationary and support keyboard and reduced motion in ${theme}`, async ({
       page,
       browserName
     }) => {
@@ -94,22 +115,14 @@ test.describe('Footer pointer feedback', () => {
       }, theme)
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'no-preference' })
       await page.goto('/speaking/')
-      const invitation = page.locator('.maker-footer-invitation')
-      const action = invitation.locator('.maker-footer-action')
-      const email = invitation.locator('.maker-footer-email').first()
-      const icon = action.locator('.maker-footer-action-icon')
-      const arrow = action.locator('.maker-footer-action-arrow')
-      const footer = page.locator('[data-site-footer]')
+      const contact = page.locator('[data-mono-contact]')
+      const action = contact.locator('[data-mono-contact-link]').first()
+      const email = contact.locator('[data-mono-contact-link][href^="mailto:"]')
+      const rule = action.locator('[data-roll]').first()
+      const track = action.locator('[data-arrow-track]')
 
-      // The footer's rise is scrubbed by scroll and keyboard focus settles it, so measure the rows
-      // with the footer's top at the top of the viewport, where the rise has already finished.
-      await footer.evaluate(element => {
-        window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY, behavior: 'instant' })
-      })
-      await expect
-        .poll(() => footer.evaluate(element => getComputedStyle(element).getPropertyValue('--footer-rise').trim()))
-        .toBe('0')
-      await invitation.scrollIntoViewIfNeeded()
+      await contact.scrollIntoViewIfNeeded()
+      await action.scrollIntoViewIfNeeded()
       // Keyboard focus can scroll the viewport without moving the row's layout.
       const readActionLayout = () =>
         action.evaluate(element => {
@@ -121,16 +134,13 @@ test.describe('Footer pointer feedback', () => {
             height: bounds.height
           }
         })
+      await page.mouse.move(0, 0)
       const restingLayout = await readActionLayout()
-      const restingColor = await action.evaluate(element => getComputedStyle(element).color)
-      const restingIcon = await icon.evaluate(element => getComputedStyle(element).backgroundColor)
+      const restingRule = await rule.evaluate(element => getComputedStyle(element).backgroundSize)
       await action.hover()
-      await expect(action).not.toHaveCSS('color', restingColor)
-      await expect(icon).not.toHaveCSS('background-color', restingIcon)
-      await expect(arrow.locator('[data-arrow-track]')).toHaveCSS('animation-duration', '0.48s')
-      await expect
-        .poll(() => arrow.locator('[data-arrow-track]').evaluate(element => element.getAnimations()[0]?.playState))
-        .toBe('finished')
+      await expect(rule).not.toHaveCSS('background-size', restingRule)
+      await expect(track).toHaveCSS('animation-duration', '0.48s')
+      await expect.poll(() => track.evaluate(element => element.getAnimations()[0]?.playState)).toBe('finished')
       expect(await readActionLayout()).toEqual(restingLayout)
       const edgesRemainClickable = await action.evaluate(element => {
         const bounds = element.getBoundingClientRect()
@@ -141,22 +151,19 @@ test.describe('Footer pointer feedback', () => {
       })
       expect(edgesRemainClickable).toEqual([true, true])
 
-      await invitation.getByRole('heading').hover()
-      await expect(action).toHaveCSS('color', restingColor)
+      await contact.getByRole('heading', { level: 2 }).hover()
+      await expect(rule).toHaveCSS('background-size', restingRule)
       await email.focus()
       await page.keyboard.press(
         browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab'
       )
       await expect(action).toBeFocused()
       await expect(action).toHaveCSS('outline-style', 'solid')
-      await expect(action).not.toHaveCSS('color', restingColor)
+      await expect(rule).not.toHaveCSS('background-size', restingRule)
       expect(await readActionLayout()).toEqual(restingLayout)
       await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
       await expect(email).toBeFocused()
       await expect(email).toHaveCSS('outline-style', 'solid')
-      await expect
-        .poll(() => email.evaluate(element => getComputedStyle(element, '::after').transform))
-        .toBe('matrix(1, 0, 0, 1, 0, 0)')
 
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.keyboard.press(
@@ -165,9 +172,7 @@ test.describe('Footer pointer feedback', () => {
       await expect(action).toBeFocused()
       await expect(action).toHaveCSS('outline-style', 'solid')
       expect(await readActionLayout()).toEqual(restingLayout)
-      const duration = await action.evaluate(element => Number.parseFloat(getComputedStyle(element).transitionDuration))
-      expect(duration).toBeLessThanOrEqual(0.001)
-      await expect(arrow.locator('[data-arrow-track]')).toHaveCSS('animation-name', 'none')
+      await expect(track).toHaveCSS('animation-name', 'none')
       await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
       await expect(email).toBeFocused()
       await expect(email.locator('[data-arrow-track]')).toHaveCSS('animation-name', 'none')
@@ -187,7 +192,7 @@ for (const theme of ['light', 'dark']) {
       await page.setViewportSize({ width, height: 900 })
       const footer = page.locator('[data-site-footer]')
       await footer.scrollIntoViewIfNeeded()
-      for (const element of await footer.locator('a, h2').all()) {
+      for (const element of await footer.locator('a, p').all()) {
         const bounds = await element.boundingBox()
         expect(bounds).not.toBeNull()
         expect(bounds?.x).toBeGreaterThanOrEqual(0)
@@ -214,26 +219,29 @@ for (const theme of ['light', 'dark'] as const) {
           await document.fonts.ready
         })
 
-        const invitation = page.getByRole('region', { name: 'Let’s build something useful.' })
+        // Content routes close on the contact panel; utility routes such as /privacy/ end on the footer.
+        const contact = page.getByRole('region', { name: 'Let’s talk.' })
 
-        await expect(invitation.getByRole('link')).toHaveCount(path === '/privacy/' ? 0 : 3)
-        const clipped = await page.locator('[data-site-footer]').evaluate(element => {
-          const bounds = element.getBoundingClientRect()
+        await expect(contact.getByRole('link')).toHaveCount(path === '/privacy/' ? 0 : 3)
+        const clipped = await page.evaluate(() =>
+          [...document.querySelectorAll('[data-site-footer], [data-mono-contact]')].flatMap(surface => {
+            const bounds = surface.getBoundingClientRect()
 
-          return [...element.querySelectorAll('p, h2, a')].flatMap(item => {
-            const range = document.createRange()
+            return [...surface.querySelectorAll('p, h2, a')].flatMap(item => {
+              const range = document.createRange()
 
-            range.selectNodeContents(item)
-            return [...range.getClientRects()].some(
-              rect => rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
-            )
-              ? [item.textContent]
-              : []
+              range.selectNodeContents(item)
+              return [...range.getClientRects()].some(
+                rect => rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
+              )
+                ? [item.textContent]
+                : []
+            })
           })
-        })
+        )
 
         expect(clipped, `${path} at ${width}px with enlarged text`).toEqual([])
-        for (const link of await invitation.getByRole('link').all()) {
+        for (const link of await contact.getByRole('link').all()) {
           await link.focus()
           await expect(link).toBeFocused()
           await expect(link).toHaveCSS('outline-style', 'solid')
@@ -244,7 +252,7 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 for (const locale of ['en', 'es'] as const) {
-  test(`footer keeps whole headings and separated touch targets in ${locale}`, async ({ page }) => {
+  test(`footer and contact panel keep whole words and separated touch targets in ${locale}`, async ({ page }) => {
     await page.goto(locale === 'es' ? '/es/about/' : '/about/')
     const footer = page.locator('[data-site-footer]')
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -255,24 +263,31 @@ for (const locale of ['en', 'es'] as const) {
           document.documentElement.style.fontSize = `${size}%`
           await document.fonts.ready
         }, textSize)
-        const brokenWords = await footer.locator('h2').evaluate(element => {
-          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-          const broken: string[] = []
-          let node = walker.nextNode()
-          while (node) {
-            for (const match of (node.textContent ?? '').matchAll(/[\p{L}]+/gu)) {
-              const range = document.createRange()
-              range.setStart(node, match.index)
-              range.setEnd(node, match.index + match[0].length)
-              const lines = new Set(
-                [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.y))
-              )
-              if (lines.size > 1) broken.push(match[0])
-            }
-            node = walker.nextNode()
-          }
-          return broken
-        })
+        // The footer's display type is the wordmark and its column labels; the panel's is its heading.
+        const brokenWords = await page
+          .locator(
+            '[data-site-footer] .maker-footer-wordmark, [data-site-footer] .maker-footer-label, #home-contact-heading'
+          )
+          .evaluateAll(elements =>
+            elements.flatMap(element => {
+              const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+              const broken: string[] = []
+              let node = walker.nextNode()
+              while (node) {
+                for (const match of (node.textContent ?? '').matchAll(/[\p{L}]+/gu)) {
+                  const range = document.createRange()
+                  range.setStart(node, match.index)
+                  range.setEnd(node, match.index + match[0].length)
+                  const lines = new Set(
+                    [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.y))
+                  )
+                  if (lines.size > 1) broken.push(match[0])
+                }
+                node = walker.nextNode()
+              }
+              return broken
+            })
+          )
         expect(brokenWords, `${locale}: ${width}px / ${textSize}%`).toEqual([])
         const overlaps = await footer.evaluate(element => {
           const links = [...element.querySelectorAll('a')]
@@ -304,9 +319,9 @@ for (const locale of ['en', 'es'] as const) {
 test.describe('Footer without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
   for (const prefix of ['', '/es']) {
-    test(`contact rows open the localized intake from ${prefix || '/'} without JavaScript`, async ({ page }) => {
+    test(`the contact panel opens the localized intake from ${prefix || '/'} without JavaScript`, async ({ page }) => {
       await page.goto(`${prefix}/about/`)
-      await page.locator('.maker-footer-action').click()
+      await page.locator('[data-mono-contact] .mono-pill').click()
       await expect(page).toHaveURL(`${prefix}/work-with-me/#start`)
       await expect(page.locator('#start')).toBeVisible()
     })
