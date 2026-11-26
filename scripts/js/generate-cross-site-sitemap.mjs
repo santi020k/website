@@ -75,8 +75,8 @@ const sitemapSources = [
     sitemap: '/sitemap.xml'
   },
   {
-    name: 'Workspace Organizer',
-    origin: 'https://workspace.santi020k.com',
+    name: 'Workscene',
+    origin: 'https://workscene.santi020k.com',
     required: false,
     sitemap: '/sitemap.xml'
   }
@@ -99,9 +99,7 @@ const readLocalSitemap = async sitemapUrl => {
   return readFile(filePath, 'utf8')
 }
 
-const rootEntries = await collectSitemapEntries(
-  { origin: rootOrigin, sitemap: '/sitemap-index.xml' }, readLocalSitemap
-)
+const rootEntries = await collectSitemapEntries({ origin: rootOrigin, sitemap: '/sitemap-index.xml' }, readLocalSitemap)
 
 const entries = new Map(rootEntries.map(entry => [entry.url, entry]))
 const sourceSummaries = [`root=${rootEntries.length}`]

@@ -1,19 +1,18 @@
 ---
-title: "Workspace Organizer"
-description: "Built a native macOS app that groups individual windows into focused spaces, restores layouts, switches contexts, and keeps workspace data private."
+title: "Workscene"
+description: "Built a native macOS app that organizes individual windows into project workspaces and focused scenes, then restores the right windows, apps, and layouts on every switch."
 brand:
   primary: "#00a8ff"
   secondary: "#7830f0"
   surface: "#0f0a60"
 role: "Creator"
 startingDate: "13 Jul 2026"
-githubUrl: "https://github.com/santi020k/workspace-organizer"
-liveDemoUrl: "https://workspace.santi020k.com/"
+liveDemoUrl: "https://workscene.santi020k.com/"
 typesId: "personal"
 purpose: "apps"
 draft: true
 relevanceWeight: 60
-impactMetrics: ["Organizes individual windows instead of forcing every window from one application into the same context", "Restores adaptive layouts across changing display arrangements", "Supports menu-bar, keyboard, Shortcuts, URL scheme, and privacy-safe CLI workflows"]
+impactMetrics: ["Organizes individual windows instead of forcing every window from one application into the same context", "Restores adaptive layouts across changing display arrangements", "Switches context from the menu bar, an MRU switcher, a window finder, Shortcuts, a URL scheme, or a privacy-safe CLI"]
 technologies: ["Swift", "SwiftUI", "AppKit", "macOS", "Accessibility API", "Apple Shortcuts", "App Intents", "iCloud Drive", "Sparkle", "Astro", "TypeScript", "Cloudflare Workers", "Lemon Squeezy", "Homebrew", "Privacy Engineering", "Accessibility", "Testing", "CI-CD"]
 coverImage:
   src: "./cover.webp"
@@ -22,16 +21,19 @@ coverImage:
   logo: "./logo.webp"
   logoAspect: "square"
   logoSurface: "dark"
-  alt: "Workspace Organizer logo on an indigo cover with blue accents"
+  alt: "Workscene logo on an indigo cover with blue accents"
   ogImage: "./cover.webp"
 focusAreas:
   - label: "Window groups"
-    description: "Focused spaces for individual application windows"
+    description: "Project workspaces and focused scenes for individual windows"
   - label: "Context recovery"
-    description: "Display-aware layouts and fast workspace switching"
+    description: "Display-aware layouts, Save & Close, and fast switching"
   - label: "Local control"
     description: "Private data, explainable suggestions, and automation"
 notesLayout: "context-lead"
+relatedWriting:
+  - post: "2026/workscene-window-level-contexts"
+    label: "Engineering notes"
 ---
 
 import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
@@ -43,11 +45,11 @@ import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
 import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
 import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
 
-<ProjectContextLead projectId="workspace-organizer" headingId="organizing-contexts-at-the-window-level">
+<ProjectContextLead projectId="workscene" headingId="organizing-contexts-at-the-window-level">
 
 ## Organizing contexts at the window level
 
-Workspace Organizer is a native macOS app for grouping individual application windows into focused spaces inside named workspaces. A workspace can represent Personal, Work, or a specific project, while spaces such as Browser, Code, and AI keep the right windows together.
+Workscene is a native macOS app that organizes individual application windows into durable project workspaces, then brings back the right windows, apps, and layouts whenever I switch context. A workspace can represent Personal, Work, or a specific project, while optional scenes such as Browser, Code, and AI keep focused arrangements inside it.
 
 The window-level distinction is the core idea. A Safari window for personal browsing should not have to travel with a Safari window used for client work simply because both belong to the same application.
 
@@ -61,7 +63,7 @@ The window-level distinction is the core idea. A Safari window for personal brow
   ]}
   headingId="outcomes"
   id="sidebar-outcomes"
-  projectId="workspace-organizer"
+  projectId="workscene"
 >
 
 ### Outcomes
@@ -116,15 +118,15 @@ that discovers standard windows through the public macOS Accessibility API.
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={2} title={"Nested workspaces and spaces"}>
+<ProjectCapabilityEntry number={2} title={"Workspaces with focused scenes"}>
 
-with assignments, saved layouts, launch items, reordering, duplication, and configurable shortcuts.
+with window assignments, saved layouts, launch items, reordering, reusable duplicates, and **Save & Close** for returning to a whole project later.
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={3} title={"Smart Assist"}>
+<ProjectCapabilityEntry number={3} title={"Smart Organize and Smart Assist"}>
 
-for explainable local assignment suggestions, editable organize plans, learning from accepted choices, and undo.
+for a one-click first organization, explainable local assignment suggestions, learning from accepted choices, and persistent undo.
 
 </ProjectCapabilityEntry>
 
@@ -134,15 +136,15 @@ across display changes, with safeguards for overlapping fallback layouts.
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={5} title={"Automation surfaces"}>
+<ProjectCapabilityEntry number={5} title={"Switching and automation surfaces"}>
 
-through App Intents, Apple Shortcuts, a validated URL scheme, schedules, display events, and a privacy-safe CLI.
+including a menu-bar switcher, an MRU quick switcher, a window finder, App Intents for Apple Shortcuts, a validated `workscene://` URL scheme, schedules, display events, and a privacy-safe CLI.
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={6} title={"Commercial delivery"}>
+<ProjectCapabilityEntry number={6} title={"A commercial delivery pipeline"}>
 
-with a trial, licensing, signed and notarized releases, Sparkle updates, Homebrew installation, and an Astro product site.
+with a complete local trial, one-time license activation, a tag-driven workflow that signs and notarizes releases, Sparkle and Homebrew update channels, and an Astro product site.
 
 </ProjectCapabilityEntry>
 
@@ -169,7 +171,7 @@ Accessibility, AppKit, SwiftUI, App Intents, iCloud Drive, and public browser au
   <dt>Context switching</dt>
   <dd>
 
-application hiding, window raising, layout restoration, display scoping, and per-context navigation.
+application hiding, window raising, layout restoration, display scoping, and per-context navigation on the current macOS Desktop.
 
   </dd>
 </div>
@@ -187,7 +189,7 @@ local-first workspace data, filtered export and sync, privacy-safe diagnostics, 
   <dt>Distribution</dt>
   <dd>
 
-signed app bundles, Sparkle appcasts, Homebrew casks, Lemon Squeezy licensing, and Cloudflare-hosted marketing.
+Developer ID signing and notarization, EdDSA-signed Sparkle appcasts, Homebrew cask updates, Lemon Squeezy license activation, and a product site on Cloudflare Workers.
 
   </dd>
 </div>
@@ -204,6 +206,8 @@ signed app bundles, Sparkle appcasts, Homebrew casks, Lemon Squeezy licensing, a
 - **Multiple ways to resume context** without making one interaction model mandatory.
 - **A complete independent product pipeline** from native app and tests through licensing, updates, documentation, and distribution.
 
+The [product site](https://workscene.santi020k.com/) is live. The first public app release is still being qualified, so the trial download, Sparkle updates, and Homebrew cask become available with that release.
+
 <ProjectSectionHeading>
 
 ### Why it matters
@@ -212,6 +216,6 @@ signed app bundles, Sparkle appcasts, Homebrew casks, Lemon Squeezy licensing, a
 
 <ProjectPrincipleClose lead={"Modern work happens across many windows from the same few applications."}>
 
-Workspace Organizer treats context as the unit that matters, then rebuilds that context without using private system APIs or uploading the details of what you are working on.
+Workscene treats context as the unit that matters, then rebuilds that context without using private system APIs or uploading the details of what you are working on.
 
 </ProjectPrincipleClose>

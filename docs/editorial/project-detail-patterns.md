@@ -1,7 +1,7 @@
 # Project detail patterns
 
 The approved Smith and Lumen treatments are the shared project vocabulary. All 25
-project entries, including the unpublished Workspace Organizer draft, use the
+project entries, including the unpublished Workscene draft, use the
 applicable patterns. New projects should reuse these compositions rather than
 introducing another project-specific review of the same section.
 
