@@ -350,7 +350,8 @@ const labels =
      its own lower arc, which lifts it to z-index 2, so the explorer goes one above it. */
   [data-travel-explorer]:has([data-ui-select-list][data-state="open"]) { z-index: 3; }
   [data-travel-atlas]:has([data-ui-select-list][data-state="open"]) { z-index: 2; }
-  [data-travel-controls]:has([data-ui-select-list][data-state="open"]) { position: relative; z-index: 4; }
+  /* The sheet clips its children to its rounded corners; the open list must hang below it. */
+  [data-travel-controls]:has([data-ui-select-list][data-state="open"]) { position: relative; z-index: 4; overflow: visible; }
 
   [data-travel-explorer] :global([data-slot="world-map-zoom-controls"]) {
     display: flex;
