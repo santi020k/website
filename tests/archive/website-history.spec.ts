@@ -13,17 +13,23 @@ for (const theme of ['light', 'dark']) {
     }, theme)
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/history/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('A website,over time.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('A website, over time.')
     await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://santi020k.com/history/')
-    await expect(page.locator('.history-era')).toHaveCount(6)
+    const eras = page
+      .getByRole('list', { name: 'Website design eras, newest first' })
+      .locator(':scope > [data-history-era]')
+    await expect(eras).toHaveCount(6)
+    await expect(eras.first()).toHaveAttribute('id', 'v6')
     await expect(page.locator('#v4')).toContainText('Release 4.0.0')
     await expect(page.locator('#v5')).toContainText('Release 5.3.0')
     await expect(page.locator('#v6')).toContainText('Release 6.0.0')
     await expect(page.locator('#v6')).toContainText('Current chapter')
     await expect(page.locator('#v5')).toContainText('Preserved chapter')
-    await expect(page.locator('.history-hero-print img')).toHaveCount(3)
-    await page.locator('.history-hero-print img').evaluateAll(async images => {
+    await expect(page.locator('#v6 [data-history-era-action]')).toHaveAttribute('href', '/')
+    const firstCaptures = page.locator('#v6 [data-history-era-captures] img')
+    await expect(firstCaptures).toHaveCount(2)
+    await firstCaptures.evaluateAll(async images => {
       await Promise.all(
         images.map(image =>
           image instanceof HTMLImageElement ? image.decode() : Promise.reject(new Error('Expected an image'))
@@ -35,6 +41,7 @@ for (const theme of ['light', 'dark']) {
     for (const id of ['v1', 'v2', 'v3', 'v4', 'v5', 'v6']) {
       await expect(chapters.locator(`a[href="#${id}"]`)).toHaveCount(1)
     }
+    await expect(chapters.locator('a[data-current]')).toHaveAttribute('href', '#v6')
     for (const width of [320, 375, 390, 639, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       await page.evaluate(async () => {
@@ -47,27 +54,17 @@ for (const theme of ['light', 'dark']) {
         )
       })
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-      const navbar = await page.locator('[data-header-frame]').evaluate(element => {
-        const { x, y, width, height } = element.getBoundingClientRect()
-        return { x, y, width, height }
+      const headerBottom = await page
+        .locator('[data-header-frame]')
+        .evaluate(element => element.getBoundingClientRect().bottom)
+      const title = await page.getByRole('heading', { level: 1 }).evaluate(element => {
+        const { left, right, top } = element.getBoundingClientRect()
+        return { left, right, top }
       })
-      const hero = await page.locator('.history-intro').evaluate(element => {
-        const { x, y, width, height } = element.getBoundingClientRect()
-        return { x, y, width, height }
-      })
-      expect(hero.x).toBeCloseTo(navbar.x, 1)
-      expect(hero.width).toBeCloseTo(navbar.width, 1)
-      expect(hero.y).toBeCloseTo(navbar.y + navbar.height, 1)
-      const heroSurface = await page
-        .locator('.history-intro')
-        .evaluate(element => getComputedStyle(element).backgroundColor)
-      const brandSurface = await page.locator('.site-header-brand').evaluate(element => {
-        const shoulder = getComputedStyle(element, '::after')
-
-        return { color: shoulder.backgroundColor, opacity: shoulder.opacity }
-      })
-      expect(heroSurface).toBe(brandSurface.color)
-      expect(brandSurface.opacity).toBe('1')
+      // The stage title opens below the header and stays inside the viewport at every width.
+      expect(title.top).toBeGreaterThanOrEqual(headerBottom - 1)
+      expect(title.left).toBeGreaterThanOrEqual(0)
+      expect(title.right).toBeLessThanOrEqual(width)
 
       await expectNoUnexpectedAccessibilityViolations(page)
     }
@@ -92,6 +89,7 @@ test('phone widths use touch-sized chapter rows and a stacked current exhibit', 
   await page.goto('/history/')
 
   const chapters = page.getByRole('navigation', { name: 'Jump to a design era' })
+  await expect(chapters.getByRole('link')).toHaveCount(6)
   const chapterRows = await chapters.getByRole('link').evaluateAll(links =>
     links.map(link => {
       const { x, height } = link.getBoundingClientRect()
@@ -104,11 +102,13 @@ test('phone widths use touch-sized chapter rows and a stacked current exhibit', 
   expect(new Set(chapterRows.map(row => row.x)).size).toBe(1)
   expect(chapterRows.every(row => row.height >= 44)).toBe(true)
 
-  const exhibit = page.locator('#v6 .history-captures')
+  const exhibit = page.locator('#v6 [data-history-era-captures]')
   const desktopBottom = await exhibit
-    .locator('.history-desktop')
+    .locator('[data-history-capture="desktop"]')
     .evaluate(figure => figure.getBoundingClientRect().bottom)
-  const mobileTop = await exhibit.locator('.history-mobile').evaluate(figure => figure.getBoundingClientRect().top)
+  const mobileTop = await exhibit
+    .locator('[data-history-capture="mobile"]')
+    .evaluate(figure => figure.getBoundingClientRect().top)
   // Fractional document coordinates can subtract to just below a whole CSS pixel.
   expect(Math.round(mobileTop - desktopBottom)).toBeGreaterThanOrEqual(24)
 
@@ -130,7 +130,9 @@ test.describe('History chapters without JavaScript', () => {
       })
       await waitForFonts(page)
       const broken = await page
-        .locator('.history-hero-chapters, .history-era-heading, .history-captures figcaption, .history-footnote')
+        .locator(
+          '[data-profile-index], [data-history-era] h2, [data-history-era-captures] figcaption, [data-history-note-copy]'
+        )
         .evaluateAll(elements => {
           const failures: string[] = []
           for (const element of elements) {
@@ -152,7 +154,7 @@ test.describe('History chapters without JavaScript', () => {
           return failures
         })
       expect(broken, 'Chapter shortcuts, copy and capture captions keep complete words').toEqual([])
-      await expect(page.locator('.history-era').getByRole('heading', { level: 2 })).toHaveCount(6)
+      await expect(page.locator('[data-history-era]').getByRole('heading', { level: 2 })).toHaveCount(6)
       const archive = page.getByRole('link', { name: 'Open V3', exact: true })
       await archive.focus()
       await page.keyboard.press('Enter')
