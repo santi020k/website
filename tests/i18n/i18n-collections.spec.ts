@@ -27,17 +27,23 @@ test.describe('topic evidence destinations without JavaScript', () => {
       const route = `${prefix}/blog/tags/`
 
       await page.goto(route)
-      const topic = page.locator('[data-topic-entry]').first()
-      const name = await topic.getAttribute('data-name') ?? ''
-      const href = await topic.locator('a').getAttribute('href') ?? ''
-      const stats = page.locator('[data-stats-section]')
+      // v6 opens the topic index alphabetically, so the most explored topic is the entry with the
+      // highest count rather than the first one; the counters name it in their last source link.
+      const stats = page.locator('[data-blog-counters]')
+      const name = (await stats.locator('[data-blog-counter-source]').last().textContent())?.trim() ?? ''
+      const topic = page.locator(`[data-topic-entry][data-name="${name}"]`)
+      const href = (await topic.locator('a').getAttribute('href')) ?? ''
+      const counts = await page
+        .locator('[data-topic-entry]')
+        .evaluateAll(entries => entries.map(entry => Number(entry.getAttribute('data-count'))))
 
       expect(name).not.toBe('')
       expect(href).not.toBe('')
+      expect(Number(await topic.getAttribute('data-count'))).toBe(Math.max(...counts))
 
       await expect(stats.getByRole('link')).toHaveCount(3)
-      await expect(stats.locator('[data-stat-description]').last()).toHaveText(`${name} ${description}`)
-      await expect(stats.locator('[data-stat-suffix]')).toHaveText(unit)
+      await expect(stats.locator('[data-blog-counter-description]').last()).toHaveText(`${name} ${description}`)
+      await expect(stats.locator('[data-blog-counter-value] > span')).toHaveText(unit)
 
       const destinations = [
         { label: searchLabel, href: '#topic-index-heading' },
@@ -61,7 +67,7 @@ test.describe('topic evidence destinations without JavaScript', () => {
 test('Spanish collection navigation stays in Spanish', async ({ page }) => {
   await page.goto('/es/blog/')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Cosas que construyo')
-  await expect(page.locator('[data-post-gallery-card] a').first()).toHaveAttribute('href', /^\/es\/blog\//u)
+  await expect(page.locator('[data-blog-index-item] [data-blog-row]').first()).toHaveAttribute('href', /^\/es\/blog\//u)
   await expect(page.locator('[data-blog-tag-filter] a').first()).toHaveAttribute('href', '/es/blog/')
   await expect(page.getByRole('link', { name: 'Página siguiente', exact: true })).toHaveAttribute('href', '/es/blog/2/')
   await page.getByRole('link', { name: 'Página siguiente', exact: true }).click()
@@ -79,7 +85,10 @@ test('topic and technology filters announce Spanish results', async ({ page }) =
   await page.goto('/es/technologies/')
   await page.getByLabel('Buscar una tecnología').fill('React')
   await expect(page.locator('#technology-filter-status')).toContainText('encontrad')
-  await expect(page.locator('[data-technology-matches-list] a').first()).toHaveAttribute('href', /^\/es\/technologies\//u)
+  await expect(page.locator('[data-technology-matches-list] a').first()).toHaveAttribute(
+    'href',
+    /^\/es\/technologies\//u
+  )
   await expectNoUnexpectedAccessibilityViolations(page)
 })
 
