@@ -14,27 +14,36 @@ for (const theme of ['light', 'dark']) {
     const guide = page.locator('[data-blog-topic-guide]')
     const filter = guide.getByRole('group', { name: 'Filter by topic' })
     const topic = filter.getByRole('link', { name: /TypeScript/u })
-    const count = topic.locator('[data-sculpted-tag-count]')
+    const count = topic.locator('[data-blog-chip-count]')
+    const runningAnimations = () => topic.evaluate(element => element.getAnimations({ subtree: true }).length)
     await guide.scrollIntoViewIfNeeded()
     const restingBounds = await topic.boundingBox()
-    const restingCount = await count.evaluate(element => getComputedStyle(element).backgroundColor)
+    const resting = await topic.evaluate(element => ({
+      background: getComputedStyle(element).backgroundColor,
+      shadow: getComputedStyle(element).boxShadow,
+      transform: getComputedStyle(element).transform
+    }))
+    const restingCount = await count.evaluate(element => getComputedStyle(element).color)
 
     await topic.hover()
-    await expect(count).not.toHaveCSS('background-color', restingCount)
-    await expect(topic).not.toHaveCSS('box-shadow', 'none')
-    await expect(topic.locator('[data-sculpted-tag-label]')).toHaveCSS('text-decoration-line', 'underline')
-    await expect(topic).toHaveCSS('transform', 'none')
+    // The pill's outline darkens from the line to ink; the label and its count stay put.
+    await expect(topic).not.toHaveCSS('box-shadow', resting.shadow)
+    await expect(count).toHaveCSS('color', restingCount)
+    await expect(topic.locator('[data-blog-chip-label]')).toHaveCSS('text-decoration-line', 'none')
+    await expect(topic).toHaveCSS('transform', resting.transform)
     expect(await topic.boundingBox()).toEqual(restingBounds)
-    await expect.poll(() => topic.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0)
-    const hoverCount = await count.evaluate(element => getComputedStyle(element).backgroundColor)
+    await expect.poll(runningAnimations).toBe(0)
+    const hoverCount = await count.evaluate(element => getComputedStyle(element).color)
     const hoverAppearance = await topic.evaluate(element => ({
       background: getComputedStyle(element).backgroundColor,
       shadow: getComputedStyle(element).boxShadow
     }))
     const edges = await topic.evaluate(element => {
       const box = element.getBoundingClientRect()
-      return [{ x: box.right - 1, y: box.top + box.height / 2 }, { x: box.left + box.width / 2, y: box.bottom - 1 }]
-        .map(point => document.elementFromPoint(point.x, point.y)?.closest('a') === element)
+      return [
+        { x: box.right - 1, y: box.top + box.height / 2 },
+        { x: box.left + box.width / 2, y: box.bottom - 1 }
+      ].map(point => document.elementFromPoint(point.x, point.y)?.closest('a') === element)
     })
     expect(edges).toEqual([true, true])
     await expectNoUnexpectedAccessibilityViolations(page)
@@ -44,14 +53,15 @@ for (const theme of ['light', 'dark']) {
     await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab')
     await expect(topic).toBeFocused()
     await expect(topic).toHaveCSS('outline-style', 'solid')
-    await expect(count).toHaveCSS('background-color', hoverCount)
+    // Keyboard focus adds the ink ring without the pointer's outline change.
+    await expect(count).toHaveCSS('color', hoverCount)
     await expect(topic).toHaveCSS('background-color', hoverAppearance.background)
-    await expect(topic).toHaveCSS('box-shadow', hoverAppearance.shadow)
+    await expect(topic).toHaveCSS('box-shadow', resting.shadow)
 
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await expect(topic).toHaveCSS('transition-property', 'none')
-    await expect(count).toHaveCSS('transition-property', 'none')
-    await expect(topic).toHaveCSS('transform', 'none')
+    await expect(count).toHaveCSS('transition-duration', '0.001s')
+    await expect(topic).toHaveCSS('transform', resting.transform)
     const selected = filter.getByRole('link', { name: 'All posts', exact: true })
     const selectedSurface = await selected.evaluate(element => getComputedStyle(element).backgroundColor)
     await selected.hover()
@@ -68,8 +78,16 @@ for (const theme of ['light', 'dark']) {
     const catalog = guide.getByRole('link', { name: /^All \d+ topics$/u })
     await expect(catalog).toHaveAttribute('href', '/blog/tags/')
     await expect(catalog).not.toHaveAttribute('target', '_blank')
-    await expect(guide.locator('[data-sculpted-tag-label]')).toHaveText([
-      'All posts', 'Gaming', 'Reading', 'Developer experience', 'TypeScript', 'React', 'Next.js', 'Open source', 'ESLint'
+    await expect(guide.locator('[data-blog-chip-label]')).toHaveText([
+      'All posts',
+      'Gaming',
+      'Reading',
+      'Developer experience',
+      'TypeScript',
+      'React',
+      'Next.js',
+      'Open source',
+      'ESLint'
     ])
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 })
@@ -77,13 +95,15 @@ for (const theme of ['light', 'dark']) {
         await page.evaluate(value => {
           document.documentElement.style.fontSize = value
         }, size)
-        const geometry = await guide.getByRole('link').evaluateAll(links => links.map(link => {
-          const rect = link.getBoundingClientRect()
-          return {
-            height: rect.height,
-            fits: link.scrollWidth <= link.clientWidth + 1 && rect.left >= 0 && rect.right <= innerWidth + 1
-          }
-        }))
+        const geometry = await guide.getByRole('link').evaluateAll(links =>
+          links.map(link => {
+            const rect = link.getBoundingClientRect()
+            return {
+              height: rect.height,
+              fits: link.scrollWidth <= link.clientWidth + 1 && rect.left >= 0 && rect.right <= innerWidth + 1
+            }
+          })
+        )
         expect(geometry.every(link => link.height >= 44 && link.fits)).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }
@@ -101,11 +121,11 @@ test.describe('Topic guide without JavaScript', () => {
     const guide = page.locator('[data-blog-topic-guide]')
     const topic = guide.getByRole('link', { name: /Developer experience/u })
     await expect(topic).toHaveAttribute('href', '/blog/tags/developer-experience/')
-    const count = requireValue(await topic.locator('[data-sculpted-tag-count]').textContent()).trim()
+    const count = requireValue(await topic.locator('[data-blog-chip-count]').textContent()).trim()
     await topic.press('Enter')
     await expect(page).toHaveURL(/\/blog\/tags\/developer-experience\/$/u)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Developer experience')
-    await expect(page.locator('[data-topic-archive-count]')).toHaveText(`${count} posts`)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Developer experience.')
+    await expect(page.locator('[data-topic-archive-count] dd').first()).toHaveText(count)
     await expect(guide.getByRole('navigation', { name: 'Related topics' })).toBeVisible()
     await guide.getByRole('link', { name: /^All \d+ topics$/u }).press('Enter')
     await expect(page).toHaveURL(/\/blog\/tags\/$/u)

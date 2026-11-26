@@ -4,17 +4,18 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 import { requireValue } from '../helpers/assertions'
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
 
-const SLEEVED_CARD = '.series-detail-page [data-post-gallery-grid="chapters"] [data-post-gallery-card]'
+// Every post listing in v6: archive rows, series chapters, related stories, and profile rows.
+const POST_CARD = '[data-blog-index-item], [data-post-gallery-card], li:has(> [data-profile-post])'
 
 const revealSeriesForAccessibility = async (page: Page) => {
-  const group = page.locator('[data-ui-reveal-group]:has([data-series-card])')
+  const group = page.locator('[data-blog-series-list]')
   const cards = group.locator('[data-series-card]')
 
-  // The lazy motion controller can bind after the initial animation check.
-  // Reveal every card so the audit measures its painted text, not a hidden state.
-  await expect(group).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
-  await cards.first().scrollIntoViewIfNeeded()
-  await expect(group).toHaveClass(/\bis-revealed\b/u)
+  // The motion engine reveals the rows in turn as they scroll in.
+  // Reveal every row so the audit measures its painted text, not a hidden state.
+  await expect(group).toHaveAttribute('data-motion-stagger', '')
+  await cards.last().scrollIntoViewIfNeeded()
+  await expect(cards.first()).toBeVisible()
   for (const card of await cards.all()) await expect(card).toHaveCSS('opacity', '1')
   await page.evaluate(() => {
     scrollTo({ top: 0, behavior: 'instant' })
@@ -45,7 +46,7 @@ const collectArchivePages = async (page: Page, firstPath: string) => {
 
     const next = page.getByRole('navigation', { name: 'Pagination' }).locator('a[rel="next"]')
 
-    path = await next.count() ? await next.getAttribute('href') : null
+    path = (await next.count()) ? await next.getAttribute('href') : null
   }
 
   return pages
@@ -86,18 +87,21 @@ test.describe('Blog page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
     // Ensure at least one blog post is listed
-    const postLinks = page.locator('article a')
+    const postLinks = page.locator('#posts [data-blog-row]')
     await expect(postLinks.first()).toBeVisible()
   })
 
-  test('preloads the same responsive cover that the featured post uses', async ({ page }) => {
+  // v6 opens on the studio stage, so the latest post's cover sits below the fold: it loads
+  // lazily from its responsive sources instead of competing with the stage for a preload.
+  test('serves the latest post cover responsively without an image preload', async ({ page }) => {
     for (const path of ['/blog/', '/es/blog/']) {
       await page.goto(path)
 
-      const preload = page.locator('head link[rel="preload"][as="image"][type="image/avif"]')
-      const cover = page.locator('[data-latest-cover] source[type="image/avif"]')
-      await expect(cover).toHaveAttribute('srcset', requireValue(await preload.getAttribute('imagesrcset')))
-      await expect(cover).toHaveAttribute('sizes', requireValue(await preload.getAttribute('imagesizes')))
+      const preload = page.locator('head link[rel="preload"][as="image"]')
+      const cover = page.locator('[data-blog-latest-frame] source[type="image/avif"]')
+      await expect(preload).toHaveCount(0)
+      await expect(cover).toHaveAttribute('srcset', /\.avif 1280w/u)
+      await expect(cover).toHaveAttribute('sizes', '(min-width: 64rem) 56vw, 100vw')
     }
 
     await page.goto('/blog/')
@@ -111,13 +115,15 @@ test.describe('Blog page', () => {
 
     const latest = page.locator('[data-blog-latest] a')
     await expect(latest).toHaveCount(1)
-    const latestDescription = requireValue(await latest.locator('[data-latest-description]').textContent())
-    await expect(latest.locator('[data-latest-description]')).toHaveCSS('-webkit-line-clamp', 'none')
-    const firstPost = page.locator('[data-post-gallery-card] a').first()
+    const latestDescription = requireValue(await latest.locator('[data-blog-latest-description]').textContent())
+    await expect(latest.locator('[data-blog-latest-description]')).toHaveCSS('-webkit-line-clamp', 'none')
+    const firstPost = page.locator('#posts [data-blog-row]').first()
     await expect(latest).toHaveAttribute('href', /^\/blog\/.+\/$/u)
     const latestHref = requireValue(await latest.getAttribute('href'))
 
-    await expect(firstPost).toHaveAttribute('href', latestHref)
+    // The feed continues from the second-newest post rather than repeating the latest one.
+    await expect(firstPost).not.toHaveAttribute('href', latestHref)
+    await expect(firstPost.locator('[data-blog-row-index]')).toHaveText('(002)')
     await page.getByRole('link', { name: 'Explore the writing' }).press('Enter')
     await expect(page).toHaveURL(/#posts$/)
     await expect(page.locator('#posts')).toBeInViewport()
@@ -137,7 +143,7 @@ test.describe('Blog page', () => {
     const filter = page.getByRole('group', { name: 'Filter by topic' })
     await filter.getByRole('link', { name: /reading/i }).click()
     await expect(page).toHaveURL(/\/blog\/tags\/reading\//)
-    await expect(page.locator('[data-post-gallery-card]')).toContainText('International Firmware')
+    await expect(page.locator('[data-blog-row]')).toContainText('International Firmware')
     // Topic archives reuse their visible note as the page description.
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
@@ -149,32 +155,40 @@ test.describe('Blog page', () => {
     await filter.getByRole('link', { name: /gaming/i }).focus()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/blog\/tags\/gaming\//)
-    await expect(page.locator('[data-post-gallery-card]')).toContainText('R.E.P.O.')
+    await expect(page.locator('[data-blog-row]')).toContainText('R.E.P.O.')
 
     await page.locator('[data-topic-archive-blog]').click()
     await expect(page).toHaveURL(/\/blog\/$/)
-    await expect(page.locator('[data-post-gallery-card]')).toHaveCount(12)
+    await expect(page.locator('[data-latest-link], #posts [data-blog-row]')).toHaveCount(12)
   })
 
-  test('renders twelve visual posts consistently on every full archive page', async ({ page }) => {
+  test('renders twelve posts consistently on every full archive page', async ({ page }) => {
+    // The first page leads with the latest post and continues with eleven rows.
     await page.goto('/blog/')
 
-    await expect(page.locator('[data-post-gallery-featured]')).toHaveCount(0)
-    await expect(page.locator('[data-post-gallery-card]')).toHaveCount(12)
+    await expect(page.locator('[data-blog-latest]')).toHaveCount(1)
+    await expect(page.locator('#posts [data-blog-row]')).toHaveCount(11)
 
     await page.goto('/blog/2/')
 
-    await expect(page.locator('[data-post-gallery-featured]')).toHaveCount(0)
-    await expect(page.locator('[data-post-gallery-card]')).toHaveCount(12)
+    await expect(page.locator('[data-blog-latest]')).toHaveCount(0)
+    await expect(page.locator('#posts [data-blog-row]')).toHaveCount(12)
   })
 
   test('long mobile archives keep every article visible with motion enabled', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await page.emulateMedia({ reducedMotion: 'no-preference' })
 
-    for (const route of ['/blog/', '/blog/2/', '/blog/3/', '/blog/tags/developer-experience/', '/blog/tags/typescript/', '/blog/series/the-santi020k-way/']) {
+    for (const route of [
+      '/blog/',
+      '/blog/2/',
+      '/blog/3/',
+      '/blog/tags/developer-experience/',
+      '/blog/tags/typescript/',
+      '/blog/series/the-santi020k-way/'
+    ]) {
       await page.goto(route)
-      const cards = page.locator('[data-post-gallery-card]')
+      const cards = page.locator('[data-latest-link], [data-blog-row], [data-series-chapter]')
 
       expect(await cards.count()).toBeGreaterThanOrEqual(12)
 
@@ -190,7 +204,7 @@ test.describe('Blog page', () => {
     await page.setViewportSize({ width: 320, height: 812 })
     await page.goto('/blog/3/')
 
-    const headings = page.locator('[data-post-gallery-card] h3')
+    const headings = page.locator('[data-blog-row] h3')
     await expect(headings).toHaveCount(12)
 
     for (const heading of await headings.all()) {
@@ -210,26 +224,35 @@ test.describe('Blog page', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ reducedMotion: 'no-preference' })
 
-    for (const route of ['/blog/', '/blog/tags/typescript/', '/blog/series/the-santi020k-way/', '/developer-experience/', '/blog/atomic-module-component-structure-for-react/']) {
+    for (const route of [
+      '/blog/',
+      '/blog/tags/typescript/',
+      '/blog/series/the-santi020k-way/',
+      '/developer-experience/',
+      '/blog/atomic-module-component-structure-for-react/'
+    ]) {
       await page.goto(route)
       await page.evaluate(() => {
         document.documentElement.style.fontSize = '200%'
       })
-      const cards = page.locator('[data-post-gallery-card]')
+      const cards = page.locator(POST_CARD)
 
       expect(await cards.count()).toBeGreaterThan(0)
       for (const card of await cards.all()) {
         const link = card.getByRole('link')
+        const title = requireValue(await card.locator('h3').textContent()).trim()
 
         await expect(link).toHaveCount(1)
-        await expect(link).toHaveAccessibleName(/Read article.*min read/u)
-        await expect(card.locator('[data-post-gallery-meta] time')).toHaveAttribute('datetime', /^\d{4}-/u)
-        await expect(card.locator('[data-post-gallery-footer]')).toContainText('Read article')
-        for (const text of await card.locator('h3, p, li, [data-post-gallery-footer] > span').all()) {
+        await expect(link).toHaveAccessibleName(new RegExp(title.replaceAll(/[$()*+.?[\\\]^{|}]/gu, '\\$&'), 'u'))
+        await expect(card.locator('time')).toHaveAttribute('datetime', /^\d{4}-/u)
+        await expect(card).toContainText(/\d+ min read/u)
+        for (const text of await card.locator('h3, p, [data-blog-row-excerpt], [data-blog-row-aside] > span').all()) {
           await expect(text).toHaveCSS('-webkit-line-clamp', 'none')
           const overflow = await text.evaluate(element => {
             const horizontal = element.scrollWidth > element.clientWidth + 1
-            const vertical = element.scrollHeight > element.clientHeight + 1
+            // Tight display leading lets glyphs overhang their line box; only a clipping box hides text.
+            const vertical =
+              element.scrollHeight > element.clientHeight + 1 && getComputedStyle(element).overflowY !== 'visible'
 
             return horizontal || vertical
           })
@@ -237,12 +260,12 @@ test.describe('Blog page', () => {
           expect(overflow).toBe(false)
         }
       }
-      // Series chapters sit in sculpted sleeves; every other gallery keeps its cards open.
-      for (const card of await page.locator(`[data-post-gallery-card]:not(${SLEEVED_CARD})`).all()) {
+      // v6 sets one frame per item and never nests cards: every listing stays open on the sheet.
+      for (const card of await cards.all()) {
         await expect(card).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
       }
-      for (const card of await page.locator(SLEEVED_CARD).all()) {
-        await expect(card).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      for (const row of await page.locator('[data-blog-row], [data-series-chapter], [data-profile-post]').all()) {
+        await expect(row).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     }
@@ -251,21 +274,30 @@ test.describe('Blog page', () => {
   test('editorial artwork stays still on hover and card copy preserves the article description', async ({ page }) => {
     await page.goto('/blog/')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    const card = page.locator('[data-post-gallery-card]').filter({
+    const latest = page.locator('[data-latest-link]')
+    const image = latest.locator('[data-blog-latest-frame] img')
+    const card = page.locator('[data-blog-index-item]').filter({
       has: page.locator('a[href="/blog/open-sourcing-santi020k-auth-cloudflare/"]')
     })
-    const image = card.locator('img')
 
-    await card.scrollIntoViewIfNeeded()
+    await latest.scrollIntoViewIfNeeded()
+    await expect(image).toBeVisible()
     const originalBounds = await image.boundingBox()
+    const originalTransform = await image.evaluate(element => getComputedStyle(element).transform)
 
-    await card.hover()
-    await expect(image).toHaveCSS('transform', 'none')
+    await latest.hover()
+    await expect(image).toHaveCSS('transform', originalTransform)
     expect(await image.boundingBox()).toEqual(originalBounds)
-    await expect(card.locator('p')).toHaveText('A reusable authentication foundation for Cloudflare apps, with email codes, passkeys, and separate accounts for every product.')
+    await card.scrollIntoViewIfNeeded()
+    await expect(card.locator('[data-blog-row-excerpt]')).toHaveText(
+      'A reusable authentication foundation for Cloudflare apps, with email codes, passkeys, and separate accounts for every product.'
+    )
     await card.getByRole('link').click()
     await expect(page).toHaveURL(/\/blog\/open-sourcing-santi020k-auth-cloudflare\/$/u)
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Why I made @santi020k\/auth-cloudflare public/u)
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /Why I made @santi020k\/auth-cloudflare public/u
+    )
   })
 
   test('pagination links keep the trailing slash so no host redirect is needed', async ({ page }) => {
@@ -273,9 +305,9 @@ test.describe('Blog page', () => {
       await page.goto(route)
 
       const pagination = page.getByRole('navigation', { name: 'Pagination' })
-      const hrefs = await pagination.getByRole('link').evaluateAll(
-        links => links.map(link => link.getAttribute('href') ?? '')
-      )
+      const hrefs = await pagination
+        .getByRole('link')
+        .evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''))
 
       expect(hrefs.length).toBeGreaterThan(0)
       expect(hrefs.filter(href => !href.endsWith('/'))).toEqual([])
@@ -307,7 +339,7 @@ test.describe('Blog page', () => {
     await expect(pagination.locator('[data-pagination-placeholder="previous"]')).toHaveAttribute('aria-hidden', 'true')
     await expect(pagination.locator('[data-pagination-placeholder]:not([aria-hidden="true"])')).toHaveCount(0)
     await expect(pagination.locator('[data-pagination-placeholder][aria-label]')).toHaveCount(0)
-    await expect(pagination.locator('a[rel="next"]')).toHaveAttribute('aria-label', 'Next page')
+    await expect(pagination.locator('a[rel="next"]')).toHaveAccessibleName('Next page')
     await expect(pagination.getByRole('link', { exact: true, name: 'Page 1' })).toHaveAttribute('aria-current', 'page')
 
     await page.goto(lastPath)
@@ -317,8 +349,10 @@ test.describe('Blog page', () => {
     await expect(pagination.locator('[data-pagination-placeholder="next"]')).toHaveAttribute('aria-hidden', 'true')
     await expect(pagination.locator('[data-pagination-placeholder][aria-label]')).toHaveCount(0)
     await expect(pagination.locator('a[rel="prev"]')).toHaveAttribute('aria-label', 'Previous page')
-    await expect(pagination.getByRole('link', { exact: true, name: `Page ${archivePages.length}` }))
-      .toHaveAttribute('aria-current', 'page')
+    await expect(pagination.getByRole('link', { exact: true, name: `Page ${archivePages.length}` })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
   })
 
   test('later blog archive pages describe their position without changing canonicals', async ({ page }) => {
@@ -331,10 +365,13 @@ test.describe('Blog page', () => {
   test('later topic archive pages describe their position without changing canonicals', async ({ page }) => {
     await page.goto('/blog/tags/')
 
-    const tagPaths = await page.locator('main a[href^="/blog/tags/"]').evaluateAll(
-      links => [...new Set(links.map(link => link.getAttribute('href') ?? ''))]
-        .filter(href => /^\/blog\/tags\/[^/]+\/$/u.test(href))
-    )
+    const tagPaths = await page
+      .locator('main a[href^="/blog/tags/"]')
+      .evaluateAll(links =>
+        [...new Set(links.map(link => link.getAttribute('href') ?? ''))].filter(href =>
+          /^\/blog\/tags\/[^/]+\/$/u.test(href)
+        )
+      )
 
     const pages = await collectArchivePages(page, await findPagedTopic(page, tagPaths))
 
@@ -342,16 +379,16 @@ test.describe('Blog page', () => {
     expectPagedDescriptions(pages)
   })
 
-  test('topic and series archives reuse the visual post gallery', async ({ page }) => {
+  test('topic and series archives reuse the dated post index', async ({ page }) => {
     await page.goto('/blog/tags/developer-experience/')
 
-    await expect(page.locator('[data-post-gallery-card]')).toHaveCount(12)
+    await expect(page.locator('[data-blog-row]')).toHaveCount(12)
     await expect(page.locator('[data-post-card]')).toHaveCount(0)
 
     await page.goto('/blog/series/the-santi020k-way/')
 
-    await expect(page.locator('[data-post-gallery-card]').first()).toBeVisible()
-    await expect(page.locator('[data-post-gallery-card]').first()).toContainText('Part 1')
+    await expect(page.locator('[data-series-chapter]').first()).toBeVisible()
+    await expect(page.locator('[data-series-chapter]').first()).toContainText('Part 1')
     await expect(page.locator('[data-post-card]')).toHaveCount(0)
   })
 
