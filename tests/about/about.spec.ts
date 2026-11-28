@@ -179,12 +179,12 @@ test.describe('About page', () => {
 
         const portrait = page.getByRole('img', { name: 'Santiago Molina smiling and holding his baby son.' })
         await expect(portrait).toBeVisible()
-        const portraitLoaded = await portrait.evaluate(image => {
-          if (!(image instanceof HTMLImageElement)) return false
+        // The family portrait is lazy and sits below the fold on wide screens, so bring it near.
+        await portrait.scrollIntoViewIfNeeded()
+        const portraitLoaded = () =>
+          portrait.evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
 
-          return image.complete && image.naturalWidth > 0
-        })
-        expect(portraitLoaded).toBe(true)
+        await expect.poll(portraitLoaded).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
         await expect(page.locator('[data-testimonial]')).toHaveCount(4)
         await expectNoUnexpectedAccessibilityViolations(page)
