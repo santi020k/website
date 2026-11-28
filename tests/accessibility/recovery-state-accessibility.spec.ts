@@ -40,9 +40,14 @@ const expectCopyInside = async (target: Locator) => {
         const range = document.createRange()
 
         range.selectNodeContents(node)
-        if ([...range.getClientRects()].some(rect => rect.width > 0 && (
-          rect.left < Math.max(0, bounds.left) - 1 || rect.right > Math.min(innerWidth, bounds.right) + 1
-        ))) clipped.push(node.textContent.trim())
+        if (
+          [...range.getClientRects()].some(
+            rect =>
+              rect.width > 0 &&
+              (rect.left < Math.max(0, bounds.left) - 1 || rect.right > Math.min(innerWidth, bounds.right) + 1)
+          )
+        )
+          clipped.push(node.textContent.trim())
       }
       node = walker.nextNode()
     }
@@ -56,7 +61,11 @@ for (const width of [320, 390, 1440]) {
   for (const textSize of [100, 200]) {
     for (const theme of ['light', 'dark'] as const) {
       test.describe(`Recovery states ${width}px / ${textSize}% / ${theme}`, () => {
-        test.use({ viewport: { width, height: width === 390 ? 844 : 900 }, colorScheme: theme, reducedMotion: 'reduce' })
+        test.use({
+          viewport: { width, height: width === 390 ? 844 : 900 },
+          colorScheme: theme,
+          reducedMotion: 'reduce'
+        })
 
         test.beforeEach(async ({ page }) => {
           await setTextSize(page, textSize)
@@ -66,22 +75,26 @@ for (const width of [320, 390, 1440]) {
         test('404 suggestions remain identifiable and keyboard usable', async ({ page, browserName }) => {
           await page.goto('/this-page-does-not-exist/')
           await page.evaluate(() => document.fonts.ready)
-          const suggestions = page.locator('main .editorial-rail').getByRole('link')
+          // v6 sets the suggestions as large studio rows (home, portfolio, blog, about): an index,
+          // the destination, its kicker, and a round arrow, each row one link.
+          const suggestions = page.locator('main [data-recovery-links]').getByRole('link')
 
-          await expect(suggestions).toHaveCount(3)
+          await expect(suggestions).toHaveCount(4)
           await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
           for (const link of await suggestions.all()) {
             const identifiable = await link.evaluate(element => {
-              const arrow = element.querySelector('[data-recovery-direction]')
-              const title = element.querySelector('h3')
-              return arrow?.checkVisibility() === true || Boolean(title && getComputedStyle(title).textDecorationLine.includes('underline'))
+              const arrow = element.querySelector('[data-contact-row-arrow]')
+              const label = element.querySelector('[data-contact-row-label]')
+
+              return arrow?.checkVisibility() === true && label?.checkVisibility() === true
             })
+
             expect(identifiable).toBe(true)
             await link.focus()
             await expect(link).toBeFocused()
             await expect(link).toBeInViewport()
             await expect(link).toHaveCSS('outline-style', 'solid')
-            await expect(link.getByRole('heading', { level: 3 })).toHaveCSS('text-decoration-line', 'underline')
+            await expect(link.locator('[data-contact-row-arrow]')).toBeVisible()
             await expectCopyInside(link.locator('..'))
           }
           await suggestions.last().press('Enter')
@@ -162,7 +175,10 @@ test.describe('Without JavaScript', () => {
     const comments = page.getByRole('region', { name: 'Comments', exact: true })
 
     await expect(comments.getByRole('heading', { name: 'Comments', level: 2 })).toBeVisible()
-    await expect(comments.getByRole('link', { name: 'Browse GitHub discussions', exact: true })).toHaveAttribute('href', /^https:\/\/github\.com\/santi020k\/website\/discussions$/u)
+    await expect(comments.getByRole('link', { name: 'Browse GitHub discussions', exact: true })).toHaveAttribute(
+      'href',
+      /^https:\/\/github\.com\/santi020k\/website\/discussions$/u
+    )
     await expect(comments.locator('[data-giscus-mount]')).toBeEmpty()
     await expect(comments.locator('[data-giscus-mount]')).toHaveCSS('min-height', '0px')
     await expect(comments.locator('[data-giscus-error]')).toBeHidden()
