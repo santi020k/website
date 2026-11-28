@@ -15,8 +15,12 @@ for (const theme of ['light', 'dark']) {
     const examples = trail.getByRole('navigation', { name: 'See Lumen in use' })
 
     await expect(examples.getByRole('link')).toHaveCount(2)
-    await expect(examples.getByRole('link').first()).toHaveAccessibleName('Travel notebook The travel notebook uses WorldMap.')
-    await expect(examples.getByRole('link').last()).toHaveAccessibleName('Homepage product preview A product screenshot presented through DeviceFrame.')
+    await expect(examples.getByRole('link').first()).toHaveAccessibleName(
+      'Travel notebook The travel notebook uses WorldMap.'
+    )
+    await expect(examples.getByRole('link').last()).toHaveAccessibleName(
+      'Homepage product preview A product screenshot presented through DeviceFrame.'
+    )
     const migration = trail.getByRole('link', { name: 'v3 to v4 migration guide' })
 
     await expect(migration).toHaveAttribute('target', '_blank')
@@ -32,11 +36,15 @@ for (const theme of ['light', 'dark']) {
         await trail.scrollIntoViewIfNeeded()
         expect(await trail.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-        expect(await examples.getByRole('link').evaluateAll(links => links.every(link => {
-          const bounds = link.getBoundingClientRect()
+        expect(
+          await examples.getByRole('link').evaluateAll(links =>
+            links.every(link => {
+              const bounds = link.getBoundingClientRect()
 
-          return bounds.height >= 44 && bounds.width >= 44 && link.scrollWidth <= link.clientWidth + 1
-        }))).toBe(true)
+              return bounds.height >= 44 && bounds.width >= 44 && link.scrollWidth <= link.clientWidth + 1
+            })
+          )
+        ).toBe(true)
       }
     }
     await page.evaluate(() => {
@@ -47,15 +55,24 @@ for (const theme of ['light', 'dark']) {
     await first.focus()
     await page.keyboard.press('Shift')
     expect(await first.evaluate(element => getComputedStyle(element).outlineStyle)).toBe('solid')
-    const audit = await new AxeBuilder({ page }).include('[data-project-consumer-trail]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('[data-project-consumer-trail]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
   })
 }
 
 for (const javaScriptEnabled of [true, false]) {
-  test(`consumer links reach real examples with JavaScript ${javaScriptEnabled ? 'enabled' : 'disabled'}`, async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled, viewport: { width: 390, height: 1000 }, reducedMotion: 'reduce' })
+  test(`consumer links reach real examples with JavaScript ${javaScriptEnabled ? 'enabled' : 'disabled'}`, async ({
+    browser
+  }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled,
+      viewport: { width: 390, height: 1000 },
+      reducedMotion: 'reduce'
+    })
     const page = await context.newPage()
 
     try {
@@ -78,7 +95,8 @@ for (const javaScriptEnabled of [true, false]) {
       await preview.focus()
       await page.keyboard.press('Enter')
       await expect(page).toHaveURL(/\/#projects-heading$/)
-      await expect(page.locator('[data-home-showcase="projects"] [data-ui-device-screen]').first()).toBeVisible()
+      // v6's home shows independent builds as framed covers (MonoBuilds), not a DeviceFrame.
+      await expect(page.locator('[data-home-showcase="projects"] [data-mono-grid-frame]').first()).toBeVisible()
       const heading = page.locator('#projects-heading')
 
       await expect(heading).toBeInViewport()

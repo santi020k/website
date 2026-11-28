@@ -7,7 +7,10 @@ const route = '/portfolio/smith-commerce/'
 
 for (const width of [320, 375, 390, 1440]) {
   for (const textSize of [100, 200]) {
-    test(`preview enhancement preserves control size at ${width}px with ${textSize}% text`, async ({ browser, page }) => {
+    test(`preview enhancement preserves control size at ${width}px with ${textSize}% text`, async ({
+      browser,
+      page
+    }) => {
       const fallbackContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } })
       const fallbackPage = await fallbackContext.newPage()
 
@@ -24,11 +27,17 @@ for (const width of [320, 375, 390, 1440]) {
           await expect(controls).toHaveCount(2)
           await expect(controls.first()).toBeVisible()
 
-          return controls.evaluateAll(elements => elements.map(element => {
-            const bounds = element.getBoundingClientRect()
+          return controls.evaluateAll(elements =>
+            elements.map(element => {
+              const bounds = element.getBoundingClientRect()
 
-            return { width: bounds.width, height: bounds.height, fits: bounds.left >= 0 && bounds.right <= innerWidth }
-          }))
+              return {
+                width: bounds.width,
+                height: bounds.height,
+                fits: bounds.left >= 0 && bounds.right <= innerWidth
+              }
+            })
+          )
         }
         const fallback = await measureControls(fallbackPage, 'link')
         const enhanced = await measureControls(page, 'button')
@@ -42,15 +51,20 @@ for (const width of [320, 375, 390, 1440]) {
   }
 }
 
-const waitForPageLoad = (page: Page, pathname: string) => page.evaluate(destination => new Promise<void>(resolve => {
-  const loaded = () => {
-    if (location.pathname !== destination) return
-    document.removeEventListener('astro:page-load', loaded)
-    resolve()
-  }
+const waitForPageLoad = (page: Page, pathname: string) =>
+  page.evaluate(
+    destination =>
+      new Promise<void>(resolve => {
+        const loaded = () => {
+          if (location.pathname !== destination) return
+          document.removeEventListener('astro:page-load', loaded)
+          resolve()
+        }
 
-  document.addEventListener('astro:page-load', loaded)
-}), pathname)
+        document.addEventListener('astro:page-load', loaded)
+      }),
+    pathname
+  )
 
 for (const slug of ['smith-commerce', 'lumen-ui', 'postlens']) {
   for (const theme of ['light', 'dark']) {
@@ -81,20 +95,22 @@ for (const slug of ['smith-commerce', 'lumen-ui', 'postlens']) {
         expect(fitted?.width).toBeLessThanOrEqual(available?.width ?? 0)
         expect(fitted?.height).toBeLessThanOrEqual((available?.height ?? 0) + 1)
         await expect(image).toHaveCSS('object-fit', 'contain')
-        expect(await canvas.evaluate(stage => {
-          const media = stage.querySelector('img')
+        expect(
+          await canvas.evaluate(stage => {
+            const media = stage.querySelector('img')
 
-          if (!media?.naturalWidth || !media.naturalHeight) return false
+            if (!media?.naturalWidth || !media.naturalHeight) return false
 
-          // CSS aspect-ratio uses the border box, including both stage borders.
-          const bounds = stage.getBoundingClientRect()
-          const intrinsicHeight = bounds.width * media.naturalHeight / media.naturalWidth
-          const minimumHeight = Number.parseFloat(getComputedStyle(stage).minHeight)
+            // CSS aspect-ratio uses the border box, including both stage borders.
+            const bounds = stage.getBoundingClientRect()
+            const intrinsicHeight = (bounds.width * media.naturalHeight) / media.naturalWidth
+            const minimumHeight = Number.parseFloat(getComputedStyle(stage).minHeight)
 
-          // Landscape images retain their natural fitted height; tall images may
-          // be capped, but the viewport must not add excess empty space.
-          return bounds.height <= Math.max(minimumHeight, intrinsicHeight) + 1
-        })).toBe(true)
+            // Landscape images retain their natural fitted height; tall images may
+            // be capped, but the viewport must not add excess empty space.
+            return bounds.height <= Math.max(minimumHeight, intrinsicHeight) + 1
+          })
+        ).toBe(true)
         await expectNoUnexpectedAccessibilityViolations(page)
 
         const zoomIn = dialog.getByRole('button', { name: 'Zoom in', exact: true })
@@ -134,9 +150,13 @@ for (const slug of ['smith-commerce', 'lumen-ui', 'postlens']) {
         await expect(fit).toBeDisabled()
         await expect(zoomOut).toBeDisabled()
         // The viewport owns shortcuts; unrelated dialog controls keep native keys.
-        expect(await zoomIn.evaluate(button => ['ArrowDown', 'ArrowRight'].map(key => button.dispatchEvent(
-          new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
-        )))).toEqual([true, true])
+        expect(
+          await zoomIn.evaluate(button =>
+            ['ArrowDown', 'ArrowRight'].map(key =>
+              button.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+            )
+          )
+        ).toEqual([true, true])
         await zoomIn.click()
         const scrollPosition = await page.evaluate(() => scrollY)
 
@@ -230,7 +250,15 @@ test('Spanish image controls and failure recovery remain localized', async ({ pa
   await expect(viewer.locator('[data-gallery-status]')).toHaveText('Imagen completa')
   await expect(viewer.getByRole('button', { name: 'Cerrar', exact: true })).toBeFocused()
 
-  for (const name of ['Acercar', 'Alejar', 'Ajustar imagen', 'Mover a la izquierda', 'Mover a la derecha', 'Mover hacia arriba', 'Mover hacia abajo']) {
+  for (const name of [
+    'Acercar',
+    'Alejar',
+    'Ajustar imagen',
+    'Mover a la izquierda',
+    'Mover a la derecha',
+    'Mover hacia arriba',
+    'Mover hacia abajo'
+  ]) {
     await expect(viewer.getByRole('button', { name, exact: true })).toBeVisible()
   }
 
@@ -267,7 +295,9 @@ test('full-size images load on demand and each viewer keeps its own image and ca
   page.on('request', request => requested.add(new URL(request.url()).pathname))
   await page.goto(route)
   const viewers = page.locator('[data-product-previews] project-preview-viewer')
-  const fullImages = await viewers.locator('[data-gallery-fallback]').evaluateAll(links => links.map(link => link.getAttribute('href')))
+  const fullImages = await viewers
+    .locator('[data-gallery-fallback]')
+    .evaluateAll(links => links.map(link => link.getAttribute('href')))
 
   expect(fullImages.every(src => src !== null && !requested.has(src))).toBe(true)
   const second = viewers.nth(1)
@@ -291,7 +321,10 @@ test('failed images keep a recovery link and support an explicit retry', async (
   await page.route(imageURL, request => request.abort())
   await viewer.getByRole('button', { name: /^View larger:/u }).click()
   await expect(viewer.locator('[data-gallery-status]')).toContainText('The preview could not load')
-  await expect(viewer.getByRole('link', { name: 'Open original image', exact: true })).toHaveAttribute('href', fullImage ?? '')
+  await expect(viewer.getByRole('link', { name: 'Open original image', exact: true })).toHaveAttribute(
+    'href',
+    fullImage ?? ''
+  )
   await expect(viewer.getByRole('button', { name: 'Zoom in', exact: true })).toHaveCount(0)
   await expect(viewer.getByRole('button', { name: 'Retry', exact: true })).toBeVisible()
   await page.unroute(imageURL)
@@ -308,7 +341,13 @@ test('viewer controls reconnect after client navigation and Back', async ({ page
 
   await viewer.getByRole('button', { name: /^View larger:/u }).click()
   await viewer.getByRole('button', { name: 'Close', exact: true }).click()
-  await Promise.all([waitForPageLoad(page, '/portfolio/void/'), page.getByRole('link', { name: 'Read case study: Void.GG', exact: true }).click()])
+  await Promise.all([
+    waitForPageLoad(page, '/portfolio/void/'),
+    page
+      .locator('[data-case-related-list]')
+      .getByRole('link', { name: /^Void\.GG\b/u })
+      .click()
+  ])
   await expect(page.locator('[data-product-previews] project-preview-viewer')).toHaveCount(0)
   await Promise.all([waitForPageLoad(page, route), page.goBack()])
   await viewer.getByRole('button', { name: /^View larger:/u }).click()
