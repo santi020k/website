@@ -3,7 +3,8 @@
  * The case study's overview, after the reference studio's project body: the focus areas as a
  * large numbered list on the left, and on the right the labelled facts as ruled rows (Client,
  * Role, Timeline, Status, Stack, Links), each label in parentheses and its value at the far
- * end, all from the project's frontmatter. Styles live in styles/pages/case-study.css.
+ * end, all from the project's frontmatter; work for several clients lists each one under
+ * Clients. Styles live in styles/pages/case-study.css.
  */
 import type { CollectionEntry } from 'astro:content'
 
@@ -29,9 +30,22 @@ const locale = getLocale(Astro.url.pathname)
 const language = localeLanguage(locale)
 const t = collectionTranslator(locale)
 const tp = pageTranslator(locale)
-const { contentLocale, endingDate, focusAreas, githubUrl, liveDemoUrl, previews, startingDate, technologies, typesId } =
-  project.data
+const {
+  clients: clientNames,
+  contentLocale,
+  endingDate,
+  focusAreas,
+  githubUrl,
+  liveDemoName,
+  liveDemoUrl,
+  previews,
+  startingDate,
+  technologies,
+  title,
+  typesId
+} = project.data
 const isClientWork = typesId === 'professional' || typesId === undefined
+const clients = clientNames ?? [liveDemoName ?? title]
 const destination = getProjectPrimaryDestination(project.data)
 const status = localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate))
 // Month and year in the page language; the span in whole years and months.
@@ -83,8 +97,14 @@ aria-hidden="true"
   <p class="mono-kicker" aria-hidden="true"><span class="mono-label">{t('collection.projectDetails')}</span></p>
   <dl data-case-facts-grid>
     <div data-case-fact="client">
-      <dt class="mono-kicker"><span class="mono-label">{isClientWork ? tp('page.client') : tp('v6.portfolio.type')}</span></dt>
-      <dd lang={isClientWork ? contentLocale : undefined}>{isClientWork ? project.data.liveDemoName ?? project.data.title : localizeCollectionSource(locale, getProjectTypeLabel(typesId))}</dd>
+      <dt class="mono-kicker"><span class="mono-label">{isClientWork ? tp(clients.length > 1 ? 'page.clients' : 'page.client') : tp('v6.portfolio.type')}</span></dt>
+      <dd lang={isClientWork ? contentLocale : undefined}>
+        {!isClientWork
+          ? localizeCollectionSource(locale, getProjectTypeLabel(typesId))
+          : clients.length > 1
+            ? <ul data-case-clients>{clients.map(client => <li>{client}</li>)}</ul>
+            : clients[0]}
+      </dd>
     </div>
     <div data-case-fact="role">
       <dt class="mono-kicker"><span class="mono-label">{t('collection.role')}</span></dt>
