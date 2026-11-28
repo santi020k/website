@@ -13,13 +13,7 @@
     ".github/labels.yml": {
       "pawl/format": 1
     },
-    ".github/workflows/build.yml": {
-      "pawl/format": 1
-    },
     ".github/workflows/codeql.yml": {
-      "pawl/format": 1
-    },
-    ".github/workflows/e2e-matrix.yml": {
       "pawl/format": 1
     },
     ".github/workflows/lighthouse.yml": {
@@ -97,1857 +91,6 @@
       "pawl/format": 1
     },
     "apps/motion/tsconfig.json": {
-      "pawl/format": 1
-    },
-    "apps/v1/public/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v1/public/social-icon.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v1/src/assets/svg/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v1/src/components/Badge.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/BaseHead.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/blog/Masthead.astro": {
-      "no-console": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
-      "unicorn/catch-error-name": 1
-    },
-    "apps/v1/src/components/blog/PostPreview.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/blog/TOC.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/blog/TOCHeading.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/FormattedDate.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/layout/Footer.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/layout/Header.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/components/note/Note.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/Paginator.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/projects/TOC.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/projects/TOCHeading.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/Separator.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/SeriesPanel.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/components/SocialList.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/ThemeToggle.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/components/TypesPanel.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/content.config.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/note/resume-f-method.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/note/wake-up.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/note/welcome.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/cover-image/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/deepseek.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/draft-post.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/headings.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/local-gitignore/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/long-title.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/markdown-elements/admonistions.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/markdown-elements/index.md": {
-      "markdown/fenced-code-language": 1,
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/markdown-elements/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v1/src/content/post/missing-content.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/post-without-tags.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/remark-rehype.md": {
-      "markdown/heading-increment": 2,
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/social-image.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/transfonter.md": {
-      "markdown/fenced-code-language": 2,
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/unique-tags.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/post/webmentions.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/datagran/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/eslint-config-santi020k/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/justbit/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/nebular/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/optic-power/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/pads/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/react-js-colombia/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/smith-commerce/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/project/void/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/series/markdown-elements.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/types/personal.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/content/types/professional.md": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/data/post.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/data/project.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/layouts/Base.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/layouts/BlogPost.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/layouts/Projects.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/layouts/Series.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/pages/404.astro": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/pages/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/pages/portfolio/[...slug].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/pages/portfolio/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/pages/technologies/[technology]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/pages/technologies/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v1/src/plugins/remark-admonitions.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/site.config.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/styles/global.css": {
-      "biome:suspicious/noDuplicateCustomProperties": 1,
-      "pawl/format": 1
-    },
-    "apps/v1/src/types.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/utils/date.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/utils/generate-toc.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/src/utils/truncate-title.ts": {
-      "pawl/format": 1
-    },
-    "apps/v1/tsconfig.json": {
-      "pawl/format": 1
-    },
-    "apps/v1/turbo.json": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/atoms/Badge.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/atoms/ButtonLink.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/atoms/CoverImage.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/components/atoms/FormattedDate.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/atoms/Pill.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/atoms/Separator.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/molecules/Pagination.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/molecules/PostCard.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/molecules/ProjectCard.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/molecules/SectionHeading.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/components/organisms/PostHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/components/organisms/ProjectHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/components/organisms/SiteFooter.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/components/organisms/SiteHeader.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/components/shared/BaseHead.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/content.config.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/atomic-module-component-structure-for-react/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/authentication-and-authorization-in-next-js-applications-with-supabase/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/building-the-best-next-js-typescript-standard-vitest-eslint-configuration/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/continuous-integration-and-deployment-for-next-js-projects/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/development-workflow-with-husky-for-next-js-eslint-and-vitest-integration/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/migrate-eslint-8-or-less-to-eslint-9/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/skin-in-the-game-for-software-teams/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/storybook-in-action-with-next-js-tailwind-and-typescript/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2024/testing-react-components-with-vitest-and-react-testing-library/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2025/a-release-process-that-reduces-drama/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2025/avoid-inverted-conditionals-when-clarity-matters/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2025/avoid-magic-strings-in-typescript-and-javascript/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2025/code-standards-that-scale-with-a-team/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2025/common-code-pitfalls-that-signal-maintenance-risk/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2025/git-best-practices-for-calm-collaboration/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2025/responsive-design-standards-that-scale-across-components/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2025/write-better-review-feedback-with-conventional-comments/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/ai-coding-is-probabilistic-your-delivery-process-should-not-be/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/astro-and-alpine-patterns-for-fast-content-heavy-sites/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/designing-eslint-packages-teams-actually-adopt/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/muted-commands-make-ai-automation-faster-and-cheaper/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/playwright-accessibility-checks-that-teams-keep-running/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/robust-git-branching-strategy/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/what-changed-when-i-started-writing-architecture-notes-every-month/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/why-developer-experience-work-should-be-measured-like-product-work/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/post/2026/why-i-moved-my-eslint-library-to-eslint-config-basic/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/datagran/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/eslint-config-basic/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/eslint-config-santi020k/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/justbit/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/nebular/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/optic-power/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/pads/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/react-js-colombia/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/santi020k-chrome-theme/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/santi020k-theme/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/smith-commerce/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/tedx-medellin/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/void/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/xgames/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/project/xgames/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v2/src/content/series/building-a-production-nextjs-app.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/series/eslint-in-practice.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/series/the-santi020k-way.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/types/personal.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/content/types/professional.md": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/data/medium-cache.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/data/medium.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/data/profile.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/data/project.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/data/series.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/data/social-pages.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/layouts/Base.astro": {
-      "unicorn/no-negated-condition": 6
-    },
-    "apps/v2/src/layouts/Post.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/layouts/Projects.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/about.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/pages/blog/[...page].astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/blog/[slug].astro": {
-      "no-shadow": 1
-    },
-    "apps/v2/src/pages/blog/content-calendar.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/blog/series/[slug].astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/blog/series/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/blog/tags/[tag]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/feed.json.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/pages/feed.xml.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/pages/index.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/pages/portfolio/[...slug].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/projects/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/search-index.json.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/speaking.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/pages/technologies/[technology]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/pages/technologies/index.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/pages/uses.astro": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/pages/work/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/plugins/remark-admonitions.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/site.config.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/styles/global.css": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/styles/partials/animations.css": {
-      "biome:style/noDescendingSpecificity": 2
-    },
-    "apps/v2/src/styles/partials/base.css": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/styles/partials/nav.css": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/styles/partials/prose.css": {
-      "biome:complexity/noImportantStyles": 1,
-      "pawl/format": 1
-    },
-    "apps/v2/src/styles/partials/utilities.css": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/types.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/types/index.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v2/src/types/site.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/types/ui.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/content.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/date.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/dom-element.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/generate-toc.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/series.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/social-image.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/tags.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/technologies.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/src/utils/truncate-title.ts": {
-      "pawl/format": 1
-    },
-    "apps/v2/tsconfig.json": {
-      "pawl/format": 1
-    },
-    "apps/v2/turbo.json": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/components/atoms/Button.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
-      "unicorn/no-negated-condition": 1
-    },
-    "apps/v3/src/components/atoms/ButtonLink.astro": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/components/atoms/FormattedDate.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/atoms/HoverableCover.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/atoms/Pill.astro": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/components/molecules/CommunityCard.astro": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/components/molecules/ContactSection.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/OrganizationLogoRail.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/Pagination.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/PortfolioProjectSpotlight.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/PostCard.astro": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/components/molecules/PostListItem.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/ProjectCard.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/ProjectFooterNav.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/ProjectLogoGrid.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/ProjectPreviewCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/SectionHeader.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/SeriesCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/SeriesNavigator.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/ShareButtons.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/SocialList.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/TalkCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/molecules/TechnologyPillGrid.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/organisms/CareerTimeline.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/organisms/PostHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/organisms/PostsGallery.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/organisms/ProjectHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/organisms/ProjectsGallery.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/organisms/ProjectSidebar.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/organisms/SiteFooter.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/organisms/SiteHeader.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/pages/home/HomeHero.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/pages/home/HomeProjectShowcase.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/pages/PortfolioIndexLayout.astro": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/components/pages/speaking/SpeakingHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/pages/speaking/SpeakingTimeline.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/components/shared/BaseHead.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/content.config.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2024/atomic-module-component-structure-for-react/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2024/authentication-and-authorization-in-next-js-applications-with-supabase/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2024/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2024/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2024/continuous-integration-and-deployment-for-next-js-projects/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2024/migrate-eslint-8-or-less-to-eslint-9/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2024/skin-in-the-game-for-software-teams/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2025/a-release-process-that-reduces-drama/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2025/avoid-inverted-conditionals-when-clarity-matters/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2025/avoid-magic-strings-in-typescript-and-javascript/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2025/code-standards-that-scale-with-a-team/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2025/common-code-pitfalls-that-signal-maintenance-risk/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2025/git-best-practices-for-calm-collaboration/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2025/responsive-design-standards-that-scale-across-components/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2025/write-better-review-feedback-with-conventional-comments/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/ai-coding-is-probabilistic-your-delivery-process-should-not-be/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/astro-and-alpine-patterns-for-fast-content-heavy-sites/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/astro-doctor-announcement/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/between-contractions-sync-critical-path/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/building-aaronmgz-as-a-family-platform/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/building-roadscore-offline-road-trip-game/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/building-santi020k-developer-tool-ecosystem/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/coolstead-safety-first-mac-cooling/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/dep-beacon-vscode-extension/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/designing-eslint-packages-teams-actually-adopt/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/deterministic-open-graph-images-without-design-lock-in/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/eslint-config-basic-version-2/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/expanding-santi020k-theme-to-the-terminal/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/flash-xteink-x4-international-firmware/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/lumen-2-one-system-across-web-and-native/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/lumen-ui-one-system-three-frameworks/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/muted-commands-make-ai-automation-faster-and-cheaper/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/one-quality-command-across-polyglot-repositories/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/open-sourcing-santi020k-auth-cloudflare/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/playwright-accessibility-checks-that-teams-keep-running/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/postlens-private-on-device-content-studio/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/robust-git-branching-strategy/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/run-repo-on-mac-with-silo-dxmt/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/shipping-macos-tools-with-a-homebrew-tap/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/what-changed-when-i-started-writing-architecture-notes-every-month/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/why-developer-experience-work-should-be-measured-like-product-work/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/why-i-built-between-contractions/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/why-i-moved-my-eslint-library-to-eslint-config-basic/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/why-i-moved-to-zed/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/post/2026/workspace-organizer-window-level-contexts/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/aaronmgz/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/astro-doctor/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/auth/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/auth/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v3/src/content/project/between-contractions/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/coolstead/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/datagran/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/dep-beacon/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/eslint-config-basic/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/eslint-config-santi020k/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/justbit/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/lumen-ui/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/nebular/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/og/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/optic-power/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/pads/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/postlens/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/quality/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/react-js-colombia/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/roadscore/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/santi020k-theme/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/smith-commerce/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/tedx-medellin/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/void/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/workspace-organizer/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/xgames/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/project/xgames/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v3/src/content/series/building-a-production-nextjs-app.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/series/eslint-in-practice.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/series/the-santi020k-way.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/talk/css-sass-preprocessors.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/talk/how-to-automate-front-end-processes.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/talk/justbit-company-talks.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/talk/nextjs-server-side-rendering-styles.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/talk/react-hooks.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/talk/react-unit-testing.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/talk/storybook-bulletproof-ui-components.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/talk/surviving-technical-interviews-in-react.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/types/personal.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/content/types/professional.md": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/data/medium-cache.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/data/medium.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/data/profile.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/data/project.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/data/series.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/data/social-pages.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/env.d.ts": {
-      "@typescript-eslint/no-namespace": 1
-    },
-    "apps/v3/src/layouts/Base.astro": {
-      "unicorn/no-negated-condition": 10
-    },
-    "apps/v3/src/layouts/Post.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/layouts/Projects.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/404.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/about.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/accessibility.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/blog/[...page].astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/blog/[slug].astro": {
-      "no-shadow": 1
-    },
-    "apps/v3/src/pages/blog/series/[slug].astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/blog/series/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/blog/tags/[tag]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/blog/tags/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/developer-experience.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/feed.json.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/pages/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/offline.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/portfolio/[...slug].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/portfolio/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/privacy.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/projects/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/resume.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/search-index.json.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/speaking.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/technologies/[technology]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/technologies/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/terms.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/pages/work/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/plugins/rehype-lumen-code.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/plugins/remark-admonitions.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/site.config.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/styles/global.css": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/styles/partials/base.css": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/styles/partials/nav.css": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/styles/partials/prose.css": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/styles/partials/utilities.css": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/types/index.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v3/src/types/site.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/content.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/date.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/dom-element.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/generate-toc.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/git.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/links.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/pagination.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/project-brand.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/project-meta.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/seo.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/series.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/social-image.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/tags.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/technologies.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/src/utils/truncate-title.ts": {
-      "pawl/format": 1
-    },
-    "apps/v3/tsconfig.json": {
-      "pawl/format": 1
-    },
-    "apps/v3/turbo.json": {
-      "pawl/format": 1
-    },
-    "apps/v4/astro.config.mjs": {
-      "import/no-extraneous-dependencies": 6,
-      "pawl/format": 1
-    },
-    "apps/v4/src/assets/photos/portraits/README.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/components/atoms/Button.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/atoms/ButtonLink.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/atoms/FormattedDate.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/atoms/HoverableCover.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/atoms/Pill.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/NewsletterSignup.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/OrganizationLogoRail.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/Pagination.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/PortfolioProjectSpotlight.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/ProjectFooterNav.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/SectionHeader.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/SeriesCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/SeriesNavigator.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/ShareButtons.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/TalkCard.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/TechnologyPillGrid.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/molecules/WebmentionsSection.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/organisms/CareerTimeline.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/organisms/PostHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/organisms/PostsGallery.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/organisms/ProjectHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/organisms/ProjectsGallery.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/organisms/ProjectSidebar.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/organisms/SiteFooter.astro": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/components/organisms/SiteHeader.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/pages/about/AboutHero.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/pages/blog/BlogHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/pages/home/HomeHero.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/pages/home/HomeProjectShowcase.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/pages/home/HomeStats.astro": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/components/pages/home/HomeWriting.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/pages/speaking/SpeakingHero.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/pages/speaking/SpeakingTimeline.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/components/shared/BaseHead.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/content.config.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2024/atomic-module-component-structure-for-react/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2024/authentication-and-authorization-in-next-js-applications-with-supabase/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2024/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2024/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2024/continuous-integration-and-deployment-for-next-js-projects/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2024/migrate-eslint-8-or-less-to-eslint-9/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2024/skin-in-the-game-for-software-teams/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2025/a-release-process-that-reduces-drama/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2025/avoid-inverted-conditionals-when-clarity-matters/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2025/avoid-magic-strings-in-typescript-and-javascript/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2025/code-standards-that-scale-with-a-team/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2025/common-code-pitfalls-that-signal-maintenance-risk/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2025/git-best-practices-for-calm-collaboration/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2025/responsive-design-standards-that-scale-across-components/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2025/write-better-review-feedback-with-conventional-comments/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/ai-coding-is-probabilistic-your-delivery-process-should-not-be/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/astro-and-alpine-patterns-for-fast-content-heavy-sites/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/astro-doctor-announcement/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/between-contractions-sync-critical-path/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/building-aaronmgz-as-a-family-platform/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/building-roadscore-offline-road-trip-game/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/building-santi020k-developer-tool-ecosystem/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/coolstead-safety-first-mac-cooling/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/dep-beacon-vscode-extension/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/designing-eslint-packages-teams-actually-adopt/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/deterministic-open-graph-images-without-design-lock-in/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/difftale-explicit-ai-git-workflows/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/eslint-config-basic-version-2/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/expanding-santi020k-theme-to-the-terminal/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/flash-xteink-x4-international-firmware/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/how-i-became-a-digital-nomad/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/how-traveling-changed-what-i-want-from-everyday-life/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/lumen-2-one-system-across-web-and-native/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/lumen-4-from-primitives-to-product-workflows/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/lumen-ui-one-system-three-frameworks/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/muted-commands-make-ai-automation-faster-and-cheaper/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/one-quality-command-across-polyglot-repositories/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/open-sourcing-santi020k-auth-cloudflare/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/playwright-accessibility-checks-that-teams-keep-running/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/postlens-private-on-device-content-studio/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/run-repo-on-mac-with-silo-dxmt/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/shipping-macos-tools-with-a-homebrew-tap/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/the-place-i-keep-thinking-about-and-why/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/what-changed-when-i-started-writing-architecture-notes-every-month/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/what-i-wish-i-had-known-before-working-while-traveling/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/why-developer-experience-work-should-be-measured-like-product-work/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/why-i-built-between-contractions/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/why-i-moved-my-eslint-library-to-eslint-config-basic/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/why-i-moved-to-zed/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/working-from-a-city-everyday-life/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2026/workspace-organizer-window-level-contexts/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2027/a-developer-tool-retrospective-what-should-stay-small/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2027/a-dialog-is-a-keyboard-journey/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2027/a-successful-astro-build-can-still-miss-alt-text/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2027/api-contracts-for-parallel-frontend-delivery/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2027/making-team-handoffs-easier-to-finish/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/post/2027/practice-explaining-decisions-in-a-react-interview/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/aaronmgz/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/astro-doctor/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/auth/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/auth/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v4/src/content/project/between-contractions/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/coolstead/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/datagran/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/dep-beacon/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/difftale/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/difftale/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v4/src/content/project/eslint-config-basic/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/eslint-config-santi020k/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/justbit/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/lumen-ui/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/nebular/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/og/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/optic-power/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/pads/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/postlens/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/quality/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/react-js-colombia/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/roadscore/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/santi020k-theme/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/smith-commerce/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/tedx-medellin/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/workspace-organizer/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/xgames/index.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/project/xgames/logo.svg": {
-      "biome:a11y/noSvgWithoutTitle": 1
-    },
-    "apps/v4/src/content/series/building-a-production-nextjs-app.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/series/eslint-in-practice.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/series/the-santi020k-way.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/talk/css-sass-preprocessors.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/talk/how-to-automate-front-end-processes.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/talk/justbit-company-talks.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/talk/nextjs-server-side-rendering-styles.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/talk/react-hooks.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/talk/react-unit-testing.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/talk/storybook-bulletproof-ui-components.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/talk/surviving-technical-interviews-in-react.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/types/personal.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/content/types/professional.md": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/data/medium-cache.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/data/medium.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/data/og-manifest.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/data/profile.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/data/project.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/data/series.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/data/social-pages.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/data/travel.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/env.d.ts": {
-      "@typescript-eslint/no-namespace": 1
-    },
-    "apps/v4/src/layouts/Base.astro": {
-      "unicorn/no-negated-condition": 10
-    },
-    "apps/v4/src/layouts/Post.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/layouts/Projects.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/404.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/about.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/accessibility.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/blog/[...page].astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/blog/[slug].astro": {
-      "no-shadow": 1
-    },
-    "apps/v4/src/pages/blog/series/[slug].astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/blog/series/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/blog/tags/[tag]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/blog/tags/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/developer-experience.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/feed.json.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/pages/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/offline.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/portfolio/[...slug].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/portfolio/index.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/privacy.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/projects/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/resume.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/search-index.json.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/speaking.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/technologies/[technology]/[...page].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/technologies/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/terms.astro": {
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/travel.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/pages/work/index.astro": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/plugins/rehype-lumen-code.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/plugins/remark-admonitions.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/site.config.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/global.css": {
-      "biome:correctness/noInvalidPositionAtImportRule": 1
-    },
-    "apps/v4/src/styles/partials/about.css": {
-      "biome:style/noDescendingSpecificity": 3,
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/base.css": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/footer.css": {
-      "biome:style/noDescendingSpecificity": 6,
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/home-content.css": {
-      "biome:style/noDescendingSpecificity": 6,
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/home-hero.css": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/nav.css": {
-      "biome:style/noDescendingSpecificity": 1,
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/projects.css": {
-      "biome:style/noDescendingSpecificity": 1,
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/prose.css": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/remaining-pages.css": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/ui.css": {
-      "biome:style/noDescendingSpecificity": 2
-    },
-    "apps/v4/src/styles/partials/utilities.css": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/styles/partials/work.css": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/types/index.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/src/types/site.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/content.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/date.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/dom-element.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/generate-toc.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/git.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/links.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/pagination.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/project-brand.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/project-meta.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/seo.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/series.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/social-image.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/tags.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/technologies.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/truncate-title.ts": {
-      "pawl/format": 1
-    },
-    "apps/v4/src/utils/webmentions-fetch.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/v4/tsconfig.json": {
-      "pawl/format": 1
-    },
-    "apps/v4/turbo.json": {
       "pawl/format": 1
     },
     "apps/v5/src/assets/photos/home/README.md": {
@@ -2515,9 +658,6 @@
     "apps/v5/src/utils/search.ts": {
       "unicorn/prefer-includes": 2
     },
-    "cspell.config.yaml": {
-      "pawl/format": 1
-    },
     "docs/archive/README.md": {
       "pawl/format": 1
     },
@@ -2531,9 +671,6 @@
       "pawl/format": 1
     },
     "docs/deployment.md": {
-      "pawl/format": 1
-    },
-    "docs/development.md": {
       "pawl/format": 1
     },
     "docs/editorial/monthly-linkedin-plan.md": {
@@ -2576,12 +713,6 @@
       "no-await-in-loop": 2,
       "pawl/format": 1
     },
-    "packages/website-history/package.json": {
-      "pawl/sort-package-json": 1
-    },
-    "playwright.config.ts": {
-      "pawl/format": 1
-    },
     "public/sw.js": {
       "no-shadow": 4,
       "no-void": 2,
@@ -2597,9 +728,6 @@
     },
     "scripts/js/__tests__/audit-built-pages.test.ts": {
       "no-await-in-loop": 2,
-      "pawl/format": 1
-    },
-    "scripts/js/__tests__/capture-website-history.test.ts": {
       "pawl/format": 1
     },
     "scripts/js/__tests__/check-scheduled-posts.test.ts": {
@@ -2672,7 +800,6 @@
     },
     "scripts/js/assemble-website-history.mjs": {
       "no-await-in-loop": 2,
-      "pawl/format": 1,
       "prefer-template": 1
     },
     "scripts/js/audit-built-pages.mjs": {
@@ -2687,8 +814,7 @@
     },
     "scripts/js/capture-website-history.mjs": {
       "max-depth": 1,
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "scripts/js/check-ci.mjs": {
       "pawl/format": 1
@@ -2713,13 +839,8 @@
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
-    "scripts/js/generate-cloudflare-redirects.mjs": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
     "scripts/js/generate-cross-site-sitemap.mjs": {
       "no-await-in-loop": 1,
-      "pawl/format": 1,
       "require-await": 1
     },
     "scripts/js/generate-favicons.mjs": {
@@ -2747,9 +868,6 @@
     },
     "scripts/js/generate-resume-pdf.mjs": {
       "no-await-in-loop": 1,
-      "pawl/format": 1
-    },
-    "scripts/js/install-quality-hooks.mjs": {
       "pawl/format": 1
     },
     "scripts/js/lint-markdown.mjs": {
@@ -2790,14 +908,8 @@
     "src/assets/screens/README.md": {
       "pawl/format": 1
     },
-    "src/components/article/ArticleCodeRecovery.astro": {
-      "pawl/format": 1
-    },
     "src/components/article/ArticlePrintAction.astro": {
       "pawl/format": 1
-    },
-    "src/components/article/ArticleSectionReferences.astro": {
-      "pawl/organize-imports": 1
     },
     "src/components/article/reading-chapter-opener.ts": {
       "pawl/format": 1
@@ -2833,9 +945,6 @@
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
-    "src/components/atoms/SculptedTag.astro": {
-      "pawl/organize-imports": 1
-    },
     "src/components/atoms/ThemeToggle.astro": {
       "pawl/format": 1
     },
@@ -2858,9 +967,6 @@
     "src/components/pages/home/home-product-film.ts": {
       "no-void": 2
     },
-    "src/components/project/ProjectContextExhibit.astro": {
-      "pawl/organize-imports": 1
-    },
     "src/components/project/ProjectEvidenceBrief.astro": {
       "pawl/format": 1,
       "pawl/organize-imports": 1
@@ -2879,15 +985,9 @@
       "pawl/organize-imports": 1,
       "require-await": 1
     },
-    "src/components/search/results-view.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
     "src/components/search/site-search.ts": {
       "no-shadow": 1,
-      "no-void": 6,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "no-void": 6
     },
     "src/components/shared/CloudflareAnalytics.astro": {
       "pawl/format": 1
@@ -3133,12 +1233,6 @@
     "src/content/post/2026/how-traveling-changed-what-i-want-from-everyday-life/index.md": {
       "pawl/format": 1
     },
-    "src/content/post/2026/lumen-2-one-system-across-web-and-native/index.es.md": {
-      "pawl/format": 1
-    },
-    "src/content/post/2026/lumen-2-one-system-across-web-and-native/index.md": {
-      "pawl/format": 1
-    },
     "src/content/post/2026/lumen-4-from-primitives-to-product-workflows/index.es.md": {
       "pawl/format": 1
     },
@@ -3374,8 +1468,6 @@
       "pawl/format": 1
     },
     "src/data/__tests__/project.test.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
       "prefer-template": 1
     },
     "src/data/__tests__/series.test.ts": {
@@ -3392,10 +1484,6 @@
     },
     "src/data/project-purposes.ts": {
       "pawl/format": 1
-    },
-    "src/data/project.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
     },
     "src/data/resume.ts": {
       "pawl/format": 1
@@ -3423,16 +1511,10 @@
       "pawl/organize-imports": 1,
       "vitest/no-duplicate-hooks": 2
     },
-    "src/i18n/__tests__/page-source-coverage.test.ts": {
-      "pawl/format": 1
-    },
     "src/i18n/__tests__/pages.test.ts": {
       "pawl/format": 1
     },
     "src/i18n/__tests__/route-twins.test.ts": {
-      "pawl/format": 1
-    },
-    "src/i18n/__tests__/topic-copy.test.ts": {
       "pawl/format": 1
     },
     "src/i18n/__tests__/work-with-me.test.ts": {
@@ -3440,9 +1522,6 @@
       "pawl/organize-imports": 1
     },
     "src/i18n/article-copy.ts": {
-      "pawl/format": 1
-    },
-    "src/i18n/catalogs/topic-notes.ts": {
       "pawl/format": 1
     },
     "src/i18n/collection-copy.ts": {
@@ -3465,13 +1544,6 @@
       "pawl/format": 1
     },
     "src/i18n/work-with-me.ts": {
-      "pawl/organize-imports": 1
-    },
-    "src/loaders/__tests__/loaders.test.ts": {
-      "pawl/format": 1
-    },
-    "src/loaders/resume.ts": {
-      "pawl/format": 1,
       "pawl/organize-imports": 1
     },
     "src/loaders/speaking.ts": {
@@ -3502,16 +1574,10 @@
       "pawl/format": 1
     },
     "src/pages/portfolio/[...slug].astro": {
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "no-shadow": 1
     },
     "src/pages/robots.txt.ts": {
       "pawl/format": 1
-    },
-    "src/pages/search-index.json.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
     },
     "src/pages/technologies/[technology]/[...page].astro": {
       "no-shadow": 1
@@ -3552,9 +1618,6 @@
     "src/plugins/__tests__/print-references.test.ts": {
       "pawl/format": 1
     },
-    "src/plugins/__tests__/project-ledger.test.ts": {
-      "pawl/format": 1
-    },
     "src/plugins/__tests__/readable-tables.test.ts": {
       "pawl/format": 1
     },
@@ -3593,9 +1656,6 @@
       "pawl/format": 1
     },
     "src/plugins/rehype-print-references.ts": {
-      "pawl/format": 1
-    },
-    "src/plugins/rehype-project-ledger.ts": {
       "pawl/format": 1
     },
     "src/plugins/rehype-readable-tables.ts": {
@@ -3658,14 +1718,10 @@
       "biome:suspicious/noDuplicateProperties": 9
     },
     "src/styles/pages/speaking.css": {
-      "biome:style/noDescendingSpecificity": 10
+      "biome:style/noDescendingSpecificity": 9
     },
     "src/styles/pages/technology-rows.css": {
       "biome:style/noDescendingSpecificity": 1
-    },
-    "src/styles/pages/work.css": {
-      "biome:style/noDescendingSpecificity": 4,
-      "biome:suspicious/noDuplicateProperties": 2
     },
     "src/styles/partials/base.css": {
       "biome:complexity/noImportantStyles": 1
@@ -3686,7 +1742,7 @@
       "biome:style/noDescendingSpecificity": 1
     },
     "src/styles/prose.css": {
-      "biome:style/noDescendingSpecificity": 9
+      "biome:style/noDescendingSpecificity": 8
     },
     "src/types/index.ts": {
       "pawl/format": 1,
@@ -3709,9 +1765,6 @@
       "pawl/format": 1
     },
     "src/utils/__tests__/content-date.test.ts": {
-      "pawl/format": 1
-    },
-    "src/utils/__tests__/content-dates.test.ts": {
       "pawl/format": 1
     },
     "src/utils/__tests__/content.test.ts": {
@@ -3803,9 +1856,6 @@
     "src/utils/__tests__/social-image.test.ts": {
       "pawl/format": 1
     },
-    "src/utils/__tests__/tags.test.ts": {
-      "pawl/format": 1
-    },
     "src/utils/__tests__/technologies.test.ts": {
       "pawl/format": 1
     },
@@ -3837,9 +1887,6 @@
     "src/utils/content-translations.ts": {
       "no-shadow": 1,
       "require-await": 1
-    },
-    "src/utils/content.ts": {
-      "pawl/format": 1
     },
     "src/utils/date.ts": {
       "pawl/format": 1
@@ -3879,9 +1926,6 @@
     "src/utils/project-destinations.ts": {
       "unicorn/no-useless-undefined": 1
     },
-    "src/utils/project-meta.ts": {
-      "pawl/format": 1
-    },
     "src/utils/project-reading-brief.ts": {
       "pawl/format": 1
     },
@@ -3902,9 +1946,6 @@
       "pawl/format": 1
     },
     "src/utils/social-image.ts": {
-      "pawl/format": 1
-    },
-    "src/utils/tags.ts": {
       "pawl/format": 1
     },
     "src/utils/technologies.ts": {
@@ -3932,8 +1973,7 @@
       "pawl/format": 1
     },
     "tests/about/about-personal-design.spec.ts": {
-      "no-await-in-loop": 6,
-      "pawl/format": 1
+      "no-await-in-loop": 6
     },
     "tests/about/about-profile-highlights.spec.ts": {
       "no-await-in-loop": 5,
@@ -3997,8 +2037,7 @@
       "unicorn/prefer-number-properties": 1
     },
     "tests/archive/website-history.spec.ts": {
-      "no-await-in-loop": 3,
-      "no-shadow": 2
+      "no-await-in-loop": 3
     },
     "tests/article/article-chapter-companion.spec.ts": {
       "pawl/format": 1
@@ -4009,12 +2048,10 @@
     },
     "tests/article/article-closing.spec.ts": {
       "no-await-in-loop": 2,
-      "no-shadow": 2,
-      "pawl/format": 1
+      "no-shadow": 2
     },
     "tests/article/article-code-scroll-cue.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 1,
-      "pawl/format": 1
+      "biome:performance/useDomNodeTextContent": 1
     },
     "tests/article/article-copy-recovery.spec.ts": {
       "biome:performance/useDomNodeTextContent": 2,
@@ -4032,19 +2069,12 @@
       "no-await-in-loop": 2,
       "pawl/format": 1
     },
-    "tests/article/article-fresh-recommendations.spec.ts": {
-      "pawl/format": 1
-    },
     "tests/article/article-headings.spec.ts": {
       "no-await-in-loop": 2,
       "pawl/format": 1
     },
-    "tests/article/article-hero-actions.spec.ts": {
-      "pawl/format": 1
-    },
     "tests/article/article-imported-code.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/article/article-language-imprint.spec.ts": {
       "no-await-in-loop": 1,
@@ -4070,32 +2100,19 @@
       "no-await-in-loop": 3,
       "pawl/format": 1
     },
-    "tests/article/article-print-shortcut.spec.ts": {
-      "pawl/format": 1
-    },
     "tests/article/article-print.spec.ts": {
       "no-await-in-loop": 2,
       "pawl/format": 1
-    },
-    "tests/article/article-progress.spec.ts": {
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 1
     },
     "tests/article/article-publication-imprint.spec.ts": {
       "no-await-in-loop": 5,
       "pawl/format": 1
     },
     "tests/article/article-publication-sharing.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
-    },
-    "tests/article/article-reading-boundary.spec.ts": {
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 1
+      "no-await-in-loop": 2
     },
     "tests/article/article-reading-imprint.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/article/article-reading.spec.ts": {
       "no-shadow": 1,
@@ -4103,21 +2120,18 @@
     },
     "tests/article/article-reference-ledger.spec.ts": {
       "no-await-in-loop": 2,
-      "no-shadow": 2,
-      "pawl/format": 1
+      "no-shadow": 2
     },
     "tests/article/article-section-arrival.spec.ts": {
       "no-await-in-loop": 1,
-      "no-shadow": 1,
-      "pawl/format": 1
+      "no-shadow": 1
     },
     "tests/article/article-section-reference.spec.ts": {
       "no-await-in-loop": 2,
       "pawl/format": 1
     },
     "tests/article/article-series-controls.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/article/article-skip-link.spec.ts": {
       "pawl/format": 1
@@ -4129,22 +2143,17 @@
       "unicorn/prefer-number-properties": 1
     },
     "tests/article/article-table-scroll-cue.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 1,
-      "pawl/format": 1
+      "biome:performance/useDomNodeTextContent": 1
     },
     "tests/article/code-copy.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
-      "pawl/format": 1
-    },
-    "tests/article/comments-lifecycle.spec.ts": {
       "pawl/format": 1
     },
     "tests/article/contextual-return.spec.ts": {
       "no-await-in-loop": 3
     },
     "tests/article/inline-browse-links.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/article/package-manager-copy-recovery.spec.ts": {
       "biome:performance/useDomNodeTextContent": 3,
@@ -4153,8 +2162,7 @@
     },
     "tests/article/package-manager-scroll-cue.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/article/package-manager-scroll.spec.ts": {
       "no-await-in-loop": 5,
@@ -4163,10 +2171,6 @@
     "tests/article/post-navigation.spec.ts": {
       "pawl/format": 1
     },
-    "tests/article/reading-affordances.spec.ts": {
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 2
-    },
     "tests/article/reading-control-accessibility.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
       "no-await-in-loop": 3,
@@ -4174,21 +2178,17 @@
       "unicorn/prefer-number-properties": 1
     },
     "tests/article/reading-controls-reflow.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/article/reading-rail-focus.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/article/reading-without-javascript.spec.ts": {
       "no-await-in-loop": 4,
       "pawl/format": 1
     },
     "tests/article/related-writing-header.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 1
+      "no-await-in-loop": 4
     },
     "tests/article/responsive-reading.spec.ts": {
       "no-await-in-loop": 12,
@@ -4197,99 +2197,69 @@
     "tests/article/share-and-newsletter.spec.ts": {
       "pawl/format": 1
     },
-    "tests/article/share-announcements.spec.ts": {
-      "pawl/format": 1
-    },
-    "tests/article/share-lifecycle.spec.ts": {
-      "pawl/format": 1
-    },
     "tests/article/shared-reading-navigation.spec.ts": {
       "pawl/format": 1
     },
     "tests/blog/blog-archive-caption.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/blog/blog-archive-close.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/blog/blog-archive-spread.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/blog/blog-focused-gallery.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/blog/blog-opening.spec.ts": {
       "no-await-in-loop": 3
     },
     "tests/blog/blog-related-topics.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/blog/blog-series-reading-caption.spec.ts": {
-      "no-await-in-loop": 1,
-      "no-shadow": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/blog/blog-series.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/blog/blog-topic-guide.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/blog/blog.spec.ts": {
       "biome:performance/useDomNodeTextContent": 3,
-      "no-await-in-loop": 13,
-      "pawl/format": 1
-    },
-    "tests/blog/content-dates.spec.ts": {
-      "pawl/format": 1
-    },
-    "tests/blog/feed.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 13
     },
     "tests/blog/newsletter-email-recovery.spec.ts": {
       "no-await-in-loop": 3,
-      "no-shadow": 1,
-      "pawl/format": 1
+      "no-shadow": 1
     },
     "tests/blog/newsletter-feed.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/blog/newsletter-handoff.spec.ts": {
       "no-await-in-loop": 3,
       "pawl/format": 1
     },
     "tests/blog/series-chapter-brief.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 2,
+      "biome:performance/useDomNodeTextContent": 1,
       "no-await-in-loop": 1,
-      "no-shadow": 2,
-      "pawl/format": 1
+      "no-shadow": 2
     },
     "tests/blog/series-close.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/blog/series-composition.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/blog/series-focus-links.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/blog/series-index-reading-bridge.spec.ts": {
       "no-await-in-loop": 3,
-      "no-shadow": 1,
-      "pawl/format": 1
+      "no-shadow": 1
     },
     "tests/blog/series-reader-preface.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
@@ -4297,25 +2267,17 @@
       "pawl/format": 1
     },
     "tests/blog/series-reading-bridge.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/blog/series-reading-doorway.spec.ts": {
       "biome:performance/useDomNodeTextContent": 2,
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/blog/series-reading.spec.ts": {
-      "no-await-in-loop": 11,
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 9
+      "no-await-in-loop": 11
     },
     "tests/blog/start-here.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1
-    },
-    "tests/blog/tag-filter-lifecycle.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tests/blog/topic-archive-opening.spec.ts": {
       "biome:performance/useDomNodeTextContent": 2,
@@ -4360,37 +2322,22 @@
       "no-console": 1
     },
     "tests/i18n/i18n-collections.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
-    },
-    "tests/i18n/i18n-contact.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/i18n/i18n-search-recovery.spec.ts": {
       "pawl/format": 1
     },
     "tests/i18n/i18n.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/i18n/spanish-content.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/i18n/spanish-visual.spec.ts": {
       "no-console": 1
     },
-    "tests/pages/career-cards.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 3,
-      "no-await-in-loop": 6
-    },
     "tests/pages/not-found.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 1
-    },
-    "tests/pages/policy-contact.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/pages/policy-sections.spec.ts": {
       "pawl/format": 1
@@ -4407,119 +2354,87 @@
       "pawl/format": 1
     },
     "tests/pages/resume-skills.spec.ts": {
-      "no-await-in-loop": 6,
-      "pawl/format": 1
+      "no-await-in-loop": 6
     },
     "tests/pages/speaking.spec.ts": {
-      "no-await-in-loop": 11,
-      "pawl/format": 1
-    },
-    "tests/pages/terms.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 10
     },
     "tests/pages/travel-countries.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/pages/travel.spec.ts": {
       "no-await-in-loop": 7
     },
     "tests/pages/work-career-highlights.spec.ts": {
-      "no-await-in-loop": 6,
-      "pawl/format": 1
+      "no-await-in-loop": 6
     },
     "tests/pages/work-gallery.spec.ts": {
       "no-await-in-loop": 2
     },
     "tests/pages/work-toolkit.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tests/pages/work-with-me.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/project/index-filters.spec.ts": {
       "no-await-in-loop": 2
     },
     "tests/project/portfolio-cards.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/project/portfolio-evidence.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/project/portfolio-opening.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/project/portfolio.spec.ts": {
       "no-await-in-loop": 7
     },
     "tests/project/product-previews.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1
-    },
-    "tests/project/project-chapter-groups.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tests/project/project-client-masthead.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/project/project-comparison.spec.ts": {
       "no-await-in-loop": 4,
-      "no-shadow": 1,
-      "pawl/format": 1
+      "no-shadow": 1
     },
     "tests/project/project-consumer-trail.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/project/project-context-lead.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tests/project/project-detail-lists.spec.ts": {
       "no-await-in-loop": 2,
       "pawl/format": 1
     },
     "tests/project/project-editorial.spec.ts": {
-      "no-await-in-loop": 6,
-      "pawl/format": 1
+      "no-await-in-loop": 6
     },
     "tests/project/project-evidence-brief.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/project/project-focus.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/project/project-fragment-spacing.spec.ts": {
       "no-await-in-loop": 1,
       "pawl/format": 1
     },
     "tests/project/project-gallery-sizing.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/project/project-hero-destinations.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/project/project-hero-facts.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
-    },
-    "tests/project/project-logo-centering.spec.ts": {
-      "pawl/format": 1
-    },
-    "tests/project/project-navigation.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/project/project-outcome-trail.spec.ts": {
       "no-await-in-loop": 2,
@@ -4529,8 +2444,7 @@
       "no-await-in-loop": 6
     },
     "tests/project/project-preview-viewer.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/project/project-purposes.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
@@ -4541,29 +2455,21 @@
       "pawl/format": 1
     },
     "tests/project/project-reading-close.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/project/project-related-work.spec.ts": {
       "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/project/project-release-status.spec.ts": {
       "no-await-in-loop": 3,
       "pawl/format": 1
     },
     "tests/project/project-return-destinations.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/project/project-section-cadence.spec.ts": {
-      "no-await-in-loop": 8,
-      "pawl/format": 1
-    },
-    "tests/project/project-stack.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 8
     },
     "tests/project/project-story-pair.spec.ts": {
       "biome:performance/useDomNodeTextContent": 2,
@@ -4571,22 +2477,16 @@
       "pawl/format": 1
     },
     "tests/project/project-synthesis.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/project/project-technical-highlights.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/project/projects.spec.ts": {
-      "no-await-in-loop": 5
-    },
-    "tests/project/related-work-header.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/project/shipped-systems.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/search/mobile-nav-search-focus.spec.ts": {
       "pawl/format": 1
@@ -4625,21 +2525,17 @@
       "pawl/format": 1
     },
     "tests/site/arrow-exchange.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 6
+      "no-await-in-loop": 4
     },
     "tests/site/card-focus.spec.ts": {
       "no-await-in-loop": 4
     },
     "tests/site/design-system-interactions.spec.ts": {
       "no-await-in-loop": 1,
-      "no-shadow": 2,
-      "pawl/format": 1
+      "no-shadow": 2
     },
     "tests/site/enlarged-text-regressions.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/site/external-links.spec.ts": {
       "no-await-in-loop": 2,
@@ -4665,27 +2561,17 @@
     "tests/site/lumen-interactions.spec.ts": {
       "no-await-in-loop": 2
     },
-    "tests/site/lumen-motion.spec.ts": {
-      "pawl/format": 1
-    },
     "tests/site/lumen-outcome-chapter.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/site/lumen-v2.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 1,
-      "pawl/format": 1
+      "biome:performance/useDomNodeTextContent": 1
     },
     "tests/site/mobile-interactions.spec.ts": {
       "no-await-in-loop": 3,
-      "no-shadow": 6,
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 4
+      "no-shadow": 6
     },
     "tests/site/mobile-menu-layout.spec.ts": {
-      "pawl/format": 1
-    },
-    "tests/site/navbar-surfaces.spec.ts": {
       "pawl/format": 1
     },
     "tests/site/navbar.spec.ts": {
@@ -4696,54 +2582,33 @@
       "pawl/format": 1
     },
     "tests/site/navigation-recovery.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/site/normal-mobile-affordances.spec.ts": {
       "no-await-in-loop": 1,
       "pawl/format": 1,
       "unicorn/prefer-number-properties": 2
     },
-    "tests/site/offline-lifecycle.spec.ts": {
-      "pawl/format": 1
-    },
     "tests/site/offline-preview-boundary.spec.ts": {
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
-    "tests/site/page-affordances.spec.ts": {
-      "pawl/format": 1
-    },
     "tests/site/page-composition.spec.ts": {
-      "no-await-in-loop": 12,
-      "pawl/format": 1
+      "no-await-in-loop": 12
     },
     "tests/site/page-styles.spec.ts": {
       "no-await-in-loop": 2,
-      "no-shadow": 1,
-      "pawl/format": 1
+      "no-shadow": 1
     },
     "tests/site/remaining-page-affordances.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
-    },
-    "tests/site/remaining-pages-responsive.spec.ts": {
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 3
+      "no-await-in-loop": 2
     },
     "tests/site/responsive-exploration.spec.ts": {
       "no-await-in-loop": 3,
       "no-shadow": 1
     },
-    "tests/site/reveal-entry.spec.ts": {
-      "pawl/format": 1
-    },
     "tests/site/route-coverage.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
-    },
-    "tests/site/script-policy.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/site/scroll-state.spec.ts": {
       "no-await-in-loop": 1,
@@ -4751,9 +2616,7 @@
       "pawl/format": 1
     },
     "tests/site/seo.spec.ts": {
-      "no-await-in-loop": 10,
-      "pawl/format": 1,
-      "unicorn/prefer-array-flat-map": 1
+      "no-await-in-loop": 10
     },
     "tests/site/service-worker-outages.spec.ts": {
       "pawl/format": 1
@@ -4767,19 +2630,16 @@
     },
     "tests/site/site-resources.spec.ts": {
       "no-await-in-loop": 5,
-      "no-shadow": 1,
-      "pawl/format": 1
+      "no-shadow": 1
     },
     "tests/site/sitemap.spec.ts": {
       "pawl/format": 1
     },
     "tests/site/stat-cards.spec.ts": {
-      "no-await-in-loop": 2,
-      "pawl/format": 1
+      "no-await-in-loop": 2
     },
     "tests/site/supporting-page-reflow.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/site/text-link-hover.spec.ts": {
       "no-await-in-loop": 1
@@ -4796,28 +2656,22 @@
       "no-void": 1
     },
     "tests/technology/technology-catalog-first.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/technology/technology-evidence-index.spec.ts": {
-      "no-await-in-loop": 9,
-      "pawl/format": 1
+      "no-await-in-loop": 9
     },
     "tests/technology/technology-evidence-ledger.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/technology/technology-match-ledger.spec.ts": {
       "no-await-in-loop": 2
     },
     "tests/technology/technology-matched-stack.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/technology/technology-stack-connections.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tsconfig.json": {
       "pawl/format": 1
@@ -4870,12 +2724,16 @@
       "assertions": 31,
       "skipped": 0
     },
+    "scripts/js/__tests__/archive-cache-context.test.ts": {
+      "assertions": 9,
+      "skipped": 0
+    },
     "scripts/js/__tests__/audit-built-pages.test.ts": {
       "assertions": 24,
       "skipped": 0
     },
     "scripts/js/__tests__/capture-website-history.test.ts": {
-      "assertions": 12,
+      "assertions": 13,
       "skipped": 0
     },
     "scripts/js/__tests__/check-scheduled-posts.test.ts": {
@@ -4942,6 +2800,10 @@
       "assertions": 36,
       "skipped": 0
     },
+    "scripts/js/__tests__/task-runtime-cache.test.ts": {
+      "assertions": 7,
+      "skipped": 0
+    },
     "scripts/js/__tests__/technology-social-image.test.ts": {
       "assertions": 3,
       "skipped": 0
@@ -4962,8 +2824,16 @@
       "assertions": 5,
       "skipped": 0
     },
+    "src/components/search/__tests__/row-entrances.test.ts": {
+      "assertions": 6,
+      "skipped": 0
+    },
     "src/config/__tests__/content-sitemap.test.ts": {
       "assertions": 12,
+      "skipped": 0
+    },
+    "src/data/__tests__/blog-topics.test.ts": {
+      "assertions": 5,
       "skipped": 0
     },
     "src/data/__tests__/profile.test.ts": {
@@ -4971,7 +2841,7 @@
       "skipped": 0
     },
     "src/data/__tests__/project.test.ts": {
-      "assertions": 34,
+      "assertions": 42,
       "skipped": 0
     },
     "src/data/__tests__/series.test.ts": {
@@ -5011,7 +2881,7 @@
       "skipped": 0
     },
     "src/i18n/__tests__/topic-copy.test.ts": {
-      "assertions": 13,
+      "assertions": 15,
       "skipped": 0
     },
     "src/i18n/__tests__/work-with-me.test.ts": {
@@ -5067,7 +2937,7 @@
       "skipped": 0
     },
     "src/plugins/__tests__/project-ledger.test.ts": {
-      "assertions": 13,
+      "assertions": 14,
       "skipped": 0
     },
     "src/plugins/__tests__/readable-tables.test.ts": {
@@ -5126,12 +2996,16 @@
       "assertions": 5,
       "skipped": 0
     },
+    "src/utils/__tests__/frozen-archive.test.ts": {
+      "assertions": 9,
+      "skipped": 0
+    },
     "src/utils/__tests__/full-text-search.test.ts": {
       "assertions": 28,
       "skipped": 0
     },
     "src/utils/__tests__/generate-og-images.test.ts": {
-      "assertions": 74,
+      "assertions": 77,
       "skipped": 0
     },
     "src/utils/__tests__/git.test.ts": {
@@ -5179,7 +3053,7 @@
       "skipped": 0
     },
     "src/utils/__tests__/project-meta.test.ts": {
-      "assertions": 45,
+      "assertions": 39,
       "skipped": 0
     },
     "src/utils/__tests__/project-reading-brief.test.ts": {
@@ -5303,7 +3177,7 @@
       "skipped": 0
     },
     "tests/about/family-photography.spec.ts": {
-      "assertions": 24,
+      "assertions": 25,
       "skipped": 0
     },
     "tests/accessibility-guide/content.spec.ts": {
@@ -5371,7 +3245,7 @@
       "skipped": 0
     },
     "tests/archive/website-history.spec.ts": {
-      "assertions": 69,
+      "assertions": 71,
       "skipped": 0
     },
     "tests/article/article-chapter-companion.spec.ts": {
@@ -5383,7 +3257,7 @@
       "skipped": 0
     },
     "tests/article/article-closing.spec.ts": {
-      "assertions": 39,
+      "assertions": 41,
       "skipped": 0
     },
     "tests/article/article-code-scroll-cue.spec.ts": {
@@ -5455,7 +3329,7 @@
       "skipped": 0
     },
     "tests/article/article-progress.spec.ts": {
-      "assertions": 31,
+      "assertions": 32,
       "skipped": 0
     },
     "tests/article/article-publication-imprint.spec.ts": {
@@ -5463,7 +3337,7 @@
       "skipped": 0
     },
     "tests/article/article-publication-sharing.spec.ts": {
-      "assertions": 19,
+      "assertions": 20,
       "skipped": 0
     },
     "tests/article/article-reading-boundary.spec.ts": {
@@ -5483,7 +3357,7 @@
       "skipped": 0
     },
     "tests/article/article-section-arrival.spec.ts": {
-      "assertions": 27,
+      "assertions": 28,
       "skipped": 0
     },
     "tests/article/article-section-reference.spec.ts": {
@@ -5491,7 +3365,7 @@
       "skipped": 0
     },
     "tests/article/article-series-controls.spec.ts": {
-      "assertions": 21,
+      "assertions": 22,
       "skipped": 0
     },
     "tests/article/article-skip-link.spec.ts": {
@@ -5515,7 +3389,7 @@
       "skipped": 0
     },
     "tests/article/contextual-return.spec.ts": {
-      "assertions": 33,
+      "assertions": 41,
       "skipped": 0
     },
     "tests/article/inline-browse-links.spec.ts": {
@@ -5587,7 +3461,7 @@
       "skipped": 0
     },
     "tests/blog/blog-archive-close.spec.ts": {
-      "assertions": 22,
+      "assertions": 23,
       "skipped": 0
     },
     "tests/blog/blog-archive-spread.spec.ts": {
@@ -5595,7 +3469,7 @@
       "skipped": 0
     },
     "tests/blog/blog-focused-gallery.spec.ts": {
-      "assertions": 35,
+      "assertions": 38,
       "skipped": 0
     },
     "tests/blog/blog-opening.spec.ts": {
@@ -5603,7 +3477,7 @@
       "skipped": 0
     },
     "tests/blog/blog-related-topics.spec.ts": {
-      "assertions": 30,
+      "assertions": 32,
       "skipped": 0
     },
     "tests/blog/blog-series-reading-caption.spec.ts": {
@@ -5615,11 +3489,11 @@
       "skipped": 0
     },
     "tests/blog/blog-topic-guide.spec.ts": {
-      "assertions": 29,
+      "assertions": 30,
       "skipped": 0
     },
     "tests/blog/blog.spec.ts": {
-      "assertions": 99,
+      "assertions": 103,
       "skipped": 0
     },
     "tests/blog/content-calendar.spec.ts": {
@@ -5627,11 +3501,11 @@
       "skipped": 0
     },
     "tests/blog/content-dates.spec.ts": {
-      "assertions": 9,
+      "assertions": 10,
       "skipped": 0
     },
     "tests/blog/feed.spec.ts": {
-      "assertions": 45,
+      "assertions": 46,
       "skipped": 0
     },
     "tests/blog/newsletter-email-recovery.spec.ts": {
@@ -5655,7 +3529,7 @@
       "skipped": 0
     },
     "tests/blog/series-composition.spec.ts": {
-      "assertions": 17,
+      "assertions": 18,
       "skipped": 0
     },
     "tests/blog/series-focus-links.spec.ts": {
@@ -5663,7 +3537,7 @@
       "skipped": 0
     },
     "tests/blog/series-index-reading-bridge.spec.ts": {
-      "assertions": 20,
+      "assertions": 21,
       "skipped": 0
     },
     "tests/blog/series-reader-preface.spec.ts": {
@@ -5675,15 +3549,15 @@
       "skipped": 0
     },
     "tests/blog/series-reading-doorway.spec.ts": {
-      "assertions": 24,
+      "assertions": 26,
       "skipped": 0
     },
     "tests/blog/series-reading.spec.ts": {
-      "assertions": 70,
+      "assertions": 71,
       "skipped": 0
     },
     "tests/blog/start-here.spec.ts": {
-      "assertions": 23,
+      "assertions": 25,
       "skipped": 0
     },
     "tests/blog/tag-filter-lifecycle.spec.ts": {
@@ -5691,7 +3565,7 @@
       "skipped": 0
     },
     "tests/blog/topic-archive-opening.spec.ts": {
-      "assertions": 35,
+      "assertions": 37,
       "skipped": 0
     },
     "tests/home/hero-first-paint.spec.ts": {
@@ -5699,7 +3573,7 @@
       "skipped": 0
     },
     "tests/home/home-monochrome.spec.ts": {
-      "assertions": 54,
+      "assertions": 56,
       "skipped": 0
     },
     "tests/home/home-product-film.spec.ts": {
@@ -5719,11 +3593,11 @@
       "skipped": 0
     },
     "tests/i18n/i18n-collections.spec.ts": {
-      "assertions": 22,
+      "assertions": 23,
       "skipped": 0
     },
     "tests/i18n/i18n-contact.spec.ts": {
-      "assertions": 23,
+      "assertions": 24,
       "skipped": 0
     },
     "tests/i18n/i18n-search-recovery.spec.ts": {
@@ -5742,12 +3616,8 @@
       "assertions": 1,
       "skipped": 0
     },
-    "tests/pages/career-cards.spec.ts": {
-      "assertions": 56,
-      "skipped": 0
-    },
     "tests/pages/not-found.spec.ts": {
-      "assertions": 22,
+      "assertions": 24,
       "skipped": 0
     },
     "tests/pages/policy-contact.spec.ts": {
@@ -5779,11 +3649,11 @@
       "skipped": 0
     },
     "tests/pages/resume-skills.spec.ts": {
-      "assertions": 15,
+      "assertions": 17,
       "skipped": 0
     },
     "tests/pages/speaking.spec.ts": {
-      "assertions": 134,
+      "assertions": 140,
       "skipped": 0
     },
     "tests/pages/terms.spec.ts": {
@@ -5791,23 +3661,27 @@
       "skipped": 0
     },
     "tests/pages/travel-countries.spec.ts": {
-      "assertions": 35,
+      "assertions": 37,
       "skipped": 0
     },
     "tests/pages/travel.spec.ts": {
-      "assertions": 212,
+      "assertions": 217,
       "skipped": 0
     },
     "tests/pages/work-career-highlights.spec.ts": {
-      "assertions": 17,
+      "assertions": 18,
       "skipped": 0
     },
     "tests/pages/work-gallery.spec.ts": {
       "assertions": 11,
       "skipped": 0
     },
+    "tests/pages/work-timeline.spec.ts": {
+      "assertions": 32,
+      "skipped": 0
+    },
     "tests/pages/work-toolkit.spec.ts": {
-      "assertions": 22,
+      "assertions": 23,
       "skipped": 0
     },
     "tests/pages/work-with-me.spec.ts": {
@@ -5815,7 +3689,7 @@
       "skipped": 0
     },
     "tests/project/index-filters.spec.ts": {
-      "assertions": 66,
+      "assertions": 67,
       "skipped": 0
     },
     "tests/project/portfolio-cards.spec.ts": {
@@ -5827,11 +3701,11 @@
       "skipped": 0
     },
     "tests/project/portfolio-opening.spec.ts": {
-      "assertions": 29,
+      "assertions": 30,
       "skipped": 0
     },
     "tests/project/portfolio.spec.ts": {
-      "assertions": 71,
+      "assertions": 72,
       "skipped": 0
     },
     "tests/project/product-previews.spec.ts": {
@@ -5847,7 +3721,7 @@
       "skipped": 0
     },
     "tests/project/project-comparison.spec.ts": {
-      "assertions": 27,
+      "assertions": 28,
       "skipped": 0
     },
     "tests/project/project-consumer-trail.spec.ts": {
@@ -5879,15 +3753,15 @@
       "skipped": 0
     },
     "tests/project/project-gallery-sizing.spec.ts": {
-      "assertions": 12,
+      "assertions": 13,
       "skipped": 0
     },
     "tests/project/project-hero-destinations.spec.ts": {
-      "assertions": 29,
+      "assertions": 30,
       "skipped": 0
     },
     "tests/project/project-hero-facts.spec.ts": {
-      "assertions": 11,
+      "assertions": 12,
       "skipped": 0
     },
     "tests/project/project-logo-centering.spec.ts": {
@@ -5923,7 +3797,7 @@
       "skipped": 0
     },
     "tests/project/project-related-work.spec.ts": {
-      "assertions": 20,
+      "assertions": 21,
       "skipped": 0
     },
     "tests/project/project-release-status.spec.ts": {
@@ -5943,7 +3817,7 @@
       "skipped": 0
     },
     "tests/project/project-stack.spec.ts": {
-      "assertions": 36,
+      "assertions": 40,
       "skipped": 0
     },
     "tests/project/project-story-pair.spec.ts": {
@@ -5959,7 +3833,7 @@
       "skipped": 0
     },
     "tests/project/projects.spec.ts": {
-      "assertions": 49,
+      "assertions": 52,
       "skipped": 0
     },
     "tests/project/related-work-header.spec.ts": {
@@ -5998,6 +3872,10 @@
       "assertions": 70,
       "skipped": 0
     },
+    "tests/search/search-motion.spec.ts": {
+      "assertions": 12,
+      "skipped": 0
+    },
     "tests/search/search-navigation.spec.ts": {
       "assertions": 69,
       "skipped": 0
@@ -6011,7 +3889,7 @@
       "skipped": 0
     },
     "tests/site/arrow-exchange.spec.ts": {
-      "assertions": 46,
+      "assertions": 52,
       "skipped": 0
     },
     "tests/site/card-focus.spec.ts": {
@@ -6039,7 +3917,7 @@
       "skipped": 0
     },
     "tests/site/footer.spec.ts": {
-      "assertions": 62,
+      "assertions": 65,
       "skipped": 0
     },
     "tests/site/llms.spec.ts": {
@@ -6051,7 +3929,7 @@
       "skipped": 0
     },
     "tests/site/lumen-interactions.spec.ts": {
-      "assertions": 34,
+      "assertions": 35,
       "skipped": 0
     },
     "tests/site/lumen-motion.spec.ts": {
@@ -6071,7 +3949,7 @@
       "skipped": 0
     },
     "tests/site/mobile-interactions.spec.ts": {
-      "assertions": 51,
+      "assertions": 52,
       "skipped": 0
     },
     "tests/site/mobile-menu-layout.spec.ts": {
@@ -6083,7 +3961,7 @@
       "skipped": 0
     },
     "tests/site/navbar.spec.ts": {
-      "assertions": 105,
+      "assertions": 108,
       "skipped": 0
     },
     "tests/site/navigation-progress.spec.ts": {
@@ -6107,11 +3985,15 @@
       "skipped": 0
     },
     "tests/site/page-affordances.spec.ts": {
-      "assertions": 22,
+      "assertions": 24,
       "skipped": 0
     },
     "tests/site/page-composition.spec.ts": {
-      "assertions": 32,
+      "assertions": 37,
+      "skipped": 0
+    },
+    "tests/site/page-load-performance.spec.ts": {
+      "assertions": 9,
       "skipped": 0
     },
     "tests/site/page-styles.spec.ts": {
@@ -6163,7 +4045,7 @@
       "skipped": 0
     },
     "tests/site/site-resources.spec.ts": {
-      "assertions": 50,
+      "assertions": 53,
       "skipped": 0
     },
     "tests/site/sitemap.spec.ts": {
@@ -6179,7 +4061,7 @@
       "skipped": 0
     },
     "tests/site/text-link-hover.spec.ts": {
-      "assertions": 27,
+      "assertions": 28,
       "skipped": 0
     },
     "tests/site/theme-initialization.spec.ts": {
@@ -6195,11 +4077,11 @@
       "skipped": 0
     },
     "tests/technology/technologies.spec.ts": {
-      "assertions": 42,
+      "assertions": 43,
       "skipped": 0
     },
     "tests/technology/technology-catalog-first.spec.ts": {
-      "assertions": 25,
+      "assertions": 27,
       "skipped": 0
     },
     "tests/technology/technology-evidence-index.spec.ts": {
@@ -6211,7 +4093,7 @@
       "skipped": 0
     },
     "tests/technology/technology-match-ledger.spec.ts": {
-      "assertions": 33,
+      "assertions": 34,
       "skipped": 0
     },
     "tests/technology/technology-matched-stack.spec.ts": {
@@ -6219,7 +4101,7 @@
       "skipped": 0
     },
     "tests/technology/technology-stack-connections.spec.ts": {
-      "assertions": 14,
+      "assertions": 12,
       "skipped": 0
     },
     "workers/csp-report/src/index.test.ts": {
