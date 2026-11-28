@@ -7,6 +7,8 @@
  * poster stays still. Pressing anywhere on the frame opens the film with sound and captions
  * (HomeProductFilm). Styles: styles/pages/home.css (frame) and HomeProductFilm (control).
  */
+import { Image } from 'astro:assets'
+
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 
@@ -23,7 +25,7 @@ const year = new Date().getFullYear()
   </div>
   <HomeProductFilm variant="reel">
     <div class="mono-frame" data-mono-mask data-mono-reel-frame>
-      <img alt="" decoding="async" height="720" loading="lazy" src="/media/products/poster.webp" width="1280" />
+      <Image alt="" decoding="async" height={720} loading="lazy" src="/media/products/poster.webp" width={1280} />
       <video
         aria-hidden="true"
         data-film-loop
