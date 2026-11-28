@@ -6,52 +6,59 @@ const setReadingPreferences = async (page: Page, width: number, textSize: number
   await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
   await page.addInitScript(size => {
     document.addEventListener('DOMContentLoaded', () => {
-      document.documentElement.style.fontSize = `${Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * size / 100}px`
+      document.documentElement.style.fontSize = `${(Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * size) / 100}px`
     })
   }, textSize)
 }
 
 const expectCopyFits = async (root: Locator) => {
-  const clipped = await root.evaluateAll(elements => elements.flatMap(element => {
-    const failures: string[] = []
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    let node = walker.nextNode()
+  const clipped = await root.evaluateAll(elements =>
+    elements.flatMap(element => {
+      const failures: string[] = []
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      let node = walker.nextNode()
 
-    while (node) {
-      const parent = node.parentElement
-      const text = node.textContent?.trim()
+      while (node) {
+        const parent = node.parentElement
+        const text = node.textContent?.trim()
 
-      const visuallyHidden = parent && getComputedStyle(parent).clipPath === 'inset(50%)'
+        const visuallyHidden = parent && getComputedStyle(parent).clipPath === 'inset(50%)'
 
-      if (text && parent?.checkVisibility() && !visuallyHidden && !parent.closest('script, style, .sr-only, .ui-sr-only, [hidden]')) {
-        const range = document.createRange()
+        if (
+          text &&
+          parent?.checkVisibility() &&
+          !visuallyHidden &&
+          !parent.closest('script, style, .sr-only, .ui-sr-only, [hidden]')
+        ) {
+          const range = document.createRange()
 
-        range.selectNodeContents(node)
-        const bounds = [{ left: 0, right: innerWidth }]
-        let ancestor: Element | null = parent
+          range.selectNodeContents(node)
+          const bounds = [{ left: 0, right: innerWidth }]
+          let ancestor: Element | null = parent
 
-        while (ancestor) {
-          const style = getComputedStyle(ancestor)
+          while (ancestor) {
+            const style = getComputedStyle(ancestor)
 
-          if (['hidden', 'clip'].includes(style.overflowX)) {
-            const rect = ancestor.getBoundingClientRect()
+            if (['hidden', 'clip'].includes(style.overflowX)) {
+              const rect = ancestor.getBoundingClientRect()
 
-            bounds.push({ left: rect.left, right: rect.right })
+              bounds.push({ left: rect.left, right: rect.right })
+            }
+            ancestor = ancestor.parentElement
           }
-          ancestor = ancestor.parentElement
-        }
-        const outsideBounds = [...range.getClientRects()].some(rect => rect.width > 0 && bounds.some(
-          bound => rect.left < bound.left - 1 || rect.right > bound.right + 1
-        ))
+          const outsideBounds = [...range.getClientRects()].some(
+            rect => rect.width > 0 && bounds.some(bound => rect.left < bound.left - 1 || rect.right > bound.right + 1)
+          )
 
-        if (outsideBounds) {
-          failures.push(text)
+          if (outsideBounds) {
+            failures.push(text)
+          }
         }
+        node = walker.nextNode()
       }
-      node = walker.nextNode()
-    }
-    return failures
-  }))
+      return failures
+    })
+  )
 
   expect(clipped).toEqual([])
 }
@@ -66,8 +73,13 @@ for (const width of [390, 1440]) {
         const technology = page.locator('main a[href*="/technologies/"]')
 
         await expectCopyFits(technology)
-        await expect(page.getByRole('link', { name: 'View all projects with the technology: Semantic HTML & CSS', exact: true })).toHaveCount(1)
-        const badgeColors = await technology.first().locator('div').evaluate(element => getComputedStyle(element).backgroundColor)
+        await expect(
+          page.getByRole('link', { name: 'View all projects with the technology: Semantic HTML & CSS', exact: true })
+        ).toHaveCount(1)
+        const badgeColors = await technology
+          .first()
+          .locator('div')
+          .evaluate(element => getComputedStyle(element).backgroundColor)
 
         expect(badgeColors).not.toBe('rgba(0, 0, 0, 0)')
         const badgeScan = await new AxeBuilder({ page }).include('main a[href*="/technologies/"]').analyze()
@@ -77,7 +89,9 @@ for (const width of [390, 1440]) {
 
         await page.goto('/v3/portfolio/lumen-ui/')
         await page.evaluate(() => document.fonts.ready)
-        await expectCopyFits(page.locator('#technologies, .prose-project, [aria-labelledby="sidebar-glance"], [data-slot="eyebrow"]'))
+        await expectCopyFits(
+          page.locator('#technologies, .prose-project, [aria-labelledby="sidebar-glance"], [data-slot="eyebrow"]')
+        )
         await expectCopyFits(page.getByRole('link', { name: 'Browse all projects', exact: true }))
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       })
@@ -87,11 +101,17 @@ for (const width of [390, 1440]) {
           await setReadingPreferences(page, width, textSize, theme)
           await page.goto(`/${era}/portfolio/optic-power/`)
           await page.evaluate(() => document.fonts.ready)
-          const clipped = await page.locator('[data-header-shell] :is(a[href], button)').evaluateAll(elements => elements.filter(element => element.checkVisibility()).flatMap(element => {
-            const rect = element.getBoundingClientRect()
+          const clipped = await page.locator('[data-header-shell] :is(a[href], button)').evaluateAll(elements =>
+            elements
+              .filter(element => element.checkVisibility())
+              .flatMap(element => {
+                const rect = element.getBoundingClientRect()
 
-            return rect.left < -1 || rect.right > innerWidth + 1 ? [element.getAttribute('aria-label') ?? element.textContent.trim()] : []
-          }))
+                return rect.left < -1 || rect.right > innerWidth + 1
+                  ? [element.getAttribute('aria-label') ?? element.textContent.trim()]
+                  : []
+              })
+          )
 
           expect(clipped).toEqual([])
           await expectCopyFits(page.locator('[data-header-shell]'))
@@ -129,20 +149,24 @@ for (const era of ['v2', 'v3']) {
   })
 }
 
+// v6 case studies set the dates in the facts' Timeline row and label each fact instead of
+// heading a sidebar.
 for (const project of [
-  { slug: 'eslint-config-santi020k', label: 'Jan 2023 - Mar 2024', dates: ['2023-01', '2024-03'] },
-  { slug: 'lumen-ui', label: 'Jul 2026 - Present', dates: ['2026-07'] }
+  { slug: 'eslint-config-santi020k', label: 'Jan 2023 – Mar 2024', dates: ['2023-01', '2024-03'] },
+  { slug: 'lumen-ui', label: 'Jul 2026 – Present', dates: ['2026-07'] }
 ]) {
-  test(`current ${project.slug} timeline exposes individual dates and sidebar headings`, async ({ page }) => {
+  test(`current ${project.slug} timeline exposes individual dates and labelled facts`, async ({ page }) => {
     await page.goto(`/portfolio/${project.slug}/`)
-    const hero = page.locator('[data-project-meta]').filter({ has: page.getByText('Timeline', { exact: true }) }).locator('dd')
+    const hero = page.locator('[data-case-fact="timeline"] [data-case-fact-value]')
     await expect(hero).toHaveText(project.label)
-    expect(await hero.locator('time').evaluateAll(elements => elements.map(element => element.getAttribute('datetime')))).toEqual(project.dates)
+    expect(
+      await hero.locator('time').evaluateAll(elements => elements.map(element => element.getAttribute('datetime')))
+    ).toEqual(project.dates)
     await expect(page.getByRole('region', { name: 'At a glance', exact: true })).toHaveCount(0)
-    const details = page.getByRole('complementary', { name: 'Project details' })
+    const details = page.getByRole('region', { name: 'Project details', exact: true })
 
-    await expect(details.getByRole('heading', { level: 2, name: 'Focus', exact: true })).toBeVisible()
+    await expect(details.locator('[data-case-fact="focus"]').getByText('Focus', { exact: true })).toBeVisible()
     await expect(details.getByRole('heading', { name: 'Core stack', exact: true })).toHaveCount(0)
-    await expect(page.getByRole('region', { name: 'Stack', exact: true })).toHaveCount(1)
+    await expect(details.getByRole('list', { name: 'Core technologies', exact: true })).toHaveCount(1)
   })
 }

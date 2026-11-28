@@ -517,9 +517,15 @@
 
 [data-mono-section-aside] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1.25rem;
   padding-bottom: 0.5rem;
+}
+
+/* A long action label wraps inside the column instead of widening it (narrow, enlarged text). */
+[data-mono-section-aside] > .mono-text-link {
+  max-width: 100%;
 }
 
 [data-mono-section-aside] p {
@@ -1123,8 +1129,10 @@
     justify-content: start;
     gap: 0 0.75rem;
   }
+  /* Container-sized, so long words such as "authentication" stay whole at enlarged text. */
   [data-mono-writing-title] {
     grid-column: 1;
+    font-size: min(clamp(1.25rem, 2vw, 1.75rem), 10cqi);
   }
   [data-mono-writing-arrow] {
     grid-column: 2;

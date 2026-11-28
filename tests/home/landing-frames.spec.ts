@@ -2,7 +2,10 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
 // /work/ opens on the full-bleed Monochrome stage instead (tests/pages/work-gallery.spec.ts).
+// In v6 each landing opens on a studio stage that runs under the transparent bar: the
+// About stage on /about/ and the shared MonoStage elsewhere.
 const routes = ['/about/', '/projects/', '/blog/']
+const stage = '[data-about-stage], [data-mono-stage]'
 const viewports = [
   { width: 320, fontSize: 16 },
   { width: 375, fontSize: 16 },
@@ -37,41 +40,46 @@ for (const route of routes) {
         await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
         await expect(page.locator('[data-header-shell]')).toHaveAttribute('data-header-frame', '')
 
-        const geometry = await page.locator('.signature-frame').evaluate(frame => {
-          const header = document.querySelector('[data-header-shell]')
-          const heading = frame.querySelector('h1')
-          const portrait = frame.querySelector('[data-about-hero-portrait]')
+        const geometry = await page
+          .locator(stage)
+          .first()
+          .evaluate(frame => {
+            const header = document.querySelector('[data-header-shell]')
+            const heading = frame.querySelector('h1')
+            const portrait = frame.querySelector('[data-about-stage-portrait]')
 
-          if (!header || !heading) throw new Error('Missing landing header or heading')
+            if (!header || !heading) throw new Error('Missing landing header or heading')
 
-          const bounds = (element: Element) => {
-            const { bottom, height, left, right, top } = element.getBoundingClientRect()
+            const bounds = (element: Element) => {
+              const { bottom, height, left, right, top } = element.getBoundingClientRect()
 
-            return { bottom, height, left, right, top }
-          }
+              return { bottom, height, left, right, top }
+            }
 
-          return {
-            header: bounds(header),
-            frame: bounds(frame),
-            heading: bounds(heading),
-            portrait: portrait ? bounds(portrait) : null,
-            overflows: frame.scrollWidth > frame.clientWidth || heading.scrollWidth > heading.clientWidth,
-            controls: [...frame.querySelectorAll('a, button')].map(bounds)
-          }
-        })
+            return {
+              header: bounds(header),
+              frame: bounds(frame),
+              heading: bounds(heading),
+              portrait: portrait ? bounds(portrait) : null,
+              overflows: frame.scrollWidth > frame.clientWidth || heading.scrollWidth > heading.clientWidth,
+              controls: [...frame.querySelectorAll('a, button')].map(bounds)
+            }
+          })
 
         return geometry
       }
 
-      test(`${route} opens its frame below the studio bar at ${width}px with ${fontSize}px text in ${theme}`, async ({
+      test(`${route} opens its stage under the studio bar at ${width}px with ${fontSize}px text in ${theme}`, async ({
         page
       }) => {
         const geometry = await prepareFrame(page)
 
-        // v6 runs the bar across the full measure; frames start directly beneath it.
-        expect(Math.abs(geometry.header.bottom - geometry.frame.top)).toBeLessThanOrEqual(1)
-        expect(geometry.frame.left).toBeGreaterThanOrEqual(geometry.header.left)
-        expect(geometry.frame.right).toBeLessThanOrEqual(geometry.header.right)
+        // The stage starts at the top of the page behind the transparent bar and reaches past
+        // its gutters, while the title clears the bar.
+        expect(Math.abs(geometry.frame.top)).toBeLessThanOrEqual(1)
+        expect(geometry.heading.top).toBeGreaterThanOrEqual(geometry.header.bottom)
+        expect(geometry.frame.left).toBeLessThanOrEqual(geometry.header.left)
+        expect(geometry.frame.right).toBeGreaterThanOrEqual(geometry.header.right)
         expect(geometry.overflows).toBe(false)
 
         for (const control of geometry.controls) {
@@ -82,16 +90,19 @@ for (const route of routes) {
       })
 
       if (route === '/about/' && width <= 768) {
-        test(`about portrait stacks at ${width}px with ${fontSize}px text in ${theme}`, async ({ page }) => {
+        // The meta row with the portrait sits above the poster title at every width.
+        test(`about portrait stays clear of the title at ${width}px with ${fontSize}px text in ${theme}`, async ({
+          page
+        }) => {
           const geometry = await prepareFrame(page)
-          expect(geometry.portrait?.top).toBeGreaterThan(geometry.heading.bottom)
+          expect(geometry.portrait?.bottom).toBeLessThanOrEqual(geometry.heading.top)
         })
       }
 
       if (width === 375) {
         test(`${route} frame is accessible in ${theme}`, async ({ page }) => {
           await prepareFrame(page)
-          expect((await new AxeBuilder({ page }).include('.signature-frame').analyze()).violations).toEqual([])
+          expect((await new AxeBuilder({ page }).include(stage).analyze()).violations).toEqual([])
         })
       }
     }
@@ -105,9 +116,11 @@ for (const width of [375, 1440]) {
     await page.goto('/about/')
     await page.getByRole('main').getByRole('link', { name: 'View resume', exact: true }).click()
     await expect(page).toHaveURL('/resume/')
-    await expect(page.locator('[data-header-shell]')).not.toHaveAttribute('data-header-frame')
-    await expect(page.locator('.signature-frame')).toHaveCount(0)
+    // The résumé is a reading page: no studio measure, guides, or shared stage.
+    await expect(page.locator('body')).not.toHaveAttribute('data-studio')
+    await expect(page.locator('[data-mono-stage]')).toHaveCount(0)
     await page.goBack()
+    await expect(page.locator('body')).toHaveAttribute('data-studio', '')
     await expect(page.locator('[data-header-shell]')).toHaveAttribute('data-header-frame', '')
     await page.evaluate(() => {
       window.scrollTo(0, 500)
@@ -122,10 +135,20 @@ for (const width of [375, 1440]) {
   })
 }
 
-for (const route of ['/travel/', '/blog/2/', '/blog/tags/', '/resume/', '/privacy/']) {
+// Reading and utility pages keep the 96rem reading bar: no studio measure and no guides.
+for (const route of ['/travel/', '/resume/', '/privacy/']) {
   test(`${route} keeps the quieter dock`, async ({ page }) => {
     await page.goto(route)
-    await expect(page.locator('[data-header-shell]')).not.toHaveAttribute('data-header-frame')
-    await expect(page.locator('.signature-frame')).toHaveCount(0)
+    await expect(page.locator('body')).not.toHaveAttribute('data-studio')
+    await expect(page.locator('site-guides')).toHaveCount(0)
+  })
+}
+
+// Collection landings, including their archive pages and the topic index, are studio pages.
+for (const route of ['/blog/2/', '/blog/tags/']) {
+  test(`${route} opens as a studio page`, async ({ page }) => {
+    await page.goto(route)
+    await expect(page.locator('body')).toHaveAttribute('data-studio', '')
+    await expect(page.locator('[data-mono-stage]')).toHaveCount(1)
   })
 }

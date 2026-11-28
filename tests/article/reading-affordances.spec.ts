@@ -109,6 +109,12 @@ for (const width of [390, 1440]) {
           const terms = facts.locator('dt, dd')
 
           await expect(terms).toHaveCount(12)
+          // A closed disclosure lays its hidden list out at zero width, so open it and measure the
+          // extra technologies as a reader sees them.
+          const moreTechnologies = facts.locator('[data-case-stack-more]')
+
+          await moreTechnologies.locator('summary').click()
+          await expect(moreTechnologies).toHaveAttribute('open', '')
           const brokenWords = await terms.evaluateAll(elements =>
             elements.flatMap(element => {
               const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
