@@ -107,12 +107,19 @@ for (const width of [320, 375, 390, 768, 1024, 1088, 1200, 1280, 1440]) {
           })
 
         const hero = document.querySelector('[data-home-hero]')?.getBoundingClientRect()
+        const mark = shell.querySelector('.site-header-mark')?.getBoundingClientRect()
+        const brand = shell.querySelector('.site-header-brand')
 
-        if (!hero) throw new Error('Home hero has no rendered bounds')
+        if (!hero || !mark || !brand) throw new Error('Home hero or header mark has no rendered bounds')
+
+        // The brand hangs its padding into the bar's outset so the mark itself meets the gutter.
+        const outset = -Number.parseFloat(getComputedStyle(brand).marginInlineStart)
 
         return {
           left: bounds.left,
           right: bounds.right,
+          markLeft: mark.left,
+          outset,
           top: bounds.top,
           heroTop: hero.top,
           heroLeft: hero.left,
@@ -128,9 +135,11 @@ for (const width of [320, 375, 390, 768, 1024, 1088, 1200, 1280, 1440]) {
       expect(geometry.heroTop).toBeLessThanOrEqual(geometry.top)
       expect(geometry.left).toBeGreaterThanOrEqual(0)
       expect(geometry.right).toBeLessThanOrEqual(geometry.viewport)
+      expect(geometry.outset).toBeGreaterThan(0)
+      expect(Math.abs(geometry.markLeft - geometry.left)).toBeLessThanOrEqual(1)
 
       for (const control of geometry.controls) {
-        expect(control.left).toBeGreaterThanOrEqual(geometry.left)
+        expect(control.left).toBeGreaterThanOrEqual(Math.max(0, geometry.left - geometry.outset) - 0.5)
         expect(control.right).toBeLessThanOrEqual(geometry.right)
         expect(control.height).toBeGreaterThanOrEqual(44)
         expect(control.width).toBeGreaterThanOrEqual(44)
@@ -188,11 +197,11 @@ const expectDesktopSection = async (page: Page, state: SectionState) => {
   await expectCurrentLink(blog, state)
   await expect(navigation.locator('[aria-current="page"]')).toHaveCount(state === 'true' ? 0 : 1)
   await expect(navigation.locator('[aria-current="true"]')).toHaveCount(state === 'true' ? 1 : 0)
-  // Pages and their descendant routes share the same filled dot; other sections keep open rings.
+  // Pages and their descendant routes share the same brand dot; other sections keep it tucked away.
   expect(
     await blog
       .locator('.site-desktop-nav-dot')
-      .evaluate(element => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)')
+      .evaluate(element => getComputedStyle(element).opacity === '1' && element.getBoundingClientRect().width > 0)
   ).toBe(state !== null)
 }
 
@@ -402,9 +411,22 @@ test('the menu follows the dock after scrolling and closes on desktop resize', a
   const shell = requireValue(await page.locator('[data-header-shell]').boundingBox())
   const panel = requireValue(await page.locator('[data-mobile-nav-panel]').boundingBox())
 
+  // The panel hangs from the bar's scrolled surface, which reaches past the contents by the outset.
+  const outset = await page.locator('.site-header').evaluate(element => {
+    const probe = document.createElement('div')
+
+    probe.style.width = 'var(--site-bar-outset)'
+    element.append(probe)
+    const width = probe.getBoundingClientRect().width
+
+    probe.remove()
+    return width
+  })
+
+  expect(outset).toBeGreaterThan(0)
   expect(Math.abs(panel.y - (shell.y + shell.height))).toBeLessThanOrEqual(1)
-  expect(panel.x).toBe(shell.x)
-  expect(panel.width).toBe(shell.width)
+  expect(panel.x).toBeCloseTo(shell.x - outset, 1)
+  expect(panel.width).toBeCloseTo(shell.width + 2 * outset, 1)
 
   await page.setViewportSize({ width: 1280, height: 900 })
   await expect(page.locator('#mobile-nav')).toBeHidden()

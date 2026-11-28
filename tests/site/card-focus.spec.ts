@@ -76,30 +76,31 @@ for (const width of [390, 1440]) {
               forcedColors === 'active'
             )
 
-            for (const variant of ['featured', 'supporting']) {
-              const card = page.locator(`[data-portfolio-project="${variant}"]`).first()
-              const link = card.locator(':scope > a')
+            // v6 lists each portfolio collection as text-first rows; the row link draws the ring.
+            for (const group of ['selected-work', 'independent-builds']) {
+              const link = page.locator(`[data-portfolio-group="${group}"] [data-portfolio-row]`).first()
+              const item = link.locator('xpath=..')
 
-              await expect(card.locator('a')).toHaveCount(1)
+              await expect(item.locator('a')).toHaveCount(1)
               await link.focus()
               await expect(link).toBeFocused()
-              await expectCompleteOutline(card)
-              const radius = await card.evaluate(element =>
+              await expectCompleteOutline(link)
+              const radius = await link.evaluate(element =>
                 Number.parseFloat(getComputedStyle(element).borderTopLeftRadius)
               )
 
               expect(radius).toBeGreaterThan(0)
-              await expect(link).toHaveCSS('outline-style', 'none')
-              await expect(link).toHaveCSS('box-shadow', 'none')
+              await expect(item).toHaveCSS('outline-style', 'none')
+              await expect(item).toHaveCSS('box-shadow', 'none')
 
               await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
               await expect(link).not.toBeFocused()
-              await expect(card).toHaveCSS('outline-style', 'none')
+              await expect(link).toHaveCSS('outline-style', 'none')
             }
           })
         }
 
-        for (const [route, selector] of [['/technologies/react-js/', '[data-project-gallery-card]']] as const) {
+        for (const [route, selector] of [['/technologies/react-js/', '[data-technology-projects] > li']] as const) {
           test(`editorial project outlines follow the complete links on ${route}`, async ({ page, browserName }) => {
             await openWithTextSize(page, route, textSize)
             const cards = page.locator(selector)
@@ -120,7 +121,7 @@ for (const width of [390, 1440]) {
 
         test('editorial blog links retain their complete keyboard outline', async ({ page, browserName }) => {
           await openWithTextSize(page, '/blog/', textSize)
-          const cards = page.locator('[data-post-gallery-card]')
+          const cards = page.locator('[data-blog-index-item]')
 
           expect(await cards.count()).toBeGreaterThan(1)
           for (const card of await cards.all()) {

@@ -114,22 +114,26 @@ test.describe('View transitions', () => {
     }
   }
 
-  test('keeps article covers connected through navigation and restores history scroll', async ({ page }) => {
+  // v6 retired the shared post-cover snapshot (4ba572b9 removed the v5 gallery cards): archive
+  // rows rise into the article's cover band, so no element may carry a stale shared name.
+  test('opens an article from its archive row without shared cover snapshots and restores history scroll', async ({
+    page
+  }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('/blog/')
     await observeTransition(page)
 
-    const card = page.locator('[data-post-gallery-card]').first()
-    const cover = card.locator('[data-post-gallery-cover]')
+    const card = page.locator('a[data-blog-row]').first()
+    const cover = card.locator('[data-blog-row-thumb]')
 
     await card.scrollIntoViewIfNeeded()
-    await card.getByRole('link').focus()
+    await card.focus()
 
     const name = await cover.evaluate(element => getComputedStyle(element).viewTransitionName)
     const scrollY = await page.evaluate(() => window.scrollY)
 
-    expect(name).toMatch(/^post-cover-/u)
-    await card.getByRole('link').press('Enter')
+    expect(name).toBe('none')
+    await card.press('Enter')
     await expect(page.locator('[data-article-opening]')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('data-transition-ready', 'true')
     await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition')
@@ -138,7 +142,7 @@ test.describe('View transitions', () => {
       .locator('[data-post-cover] *')
       .evaluateAll(elements => elements.map(element => getComputedStyle(element).viewTransitionName))
 
-    expect(names.filter(value => value === name)).toHaveLength(1)
+    expect(names.filter(value => value !== 'none')).toHaveLength(0)
     await page.goBack()
     await expect(page).toHaveURL(/\/blog\/$/u)
     await expect(page.locator('html')).toHaveAttribute('data-transition-ready', 'true')
@@ -329,8 +333,9 @@ test.describe('View transitions', () => {
     await page.setViewportSize({ width: 1280, height: 720 })
     await page.goto('/blog/')
     for (const [path, heading] of [
-      ['react', 'React'],
-      ['typescript', 'TypeScript']
+      // v6 stage titles close on the brand stop.
+      ['react', 'React.'],
+      ['typescript', 'TypeScript.']
     ] as const) {
       await page.locator(`[data-blog-tag-filter] a[href="/blog/tags/${path}/"]`).press('Enter')
       await expect(page).toHaveURL(`/blog/tags/${path}/`)

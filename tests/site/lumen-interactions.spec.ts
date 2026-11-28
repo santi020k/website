@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
 test('resume print styles hide the Lumen skip link', async ({ page }) => {
   await page.goto('/resume/')
@@ -10,44 +10,52 @@ test('resume print styles hide the Lumen skip link', async ({ page }) => {
   await expect(skipLink).toBeHidden()
 })
 
-test.describe('Organization index Lumen Button controls', () => {
-  test('organization selectors are real buttons with accessible names and 44px targets', async ({ page }) => {
+// v6 replaced the v5 organization carousel and its selector buttons with chapter panels in
+// chronological order (first role to current): each
+// organization is one case-study link in a native horizontal scroller (pinned on wide desktops).
+test.describe('Organization chapter links', () => {
+  const chapterLinks = (page: Page) => page.locator('#about-organizations [data-about-chapter] > a')
+  const scrollerOffset = (page: Page) =>
+    page.locator('[data-about-chapters-viewport]').evaluate(element => element.scrollLeft)
+
+  test('organization chapters are case-study links with accessible names and 44px targets', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 900 })
     await page.goto('/about/')
 
-    const buttons = page.getByRole('navigation', { name: 'Choose an organization' }).getByRole('button')
+    const links = chapterLinks(page)
 
-    await expect(buttons).toHaveCount(9)
-    for (const button of await buttons.all()) {
-      await expect(button).toHaveAttribute('aria-controls', 'organization-carousel-items')
-      await expect(button).toHaveAccessibleName(/\S/u)
-      const box = await button.boundingBox()
+    await expect(links).toHaveCount(9)
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('href', /^\/portfolio\/[^/]+\/$/u)
+      await expect(link).toHaveAccessibleName(/\S/u)
+      const box = await link.boundingBox()
 
       expect(box?.width).toBeGreaterThanOrEqual(44)
       expect(box?.height).toBeGreaterThanOrEqual(44)
     }
   })
 
-  test('keyboard selection keeps the active organization and focus in sync', async ({ page }) => {
+  test('keyboard focus keeps the focused organization in view at either end', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/about/')
 
-    const index = page.getByRole('navigation', { name: 'Choose an organization' })
-    const first = index.getByRole('button', { name: '01 Void', exact: true })
-    const last = index.getByRole('button', { name: '09 ReactJS Colombia', exact: true })
+    const links = chapterLinks(page)
+    const first = links.first()
+    const last = links.last()
 
-    await expect(first).toHaveAttribute('aria-pressed', 'true')
-    await expect(last).toHaveAttribute('aria-pressed', 'false')
+    await expect(first).toHaveAttribute('href', '/portfolio/nebular/')
+    await expect(last).toHaveAttribute('href', '/portfolio/smith-commerce/')
     await last.focus()
-    await page.keyboard.press('Space')
-    await expect(last).toHaveAttribute('aria-pressed', 'true')
     await expect(last).toBeFocused()
-    await expect(first).toHaveAttribute('aria-pressed', 'false')
+    await expect(last).toBeInViewport()
+    await expect.poll(() => scrollerOffset(page)).toBeGreaterThan(0)
     await first.focus()
-    await page.keyboard.press('Enter')
-    await expect(first).toHaveAttribute('aria-pressed', 'true')
     await expect(first).toBeFocused()
-    await expect(index.locator('[aria-pressed="true"]')).toHaveCount(1)
+    await expect(first).toBeInViewport()
+    await expect.poll(() => scrollerOffset(page)).toBe(0)
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL('/portfolio/nebular/')
   })
 })
 

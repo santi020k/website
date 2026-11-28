@@ -16,7 +16,7 @@ test.describe('Route coverage smoke tests', () => {
     expect(response.status()).toBe(200)
 
     await page.goto('/offline/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Page unavailable,')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Offline.')
     await expect(page.getByRole('link', { name: 'Go home' })).toHaveAttribute('href', /^\/$/)
   })
 
@@ -49,8 +49,8 @@ test.describe('Route coverage smoke tests', () => {
     for (const route of routes) {
       await page.goto(route)
 
-      const offenders = await page.locator('a[target="_blank"]').evaluateAll(
-        links => links
+      const offenders = await page.locator('a[target="_blank"]').evaluateAll(links =>
+        links
           .map(link => link.getAttribute('href') ?? '')
           .filter(href => href.startsWith('/'))
           // Downloadable assets (the resume PDF) legitimately open in a new tab.
@@ -67,8 +67,8 @@ test.describe('Route coverage smoke tests', () => {
     for (const route of routes) {
       await page.goto(route)
 
-      const offenders = await page.locator('a[href^="/"]').evaluateAll(
-        links => links
+      const offenders = await page.locator('a[href^="/"]').evaluateAll(links =>
+        links
           .map(link => (link.getAttribute('href') ?? '').split('#')[0]?.split('?')[0] ?? '')
           .filter(href => href.length > 1 && !href.endsWith('/'))
           // Asset routes (feeds, PDFs, images) are files, not pages.
@@ -104,9 +104,12 @@ test.describe('Route coverage smoke tests', () => {
   test('first technology filter link from /technologies/ resolves to a technology archive page', async ({ page }) => {
     await page.goto('/technologies/')
 
-    const firstTechnologyLink = page.locator('a[href^="/technologies/"]').filter({
-      hasNotText: 'Back to portfolio'
-    }).first()
+    const firstTechnologyLink = page
+      .locator('a[href^="/technologies/"]')
+      .filter({
+        hasNotText: 'Back to portfolio'
+      })
+      .first()
     await expect(firstTechnologyLink).toBeVisible()
     await expect(firstTechnologyLink).toHaveAttribute('href', /\/technologies\/[^/]+\/$/)
     await firstTechnologyLink.click()

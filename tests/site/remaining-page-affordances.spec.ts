@@ -25,30 +25,38 @@ const openWithTextSize = async (page: Page, route: string, textSize: number) => 
   await page.goto(route)
   await page.evaluate(async () => {
     await document.fonts.ready
-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    })))
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
+    )
   })
 }
 
 const expectWholeText = async (locator: Locator, pattern: RegExp) => {
-  const split = await locator.evaluateAll((elements, expression) => elements.flatMap(element => {
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    const failures: string[] = []
-    let node = walker.nextNode()
+  const split = await locator.evaluateAll(
+    (elements, expression) =>
+      elements.flatMap(element => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+        const failures: string[] = []
+        let node = walker.nextNode()
 
-    while (node) {
-      for (const match of (node.textContent ?? '').matchAll(new RegExp(expression.source, expression.flags))) {
-        const range = document.createRange()
+        while (node) {
+          for (const match of (node.textContent ?? '').matchAll(new RegExp(expression.source, expression.flags))) {
+            const range = document.createRange()
 
-        range.setStart(node, match.index)
-        range.setEnd(node, match.index + match[0].length)
-        if (range.getClientRects().length > 1) failures.push(match[0])
-      }
-      node = walker.nextNode()
-    }
-    return failures
-  }), { source: pattern.source, flags: `${pattern.flags}g` })
+            range.setStart(node, match.index)
+            range.setEnd(node, match.index + match[0].length)
+            if (range.getClientRects().length > 1) failures.push(match[0])
+          }
+          node = walker.nextNode()
+        }
+        return failures
+      }),
+    { source: pattern.source, flags: `${pattern.flags}g` }
+  )
 
   expect(split).toEqual([])
 }
@@ -59,23 +67,28 @@ for (const width of [390, 1440]) {
       test.describe(`Remaining affordances at ${width}px, ${textSize}% text, ${theme}`, () => {
         test.use({ viewport: { width, height: 844 }, colorScheme: theme, reducedMotion: 'reduce' })
 
-        test('home statistics stay inside their columns and discovery rows remain readable', async ({ page, browserName }) => {
+        test('home statistics stay inside their columns and discovery rows remain readable', async ({
+          page,
+          browserName
+        }) => {
           await openWithTextSize(page, '/', textSize)
-          const stats = page.locator('.studio-stat')
+          const stats = page.locator('[data-mono-stat]')
 
           await expect(stats).toHaveCount(4)
-          const outside = await stats.evaluateAll(elements => elements.flatMap(element => {
-            const bounds = element.getBoundingClientRect()
-            const value = element.querySelector('.studio-stat-value')
-            const rect = value?.getBoundingClientRect()
+          const outside = await stats.evaluateAll(elements =>
+            elements.flatMap(element => {
+              const bounds = element.getBoundingClientRect()
+              const value = element.querySelector('[data-mono-stat-value]')
+              const rect = value?.getBoundingClientRect()
 
-            return !rect || rect.left < bounds.left - 1 || rect.right > bounds.right + 1 ? [value?.textContent] : []
-          }))
+              return !rect || rect.left < bounds.left - 1 || rect.right > bounds.right + 1 ? [value?.textContent] : []
+            })
+          )
 
           expect(outside).toEqual([])
-          await expectWholeText(page.locator('[data-writing-row] h4'), /authentication|without|sharing|accounts/u)
-          await expectWholeText(page.locator('[data-writing-number]'), /0[1-4]/u)
-          await expectWholeText(page.locator('[data-home-supporting-project] h3'), /RoadScore|Between/u)
+          await expectWholeText(page.locator('[data-writing-row] h3'), /authentication|without|sharing|accounts/u)
+          await expectWholeText(page.locator('[data-mono-writing-index]'), /\(00[1-5]\)/u)
+          await expectWholeText(page.locator('[data-home-showcase="projects"] h3'), /RoadScore|Between/u)
           const rows = page.locator('[data-writing-row]')
           const first = rows.first()
           const href = requireValue(await first.getAttribute('href'))
@@ -91,20 +104,27 @@ for (const width of [390, 1440]) {
         })
 
         if (width === 390 && textSize > 100) {
-          test('home project copy spans the full card width at enlarged text sizes', async ({ page }) => {
+          test('home project captions span the full card width at enlarged text sizes', async ({ page }) => {
             await openWithTextSize(page, '/', textSize)
-            const cramped = await page.locator('[data-home-supporting-project] a').evaluateAll(elements => elements.flatMap(element => {
-              const title = element.querySelector('[data-supporting-heading]')?.getBoundingClientRect()
-              const icon = element.querySelector('[data-supporting-arrow]')?.getBoundingClientRect()
+            // Each independent build is a framed cover with a caption (title and year mark) beneath it.
+            const cramped = await page
+              .locator('[data-home-showcase="projects"] [data-mono-grid-card]')
+              .evaluateAll(elements =>
+                elements.flatMap(element => {
+                  const caption = element.querySelector('[data-mono-grid-caption]')?.getBoundingClientRect()
+                  const frame = element.querySelector('[data-mono-grid-frame]')?.getBoundingClientRect()
 
-              return !title || !icon || title.right < icon.right - 1 ? [element.textContent] : []
-            }))
+                  return !caption || !frame || caption.right < frame.right - 1 ? [element.textContent] : []
+                })
+              )
 
             expect(cramped).toEqual([])
           })
         }
 
-        test('supporting headings, history chapters, and speaker facts fit enlarged reading columns', async ({ page }) => {
+        test('supporting headings, history chapters, and speaker facts fit enlarged reading columns', async ({
+          page
+        }) => {
           for (const route of [
             '/developer-experience/',
             '/technologies/',
@@ -124,11 +144,13 @@ for (const width of [390, 1440]) {
           const outside = await chapters.evaluate(element => {
             const bounds = element.getBoundingClientRect()
 
-            return [...element.children].filter(child => {
-              const rect = child.getBoundingClientRect()
+            return [...element.querySelectorAll('li')]
+              .filter(child => {
+                const rect = child.getBoundingClientRect()
 
-              return rect.left < bounds.left - 1 || rect.right > bounds.right + 1
-            }).map(child => child.textContent)
+                return rect.left < bounds.left - 1 || rect.right > bounds.right + 1
+              })
+              .map(child => child.textContent)
           })
 
           expect(outside).toEqual([])
@@ -147,16 +169,31 @@ for (const width of [390, 1440]) {
           await expectWholeText(facts, /Community|Medellín/u)
         })
 
-        test('technology labels and counts remain legible while filtering with the keyboard', async ({ page, browserName }) => {
+        test('technology labels and counts remain legible while filtering with the keyboard', async ({
+          page,
+          browserName
+        }) => {
           await openWithTextSize(page, '/technologies/', textSize)
           for (const name of ['Core', 'Regular', 'Selective']) {
-            await expect(page.getByRole('heading', { name: new RegExp(`^${name} \\d+ tools?$`, 'u') })).toBeVisible()
+            const group = page.locator('[data-technology-intro]').filter({
+              has: page.getByRole('heading', { name, exact: true })
+            })
+
+            await expect(group.locator('[data-technology-group-count]')).toHaveText(/^\d+ tools? · /u)
           }
           const items = page.locator('[data-technology-item]')
 
           expect(await items.count()).toBeGreaterThan(100)
           await expectWholeText(items, /^\d+$/u)
           await expectWholeText(page.locator('[data-technology-label]'), /React\.js|TypeScript/u)
+          // The stage's actions follow its search shortcut in the tab order.
+          const actions = page.locator('[data-mono-stage-actions]')
+
+          await actions.getByRole('link', { name: 'Find a technology' }).focus()
+          await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
+          await expect(actions.getByRole('link', { name: 'Browse work' })).toBeFocused()
+          await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
+          await expect(actions.getByRole('link', { name: 'Portfolio', exact: true })).toBeFocused()
           const search = page.getByRole('searchbox', { name: 'Find a technology' })
 
           await search.fill('typescript')
@@ -164,10 +201,6 @@ for (const width of [390, 1440]) {
           await expect(page.locator('#technology-filter-status')).toHaveText('1 technology found.')
           await expect(page.getByRole('region', { name: 'Matches for “typescript”', exact: true })).toBeVisible()
           await expect(page.getByRole('heading', { name: 'Matches for “typescript”', exact: true })).toBeVisible()
-          await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
-          await expect(page.locator('[data-technology-opening-actions]').getByRole('link', { name: 'Browse work' })).toBeFocused()
-          await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
-          await expect(page.locator('[data-technology-opening-actions]').getByRole('link', { name: 'Portfolio', exact: true })).toBeFocused()
           await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
           const result = page.locator('[data-technology-item]:visible a')
           const href = requireValue(await result.getAttribute('href'))
@@ -183,24 +216,28 @@ for (const width of [390, 1440]) {
   }
 }
 
-// History lists five eras (43dd7ecc). Its chapter row pairs the links below a
-// 42rem container and keeps all five in one row from that width.
-const historyChapterColumns = [[640, 2], [768, 2], [840, 5], [959, 5]] as const
+// History lists six eras (v1–v6). The v6 stage keeps them as one indexed column at every width.
+const historyChapterColumns = [
+  [640, 1],
+  [768, 1],
+  [840, 1],
+  [959, 1]
+] as const
 
 for (const [width, columns] of historyChapterColumns) {
-  test(`history arranges its five chapter links in ${columns} columns at ${width}px`, async ({ page }) => {
+  test(`history arranges its six chapter links in ${columns} column at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/history/', 100)
     const chapters = page.getByRole('navigation', { name: 'Jump to a design era' })
     const links = chapters.getByRole('link')
 
-    await expect(links).toHaveCount(5)
+    await expect(links).toHaveCount(6)
     const layout = await links.evaluateAll((elements, count) => {
       const bounds = elements.map(element => element.getBoundingClientRect())
-      const rows = Array.from({ length: Math.ceil(bounds.length / count) }, (_, index) => (
+      const rows = Array.from({ length: Math.ceil(bounds.length / count) }, (_, index) =>
         bounds.slice(index * count, (index + 1) * count)
-      ))
+      )
       // The centered links have different heights when a date wraps. Each row must
       // share a band, but its top edges need not match.
       const bands = rows.map(row => ({
@@ -221,6 +258,7 @@ for (const [width, columns] of historyChapterColumns) {
     expect(layout.columnStarts).toBe(columns)
     expect(layout.rowOverlap).toBeGreaterThan(0)
     expect(layout.rowsStack).toBe(true)
-    expect(Math.abs(layout.right - bounds.x - bounds.width)).toBeLessThanOrEqual(1)
+    // Index rows hug their labels and never run past the navigation.
+    expect(layout.right).toBeLessThanOrEqual(bounds.x + bounds.width + 1)
   })
 }

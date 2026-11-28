@@ -18,7 +18,9 @@ for (const theme of ['light', 'dark']) {
     { width: 1440, height: 900 },
     { width: 814, height: 375 }
   ]) {
-    test(`signature shoulder stays continuous at ${viewport.width}x${viewport.height} in ${theme}`, async ({ page }) => {
+    test(`signature shoulder stays continuous at ${viewport.width}x${viewport.height} in ${theme}`, async ({
+      page
+    }) => {
       await page.setViewportSize(viewport)
       await page.goto('/about/')
       await page.evaluate(async value => {
@@ -33,7 +35,10 @@ for (const theme of ['light', 'dark']) {
         width: Math.ceil(brand.width + 32),
         height: Math.round(brand.height)
       }
-      const pixels = await sharp(await page.screenshot({ clip, scale: 'css' })).removeAlpha().raw().toBuffer()
+      const pixels = await sharp(await page.screenshot({ clip, scale: 'css' }))
+        .removeAlpha()
+        .raw()
+        .toBuffer()
       const sample = (Math.floor(clip.height / 2) * clip.width + 5) * 3
       const surface = [...pixels.subarray(sample, sample + 3)]
       const edges: number[] = []
@@ -42,11 +47,15 @@ for (const theme of ['light', 'dark']) {
       // Scan the painted contour, not the element box: separate rounded and
       // diagonal pieces used to create a four-pixel notch at their junction.
       for (let y = 8; y < clip.height - 8; y++) {
-        const edge = requireValue(columns.find(x => surface.every((value, channel) => {
-          const actual = requireValue(pixels[(y * clip.width + x) * 3 + channel])
+        const edge = requireValue(
+          columns.find(x =>
+            surface.every((value, channel) => {
+              const actual = requireValue(pixels[(y * clip.width + x) * 3 + channel])
 
-          return Math.abs(value - actual) <= 1
-        })))
+              return Math.abs(value - actual) <= 1
+            })
+          )
+        )
 
         expect(edge).toBeGreaterThan(clip.width / 2)
         edges.push(edge)
@@ -73,15 +82,20 @@ for (const theme of ['light', 'dark']) {
       await page.locator('[data-mobile-nav-toggle]').click()
 
       const shell = requireValue(await page.locator('[data-header-shell]').boundingBox())
-      const pixels = await sharp(await page.screenshot({
-        clip: {
-          x: Math.round(shell.x + shell.width / 2),
-          y: Math.round(shell.y + shell.height - 12),
-          width: 1,
-          height: 16
-        },
-        scale: 'css'
-      })).removeAlpha().raw().toBuffer()
+      const pixels = await sharp(
+        await page.screenshot({
+          clip: {
+            x: Math.round(shell.x + shell.width / 2),
+            y: Math.round(shell.y + shell.height - 12),
+            width: 1,
+            height: 16
+          },
+          scale: 'css'
+        })
+      )
+        .removeAlpha()
+        .raw()
+        .toBuffer()
 
       // The blank strip across the join must have one surface color. The panel
       // shadow previously painted a gradient over the bottom of the header.
@@ -108,8 +122,11 @@ for (const theme of ['light', 'dark']) {
       await page.evaluate(async () => {
         const pattern = document.createElement('div')
 
-        pattern.style.cssText = 'position:fixed;inset:750px 0 auto;height:100px;background:repeating-linear-gradient(90deg,#000 0 10px,#fff 10px 20px);'
-        document.querySelector('#main')?.append(pattern)
+        // Stack the pattern on the body above v6's fixed column guides (z-index 30) and below the backdrop
+        // (40), so the backdrop blurs only the pattern, as in the isolated reference.
+        pattern.style.cssText =
+          'position:fixed;z-index:35;inset:750px 0 auto;height:100px;background:repeating-linear-gradient(90deg,#000 0 10px,#fff 10px 20px);'
+        document.body.append(pattern)
         await new Promise<void>(resolve => {
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
@@ -125,17 +142,27 @@ for (const theme of ['light', 'dark']) {
         return { background: style.backgroundColor, backdropFilter: style.backdropFilter }
       })
       const band = { left: 100, top: 800, width: 100, height: 1 }
-      const actual = await sharp(await page.screenshot({ scale: 'css' })).extract(band).removeAlpha().raw().toBuffer()
+      const actual = await sharp(await page.screenshot({ scale: 'css' }))
+        .extract(band)
+        .removeAlpha()
+        .raw()
+        .toBuffer()
 
       // Compare with an isolated native overlay, without a backdrop-root ancestor.
       // This catches the sharp-page regression in composited screenshots while
       // accounting for macOS WebKit snapshots omitting filters even in controls.
       // Related limitation: https://github.com/microsoft/playwright/issues/13605
-      await page.setContent('<div style="position:fixed;inset:0;background:repeating-linear-gradient(90deg,#000 0 10px,#fff 10px 20px)"></div><div id="reference-overlay" style="position:fixed;inset:0"></div>')
+      await page.setContent(
+        '<div style="position:fixed;inset:0;background:repeating-linear-gradient(90deg,#000 0 10px,#fff 10px 20px)"></div><div id="reference-overlay" style="position:fixed;inset:0"></div>'
+      )
       await page.locator('#reference-overlay').evaluate((element, style) => {
         Object.assign(element.style, style)
       }, overlayStyle)
-      const expected = await sharp(await page.screenshot({ scale: 'css' })).extract(band).removeAlpha().raw().toBuffer()
+      const expected = await sharp(await page.screenshot({ scale: 'css' }))
+        .extract(band)
+        .removeAlpha()
+        .raw()
+        .toBuffer()
 
       for (const [index, value] of actual.entries()) {
         expect(Math.abs(value - requireValue(expected[index]))).toBeLessThanOrEqual(2)

@@ -35,26 +35,29 @@ const tabTo = async (page: Page, target: Locator, browserName: string, backwards
 }
 
 const expectWholeWords = async (copy: Locator) => {
-  const broken = await copy.evaluateAll(elements => elements.flatMap(element => {
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    const words: string[] = []
-    let node = walker.nextNode()
+  const broken = await copy.evaluateAll(elements =>
+    elements.flatMap(element => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      const words: string[] = []
+      let node = walker.nextNode()
 
-    while (node) {
-      for (const match of (node.textContent ?? '').matchAll(/[A-Za-z0-9]+/gu)) {
-        const range = document.createRange()
+      while (node) {
+        for (const match of (node.textContent ?? '').matchAll(/[A-Za-z0-9]+/gu)) {
+          const range = document.createRange()
 
-        range.setStart(node, match.index)
-        range.setEnd(node, match.index + match[0].length)
-        const lines = new Set([...range.getClientRects()]
-          .filter(rect => rect.width > 0).map(rect => Math.round(rect.y)))
+          range.setStart(node, match.index)
+          range.setEnd(node, match.index + match[0].length)
+          const lines = new Set(
+            [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.y))
+          )
 
-        if (lines.size > 1) words.push(match[0])
+          if (lines.size > 1) words.push(match[0])
+        }
+        node = walker.nextNode()
       }
-      node = walker.nextNode()
-    }
-    return words
-  }))
+      return words
+    })
+  )
 
   expect(broken, 'Control labels and numbers should not break into narrow fragments').toEqual([])
 }
@@ -80,23 +83,29 @@ const expectLoadedLogos = async (logos: Locator) => {
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded()
     await expect(logo).toBeVisible()
-    await expect.poll(() => logo.evaluate(element => {
-      if (!(element instanceof HTMLImageElement)) return false
-      return element.complete && element.naturalWidth > 0
-    })).toBe(true)
+    await expect
+      .poll(() =>
+        logo.evaluate(element => {
+          if (!(element instanceof HTMLImageElement)) return false
+          return element.complete && element.naturalWidth > 0
+        })
+      )
+      .toBe(true)
   }
 }
 
 const expectInside = async (elements: Locator) => {
-  const outside = await elements.evaluateAll(items => items.flatMap(element => {
-    const rect = element.getBoundingClientRect()
-    const parent = element.parentElement?.getBoundingClientRect()
+  const outside = await elements.evaluateAll(items =>
+    items.flatMap(element => {
+      const rect = element.getBoundingClientRect()
+      const parent = element.parentElement?.getBoundingClientRect()
 
-    if (!parent) throw new Error('Expected a containing element')
-    return rect.left < Math.max(0, parent.left) - 1 || rect.right > Math.min(innerWidth, parent.right) + 1 ?
-      [element.textContent || element.getAttribute('src') || element.tagName] :
-      []
-  }))
+      if (!parent) throw new Error('Expected a containing element')
+      return rect.left < Math.max(0, parent.left) - 1 || rect.right > Math.min(innerWidth, parent.right) + 1
+        ? [element.textContent || element.getAttribute('src') || element.tagName]
+        : []
+    })
+  )
 
   expect(outside, 'Controls and logos must remain inside their containers and the viewport').toEqual([])
 }
@@ -109,29 +118,34 @@ for (const width of [320, 390, 1440]) {
 
         test('technology totals and links remain readable and operable', async ({ page, browserName }) => {
           await openPage(page, '/projects/', textSize)
-          const snapshot = page.locator('[data-technology-snapshot]')
-          const tools = snapshot.locator('[data-technology-ledger] a')
+          // v6 closes /projects/ on the shared toolkit lanes: a heading with the total as a
+          // decorative count, the scope line, and two lanes of tool chips with project counts.
+          const snapshot = page.locator('#technology-snapshot')
+          const tools = snapshot.locator('[data-tool-chip]')
 
-          await expect(snapshot.getByRole('heading', { name: 'Follow the stack.', level: 2 })).toBeVisible()
-          await expect(snapshot.locator('[data-technology-snapshot-scope]')).toHaveText(
-            '18 selected technologies from 14 personal projects. Each count shows how many of those projects use the tool.'
+          await expect(snapshot.getByRole('heading', { name: 'Follow the stack', level: 2 })).toBeVisible()
+          await expect(snapshot.locator('[data-mono-head-aside] p')).toHaveText(
+            /^18 selected technologies from \d+ personal projects\. Each count shows how many of those projects use the tool\.$/u
           )
-          await expect(snapshot.locator('dt')).toHaveText('technologies used')
-          await expect(snapshot.locator('[data-ui-animated-number-output]')).toHaveText('137')
-          await expectWholeWords(snapshot.locator('h2, dt, dd'))
-          await expectInside(snapshot.locator('dl > div, a'))
+          await expect(snapshot.locator('h2 .mono-count')).toHaveAttribute('aria-hidden', 'true')
+          await expect(snapshot.locator('h2 .mono-count')).toHaveText(/^\(\d+\)$/u)
+          await expectWholeWords(snapshot.locator('h2, [data-tool-chip-count]'))
+          await expectReadingWords(snapshot.locator('[data-toolkit-lane-head] h3'), width)
+          await expectInside(snapshot.locator('[data-toolkit-lane-tags] > li, [data-tool-chip]'))
           await expectReadingWords(tools, width)
           await expect(tools).toHaveCount(18)
           await expect(snapshot.getByRole('list', { name: 'Top of mind' }).getByRole('link')).toHaveCount(6)
           await expect(snapshot.getByRole('list', { name: 'In rotation' }).getByRole('link')).toHaveCount(12)
-          await expect(snapshot.getByRole('link', { name: 'React Native 1 project', exact: true })).toBeVisible()
-          await expect(snapshot.getByRole('link', { name: 'Explore the full technology index', exact: true }))
-            .toHaveAttribute('href', '/technologies/')
+          await expect(snapshot.getByRole('link', { name: 'React Native 1', exact: true })).toBeVisible()
+          await expect(snapshot.getByRole('link', { name: 'All technologies', exact: true })).toHaveAttribute(
+            'href',
+            '/technologies/'
+          )
           await expect(snapshot.locator('a[href="/technologies/"]')).toHaveCount(1)
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
           const react = snapshot.getByRole('link', { name: /^React\.js/ })
 
-          await expect(react).toHaveAccessibleName('React.js 4 projects')
+          await expect(react).toHaveAccessibleName('React.js 4')
           await tabTo(page, react, browserName)
           await expect(react).toBeFocused()
           await expectOutline(react)
@@ -140,65 +154,68 @@ for (const width of [320, 390, 1440]) {
           await expect(page.getByRole('heading', { level: 1 })).toContainText('React.js')
         })
 
-        test('organization logos and name controls fit and keep keyboard focus', async ({ page, browserName }) => {
+        test('organization chapters fit and keep keyboard focus', async ({ page, browserName }) => {
           await openPage(page, '/about/', textSize)
-          const carousel = page.locator('[data-organization-carousel]')
-          const selectors = carousel.getByRole('navigation', { name: 'Choose an organization' }).getByRole('button')
-          const status = carousel.locator('[data-carousel-status]')
+          // v6 sets each organization as a chapter panel (cover, year, span, name, role, context,
+          // impact, and a case-study link); with reduced motion the band is a native scroller.
+          const chapters = page.locator('[data-about-chapters]')
+          const links = chapters.locator('[data-about-chapter] > a')
+          const status = chapters.locator('[data-about-chapters-count]')
           const firstStatus = await status.textContent()
 
           await expectWholeWords(status)
-          await expectInside(carousel.locator('[data-carousel-controls] > *'))
-          await expectInside(carousel.locator('[data-carousel-controls] button'))
+          await expectInside(chapters.locator('[data-about-chapters-heading] > *'))
+          await expectInside(chapters.locator('[data-about-chapters-heading] h2'))
+          await expect(chapters.getByRole('heading', { level: 2 })).toBeVisible()
+          await expect(links).toHaveCount(9)
 
-          // Visit every organization: logos have different aspect ratios and limits.
-          const logos = carousel.locator('[data-carousel-item]:visible [data-carousel-logo] > img:not([aria-hidden])')
-          const copy = carousel.locator('[data-carousel-item]:visible [data-carousel-copy]')
-          const expectReadableSheets = async () => {
-            await expectReadingWords(copy, width)
-            const clipped = await copy.evaluateAll(sheets => sheets.flatMap(sheet => {
+          const expectReadableChapter = async (link: Locator) => {
+            const copy = link.locator('[data-about-chapter-copy]')
+
+            await expectReadingWords(copy.locator('h3, [data-about-chapter-role], [data-about-chapter-span]'), width)
+            const clipped = await copy.evaluate(sheet => {
               const bounds = sheet.getBoundingClientRect()
 
-              return [...sheet.children].flatMap(child => {
+              return [
+                ...sheet.querySelectorAll(
+                  'h3, p, [data-about-chapter-span], [data-about-chapter-role], [data-about-chapter-action]'
+                )
+              ].flatMap(child => {
                 const range = document.createRange()
 
                 range.selectNodeContents(child)
-                return [...range.getClientRects()].some(rect => rect.width > 0 && (
-                  rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1
-                )) ?
-                  [child.textContent] :
-                  []
+                return [...range.getClientRects()].some(
+                  rect =>
+                    rect.width > 0 &&
+                    (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1)
+                )
+                  ? [child.textContent]
+                  : []
               })
-            }))
+            })
 
-            expect(clipped, 'Organization names, context, and actions must fit their reading sheets').toEqual([])
+            expect(clipped, 'Organization names, context, and actions must fit their chapter panels').toEqual([])
           }
 
-          await expectLoadedLogos(logos)
-          await expectInside(logos)
-          await expectReadableSheets()
-          for (const [position, button] of (await selectors.all()).entries()) {
-            await tabTo(page, button, browserName)
-            await expect(button).toBeFocused()
-            await page.keyboard.press('Enter')
-            await expect(button).toHaveAttribute('aria-pressed', 'true')
-            await expect(carousel.locator('[data-carousel-item]').nth(position)).toBeVisible()
-            await expectOutline(button)
-            await expectLoadedLogos(logos)
-            await expectInside(logos)
-            await expectReadableSheets()
+          for (const link of await links.all()) {
+            await tabTo(page, link, browserName)
+            await expect(link).toBeFocused()
+            await expect(link).toHaveAttribute('href', /^\/portfolio\/[^/]+\/$/u)
+            await expect(link).toBeInViewport()
+            await expectOutline(link)
+            await expectLoadedLogos(link.locator('[data-about-chapter-art]'))
+            await expectInside(link.locator('[data-about-chapter-frame], [data-about-chapter-copy]'))
+            await expectReadableChapter(link)
           }
-          await selectors.first().focus()
-          await page.keyboard.press('Enter')
           await expect(status).toHaveText(firstStatus ?? '')
-          await expect(selectors.first()).toBeFocused()
 
-          const firstCaseStudy = carousel.getByRole('link', { name: /^Void /u })
+          const firstCaseStudy = links.first()
+          const href = await firstCaseStudy.getAttribute('href')
 
           await tabTo(page, firstCaseStudy, browserName, true)
           await expectOutline(firstCaseStudy)
           await page.keyboard.press('Enter')
-          await expect(page).toHaveURL('/portfolio/void/')
+          await expect(page).toHaveURL(href ?? '')
         })
 
         test('topic cards reflow and announce their count once', async ({ page, browserName }) => {
@@ -223,7 +240,7 @@ for (const width of [320, 390, 1440]) {
 
         test('speaking actions and evidence labels keep readable words', async ({ page, browserName }) => {
           await openPage(page, '/speaking/', textSize)
-          const actions = page.locator('[data-speaking-community] .section-actions a, [data-speaking-booking] .section-actions a')
+          const actions = page.locator('[data-speaking-band-actions] a, [data-speaking-brief-channel] a')
 
           await expectWholeWords(actions)
           await expectInside(actions)
@@ -232,7 +249,10 @@ for (const width of [320, 390, 1440]) {
           await expect(evidence).toHaveCount(8)
           await expectReadingWords(evidence, width)
           await expectReadingWords(timeline.locator('[data-session-title], [data-session-tags]'), width)
-          await expectInside(timeline.locator('[data-session-evidence], [data-session-tags] > li, [data-session-links] a'))
+          // Timeline rows sit on the sheet; tags and links stay inside their row.
+          await expectInside(
+            timeline.locator('[data-session-evidence], [data-session-tags] > li, [data-session-links] a')
+          )
           const story = page.getByRole('link', { name: 'Read the community story' })
 
           await tabTo(page, story, browserName)
@@ -252,7 +272,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await openPage(page, '/projects/', 200)
-    await expect(page.locator('[data-technology-snapshot]')).toBeVisible()
+    await expect(page.locator('#technology-snapshot')).toBeVisible()
     await expectNoUnexpectedAccessibilityViolations(page)
     await page.goto('/about/')
     await expectNoUnexpectedAccessibilityViolations(page)
