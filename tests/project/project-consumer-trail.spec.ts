@@ -19,7 +19,7 @@ for (const theme of ['light', 'dark']) {
       'Travel notebook The travel notebook uses WorldMap.'
     )
     await expect(examples.getByRole('link').last()).toHaveAccessibleName(
-      'Homepage product preview A product screenshot presented through DeviceFrame.'
+      'Homepage numbers The homepage counters count up with AnimatedNumber.'
     )
     const migration = trail.getByRole('link', { name: 'v3 to v4 migration guide' })
 
@@ -88,16 +88,16 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(page.locator('[data-travel-atlas]')).toBeVisible()
       await page.goBack()
       await expect(page).toHaveURL(/\/portfolio\/lumen-ui\/#used-in-this-website$/)
-      const preview = trail.getByRole('link', { name: /^Homepage product preview/ })
+      const preview = trail.getByRole('link', { name: /^Homepage numbers/ })
 
-      await expect(preview).toHaveAttribute('href', '/#projects-heading')
+      await expect(preview).toHaveAttribute('href', '/#home-stats')
       await expect(preview).not.toHaveAttribute('target', '_blank')
       await preview.focus()
       await page.keyboard.press('Enter')
-      await expect(page).toHaveURL(/\/#projects-heading$/)
-      // v6's home shows independent builds as framed covers (MonoBuilds), not a DeviceFrame.
-      await expect(page.locator('[data-home-showcase="projects"] [data-mono-grid-frame]').first()).toBeVisible()
-      const heading = page.locator('#projects-heading')
+      await expect(page).toHaveURL(/\/#home-stats$/)
+      // The homepage counters are Lumen's AnimatedNumber, so the example lands on them.
+      await expect(page.locator('#home-stats [data-mono-stat-value]').first()).toBeVisible()
+      const heading = page.locator('#home-stats')
 
       await expect(heading).toBeInViewport()
       await expect.poll(() => heading.evaluate(element => element.getBoundingClientRect().top)).toBeGreaterThan(80)
