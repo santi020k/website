@@ -399,6 +399,21 @@
   }
 }
 
+/* Large text on a phone (200% at 320–390px): the index column and the display floor leave too
+   little width for a word such as "Modernization" or "foundations", which then splits. Put the
+   index above the label and let the label follow the container. */
+@container mono-page (width < 12rem) {
+  [data-case-focus] li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-case-focus-description] {
+    grid-column: 1;
+  }
+  [data-case-focus-label] {
+    font-size: min(1.75rem, 11cqi);
+  }
+}
+
 /* ─── Reading: a large sticky index beside the story ──────────────────────── */
 /* The reference's centre axis: the chapters at statement size stay in the left half while
    the story reads in the right one; the section in view takes the ink and its number the
@@ -864,9 +879,10 @@
 
 [data-case-related-meta] {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
 }
 
 [data-case-related-title] {
