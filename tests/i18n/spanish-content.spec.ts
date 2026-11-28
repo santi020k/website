@@ -40,14 +40,24 @@ test('every published translation has a local canonical and is included in the s
 for (const route of ['/blog/playwright-accessibility-checks-that-teams-keep-running/', '/portfolio/lumen-ui/']) {
   test(`translated ${route} preserves section fragments and accessible references`, async ({ page }) => {
     await page.goto(route)
-    const headings = await page.locator('[data-pagefind-body] :is(h2,h3)[id]').evaluateAll(elements => elements.map(element => ({ id: element.id, text: element.textContent })))
+    const headings = await page
+      .locator('[data-pagefind-body] :is(h2,h3)[id]')
+      .evaluateAll(elements => elements.map(element => ({ id: element.id, text: element.textContent })))
 
     await page.goto(`/es${route}`)
-    const translated = await page.locator('[data-pagefind-body] :is(h2,h3)[id]').evaluateAll(elements => elements.map(element => ({ id: element.id, text: element.textContent })))
+    const translated = await page
+      .locator('[data-pagefind-body] :is(h2,h3)[id]')
+      .evaluateAll(elements => elements.map(element => ({ id: element.id, text: element.textContent })))
 
     expect(translated.map(heading => heading.id)).toEqual(headings.map(heading => heading.id))
     expect(translated.map(heading => heading.text)).not.toEqual(headings.map(heading => heading.text))
-    const missingLabels = await page.locator('main [aria-labelledby]').evaluateAll(elements => elements.flatMap(element => (element.getAttribute('aria-labelledby') ?? '').split(/\s+/u).filter(id => id && !document.getElementById(id))))
+    const missingLabels = await page
+      .locator('main [aria-labelledby]')
+      .evaluateAll(elements =>
+        elements.flatMap(element =>
+          (element.getAttribute('aria-labelledby') ?? '').split(/\s+/u).filter(id => id && !document.getElementById(id))
+        )
+      )
 
     expect(missingLabels).toEqual([])
     await expect(page.locator('[data-article-language]')).toHaveCount(0)
@@ -71,7 +81,7 @@ test('Spanish title search reloads after switching from English', async ({ page 
 
 test('translated case studies localize roles and embedded navigation labels', async ({ page }) => {
   await page.goto('/es/portfolio/lumen-ui/')
-  await expect(page.locator('[data-project-meta="role"] dd')).toHaveText('Creador')
+  await expect(page.locator('[data-case-fact="role"] dd')).toHaveText('Creador')
   await expect(page.locator('[data-consumer-examples]')).toHaveAccessibleName('Ver Lumen en uso')
 })
 
@@ -97,7 +107,9 @@ test('published body search changes language after client navigation', async ({ 
   await page.locator('#site-search-input').fill('violaciones')
   await expect(page.locator('#site-search-results')).toHaveAttribute('data-site-search-state', 'settled')
   await expect(page.locator('[data-site-search-full-text]')).toHaveText('Mencionado en')
-  const paths = await page.locator('[data-site-search-result]').evaluateAll(links => links.map(link => link.getAttribute('href')))
+  const paths = await page
+    .locator('[data-site-search-result]')
+    .evaluateAll(links => links.map(link => link.getAttribute('href')))
 
   expect(paths.length).toBeGreaterThan(0)
   expect(paths.every(path => path?.startsWith('/es/'))).toBe(true)
