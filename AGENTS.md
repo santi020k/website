@@ -4,17 +4,16 @@ Personal portfolio and blog for Santiago Molina (@santi020k).
 
 ## Active release
 
-The current integration target is `release/v6.0.0`, opened on November 24, 2026 from
-published v5.3.0 (`a068e927`). It opens the v6 Monochrome design era: a new home page,
-a Selected work stage and gallery on `/work/`, and a shell (palette, Inter typography,
-header, footer, and fixed guides) that every route inherits. Follow
+v6.0.0 was published on November 28, 2026 (tag `v6.0.0` on `f028a36f`). It opened the v6
+Monochrome design era: a new home page, a Selected work stage and gallery on `/work/`, and a
+shell (palette, Inter typography, header, footer, and fixed guides) that every route inherits.
+There is no active release branch: new work starts from `main` until the next
+`release/v<semver>` branch opens and is named here. Follow
 [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
-`release/v5.4.0` (Quality v2 and archive task caching) is merged into this release; if its
-pull request lands on `main` first, rebase this branch onto `main`. The v5 design is frozen into
-`apps/v5` and `/history/` lists v6 as the current chapter. Preserve the v5 design in `apps/v5`;
-v1–v4 are frozen builds in `packages/website-history/archives/` (`pnpm run history:freeze`).
-Current-site changes belong at the repository root.
-`docs/release-checklist.md` lists the remaining gates.
+The v5 design is frozen into `apps/v5` and `/history/` lists v6 as the current chapter. Preserve
+the v5 design in `apps/v5`; v1–v4 are frozen builds in `packages/website-history/archives/`
+(`pnpm run history:freeze`). Current-site changes belong at the repository root.
+`docs/release-checklist.md` lists the gates for the next release and the work carried forward.
 
 ## Authorship and agent files
 
