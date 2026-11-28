@@ -16,15 +16,16 @@ for (const theme of ['light', 'dark'] as const) {
           await document.fonts.ready
         }, textSize)
 
-        const articles = page.locator('#about-collaboration').getByRole('article')
+        // v6 sets the lanes as one ordered list of numbered rows.
+        const articles = page.locator('#about-collaboration [data-about-lane]')
 
         await expect(articles).toHaveCount(collaborationLanes.length)
         for (const [index, { title, description, fit, source }] of collaborationLanes.entries()) {
           const article = articles.nth(index)
 
           await expect(article.getByRole('heading', { level: 3 })).toHaveText(title)
-          await expect(article.locator('h3 + p')).toHaveText(description)
-          await expect(article.locator('.about-lane-fit')).toHaveText(fit)
+          await expect(article.locator('[data-about-lane-copy] > p').first()).toHaveText(description)
+          await expect(article.locator('[data-about-lane-fit]')).toHaveText(fit)
           const link = article.getByRole('link', { name: source.label, exact: true })
 
           await expect(link).toHaveAttribute('href', source.href)
@@ -39,9 +40,11 @@ for (const theme of ['light', 'dark'] as const) {
               const range = document.createRange()
 
               range.selectNodeContents(child)
-              return [...range.getClientRects()].some(rect => rect.width > 0 && (
-                rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1
-              ))
+              return [...range.getClientRects()].some(
+                rect =>
+                  rect.width > 0 &&
+                  (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1)
+              )
             })
           })
 

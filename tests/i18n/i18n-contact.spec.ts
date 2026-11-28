@@ -19,10 +19,12 @@ test('Spanish contact intake composes and retries a localized draft without send
     }
   })
 
-  await expect(page.locator('[data-contact-caption]')).toHaveText('Tu próximo colaborador')
+  // v6 opens on the shared studio stage: the parenthetical label above "Conversemos.".
+  await expect(page.locator('[data-mono-stage-lead] .mono-kicker')).toHaveText('Trabajemos juntos')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Conversemos.')
   await expect(page.locator('[data-contact-index]')).toContainText('Formas de trabajar')
   await expect(page.locator('[data-contact-index] a[href="#ways-to-work"]')).toBeVisible()
-  await expect(page.locator('[data-contact-profile-links] a').first()).toHaveAttribute('href', '/es/resume/')
+  await expect(page.locator('[data-contact-resume]')).toHaveAttribute('href', '/es/resume/')
   await expect(page.locator('[data-result-label]').first()).toHaveText('Mejor rendimiento del sistema')
   await expect(page.locator('[data-result-value]')).toHaveText(['35%', '35 → 98', '40%'])
 
@@ -62,7 +64,10 @@ test('Spanish contact intake composes and retries a localized draft without send
 test('Spanish contact fallbacks preserve their locale and make no delivery claim', async ({ page }) => {
   await page.goto('/es/work-with-me/sent/')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('¿Tienes algo en mente?')
-  await expect(page.getByRole('link', { name: 'Escribir un mensaje' })).toHaveAttribute('href', '/es/work-with-me/#start')
+  await expect(page.getByRole('link', { name: 'Escribir un mensaje' })).toHaveAttribute(
+    'href',
+    '/es/work-with-me/#start'
+  )
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/u)
 
   const href = await page.locator('[data-sent-whatsapp]').getAttribute('href')
@@ -86,7 +91,9 @@ test('Spanish contact keeps a usable direct link without JavaScript', async ({ b
 
     const href = await link.getAttribute('href')
 
-    expect(new URL(href ?? '').searchParams.get('text')).toBe('Hola Santiago, vi tu sitio web y me gustaría hablar sobre')
+    expect(new URL(href ?? '').searchParams.get('text')).toBe(
+      'Hola Santiago, vi tu sitio web y me gustaría hablar sobre'
+    )
   } finally {
     await context.close()
   }

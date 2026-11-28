@@ -181,6 +181,8 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
   [data-film-dialog] {
     --film-soft: hsl(0 0% 100% / 0.7);
     --film-line: hsl(0 0% 100% / 0.14);
+    --film-gutter: clamp(0.75rem, 2.2vw, 1.75rem);
+    --film-glow: radial-gradient(52rem 24rem at 8% -8rem, hsl(262 83% 58% / 0.3), transparent 70%);
     inset: 0;
     translate: none;
     transform: none;
@@ -188,13 +190,13 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
     max-width: none;
     max-height: calc(100dvh - 2rem);
     margin: auto;
-    padding: 0 clamp(0.75rem, 2.2vw, 1.75rem) clamp(0.5rem, 1.6vw, 1.25rem);
+    padding: 0 var(--film-gutter) clamp(0.5rem, 1.6vw, 1.25rem);
     overflow: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--film-line);
     border-radius: var(--radius-mono);
     background:
-      radial-gradient(52rem 24rem at 8% -8rem, hsl(262 83% 58% / 0.3), transparent 70%),
+      var(--film-glow),
       radial-gradient(44rem 26rem at 104% 112%, hsl(286 70% 46% / 0.2), transparent 70%),
       var(--color-mono-night);
     color: #fff;
@@ -217,12 +219,20 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
   [data-film-dialog][open] { display: block; }
   [data-film-dialog]:has([data-film-video][data-format='portrait']) { width: min(30rem, calc(100% - 1rem)); }
 
+  /* The heading stays at the top of the panel while the chapters, file, and transcript scroll
+     under it, so the close button is always within reach. It repeats the panel's top glow,
+     which sits at the same place in both boxes, so the seam never shows. */
   [data-film-heading] {
+    position: sticky;
+    z-index: 1;
+    top: 0;
     display: flex;
     align-items: start;
     justify-content: space-between;
     gap: 1rem;
-    padding: clamp(1rem, 2vw, 1.5rem) 0 clamp(0.875rem, 1.6vw, 1.25rem);
+    margin-inline: calc(-1 * var(--film-gutter));
+    padding: clamp(1rem, 2vw, 1.5rem) var(--film-gutter) clamp(0.875rem, 1.6vw, 1.25rem);
+    background: var(--film-glow), var(--color-mono-night);
   }
   [data-film-heading-copy] { min-width: 0; }
   [data-film-kicker] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; margin: 0 0 0.5rem; color: hsl(0 0% 100% / 0.82); }

@@ -3,24 +3,27 @@ import { expect, test } from '@playwright/test'
 import { selectedOrganizations } from '../../src/data/profile'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
+// v6 replaces the organization carousel and its name index with the chapters band: one large
+// panel per organization, each a single link to its case study, in a native horizontal scroller
+// with snap points when the pinned rail does not run (reduced motion, narrow screens).
 for (const theme of ['light', 'dark'] as const) {
-  test(`organization names select their cards and stay readable in ${theme}`, async ({ page }) => {
+  test(`organization chapters reach their case studies and stay readable in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await page.goto('/about/')
-    const carousel = page.locator('[data-organization-carousel]')
-    const index = carousel.getByRole('navigation', { name: 'Choose an organization' })
-    const buttons = index.getByRole('button')
+    const band = page.locator('#about-organizations')
+    const chapters = band.locator('[data-about-chapter]')
 
-    await expect(buttons).toHaveCount(selectedOrganizations.length)
-    for (const [position, { label, projectId }] of selectedOrganizations.entries()) {
-      const button = index.getByRole('button', { name: `${String(position + 1).padStart(2, '0')} ${label}`, exact: true })
+    await expect(chapters).toHaveCount(selectedOrganizations.length)
+    for (const { label, projectId } of selectedOrganizations) {
+      const chapter = chapters.filter({ has: page.getByRole('heading', { level: 3, name: label, exact: true }) })
+      const link = chapter.getByRole('link')
 
-      await button.focus()
-      await page.keyboard.press('Enter')
-      await expect(button).toBeFocused()
-      await expect(button).toHaveAttribute('aria-pressed', 'true')
-      await expect(index.locator('[aria-pressed="true"]')).toHaveCount(1)
-      await expect(carousel.locator(`[data-carousel-item] a[href="/portfolio/${projectId}/"]`)).toBeVisible()
+      await expect(chapter).toHaveCount(1)
+      await expect(link).toHaveAttribute('href', `/portfolio/${projectId}/`)
+      await link.focus()
+      await expect(link).toBeFocused()
+      await expect(link).toBeInViewport()
+      await expect(link).toHaveCSS('outline-style', 'solid')
     }
     for (const width of [320, 390, 768, 1024, 1440]) {
       for (const size of [100, 200]) {
@@ -29,27 +32,37 @@ for (const theme of ['light', 'dark'] as const) {
           document.documentElement.style.fontSize = `${textSize}%`
           await document.fonts.ready
         }, size)
-        for (const button of await buttons.all()) {
-          const geometry = await button.evaluate(element => {
-            const bounds = element.getBoundingClientRect()
-            const range = document.createRange()
+        for (const chapter of await chapters.all()) {
+          const geometry = await chapter.evaluate(element => {
+            const link = element.querySelector('a')
+            const bounds = (link ?? element).getBoundingClientRect()
 
-            range.selectNodeContents(element)
             return {
               height: bounds.height,
-              fits: [...range.getClientRects()].every(rect => rect.width === 0 || (
-                rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1 && rect.bottom <= bounds.bottom + 1
-              ))
+              fits: [...element.querySelectorAll('h3, [data-about-chapter-span], [data-about-chapter-role]')].every(
+                copy => {
+                  const range = document.createRange()
+
+                  range.selectNodeContents(copy)
+                  return [...range.getClientRects()].every(
+                    rect =>
+                      rect.width === 0 ||
+                      (rect.left >= bounds.left - 1 &&
+                        rect.right <= bounds.right + 1 &&
+                        rect.bottom <= bounds.bottom + 1)
+                  )
+                }
+              )
             }
           })
 
           expect(geometry.height).toBeGreaterThanOrEqual(44)
           expect(geometry.fits, `Organization label must fit at ${width}px / ${size}%`).toBe(true)
         }
-        const selected = index.locator('[aria-pressed="true"]')
+        const last = chapters.last().getByRole('link')
 
-        await selected.focus()
-        await expect(selected).toHaveCSS('outline-style', 'solid')
+        await last.focus()
+        await expect(last).toHaveCSS('outline-style', 'solid')
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       }
     }
@@ -57,16 +70,16 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
-test.describe('Organization cards without JavaScript', () => {
+test.describe('Organization chapters without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
-  test('keeps all case studies available without inactive selection controls', async ({ page }) => {
+  test('keeps all case studies available without inactive progress controls', async ({ page }) => {
     await page.goto('/about/')
-    const carousel = page.locator('[data-organization-carousel]')
+    const band = page.locator('#about-organizations')
 
-    await expect(carousel.locator('[data-carousel-controls]')).toBeHidden()
+    await expect(band.locator('[data-about-chapters-progress]')).toBeHidden()
     for (const { projectId } of selectedOrganizations) {
-      await expect(carousel.locator(`[data-carousel-item] a[href="/portfolio/${projectId}/"]`)).toBeVisible()
+      await expect(band.locator(`[data-about-chapter] a[href="/portfolio/${projectId}/"]`)).toBeVisible()
     }
   })
 })
