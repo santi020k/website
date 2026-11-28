@@ -124,8 +124,15 @@ for (const theme of ['light', 'dark']) {
       }
     }
     await expectNoUnexpectedAccessibilityViolations(page)
+    // v6 lists every chapter, so the current one sits between its neighbours as a marked link.
+    const current = navigation.locator('a[aria-current="page"]')
+    const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
+
     await previous.focus()
-    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
+    await page.keyboard.press(tab)
+    await expect(current).toBeFocused()
+    await expect(current).toHaveAttribute('href', ESLINT_ARTICLE)
+    await page.keyboard.press(tab)
     await expect(next).toBeFocused()
     const title = next.locator('[data-post-series-title]')
     const focusedColor = await title.evaluate(element => getComputedStyle(element).color)
