@@ -9,7 +9,9 @@ for (const locale of ['en', 'es']) {
   const label = locale === 'es' ? 'Desplázate horizontalmente para leer más' : 'Scroll horizontally to read more'
   const route = `${locale === 'es' ? '/es' : ''}${article}`
 
-  test(`${locale} keeps the approved cue outside the active command through tab changes and resizing`, async ({ page }) => {
+  test(`${locale} keeps the approved cue outside the active command through tab changes and resizing`, async ({
+    page
+  }) => {
     await page.setViewportSize({ width: 390, height: 900 })
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
@@ -22,10 +24,12 @@ for (const locale of ['en', 'es']) {
       await group.getByRole('tab', { name: manager, exact: true }).click()
       await expect(cue).toBeVisible()
       await expect(pre).toHaveAccessibleDescription(label)
-      expect(await cue.evaluate(element => {
-        const command = element.parentElement?.querySelector('pre')
-        return Boolean(command && element.getBoundingClientRect().top >= command.getBoundingClientRect().bottom - 1)
-      })).toBe(true)
+      expect(
+        await cue.evaluate(element => {
+          const command = element.parentElement?.querySelector('pre')
+          return Boolean(command && element.getBoundingClientRect().top >= command.getBoundingClientRect().bottom - 1)
+        })
+      ).toBe(true)
       await expect(group.locator('[role="tabpanel"][hidden] [data-scroll-cue-message]:not([hidden])')).toHaveCount(0)
     }
     const original = await pre.innerText()
@@ -72,7 +76,10 @@ test('short commands stay quiet while synchronized overflowing commands retain g
   await page.reload()
   for (const group of await groups.all()) await expect(group.getByRole('tabpanel')).toHaveAttribute('data-value', 'bun')
   await expect(groups.last().getByRole('tabpanel').locator('[data-scroll-cue-message]')).toBeVisible()
-  await page.getByRole('navigation', { name: 'Page-end navigation', exact: true }).getByRole('link', { name: 'Back to Blog', exact: true }).click()
+  await page
+    .getByRole('navigation', { name: 'Page-end navigation', exact: true })
+    .getByRole('link', { name: 'Back to blog' })
+    .click()
   await expect(page).toHaveURL(/\/blog\/$/u)
   await page.goBack()
   await expect(groups.last().getByRole('tabpanel').locator('[data-scroll-cue-message]')).toBeVisible()

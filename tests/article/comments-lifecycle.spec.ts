@@ -7,7 +7,7 @@ const openComments = async (page: Page) => {
 
   await expect(fold).toBeVisible()
   await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition')
-  if (await fold.getAttribute('open') === null) await fold.locator('summary').click()
+  if ((await fold.getAttribute('open')) === null) await fold.locator('summary').click()
   await expect(fold).toHaveAttribute('open')
 }
 
@@ -52,7 +52,8 @@ const mockWidget = () => {
 
     const config = giscus.setConfig
 
-    if (typeof config !== 'object' || config === null || !('theme' in config) || typeof config.theme !== 'string') return
+    if (typeof config !== 'object' || config === null || !('theme' in config) || typeof config.theme !== 'string')
+      return
 
     document.body.dataset.theme = config.theme
   })
@@ -140,9 +141,12 @@ test('comments activation does not depend on IntersectionObserver', async ({ pag
   await page.addInitScript(() => {
     Object.defineProperty(window, 'IntersectionObserver', { configurable: true, value: undefined })
   })
-  await page.route('https://giscus.app/client.js', route => route.fulfill({
-    contentType: 'application/javascript', body: ''
-  }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: ''
+    })
+  )
   await page.goto(await firstPostPath(page))
   await expect(page.locator('#comments script')).toHaveCount(0)
   await openComments(page)
@@ -196,7 +200,8 @@ test('direct comments fragments and client navigation open the disclosure', asyn
 
     link.href = href
     link.textContent = 'Open article comments'
-    document.querySelector('main')?.appendChild(link)
+    // The v6 footer rises over the end of main, so author the link in the opening stage.
+    document.querySelector('main [data-mono-stage]')?.appendChild(link)
   }, `${path}#comments`)
   await page.getByRole('link', { name: 'Open article comments', exact: true }).click()
   await expect(page).toHaveURL(`${path}#comments`)
@@ -209,9 +214,12 @@ test('direct comments fragments and client navigation open the disclosure', asyn
 })
 
 test('a comments fragment on the current article opens the fold', async ({ page }) => {
-  await page.route('https://giscus.app/client.js', route => route.fulfill({
-    contentType: 'application/javascript', body: `(${mockClient.toString()})()`
-  }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `(${mockClient.toString()})()`
+    })
+  )
   await fulfillWidget(page)
   await page.goto(LONG_POST_PATH)
   await page.evaluate(() => {
@@ -219,7 +227,8 @@ test('a comments fragment on the current article opens the fold', async ({ page 
 
     link.href = '#comments'
     link.textContent = 'Read article comments'
-    document.querySelector('main')?.appendChild(link)
+    // The v6 footer rises over the end of main, so author the link in the opening stage.
+    document.querySelector('main [data-mono-stage]')?.appendChild(link)
   })
   await page.getByRole('link', { name: 'Read article comments', exact: true }).click()
   await expect(page.locator('[data-discussion-fold]')).toHaveAttribute('open')
@@ -228,7 +237,10 @@ test('a comments fragment on the current article opens the fold', async ({ page 
 
 const delayedResources = [
   { delayedResource: 'client', beforeToggle: (_page: Page) => Promise.resolve() },
-  { delayedResource: 'widget', beforeToggle: async (page: Page) => expect(page.locator('iframe.giscus-frame')).toHaveCount(1) }
+  {
+    delayedResource: 'widget',
+    beforeToggle: async (page: Page) => expect(page.locator('iframe.giscus-frame')).toHaveCount(1)
+  }
 ]
 
 for (const { delayedResource, beforeToggle } of delayedResources) {
@@ -248,7 +260,10 @@ for (const { delayedResource, beforeToggle } of delayedResources) {
     await page.route('https://giscus.app/widget?*', async route => {
       if (delayedResource === 'widget') await pending
 
-      await route.fulfill({ contentType: 'text/html', body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>` })
+      await route.fulfill({
+        contentType: 'text/html',
+        body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>`
+      })
     })
 
     try {
@@ -263,9 +278,13 @@ for (const { delayedResource, beforeToggle } of delayedResources) {
       await expect(page.locator('#comments script')).toHaveAttribute('data-theme', 'transparent_dark')
 
       await page.evaluate(() => {
-        window.dispatchEvent(new MessageEvent('message', {
-          origin: 'https://giscus.app', source: window, data: { giscus: { resizeHeight: 300 } }
-        }))
+        window.dispatchEvent(
+          new MessageEvent('message', {
+            origin: 'https://giscus.app',
+            source: window,
+            data: { giscus: { resizeHeight: 300 } }
+          })
+        )
       })
 
       release()
@@ -282,9 +301,13 @@ for (const { delayedResource, beforeToggle } of delayedResources) {
   })
 }
 
-const fulfillWidget = (page: Page) => page.route('https://giscus.app/widget?*', route => route.fulfill({
-  contentType: 'text/html', body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>`
-}))
+const fulfillWidget = (page: Page) =>
+  page.route('https://giscus.app/widget?*', route =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>`
+    })
+  )
 
 test('a blocked comments client hides the mount and points readers to GitHub', async ({ page }) => {
   await page.route('https://giscus.app/client.js', route => route.abort())
@@ -352,9 +375,7 @@ test('an error on an abandoned client leaves both article sections unchanged', a
 
     await route.fulfill({
       contentType: 'application/javascript',
-      body: requests === 1 ?
-        'document.currentScript.dataset.mockLoaded = "true"' :
-        `(${mockClient.toString()})()`
+      body: requests === 1 ? 'document.currentScript.dataset.mockLoaded = "true"' : `(${mockClient.toString()})()`
     })
   })
   await fulfillWidget(page)
@@ -435,9 +456,12 @@ const expectDiscussionReady = async (page: Page) => {
 
 test('a client that never mounts the widget falls back to GitHub after the deadline', async ({ page }) => {
   await page.clock.install()
-  await page.route('https://giscus.app/client.js', route => route.fulfill({
-    contentType: 'application/javascript', body: ''
-  }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: ''
+    })
+  )
   await page.goto(LONG_POST_PATH)
   await openComments(page)
   await expect(page.locator('#comments script')).toHaveCount(1)
@@ -451,12 +475,18 @@ test('a client that never mounts the widget falls back to GitHub after the deadl
 
 test('a widget that never reports ready falls back to GitHub after the deadline', async ({ page }) => {
   await page.clock.install()
-  await page.route('https://giscus.app/client.js', route => route.fulfill({
-    contentType: 'application/javascript', body: `(${mockClient.toString()})()`
-  }))
-  await page.route('https://giscus.app/widget?*', route => route.fulfill({
-    contentType: 'text/html', body: '<html><body>Silent widget</body></html>'
-  }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `(${mockClient.toString()})()`
+    })
+  )
+  await page.route('https://giscus.app/widget?*', route =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<html><body>Silent widget</body></html>'
+    })
+  )
   await page.goto(LONG_POST_PATH)
   await openComments(page)
   await expect(page.frameLocator('iframe.giscus-frame').locator('body')).toHaveText('Silent widget')
@@ -496,7 +526,10 @@ for (const lateResource of ['client', 'widget']) {
         await pending
       }
 
-      await route.fulfill({ contentType: 'text/html', body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>` })
+      await route.fulfill({
+        contentType: 'text/html',
+        body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>`
+      })
     })
 
     try {
@@ -527,13 +560,18 @@ for (const lateResource of ['client', 'widget']) {
 
 test('a zero-height widget message does not complete initialization', async ({ page }) => {
   await page.clock.install()
-  await page.route('https://giscus.app/client.js', route => route.fulfill({
-    contentType: 'application/javascript', body: `(${mockClient.toString()})()`
-  }))
-  await page.route('https://giscus.app/widget?*', route => route.fulfill({
-    contentType: 'text/html',
-    body: '<html><body><script>parent.postMessage({ giscus: { resizeHeight: 0 } }, new URL(document.referrer).origin)</script></body></html>'
-  }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `(${mockClient.toString()})()`
+    })
+  )
+  await page.route('https://giscus.app/widget?*', route =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<html><body><script>parent.postMessage({ giscus: { resizeHeight: 0 } }, new URL(document.referrer).origin)</script></body></html>'
+    })
+  )
   await page.goto(LONG_POST_PATH)
   await openComments(page)
   const widget = page.frameLocator('iframe.giscus-frame').locator('body')
@@ -557,13 +595,19 @@ test('a reader who scrolls away from a pending widget can load it on return', as
     release = resolve
   })
 
-  await page.route('https://giscus.app/client.js', route => route.fulfill({
-    contentType: 'application/javascript', body: `(${mockClient.toString()})()`
-  }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `(${mockClient.toString()})()`
+    })
+  )
   await page.route('https://giscus.app/widget?*', async route => {
     widgetRequests += 1
     await pending
-    await route.fulfill({ contentType: 'text/html', body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>` })
+    await route.fulfill({
+      contentType: 'text/html',
+      body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>`
+    })
   })
 
   try {
@@ -590,9 +634,12 @@ test('a reader who scrolls away from a pending widget can load it on return', as
 test('a ready widget cancels the initialization deadline', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.clock.install()
-  await page.route('https://giscus.app/client.js', route => route.fulfill({
-    contentType: 'application/javascript', body: `(${mockClient.toString()})()`
-  }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `(${mockClient.toString()})()`
+    })
+  )
   await fulfillWidget(page)
   await page.goto(LONG_POST_PATH)
   await openComments(page)
@@ -635,10 +682,12 @@ test('an old article deadline cannot finish the next widget', async ({ page }) =
   await expect(page.locator('#comments script')).toHaveCount(0)
   await expect(page.locator('#comments [data-giscus-loading]')).toBeHidden()
   await expect(page.locator('#comments [data-giscus-error]')).toBeEmpty()
-  expect(await abandoned.evaluate(section => ({
-    connected: section.isConnected,
-    error: section.querySelector('[data-giscus-error]')?.textContent
-  }))).toEqual({ connected: false, error: '' })
+  expect(
+    await abandoned.evaluate(section => ({
+      connected: section.isConnected,
+      error: section.querySelector('[data-giscus-error]')?.textContent
+    }))
+  ).toEqual({ connected: false, error: '' })
 
   await openComments(page)
   await expect.poll(() => requests).toBe(2)
@@ -658,9 +707,12 @@ test('a late client whose widget stays silent reaches a second bounded fallback'
     await pending
     await route.fulfill({ contentType: 'application/javascript', body: `(${mockClient.toString()})()` })
   })
-  await page.route('https://giscus.app/widget?*', route => route.fulfill({
-    contentType: 'text/html', body: '<html><body>Silent widget</body></html>'
-  }))
+  await page.route('https://giscus.app/widget?*', route =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<html><body>Silent widget</body></html>'
+    })
+  )
 
   try {
     await page.goto(LONG_POST_PATH)
@@ -684,12 +736,18 @@ test('a late client whose widget stays silent reaches a second bounded fallback'
 
 test('comments mount once and retain live theme changes after article navigation', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
-  await page.route('https://giscus.app/client.js', route => route.fulfill({
-    contentType: 'application/javascript', body: `(${mockClient.toString()})()`
-  }))
-  await page.route('https://giscus.app/widget?*', route => route.fulfill({
-    contentType: 'text/html', body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>`
-  }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `(${mockClient.toString()})()`
+    })
+  )
+  await page.route('https://giscus.app/widget?*', route =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<html><body><script>(${mockWidget.toString()})()</script></body></html>`
+    })
+  )
 
   const path = await firstPostPath(page)
 

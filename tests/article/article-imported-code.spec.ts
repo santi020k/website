@@ -48,15 +48,17 @@ for (const theme of ['light', 'dark'] as const) {
 
     await page.setViewportSize({ width: 320, height: 1000 })
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
-    const headersFit = await figures.locator('figcaption').evaluateAll(headers => headers.every(header => {
-      const bounds = header.getBoundingClientRect()
+    const headersFit = await figures.locator('figcaption').evaluateAll(headers =>
+      headers.every(header => {
+        const bounds = header.getBoundingClientRect()
 
-      return Array.from(header.querySelectorAll('button, .ui-code__label')).every(control => {
-        const box = control.getBoundingClientRect()
+        return Array.from(header.querySelectorAll('button, .ui-code__label')).every(control => {
+          const box = control.getBoundingClientRect()
 
-        return box.left >= bounds.left && box.right <= bounds.right && box.bottom <= bounds.bottom
+          return box.left >= bounds.left && box.right <= bounds.right && box.bottom <= bounds.bottom
+        })
       })
-    }))
+    )
     expect(headersFit).toBe(true)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
@@ -85,13 +87,17 @@ test('imported examples reconnect after navigation with unique descriptions', as
   await page.goto(article)
   const imported = page.locator('[data-article-code-folio]').nth(1)
   await expect(imported.locator('[data-code-preview] pre')).toHaveAccessibleDescription(cueText)
-  await page.getByRole('navigation', { name: 'Page-end navigation', exact: true })
-    .getByRole('link', { name: 'Back to Blog', exact: true }).click()
+  await page
+    .getByRole('navigation', { name: 'Page-end navigation', exact: true })
+    .getByRole('link', { name: 'Back to blog' })
+    .click()
   await expect(page).toHaveURL(/\/blog\/$/u)
   await page.goBack()
   await expect(imported.locator('[data-code-preview] pre')).toHaveAccessibleDescription(cueText)
   await expect(page.locator('[data-article-code-folio] [data-scroll-cue-message]')).toHaveCount(7)
-  const ids = await page.locator('[data-article-code-folio] [data-scroll-cue-message]').evaluateAll(cues => cues.map(cue => cue.id))
+  const ids = await page
+    .locator('[data-article-code-folio] [data-scroll-cue-message]')
+    .evaluateAll(cues => cues.map(cue => cue.id))
   expect(new Set(ids).size).toBe(ids.length)
 })
 

@@ -24,7 +24,8 @@ for (const theme of ['light', 'dark'] as const) {
     const content = await viewport.innerText()
 
     await expect(cue).toBeVisible()
-    await expect(surface).toHaveCSS('border-top-right-radius', '28px')
+    // v6 rules tables like the studio's index rows: an ink rule above the labels, no sculpted corner.
+    await expect(surface).toHaveCSS('border-top-width', '1px')
     await expect(viewport).toHaveAccessibleDescription(cueText)
     await viewport.focus()
     const before = await cue.boundingBox()
@@ -65,13 +66,17 @@ test('reconnects table guidance after client navigation', async ({ page }) => {
   await page.goto(article)
   const cue = page.locator('[data-article-table-folio] [data-scroll-cue-message]').first()
   await expect(cue).toBeVisible()
-  await page.getByRole('navigation', { name: 'Page-end navigation', exact: true })
-    .getByRole('link', { name: 'Back to Blog', exact: true }).click()
+  await page
+    .getByRole('navigation', { name: 'Page-end navigation', exact: true })
+    .getByRole('link', { name: 'Back to blog' })
+    .click()
   await expect(page).toHaveURL(/\/blog\/$/u)
   await page.goBack()
   await expect(cue).toBeVisible()
-  await expect(page.locator('[data-prose-table]').first())
-    .toHaveAttribute('aria-describedby', 'article-table-scroll-cue-1')
+  await expect(page.locator('[data-prose-table]').first()).toHaveAttribute(
+    'aria-describedby',
+    'article-table-scroll-cue-1'
+  )
 })
 
 test.describe('without JavaScript', () => {

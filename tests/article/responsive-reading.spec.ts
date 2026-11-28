@@ -4,6 +4,8 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 import { waitForReadingRuntime } from '../helpers/rendering'
 
 const LONG_ARTICLE = '/blog/run-repo-on-mac-with-silo-dxmt/'
+const ECOSYSTEM_ARTICLE = '/blog/building-santi020k-developer-tool-ecosystem/'
+const ECOSYSTEM_FRAGMENT = 'og-and-auth-share-machinery-without-stealing-product-ownership'
 const LONG_TITLE_ARTICLE =
   '/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/'
 
@@ -203,7 +205,9 @@ for (const theme of ['light', 'dark'] as const) {
       await page.setViewportSize({ width: 1440, height: 900 })
       await page.emulateMedia({ forcedColors: 'active' })
 
-      for (const route of [LONG_ARTICLE, '/portfolio/smith-commerce/']) {
+      // v6 case studies mark their flat section list with an underline in forced colours; the
+      // ruled marker belongs to the article chapter contents.
+      for (const route of [LONG_ARTICLE, '/blog/why-developer-experience-work-should-be-measured-like-product-work/']) {
         await page.goto(route)
         await settleLayout(page)
         const navigation = await openContents(page)
@@ -270,10 +274,10 @@ for (const theme of ['light', 'dark'] as const) {
           await expect(page).toHaveURL(/\/$/u)
           await navigateWithClientRouter(
             page,
-            page.locator('[data-home-showcase="projects"] a[href="/portfolio/lumen-ui/"]'),
-            '/portfolio/lumen-ui/'
+            page.locator(`[data-mono-writing-row][href="${ECOSYSTEM_ARTICLE}"]`),
+            ECOSYSTEM_ARTICLE
           )
-          await expect(page).toHaveURL(/\/portfolio\/lumen-ui\/$/u)
+          await expect(page).toHaveURL(new RegExp(`${ECOSYSTEM_ARTICLE}$`, 'u'))
           // Document identity proves a client swap without timestamp precision differences.
           expect(await initialDocument.evaluate(node => node === document)).toBe(true)
           await initialDocument.dispose()
@@ -292,17 +296,25 @@ for (const theme of ['light', 'dark'] as const) {
               .evaluate(header => Number.parseFloat(getComputedStyle(header).paddingTop))
           ).toBe((12 * Number.parseFloat(fontSize)) / 100)
           const navigation = await openContents(page)
-          const link = navigation.locator('a[href="#technical-highlights"]')
+          const link = navigation.locator(`a[href="#${ECOSYSTEM_FRAGMENT}"]`)
+          // The arrival marker opens above an article heading inside its row, so the row's
+          // position is the one that must hold steady.
           const initialTargetTop = await page
-            .locator('#technical-highlights')
-            .evaluate(heading => heading.getBoundingClientRect().top + scrollY)
+            .locator(`#${ECOSYSTEM_FRAGMENT}`)
+            .evaluate(
+              heading =>
+                (heading.closest('[data-section-reference-row]') ?? heading).getBoundingClientRect().top + scrollY
+            )
 
           await link.focus()
           await page.keyboard.press('Enter')
           await expect
             .poll(() =>
-              page.locator('#technical-highlights').evaluate(heading => {
-                const padding = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+              page.locator(`#${ECOSYSTEM_FRAGMENT}`).evaluate(heading => {
+                // Article headings add their own scroll margin, which clears the section controls.
+                const padding =
+                  Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+                  Number.parseFloat(getComputedStyle(heading).scrollMarginTop)
 
                 return Math.abs(heading.getBoundingClientRect().top - padding)
               })
@@ -310,9 +322,16 @@ for (const theme of ['light', 'dark'] as const) {
             .toBeLessThanOrEqual(1)
           await expect
             .poll(() =>
-              page.locator('#technical-highlights').evaluate(heading => heading.getBoundingClientRect().top + scrollY)
+              page
+                .locator(`#${ECOSYSTEM_FRAGMENT}`)
+                .evaluate(
+                  heading =>
+                    (heading.closest('[data-section-reference-row]') ?? heading).getBoundingClientRect().top + scrollY
+                )
             )
             .toBeCloseTo(initialTargetTop, 0)
+          // Following a link closes the narrow chapter menu; reopen it to read the marker.
+          await openContents(page)
           await expect(link).toHaveAttribute('aria-current', 'location')
           await expect(navigation.locator('[aria-current="location"]')).toHaveCount(1)
         })
@@ -363,35 +382,39 @@ for (const theme of ['light', 'dark'] as const) {
         for (const width of [320, 375, 768, 1440]) {
           await page.setViewportSize({ width, height: 900 })
           await settleLayout(page)
-          await expectWithinScreen(page.locator('.history-hero-print'))
-          await expectWithinScreen(page.locator('.history-era-actions a'))
+          // v6 opens /history/ on a note and shows each era's desktop and mobile captures.
+          await expectWithinScreen(page.locator('[data-history-note]'))
+          await expectWithinScreen(page.locator('[data-history-era-actions] a'))
 
-          const previewsFit = await page.locator('.history-hero-exhibit').evaluate(async element => {
-            const exhibit = element.getBoundingClientRect()
-            const images = [...element.querySelectorAll('img')]
+          const previewsFit = await page
+            .locator('[data-history-era-captures]')
+            .first()
+            .evaluate(async element => {
+              const exhibit = element.getBoundingClientRect()
+              const images = [...element.querySelectorAll('img')]
 
-            await Promise.all(images.map(image => image.decode()))
+              await Promise.all(images.map(image => image.decode()))
 
-            const captionsFit = [...element.querySelectorAll('figcaption')].every(
-              caption => caption.scrollWidth <= caption.clientWidth + 1
-            )
+              const captionsFit = [...element.querySelectorAll('figcaption')].every(
+                caption => caption.scrollWidth <= caption.clientWidth + 1
+              )
 
-            const imagesFit =
-              images.length === 3 &&
-              images.every(image => {
-                const bounds = image.getBoundingClientRect()
+              const imagesFit =
+                images.length === 2 &&
+                images.every(image => {
+                  const bounds = image.getBoundingClientRect()
 
-                return (
-                  bounds.left >= exhibit.left - 1 &&
-                  bounds.right <= exhibit.right + 1 &&
-                  Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.01
-                )
-              })
+                  return (
+                    bounds.left >= exhibit.left - 1 &&
+                    bounds.right <= exhibit.right + 1 &&
+                    Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.01
+                  )
+                })
 
-            return element.scrollWidth <= element.clientWidth + 1 && captionsFit && imagesFit
-          })
+              return element.scrollWidth <= element.clientWidth + 1 && captionsFit && imagesFit
+            })
 
-          expect(previewsFit, 'All three complete captures and their captions fit inside the hero exhibit').toBe(true)
+          expect(previewsFit, 'Both complete captures and their captions fit inside the current era').toBe(true)
         }
       }
     })
@@ -415,10 +438,13 @@ for (const theme of ['light', 'dark'] as const) {
           const imageIsIntact = await cover.evaluate(image => {
             if (!(image instanceof HTMLImageElement)) return false
             const bounds = image.getBoundingClientRect()
+            // v6 runs the article cover across the band and crops it with object-fit rather than
+            // letterboxing, so the art is never distorted and always fills at least its own 16:9.
             return (
               image.complete &&
               image.naturalWidth > 0 &&
-              Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.01
+              getComputedStyle(image).objectFit === 'cover' &&
+              bounds.height >= bounds.width * 0.5625 - 1
             )
           })
           expect(imageIsIntact).toBe(true)
@@ -430,7 +456,9 @@ for (const theme of ['light', 'dark'] as const) {
 
     for (const { route, fragment, label } of [
       { route: LONG_ARTICLE, fragment: 'troubleshooting-notes', label: 'article' },
-      { route: '/portfolio/lumen-ui/', fragment: 'technical-highlights', label: 'project' }
+      // v6 case studies use their own flat section list, so the second shared reading layout
+      // is another long article.
+      { route: ECOSYSTEM_ARTICLE, fragment: 'what-i-want-to-improve-next', label: 'second article' }
     ]) {
       test(`${label} reading layout yields space to enlarged text at tablet widths`, async ({ page }) => {
         await page.setViewportSize({ width: 1024, height: 900 })
@@ -461,13 +489,23 @@ for (const theme of ['light', 'dark'] as const) {
           await page.setViewportSize({ width, height: 900 })
           await settleLayout(page)
 
-          const lines = await page.locator('[data-editorial-meta-group] dt').evaluateAll(labels =>
+          const lines = await page.locator('[data-post-stage-meta] dt:not(.sr-only)').evaluateAll(labels =>
             labels.map(label => {
-              const range = document.createRange()
+              // v6 labels wrap their word in a parenthesised span, so count the lines the text
+              // occupies rather than the inline boxes it is split into.
+              const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT)
+              const tops = new Set<number>()
+              let node = walker.nextNode()
 
-              range.selectNodeContents(label)
+              while (node) {
+                const range = document.createRange()
 
-              return range.getClientRects().length
+                range.selectNodeContents(node)
+                for (const rect of range.getClientRects()) if (rect.width > 0) tops.add(Math.round(rect.top))
+                node = walker.nextNode()
+              }
+
+              return tops.size
             })
           )
 
@@ -567,18 +605,23 @@ for (const theme of ['light', 'dark'] as const) {
       // This mouse-wheel interaction requires a desktop context, including WebKit.
       test.use({ isMobile: false })
 
-      test('project details can be scrolled in a short desktop viewport', async ({ page }) => {
-        await page.setViewportSize({ width: 1024, height: 600 })
-        await page.goto('/portfolio/lumen-ui/')
+      // v6 case studies list their details in the sheet; the scrolling rail is the article's.
+      test('article contents can be scrolled in a short desktop viewport', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 600 })
+        await page.goto(LONG_ARTICLE)
         await settleLayout(page)
-        await page.getByRole('heading', { name: 'What Lumen 4 brings together' }).scrollIntoViewIfNeeded()
+        await page.locator('.prose-santi h2').nth(2).scrollIntoViewIfNeeded()
 
-        const rail = page.getByRole('complementary', { name: 'Project details' })
+        const rail = page.getByRole('complementary', { name: 'Article navigation' })
 
+        // Open every chapter so the contents outgrow the short viewport.
+        await rail.evaluate(element => {
+          for (const chapter of element.querySelectorAll('details')) chapter.open = true
+        })
         await rail.hover()
         for (let step = 0; step < 5; step += 1) await page.mouse.wheel(0, 500)
         await expect.poll(() => rail.evaluate(element => element.scrollTop)).toBeGreaterThan(0)
-        await expect(rail.getByRole('region', { name: 'Focus', exact: true }).locator('dd').last()).toBeInViewport({
+        await expect(rail.locator('[data-chapter-list] a').last()).toBeInViewport({
           ratio: 1
         })
         await expectWithinScreen(rail)
@@ -642,7 +685,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto('/portfolio/lumen-ui/')
       await expect(page.locator('html')).toHaveCSS('font-size', '32px')
       await settleLayout(page)
-      await expectWithinScreen(page.locator('.editorial-detail-hero [data-site-pill], .editorial-detail-hero p'))
+      await expectWithinScreen(page.locator('[data-case-stage] a, [data-case-stage] p'))
     })
 
     test('resume contacts and PDF actions remain readable with enlarged text', async ({ page }) => {
