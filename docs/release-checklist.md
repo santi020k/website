@@ -9,8 +9,8 @@ pull request rather than growing a log here.
 `release/v6.0.0` opens the v6 Monochrome design era from published v5.3.0 (`a068e927`).
 It replaces the home page, opens `/work/` on a Selected work stage and gallery, and moves
 every route to the monochrome palette, Inter typography, the dot-led header, and the night
-footer ([style guide](monochrome-style-guide.md)). Public URLs stay compatible and visitors
-need no migration. The major Changeset requests v6.0.0; the Release workflow generates the
+footer ([style guide](monochrome-style-guide.md)). Visitors need no migration: the URLs v6
+retires (merged blog topics and single-project technology pages) answer with 301 redirects. The major Changeset requests v6.0.0; the Release workflow generates the
 version bump and changelog after integration into `main`.
 
 ### Design-era gates
@@ -32,6 +32,12 @@ version bump and changelog after integration into `main`.
   Text is drawn as paths, so the output no longer depends on the machine's fonts.
 - [x] Merge `release/v5.4.0` (Quality v2 and archive task caching) into this release. If its
   pull request lands on `main` first, rebase this branch onto `main` before opening the v6 PR.
+- [x] Freeze v1–v4 as built archives in `packages/website-history/archives/`
+  (`pnpm run history:freeze vN <dist>`), checked against `archives.json` during assembly, and
+  remove `apps/v1`–`apps/v4`. v5 still builds from `apps/v5`.
+- [ ] v5.4.0 never deployed on its own: its CI changes ship inside v6.0.0, and its changelog entry
+  stays. Tag `v5.4.0` on the `release/v5.4.0` head (`6eb57b14`) so the entry has a tag; do not
+  create a GitHub Release or deployment for it.
 
 ### Before the pull request
 
@@ -57,7 +63,8 @@ version bump and changelog after integration into `main`.
 ### Merge and deploy
 
 - [ ] Record the current healthy Cloudflare production deployment ID and its source
-  commit before merging, so v5.4.0 can be rolled back without moving published tags.
+  commit before merging, so v5.3.0 (production until v6 deploys) can be rolled back without
+  moving published tags.
 
 - [ ] Add the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret so scheduled publishing can deploy
   due posts (see [deployment](deployment.md)), and install the Renovate GitHub app (see
