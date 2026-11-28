@@ -15,7 +15,7 @@
   "semanticCommits": "enabled",
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
-  "ignorePaths": ["apps/v1/**", "apps/v2/**", "apps/v3/**", "apps/v4/**", "apps/v5/**"],
+  "ignorePaths": ["apps/v5/**"],
   "packageRules": [
     {
       "description": "TypeScript 7 lacks the programmatic API Astro and MDX tooling need (docs/dependency-security.md).",

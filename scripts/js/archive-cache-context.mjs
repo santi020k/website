@@ -6,8 +6,9 @@ export const archiveEnvironment = environment =>
   Object.fromEntries(Object.entries(environment).filter(([key]) => !key.startsWith('GIT_')))
 
 /**
- * Archive project durations depend on the calendar day, not the build's wall-clock time.
- * Pin that day for the entire build, including builds that cross midnight.
+ * The v5 archive's project durations depend on the calendar day, not the build's wall-clock
+ * time. Pin that day for the entire build, including builds that cross midnight. (v1–v4 are
+ * frozen builds in packages/website-history/archives/ and never rebuild.)
  * @param {{ now: Date, runtime: string, timezone: string, history: string }} input
  */
 export const archiveIdentity = ({ now, runtime, timezone, history }) => {
@@ -31,9 +32,9 @@ export const archiveCacheContext = ({ cwd = process.cwd(), now = new Date(), env
   try {
     if (git(['rev-parse', '--is-shallow-repository']) !== 'false') throw new Error('Incomplete Git history')
 
-    // Resume metadata reads commit dates inside these archives. Include history,
+    // The v5 resume reads commit dates inside its archive. Include history,
     // not only file bytes: an amended commit can change a date without changing its tree.
-    const history = git(['log', '--format=%H:%cI', '--', 'apps/v3', 'apps/v4'])
+    const history = git(['log', '--format=%H:%cI', '--', 'apps/v5'])
 
     return { ...archiveIdentity({ now, runtime, timezone, history }), reusable: true }
   } catch {

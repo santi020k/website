@@ -74,8 +74,9 @@ Use Astro's `Image` or `Picture` and the existing site media wrappers. Supply me
 text, intrinsic dimensions, accurate `sizes`, and bounded responsive widths. Keep originals
 when they are source material; measure generated browser assets before claiming size savings.
 
-Do not delete historical `apps/v1` through `apps/v5` assets as unused current-site code.
-They are intentionally published under versioned routes. Generated OG aliases also have
+Do not delete the historical `apps/v5` site as unused current-site code. Earlier eras are
+frozen builds in `packages/website-history/archives/`; both are published under versioned
+routes, and nothing in `src/` needs to be kept for them. Generated OG aliases also have
 compatibility consumers: inspect the generator and manifest before removing a duplicate.
 
 ## Verification

@@ -11,8 +11,9 @@ header, footer, and fixed guides) that every route inherits. Follow
 [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
 `release/v5.4.0` (Quality v2 and archive task caching) is merged into this release; if its
 pull request lands on `main` first, rebase this branch onto `main`. The v5 design is frozen into
-`apps/v5` and `/history/` lists v6 as the current chapter. Preserve historical designs in
-`apps/v1` through `apps/v5`; current-site changes belong at the repository root.
+`apps/v5` and `/history/` lists v6 as the current chapter. Preserve the v5 design in `apps/v5`;
+v1–v4 are frozen builds in `packages/website-history/archives/` (`pnpm run history:freeze`).
+Current-site changes belong at the repository root.
 `docs/release-checklist.md` lists the remaining gates.
 
 ## Authorship and agent files
@@ -55,7 +56,8 @@ pull request lands on `main` first, rebase this branch onto `main`. The v5 desig
 | `src/utils/` | Shared TypeScript utilities |
 | `src/types/` | Shared TypeScript type modules (`src/types.ts` re-exports) |
 | `tests/<area>/` | Playwright specs grouped by area (`article/`, `project/`, `search/`, `site/`, …) |
-| `apps/v1`–`apps/v5` | Frozen historical site archives assembled under `/v1/`–`/v5/` |
+| `apps/v5` | The preserved v5 site, built and assembled under `/v5/` |
+| `packages/website-history/archives/` | Frozen builds of earlier eras, unpacked under `/v1/`–`/v4/` |
 | `public/` | Static assets served as-is |
 
 ## Code Conventions

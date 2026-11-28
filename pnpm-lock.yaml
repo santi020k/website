@@ -49,15 +49,6 @@ catalogs:
     '@cspell/dict-es-es':
       specifier: 3.0.9
       version: 3.0.9
-    '@iconify-json/hugeicons':
-      specifier: 1.2.36
-      version: 1.2.36
-    '@iconify-json/mdi':
-      specifier: 1.2.3
-      version: 1.2.3
-    '@iconify-json/solar':
-      specifier: 1.2.16
-      version: 1.2.16
     '@iconify-json/tabler':
       specifier: ^1.2.46
       version: 1.2.46
@@ -70,13 +61,7 @@ catalogs:
     '@santi020k/commitprompt':
       specifier: ^1.1.0
       version: 1.1.0
-    '@santi020k/lumen':
-      specifier: 4.4.0
-      version: 4.4.0
     '@santi020k/lumen-astro':
-      specifier: 4.4.0
-      version: 4.4.0
-    '@santi020k/lumen-core':
       specifier: 4.4.0
       version: 4.4.0
     '@santi020k/og':
@@ -521,289 +506,6 @@ importers:
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
-  apps/v1:
-    dependencies:
-      '@santi020k/website-history':
-        specifier: workspace:*
-        version: link:../../packages/website-history
-      '@tailwindcss/typography':
-        specifier: 'catalog:'
-        version: 0.5.20(tailwindcss@4.3.5)
-      astro:
-        specifier: 'catalog:'
-        version: 7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-      astro-icon:
-        specifier: 'catalog:'
-        version: 1.2.0
-      hastscript:
-        specifier: 'catalog:'
-        version: 9.0.3
-      mdast-util-directive:
-        specifier: 'catalog:'
-        version: 3.2.0(supports-color@7.2.0)
-      mdast-util-to-markdown:
-        specifier: 'catalog:'
-        version: 2.2.3
-      mdast-util-to-string:
-        specifier: 'catalog:'
-        version: 4.0.0
-      reading-time:
-        specifier: 'catalog:'
-        version: 1.5.0
-      unified:
-        specifier: 'catalog:'
-        version: 11.0.5
-      unist-util-visit:
-        specifier: 'catalog:'
-        version: 5.2.0
-      vfile:
-        specifier: 'catalog:'
-        version: 6.0.3
-    devDependencies:
-      '@astrojs/check':
-        specifier: 'catalog:'
-        version: 0.9.12(prettier@3.10.1)(typescript@6.0.3)
-      '@iconify-json/hugeicons':
-        specifier: 'catalog:'
-        version: 1.2.36
-      '@iconify-json/mdi':
-        specifier: 'catalog:'
-        version: 1.2.3
-      '@iconify-json/solar':
-        specifier: 'catalog:'
-        version: 1.2.16
-      '@iconify-json/tabler':
-        specifier: 'catalog:'
-        version: 1.2.46
-      '@types/hast':
-        specifier: 'catalog:'
-        version: 3.0.5
-      '@types/mdast':
-        specifier: 'catalog:'
-        version: 4.0.4
-      '@types/unist':
-        specifier: 'catalog:'
-        version: 3.0.3
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
-  apps/v2:
-    dependencies:
-      '@astrojs/rss':
-        specifier: 'catalog:'
-        version: 4.0.19
-      '@santi020k/website-history':
-        specifier: workspace:*
-        version: link:../../packages/website-history
-      '@tailwindcss/typography':
-        specifier: 'catalog:'
-        version: 0.5.20(tailwindcss@4.3.5)
-      astro:
-        specifier: 'catalog:'
-        version: 7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-      astro-icon:
-        specifier: 'catalog:'
-        version: 1.2.0
-      hastscript:
-        specifier: 'catalog:'
-        version: 9.0.3
-      mdast-util-directive:
-        specifier: 'catalog:'
-        version: 3.2.0(supports-color@7.2.0)
-      mdast-util-to-markdown:
-        specifier: 'catalog:'
-        version: 2.2.3
-      mdast-util-to-string:
-        specifier: 'catalog:'
-        version: 4.0.0
-      reading-time:
-        specifier: 'catalog:'
-        version: 1.5.0
-      unified:
-        specifier: 'catalog:'
-        version: 11.0.5
-      unist-util-visit:
-        specifier: 'catalog:'
-        version: 5.2.0
-      vfile:
-        specifier: 'catalog:'
-        version: 6.0.3
-    devDependencies:
-      '@astrojs/check':
-        specifier: 'catalog:'
-        version: 0.9.12(prettier@3.10.1)(typescript@6.0.3)
-      '@iconify-json/tabler':
-        specifier: 'catalog:'
-        version: 1.2.46
-      '@types/hast':
-        specifier: 'catalog:'
-        version: 3.0.5
-      '@types/mdast':
-        specifier: 'catalog:'
-        version: 4.0.4
-      '@types/unist':
-        specifier: 'catalog:'
-        version: 3.0.3
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
-  apps/v3:
-    dependencies:
-      '@astrojs/rss':
-        specifier: 'catalog:'
-        version: 4.0.19
-      '@santi020k/lumen-astro':
-        specifier: 'catalog:'
-        version: 4.4.0(patch_hash=ea0370e7893a566055e487a46302fece0a866c99703ba39cb6a0a48d854a26f9)(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@santi020k/og':
-        specifier: 'catalog:'
-        version: 1.2.2(@types/node@24.19.2)
-      '@santi020k/theme':
-        specifier: catalog:archive
-        version: 2.0.1
-      '@santi020k/website-history':
-        specifier: workspace:*
-        version: link:../../packages/website-history
-      '@tailwindcss/typography':
-        specifier: 'catalog:'
-        version: 0.5.20(tailwindcss@4.3.5)
-      astro:
-        specifier: 'catalog:'
-        version: 7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-      astro-icon:
-        specifier: 'catalog:'
-        version: 1.2.0
-      hastscript:
-        specifier: 'catalog:'
-        version: 9.0.3
-      mdast-util-directive:
-        specifier: 'catalog:'
-        version: 3.2.0(supports-color@7.2.0)
-      mdast-util-to-markdown:
-        specifier: 'catalog:'
-        version: 2.2.3
-      mdast-util-to-string:
-        specifier: 'catalog:'
-        version: 4.0.0
-      reading-time:
-        specifier: 'catalog:'
-        version: 1.5.0
-      unified:
-        specifier: 'catalog:'
-        version: 11.0.5
-      unist-util-visit:
-        specifier: 'catalog:'
-        version: 5.2.0
-      vfile:
-        specifier: 'catalog:'
-        version: 6.0.3
-    devDependencies:
-      '@astrojs/check':
-        specifier: 'catalog:'
-        version: 0.9.12(prettier@3.10.1)(typescript@6.0.3)
-      '@iconify-json/tabler':
-        specifier: 'catalog:'
-        version: 1.2.46
-      '@types/hast':
-        specifier: 'catalog:'
-        version: 3.0.5
-      '@types/mdast':
-        specifier: 'catalog:'
-        version: 4.0.4
-      '@types/unist':
-        specifier: 'catalog:'
-        version: 3.0.3
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
-  apps/v4:
-    dependencies:
-      '@astrojs/rss':
-        specifier: 'catalog:'
-        version: 4.0.19
-      '@santi020k/lumen':
-        specifier: 'catalog:'
-        version: 4.4.0
-      '@santi020k/lumen-astro':
-        specifier: 'catalog:'
-        version: 4.4.0(patch_hash=ea0370e7893a566055e487a46302fece0a866c99703ba39cb6a0a48d854a26f9)(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@santi020k/lumen-core':
-        specifier: 'catalog:'
-        version: 4.4.0
-      '@santi020k/og':
-        specifier: 'catalog:'
-        version: 1.2.2(@types/node@24.19.2)
-      '@santi020k/theme':
-        specifier: catalog:archive
-        version: 2.0.1
-      '@santi020k/website-history':
-        specifier: workspace:*
-        version: link:../../packages/website-history
-      '@shikijs/transformers':
-        specifier: 'catalog:'
-        version: 4.6.0
-      '@tailwindcss/typography':
-        specifier: 'catalog:'
-        version: 0.5.20(tailwindcss@4.3.5)
-      astro:
-        specifier: 'catalog:'
-        version: 7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-      astro-icon:
-        specifier: 'catalog:'
-        version: 1.2.0
-      fast-xml-parser:
-        specifier: 'catalog:'
-        version: 5.12.1
-      fast-xml-validator:
-        specifier: 'catalog:'
-        version: 1.4.4
-      hastscript:
-        specifier: 'catalog:'
-        version: 9.0.3
-      mdast-util-directive:
-        specifier: 'catalog:'
-        version: 3.2.0(supports-color@7.2.0)
-      mdast-util-to-markdown:
-        specifier: 'catalog:'
-        version: 2.2.3
-      mdast-util-to-string:
-        specifier: 'catalog:'
-        version: 4.0.0
-      reading-time:
-        specifier: 'catalog:'
-        version: 1.5.0
-      unified:
-        specifier: 'catalog:'
-        version: 11.0.5
-      unist-util-visit:
-        specifier: 'catalog:'
-        version: 5.2.0
-      vfile:
-        specifier: 'catalog:'
-        version: 6.0.3
-    devDependencies:
-      '@astrojs/check':
-        specifier: 'catalog:'
-        version: 0.9.12(prettier@3.10.1)(typescript@6.0.3)
-      '@iconify-json/tabler':
-        specifier: 'catalog:'
-        version: 1.2.46
-      '@types/hast':
-        specifier: 'catalog:'
-        version: 3.0.5
-      '@types/mdast':
-        specifier: 'catalog:'
-        version: 4.0.4
-      '@types/unist':
-        specifier: 'catalog:'
-        version: 3.0.3
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -1910,15 +1612,6 @@ packages:
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
-
-  '@iconify-json/hugeicons@1.2.36':
-    resolution: {integrity: sha512-AN5LVEmU7X/ynnA+HItRZq+YtFLtbjeFezRI3cPwpAuHerzi5WhwaH7ChoXakJqVLL/CvorDWl9rUFJBSG4nEA==}
-
-  '@iconify-json/mdi@1.2.3':
-    resolution: {integrity: sha512-O3cLwbDOK7NNDf2ihaQOH5F9JglnulNDFV7WprU2dSoZu3h3cWH//h74uQAB87brHmvFVxIOkuBX2sZSzYhScg==}
-
-  '@iconify-json/solar@1.2.16':
-    resolution: {integrity: sha512-S2ZVk4a2rx9myJCCw/++WA11iaYaz9JXO2Y1ODpGOXcj9tA4CnYEg7K6eOwI9Uef/QVgNDq0eNTjWoeeXVJnLA==}
 
   '@iconify-json/tabler@1.2.46':
     resolution: {integrity: sha512-iyEZEUhHV4x1ZbNzzjk3i6Z+MH5h5nXipqKaH7+bUlnoQwzn7fNjWRSqwWtwQ4PYN6WM+N/fLQC/48TRto26qQ==}
@@ -7150,18 +6843,6 @@ snapshots:
   '@hono/node-server@2.1.9(hono@4.13.19)':
     dependencies:
       hono: 4.13.19
-
-  '@iconify-json/hugeicons@1.2.36':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/mdi@1.2.3':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/solar@1.2.16':
-    dependencies:
-      '@iconify/types': 2.0.0
 
   '@iconify-json/tabler@1.2.46':
     dependencies:

@@ -146,10 +146,11 @@ Lighthouse audits; [CONTRIBUTING.md](CONTRIBUTING.md) covers review evidence.
 ## Website history
 
 The [History page](https://santi020k.com/history/) presents six design eras. The current Astro app remains at the root;
-`apps/v1` through `apps/v5` preserve usable historical websites. pnpm
-workspaces share one maintained dependency catalog and lockfile; Turborepo builds
-one combined static deployment. See [website history](docs/website-history.md)
-for snapshots, SEO, storage isolation, and screenshot capture commands.
+`apps/v5` preserves the v5 website, and v1–v4 are frozen builds in
+`packages/website-history/archives/` that the build unpacks under `/v1/`–`/v4/`, so their old
+sources no longer need maintenance. pnpm workspaces share one maintained dependency catalog and
+lockfile; Turborepo builds one combined static deployment. See [website history](docs/website-history.md)
+for freezing an era, snapshots, SEO, storage isolation, and screenshot capture commands.
 
 ### Website history film
 

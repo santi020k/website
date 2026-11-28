@@ -27,8 +27,9 @@ layout, keeping the reading sidebar aligned with the rendered content.
 Article microformats keep the local permalink as hidden, non-interactive metadata and scope the
 visible author link as its own `h-card`, so author properties do not become article properties.
 The current site uses its own posts and project schemas; historical integrations and styles
-belong to the preserved `apps/v1` through `apps/v5` sites. Keep those archives separate
-when tracing unused code. New styling follows the [Monochrome style guide](monochrome-style-guide.md)
+belong to the preserved `apps/v5` site or to the frozen v1–v4 builds
+(`packages/website-history/archives/`), so nothing in `src/` exists only to serve them. Keep
+`apps/v5` separate when tracing unused code. New styling follows the [Monochrome style guide](monochrome-style-guide.md)
 and existing Lumen contracts, rather than restoring retired utility layers.
 
 Shared styles live in `src/styles/partials/` and load on every page through `global.css`. A
@@ -38,8 +39,12 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 ## Content model
 
 - **Blog:** one chronological feed for software, reading, gaming, hobbies, and everyday experiences.
-  Published tags generate topic archives; reading and gaming remain discoverable in the filters.
-  Topics and technologies with fewer than three entries stay reachable but out of search indexes.
+  Posts take their tags from the topic vocabulary in `src/data/blog-topics.json`; each topic
+  generates an archive, and personal topics (travel, gaming, hardware) stay first in the filters.
+  Add a topic only when at least two posts will use it, and map any tag you retire in
+  `retired` so its old URL redirects. A technology gets an archive once two projects use it;
+  one project's technology links to that case study. Topics and technologies with fewer than
+  three entries stay reachable but out of search indexes.
   Each topic archive links to up to four related topics, ranked by shared published articles
   across all its pages. Counts describe the destination's complete archive, not an intersection.
 - **Travel:** Lumen `WorldMap` connects country visit counts with personal notes. Follow the

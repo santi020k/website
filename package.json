@@ -34,6 +34,7 @@
     "generate:og": "santi-og generate --config scripts/js/generate-og-images.js",
     "generate:og:force": "santi-og generate --config scripts/js/generate-og-images.js --force",
     "generate:project-images": "node scripts/js/generate-project-images.mjs",
+    "history:freeze": "node scripts/js/freeze-website-archive.mjs",
     "history:screenshots": "node scripts/js/capture-website-history.mjs",
     "hooks:install": "node scripts/js/install-quality-hooks.mjs",
     "inspect:og": "santi-og inspect https://santi020k.com --json",

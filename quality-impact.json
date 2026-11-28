@@ -26,7 +26,7 @@
       "args": ["run", "verify:quality"]
     },
     "archives": {
-      "inputs": ["apps/v1/", "apps/v2/", "apps/v3/", "apps/v4/"],
+      "inputs": ["apps/v5/", "packages/website-history/"],
       "command": "pnpm",
       "args": ["run", "check:apps"]
     },

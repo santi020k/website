@@ -33,23 +33,34 @@ release list in the preservation note (`page.v1AndV2AreCuratedDesign`).
 
 The archive labels are curated eras, not retroactive release tags:
 
-| App | Snapshot date | Source commit | Selection |
+| Archive | Snapshot date | Source commit | Selection |
 | --- | --- | --- | --- |
-| `apps/v1` | 2026-04-01 | `9ec27f26c9cc3445d2ae8c0334d086073aa07ab5` | Mature original portfolio before the April home redesign |
-| `apps/v2` | 2026-05-01 | `088440c28dfcafaf50042421f5ecbd4ffcb75021` | Final stable main snapshot before the v3 visual expansion |
-| `apps/v3` | 2026-09-25 | `8dd64f95a18878638bfc08d39196718d3e5f1d46` | Final v3.11.0 snapshot before v4 |
-| `apps/v4` | 2026-10-08 | `2e8171e9e4c8bd7b3229aae9fdf94833a33a86a4` | Published v4.0.0 before the v5 editorial redesign |
+| `v1` (frozen) | 2026-04-01 | `9ec27f26c9cc3445d2ae8c0334d086073aa07ab5` | Mature original portfolio before the April home redesign |
+| `v2` (frozen) | 2026-05-01 | `088440c28dfcafaf50042421f5ecbd4ffcb75021` | Final stable main snapshot before the v3 visual expansion |
+| `v3` (frozen) | 2026-09-25 | `8dd64f95a18878638bfc08d39196718d3e5f1d46` | Final v3.11.0 snapshot before v4 |
+| `v4` (frozen) | 2026-10-08 | `2e8171e9e4c8bd7b3229aae9fdf94833a33a86a4` | Published v4.0.0 before the v5 editorial redesign |
 | `apps/v5` | 2026-11-16 | `a068e927f18a2ae2c918d0881cf43f9cdb78c7df` | Published v5.3.0, the last v5 commit on `main` before the v6 monochrome redesign |
 
 V6 is the current chapter. V3, V4, V5, and V6 show their release versions; V1 and V2
 remain curated era labels. The current metadata date records the design chapter,
 not proof of a production deployment.
 
-Design, local content, assets, and stored Medium feed entries are frozen. Software
-is maintained: every app uses the same current pnpm catalog and lockfile. Original
-package versions remain in the archive manifests for historical footer labels;
-these private apps are excluded from Changesets versioning. Do not restore an old
-lockfile or deprecated framework integrations to preserve appearance.
+Design, local content, assets, and stored Medium feed entries are frozen. Since v6.0.0
+v1–v4 are frozen as software too: each is stored as its built output, one reproducible
+`.tar.zst` per version in `packages/website-history/archives/`, with its file count
+and SHA-256 in `archives.json`. Assembly refuses an archive whose digest does not
+match. The archives have no package manifest, so dependency updates, lint and type
+checks no longer reach them. `apps/v5` still builds on the shared pnpm catalog and
+lockfile; its original package version stays in its manifest for the historical footer
+label, and it is excluded from Changesets versioning. Do not restore an old lockfile or
+deprecated framework integrations to preserve appearance.
+
+The v1–v4 sources were last maintained on the shared pnpm catalog during v6.0.0. They
+remain in Git history: the commit before the v6 freeze still has `apps/v1`–`apps/v4`.
+To repair an era, restore its app from that commit into a scratch checkout, fix and
+build it there, and freeze the new `dist/` with `pnpm run history:freeze vN <dist>`.
+Freeze on Linux so file names keep their case (v1 has both `GitHub` and `Github`
+technology pages) and images match the production encoder.
 
 Owner-requested withdrawals also remove unpublished drafts and their unused assets
 from archive sources.
@@ -108,28 +119,35 @@ button reports success or failure in a polite status message.
 ## Workspace and build
 
 The current Astro app stays at the root to retain existing content, CV, release,
-and deployment paths. Archive apps live in `apps/`; their shared Astro setup,
-metadata, and output transformations live in `packages/website-history`.
+and deployment paths. The v5 archive app lives in `apps/v5`; v1–v4 are frozen builds in
+`packages/website-history/archives/`. The era metadata, the shared Astro setup
+(`astro-config.mjs`), and the output transformations live in `packages/website-history`.
 
 - `pnpm install`: install the entire workspace with Node 24 and pnpm 11.
-- `pnpm run build`: generate current assets, build all six apps with Turborepo,
-  then assemble one static `dist/` deployment. Each archive's `apps/vN/turbo.json`
-  caches its `dist/`, so a rebuild replays an unchanged era in under a second. The
-  cache key covers the app's tracked files, its resolved dependencies,
+- `pnpm run build`: generate current assets, build the current site and `apps/v5` with
+  Turborepo, unpack each frozen era into `dist/vN/`, then assemble one static `dist/`
+  deployment. `apps/v5/turbo.json` caches its `dist/`, so a rebuild replays an unchanged era
+  in under a second. The cache key covers the app's tracked files, its resolved dependencies,
   `pnpm-workspace.yaml`, `packages/website-history/`, and the variables in the root
   `globalEnv`, plus the runtime, calendar day and archive Git metadata described in
   [the cache contract](cache-strategy.md#archive-task-outputs). The current site always
   rebuilds. Run `node scripts/js/build-sites.mjs --force` to ignore cached archives.
+  Assembly checks each frozen archive against the file count and SHA-256 in
+  `packages/website-history/archives.json`.
 - `pnpm run dev`: develop the current app and timeline.
-- `pnpm --filter @santi020k/website-v2 dev`: develop an individual archive.
 - `pnpm run preview`: serve the assembled production output. Use this for checking
   archive URL rewriting, notices, disabled forms, and version switching.
-- `pnpm run lint` and `pnpm run check`: validate current and archive apps.
+- `pnpm run lint` and `pnpm run check`: validate the current site, `apps/v5` and the motion workspace.
 
-`pnpm run lint` runs pawl once from the root, so it covers the current site, every archive and the
+`pnpm run lint` runs pawl once from the root, so it covers the current site, the v5 archive and the
 motion workspace in one Biome pass. Type checks still run per app. All lint and type checks remain enabled.
 
-Archive builds use Astro's `/vN/` base for generated assets. The shared build hook
+- `pnpm run history:freeze vN <dist>`: pack an era's built output into
+  `packages/website-history/archives/vN.tar.zst` and record its digest. The era must
+  already be in `versions.json`.
+
+To freeze a new era, build its last commit as an archive app: Astro's `/vN/` base and
+`archiveConfig` from `packages/website-history/astro-config.mjs`, whose build hook
 prefixes historical root-relative navigation, media, CSS URLs, and search indexes.
 It marks absolute same-origin links leaving an archive for a full document load,
 including the v4 footer wordmark, so another app never inherits its script state.

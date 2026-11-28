@@ -13,18 +13,23 @@
       "types": "./finalize-archive.d.mts",
       "default": "./finalize-archive.mjs"
     },
-    "./current": "./current.json"
+    "./current": "./current.json",
+    "./frozen": {
+      "types": "./frozen-archive.d.mts",
+      "default": "./frozen-archive.mjs"
+    },
+    "./archives": "./archives.json"
   },
   "dependencies": {
-    "astro": "catalog:",
-    "@astrojs/mdx": "catalog:",
     "@astrojs/markdown-remark": "catalog:",
-    "astro-icon": "catalog:",
+    "@astrojs/mdx": "catalog:",
     "@tailwindcss/vite": "catalog:",
-    "rehype-pretty-code": "catalog:",
+    "astro": "catalog:",
+    "astro-icon": "catalog:",
     "rehype-external-links": "catalog:",
+    "rehype-pretty-code": "catalog:",
     "rehype-unwrap-images": "catalog:",
-    "unified": "catalog:",
-    "remark-directive": "catalog:"
+    "remark-directive": "catalog:",
+    "unified": "catalog:"
   }
 }

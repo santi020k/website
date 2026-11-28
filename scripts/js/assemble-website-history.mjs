@@ -2,7 +2,14 @@ import { constants } from 'node:fs'
 import { cp, readFile, rm, writeFile } from 'node:fs/promises'
 import { relative, resolve, sep } from 'node:path'
 
-import { addArchiveNotice, archiveFiles, archiveHeaderRules, readHeaderPolicy } from '../../packages/website-history/finalize-archive.mjs'
+import archives from '../../packages/website-history/archives.json' with { type: 'json' }
+import {
+  addArchiveNotice,
+  archiveFiles,
+  archiveHeaderRules,
+  readHeaderPolicy
+} from '../../packages/website-history/finalize-archive.mjs'
+import { archiveDigest, frozenArchivePath, unpackArchive } from '../../packages/website-history/frozen-archive.mjs'
 import versions from '../../packages/website-history/versions.json' with { type: 'json' }
 
 const root = resolve(import.meta.dirname, '../..')
@@ -11,10 +18,15 @@ const currentDirectory = resolve(root, 'dist')
 // counterpart, so archived copies link to the current homepage instead.
 const utilityPages = new Set(['404.html', 'offline/index.html'])
 
-const currentPages = new Set((await archiveFiles(currentDirectory))
-  .filter(path => path.endsWith('.html') && !versions.some(({ id }) => relative(currentDirectory, path).startsWith(`${id}${sep}`)))
-  .map(path => relative(currentDirectory, path).split(sep).join('/'))
-  .filter(page => !utilityPages.has(page)))
+const currentPages = new Set(
+  (await archiveFiles(currentDirectory))
+    .filter(
+      path =>
+        path.endsWith('.html') && !versions.some(({ id }) => relative(currentDirectory, path).startsWith(`${id}${sep}`))
+    )
+    .map(path => relative(currentDirectory, path).split(sep).join('/'))
+    .filter(page => !utilityPages.has(page))
+)
 
 // Rendered independently of each era's styles, in document flow above its navigation.
 const bannerStyle = `<style data-website-archive>
@@ -138,7 +150,32 @@ for (const version of versions) {
 
   await rm(destination, { recursive: true, force: true })
 
-  await cp(resolve(root, 'apps', version.id, 'dist'), destination, { recursive: true, mode: constants.COPYFILE_FICLONE })
+  // v1–v4 are frozen as their built output (scripts/js/freeze-website-archive.mjs); v5 still
+  // builds from apps/v5 until it is frozen too.
+  /** @type {{ files: number, sha256: string } | undefined} */
+  const frozen = Object.hasOwn(archives, version.id)
+    ? archives[/** @type {keyof typeof archives} */ (version.id)]
+    : undefined
+
+  if (frozen) {
+    const archive = await readFile(frozenArchivePath(version.id))
+
+    if (archiveDigest(archive) !== frozen.sha256) {
+      throw new Error(
+        `packages/website-history/archives/${version.id}.tar.zst does not match archives.json. Re-freeze it or restore the file.`
+      )
+    }
+
+    const files = unpackArchive(archive, destination)
+
+    if (files !== frozen.files)
+      throw new Error(`${version.id} unpacked ${files} files; archives.json expects ${frozen.files}.`)
+  } else {
+    await cp(resolve(root, 'apps', version.id, 'dist'), destination, {
+      recursive: true,
+      mode: constants.COPYFILE_FICLONE
+    })
+  }
 
   await cp(resolve(root, 'packages/website-history/archive-banner.js'), resolve(destination, 'archive-banner.js'))
 

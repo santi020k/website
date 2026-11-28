@@ -156,17 +156,18 @@ still checks source files, resolved dependencies and declared environment inputs
 the restored Actions cache is only a collection of candidate task outputs.
 
 The identity also includes the exact Node runtime, OS, architecture, timezone,
-calendar day and Git history used by archive résumé metadata. Project durations
-in v2 and v3 use that captured day throughout the build, including when a build
-crosses midnight. The v1 article date always comes from its required content date.
-Missing or shallow Git history forces execution with a unique identity, so those
-outputs cannot become a later verified cache hit. Use a full-history checkout in CI.
+calendar day and the `apps/v5` Git history its résumé metadata reads. Missing or
+shallow Git history forces execution with a unique identity, so those outputs cannot
+become a later verified cache hit. Use a full-history checkout in CI.
 
-Each archive owns `apps/vN/dist/`. The current site remains uncached, and assembly
-runs only after all app builds finish; it copies archives into root `dist/` and
-applies current navigation/header rules there. Tracked OG assets are never restored
-from this cache. Use `node scripts/js/build-sites.mjs --force` to rebuild the five
-apps without reuse; run `pnpm run build` afterward for complete assembly and audits.
+`apps/v5` owns its `dist/`. v1–v4 never build: they are frozen builds in
+`packages/website-history/archives/`, verified against `archives.json` and unpacked
+during assembly (see [website history](website-history.md)). The current site remains
+uncached, and assembly runs only after the app builds finish; it copies v5 and unpacks
+v1–v4 into root `dist/` and applies current navigation/header rules there. Tracked OG
+assets are never restored from this cache. Use `node scripts/js/build-sites.mjs --force`
+to rebuild the apps without reuse; run `pnpm run build` afterward for complete assembly
+and audits.
 Direct `turbo run build:site` bypasses context preparation and is not the supported
 cached build entry point. Cloudflare deployment and its production inputs are unchanged.
 
