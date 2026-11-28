@@ -3,6 +3,9 @@ import { expect, type Page, test } from '@playwright/test'
 import { waitForFonts, waitForReadingRuntime } from '../helpers/rendering'
 
 const article = '/blog/playwright-accessibility-checks-that-teams-keep-running/'
+// v6 articles end on the page-end rows (blog, series) without a closing "Back to top" link, so
+// the closing return the floating control yields to lives on case studies.
+const caseStudy = '/portfolio/smith-commerce/'
 
 const showClosingReturn = async (page: Page) => {
   await waitForReadingRuntime(page)
@@ -15,7 +18,7 @@ const showClosingReturn = async (page: Page) => {
 
 test.use({ reducedMotion: 'reduce' })
 
-for (const route of [article, `/es${article}`, '/portfolio/smith-commerce/', '/es/portfolio/smith-commerce/']) {
+for (const route of [caseStudy, `/es${caseStudy}`]) {
   test(`the floating return yields and restores around the closing link on ${route}`, async ({ page }) => {
     await page.goto(route)
     const floating = page.locator('#back-to-top')
@@ -43,9 +46,33 @@ for (const route of [article, `/es${article}`, '/portfolio/smith-commerce/', '/e
   })
 }
 
+for (const route of [article, `/es${article}`]) {
+  for (const width of [320, 390, 1440]) {
+    test(`the floating return stays available through the page end on ${route} at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 })
+      await page.goto(route)
+      const floating = page.locator('#back-to-top')
+
+      await waitForReadingRuntime(page)
+      await expect(page.locator('[data-return-top]')).toHaveCount(0)
+      await page.locator('[data-post-final-return]').evaluate(element => {
+        scrollTo({ top: element.getBoundingClientRect().bottom + scrollY - innerHeight + 10, behavior: 'instant' })
+      })
+      await expect(page.locator('[data-post-final-return]')).toBeInViewport()
+      await expect(floating).toBeVisible()
+      await expect(floating).not.toHaveAttribute('inert')
+      await floating.click()
+      await expect(page.locator('#main')).toBeFocused()
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+      await expect(floating).toBeHidden()
+      await expect(floating).toHaveAttribute('inert', '')
+    })
+  }
+}
+
 test('the return follows viewport changes and is restored below the closing links', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto(article)
+  await page.goto(caseStudy)
   const floating = page.locator('#back-to-top')
   await showClosingReturn(page)
   await expect(floating).toBeHidden()
@@ -62,7 +89,7 @@ test('the return follows viewport changes and is restored below the closing link
 })
 
 test('a focused floating return stays operable and yields after focus leaves', async ({ page }) => {
-  await page.goto(article)
+  await page.goto(caseStudy)
   const floating = page.locator('#back-to-top')
   await page.evaluate(() => {
     scrollTo({ top: 600, behavior: 'instant' })
@@ -90,13 +117,13 @@ test('a focused floating return stays operable and yields after focus leaves', a
 })
 
 test('route swaps replace the closing-return context', async ({ page }) => {
-  await page.goto(article)
+  await page.goto(caseStudy)
   const floating = page.locator('#back-to-top')
   for (let visit = 0; visit < 2; visit += 1) {
     await showClosingReturn(page)
     await expect(floating).toBeHidden()
-    await page.locator('[data-return-link]').click()
-    await expect(page).toHaveURL('/blog/')
+    await page.locator('[data-case-close-back]').click()
+    await expect(page).toHaveURL('/work/')
     await expect(page.locator('#nav-progress')).toHaveClass(/is-complete/u)
     await expect(page.locator('[data-return-top]')).toHaveCount(0)
     await page.evaluate(() => {
@@ -104,7 +131,7 @@ test('route swaps replace the closing-return context', async ({ page }) => {
     })
     await expect(floating).toBeVisible()
     await page.goBack()
-    await expect(page).toHaveURL(article)
+    await expect(page).toHaveURL(caseStudy)
   }
 })
 
@@ -112,7 +139,7 @@ test('scroll and resize retain the return behavior without IntersectionObserver'
   await page.addInitScript(() => {
     Object.defineProperty(window, 'IntersectionObserver', { value: undefined, configurable: true })
   })
-  await page.goto(article)
+  await page.goto(caseStudy)
   await showClosingReturn(page)
   await expect(page.locator('#back-to-top')).toBeHidden()
   await page.evaluate(() => {
@@ -123,7 +150,7 @@ test('scroll and resize retain the return behavior without IntersectionObserver'
 
 test.describe('Closing return without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
-  for (const route of [article, `/es${article}`]) {
+  for (const route of [caseStudy, `/es${caseStudy}`]) {
     test(`the native closing link remains usable on ${route}`, async ({ page }) => {
       await page.goto(route)
       const closing = page.locator('[data-return-top]')
