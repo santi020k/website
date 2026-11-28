@@ -32,9 +32,15 @@ for (const theme of ['light', 'dark'] as const) {
 
       await expect(group.getByRole('heading', { level: 3 })).toHaveText(lane.name)
       await expect(group.locator('[data-tool-chip-label]')).toHaveText(lane.technologies)
+      // A technology used by two or more projects opens its archive; one project's technology opens that project.
       for (const link of await group.getByRole('link').all()) {
-        await expect(link).toHaveAttribute('href', /^\/technologies\/[^/]+\/$/u)
+        const count = Number(await link.locator('[data-tool-chip-count]').textContent())
+
         await expect(link.locator('[data-tool-chip-count]')).toHaveText(/^[1-9]\d*$/u)
+        await expect(link).toHaveAttribute(
+          'href',
+          count > 1 ? /^\/technologies\/[^/]+\/$/u : /^\/(?:technologies|portfolio)\/[^/]+\/$/u
+        )
       }
     }
     const links = toolkit.locator('[data-tool-chip]')
