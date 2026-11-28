@@ -142,7 +142,7 @@ test('Technology counts match rendered groups and omit unavailable destinations'
     }
     await expect(page.locator('[data-sculpted-stat]')).toHaveCount(0)
   }
-  await expect(page.locator('[data-mono-stage-copy]')).toContainText('1 entry in independent projects.')
+  await expect(page.locator('[data-mono-stage-copy]')).toContainText('2 entries in independent projects.')
 })
 
 test('Evidence destinations jump to visible headings without JavaScript', async ({ browser }) => {

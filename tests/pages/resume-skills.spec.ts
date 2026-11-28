@@ -87,7 +87,7 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
-test('Every linked skill reaches its technology archive without JavaScript', async ({ browser }) => {
+test('Every linked skill reaches its technology archive or its one project without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' })
   const page = await context.newPage()
 
@@ -99,7 +99,13 @@ test('Every linked skill reaches its technology archive without JavaScript', asy
     await link.focus()
     await page.keyboard.press('Enter')
     await expect.poll(() => new URL(page.url()).pathname).toBe(href)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(label === 'REST' ? 'REST APIs' : label)
+    // A technology with its own archive opens it; one used by a single project opens that case study.
+    if (href?.startsWith('/technologies/')) {
+      await expect(page.getByRole('heading', { level: 1 })).toContainText(label === 'REST' ? 'REST APIs' : label)
+    } else {
+      expect(href).toMatch(/^\/portfolio\/[^/]+\/$/u)
+      await expect(page.locator('main')).toContainText(label)
+    }
   }
   await context.close()
 })

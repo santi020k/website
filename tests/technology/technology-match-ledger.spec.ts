@@ -20,7 +20,8 @@ test('Search presents one evidence list and restores every catalog row on clear'
   await expect(results.getByRole('listitem')).toHaveCount(6)
   await expect(results.getByRole('link')).toHaveText([
     'React.js Core 12 projects 9 posts Since 2017',
-    'React Native Core 5 projects 2 posts Since 2017',
+    // Posts count writing tagged with the technology itself; React Native posts now sit under the mobile topic.
+    'React Native Core 5 projects – 0 posts Since 2017',
     'React Hook Form Core 4 projects – 0 posts Since 2020',
     'React Router Regular 2 projects – 0 posts Since 2018',
     'Lucide React Selective 1 project – 0 posts Since 2025',

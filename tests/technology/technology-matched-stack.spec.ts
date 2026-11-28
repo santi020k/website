@@ -74,7 +74,7 @@ for (const theme of ['light', 'dark'] as const) {
 
     await link.focus()
     await expect(link).toHaveCSS('outline-style', 'solid')
-    await expect(link).toHaveAccessibleName(/Lumen UI.*Model Context Protocol/u)
+    await expect(link).toHaveAccessibleName(/Lumen UI.*Design Systems/u)
     const audit = await new AxeBuilder({ page })
       .include('[data-technology-projects]')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
