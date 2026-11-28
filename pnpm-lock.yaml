@@ -244,6 +244,7 @@ overrides:
 
 patchedDependencies:
   '@santi020k/lumen-astro@4.4.0': ea0370e7893a566055e487a46302fece0a866c99703ba39cb6a0a48d854a26f9
+  '@santi020k/lumen-core@5.3.0': e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0
 
 importers:
 
@@ -263,7 +264,7 @@ importers:
         version: 5.3.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@santi020k/lumen-core':
         specifier: catalog:lumen5
-        version: 5.3.0
+        version: 5.3.0(patch_hash=e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0)
       '@santi020k/theme':
         specifier: 'catalog:'
         version: 3.0.0
@@ -529,7 +530,7 @@ importers:
         version: 5.3.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@santi020k/lumen-core':
         specifier: catalog:lumen5
-        version: 5.3.0
+        version: 5.3.0(patch_hash=e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0)
       '@santi020k/og':
         specifier: 'catalog:'
         version: 1.2.2(@types/node@24.19.2)
@@ -7373,7 +7374,7 @@ snapshots:
 
   '@santi020k/lumen-astro@5.3.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@santi020k/lumen-core': 5.3.0
+      '@santi020k/lumen-core': 5.3.0(patch_hash=e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0)
       astro: 7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       uqr: 0.1.3
     transitivePeerDependencies:
@@ -7384,7 +7385,7 @@ snapshots:
       '@lucide/icons': 1.75.0
       libphonenumber-js: 1.13.16
 
-  '@santi020k/lumen-core@5.3.0':
+  '@santi020k/lumen-core@5.3.0(patch_hash=e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0)':
     dependencies:
       '@lucide/icons': 1.75.0
       libphonenumber-js: 1.13.16
@@ -7399,7 +7400,7 @@ snapshots:
 
   '@santi020k/lumen@5.3.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@santi020k/lumen-core': 5.3.0
+      '@santi020k/lumen-core': 5.3.0(patch_hash=e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0)
       semver: 7.8.6
       typescript: 6.0.3
     optionalDependencies:
