@@ -9,18 +9,20 @@ for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`${locale} single-post topic row and its cover reflow accessibly in ${theme}`, async ({ page }) => {
+    // v6 topics come from a fixed vocabulary and hold at least two posts; gaming is one of the smallest.
+    test(`${locale} small topic row and its cover reflow accessibly in ${theme}`, async ({ page }) => {
       await page.addInitScript(value => {
         localStorage.setItem('theme', value)
       }, theme)
       // Reduced motion keeps the rows' rise still, so the box compares only the hover.
       await page.emulateMedia({ reducedMotion: 'reduce' })
-      await page.goto(`${prefix}/blog/tags/wine/`)
+      await page.goto(`${prefix}/blog/tags/gaming/`)
       const index = page.locator('[data-blog-index]')
-      const link = index.locator('[data-blog-row]')
+      const link = index.locator(`[data-blog-row][href="${prefix}/blog/run-repo-on-mac-with-silo-dxmt/"]`)
       await expect(index).toHaveAttribute('aria-labelledby', 'topic-posts-heading')
+      await expect(index.locator('[data-blog-row]')).toHaveCount(2)
       await expect(link).toHaveCount(1)
-      await expect(link.locator('[data-blog-row-topics]')).toHaveText('macOS · Apple silicon')
+      await expect(link.locator('[data-blog-row-topics]')).toHaveText('macOS · Gaming')
       await expect(link.locator('[data-blog-row-topics]')).toHaveAttribute('lang', 'en')
 
       for (const [width, size, spread] of [
@@ -80,7 +82,7 @@ for (const locale of ['en', 'es'] as const) {
   }
 
   test(`${locale} two-post topics keep aligned rows on desktop and phones`, async ({ page }) => {
-    await page.goto(`${prefix}/blog/tags/ios/`)
+    await page.goto(`${prefix}/blog/tags/hardware/`)
     const rows = page.locator('[data-blog-row]')
     await expect(rows).toHaveCount(2)
     await page.setViewportSize({ width: 1440, height: 1100 })
@@ -115,15 +117,15 @@ for (const locale of ['en', 'es'] as const) {
   })
 
   const captionExamples = [
-    { route: '/blog/', post: 'postlens-2-is-live', labels: 'iOS · SwiftUI' },
+    { route: '/blog/', post: 'postlens-2-is-live', labels: 'Mobile · AI' },
     {
       route: '/blog/tags/developer-tools/',
       post: 'building-santi020k-developer-tool-ecosystem',
       labels: 'Developer experience · Developer tools'
     },
-    { route: '/blog/tags/ios/', post: 'postlens-private-on-device-content-studio', labels: 'iOS · SwiftUI' },
-    { route: '/blog/tags/macos/', post: 'coolstead-safety-first-mac-cooling', labels: 'macOS · Swift' },
-    { route: '/blog/tags/wine/', post: 'run-repo-on-mac-with-silo-dxmt', labels: 'macOS · Apple silicon' }
+    { route: '/blog/tags/mobile/', post: 'postlens-private-on-device-content-studio', labels: 'Mobile · AI' },
+    { route: '/blog/tags/macos/', post: 'coolstead-safety-first-mac-cooling', labels: 'macOS · Hardware' },
+    { route: '/blog/tags/gaming/', post: 'run-repo-on-mac-with-silo-dxmt', labels: 'macOS · Gaming' }
   ]
 
   test(`${locale} archive rows caption their topics without nested links`, async ({ page }) => {
@@ -161,13 +163,13 @@ for (const locale of ['en', 'es'] as const) {
       ? 'Cómo logré ejecutar R.E.P.O. en Mac sin Whisky'
       : 'How I Got R.E.P.O. Running on Mac Without Whisky'
 
-  test.describe(`${locale} single-post topic without JavaScript`, () => {
+  test.describe(`${locale} small topic without JavaScript`, () => {
     test.use({ javaScriptEnabled: false })
 
     test('the complete article row remains a native reading destination', async ({ page }) => {
-      await page.goto(`${prefix}/blog/tags/wine/`)
-      const link = page.locator('[data-blog-index-item] > a')
-      await expect(link.locator('[data-blog-row-topics]')).toHaveText('macOS · Apple silicon')
+      await page.goto(`${prefix}/blog/tags/gaming/`)
+      const link = page.locator(`[data-blog-index-item] > a[href="${prefix}/blog/run-repo-on-mac-with-silo-dxmt/"]`)
+      await expect(link.locator('[data-blog-row-topics]')).toHaveText('macOS · Gaming')
       await expect(link).not.toHaveAttribute('target', '_blank')
       await link.press('Enter')
       await expect(page).toHaveURL(`${prefix}/blog/run-repo-on-mac-with-silo-dxmt/`)

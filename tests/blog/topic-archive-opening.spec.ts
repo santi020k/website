@@ -64,16 +64,17 @@ for (const locale of ['en', 'es'] as const) {
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(`${prefix}/blog/tags/`)
 
-    await page.goto(`${prefix}/blog/tags/wine/`)
+    // Every v6 topic holds at least two posts; gaming is one of the smallest.
+    await page.goto(`${prefix}/blog/tags/gaming/`)
     await expect(opening.locator('[data-topic-archive-count] dt').first()).toHaveText(
-      locale === 'es' ? 'artículo' : 'post'
+      locale === 'es' ? 'artículos' : 'posts'
     )
-    await expect(opening.locator('[data-topic-archive-count] dd').first()).toHaveText('1')
+    await expect(opening.locator('[data-topic-archive-count] dd').first()).toHaveText('2')
     await expect(opening.locator('[data-topic-archive-position]')).toHaveText(
       locale === 'es' ? 'Más recientes primero' : 'Latest first'
     )
-    await expect(page.locator('[data-topic-reading-range]')).toHaveText(locale === 'es' ? '1 artículo' : '1 post')
-    await expect(page.locator('[data-blog-index] h3')).toHaveCount(1)
+    await expect(page.locator('[data-topic-reading-range]')).toHaveText(locale === 'es' ? 'Artículos 1–2 de 2' : 'Posts 1–2 of 2')
+    await expect(page.locator('[data-blog-index] h3')).toHaveCount(2)
     const blog = opening.getByRole('link', { name: locale === 'es' ? 'Volver al blog' : 'Back to blog', exact: true })
 
     await blog.focus()
@@ -128,13 +129,13 @@ for (const locale of ['en', 'es'] as const) {
     test.use({ javaScriptEnabled: false })
 
     test('renders localized context and native archive navigation', async ({ page }) => {
-      await page.goto(`${prefix}/blog/tags/wine/`)
+      await page.goto(`${prefix}/blog/tags/gaming/`)
       const note = page.locator('[data-topic-archive-description]')
 
       await expect(note).toHaveText(
         locale === 'es'
-          ? 'Cómo ejecutar juegos de Windows en Apple silicon con Wine, Silo y DXMT.'
-          : 'Running Windows games on Apple silicon with Wine, Silo, and DXMT.'
+          ? 'Cómo ejecutar juegos de Windows en Mac y diseñar un juego de carretera sin conexión para un solo teléfono compartido.'
+          : 'Running Windows games on a Mac and designing an offline road-trip game for one shared phone.'
       )
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', await note.innerText())
       await page.locator('[data-topic-archive-blog]').click()

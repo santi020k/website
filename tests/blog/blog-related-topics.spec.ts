@@ -8,8 +8,8 @@ for (const locale of ['en', 'es'] as const) {
 
   test(`${locale} articles lead the archive before pagination and related topics`, async ({ page, browserName }) => {
     for (const archive of [
-      { path: 'wine', posts: 1, continuation: '[data-topic-guide-catalog]', middle: [] },
-      { path: 'developer-tools', posts: 3, continuation: '[data-topic-guide-catalog]', middle: [] },
+      { path: 'gaming', posts: 2, continuation: '[data-topic-guide-catalog]', middle: [] },
+      { path: 'developer-tools', posts: 9, continuation: '[data-topic-guide-catalog]', middle: [] },
       { path: 'developer-experience', posts: 12, continuation: '[data-pager-number]', middle: ['data-split-pager'] },
       { path: 'developer-experience/2', posts: 4, continuation: '[data-pager-number]', middle: ['data-split-pager'] },
       { path: 'typescript/2', posts: 1, continuation: '[data-pager-number]', middle: ['data-split-pager'] }
@@ -43,15 +43,20 @@ for (const locale of ['en', 'es'] as const) {
     for (const suffix of ['', '2/']) {
       await page.goto(`${prefix}/blog/tags/developer-experience/${suffix}`)
       const related = page.getByRole('navigation', { name, exact: true })
-      await expect(related.locator('[data-blog-chip-label]')).toHaveText(['Open source', 'ESLint', 'TypeScript', 'AI'])
-      await expect(related.locator('[data-blog-chip-count]')).toHaveText(['8', '7', '13', '3'])
+      await expect(related.locator('[data-blog-chip-label]')).toHaveText([
+        'Developer tools',
+        'Open source',
+        'CI/CD',
+        'ESLint'
+      ])
+      await expect(related.locator('[data-blog-chip-count]')).toHaveText(['9', '8', '7', '7'])
       await expect(related.locator('[aria-current]')).toHaveCount(0)
       await expect(related.locator('a[href$="/developer-experience/"]')).toHaveCount(0)
       expect(
         await related.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))
-      ).toEqual(['open-source', 'eslint', 'typescript', 'ai'].map(slug => `${prefix}/blog/tags/${slug}/`))
+      ).toEqual(['developer-tools', 'open-source', 'ci-cd', 'eslint'].map(slug => `${prefix}/blog/tags/${slug}/`))
       const catalog = page.locator('[data-topic-guide-catalog]')
-      await expect(catalog).toHaveText(locale === 'es' ? 'Los 112 temas' : 'All 112 topics')
+      await expect(catalog).toHaveText(locale === 'es' ? 'Los 29 temas' : 'All 29 topics')
       await expect(catalog).toHaveAttribute('href', `${prefix}/blog/tags/`)
     }
 
@@ -80,7 +85,8 @@ for (const locale of ['en', 'es'] as const) {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`${prefix}/blog/tags/developer-experience/`)
       const related = page.getByRole('navigation', { name, exact: true })
-      const link = related.getByRole('link', { name: /Open source/u })
+      // The first related topic, so Tab from the catalog link lands on it.
+      const link = related.getByRole('link', { name: /Developer tools/u })
       const count = link.locator('[data-blog-chip-count]')
       const label = link.locator('[data-blog-chip-label]')
       await related.scrollIntoViewIfNeeded()
@@ -135,11 +141,11 @@ for (const locale of ['en', 'es'] as const) {
 
     test('native links reach the full topic archive and catalog', async ({ page }) => {
       await page.goto(`${prefix}/blog/tags/developer-experience/2/`)
-      const link = page.getByRole('navigation', { name, exact: true }).getByRole('link', { name: /TypeScript/u })
+      const link = page.getByRole('navigation', { name, exact: true }).getByRole('link', { name: /Open source/u })
       await expect(link).not.toHaveAttribute('target', '_blank')
       await link.press('Enter')
-      await expect(page).toHaveURL(`${prefix}/blog/tags/typescript/`)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('TypeScript.')
+      await expect(page).toHaveURL(`${prefix}/blog/tags/open-source/`)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open source.')
       await page.locator('[data-topic-guide-catalog]').press('Enter')
       await expect(page).toHaveURL(`${prefix}/blog/tags/`)
     })

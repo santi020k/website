@@ -21,7 +21,8 @@ for (const theme of ['light', 'dark'] as const) {
 
       expect(destinations.length).toBeGreaterThan(1)
       await expect(focus.getByRole('list')).toBeVisible()
-      await expect(focus.getByRole('link')).toHaveCount(slug === 'building-a-production-nextjs-app' ? 4 : 3)
+      const focusLinks: Record<string, number> = { 'building-a-production-nextjs-app': 4, 'the-santi020k-way': 2 }
+      await expect(focus.getByRole('link')).toHaveCount(focusLinks[slug] ?? 3)
       const heading = requireValue(await introduction.boundingBox())
       const focusHeading = requireValue(await focus.boundingBox())
 

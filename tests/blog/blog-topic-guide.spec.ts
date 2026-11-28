@@ -52,7 +52,7 @@ for (const theme of ['light', 'dark']) {
     await expectNoUnexpectedAccessibilityViolations(page)
 
     await guide.locator('[data-topic-guide-heading]').hover()
-    await filter.locator('a[href="/blog/tags/react/"]').focus()
+    await filter.locator('a[href="/blog/tags/developer-tools/"]').focus()
     await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab')
     await expect(topic).toBeFocused()
     await expect(topic).toHaveCSS('outline-style', 'solid')
@@ -84,13 +84,13 @@ for (const theme of ['light', 'dark']) {
     await expect(guide.locator('[data-blog-chip-label]')).toHaveText([
       'All posts',
       'Gaming',
-      'Reading',
+      'Hardware',
       'Developer experience',
       'TypeScript',
+      'Developer tools',
       'React',
       'Next.js',
-      'Open source',
-      'ESLint'
+      'Open source'
     ])
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 })

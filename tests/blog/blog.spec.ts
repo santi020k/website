@@ -141,9 +141,10 @@ test.describe('Blog page', () => {
     await expect(page).toHaveTitle(/Personal Blog/)
 
     const filter = page.getByRole('group', { name: 'Filter by topic' })
-    await filter.getByRole('link', { name: /reading/i }).click()
-    await expect(page).toHaveURL(/\/blog\/tags\/reading\//)
-    await expect(page.locator('[data-blog-row]')).toContainText('International Firmware')
+    // The e-reader firmware post moved from the retired reading tag to hardware.
+    await filter.getByRole('link', { name: /hardware/i }).click()
+    await expect(page).toHaveURL(/\/blog\/tags\/hardware\//)
+    await expect(page.locator('[data-blog-row]', { hasText: 'International Firmware' })).toHaveCount(1)
     // Topic archives reuse their visible note as the page description.
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
@@ -155,7 +156,7 @@ test.describe('Blog page', () => {
     await filter.getByRole('link', { name: /gaming/i }).focus()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/blog\/tags\/gaming\//)
-    await expect(page.locator('[data-blog-row]')).toContainText('R.E.P.O.')
+    await expect(page.locator('[data-blog-row]', { hasText: 'R.E.P.O.' })).toHaveCount(1)
 
     await page.locator('[data-topic-archive-blog]').click()
     await expect(page).toHaveURL(/\/blog\/$/)

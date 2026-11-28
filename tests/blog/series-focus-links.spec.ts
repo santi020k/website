@@ -7,9 +7,10 @@ const samples = [
   { plain: [], slug: 'building-a-production-nextjs-app', topics: ['nextjs', 'testing', 'ci-cd', 'architecture'] },
   { plain: [], slug: 'eslint-in-practice', topics: ['eslint', 'developer-experience', 'typescript'] },
   {
-    plain: ['Delivery Systems'],
+    // code-review is a retired tag (folded into code-quality), so that focus area stays plain text.
+    plain: ['Code Review', 'Delivery Systems'],
     slug: 'the-santi020k-way',
-    topics: ['engineering-culture', 'code-quality', 'code-review']
+    topics: ['engineering-culture', 'code-quality']
   }
 ]
 
