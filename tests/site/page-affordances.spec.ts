@@ -6,7 +6,9 @@ test('the home link includes its visible brand in its accessible name', async ({
   await expect(page.locator('.site-header-brand')).toHaveAccessibleName('santi020k — Santiago Molina home')
 })
 
-test('preloads are reserved for the font and the requested portrait', async ({ page }) => {
+// v6 stages show small eager portraits instead of a large hero image, so only the font is
+// preloaded on every route (the v5 About portrait preload left with 4ba572b9).
+test('preloads are reserved for the font while stage portraits load eagerly', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(0)
@@ -14,19 +16,20 @@ test('preloads are reserved for the font and the requested portrait', async ({ p
 
   await page.goto('/about/')
 
-  const portrait = page.locator('[data-about-hero-portrait] img')
-  const preload = page.locator('link[rel="preload"][as="image"]')
+  const portrait = page.locator('img[data-about-stage-portrait]')
 
-  await expect(preload).toHaveCount(1)
-  await expect(preload).toHaveAttribute('imagesrcset', await portrait.getAttribute('srcset') ?? '')
-  await expect(preload).toHaveAttribute('imagesizes', await portrait.getAttribute('sizes') ?? '')
+  await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(0)
+  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(1)
+  await expect(portrait).toHaveAttribute('loading', 'eager')
+  await expect(portrait).toHaveAttribute('srcset', /\S/u)
+  await expect(portrait).toHaveAttribute('sizes', /\S/u)
 })
 
 test('the homepage portrait stays within its mobile transfer budget', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 })
   await page.goto('/')
 
-  const portrait = page.locator('.maker-hero-portrait')
+  const portrait = page.locator('img[data-mono-hero-portrait]')
 
   await expect(portrait).toHaveJSProperty('complete', true)
 
@@ -43,7 +46,10 @@ test('the homepage portrait stays within its mobile transfer budget', async ({ p
 })
 
 for (const reducedMotion of ['reduce', 'no-preference'] as const) {
-  test(`back to top skips hidden controls and restores keyboard focus (${reducedMotion})`, async ({ page, browserName }) => {
+  test(`back to top skips hidden controls and restores keyboard focus (${reducedMotion})`, async ({
+    page,
+    browserName
+  }) => {
     await page.emulateMedia({ reducedMotion })
     await page.goto('/blog/')
 

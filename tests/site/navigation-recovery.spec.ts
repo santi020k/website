@@ -8,44 +8,59 @@ const progress = (page: Page) => page.locator('#nav-progress')
 
 const currentPath = (page: Page) => new URL(page.url()).pathname
 
-const scrollToY = (page: Page, top: number) => page.evaluate(target => {
-  window.scrollTo({ behavior: 'instant', top: target })
+const scrollToY = (page: Page, top: number) =>
+  page.evaluate(target => {
+    window.scrollTo({ behavior: 'instant', top: target })
 
-  return window.scrollY
-}, top)
+    return window.scrollY
+  }, top)
 
 // Astro saves each entry's position in history.state after scrollend. Waiting for it
 // means traversal and reload start from a known saved position instead of a race.
-const savedHistoryY = (page: Page) => page.evaluate(() => {
-  const state: unknown = history.state
+const savedHistoryY = (page: Page) =>
+  page.evaluate(() => {
+    const state: unknown = history.state
 
-  return typeof state === 'object' && state !== null && 'scrollY' in state && typeof state.scrollY === 'number' ?
-    state.scrollY :
-    null
-})
+    return typeof state === 'object' && state !== null && 'scrollY' in state && typeof state.scrollY === 'number'
+      ? state.scrollY
+      : null
+  })
 
 // Record one observation per client navigation: window.scrollY synchronously inside
 // astro:after-swap, then a marker at astro:page-load. Astro replaces root attributes
 // during the swap and both are cleared here, so a stale value cannot satisfy a wait.
-const armNavigation = (page: Page) => page.evaluate(() => {
-  const root = document.documentElement
-  let departureY: number | undefined
+const armNavigation = (page: Page) =>
+  page.evaluate(() => {
+    const root = document.documentElement
+    let departureY: number | undefined
 
-  delete root.dataset.recoverySwapY
-  delete root.dataset.recoveryLoaded
-  delete root.dataset.recoveryDepartureY
-  document.addEventListener('astro:before-preparation', () => {
-    departureY = window.scrollY
-  }, { once: true })
-  document.addEventListener('astro:after-swap', () => {
-    root.dataset.recoverySwapY = String(window.scrollY)
+    delete root.dataset.recoverySwapY
+    delete root.dataset.recoveryLoaded
+    delete root.dataset.recoveryDepartureY
+    document.addEventListener(
+      'astro:before-preparation',
+      () => {
+        departureY = window.scrollY
+      },
+      { once: true }
+    )
+    document.addEventListener(
+      'astro:after-swap',
+      () => {
+        root.dataset.recoverySwapY = String(window.scrollY)
 
-    if (departureY !== undefined) root.dataset.recoveryDepartureY = String(departureY)
-  }, { once: true })
-  document.addEventListener('astro:page-load', () => {
-    root.dataset.recoveryLoaded = ''
-  }, { once: true })
-})
+        if (departureY !== undefined) root.dataset.recoveryDepartureY = String(departureY)
+      },
+      { once: true }
+    )
+    document.addEventListener(
+      'astro:page-load',
+      () => {
+        root.dataset.recoveryLoaded = ''
+      },
+      { once: true }
+    )
+  })
 
 const settleNavigation = async (page: Page, swapY: number) => {
   const root = page.locator('html')
@@ -63,9 +78,11 @@ const expectSettledPosition = async (page: Page, top: number) => {
     const samples: number[] = []
 
     for (let frame = 0; frame < 3; frame++) {
-      await new Promise<void>(resolve => requestAnimationFrame(() => {
-        resolve()
-      }))
+      await new Promise<void>(resolve =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
 
       samples.push(window.scrollY)
     }
@@ -114,7 +131,9 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 
     for (const width of [390, 1500]) {
       for (const fallback of [false, true]) {
-        test(`Back and Forward restore saved positions at ${width}px with ${fallback ? 'fallback' : 'native'} transitions`, async ({ page }) => {
+        test(`Back and Forward restore saved positions at ${width}px with ${fallback ? 'fallback' : 'native'} transitions`, async ({
+          page
+        }) => {
           await page.setViewportSize({ width, height: 900 })
           await page.addInitScript(disableNativeTransitions => {
             if (disableNativeTransitions) {
@@ -125,8 +144,9 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
           await expect(progress(page)).toHaveClass(/is-complete/u)
           await expect(page.locator('html')).toHaveCSS('scroll-behavior', scrollBehavior)
 
-          const card = page.locator('[data-post-gallery-card]').nth(3)
-          const link = card.getByRole('link')
+          // v6 archives list posts as index rows; each row is the link itself.
+          const card = page.locator('a[data-blog-row]').nth(3)
+          const link = card
           const cardTop = await card.evaluate(element => element.getBoundingClientRect().top + window.scrollY)
           const archiveY = await scrollToY(page, Math.round(cardTop - 160))
           const articlePath = requireValue(await link.getAttribute('href'))
@@ -167,14 +187,17 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
           await expectSettledPosition(page, articleY)
         })
 
-        test(`keyboard fragment navigation cancels outgoing scrolling at ${width}px with ${fallback ? 'fallback' : 'native'} transitions`, async ({ page }) => {
+        test(`keyboard fragment navigation cancels outgoing scrolling at ${width}px with ${fallback ? 'fallback' : 'native'} transitions`, async ({
+          page
+        }) => {
           await page.setViewportSize({ width, height: 720 })
           await page.addInitScript(disableNativeTransitions => {
             if (disableNativeTransitions) {
               Object.defineProperty(document, 'startViewTransition', { value: undefined, configurable: true })
             }
           }, fallback)
-          await page.goto('/speaking/')
+          // The career timeline link now sits in the /about/ numbers rather than on /speaking/.
+          await page.goto('/about/')
           await expect(progress(page)).toHaveClass(/is-complete/u)
           await expect(page.locator('html')).toHaveCSS('scroll-behavior', scrollBehavior)
           await armNavigation(page)
@@ -206,21 +229,31 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       await page.getByRole('link', { name: 'Explore the writing' }).press('Enter')
       await expect(page).toHaveURL(/#posts$/u)
 
-      const targetY = await page.locator('#posts').evaluate(element => Math.round(
-        element.getBoundingClientRect().top + scrollY -
-        Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) -
-        (Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0)
-      ))
+      const targetY = await page
+        .locator('#posts')
+        .evaluate(element =>
+          Math.round(
+            element.getBoundingClientRect().top +
+              scrollY -
+              Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) -
+              (Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0)
+          )
+        )
 
-      await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - targetY)).toBeLessThan(1)
-      await expect.poll(async () => Math.abs((await savedHistoryY(page) ?? Number.NaN) - targetY)).toBeLessThan(1)
+      await expect.poll(async () => Math.abs((await page.evaluate(() => scrollY)) - targetY)).toBeLessThan(1)
+      await expect.poll(async () => Math.abs(((await savedHistoryY(page)) ?? Number.NaN) - targetY)).toBeLessThan(1)
 
-      const observeTraversal = () => page.evaluate(() => {
-        delete document.documentElement.dataset.recoveryTraversalY
-        window.addEventListener('popstate', () => {
-          document.documentElement.dataset.recoveryTraversalY = String(scrollY)
-        }, { once: true })
-      })
+      const observeTraversal = () =>
+        page.evaluate(() => {
+          delete document.documentElement.dataset.recoveryTraversalY
+          window.addEventListener(
+            'popstate',
+            () => {
+              document.documentElement.dataset.recoveryTraversalY = String(scrollY)
+            },
+            { once: true }
+          )
+        })
 
       await observeTraversal()
       await page.goBack()
@@ -228,20 +261,26 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       await expect(page.locator('html')).toHaveCSS('scroll-behavior', scrollBehavior)
       await observeTraversal()
       await page.goForward()
-      await expect.poll(async () => {
+      const traversalDistance = async () => {
         const value = await page.locator('html').getAttribute('data-recovery-traversal-y')
 
         return Math.abs(Number.parseFloat(value ?? '') - targetY)
-      }).toBeLessThan(1)
+      }
+
+      await expect.poll(traversalDistance).toBeLessThan(1)
       await expect(page.locator('html')).toHaveCSS('scroll-behavior', scrollBehavior)
     })
 
     test('reload restores the saved archive position by DOMContentLoaded', async ({ page }) => {
       // Astro's router module restores history.state before DOMContentLoaded on reload.
       await page.addInitScript(() => {
-        document.addEventListener('DOMContentLoaded', () => {
-          document.documentElement.dataset.recoveryDclY = String(window.scrollY)
-        }, { once: true })
+        document.addEventListener(
+          'DOMContentLoaded',
+          () => {
+            document.documentElement.dataset.recoveryDclY = String(window.scrollY)
+          },
+          { once: true }
+        )
       })
       await page.goto('/blog/')
       await expect(progress(page)).toHaveClass(/is-complete/u)
@@ -257,25 +296,28 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 }
 
 // Describe where sequential navigation landed relative to the fragment target.
-const describeNextFocus = (page: Page, targetId: string) => page.evaluate(id => {
-  const target = document.getElementById(id)
-  const active = document.activeElement
+const describeNextFocus = (page: Page, targetId: string) =>
+  page.evaluate(id => {
+    const target = document.getElementById(id)
+    const active = document.activeElement
 
-  if (!target || !(active instanceof HTMLElement)) throw new Error('Missing fragment target or focus')
+    if (!target || !(active instanceof HTMLElement)) throw new Error('Missing fragment target or focus')
 
-  const bounds = target.getBoundingClientRect()
+    const bounds = target.getBoundingClientRect()
 
-  return {
-    // Tab must reach a real control, not the page container or the document.
-    interactive: active.matches('a[href], button:not([disabled]), input:not([disabled]), select, textarea, summary, [tabindex="0"]'),
-    followsTarget: Boolean(target.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING) ||
-      target.contains(active),
-    inHeader: active.closest('header.site-header') !== null,
-    visible: active.getClientRects().length > 0,
-    // The reader stays in the section: the target remains on screen after Tab.
-    targetInView: bounds.bottom > 0 && bounds.top < window.innerHeight
-  }
-}, targetId)
+    return {
+      // Tab must reach a real control, not the page container or the document.
+      interactive: active.matches(
+        'a[href], button:not([disabled]), input:not([disabled]), select, textarea, summary, [tabindex="0"]'
+      ),
+      followsTarget:
+        Boolean(target.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING) || target.contains(active),
+      inHeader: active.closest('header.site-header') !== null,
+      visible: active.getClientRects().length > 0,
+      // The reader stays in the section: the target remains on screen after Tab.
+      targetInView: bounds.bottom > 0 && bounds.top < window.innerHeight
+    }
+  }, targetId)
 
 // Keyboard-activate a temporary in-page link so Astro handles it as a client navigation.
 const followInjectedLink = async (page: Page, href: string) => {
@@ -299,13 +341,16 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     test.use({ reducedMotion, viewport: { width: 1280, height: 800 } })
 
     for (const fallback of [false, true]) {
-      test(`next Tab continues after the fragment target with ${fallback ? 'fallback' : 'native'} transitions`, async ({ browserName, page }) => {
+      test(`next Tab continues after the fragment target with ${fallback ? 'fallback' : 'native'} transitions`, async ({
+        browserName,
+        page
+      }) => {
         await page.addInitScript(disableNativeTransitions => {
           if (disableNativeTransitions) {
             Object.defineProperty(document, 'startViewTransition', { value: undefined, configurable: true })
           }
         }, fallback)
-        await page.goto('/speaking/')
+        await page.goto('/about/')
         await expect(progress(page)).toHaveClass(/is-complete/u)
         await armNavigation(page)
         await page.getByRole('link', { name: 'Career timeline', exact: true }).focus()
@@ -331,7 +376,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     }
 
     test('an encoded fragment keeps sequential focus at its decoded target', async ({ browserName, page }) => {
-      await page.goto('/speaking/')
+      await page.goto('/about/')
       await expect(progress(page)).toHaveClass(/is-complete/u)
       await armNavigation(page)
       // Percent-encode only the first letter so the browser has to decode the fragment.
@@ -358,7 +403,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         const errors: Error[] = []
 
         page.on('pageerror', error => errors.push(error))
-        await page.goto('/speaking/')
+        await page.goto('/about/')
         await expect(progress(page)).toHaveClass(/is-complete/u)
         await armNavigation(page)
         await followInjectedLink(page, href)
@@ -396,14 +441,14 @@ test.describe('mobile topic filters', () => {
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true)
   })
 
-  test('arriving from an article topic and returning through history keep related links contained', async ({ page }) => {
+  test('arriving from an article topic and returning through history keep related links contained', async ({
+    page
+  }) => {
     const topicHref = await resolveLaterTopic(page)
 
     await page.goto(topicHref)
 
-    const articleHref = requireValue(
-      await page.locator('[data-post-gallery-card]').first().getByRole('link').getAttribute('href')
-    )
+    const articleHref = requireValue(await page.locator('a[data-blog-row]').first().getAttribute('href'))
 
     await page.goto(articleHref)
     await expect(progress(page)).toHaveClass(/is-complete/u)
@@ -416,8 +461,8 @@ test.describe('mobile topic filters', () => {
     await expect(page.locator('#main')).toBeFocused()
     await expectRelatedTopicsContained(page, topicHref, 0)
 
-    const card = page.locator('[data-post-gallery-card]').first()
-    const link = card.getByRole('link')
+    const card = page.locator('a[data-blog-row]').first()
+    const link = card
     const cardTop = await card.evaluate(element => element.getBoundingClientRect().top + window.scrollY)
     const topicY = await scrollToY(page, Math.round(cardTop - 120))
     const postPath = requireValue(await link.getAttribute('href'))
@@ -491,14 +536,18 @@ test('later archives distinguish the mixed-feed selection from related destinati
     const selected = page.locator(filterSelector).locator(`a[href="${archive}"]`)
     const pagination = page.getByRole('navigation', { name: 'Pagination' })
 
-    expect(await selected.evaluateAll(links => links.map(link => link.getAttribute('aria-current')))).toEqual(firstCurrent)
+    expect(await selected.evaluateAll(links => links.map(link => link.getAttribute('aria-current')))).toEqual(
+      firstCurrent
+    )
 
     const secondPage = requireValue(
       await pagination.getByRole('link', { exact: true, name: 'Page 2' }).getAttribute('href')
     )
 
     await page.goto(secondPage)
-    expect(await selected.evaluateAll(links => links.map(link => link.getAttribute('aria-current')))).toEqual(laterCurrent)
+    expect(await selected.evaluateAll(links => links.map(link => link.getAttribute('aria-current')))).toEqual(
+      laterCurrent
+    )
     await expect(pagination.getByRole('link', { exact: true, name: 'Page 2' })).toHaveAttribute('aria-current', 'page')
   }
 })

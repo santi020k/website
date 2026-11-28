@@ -32,11 +32,14 @@ for (const theme of ['light', 'dark']) {
       await page.setViewportSize({ width, height })
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/')
-      await page.evaluate(({ fontSize, theme }) => {
-        document.documentElement.style.fontSize = `${fontSize}px`
+      await page.evaluate(
+        ({ fontSize, theme }) => {
+          document.documentElement.style.fontSize = `${fontSize}px`
 
-        document.documentElement.dataset.theme = `santi020k-${theme}`
-      }, { fontSize, theme })
+          document.documentElement.dataset.theme = `santi020k-${theme}`
+        },
+        { fontSize, theme }
+      )
       await page.locator('[data-mobile-nav-toggle]').click()
       await page.locator('[data-site-search-trigger]').click()
 
@@ -97,12 +100,16 @@ for (const theme of ['light', 'dark']) {
       await page.evaluate(fontSize => {
         document.documentElement.style.fontSize = fontSize
       }, fontSize)
-      await expect.poll(() => page.evaluate(() => {
-        const shell = document.querySelector('[data-header-shell]')?.getBoundingClientRect()
-        const menu = document.querySelector('#mobile-nav')?.getBoundingClientRect()
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const shell = document.querySelector('[data-header-shell]')?.getBoundingClientRect()
+            const menu = document.querySelector('#mobile-nav')?.getBoundingClientRect()
 
-        return shell && menu ? Math.abs(shell.bottom - menu.top - 1) : Infinity
-      })).toBeLessThanOrEqual(1)
+            return shell && menu ? Math.abs(shell.bottom - menu.top - 1) : Number.POSITIVE_INFINITY
+          })
+        )
+        .toBeLessThanOrEqual(1)
       await expect(page.locator('[data-mobile-nav-toggle]')).toHaveAttribute('aria-expanded', 'true')
     }
 
@@ -111,7 +118,10 @@ for (const theme of ['light', 'dark']) {
   })
 
   for (const forcedColors of ['none', 'active'] as const) {
-    test(`header controls retain keyboard outlines in ${theme}, forced colors ${forcedColors}`, async ({ page, browserName }) => {
+    test(`header controls retain keyboard outlines in ${theme}, forced colors ${forcedColors}`, async ({
+      page,
+      browserName
+    }) => {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.emulateMedia({ forcedColors })
       await page.goto('/')
@@ -148,8 +158,10 @@ for (const theme of ['light', 'dark']) {
     await expect(page.locator('[data-site-search-result]').first()).toBeVisible()
     // Measure final dialog colors after the entrance fade, as other axe scans do.
     await waitForVisibleAnimations(page)
-    const result = await new AxeBuilder({ page }).include('#site-search-dialog')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const result = await new AxeBuilder({ page })
+      .include('#site-search-dialog')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(result.violations).toEqual([])
   })
@@ -161,11 +173,15 @@ test('canceling a mobile action leaves its menu and focused link available', asy
   await page.goto('/')
   await page.locator('[data-mobile-nav-toggle]').click()
   await page.evaluate(() => {
-    document.addEventListener('click', event => {
-      if (event.target instanceof Element && event.target.closest('[data-mobile-nav-actions] a')) {
-        event.preventDefault()
-      }
-    }, { once: true })
+    document.addEventListener(
+      'click',
+      event => {
+        if (event.target instanceof Element && event.target.closest('[data-mobile-nav-actions] a')) {
+          event.preventDefault()
+        }
+      },
+      { once: true }
+    )
   })
   const action = page.locator('[data-mobile-nav-actions] .site-nav-contact')
 
@@ -226,8 +242,8 @@ test('wrapping backward through the menu reveals the last focused action', async
   })
 
   expect(boxes.port).toBeDefined()
-  expect(boxes.item.top).toBeGreaterThanOrEqual(boxes.port?.top ?? Infinity)
-  expect(boxes.item.bottom).toBeLessThanOrEqual(boxes.port?.bottom ?? -Infinity)
+  expect(boxes.item.top).toBeGreaterThanOrEqual(boxes.port?.top ?? Number.POSITIVE_INFINITY)
+  expect(boxes.item.bottom).toBeLessThanOrEqual(boxes.port?.bottom ?? Number.NEGATIVE_INFINITY)
 })
 
 test('wrapping backward through search reveals the last result', async ({ page, browserName }) => {
@@ -291,27 +307,48 @@ test('forced colors preserve the menu symbol and current desktop page marker', a
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ forcedColors: 'active' })
   await page.goto('/')
-  const menuIcon = page.locator('[data-mobile-nav-menu-icon] svg')
+  // v6 draws the menu symbol as two rules rather than an icon; forced colors paint them in ButtonText.
+  const menuRules = page.locator('[data-mobile-nav-menu-icon] > span')
 
-  await expect(menuIcon).toBeVisible()
-  const symbol = await menuIcon.evaluate(element => {
-    const style = getComputedStyle(element)
+  await expect(menuRules).toHaveCount(2)
+  await expect(menuRules.first()).toBeVisible()
+  const symbol = await menuRules.evaluateAll(elements =>
+    elements.map(element => {
+      const style = getComputedStyle(element)
 
-    return { stroke: style.stroke, color: style.color, width: Number.parseFloat(style.strokeWidth) }
-  })
+      return { background: style.backgroundColor, color: style.color, height: Number.parseFloat(style.height) }
+    })
+  )
 
-  expect(symbol.stroke).toBe(symbol.color)
-  expect(symbol.width).toBeGreaterThanOrEqual(1)
-  await expect(page.locator('[data-mobile-nav-toggle]')).toHaveCSS('color', symbol.color)
+  for (const rule of symbol) {
+    expect(rule.background).toBe(rule.color)
+    expect(rule.height).toBeGreaterThanOrEqual(1)
+  }
+  await expect(page.locator('[data-mobile-nav-toggle]')).toHaveCSS('color', symbol[0]?.color ?? '')
   await page.setViewportSize({ width: 1440, height: 900 })
-  const marker = await page.locator('.site-desktop-nav a[aria-current="page"]').evaluate(element => {
-    const style = getComputedStyle(element, '::after')
+  // The current section keeps its dot, painted in CanvasText instead of the brand violet.
+  const marker = await page
+    .locator('.site-desktop-nav a[aria-current="page"] .site-desktop-nav-dot')
+    .evaluate(element => {
+      const style = getComputedStyle(element)
+      const probe = document.createElement('span')
 
-    return { style: style.borderBottomStyle, width: Number.parseFloat(style.borderBottomWidth) }
-  })
+      probe.style.color = 'CanvasText'
+      document.body.append(probe)
+      const canvasText = getComputedStyle(probe).color
 
-  expect(marker.style).toBe('solid')
-  expect(marker.width).toBeGreaterThanOrEqual(2)
+      probe.remove()
+      return {
+        background: style.backgroundColor,
+        canvasText,
+        opacity: style.opacity,
+        width: Number.parseFloat(style.width)
+      }
+    })
+
+  expect(marker.background).toBe(marker.canvasText)
+  expect(marker.opacity).toBe('1')
+  expect(marker.width).toBeGreaterThanOrEqual(4)
 })
 
 for (const width of [375, 667]) {
@@ -331,7 +368,7 @@ for (const width of [375, 667]) {
     await expectWithinViewport(page, page.locator('[data-mobile-nav-toggle]'))
     const dimensions = await page.locator('[data-mobile-nav-surface]').evaluate(element => ({
       port: element.clientHeight,
-      row: element.querySelector('[data-mobile-nav-link]')?.getBoundingClientRect().height ?? Infinity
+      row: element.querySelector('[data-mobile-nav-link]')?.getBoundingClientRect().height ?? Number.POSITIVE_INFINITY
     }))
 
     expect(dimensions.port).toBeGreaterThanOrEqual(dimensions.row)
