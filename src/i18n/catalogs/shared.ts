@@ -173,6 +173,12 @@ export const sharedMessages = {
     es: 'Lee las respuestas, haz una pregunta o comparte otra perspectiva.'
   },
   'shared.recentSearches': { en: 'Recent searches', es: 'Búsquedas recientes' },
+  'shared.location': {
+    en: 'Medellín, Colombia · Remote worldwide',
+    es: 'Medellín, Colombia · Remoto en todo el mundo'
+  },
+  'shared.homeLinkLabel': { en: 'santi020k — Santiago Molina home', es: 'santi020k — Inicio de Santiago Molina' },
+  'shared.websiteSource': { en: 'v{version} — Website source', es: 'v{version} — Código fuente del sitio' },
   'shared.reportAnIssue': { en: 'Report an issue', es: 'Reportar un problema' },
   'shared.retry': { en: 'Retry', es: 'Reintentar' },
   'shared.scrollBackToTop': { en: 'Scroll back to top', es: 'Volver arriba, al inicio de la página' },
