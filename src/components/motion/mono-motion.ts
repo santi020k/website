@@ -273,12 +273,13 @@ const homeOpening = () => {
   const timeline = gsap.timeline({ paused: true, defaults: { ease: ease.out } })
 
   gsap.set(letters, { yPercent: 115 })
+  // Opacity only, never visibility: the hero actions stay in the tab order while they rise.
   gsap.set(
     all(
       '[data-mono-hero-disciplines] li, [data-mono-hero-actions] > *, [data-mono-hero-meta] > *, [data-mono-hero-scroll]',
       hero
     ),
-    { autoAlpha: 0, y: 18 }
+    { opacity: 0, y: 18 }
   )
   gsap.set(marks, { scaleX: 0 })
 
@@ -291,12 +292,12 @@ const homeOpening = () => {
   }
 
   timeline
-    .to(all('[data-mono-hero-disciplines] li', hero), { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.18)
+    .to(all('[data-mono-hero-disciplines] li', hero), { opacity: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.18)
     .to(marks, { scaleX: 1, duration: 0.45, stagger: 0.06, ease: ease.soft }, 0.25)
     .call(blinkCaret, [marks], '>')
     .to(
       all('[data-mono-hero-meta] > *, [data-mono-hero-actions] > *, [data-mono-hero-scroll]', hero),
-      { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05 },
+      { opacity: 1, y: 0, duration: 0.7, stagger: 0.05 },
       0.3
     )
 
@@ -585,6 +586,34 @@ const pinChapters = () => {
         update(self.animation?.progress() ?? 0, self.isActive)
       }
     }
+  })
+
+  // The rail moves with the page scroll, so focus can't scroll it natively: a chapter that gets
+  // keyboard focus off screen moves the page to the point where that chapter is centred.
+  const onFocus = (event: FocusEvent) => {
+    const card = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-about-chapter]') : null
+    const trigger = travel.scrollTrigger
+
+    if (!card || !trigger || distance() === 0) return
+
+    const bounds = card.getBoundingClientRect()
+
+    if (bounds.left >= 0 && bounds.right <= window.innerWidth) return
+
+    const centre = card.offsetLeft + card.offsetWidth / 2 - pin.clientWidth / 2
+    const progress = Math.min(1, Math.max(0, centre / distance()))
+    const top = trigger.start + progress * (trigger.end - trigger.start)
+
+    if (lenis) lenis.scrollTo(top, { immediate: true, force: true })
+    else window.scrollTo({ top, behavior: 'instant' })
+
+    travel.progress(progress)
+    trigger.update()
+  }
+
+  rail.addEventListener('focusin', onFocus)
+  cleanups.push(() => {
+    rail.removeEventListener('focusin', onFocus)
   })
 
   for (const card of cards) {
@@ -973,6 +1002,33 @@ const rollYearMarks = () => {
   })
 }
 
+/* ─── Focus ────────────────────────────────────────────────────────────────── */
+// Keyboard focus never lands on unpainted content: it finishes the page opening and any
+// entrance still running around the focused control. Scrubbed tweens follow the scroll
+// position, so they are left alone.
+const finishEntrancesOnFocus = (opening: gsap.core.Timeline | undefined) => {
+  const onFocus = (event: FocusEvent) => {
+    if (!(event.target instanceof Element)) return
+
+    if (opening && opening.progress() < 1) opening.progress(1)
+
+    for (
+      let element: Element | null = event.target;
+      element && element !== document.body;
+      element = element.parentElement
+    ) {
+      for (const tween of gsap.getTweensOf(element)) {
+        if (tween.progress() < 1 && !tween.scrollTrigger?.vars.scrub) tween.progress(1)
+      }
+    }
+  }
+
+  document.addEventListener('focusin', onFocus)
+  cleanups.push(() => {
+    document.removeEventListener('focusin', onFocus)
+  })
+}
+
 /* ─── Lifecycle ────────────────────────────────────────────────────────────── */
 const start = () => {
   // A second page-load for the same document (a dev reload or a repeated event) starts clean.
@@ -1012,6 +1068,7 @@ const start = () => {
 
       rollYearMarks()
       markReady()
+      finishEntrancesOnFocus(opening)
 
       if (desktop && page === 'home') pinStage()
 
