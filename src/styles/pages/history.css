@@ -182,6 +182,8 @@
   line-height: 1.5;
   list-style: none;
   align-self: stretch;
+  /* The era grid starts its items, so the rule spans the column only when the row stretches too. */
+  justify-self: stretch;
 }
 
 [data-history-era-facts] li {
