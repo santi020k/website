@@ -613,7 +613,9 @@ main:has([data-article-skip]:focus) {
   text-wrap: balance;
 }
 
+/* One box, so a title that wraps at large text sizes keeps one continuous focus ring. */
 [data-post-series] [data-series-heading] a {
+  display: inline-block;
   color: inherit;
   text-decoration: none;
   transition: color 200ms ease;
@@ -728,17 +730,30 @@ main:has([data-article-skip]:focus) {
   font-weight: 500;
 }
 
+/* Narrow series: the index sits above the title so the title keeps the full width and breaks
+   only between words, and the state may wrap under it at large text sizes. */
 @container post-series (width < 30rem) {
   [data-post-series-row] {
-    grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
+    grid-template-columns: minmax(0, 1fr) 1rem;
+  }
+  [data-post-series-index] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  [data-post-series-title] {
+    grid-column: 1;
+    grid-row: 2;
+    overflow-wrap: break-word;
   }
   [data-post-series-state] {
-    grid-column: 2;
-    grid-row: 2;
+    grid-column: 1;
+    grid-row: 3;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
   [data-post-series-arrow] {
-    grid-column: 3;
-    grid-row: 1 / 3;
+    grid-column: 2;
+    grid-row: 1 / 4;
   }
 }
 
@@ -1681,6 +1696,14 @@ main:has([data-article-skip]:focus) {
 
 @media (forced-colors: active) {
   [data-post-series-row][aria-current="page"] [data-post-series-title]::before {
+    background: CanvasText;
+  }
+  /* The current chapter's dot is a background, which forced colours remove; bring back the
+     ruled marker beside the current link so the reading position stays visible. */
+  [data-post-page] [data-reading-contents] [data-chapter-standalone][aria-current="location"]::before {
+    display: block;
+  }
+  [data-post-page] [data-reading-contents] [data-chapter-list] > li:has([aria-current="location"])::before {
     background: CanvasText;
   }
   [data-post-related-card]:has(a:focus-visible) {
