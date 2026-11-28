@@ -359,6 +359,10 @@ export const pageMessages = {
   },
   'home.mono.services.label': { en: 'How I help', es: 'Cómo ayudo' },
   'home.mono.services.title': { en: 'Ways we can work together.', es: 'Formas de trabajar juntos.' },
+  'home.mono.services.intro': {
+    en: 'Hands-on help for product teams, from the first architectural decision to the habits that keep shipping calm.',
+    es: 'Ayuda práctica para equipos de producto, desde la primera decisión de arquitectura hasta los hábitos que mantienen las entregas tranquilas.'
+  },
   'home.mono.services.action': { en: 'Work with me', es: 'Trabajemos juntos' },
   'home.mono.services.leadership': { en: 'Technical leadership', es: 'Liderazgo técnico' },
   'home.mono.services.leadershipDescription': {
@@ -776,7 +780,7 @@ export const pageMessages = {
     en: 'Code quality and developer experience',
     es: 'Calidad del código y experiencia de desarrollo'
   },
-  'page.codeQualityAndDx': { en: 'Code quality and DX', es: 'Calidad del código y experiencia de desarrollo' },
+  'page.codeQualityAndDx': { en: 'Code quality and DX', es: 'Calidad de código y DX' },
   'page.codeStandardsTeamsActuallyAdopt': {
     en: 'Code standards teams actually adopt',
     es: 'Estándares de código que los equipos adoptan'
@@ -916,7 +920,6 @@ export const pageMessages = {
     en: 'Each topic draws on real project experience — architecture choices made under constraint, delivery problems solved in production, and team dynamics at different scales.',
     es: 'Cada tema nace de proyectos reales: decisiones de arquitectura con restricciones, problemas de entrega resueltos en producción y dinámicas de equipos de distintos tamaños.'
   },
-  'page.earlierExperience': { en: 'Earlier Experience', es: 'Experiencia anterior' },
   'page.earlierExperience7': { en: 'Earlier experience', es: 'Experiencia anterior' },
   'page.educationalContent': { en: 'Educational content', es: 'Contenido educativo' },
   'page.effective': { en: 'Effective', es: 'En vigor desde' },
@@ -1414,7 +1417,7 @@ export const pageMessages = {
   'page.pickWhatFitsOrMixThem': { en: 'Pick what fits. Or mix them.', es: 'Elige lo que encaje. O combina opciones.' },
   'page.placesInMyNotebook': { en: 'Places in my notebook', es: 'Lugares en mi cuaderno' },
   'page.placesIVeKept': { en: 'Places I’ve kept', es: 'Lugares que he guardado' },
-  'page.plainLanguage': { en: 'plain language.', es: 'en palabras claras.' },
+  'page.plainLanguage': { en: 'in plain language.', es: 'en palabras claras.' },
   'page.planAMeetup': { en: 'Plan a meetup', es: 'Planear un encuentro' },
   'page.planAPanel': { en: 'Plan a panel', es: 'Planear un panel' },
   'page.planASession': { en: 'Plan a session', es: 'Planear una sesión' },
@@ -1657,7 +1660,6 @@ export const pageMessages = {
     es: 'Desde 2017 ayudo a crear eventos gratuitos, oportunidades de aprendizaje práctico y un ecosistema local de React más conectado.'
   },
   'page.skills': { en: 'skills', es: 'habilidades' },
-  'page.skillsAndExpertise': { en: 'Skills & Expertise', es: 'Habilidades y especialidades' },
   'page.skillsAndExpertise7': { en: 'Skills & expertise', es: 'Habilidades y especialidades' },
   'page.slides': { en: 'Slides', es: 'Diapositivas' },
   'page.smithCommerceMarconeRebuild': {
@@ -2045,7 +2047,7 @@ export const pageMessages = {
     en: 'WhatsApp is the fastest way to reach me. If you’d rather talk first, book a call.',
     es: 'WhatsApp es la forma más rápida de contactarme. Si prefieres hablar primero, reserva una llamada.'
   },
-  'page.whatSCached': { en: "What's cached", es: 'Qué está guardado' },
+  'page.whatSCached': { en: 'What’s cached', es: 'Qué está guardado' },
   'page.whatWorkingTogetherIsLike': { en: 'What working together is like.', es: 'Cómo es trabajar juntos.' },
   'page.whatWouldYouLikeToTalk': { en: 'What would you like to talk about?', es: '¿De qué te gustaría hablar?' },
   'page.whereAreYouBasedAndDo': {

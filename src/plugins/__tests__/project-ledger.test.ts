@@ -63,6 +63,26 @@ describe('project Ownership ledger', () => {
     ])
   })
 
+  test('drops a joining comma or colon written inside the bold lead', () => {
+    const list = element('ul', [
+      element('li', [element('strong', [text('Reusable UI foundations,')]), text(' including shared components.')]),
+      element('li', [element('strong', [text('Release gates:')]), text(' every merge.')]),
+      element('li', [element('strong', [text('Kept as written,')])])
+    ])
+
+    transform(list)
+
+    const leads = list.children.map(
+      item => (((item as Element).children[0] as Element).children[0] as Element).children[0]
+    )
+
+    expect(leads).toEqual([
+      element('strong', [text('Reusable UI foundations')]),
+      element('strong', [text('Release gates')]),
+      element('strong', [text('Kept as written,')])
+    ])
+  })
+
   test('preserves loose paragraphs, nested lists, and ordered-list metadata', () => {
     const nested = element('ul', [element('li', [text('Nested detail')])])
     const paragraph = element('p', [text('Second paragraph.')])

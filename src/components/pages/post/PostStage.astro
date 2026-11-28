@@ -58,7 +58,7 @@ const label = [
 // A closing period takes the brand violet, as on every v6 display title.
 const titleBody = title.endsWith('.') ? title.slice(0, -1) : title
 const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
-const longestWord = Math.max(...title.split(/\s+/u).map(word => Array.from(graphemes.segment(word)).length), 4)
+const longestWord = Math.max(...title.split(/[\s/-]+/u).map(word => Array.from(graphemes.segment(word)).length), 4)
 const titleScale = title.length > 70 ? 'long' : 'default'
 const isEnglishInSpanish = locale === 'es' && contentLocale === 'en'
 const hasCover = Boolean(post.data.coverImage)

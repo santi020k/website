@@ -2223,16 +2223,16 @@
       "title": "Smith Commerce"
     },
     "/portfolio/tedx-medellin/": {
-      "alt": "TEDx Medellin — Santiago Molina",
-      "description": "How I helped launch the TEDx Medellin 2019 website in WordPress, coordinated technology delivery, and supported a sold-out event with marketing and design collaboration.",
+      "alt": "TEDx Medellín — Santiago Molina",
+      "description": "How I helped launch the TEDx Medellín 2019 website in WordPress, coordinated technology delivery, and supported a sold-out event with marketing and design collaboration.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "portfolio/tedx-medellin-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/tedx-medellin-logo.webp?v=8818549ae273",
-          "version": "8818549ae273",
+          "url": "/og/portfolio/tedx-medellin-logo.webp?v=b595f77321d0",
+          "version": "b595f77321d0",
           "width": 1200
         },
         {
@@ -2240,13 +2240,13 @@
           "height": 630,
           "output": "portfolio/tedx-medellin.webp",
           "primary": false,
-          "url": "/og/portfolio/tedx-medellin.webp?v=8818549ae273",
-          "version": "8818549ae273",
+          "url": "/og/portfolio/tedx-medellin.webp?v=b595f77321d0",
+          "version": "b595f77321d0",
           "width": 1200
         }
       ],
       "pathname": "/portfolio/tedx-medellin/",
-      "title": "TEDx Medellin"
+      "title": "TEDx Medellín"
     },
     "/portfolio/void/": {
       "alt": "Void.GG — Santiago Molina",
@@ -5446,21 +5446,21 @@
       "title": "Smith Commerce · Español"
     },
     "/es/portfolio/tedx-medellin/": {
-      "alt": "TEDx Medellin · Español — Santiago Molina",
-      "description": "Cómo ayudé a lanzar el sitio de TEDx Medellin 2019 en WordPress, coordiné la entrega tecnológica y apoyé un evento con entradas agotadas junto a marketing y diseño.",
+      "alt": "TEDx Medellín · Español — Santiago Molina",
+      "description": "Cómo ayudé a lanzar el sitio de TEDx Medellín 2019 en WordPress, coordiné la entrega tecnológica y apoyé un evento con entradas agotadas junto a marketing y diseño.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--portfolio--tedx-medellin.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--tedx-medellin.webp?v=4c86edd84d9e",
-          "version": "4c86edd84d9e",
+          "url": "/og/pages/es--portfolio--tedx-medellin.webp?v=3968bcb40be9",
+          "version": "3968bcb40be9",
           "width": 1200
         }
       ],
       "pathname": "/es/portfolio/tedx-medellin/",
-      "title": "TEDx Medellin · Español"
+      "title": "TEDx Medellín · Español"
     },
     "/es/portfolio/void/": {
       "alt": "Void.GG · Español — Santiago Molina",

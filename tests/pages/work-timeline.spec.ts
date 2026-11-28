@@ -8,7 +8,7 @@ const companies = [
   'Void.GG',
   'Optic Power',
   'PADS',
-  'TEDx Medellin',
+  'TEDx Medellín',
   'Datagran',
   'Justbit',
   'Nebular'

@@ -39,7 +39,7 @@ const activePath = [...navLinks, ...resourceLinks]
       <div class="maker-footer-identity">
         <a class="maker-footer-wordmark" href="https://santi020k.com" aria-label="Santiago Molina — santi020k">santi<span data-footer-wordmark-suffix>020k</span><span>.</span></a>
         <p>{t('shared.engineerMakerAlwaysCurious')}</p>
-        <p class="maker-footer-location">{siteConfig.location}</p>
+        <p class="maker-footer-location">{t('shared.location')}</p>
         <a class="maker-footer-resume" data-text-link href={localizePath(siteConfig.contact.resume, locale)}><span data-text-link-label>{t('shared.viewResume')}</span><ArrowExchange direction="up-right" /></a>
       </div>
 
@@ -74,7 +74,7 @@ const activePath = [...navLinks, ...resourceLinks]
         ))}
         <a data-text-link href="https://github.com/santi020k/website/issues/new/choose" rel="noopener noreferrer" target="_blank"><span data-text-link-label>{t('shared.reportAnIssue')}</span></a>
       </nav>
-      <a class="maker-footer-version" data-text-link href="https://github.com/santi020k/website" rel="noopener noreferrer" target="_blank" aria-label={`v${version} — Website source`}><span data-text-link-label>v{version}</span><ArrowExchange direction="up-right" /></a>
+      <a class="maker-footer-version" data-text-link href="https://github.com/santi020k/website" rel="noopener noreferrer" target="_blank" aria-label={t('shared.websiteSource', { version })}><span data-text-link-label>v{version}</span><ArrowExchange direction="up-right" /></a>
     </div>
   </div>
 </footer>
