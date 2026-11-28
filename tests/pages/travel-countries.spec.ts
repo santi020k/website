@@ -36,9 +36,8 @@ const readNotes = (slug: string) => {
   return travelNotesSchema.parse(load(requireValue(frontmatter[1])))
 }
 
-const formatScore = (score: number | null, locale: string, notRated: string) => score === null ?
-  notRated :
-  `${new Intl.NumberFormat(locale).format(score)} / 10`
+const formatScore = (score: number | null, locale: string, notRated: string) =>
+  score === null ? notRated : `${new Intl.NumberFormat(locale).format(score)} / 10`
 
 const locales = [
   { locale: 'en', prefix: '', japan: 'Japan', notRated: 'Not rated yet', allCountries: 'All countries' },
@@ -57,8 +56,9 @@ for (const { locale, prefix, japan, notRated, allCountries } of locales) {
 
   test(`the ${locale} notebook links each country to its own page`, async ({ page }) => {
     await page.goto(`${prefix}/travel/`)
-    await page.locator('#travel-notebook summary').click()
-    const links = page.locator('#travel-notebook h3 a')
+    // The notebook lists every country as an open index row.
+    await expect(page.locator('#travel-countries [data-travel-row]')).toHaveCount(travelCountries.length)
+    const links = page.locator('#travel-countries h3 a')
     await expect(links).toHaveCount(travelCountries.length)
 
     for (const country of getLocalizedTravelCountries(locale)) {
@@ -66,7 +66,10 @@ for (const { locale, prefix, japan, notRated, allCountries } of locales) {
       const slug = requireValue(countrySlugs[country.code])
       const notes = readNotes(slug)
       const score = formatScore(notes.score, locale, notRated)
-      await expect(entry.getByRole('link', { name: country.name, exact: true })).toHaveAttribute('href', `${prefix}/travel/${slug}/`)
+      await expect(entry.getByRole('link', { name: country.name, exact: true })).toHaveAttribute(
+        'href',
+        `${prefix}/travel/${slug}/`
+      )
       await expect(entry.locator('[data-travel-experience]')).toContainText(score)
     }
 
@@ -92,11 +95,20 @@ for (const { locale, prefix, japan, notRated, allCountries } of locales) {
       await expect(page.locator('[data-country-score]')).toHaveAttribute('data-rated', String(notes.score !== null))
       await expect(page.locator('h1')).toHaveCount(1)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://santi020k.com${pathname}`)
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', noindex ? 'noindex, follow' : /^index, follow/u)
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        'content',
+        noindex ? 'noindex, follow' : /^index, follow/u
+      )
       expect(Boolean(card)).toBe(!noindex)
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new URL(card?.url ?? '/og/pages/travel.webp', 'https://santi020k.com').href)
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        new URL(card?.url ?? '/og/pages/travel.webp', 'https://santi020k.com').href
+      )
       await expect(page.locator('[data-country-summary]')).toHaveText(notes.summary ? [notes.summary] : [])
-      await expect(page.locator('[data-country-highlights] li')).toHaveText(notes.highlights)
+      // Each highlight keeps its decorative (01) index before the note.
+      await expect(page.locator('[data-country-highlights] li')).toHaveText(
+        notes.highlights.map((highlight, index) => `(${String(index + 1).padStart(2, '0')})${highlight}`)
+      )
       const sitemapResponse = await page.request.get('/sitemap-0.xml')
       expect(sitemapResponse.status()).toBe(200)
       const sitemap = await sitemapResponse.text()
@@ -116,10 +128,12 @@ for (const { locale, prefix, japan, notRated, allCountries } of locales) {
     }
     await page.getByRole('link', { name: allCountries, exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`${prefix}/travel/#travel-countries$`, 'u'))
-    await page.locator('#travel-notebook summary').click()
+    await expect(page.locator('#travel-countries')).toBeInViewport()
     await page.locator('#country-co h3 a').click()
     await expect(page).toHaveURL(new RegExp(`${prefix}/travel/colombia/$`, 'u'))
-    await expect(page.locator('[data-country-notebook]')).toContainText(locale === 'en' ? 'Home country' : 'País de origen')
+    await expect(page.locator('[data-country-notebook]')).toContainText(
+      locale === 'en' ? 'Home country' : 'País de origen'
+    )
     await expect(page.locator('[data-country-notebook]')).not.toContainText(/\b0 (?:visits|visitas)\b/u)
     await context.close()
   })

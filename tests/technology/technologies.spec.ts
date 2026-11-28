@@ -16,19 +16,24 @@ test.describe('Technologies index page', () => {
   test('should connect the index total and most recurring technology to portfolio evidence', async ({ page }) => {
     const summary = page.getByRole('region', { name: 'Range, with a trail.' })
     const total = await page.locator('[data-technology-item]').count()
+    const counters = summary.locator('[data-blog-counter]')
+    const mostRecurring = counters.filter({
+      has: page.getByRole('heading', { level: 3, name: 'Most recurring: TypeScript' })
+    })
 
-    await expect(summary.locator('[data-technology-summary-number]')).toHaveText(String(total))
-    await expect(summary.getByRole('link')).toHaveAccessibleName(
-      'Most recurring TypeScript Listed in 21 entries Explore the evidence'
-    )
-    await summary.getByRole('link').click()
+    await expect(counters.first().locator('[data-blog-counter-value]')).toHaveText(String(total))
+    await expect(mostRecurring.locator('[data-blog-counter-value]')).toHaveText('21entries')
+    await expect(mostRecurring.locator('[data-blog-counter-description]')).toHaveText('Listed in 21 entries')
+    await mostRecurring.getByRole('link', { name: 'Explore the evidence', exact: true }).click()
     await expect(page).toHaveURL(/\/technologies\/typescript\/$/u)
-    await expect(page.locator('[data-project-gallery-card]')).toHaveCount(21)
+    await expect(page.locator('[data-technology-project]')).toHaveCount(21)
   })
 
   test('should render technology group labels', async ({ page }) => {
     // At least the Core group should always be present given the real data
-    await expect(page.locator('[data-technology-title]').filter({ hasText: /^Core\s*$/u })).toBeVisible()
+    await expect(
+      page.locator('[data-technology-group]').getByRole('heading', { level: 3, name: 'Core', exact: true })
+    ).toBeVisible()
   })
 
   test('should render grouped technology links with project counts', async ({ page }) => {
@@ -38,15 +43,13 @@ test.describe('Technologies index page', () => {
     await expect(groups).toHaveCount(3)
     expect(await links.count()).toBeGreaterThan(100)
     await expect(groups.getByRole('list')).toHaveCount(3)
-    await expect(links.first()).toHaveAccessibleName(/^React\.js \d+ entries$/u)
+    await expect(links.first()).toHaveAccessibleName(/^React\.js \d+ projects \d+ posts Since \d{4}$/u)
     await expect(links.first()).toHaveAttribute('href', '/technologies/react-js/')
     await expect(links.first().locator('[data-technology-project-count]')).toBeVisible()
   })
 
   test('should link back to the portfolio', async ({ page }) => {
-    const backLink = page
-      .locator('[data-technology-opening-actions]')
-      .getByRole('link', { name: 'Portfolio', exact: true })
+    const backLink = page.locator('[data-mono-stage-actions]').getByRole('link', { name: 'Portfolio', exact: true })
     await expect(backLink).toBeVisible()
     await expect(backLink).toHaveAttribute('href', /^\/portfolio\/$/)
   })
@@ -54,9 +57,10 @@ test.describe('Technologies index page', () => {
   test('technology evidence paths keep all three destinations keyboard accessible', async ({ page, browserName }) => {
     const invitation = page.getByRole('region', { name: 'Follow it into the work.' })
     const navigation = invitation.getByRole('navigation', { name: 'Explore beyond the toolkit' })
-    const work = navigation.getByRole('link', { name: /^Work experience/u })
-    const projects = navigation.getByRole('link', { name: /^Independent projects/u })
-    const writing = navigation.getByRole('link', { name: /^Writing/u })
+    // Each row reads its kicker, then its destination.
+    const work = navigation.getByRole('link', { name: /Work experience$/u })
+    const projects = navigation.getByRole('link', { name: /Independent projects$/u })
+    const writing = navigation.getByRole('link', { name: /Writing$/u })
 
     await expect(navigation.getByRole('link')).toHaveCount(3)
     await expect(work).toHaveAttribute('href', '/work/')
@@ -80,24 +84,24 @@ test.describe('Technologies index page', () => {
 
     const projectsHeading = page.getByRole('heading', {
       level: 2,
-      name: 'Projects',
+      name: 'Projects.',
       exact: true
     })
 
     const workHeading = page.getByRole('heading', {
       level: 2,
-      name: 'Work experience',
+      name: 'Work experience.',
       exact: true
     })
 
     await expect(projectsHeading).toBeVisible()
     await expect(workHeading).toBeVisible()
 
-    const projectsSection = page.getByRole('region', { name: 'Projects', exact: true })
-    const workSection = page.getByRole('region', { name: 'Work experience', exact: true })
+    const projectsSection = page.getByRole('region', { name: 'Projects.', exact: true })
+    const workSection = page.getByRole('region', { name: 'Work experience.', exact: true })
 
-    expect(await projectsSection.locator('[data-project-gallery-card]').count()).toBeGreaterThan(0)
-    expect(await workSection.locator('[data-project-gallery-card]').count()).toBeGreaterThan(0)
+    expect(await projectsSection.locator('[data-technology-project]').count()).toBeGreaterThan(0)
+    expect(await workSection.locator('[data-technology-project]').count()).toBeGreaterThan(0)
     await expect(page.locator('[data-portfolio-project]')).toHaveCount(0)
     await expect(page.locator('[data-project-preview-card]')).toHaveCount(0)
   })
@@ -123,9 +127,10 @@ test('technology project labels keep sufficient contrast on dark card surfaces',
   await page.goto('/technologies/3rd-party-apis/')
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'santi020k-dark')
-  await expect(page.locator('.projects-editorial-action').first()).toContainText('View project')
+  const project = page.locator('[data-technology-project]').first()
+
+  await expect(project.locator('[data-technology-project-facts] mark')).toHaveText('3rd Party APIs')
   await expectNoUnexpectedAccessibilityViolations(page)
-  const project = page.locator('.projects-editorial-link').first()
 
   await project.hover()
   await expectNoUnexpectedAccessibilityViolations(page)

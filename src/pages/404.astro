@@ -35,7 +35,6 @@ const recoveryRows = [
     // The site search is a dialog, so this row needs scripts; it stays hidden without them.
     attributes: {
       'data-not-found-search': true,
-      'data-search-label': shared('search.title'),
       'data-search-template': t('v6.utility.searchFor', { query: '{query}' })
     },
     itemAttributes: { 'data-not-found-search-row': true, hidden: true },
@@ -159,9 +158,8 @@ const meta = {
       const kicker = search.querySelector<HTMLElement>('[data-contact-row-kicker]')
     const template = search.dataset.searchTemplate
 
+      // The row is named by its visible label and kicker, which now carries the query.
       if (kicker && template) kicker.textContent = template.replace('{query}', query)
-
-      search.setAttribute('aria-label', `${search.dataset.searchLabel ?? ''}: ${query}`)
     }
 
     search.addEventListener('click', () => {

@@ -9,9 +9,15 @@ test.describe('Work with me', () => {
   })
 
   test('presents the five ways to help, results, and FAQ structured data', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('Let’s work')
+    await expect(page.locator('h1')).toContainText('Let’s talk.')
 
-    for (const title of ['Tech talks and workshops', 'Engineering roles', 'Growing teams and companies', 'AI in everyday engineering', 'Code quality and developer experience']) {
+    for (const title of [
+      'Tech talks and workshops',
+      'Engineering roles',
+      'Growing teams and companies',
+      'AI in everyday engineering',
+      'Code quality and developer experience'
+    ]) {
       await expect(page.getByRole('heading', { level: 3, name: title, exact: true })).toBeVisible()
     }
 
@@ -29,7 +35,10 @@ test.describe('Work with me', () => {
       await expect(page.locator(`[data-result][href="${href}"]`)).toHaveAccessibleDescription(claim)
     }
 
-    await expect(page.getByRole('link', { name: 'Book a call' }).first()).toHaveAttribute('href', 'https://calendar.app.google/pQyPiv1yMViZUEcj8')
+    await expect(page.getByRole('link', { name: 'Book a call' }).first()).toHaveAttribute(
+      'href',
+      'https://calendar.app.google/pQyPiv1yMViZUEcj8'
+    )
 
     const schemas = await page.locator('script[type="application/ld+json"]').allTextContents()
 
@@ -66,7 +75,9 @@ test.describe('Work with me', () => {
 
     expect(whatsapp.origin).toBe('https://wa.me')
     expect(whatsapp.pathname).toBe('/573507990136')
-    expect(whatsapp.searchParams.get('text')).toBe('Hi Santiago, I’m Ana from Acme. I’d like help using AI in our engineering work. Team of 12.')
+    expect(whatsapp.searchParams.get('text')).toBe(
+      'Hi Santiago, I’m Ana from Acme. I’d like help using AI in our engineering work. Team of 12.'
+    )
 
     await expect(page).toHaveURL(/\/work-with-me\/$/)
     await expect(form.getByLabel(/Your name/)).toHaveValue('Ana')
@@ -76,20 +87,22 @@ test.describe('Work with me', () => {
     await expect(form.getByRole('link', { name: 'Try WhatsApp again' })).toHaveAttribute('href', whatsapp.href)
     expect(await popup.evaluate(() => window.opener === null)).toBe(true)
 
-    const browserState = await page.evaluate(() => JSON.stringify({
-      history: history.state as unknown,
-      local: Array.from({ length: localStorage.length }, (_, index) => {
-        const key = localStorage.key(index)
+    const browserState = await page.evaluate(() =>
+      JSON.stringify({
+        history: history.state as unknown,
+        local: Array.from({ length: localStorage.length }, (_, index) => {
+          const key = localStorage.key(index)
 
-        return key ? localStorage.getItem(key) : null
-      }),
-      session: Array.from({ length: sessionStorage.length }, (_, index) => {
-        const key = sessionStorage.key(index)
+          return key ? localStorage.getItem(key) : null
+        }),
+        session: Array.from({ length: sessionStorage.length }, (_, index) => {
+          const key = sessionStorage.key(index)
 
-        return key ? sessionStorage.getItem(key) : null
-      }),
-      url: location.href
-    }))
+          return key ? sessionStorage.getItem(key) : null
+        }),
+        url: location.href
+      })
+    )
 
     expect(browserState).not.toContain('Ana')
     expect(browserState).not.toContain('Acme')
@@ -107,7 +120,9 @@ test.describe('Work with me', () => {
     const retried = await retryPromise
 
     await retried.waitForLoadState()
-    expect(new URL(retried.url()).searchParams.get('text')).toBe('Hi Santiago, I’m Ana & Luis from R&D. I’d like help improving our code quality and developer experience. Review & delivery?\nNext month.')
+    expect(new URL(retried.url()).searchParams.get('text')).toBe(
+      'Hi Santiago, I’m Ana & Luis from R&D. I’d like help improving our code quality and developer experience. Review & delivery?\nNext month.'
+    )
   })
 
   test('offers a complete native retry when the scripted popup is blocked', async ({ context, page }) => {
@@ -133,7 +148,9 @@ test.describe('Work with me', () => {
     const popup = await popupPromise
 
     await popup.waitForLoadState()
-    expect(new URL(popup.url()).searchParams.get('text')).toBe('Hi Santiago, I’m Ana. I’d like to invite you to give a talk or workshop. A workshop in November.')
+    expect(new URL(popup.url()).searchParams.get('text')).toBe(
+      'Hi Santiago, I’m Ana. I’d like to invite you to give a talk or workshop. A workshop in November.'
+    )
   })
 
   test('keeps a direct WhatsApp link usable without JavaScript', async ({ browser }) => {
@@ -157,19 +174,18 @@ test.describe('Work with me', () => {
       // Poll from the runner: page animation callbacks cannot be relied on with scripts disabled.
       let previousTop: number | undefined
 
-      await expect.poll(async () => {
+      const linkHasSettled = async () => {
         const top = (await link.boundingBox())?.y
         const settled = top !== undefined && top === previousTop
 
         previousTop = top
 
         return settled
-      }).toBe(true)
+      }
 
-      const [popup] = await Promise.all([
-        context.waitForEvent('page'),
-        link.click()
-      ])
+      await expect.poll(linkHasSettled).toBe(true)
+
+      const [popup] = await Promise.all([context.waitForEvent('page'), link.click()])
 
       await popup.waitForLoadState()
       expect(new URL(popup.url()).origin).toBe('https://wa.me')
@@ -187,7 +203,7 @@ test.describe('Work with me', () => {
         const response = await route.fetch()
 
         await route.fulfill({
-          headers: { ...response.headers(), 'content-security-policy': 'script-src \'none\'' },
+          headers: { ...response.headers(), 'content-security-policy': "script-src 'none'" },
           response
         })
       })
@@ -220,7 +236,10 @@ test.describe('Work with me', () => {
     await page.goto('/work-with-me/sent/?topic=ai')
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
     await expect(page.locator('main')).not.toContainText('WhatsApp opened')
-    await expect(page.getByRole('link', { name: 'Write a message', exact: true })).toHaveAttribute('href', '/work-with-me/#start')
+    await expect(page.getByRole('link', { name: 'Write a message', exact: true })).toHaveAttribute(
+      'href',
+      '/work-with-me/#start'
+    )
     await expect(page.locator('[data-sent-whatsapp]')).toBeVisible()
   })
 })
@@ -233,7 +252,10 @@ for (const theme of ['light', 'dark'] as const) {
   ]
 
   for (const { fontSize, width } of viewports) {
-    test(`contact composition stays usable at ${width}px and ${fontSize}% text in ${theme}`, async ({ context, page }) => {
+    test(`contact composition stays usable at ${width}px and ${fontSize}% text in ${theme}`, async ({
+      context,
+      page
+    }) => {
       await page.addInitScript(value => {
         localStorage.setItem('theme', value)
       }, theme)
@@ -271,7 +293,9 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(retry).toBeFocused()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 
-      for (const link of await page.locator('[data-contact-index] a, [data-intake-retry], [data-intake-submit]').all()) {
+      for (const link of await page
+        .locator('[data-contact-index] a, [data-intake-retry], [data-intake-submit]')
+        .all()) {
         const box = await link.boundingBox()
 
         expect(box?.height).toBeGreaterThanOrEqual(44)

@@ -58,16 +58,31 @@ for (const theme of ['light', 'dark'] as const) {
 
             return [...row.querySelectorAll('h3, [data-resume-date], p, h4, li, [data-resume-stack] > span, a')]
               .filter(copy => {
-                const range = document.createRange()
+                // Year marks read their year once as text; their odometer reels are decorative,
+                // hidden from assistive technology, and clipped to one digit by design.
+                const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT)
+                const readable: Text[] = []
 
-                range.selectNodeContents(copy)
-                return [...range.getClientRects()].some(
-                  rect =>
-                    rect.width > 0 &&
-                    (rect.left < Math.max(0, bounds.left) - 1 ||
-                      rect.right > Math.min(innerWidth, bounds.right) + 1 ||
-                      rect.bottom > bounds.bottom + 1)
-                )
+                while (walker.nextNode()) {
+                  const node = walker.currentNode
+
+                  if (node instanceof Text && !node.parentElement?.closest('[aria-hidden="true"]')) readable.push(node)
+                }
+
+                return readable
+                  .flatMap(node => {
+                    const range = document.createRange()
+
+                    range.selectNodeContents(node)
+                    return [...range.getClientRects()]
+                  })
+                  .some(
+                    rect =>
+                      rect.width > 0 &&
+                      (rect.left < Math.max(0, bounds.left) - 1 ||
+                        rect.right > Math.min(innerWidth, bounds.right) + 1 ||
+                        rect.bottom > bounds.bottom + 1)
+                  )
               })
               .map(copy => copy.textContent)
           })
@@ -153,7 +168,7 @@ test('Resume evidence links open the matching case studies without JavaScript', 
     { title: 'Optic Power', slug: 'optic-power' },
     { title: 'PADS', slug: 'pads' },
     { title: 'Datagran', slug: 'datagran' },
-    { title: 'Justbit.site', slug: 'justbit' },
+    { title: 'Justbit', slug: 'justbit' },
     { title: 'Nebular', slug: 'nebular' },
     { title: 'ReactJS Colombia', slug: 'react-js-colombia' }
   ]) {
