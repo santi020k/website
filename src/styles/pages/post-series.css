@@ -285,15 +285,11 @@ a[data-focus-row]:focus-visible {
 }
 
 [data-series-chapter-summary] {
-  display: -webkit-box;
   max-width: 40rem;
   margin: 0;
-  overflow: hidden;
   color: hsl(var(--ink-soft));
   font-size: 0.9375rem;
   line-height: 1.55;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 [data-series-chapter-time] {

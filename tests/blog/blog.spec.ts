@@ -262,8 +262,13 @@ test.describe('Blog page', () => {
         }
       }
       // v6 sets one frame per item and never nests cards: every listing stays open on the sheet.
+      // Related posts under an article are story cards that stack over one another, so each
+      // keeps an opaque surface to cover the card beneath it.
       for (const card of await cards.all()) {
-        await expect(card).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+        const stacked = (await card.getAttribute('data-post-related-card')) !== null
+
+        if (stacked) await expect(card).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+        else await expect(card).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
       }
       for (const row of await page.locator('[data-blog-row], [data-series-chapter], [data-profile-post]').all()) {
         await expect(row).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')

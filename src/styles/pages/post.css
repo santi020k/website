@@ -1457,15 +1457,11 @@ main:has([data-article-skip]:focus) {
 }
 
 [data-post-related-excerpt] {
-  display: -webkit-box;
   max-width: 34rem;
   margin: 0;
-  overflow: hidden;
   color: hsl(var(--ink-soft));
   font-size: 1rem;
   line-height: 1.6;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
 }
 
 [data-post-related-more].mono-pill {
