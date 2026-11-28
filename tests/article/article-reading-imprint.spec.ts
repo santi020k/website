@@ -31,12 +31,15 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(dates.locator('time').last()).toHaveAttribute('datetime', '2026-07-28T00:00:00.000Z')
     await expect(reading.locator('dd')).toHaveText(['6 min read', '1,155 words'])
 
-    for (const width of [320, 390, 1440]) {
+    // The v6 stage centres its facts on one row from tablets up; phones stack them.
+    for (const width of [768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 })
       const dateBounds = await visibleBounds(dates)
       const readingBounds = await visibleBounds(reading)
 
-      expect(Math.abs(dateBounds.y - readingBounds.y)).toBeLessThan(1)
+      expect(Math.abs(dateBounds.y + dateBounds.height / 2 - readingBounds.y - readingBounds.height / 2)).toBeLessThan(
+        1
+      )
       expect(readingBounds.x).toBeGreaterThan(dateBounds.x + dateBounds.width)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     }
@@ -59,13 +62,18 @@ for (const theme of ['light', 'dark'] as const) {
     expect(printBounds.x + printBounds.width).toBeLessThanOrEqual(readingBounds.x + readingBounds.width + 1)
 
     await page.setViewportSize({ width: 320, height: 1000 })
-    expect(await print.evaluate(element => {
-      const bounds = element.getBoundingClientRect()
+    expect(
+      await print.evaluate(element => {
+        const bounds = element.getBoundingClientRect()
 
-      return bounds.left >= 0 && bounds.right <= innerWidth &&
-        element.scrollWidth <= element.clientWidth + 1 &&
-        document.documentElement.scrollWidth <= innerWidth
-    })).toBe(true)
+        return (
+          bounds.left >= 0 &&
+          bounds.right <= innerWidth &&
+          element.scrollWidth <= element.clientWidth + 1 &&
+          document.documentElement.scrollWidth <= innerWidth
+        )
+      })
+    ).toBe(true)
 
     const accessibility = await new AxeBuilder({ page }).include('[data-publication-imprint]').analyze()
 

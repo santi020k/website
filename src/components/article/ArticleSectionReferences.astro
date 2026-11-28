@@ -253,10 +253,13 @@ const sections = headings.filter(heading => heading.depth === 2 || heading.depth
 
   [data-section-reference-for] :global(svg) { width: 1rem; height: 1rem; }
 
+  /* The feedback sits under the round button on the sheet, so it keeps the sheet's ink rather
+     than inheriting the button's inverted hover colour. */
   [data-section-copy-feedback] {
     position: absolute;
     inset-inline-end: 0;
     top: calc(100% + .1875rem);
+    color: hsl(var(--ink));
     font-size: .75rem;
     font-weight: 500;
     line-height: 1.4;
