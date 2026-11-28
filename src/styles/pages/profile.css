@@ -228,7 +228,9 @@
 [data-profile-post-title] {
   margin: 0;
   color: inherit;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  /* Container-sized and unhyphenated, so enlarged text wraps between words, never inside one. */
+  font-size: min(clamp(1.25rem, 2vw, 1.75rem), 7cqi);
+  hyphens: manual;
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.03em;
@@ -467,7 +469,9 @@
 [data-profile-manifesto-line] h3 {
   margin: 0;
   color: hsl(var(--ink));
-  font-size: clamp(2rem, 4.4vw, calc(4.5 * var(--u, 1rem)));
+  /* Container-sized and unhyphenated, so enlarged text wraps between words, never inside one. */
+  font-size: min(clamp(2rem, 4.4vw, calc(4.5 * var(--u, 1rem))), 12cqi);
+  hyphens: manual;
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.05em;

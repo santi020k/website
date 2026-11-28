@@ -543,7 +543,9 @@
 :is([data-speaking-topic], [data-speaking-format]) h3 {
   margin: 0;
   color: hsl(var(--ink));
-  font-size: clamp(1.25rem, 1.8vw, calc(1.75 * var(--u)));
+  /* Container-sized and unhyphenated, so enlarged text wraps between words, never inside one. */
+  font-size: min(clamp(1.25rem, 1.8vw, calc(1.75 * var(--u))), 7cqi);
+  hyphens: manual;
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.03em;
