@@ -62,8 +62,9 @@
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
+  /* The floor gives way to the column, so a doubled rem never pushes the period past it. */
   [data-about-year-mark] {
-    font-size: clamp(3.5rem, 24cqi, 7rem);
+    font-size: clamp(min(3.5rem, 22cqi), 24cqi, 7rem);
   }
 }
 

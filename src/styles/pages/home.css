@@ -1074,6 +1074,8 @@
 [data-mono-writing-title] {
   margin: 0;
   color: inherit;
+  /* Titles wrap between words; automatic hyphenation split "authentication" at 150% text. */
+  hyphens: manual;
   font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 500;
   line-height: 1.18;
@@ -1132,7 +1134,9 @@
   /* Container-sized, so long words such as "authentication" stay whole at enlarged text. */
   [data-mono-writing-title] {
     grid-column: 1;
-    font-size: min(clamp(1.25rem, 2vw, 1.75rem), 10cqi);
+    /* The title column is about half the sheet beside the arrow, so 6.5cqi keeps a 14-letter word
+       such as "authentication" on one line even at 200% text. */
+    font-size: min(clamp(1.25rem, 2vw, 1.75rem), 6.5cqi);
   }
   [data-mono-writing-arrow] {
     grid-column: 2;
