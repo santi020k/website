@@ -2,8 +2,8 @@
 title: "Comprometerse con los resultados en los equipos de software"
 description: "Por qué los buenos ingenieros se preocupan por el producto, los usuarios y la salud del sistema, más allá de terminar tareas."
 coverImage:
-  alt: "Producto, usuarios, ingeniería y confiabilidad conectados alrededor de un resultado compartido"
-sourceHash: "d510c2803bc8"
+  alt: "Cuatro peones de distintos tonos alrededor de una mesa redonda cuyo plato central guarda una ficha de cada uno, iluminado en coral desde abajo"
+sourceHash: "e357ec0ed502"
 ---
 
 Asumir la responsabilidad es una de las expresiones más sobrecargadas del software. Mal utilizada, se convierte en una forma de pedir heroísmo, disponibilidad a toda hora o culpas silenciosas. Bien utilizada, significa algo mucho más sano: quienes construyen el producto actúan como si el resultado importara.

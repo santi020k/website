@@ -3,8 +3,8 @@ title: "Novedades de @santi020k/eslint-config-basic v2.0"
 description: "Explora @santi020k/eslint-config-basic v2: ESLint 10, instalación con un paquete, frameworks bajo demanda, monorepos, modo lite y verificaciones de CLI."
 seoTitle: "ESLint Config Basic v2: ESLint 10 y frameworks"
 coverImage:
-  alt: "Un conjunto modular de herramientas de lint conecta módulos de frameworks, documentación, monorepos y verificaciones"
-sourceHash: "431ad5fa6ff1"
+  alt: "Una caja de herramientas abierta con dos módulos elevados sobre sus compartimentos y otros guardados dentro, junto a una caja cerrada más pequeña del mismo diseño"
+sourceHash: "dd53d7be3947"
 ---
 
 La versión 2.0.0 de [`@santi020k/eslint-config-basic`](https://www.npmjs.com/package/@santi020k/eslint-config-basic) ya está disponible en npm.

@@ -2,8 +2,8 @@
 title: "Lumen 5: CSS de componentes que sigue a la ruta"
 description: "Qué cambió cuando este sitio pasó a Lumen 5: estilos por componente, un runtime asíncrono, puntos de estilo públicos y las comprobaciones que hice antes de quitar la hoja de estilos completa."
 coverImage:
-  alt: "Tres bloques de componentes flotantes, cada uno con su propia capa de estilos violeta, envían líneas luminosas solo a los paneles de página que los muestran, sobre una base compartida delgada"
-sourceHash: "828f7da20c66"
+  alt: "Una pista curva pasa por tres plataformas redondas que sostienen solo unas pocas piezas pequeñas cada una, con un bloque grande apartado al inicio"
+sourceHash: "7014bb0eefa2"
 ---
 
 Una biblioteca de componentes suele distribuir una sola hoja de estilos. La importas una vez y cada página recibe los estilos de todos los componentes, incluidos los que nunca muestra.

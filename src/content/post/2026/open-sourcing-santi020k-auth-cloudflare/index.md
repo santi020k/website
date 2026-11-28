@@ -4,7 +4,7 @@ description: "Why I made @santi020k/auth-cloudflare public, how it reuses email-
 cardDescription: "A reusable authentication foundation for Cloudflare apps, with email codes, passkeys, and separate accounts for every product."
 publishDate: "2026-09-25T13:00:00.000Z"
 coverImage:
-  alt: "Three violet, ivory, and glass gateways on separate platforms, joined by a fine framework tracing their shared shape"
+  alt: "Three identical arch gateways on separate bases, each with its own closed box, linked by green lines to one glass arch template above them"
   src: "./cover.webp"
 tags: ["authentication", "cloudflare-workers", "passkeys", "security", "open-source"]
 postType: "Deep Dive"

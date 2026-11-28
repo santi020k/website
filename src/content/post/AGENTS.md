@@ -29,8 +29,8 @@ Before generating or replacing a cover, read
 visual language, composition families, canonical generation prompt, and acceptance checklist.
 
 - Use the image-generation workflow and adapt the canonical prompt to one clear visual metaphor
-  from the post. Preserve the graphite, off-white, purple, and lilac foundation; use at most one
-  restrained semantic accent.
+  from the post. Preserve the lilac matte foundation (aubergine backdrop, lilac floor, off-white
+  and violet matte forms); use at most one restrained semantic accent.
 - Generate artwork without a title, letters, numbers, readable code, screenshots, product logos,
   trademarks, watermarks, or unrelated people. The page supplies the text and branding.
 - Keep the focal concept within the central 80% and make it legible at card size. Blog covers and

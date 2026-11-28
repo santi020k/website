@@ -6,7 +6,7 @@ updatedDate: "2026-08-20T00:00:00.000Z"
 seoTitle: "Next.js Supabase Auth: SSR & Route Protection"
 tags: ["supabase", "authentication", "authorization", "nextjs", "typescript"]
 coverImage:
-  alt: "Identity card passing through verification and authorization gates toward protected application services"
+  alt: "A badge token lies beyond a turnstile, facing three doors of different heights; only the middle door is open, lit green from within"
   src: "./cover.webp"
 postType: "Tutorial"
 seriesId: "building-a-production-nextjs-app"

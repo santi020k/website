@@ -2,8 +2,8 @@
 title: "Diseñar paquetes de ESLint que los equipos sí adopten"
 description: "Qué separa a las configuraciones de ESLint que se extienden por una base de código de las que se eliminan después del primer sprint."
 coverImage:
-  alt: "Un núcleo compacto de lint conectado a módulos opcionales de frameworks, documentación y comprobaciones"
-sourceHash: "63f9f5502831"
+  alt: "Una torre de aros con dos aros apilados, el de arriba con un borde de luz verde, mientras otros tres aros esperan en el suelo a su lado"
+sourceHash: "b2d87fb35f9b"
 ---
 
 La mayoría de las configuraciones compartidas de ESLint fracasan de la misma manera.

@@ -2,8 +2,8 @@
 title: "Evita las cadenas de texto mágicas en TypeScript y JavaScript"
 description: "Reemplaza cadenas dispersas por un lenguaje de dominio más claro, tipos más sólidos y refactorizaciones más seguras."
 coverImage:
-  alt: "Fragmentos de cadenas sueltos se convierten en valores de dominio tipados y conectados en un sistema estructurado"
-sourceHash: "51cb22fe996b"
+  alt: "Trozos de hilo sueltos y deshilachados junto a un soporte con cuatro carretes ordenados, de uno de los cuales sale un hilo cian tenso"
+sourceHash: "1d95b184cd0c"
 ---
 
 Las cadenas de texto mágicas parecen inofensivas hasta que la base de código tiene mucha actividad. Una cadena aislada rara vez es el problema. La dificultad comienza cuando el mismo valor participa en el flujo de control, estados de interfaz, claves de analítica, mapeos de API o manejo de errores en varios lugares a la vez.

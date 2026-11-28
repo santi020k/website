@@ -2,8 +2,8 @@
 title: "Cómo construí el ecosistema de herramientas de desarrollo de santi020k"
 description: "Cómo Lumen, ESLint Config Basic, Quality, Astro Doctor, Commitprompt, Dep Beacon, OG, Theme y Auth forman un sistema práctico para mis proyectos."
 coverImage:
-  alt: "Un núcleo geométrico violeta conecta módulos de interfaz, controles de verificación y un proceso de entrega"
-sourceHash: "e114995c4035"
+  alt: "Una bandeja con nueve piezas separadas en una cuadrícula de tres por tres, cada una con una forma simple distinta, y una luz cian que recorre los canales entre ellas"
+sourceHash: "29ce96b40dc4"
 ---
 
 No me propuse construir un ecosistema.

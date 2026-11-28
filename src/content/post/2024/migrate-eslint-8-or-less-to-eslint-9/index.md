@@ -6,7 +6,7 @@ updatedDate: "2026-11-09"
 seoTitle: "ESLint 8 to 9 Migration Guide: Flat Config"
 tags: ["eslint", "typescript", "react", "nextjs", "migration"]
 coverImage:
-  alt: "Tangled configuration layers passing through migration gates into a clean flat configuration"
+  alt: "A tall leaning stack of mismatched plates, a rolling pin and one flat plate holding three neat blocks, joined by an amber line"
   src: "./cover.webp"
 postType: "Guide"
 seriesId: "eslint-in-practice"

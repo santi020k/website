@@ -2,8 +2,8 @@
 title: "Cómo incluir hashes de scripts en línea en una CSP para un sitio estático de Astro"
 description: "Un paso posterior a la compilación que lee cada página generada, calcula el hash de sus scripts en línea y agrega una Content-Security-Policy más estricta sin 'unsafe-inline', con los límites que aún quedan."
 coverImage:
-  alt: "Portada provisional: un panel grafito con una sola franja violeta, a la espera de la ilustración final"
-sourceHash: "8ff52c54d41f"
+  alt: "Un tablero de encajar figuras sostiene un círculo, un cuadrado y un hexágono en aberturas que coinciden, mientras una estrella coral que no encaja en ninguna queda afuera"
+sourceHash: "8b1cc8a70377"
 ---
 
 Durante mucho tiempo, la Content-Security-Policy de este sitio tuvo `'unsafe-inline'` en `script-src`. Es la debilidad más común de una CSP: la política enumera orígenes de confianza y luego permite cualquier script en línea de todos modos.

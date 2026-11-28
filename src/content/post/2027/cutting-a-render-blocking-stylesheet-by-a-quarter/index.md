@@ -4,7 +4,7 @@ description: "The shared CSS file on this site was 79 KB compressed on every pag
 publishDate: "2027-05-11T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "A thick disc with one quarter cut out, and the removed quarter split into three wedges resting on separate pedestals linked by cyan lines"
   src: "./cover.webp"
 tags: ["performance", "css", "astro", "tailwind", "web-design"]
 postType: "Deep Dive"

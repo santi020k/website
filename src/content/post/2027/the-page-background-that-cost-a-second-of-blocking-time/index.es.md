@@ -2,8 +2,8 @@
 title: "El fondo de página que costó un segundo de tiempo de bloqueo"
 description: "Un artículo largo obtenía cerca de 0,7 en Lighthouse casi sin JavaScript. La causa era una declaración de CSS que faltaba en el fondo de la página."
 coverImage:
-  alt: "Portada provisional: un panel grafito con una sola franja violeta, a la espera de la ilustración final"
-sourceHash: "577cfcad334f"
+  alt: "Un rodillo de pintura grande cubre una larga tira de página que se pierde a lo lejos, junto a un pequeño dial ámbar con una sola aguja"
+sourceHash: "1e6d10a37b67"
 ---
 
 Un artículo de este sitio seguía fallando su comprobación de rendimiento.

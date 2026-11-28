@@ -4,7 +4,7 @@ description: "A post-build step that reads every built page, hashes its inline s
 publishDate: "2027-02-09T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "A shape-sorter board holds a circle, a square and a hexagon in matching openings, while a coral star that fits none of them lies outside"
   src: "./cover.webp"
 tags: ["security", "astro", "cloudflare", "build-tools", "javascript"]
 postType: "Deep Dive"

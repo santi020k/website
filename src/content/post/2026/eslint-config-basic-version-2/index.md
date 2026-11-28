@@ -5,7 +5,7 @@ publishDate: "2026-06-20T15:00:00.000Z"
 updatedDate: "2026-08-20T00:00:00.000Z"
 seoTitle: "ESLint Config Basic v2: ESLint 10 & Frameworks"
 coverImage:
-  alt: "A modular linting toolkit connecting framework modules, documentation, monorepos, and checks"
+  alt: "An open toolbox with two modules lifted above their compartments and others nested inside, beside a smaller closed box of the same design"
   src: "./cover.webp"
 tags: ["eslint", "javascript", "typescript", "developer-experience", "open-source"]
 postType: "Article"

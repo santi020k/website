@@ -2,8 +2,8 @@
 title: "Lo que Firefox y WebKit encontraron y Chromium no"
 description: "Defectos reales y supuestos erróneos en las pruebas que aparecieron cuando una suite de Playwright que solo usaba Chromium se ejecutó por primera vez en Firefox, WebKit y navegadores móviles."
 coverImage:
-  alt: "Portada provisional: un panel grafito con una sola franja violeta, a la espera de la ilustración final"
-sourceHash: "3cbc8de20dc3"
+  alt: "Tres losas de página idénticas dentro de marcos de vidrio redondo, cuadrado y en arco; la primera está intacta y las otras dos muestran pequeños defectos ámbar"
+sourceHash: "8fe3305b49c4"
 ---
 
 Durante la mayor parte del rediseño de la v5, las pruebas de navegador de este sitio se ejecutaron en Chromium. La configuración incluía Firefox, WebKit y dos proyectos móviles, y nada los ejecutaba de forma programada.

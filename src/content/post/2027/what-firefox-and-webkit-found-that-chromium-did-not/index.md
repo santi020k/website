@@ -4,7 +4,7 @@ description: "Real defects and wrong test assumptions that surfaced when a Chrom
 publishDate: "2027-02-23T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "Three identical page slabs stand in round, square and arched glass frames; the first is flawless and the other two show small amber flaws"
   src: "./cover.webp"
 tags: ["testing", "e2e", "playwright", "accessibility", "javascript"]
 postType: "Article"

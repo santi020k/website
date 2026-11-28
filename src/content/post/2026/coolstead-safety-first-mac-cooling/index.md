@@ -4,7 +4,7 @@ description: "What it takes to design a native fan-control utility around bounde
 publishDate: "2026-08-21T15:00:00.000Z"
 draft: false
 coverImage:
-  alt: "Thermal sensor signals passing safety bounds through a central cooling fan"
+  alt: "A fan inside a rounded guard frame sends out a cyan ribbon of air, beside a dial whose hand is held between two stop pegs"
   src: "./cover.webp"
 tags: ["macos", "swift", "hardware", "safety-engineering", "native-apps"]
 postType: "Deep Dive"

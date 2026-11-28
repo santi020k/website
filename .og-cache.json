@@ -27,8 +27,8 @@
     },
     "pages/blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "bed037f2cab941d2df8253922e3928820483918abca6eb3572f7ce61d4acbd68",
-      "fingerprint": "9de016e188c8834e7022c595f41910a1d34be7005096cf115e1b6b59741e4e6a",
+      "digest": "db0c82e3ddf4ac17e034c08d76d3e21631f11e7240a4684eab17f23dcb45c806",
+      "fingerprint": "60eeeddaa4f354a5f9a3bb83ec64d0b44faea5224ad4f46b0f79115de65dcf4e",
       "output": "pages/blog.webp"
     },
     "pages/developer-experience.webp": {
@@ -297,14 +297,14 @@
     },
     "blog/building-roadscore-offline-road-trip-game.webp": {
       "baseDirectory": "public/og",
-      "digest": "546b60071fc31ce1f3727c39dbd3192d2a44e110d38fd0cf88b09c218dcc6611",
-      "fingerprint": "59ab031019c678cbceb4b2e9f9844d45f5a9146c9ec2bfdbd694d8daf631ff56",
+      "digest": "37b839de7345747ff185920aa2933ad256edd3651627fdc05d130222848a789c",
+      "fingerprint": "f304abb52663a9b4fb69bc06242a5d68b3d11ae6b02994a03554c8135da04157",
       "output": "blog/building-roadscore-offline-road-trip-game.webp"
     },
     "blog/building-santi020k-developer-tool-ecosystem.webp": {
       "baseDirectory": "public/og",
-      "digest": "e1f3fe774306b0d27f17321484e9f25f1bbc4a476c8dcaf0df5dbe163e589609",
-      "fingerprint": "c93789f564a51fa6cd62f3471eb1638d67b63d32f8af8571b65fd17af71c63b3",
+      "digest": "63d84a94dfed5148e9498d76c7abf0a78df1b62f6908f63e6ef17f291e669565",
+      "fingerprint": "7dbb54ebf9581f10a1015df2f394e20844f347fd5ead3b894e44f288220ecc0a",
       "output": "blog/building-santi020k-developer-tool-ecosystem.webp"
     },
     "blog/coolstead-safety-first-mac-cooling.webp": {
@@ -327,8 +327,8 @@
     },
     "blog/deterministic-open-graph-images-without-design-lock-in.webp": {
       "baseDirectory": "public/og",
-      "digest": "c65dc266ee1cb9d305c9e7a6c559167c6b00581e5ec37779f3e463b5df1b6cde",
-      "fingerprint": "b3369fdfd6ca8214b554b4f579b92aa7c491bdcf406c8524ac92a30a6a5a6eee",
+      "digest": "5524ac6338982db43399df66f2fe770a52976ab7213f04f208bb052d29b130c4",
+      "fingerprint": "f7df824e967e585b32dcc0c2d28eadcd99a6859cfa7e4323f65f65ce2c51c06c",
       "output": "blog/deterministic-open-graph-images-without-design-lock-in.webp"
     },
     "blog/eslint-config-basic-version-2.webp": {
@@ -345,8 +345,8 @@
     },
     "blog/flash-xteink-x4-international-firmware.webp": {
       "baseDirectory": "public/og",
-      "digest": "5309212a1656a3f5d6774fd9dfca8f5f98a6e7f198eb9d6a5a68b08e3f538816",
-      "fingerprint": "eb6eabc116b2716d2b689725efaa6df26a9cdb7ff6d5a9432d441c9df9c124a6",
+      "digest": "eec3da1e31c2a2392b35921b7a244954a632bb3c3309b75913c0a2b19543cbf8",
+      "fingerprint": "3abe673a8eac79c1bf7e0fb014ec1a0836b36ff929a98ffeab2da702ca9c44c3",
       "output": "blog/flash-xteink-x4-international-firmware.webp"
     },
     "blog/lumen-ui-one-system-three-frameworks.webp": {
@@ -369,8 +369,8 @@
     },
     "blog/open-sourcing-santi020k-auth-cloudflare.webp": {
       "baseDirectory": "public/og",
-      "digest": "e883e990ce2af5eb4cff138bd3bd1725335e5771828c12c35ab30550c67e8ffb",
-      "fingerprint": "63ca66798146b045adf97a37c980e8f6398a289da1287f267506b4e8b97a144f",
+      "digest": "790edf96a9dca15575d235e1e15280747205708d1d6e32d0fe45548a2a1d6cab",
+      "fingerprint": "8a60e3eff3473fd87b42a624cc2606f781ab60be420c5d2f60e19312c72641fd",
       "output": "blog/open-sourcing-santi020k-auth-cloudflare.webp"
     },
     "blog/playwright-accessibility-checks-that-teams-keep-running.webp": {
@@ -393,8 +393,8 @@
     },
     "blog/run-repo-on-mac-with-silo-dxmt.webp": {
       "baseDirectory": "public/og",
-      "digest": "86ec4151a7f422e9abaab815c6a6f78a24e04dcf98c18488c0d9f4d19acf16e4",
-      "fingerprint": "c1e58810dabe52734215ae3aac269b8565e6627e9cd150c9a4aac685065b93aa",
+      "digest": "36165d9d52a83e09f5c3555a28bcf765323539941a354f8a6e3798979862c725",
+      "fingerprint": "fa9910b9b9c1b7456341ebfaf4783216bba239c2c990815609a443b320eb2d53",
       "output": "blog/run-repo-on-mac-with-silo-dxmt.webp"
     },
     "blog/shipping-macos-tools-with-a-homebrew-tap.webp": {
@@ -405,8 +405,8 @@
     },
     "blog/what-changed-when-i-started-writing-architecture-notes-every-month.webp": {
       "baseDirectory": "public/og",
-      "digest": "6ee599e16bdcc86cddd5ca2cb5a1684e2794a4c8e828040c3ed665d1c6f1331a",
-      "fingerprint": "6c82598ffa45a72085857270c552397334bdd07da4c95f8d628bc445e43858f9",
+      "digest": "465b3daa3da9c5816f69f82ce4717c1d2e7fcb4a1ce496b986803987fd46fcaf",
+      "fingerprint": "b9c0b82e118fd71b341856974100f4d0e4adcb43491fce5009ec85939ccdcdec",
       "output": "blog/what-changed-when-i-started-writing-architecture-notes-every-month.webp"
     },
     "blog/why-developer-experience-work-should-be-measured-like-product-work.webp": {
@@ -429,8 +429,8 @@
     },
     "blog/why-i-moved-to-zed.webp": {
       "baseDirectory": "public/og",
-      "digest": "dc1fb898ab387de838f4dbd5135e8f1b9d95a1482813cc7eb0a29f5338e5c83f",
-      "fingerprint": "19520a077d9d4a3c1777144fd903e403b90694fc8748e6966821b69fdb95bef5",
+      "digest": "c06a8c35672dc022c425e6d27474e33086706d78d3677538e2f7b40cbe40b25f",
+      "fingerprint": "6fabaf6aaf1dd89473f9eb660ccde98f0f4f7bf2c3722b1eb9183d683baab9b1",
       "output": "blog/why-i-moved-to-zed.webp"
     },
     "pages/blog--2.webp": {
@@ -442,13 +442,13 @@
     "pages/blog--3.webp": {
       "baseDirectory": "public/og",
       "digest": "2a407702ccd1e92a6dde48014213fe101f7fd8721cdfa7a059334cadaece4c6c",
-      "fingerprint": "f80f5a029a444f52a368bff569e11e408dba79444e7a3677b904d686aba0cf76",
+      "fingerprint": "ecf4a50386018989875d6dae947a75b8a5387914e92c9062275e3d08a4ad46b7",
       "output": "pages/blog--3.webp"
     },
     "pages/blog--4.webp": {
       "baseDirectory": "public/og",
       "digest": "4897043b3a38902daac52c85d23afe4df30c5b315a50c17b0492befdca4c4c49",
-      "fingerprint": "a097930e7b360175b7ddae5bfdc36e061abbc4b6762b1629fc014fa5d8a25811",
+      "fingerprint": "5ec413da0bf4d2e22a6f6eb81f118aa38cb85c3d53695d31ce2bee2f9753af5b",
       "output": "pages/blog--4.webp"
     },
     "pages/blog--tags--react.webp": {
@@ -466,7 +466,7 @@
     "pages/blog--tags--typescript.webp": {
       "baseDirectory": "public/og",
       "digest": "546b80afb60e1341b264bbf8198f44eb19917640339e5b14d34fce2162673356",
-      "fingerprint": "4b1bfad85431ff8a6635a9a92683957c93d137426ecb0818762b68b5b619e7cd",
+      "fingerprint": "f77dcfb8e7beb255c69c6a4aa9c872165a0c565e74fe833c17c90773350afc6f",
       "output": "pages/blog--tags--typescript.webp"
     },
     "pages/blog--tags--typescript--2.webp": {
@@ -502,7 +502,7 @@
     "pages/blog--tags--engineering-culture.webp": {
       "baseDirectory": "public/og",
       "digest": "72f0fcd9c19aef6ec416a9ec4edd5d1a07ff156903d5c823c8d93ebc4ff14c78",
-      "fingerprint": "5ecb0e70c76d43670db6966aee5057c82d3b013a04513106fea80d69d2c5ceae",
+      "fingerprint": "0479c3006b617fbf3d35dda2290d3a28b5c4e13760be97bd8c04fd3fad0e4a46",
       "output": "pages/blog--tags--engineering-culture.webp"
     },
     "pages/blog--tags--git.webp": {
@@ -532,19 +532,19 @@
     "pages/blog--tags--developer-experience.webp": {
       "baseDirectory": "public/og",
       "digest": "ed4b969e274d4e0ffb945592aa5f84e74835806c5c420e8e2d19d6ecb7486b65",
-      "fingerprint": "5dbd59f2f20b7be01d82a0334a858c22a8b3f434790ef609931ded854d964190",
+      "fingerprint": "53eb8b726c5ed542343e8b81bde784b48233604ad393eb674bf61c81a1ae4f13",
       "output": "pages/blog--tags--developer-experience.webp"
     },
     "pages/blog--tags--developer-experience--2.webp": {
       "baseDirectory": "public/og",
       "digest": "a1f24c47d376d465c41d7b45b50013256ae0bbe50b2d2bf3411a487a1935f42d",
-      "fingerprint": "00027b98091d49396776146cc8146985e3629d0197215947fd20454621a87150",
+      "fingerprint": "2debd0126f646379694dbfb7da2dc1318bae2d37f70d705e8b06c1346f6a99c2",
       "output": "pages/blog--tags--developer-experience--2.webp"
     },
     "pages/blog--tags--design-systems.webp": {
       "baseDirectory": "public/og",
       "digest": "727297d99f0689fded49648c510bc467e32c23368b9750406173d561bf9649b0",
-      "fingerprint": "f3f9e387eb2f348fe4ef8efec03d2e8bd6353b1f440d7bb043762348065400bf",
+      "fingerprint": "ce97f61172ae5532e8fc8d55d1ba89dea98b32276fec87c451d499fbd34664bf",
       "output": "pages/blog--tags--design-systems.webp"
     },
     "pages/blog--tags--astro.webp": {
@@ -556,13 +556,13 @@
     "pages/blog--tags--accessibility.webp": {
       "baseDirectory": "public/og",
       "digest": "e38a56c42d166cddac523c79c9eb690af3b4d77ed3e28bea6dfab533942a2ee0",
-      "fingerprint": "a3ce49839ed5b7f11c348ef60dd3aa77a5b644fd14da7d2d70782341dc95c6aa",
+      "fingerprint": "7d2b82f8b5cd51cdb9469da25b5b013c372aa29828683a9979896670de552bdd",
       "output": "pages/blog--tags--accessibility.webp"
     },
     "pages/blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
       "digest": "f66aff9bf345856d3452aec4f8fe040f309bdbaeffd7aed06531b58df2fa703f",
-      "fingerprint": "efa323ca571a71408e9328b53582c9841be904176acff5a93321a8674682c763",
+      "fingerprint": "fb29df958a53d5ea138c70d0969415469fc2d993471a9a728cd9dfb685f85e14",
       "output": "pages/blog--tags--developer-tools.webp"
     },
     "pages/blog--tags--testing.webp": {
@@ -574,13 +574,13 @@
     "pages/blog--tags--ai.webp": {
       "baseDirectory": "public/og",
       "digest": "98a954950a1a8e14b83d086e9613a65a6e347d5a6829a8a5fa8fe57bd988c7a9",
-      "fingerprint": "da55c2d970d276f860e9c761cd40aca4f5809c155ba94fa9ec17fb4e7ad5a452",
+      "fingerprint": "487b9aba81c9593066f9a44d053d4e4df2fa244fad71370acbd00ff773ba5824",
       "output": "pages/blog--tags--ai.webp"
     },
     "pages/blog--tags--open-source.webp": {
       "baseDirectory": "public/og",
       "digest": "85d5ca617f660cf3e2af0ccfd5e595d4fd57c49e722ebd05266cb5ff329e7489",
-      "fingerprint": "1fabc0d26561cb5de175fa164a32adcf80893c76bdc33d936fb8bd4082411072",
+      "fingerprint": "43e14fbaee097b9ec104015c4c3b1be4ce8751ce8f38a7ea4176559b910dcd95",
       "output": "pages/blog--tags--open-source.webp"
     },
     "pages/blog--tags--swiftui.webp": {
@@ -592,7 +592,7 @@
     "pages/blog--tags--macos.webp": {
       "baseDirectory": "public/og",
       "digest": "827e2c92cced08753f374cd8783e8bb2190c9e1e7cfeab6ff0eb152ff0823d96",
-      "fingerprint": "15a2203ff27f934d740d7f67ec2819d70838ee008deadcefa799adbbe50188c0",
+      "fingerprint": "bc4bd60323acbc2a5f1f69a44a579b49744c6784cb7d3dc1c6d0a34acec0e608",
       "output": "pages/blog--tags--macos.webp"
     },
     "pages/blog--tags--privacy.webp": {
@@ -1323,8 +1323,8 @@
     },
     "pages/es--blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "b904ad20063083acc9c8152cbe0068bdd818ca7ddf5803f1f337fa1633abca51",
-      "fingerprint": "089f5deaa4d83a58d40f53cd8dc0dd2f6e206da47fda1b30325ed0072b030320",
+      "digest": "78dfe5fabf9b3464d27949dd2dc9a32ef2009b9258974e4db8b893901c647290",
+      "fingerprint": "f4fdd68239f1d725172a08e87aa782653a60ba9aa92d3826ec8853f758303585",
       "output": "pages/es--blog.webp"
     },
     "pages/es--developer-experience.webp": {
@@ -1569,14 +1569,14 @@
     },
     "pages/es--blog--building-roadscore-offline-road-trip-game.webp": {
       "baseDirectory": "public/og",
-      "digest": "571ba31acbc40db82e295ff7f3b8ee220c687a3d3ac95ccf6de2c8b895887bf5",
-      "fingerprint": "a427e521bb8466268c4a69e5c09ff5686708a4eac5f3f8fe6323ab6687b86b6f",
+      "digest": "c86200f8362a6a006be245255b6090167f5f4b2dcdf62a180647efd6bafb5f23",
+      "fingerprint": "098f5f2db1ad271fddce5aca690a6e9dbc7650ede327fa41982dd645b6c0e2ff",
       "output": "pages/es--blog--building-roadscore-offline-road-trip-game.webp"
     },
     "pages/es--blog--building-santi020k-developer-tool-ecosystem.webp": {
       "baseDirectory": "public/og",
-      "digest": "3e963325274c64608a2f9fc0ce713f317076aef895c54132df5f9062805fbe65",
-      "fingerprint": "5a95e81807d7af43876b3760f628d623b66950b031e5622a41ac5b60a58bcb93",
+      "digest": "a323015dd672f7807ecf128437a29c93276d2fe6c80d5e03cc7cf8baec1a64de",
+      "fingerprint": "43dfeb8b6a266f38168b8a5df4ceae11d4bcc29aa121d565e3c29f9479f5b56e",
       "output": "pages/es--blog--building-santi020k-developer-tool-ecosystem.webp"
     },
     "pages/es--blog--coolstead-safety-first-mac-cooling.webp": {
@@ -1599,8 +1599,8 @@
     },
     "pages/es--blog--deterministic-open-graph-images-without-design-lock-in.webp": {
       "baseDirectory": "public/og",
-      "digest": "3289f95efdb7ede48870024790fa6807ca5869a2e07fd99bc2b36df4ff959d99",
-      "fingerprint": "543fd6aa6591f96207e7e6cda9659b8af70d335618de7d9158bec3d0730d170c",
+      "digest": "d25025c87ddde73aab5bbc46544e1dbee0301e7a1e1de720753dd60052399347",
+      "fingerprint": "9cc7ed6150ebf1da13176da94d3324b4b048aa746195405b5eb5b67fb70b8aff",
       "output": "pages/es--blog--deterministic-open-graph-images-without-design-lock-in.webp"
     },
     "pages/es--blog--eslint-config-basic-version-2.webp": {
@@ -1617,8 +1617,8 @@
     },
     "pages/es--blog--flash-xteink-x4-international-firmware.webp": {
       "baseDirectory": "public/og",
-      "digest": "8aa9432bcf0d975ae7759e8b27e87da323979a24d948fefd3c9c173fc29795b7",
-      "fingerprint": "252d620a50d8c389a34b7d89d6e2909c0d7bd110e7e84a5e04da8fa619959eda",
+      "digest": "459d0fd66e119dd89b14ba4caaa541716cddfd88c255cb20827570b00d677851",
+      "fingerprint": "215d810c000d095e7c6fffb036063a77f9c6527a789d26ca7f74640275bf1764",
       "output": "pages/es--blog--flash-xteink-x4-international-firmware.webp"
     },
     "pages/es--blog--lumen-ui-one-system-three-frameworks.webp": {
@@ -1641,8 +1641,8 @@
     },
     "pages/es--blog--open-sourcing-santi020k-auth-cloudflare.webp": {
       "baseDirectory": "public/og",
-      "digest": "dc40dfd4b2c802be26c81baff3a4f7a4d239e8ba59551f049443d7e73f101e63",
-      "fingerprint": "a5b151f87ae31ef055553f1297be8629b4f9b5fbbd684614bc0a32cc2e11d332",
+      "digest": "d0eecdc0b75ef29873c847d3731c9044778c679611d1a6a5f92a6ea8618b2a57",
+      "fingerprint": "091f5213a97828d19a483cada58c4e622f13c8133ead7a9c0f57742bf97dd53f",
       "output": "pages/es--blog--open-sourcing-santi020k-auth-cloudflare.webp"
     },
     "pages/es--blog--playwright-accessibility-checks-that-teams-keep-running.webp": {
@@ -1665,8 +1665,8 @@
     },
     "pages/es--blog--run-repo-on-mac-with-silo-dxmt.webp": {
       "baseDirectory": "public/og",
-      "digest": "63e3d53f6acb0cf9d3acc59d1fce5574a19b01597963991b20c5926a182c0eaa",
-      "fingerprint": "a781a50f857c9c93ac05f931d5f93c174adf55baffc9d5d2756a72312bb3c47e",
+      "digest": "b76ed003c907d3421572aa4a89fde5062a6c3fa71285c46a447d706fb223e5d4",
+      "fingerprint": "a33a049edd6e1d6bebbad0df0b1bb6b364b89a1afb95906d23ba2c98b956d7e4",
       "output": "pages/es--blog--run-repo-on-mac-with-silo-dxmt.webp"
     },
     "pages/es--blog--shipping-macos-tools-with-a-homebrew-tap.webp": {
@@ -1677,8 +1677,8 @@
     },
     "pages/es--blog--what-changed-when-i-started-writing-architecture-notes-every-month.webp": {
       "baseDirectory": "public/og",
-      "digest": "fbc068ef5c87b34f7c2bd238f41378e376e5545a98a582156fb4e0657f7112c1",
-      "fingerprint": "5cf4bc078e3ba353961c1f961d703ef337e753560f8dc9d8cca45f54790a1ca1",
+      "digest": "97b4ec5f938d815ad6cb345ebd55d97ff0271bf22c23d60ed255a09b5c1e1301",
+      "fingerprint": "25c59c95ad554651dfcd89e0d3537ef5f9bf533274fffed0f3c5ffee6ee702b3",
       "output": "pages/es--blog--what-changed-when-i-started-writing-architecture-notes-every-month.webp"
     },
     "pages/es--blog--why-developer-experience-work-should-be-measured-like-product-work.webp": {
@@ -1701,8 +1701,8 @@
     },
     "pages/es--blog--why-i-moved-to-zed.webp": {
       "baseDirectory": "public/og",
-      "digest": "205b5508f2529caf308e50b931ddad4db5662d13f1365eaebdbb6c2db3e90d10",
-      "fingerprint": "087f014ddcb4b983bb8590fe7152f01813adf41e5038e2085b004d3b130f5541",
+      "digest": "3e6b990e70b0f9796232a595bfd6f0063ccb9930defd79bc19ebf2073f5acd9b",
+      "fingerprint": "970d47ba8c8bbf87128c509cab3fb783e8bdadc777c8b5edfe8b0619c4060112",
       "output": "pages/es--blog--why-i-moved-to-zed.webp"
     },
     "pages/es--blog--2.webp": {
@@ -1714,13 +1714,13 @@
     "pages/es--blog--3.webp": {
       "baseDirectory": "public/og",
       "digest": "7696ef47e0c056928eaf585a4e84296ba05c22032419facb6166619b219011c6",
-      "fingerprint": "af2e9e6d0c911b6b0db29611869a820977fde265825796e1dcd5a4fee6d5341f",
+      "fingerprint": "3ad8bf83c498ffa4320398f4851c7153c9dc03221ec9702bb23d1b3b916c3f0e",
       "output": "pages/es--blog--3.webp"
     },
     "pages/es--blog--4.webp": {
       "baseDirectory": "public/og",
       "digest": "e1946945072f5ffb0dcd32fcd827755dfa8fc9f36989c72d760da972b48d4584",
-      "fingerprint": "80c62412041df28d183d5fbc3fa1b8e4e1c0b485a9a0e22074a3c1165926b882",
+      "fingerprint": "08d41cc9df65becc0d4aa5a99746676242058336118eda12147e8942d8ebd701",
       "output": "pages/es--blog--4.webp"
     },
     "pages/es--blog--tags--react.webp": {
@@ -1738,7 +1738,7 @@
     "pages/es--blog--tags--typescript.webp": {
       "baseDirectory": "public/og",
       "digest": "62d29527834556a36d71ee1af3dc52ad88425f0c0e3cb09b5103cc09068fc4c6",
-      "fingerprint": "0a9b8e28ac80dcdded4c49a9939cfb51a1e10aedee1ed7f5ba1a59926b3c9773",
+      "fingerprint": "da0c508c55e1e6c774692903c91a764f44d577bb59102d75e258f5f33f71e297",
       "output": "pages/es--blog--tags--typescript.webp"
     },
     "pages/es--blog--tags--typescript--2.webp": {
@@ -1774,7 +1774,7 @@
     "pages/es--blog--tags--engineering-culture.webp": {
       "baseDirectory": "public/og",
       "digest": "0e503eb9e3205a29ef2f401e2ec4dba0a832be2ad56c95d6c9885a127c01b9bc",
-      "fingerprint": "b4cd73b64c61732aebb7010a11ee109e8d29c788ca4d374f97fe2ae1b2538cd2",
+      "fingerprint": "2a223a2e75833fe3d30cc8444915d93ab7fc619c6d187f5c9afabe78bfbd5b11",
       "output": "pages/es--blog--tags--engineering-culture.webp"
     },
     "pages/es--blog--tags--git.webp": {
@@ -1804,19 +1804,19 @@
     "pages/es--blog--tags--developer-experience.webp": {
       "baseDirectory": "public/og",
       "digest": "4de2ad1e92483f5a0b5546984e1eb59a9910418af41029acd622b38bc9b2af8d",
-      "fingerprint": "1b087820fbdb97819b822d73efa4588c708f04f6a6c024041b51e4c861ae8564",
+      "fingerprint": "9b3fc4367ccf72cc9ffccf888614d28c34111d8bcc561b7e3f38274bee8ba0ad",
       "output": "pages/es--blog--tags--developer-experience.webp"
     },
     "pages/es--blog--tags--developer-experience--2.webp": {
       "baseDirectory": "public/og",
       "digest": "c536ca2f275b4e63932dde545db80d361ae208277c23a03efed0a683f56c1392",
-      "fingerprint": "516893aa2912431b57b8f5a5842d740dc4e362b7c3272feea5e5afaa7c2a5960",
+      "fingerprint": "9814b5c16618b27553015a76f470b1eac5fce49acb1f3540cda7451614e99dcc",
       "output": "pages/es--blog--tags--developer-experience--2.webp"
     },
     "pages/es--blog--tags--design-systems.webp": {
       "baseDirectory": "public/og",
       "digest": "c887de3125f5c90277c82941b0c4525e0636a29996c2c2dcaa8851e8f096d017",
-      "fingerprint": "7b1473f2f6897746b11cb6d52ef4c0ef018e960849b5263f26da5661bf6583b1",
+      "fingerprint": "c4e8fb57a10a6ead44dbb590fc576ae25905c2d20e10371b316223bbfa988a9e",
       "output": "pages/es--blog--tags--design-systems.webp"
     },
     "pages/es--blog--tags--astro.webp": {
@@ -1828,13 +1828,13 @@
     "pages/es--blog--tags--accessibility.webp": {
       "baseDirectory": "public/og",
       "digest": "874e83759112bbbd24668a4eddae7c48a61685bf25bc82cef60f46fe4c880ec1",
-      "fingerprint": "e1dcb5c7c25a0e3d2882af311190be1119b511042c51a8ca35467652453226ae",
+      "fingerprint": "ae338d9aa35a7d0cf74f41f7a002d2a1d675ca235af6889c37032f7839456937",
       "output": "pages/es--blog--tags--accessibility.webp"
     },
     "pages/es--blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
       "digest": "532a6cfc4be33ee488aca8c541790dae55dfba36453b8e93524202932569b698",
-      "fingerprint": "d6237452fd24ef9d62d8700091b125c3f7574d9f295bd560072f1b9fda703c2f",
+      "fingerprint": "aa96c688f7a712f84ef31f4de4d2c62c51cb0340854356d5692fdde9b5311ca7",
       "output": "pages/es--blog--tags--developer-tools.webp"
     },
     "pages/es--blog--tags--testing.webp": {
@@ -1846,13 +1846,13 @@
     "pages/es--blog--tags--ai.webp": {
       "baseDirectory": "public/og",
       "digest": "d7ef508697e976dbd82cdbd21e5253fe2f71f9bca1e0e1425c62a120d12f6450",
-      "fingerprint": "d48be58fc30f64c1235a0b5af34c422826cbf5e4d91c1abc925fc6beb89f3ece",
+      "fingerprint": "f9c144ac692720ea04e83e75bb15aac0fea4b83377f5c6d82cbf32a251b16476",
       "output": "pages/es--blog--tags--ai.webp"
     },
     "pages/es--blog--tags--open-source.webp": {
       "baseDirectory": "public/og",
       "digest": "09d6583ae314f283e1b396a08825eccd58b0c5a36762d090f945b239559737ef",
-      "fingerprint": "b85fcabb5f9d14275a9c0e6131996e2a816811acaa1ddfa4a1fa8a9a229af738",
+      "fingerprint": "403a57b1015521b16930ff5f8350bc2663cbf40ebcff839cae194dd37109e00e",
       "output": "pages/es--blog--tags--open-source.webp"
     },
     "pages/es--blog--tags--swiftui.webp": {
@@ -1864,7 +1864,7 @@
     "pages/es--blog--tags--macos.webp": {
       "baseDirectory": "public/og",
       "digest": "5a031c63a4a1d7cf089cabe5ca6312c8cf951363026a725323272fad84eaf079",
-      "fingerprint": "04f9621baaa8865cea932e6b7351dc7c7487af024f7f354034044d85d861a21f",
+      "fingerprint": "108a497610a8b34fd89f02aff2da0ebbd766e1ca2e523ea64b35f66ea20c572c",
       "output": "pages/es--blog--tags--macos.webp"
     },
     "pages/es--blog--tags--privacy.webp": {

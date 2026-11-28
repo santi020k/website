@@ -3,8 +3,8 @@ title: "Cómo logré ejecutar R.E.P.O. en Mac sin Whisky"
 seoTitle: "Cómo jugar R.E.P.O. en Mac con Silo y DXMT"
 description: "Una configuración probada en Apple silicon para ejecutar R.E.P.O. con Silo, Wine y DXMT, incluido el fallo gráfico de DirectX y su solución exacta."
 coverImage:
-  alt: "Un objeto de videojuego atraviesa un puente de traducción preciso desde los gráficos de Windows hasta un entorno renderizado con Metal"
-sourceHash: "4324554990f2"
+  alt: "Una ficha de juego con forma de cruz recorre una pista desde una plataforma de bloques cuadrados, a través de un adaptador de vidrio esmerilado, hacia una plataforma de formas redondeadas"
+sourceHash: "b35011012c1c"
 ---
 
 <!-- cspell:words appmanifest CodeWeavers D3DMetal dxgi DXMT GPTK inspectable libraryfolders redistributables Sandboxed Steamworks userspace winemetal winetricks -->
