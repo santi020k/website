@@ -52,6 +52,17 @@ const expectWholeWords = async (copy: Locator) => {
 }
 
 // v6 sets these as numbered rows: an (nn) index, a heading, and copy, with no card chrome.
+// The entrance reveal reaches full opacity before its rise finishes easing, so wait until the card
+// stops moving before reading its resting appearance.
+const isAtRest = (card: Locator) =>
+  card.evaluate(async element => {
+    const start = getComputedStyle(element).transform
+
+    await new Promise(resolve => setTimeout(resolve, 120))
+
+    return getComputedStyle(element).transform === start
+  })
+
 const hoverAppearance = (card: Locator) =>
   card.evaluate(element =>
     [
@@ -135,6 +146,7 @@ for (const width of [390, 1440]) {
             for (const card of await cards.all()) {
               await card.scrollIntoViewIfNeeded()
               await expect(card).toHaveCSS('opacity', '1')
+              await expect.poll(() => isAtRest(card)).toBe(true)
               await page.mouse.move(0, 0)
               const before = await hoverAppearance(card)
 
