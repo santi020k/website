@@ -65,6 +65,23 @@ jobs:
             exit 1
           fi
 
+          # A version already tagged on an earlier commit is released: v5.4.0 was tagged on its
+          # release branch and ships inside v6.0.0. Skip its tag and Release so the Changesets
+          # step still opens the next version pull request. A tag outside this history fails.
+          if tag_refs=$(git ls-remote --exit-code --tags origin "refs/tags/v${current_version}" "refs/tags/v${current_version}^{}"); then
+            tagged_sha=$(printf '%s\n' "$tag_refs" | awk '$2 ~ /\^\{\}$/ { peeled = $1 } { plain = $1 } END { print (peeled != "" ? peeled : plain) }')
+            if [[ "$tagged_sha" != "$GITHUB_SHA" ]]; then
+              git fetch --no-tags origin "$tagged_sha" || true
+              if git merge-base --is-ancestor "$tagged_sha" "$GITHUB_SHA"; then
+                echo "::notice::v${current_version} is already tagged on ${tagged_sha}, an ancestor of ${GITHUB_SHA}. Skipping its tag and Release."
+                echo "changed=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              echo "::error::v${current_version} already points to ${tagged_sha}, outside the history of ${GITHUB_SHA}."
+              exit 1
+            fi
+          fi
+
           echo "Detected version bump: ${previous_version} -> ${current_version}"
           {
             echo "changed=true"

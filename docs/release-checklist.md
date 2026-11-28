@@ -24,7 +24,7 @@ version bump and changelog after integration into `main`.
 - [x] Regenerate the macOS visual baselines that the new palette, type, and home change:
   `pnpm exec playwright test --update-snapshots` for the home, about, blog, portfolio,
   speaking, technologies, not-found, and Spanish visual specs.
-- [ ] Update the specs that still expect the removed footer invitation (every route now has
+- [x] Update the specs that still expect the removed footer invitation (every route now has
   one footer, and content routes close on `MonoContact`): `tests/site/footer.spec.ts`,
   `tests/site/arrow-exchange.spec.ts`, `tests/i18n/i18n.spec.ts` (`.maker-footer-action`),
   and `tests/blog/series-index-reading-bridge.spec.ts` (`#footer-heading`).
@@ -38,6 +38,8 @@ version bump and changelog after integration into `main`.
 - [x] v5.4.0 never deployed on its own: its CI changes ship inside v6.0.0, and its changelog entry
   stays. Tag `v5.4.0` on the `release/v5.4.0` head (`6eb57b14`) so the entry has a tag; do not
   create a GitHub Release or deployment for it.
+  The Release workflow skips a version whose tag already sits on an ancestor commit, so the
+  v6 merge (still 5.4.0 until the Changesets pull request) opens the 6.0.0 version pull request.
 
 ### Before the pull request
 
