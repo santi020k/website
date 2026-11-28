@@ -176,6 +176,12 @@
   color: hsl(var(--brand-solid));
 }
 
+/* The solid violet is about 2.3:1 on the night stage; dark themes take the light brand violet,
+   which keeps the stop above 3:1 for display type (WCAG 1.4.11). */
+:root[data-theme="santi020k-dark"] [data-mono-stop] {
+  color: hsl(var(--brand));
+}
+
 [data-mono-stage-title] .mono-count {
   font-size: max(0.875rem, 0.17em);
 }

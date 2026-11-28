@@ -723,14 +723,14 @@
     },
     "portfolio/lumen-ui-logo.webp": {
       "baseDirectory": "public/og",
-      "digest": "632309f0ab133d8ed9886e51813a1a50e6bdd627f13c2327c8b9e2a5d63cbd35",
-      "fingerprint": "2ef5d97d2a686060b038c183e8da454f1f74a9dac99684032a7435230c145f5d",
+      "digest": "613130209aa2fb5aab7492a617678e59c5b6fc6cce6225229d4b366bf0e83ffd",
+      "fingerprint": "19b333470bc722e83b4ec9ebf2b0af3667b23e13c2c93561b46e5dfdd1ac1ca6",
       "output": "portfolio/lumen-ui-logo.webp"
     },
     "portfolio/lumen-ui.webp": {
       "baseDirectory": "public/og",
-      "digest": "632309f0ab133d8ed9886e51813a1a50e6bdd627f13c2327c8b9e2a5d63cbd35",
-      "fingerprint": "2ef5d97d2a686060b038c183e8da454f1f74a9dac99684032a7435230c145f5d",
+      "digest": "613130209aa2fb5aab7492a617678e59c5b6fc6cce6225229d4b366bf0e83ffd",
+      "fingerprint": "19b333470bc722e83b4ec9ebf2b0af3667b23e13c2c93561b46e5dfdd1ac1ca6",
       "output": "portfolio/lumen-ui.webp"
     },
     "portfolio/nebular-logo.webp": {
@@ -1935,8 +1935,8 @@
     },
     "pages/es--portfolio--lumen-ui.webp": {
       "baseDirectory": "public/og",
-      "digest": "97481d5c5c38d8d57a9d5b50bc7d6372d3b525f63c9e7cc450282201cd66509f",
-      "fingerprint": "ce2180f351532c39c8fde9ea04b11a48e63cb5adbec7850d6d6b12d771d4590b",
+      "digest": "0555a04afb3d23612356aafc406f4e11a1b214c14b420b7c1b1f28bcd29df37d",
+      "fingerprint": "9d612b2afcc6371f6a10082bd8be8311d0d318ffc818f8a60e3887014b9fc45b",
       "output": "pages/es--portfolio--lumen-ui.webp"
     },
     "pages/es--portfolio--nebular.webp": {

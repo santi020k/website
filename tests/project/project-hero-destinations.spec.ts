@@ -99,6 +99,8 @@ test('hero destinations retain named sites, archives, repositories, galleries, a
   )
 
   await page.goto('/portfolio/coolstead/')
+  // Without a destination the stage renders no empty navigation landmark.
+  await expect(page.getByRole('navigation', { name: 'Project destinations' })).toHaveCount(0)
   await expect(hero.locator('.mono-pill')).toHaveCount(0)
   await expect(hero.getByRole('link')).toHaveCount(0)
   await expect(back).toHaveAttribute('href', '/projects/')
