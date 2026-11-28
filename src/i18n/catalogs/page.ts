@@ -359,6 +359,10 @@ export const pageMessages = {
   },
   'home.mono.services.label': { en: 'How I help', es: 'Cómo ayudo' },
   'home.mono.services.title': { en: 'Ways we can work together.', es: 'Formas de trabajar juntos.' },
+  'home.mono.services.intro': {
+    en: 'Hands-on help for product teams, from the first architectural decision to the habits that keep shipping calm.',
+    es: 'Ayuda práctica para equipos de producto, desde la primera decisión de arquitectura hasta los hábitos que mantienen las entregas tranquilas.'
+  },
   'home.mono.services.action': { en: 'Work with me', es: 'Trabajemos juntos' },
   'home.mono.services.leadership': { en: 'Technical leadership', es: 'Liderazgo técnico' },
   'home.mono.services.leadershipDescription': {
