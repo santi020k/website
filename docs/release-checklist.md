@@ -38,8 +38,8 @@ version bump and changelog after integration into `main`.
 - [x] v5.4.0 never deployed on its own: its CI changes ship inside v6.0.0, and its changelog entry
   stays. Tag `v5.4.0` on the `release/v5.4.0` head (`6eb57b14`) so the entry has a tag; do not
   create a GitHub Release or deployment for it.
-  The Release workflow skips a version whose tag already sits on an ancestor commit, so the
-  v6 merge (still 5.4.0 until the Changesets pull request) opens the 6.0.0 version pull request.
+  The Release workflow skips a version already tagged on a commit that declares it, so the v6
+  squash merge (still 5.4.0 until the Changesets pull request) opens the 6.0.0 version pull request.
 
 ### Before the pull request
 
