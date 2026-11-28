@@ -77,6 +77,16 @@
   text-decoration: none;
 }
 
+/* Enlarged text in a narrow stage: a long label breaks inside the column instead of past it. */
+[data-about-stage-index] a {
+  max-width: 100%;
+}
+
+[data-about-stage-index] a > [data-roll] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 [data-about-stage-index] a > span:first-child {
   color: hsl(var(--brand));
   font-size: 0.8em;
@@ -905,6 +915,7 @@
 
 [data-about-stat-value] {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem;
   margin: 0;
@@ -1035,6 +1046,16 @@
   }
 }
 
+/* Narrow sheets and enlarged text: the index sits above the lane, so the copy keeps the width. */
+@container about-content (width < 24rem) {
+  [data-about-lane] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-about-lane-copy] {
+    grid-column: auto;
+  }
+}
+
 /* Principles: a sticky heading beside six numbered beliefs. */
 [data-about-principles] {
   display: grid;
@@ -1080,6 +1101,8 @@
   margin: 0;
   color: hsl(var(--ink));
   font-size: clamp(1.25rem, 1.8vw, calc(1.75 * var(--u)));
+  /* Display headings wrap between words; hyphenation would split them at enlarged text. */
+  hyphens: manual;
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -1103,6 +1126,16 @@
   }
   [data-about-principles-heading] {
     position: static;
+  }
+}
+
+/* Narrow sheets and enlarged text: the index sits above each belief, so its words stay whole. */
+@container about-content (width < 24rem) {
+  [data-about-principle] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-about-principle-index] {
+    grid-row: auto;
   }
 }
 

@@ -120,3 +120,26 @@ const reel = await Promise.all(
     </div>
   </div>
 </section>
+
+<script>
+  // Keyboard focus reveals the whole panel in the native scroller. A link that is only partly
+  // visible already counts as visible, so the browser would leave its panel cut off at the edge.
+  // The pinned desktop rail moves with the page scroll instead, so it is left to the engine.
+  document.addEventListener('focusin', event => {
+    const { target } = event
+
+    if (!(target instanceof Element)) return
+
+    const chapter = target.closest<HTMLElement>('[data-about-chapter]')
+    const viewport = chapter?.closest<HTMLElement>('[data-about-chapters-viewport]')
+
+    if (!chapter || !viewport || viewport.closest('[data-pinned]')) return
+
+    const panel = chapter.getBoundingClientRect()
+    const view = viewport.getBoundingClientRect()
+
+    if (panel.left >= view.left && panel.right <= view.right) return
+
+    chapter.scrollIntoView({ block: 'nearest', inline: 'start' })
+  })
+</script>
