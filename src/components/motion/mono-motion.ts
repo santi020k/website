@@ -273,14 +273,16 @@ const homeOpening = () => {
   const timeline = gsap.timeline({ paused: true, defaults: { ease: ease.out } })
 
   gsap.set(letters, { yPercent: 115 })
-  // Opacity only, never visibility: the hero actions stay in the tab order while they rise.
-  gsap.set(
-    all(
-      '[data-mono-hero-disciplines] li, [data-mono-hero-actions] > *, [data-mono-hero-meta] > *, [data-mono-hero-scroll]',
-      hero
-    ),
-    { opacity: 0, y: 18 }
-  )
+  // Opacity only, never visibility: the hero actions stay in the tab order while they rise. The
+  // scroll cue keeps autoAlpha because the pinned stage fades it with autoAlpha too, and the two
+  // tweens must agree on its visibility.
+  const cue = all('[data-mono-hero-scroll]', hero)
+
+  gsap.set(all('[data-mono-hero-disciplines] li, [data-mono-hero-actions] > *, [data-mono-hero-meta] > *', hero), {
+    opacity: 0,
+    y: 18
+  })
+  gsap.set(cue, { autoAlpha: 0, y: 18 })
   gsap.set(marks, { scaleX: 0 })
 
   timeline.to(letters, { yPercent: 0, duration: 0.9, stagger: 0.018 })
@@ -296,10 +298,11 @@ const homeOpening = () => {
     .to(marks, { scaleX: 1, duration: 0.45, stagger: 0.06, ease: ease.soft }, 0.25)
     .call(blinkCaret, [marks], '>')
     .to(
-      all('[data-mono-hero-meta] > *, [data-mono-hero-actions] > *, [data-mono-hero-scroll]', hero),
+      all('[data-mono-hero-meta] > *, [data-mono-hero-actions] > *', hero),
       { opacity: 1, y: 0, duration: 0.7, stagger: 0.05 },
       0.3
     )
+    .to(cue, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.45)
 
   return timeline
 }
