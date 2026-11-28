@@ -15,14 +15,16 @@ for (const theme of ['light', 'dark']) {
     await expect(opening.getByText('Work notes', { exact: true })).toBeVisible()
     await expect(opening.getByText('Active work', { exact: true })).toBeVisible()
     await expect(page.locator('[data-content-notes]')).toHaveCount(0)
-    await expect(opening).toContainText('frontend systems that connect product discovery, purchasing, and account workflows with commerce APIs.')
+    await expect(opening).toContainText(
+      'frontend systems that connect product discovery, purchasing, and account workflows with commerce APIs.'
+    )
     const company = opening.getByRole('link', { name: 'Smith Commerce', exact: true })
 
     await expect(company).toHaveAttribute('href', 'https://smithcommerce.com')
     await expect(company).toHaveAttribute('target', '_blank')
     await expect(company).toHaveAttribute('rel', /noopener/)
     await expect(company).toHaveAttribute('rel', /noreferrer/)
-    await expect(page.locator('[data-project-desktop-toc] [data-reading-contents] a')).toHaveCount(14)
+    await expect(page.locator('[data-case-contents-list] a')).toHaveCount(14)
 
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 1000 })
@@ -31,11 +33,18 @@ for (const theme of ['light', 'dark']) {
           document.documentElement.style.fontSize = `${value}%`
         }, size)
         await opening.scrollIntoViewIfNeeded()
-        expect(await opening.locator('h2, p').evaluateAll(elements => elements.every(element => element.scrollWidth <= element.clientWidth + 1))).toBe(true)
+        expect(
+          await opening
+            .locator('h2, p')
+            .evaluateAll(elements => elements.every(element => element.scrollWidth <= element.clientWidth + 1))
+        ).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       }
     }
-    const audit = await new AxeBuilder({ page }).include('[data-project-context-lead]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('[data-project-context-lead]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
   })
@@ -46,13 +55,21 @@ test('opening fragment remains reachable without JavaScript', async ({ browser }
   const page = await context.newPage()
 
   for (const { project, heading, fragment } of [
-    { project: 'smith-commerce', heading: 'Two commerce projects at Smith', fragment: 'two-commerce-projects-at-smith' },
-    { project: 'lumen-ui', heading: 'A shared language for web and native interfaces', fragment: 'a-shared-language-for-web-and-native-interfaces' }
+    {
+      project: 'smith-commerce',
+      heading: 'Two commerce projects at Smith',
+      fragment: 'two-commerce-projects-at-smith'
+    },
+    {
+      project: 'lumen-ui',
+      heading: 'A shared language for web and native interfaces',
+      fragment: 'a-shared-language-for-web-and-native-interfaces'
+    }
   ]) {
     await page.goto(`/portfolio/${project}/`)
-    const opener = page.locator('[data-project-mobile-toc]')
+    const opener = page.locator('[data-case-contents-compact]')
 
-    await opener.locator('[data-toc-summary]').click()
+    await opener.locator(':scope > summary').click()
     await opener.locator(`a[href="#${fragment}"]`).click()
     await expect(page).toHaveURL(new RegExp(`#${fragment}$`, 'u'))
     await expect(page.locator(`#${fragment}`)).toBeInViewport()
@@ -66,7 +83,9 @@ test('PostLens uses the shared opening and retains its release qualifications', 
   await page.goto('/portfolio/postlens/')
   await expect(page.locator('[data-content-notes]')).toHaveCount(0)
   await expect(page.locator('[data-project-context-lead]')).toHaveCount(1)
-  await expect(page.locator('[data-project-context-lead]')).toContainText('Instagram account connection and direct publishing remain unavailable while we await Meta approval for production')
+  await expect(page.locator('[data-project-context-lead]')).toContainText(
+    'Instagram account connection and direct publishing remain unavailable while we await Meta approval for production'
+  )
 })
 
 for (const theme of ['light', 'dark']) {
@@ -80,14 +99,21 @@ for (const theme of ['light', 'dark']) {
     const opening = page.getByRole('region', { name: 'A shared language for web and native interfaces', exact: true })
     const paragraphs = opening.locator(':scope > p')
 
-    await expect(opening.getByRole('heading', { level: 2 })).toHaveAttribute('id', 'a-shared-language-for-web-and-native-interfaces')
+    await expect(opening.getByRole('heading', { level: 2 })).toHaveAttribute(
+      'id',
+      'a-shared-language-for-web-and-native-interfaces'
+    )
     await expect(opening.getByText('Project notes', { exact: true })).toBeVisible()
     await expect(opening.getByText('Active project', { exact: true })).toBeVisible()
     await expect(page.locator('[data-content-notes]')).toHaveCount(0)
     await expect(paragraphs).toHaveCount(2)
-    await expect(paragraphs.first()).toContainText('React Native, SwiftUI, and Jetpack Compose extend the foundations into native interfaces.')
-    await expect(paragraphs.last()).toContainText('Applications keep their business rules, data, routing, and recovery policy.')
-    const chapterLinks = page.locator('[data-project-desktop-toc] [data-reading-contents] a')
+    await expect(paragraphs.first()).toContainText(
+      'React Native, SwiftUI, and Jetpack Compose extend the foundations into native interfaces.'
+    )
+    await expect(paragraphs.last()).toContainText(
+      'Applications keep their business rules, data, routing, and recovery policy.'
+    )
+    const chapterLinks = page.locator('[data-case-contents-list] a')
 
     await expect(chapterLinks).toHaveCount(8)
     await expect(chapterLinks.filter({ hasText: /^Outcomes$/u })).toHaveAttribute('href', '#outcomes')
@@ -99,18 +125,27 @@ for (const theme of ['light', 'dark']) {
           document.documentElement.style.fontSize = `${value}%`
         }, size)
         await opening.scrollIntoViewIfNeeded()
-        expect(await opening.locator('h2, p').evaluateAll(elements => elements.every(element => element.scrollWidth <= element.clientWidth + 1))).toBe(true)
+        expect(
+          await opening
+            .locator('h2, p')
+            .evaluateAll(elements => elements.every(element => element.scrollWidth <= element.clientWidth + 1))
+        ).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-        const separated = await paragraphs.evaluateAll(elements => elements.every((element, index) => {
-          const previous = elements[index - 1]
+        const separated = await paragraphs.evaluateAll(elements =>
+          elements.every((element, index) => {
+            const previous = elements[index - 1]
 
-          return !previous || element.getBoundingClientRect().top > previous.getBoundingClientRect().bottom
-        }))
+            return !previous || element.getBoundingClientRect().top > previous.getBoundingClientRect().bottom
+          })
+        )
 
         expect(separated).toBe(true)
       }
     }
-    const audit = await new AxeBuilder({ page }).include('[data-project-context-lead]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('[data-project-context-lead]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
   })

@@ -5,19 +5,32 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
 const content = path.resolve('src/content/project')
-const publishedProjects = readdirSync(content).filter(id => !/^draft:\s*true\s*$/mu.test(readFileSync(path.join(content, id, 'index.mdx'), 'utf8')))
-const representativeProjects = ['postlens', 'datagran', 'tedx-medellin', 'eslint-config-santi020k', 'lumen-ui', 'smith-commerce']
+const publishedProjects = readdirSync(content).filter(
+  id => !/^draft:\s*true\s*$/mu.test(readFileSync(path.join(content, id, 'index.mdx'), 'utf8'))
+)
+const representativeProjects = [
+  'postlens',
+  'datagran',
+  'tedx-medellin',
+  'eslint-config-santi020k',
+  'lumen-ui',
+  'smith-commerce'
+]
 
-const outcomeName = (project: string) => project === 'tedx-medellin' ? 'Outcome summary' : 'Outcomes'
+const outcomeName = (project: string) => (project === 'tedx-medellin' ? 'Outcome summary' : 'Outcomes')
 
 const openContents = async (page: Page) => {
-  const mobile = page.locator('[data-project-mobile-toc]:visible')
+  const mobile = page.locator('[data-case-contents-compact]:visible')
 
-  if (await mobile.count()) await mobile.locator('[data-toc-summary]').press('Enter')
-  const navigation = page.locator('[data-project-mobile-toc]:visible, [data-project-desktop-toc]:visible')
-  const chapter = navigation.locator('details').filter({ has: page.locator('a[href="#outcomes"], a[href="#outcome-summary"]') }).last()
+  if (await mobile.count()) await mobile.locator(':scope > summary').press('Enter')
+  const navigation = page.locator('[data-case-contents-compact]:visible, [data-case-contents-rail]:visible')
+  const chapter = navigation
+    .locator('details')
+    .filter({ has: page.locator('a[href="#outcomes"], a[href="#outcome-summary"]') })
+    .last()
 
-  if (await chapter.count() && await chapter.getAttribute('open') === null) await chapter.locator('summary').press('Enter')
+  if ((await chapter.count()) && (await chapter.getAttribute('open')) === null)
+    await chapter.locator('summary').press('Enter')
 
   return navigation
 }
@@ -32,10 +45,10 @@ test('every published project exposes one opening and navigable outcome evidence
     await expect(lead.locator('h2')).toHaveCount(1)
     await expect(page.locator('[data-content-notes]')).toHaveCount(0)
     await expect(outcomes).toHaveCount(1)
-    const headingId = await outcomes.locator('h3').getAttribute('id') ?? ''
+    const headingId = (await outcomes.locator('h3').getAttribute('id')) ?? ''
 
-    await expect(page.locator(`[data-project-desktop-toc] a[href="#${headingId}"]`)).toHaveCount(1)
-    await expect(page.locator(`[data-project-mobile-toc] a[href="#${headingId}"]`)).toHaveCount(1)
+    await expect(page.locator(`[data-case-contents-rail] a[href="#${headingId}"]`)).toHaveCount(1)
+    await expect(page.locator(`[data-case-contents-compact] a[href="#${headingId}"]`)).toHaveCount(1)
     expect(await outcomes.locator('[data-outcome-trail] a').count()).toBeGreaterThanOrEqual(2)
     const problems = await page.locator('.prose-project').evaluate(story => {
       const ids = [...document.querySelectorAll('[id]')].map(element => element.id)
@@ -75,7 +88,7 @@ for (const javaScriptEnabled of [true, false]) {
 
           await expect(heading).toBeInViewport()
           const trail = page.locator('[data-outcome-trail] a').first()
-          const destination = await trail.getAttribute('href') ?? ''
+          const destination = (await trail.getAttribute('href')) ?? ''
 
           await trail.focus()
           await trail.press('Enter')
@@ -106,8 +119,19 @@ for (const theme of ['light', 'dark']) {
           await page.evaluate(value => {
             document.documentElement.style.fontSize = `${value}%`
           }, size)
-          expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${project} ${width} ${size}`).toBe(true)
-          const clipped = await page.locator('[data-project-context-lead] h2, [data-project-section-heading] h3, [data-project-intent] p, [data-project-capability], [data-architecture-notes] dd, [data-principle-lead]').evaluateAll(elements => elements.filter(element => element.scrollWidth > element.clientWidth + 1).map(element => element.textContent))
+          expect(
+            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            `${project} ${width} ${size}`
+          ).toBe(true)
+          const clipped = await page
+            .locator(
+              '[data-project-context-lead] h2, [data-project-section-heading] h3, [data-project-intent] p, [data-project-capability], [data-architecture-notes] dd, [data-principle-lead]'
+            )
+            .evaluateAll(elements =>
+              elements
+                .filter(element => element.scrollWidth > element.clientWidth + 1)
+                .map(element => element.textContent)
+            )
 
           expect(clipped, `${project} ${width} ${size}`).toEqual([])
         }
@@ -116,7 +140,10 @@ for (const theme of ['light', 'dark']) {
       await page.evaluate(() => {
         document.documentElement.style.fontSize = '100%'
       })
-      const audit = await new AxeBuilder({ page }).include('.prose-project').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+      const audit = await new AxeBuilder({ page })
+        .include('.prose-project')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze()
 
       expect(audit.violations, project).toEqual([])
     }
@@ -125,11 +152,22 @@ for (const theme of ['light', 'dark']) {
 
 test('shared compositions retain inline code, resource links and product qualifications', async ({ page }) => {
   await page.goto('/portfolio/postlens/')
-  await expect(page.locator('[data-project-context-lead]')).toContainText('Instagram account connection and direct publishing remain unavailable while we await Meta approval for production')
-  await expect(page.locator('.prose-project')).toContainText('Instagram connection and direct publishing are not available in the production app')
+  await expect(page.locator('[data-project-context-lead]')).toContainText(
+    'Instagram account connection and direct publishing remain unavailable while we await Meta approval for production'
+  )
+  await expect(page.locator('.prose-project')).toContainText(
+    'Instagram connection and direct publishing are not available in the production app'
+  )
   await expect(page.locator('[data-project-capabilities] li')).toHaveCount(7)
   await expect(page.locator('[data-project-intent] li')).toHaveCount(4)
-  await expect(page.locator('[data-architecture-notes] code')).toHaveText(['SwiftUI', 'PhotoKit', 'PhotosPicker', 'Vision', 'Core Image', 'StoreKit'])
+  await expect(page.locator('[data-architecture-notes] code')).toHaveText([
+    'SwiftUI',
+    'PhotoKit',
+    'PhotosPicker',
+    'Vision',
+    'Core Image',
+    'StoreKit'
+  ])
   await page.goto('/portfolio/dep-beacon/')
   await expect(page.locator('[data-project-intent] code')).toHaveText(['^', '~'])
   await page.goto('/portfolio/auth/')

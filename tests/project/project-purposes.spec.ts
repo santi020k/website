@@ -35,9 +35,7 @@ const collectionSchema = z.object({
 
 test('purpose groups show every published personal project once and match structured data', async ({ page }) => {
   await page.goto('/projects/')
-  const navigation = page
-    .locator('[data-projects-page]')
-    .getByRole('navigation', { name: 'Browse projects by purpose' })
+  const navigation = page.locator('[data-mono-stage]').getByRole('navigation', { name: 'Browse projects by purpose' })
   await expect(navigation.getByRole('link')).toHaveCount(3)
   await expect(page.locator('[data-project-purpose-group]')).toHaveCount(3)
 
@@ -49,19 +47,19 @@ test('purpose groups show every published personal project once and match struct
     await expect(section.getByRole('heading', { name: group.title, level: 2 })).toBeVisible()
     await expect(section.getByRole('heading', { level: 3 })).toHaveCount(group.projects.length)
     const destinations = await section
-      .locator('[data-project-gallery-card] a[data-project-case-study]')
+      .locator('a[data-project-card]')
       .evaluateAll(links => links.map(item => item.getAttribute('href')).sort())
     expect(destinations).toEqual(group.projects.map(id => `/portfolio/${id}/`).sort())
   }
 
-  const cards = page.locator('[data-project-gallery-card]')
+  const cards = page.locator('[data-project-stack-item]')
   await expect(cards).toHaveCount(15)
   await expect(cards.first().getByRole('heading')).toHaveText('Lumen UI')
   await expect(page.getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(0)
-  await expect(page.locator('[data-projects-page] .maker-hero-eyebrow')).toContainText('15 projects')
+  await expect(page.locator('[data-mono-stage-meta]')).toContainText('15 personal projects')
 
   const visibleDestinations = await cards
-    .locator('[data-project-case-study]')
+    .locator('[data-project-card]')
     .evaluateAll(links => links.map(link => (link instanceof HTMLAnchorElement ? link.pathname : '')))
   expect(new Set(visibleDestinations).size).toBe(15)
   const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
@@ -90,7 +88,7 @@ test('purpose links support keyboard navigation and retain all projects', async 
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/projects\/#apps$/u)
   await expect(page.getByRole('region', { name: 'Apps', exact: true })).toBeFocused()
-  await expect(page.locator('[data-project-gallery-card]')).toHaveCount(15)
+  await expect(page.locator('[data-project-stack-item]')).toHaveCount(15)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
@@ -102,33 +100,35 @@ test.describe('without JavaScript', () => {
       prefix: '',
       navigationLabel: 'Browse projects by purpose',
       experimentLabel: 'Experiments',
-      caseStudyLabel: 'Read the case study'
+      caseStudyLabel: 'View case study'
     },
     {
       prefix: '/es',
       navigationLabel: 'Explorar proyectos por propósito',
       experimentLabel: 'Experimentos',
-      caseStudyLabel: 'Leer el caso de estudio'
+      caseStudyLabel: 'Ver caso de estudio'
     }
   ]) {
     test(`purpose links and every project remain available with localized accessible names at ${prefix || '/'}`, async ({
       page
     }) => {
       await page.goto(`${prefix}/projects/`)
-      const navigation = page.locator('[data-projects-page]').getByRole('navigation', { name: navigationLabel })
+      const navigation = page.locator('[data-mono-stage]').getByRole('navigation', { name: navigationLabel })
       await navigation.getByRole('link', { name: new RegExp(experimentLabel, 'u') }).click()
       await expect(page).toHaveURL(`${prefix}/projects/#experiments`)
       const experiment = page.getByRole('region', { name: experimentLabel, exact: true })
       await expect(experiment.getByRole('heading', { name: 'Santi020k Auth', level: 3 })).toBeVisible()
-      const cards = page.locator('[data-project-gallery-card]')
+      const cards = page.locator('[data-project-stack-item]')
       await expect(cards).toHaveCount(15)
+      // Each card is one link named by its title, year, and description; the pointer label
+      // ("View case study") is localized with the page.
       for (const card of await cards.all()) {
         const title = await card.getByRole('heading', { level: 3 }).innerText()
-        const link = card.locator('[data-project-case-study]')
-        await expect(link).toHaveText(caseStudyLabel)
-        await expect(link).toHaveAccessibleName(`${caseStudyLabel}: ${title}`)
+        const link = card.locator('[data-project-card]')
+        await expect(link).toHaveAttribute('data-mono-cursor', caseStudyLabel)
+        await expect(link).toHaveAccessibleName(new RegExp(`^${title} \\d{4} \\S`, 'u'))
       }
-      await experiment.getByRole('link', { name: `${caseStudyLabel}: Santi020k Auth`, exact: true }).click()
+      await experiment.getByRole('link', { name: /^Santi020k Auth \d{4} /u }).click()
       await expect(page).toHaveURL(`${prefix}/portfolio/auth/`)
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Santi020k Auth')
     })

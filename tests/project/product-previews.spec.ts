@@ -13,7 +13,9 @@ for (const slug of ['lumen-ui', 'postlens', 'smith-commerce']) {
       await page.goto(`/portfolio/${slug}/`)
       const previews = page.getByRole('region', { name: 'Inside the product' })
       await expect(previews.locator('[data-product-preview] > figure')).toHaveCount(2)
-      await expect(page.getByRole('navigation', { name: 'Table of contents' }).locator('a[href="#inside-the-product"]')).toHaveCount(1)
+      await expect(
+        page.getByRole('navigation', { name: 'Table of contents' }).locator('a[href="#inside-the-product"]')
+      ).toHaveCount(1)
 
       for (const width of [320, 390, 1440]) {
         await page.setViewportSize({ width, height: 900 })
@@ -27,11 +29,12 @@ for (const slug of ['lumen-ui', 'postlens', 'smith-commerce']) {
             await expect(image).toHaveAttribute('alt', /\S.{20}/u)
             await expect(image).toHaveAttribute('loading', 'lazy')
             await expect(image).toHaveCSS('object-fit', 'contain')
-            await expect.poll(() => image.evaluate(element => {
-              if (!(element instanceof HTMLImageElement)) return false
+            const imageLoaded = () =>
+              image.evaluate(
+                element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0
+              )
 
-              return element.complete && element.naturalWidth > 0
-            })).toBe(true)
+            await expect.poll(imageLoaded).toBe(true)
             await expect(figure.locator(':scope > figcaption')).toBeVisible()
             const bounds = await figure.boundingBox()
             expect(bounds?.x).toBeGreaterThanOrEqual(0)
@@ -62,9 +65,24 @@ for (const slug of ['lumen-ui', 'postlens', 'smith-commerce']) {
 }
 
 for (const { slug, chapter, nextSection, introParagraphs } of [
-  { slug: 'smith-commerce', chapter: 'F.W. Webb: building the purchasing experience', nextSection: 'The purchasing challenge', introParagraphs: 1 },
-  { slug: 'postlens', chapter: 'Building a private visual content studio for iPhone and iPad', nextSection: 'Outcomes', introParagraphs: 2 },
-  { slug: 'lumen-ui', chapter: 'A shared language for web and native interfaces', nextSection: 'Outcomes', introParagraphs: 2 }
+  {
+    slug: 'smith-commerce',
+    chapter: 'F.W. Webb: building the purchasing experience',
+    nextSection: 'The purchasing challenge',
+    introParagraphs: 1
+  },
+  {
+    slug: 'postlens',
+    chapter: 'Building a private visual content studio for iPhone and iPad',
+    nextSection: 'Outcomes',
+    introParagraphs: 2
+  },
+  {
+    slug: 'lumen-ui',
+    chapter: 'A shared language for web and native interfaces',
+    nextSection: 'Outcomes',
+    introParagraphs: 2
+  }
 ]) {
   test(`${slug} introduces its gallery within the relevant chapter`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
@@ -73,38 +91,40 @@ for (const { slug, chapter, nextSection, introParagraphs } of [
     const gallery = page.getByRole('region', { name: 'Inside the product' })
 
     await expect(gallery.getByRole('heading', { name: 'Inside the product', level: 3 })).toHaveCount(1)
-    expect(await gallery.evaluate(element => {
-      let sibling = element.previousElementSibling
-      let paragraphs = 0
+    expect(
+      await gallery.evaluate(element => {
+        let sibling = element.previousElementSibling
+        let paragraphs = 0
 
-      while (sibling?.tagName === 'P') {
-        paragraphs += 1
-        sibling = sibling.previousElementSibling
-      }
-      if (sibling?.matches('[data-project-context-lead]')) paragraphs += sibling.querySelectorAll(':scope > p').length
+        while (sibling?.tagName === 'P') {
+          paragraphs += 1
+          sibling = sibling.previousElementSibling
+        }
+        if (sibling?.matches('[data-project-context-lead]')) paragraphs += sibling.querySelectorAll(':scope > p').length
 
-      const chapterHeading = sibling?.matches('h2') ? sibling : sibling?.querySelector('h2')
+        const chapterHeading = sibling?.matches('h2') ? sibling : sibling?.querySelector('h2')
 
-      return {
-        chapter: chapterHeading?.textContent,
-        chapterTag: chapterHeading?.tagName,
-        paragraphs,
-        next: element.nextElementSibling?.matches('[data-project-evidence]') ?
-          element.nextElementSibling.querySelector('h3')?.textContent :
-          element.nextElementSibling?.textContent
-      }
-    })).toEqual({ chapter, chapterTag: 'H2', paragraphs: introParagraphs, next: nextSection })
+        return {
+          chapter: chapterHeading?.textContent,
+          chapterTag: chapterHeading?.tagName,
+          paragraphs,
+          next: element.nextElementSibling?.matches('[data-project-evidence]')
+            ? element.nextElementSibling.querySelector('h3')?.textContent
+            : element.nextElementSibling?.textContent
+        }
+      })
+    ).toEqual({ chapter, chapterTag: 'H2', paragraphs: introParagraphs, next: nextSection })
 
     const navigation = page.getByRole('navigation', { name: 'Table of contents' })
-    const chapterGroup = navigation.locator('details').filter({ has: page.locator('a[href="#inside-the-product"]') })
-    const galleryLink = chapterGroup.locator('a[href="#inside-the-product"]')
+    // The index is flat: the gallery's entry follows its chapter's own link directly.
+    const galleryLink = navigation.locator('a[href="#inside-the-product"]')
+    const chapterLink = navigation.getByRole('link', { name: chapter, exact: true })
 
-    await expect(chapterGroup.locator('summary')).toHaveText(chapter)
-    await expect(chapterGroup).toHaveAttribute('open', '')
-    const labels = await chapterGroup.getByRole('link').allTextContents()
+    await expect(chapterLink).toHaveCount(1)
+    await expect(galleryLink).toHaveCount(1)
+    const labels = await navigation.getByRole('link').allTextContents()
 
-    expect(labels.indexOf(slug === 'smith-commerce' ? 'F.W. Webb overview' : 'Chapter overview'))
-      .toBe(labels.indexOf('Inside the product') - 1)
+    expect(labels.indexOf(chapter)).toBe(labels.indexOf('Inside the product') - 1)
     expect(labels.indexOf(nextSection)).toBe(labels.indexOf('Inside the product') + 1)
     await galleryLink.click()
     await expect(page.locator('#inside-the-product')).toBeInViewport()

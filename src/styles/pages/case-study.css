@@ -413,6 +413,21 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   }
 }
 
+/* Large text on a phone (200% at 320–390px): the index column and the display floor leave too
+   little width for a word such as "Modernization" or "foundations", which then splits. Put the
+   index above the label and let the label follow the container. */
+@container mono-page (width < 12rem) {
+  [data-case-focus] li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-case-focus-description] {
+    grid-column: 1;
+  }
+  [data-case-focus-label] {
+    font-size: min(1.75rem, 11cqi);
+  }
+}
+
 /* ─── Reading: a large sticky index beside the story ──────────────────────── */
 /* The reference's centre axis: the chapters at statement size stay in the left half while
    the story reads in the right one; the section in view takes the ink and its number the
@@ -457,65 +472,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 [data-case-contents-rail] .mono-kicker .mono-count,
 [data-case-contents-compact] .mono-count {
   font-size: calc(0.6875 * var(--u));
-}
-
-[data-case-contents-list] {
-  border: 0;
-  counter-reset: case-index;
-}
-
-[data-case-contents-list] ol {
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid hsl(var(--ink));
-  list-style: none;
-}
-
-[data-case-contents-list] li {
-  counter-increment: case-index;
-}
-
-[data-case-contents-list] a {
-  display: grid;
-  grid-template-columns: calc(3 * var(--u)) minmax(0, 1fr);
-  align-items: baseline;
-  gap: calc(0.75 * var(--u));
-  margin: 0;
-  padding: clamp(0.5rem, 0.9vw, calc(0.75 * var(--u))) 0;
-  border: 0;
-  border-bottom: 1px solid hsl(var(--line));
-  color: hsl(var(--ink-soft));
-  font-size: clamp(1.125rem, 1.75vw, calc(1.75 * var(--u)));
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  text-decoration: none;
-  text-wrap: balance;
-  transition: color 240ms ease;
-}
-
-[data-case-contents-list] a::before {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  content: "(" counter(case-index, decimal-leading-zero) ")";
-  content: "(" counter(case-index, decimal-leading-zero) ")" / "";
-  transition: color 240ms ease;
-}
-
-[data-case-contents-list] a:hover,
-[data-case-contents-list] a[data-active="true"] {
-  color: hsl(var(--ink));
-}
-
-[data-case-contents-list] a[data-active="true"]::before {
-  color: hsl(var(--brand));
-}
-
-[data-case-contents-list] a:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 2px;
 }
 
 [data-case-contents-compact] {
@@ -878,9 +834,10 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 
 [data-case-related-meta] {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
 }
 
 [data-case-related-title] {
@@ -926,7 +883,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 /* ─── Themes, motion, and media ─────────────────────────────────────────────── */
 :root[data-theme="santi020k-dark"] [data-case-focus],
 :root[data-theme="santi020k-dark"] [data-case-facts-grid],
-:root[data-theme="santi020k-dark"] [data-case-contents-list] ol,
 :root[data-theme="santi020k-dark"] [data-case-close-row] {
   border-top-color: hsl(var(--line));
 }
@@ -938,8 +894,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 @media (prefers-reduced-motion: reduce) {
   [data-case-stack-link],
   [data-case-stack-more] > summary svg,
-  [data-case-contents-list] a,
-  [data-case-contents-list] a::before,
   [data-case-close-arrow],
   [data-case-close-destination],
   [data-case-related-title] {
@@ -962,9 +916,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   [data-case-close-arrow] {
     border: 1px solid CanvasText;
   }
-  [data-case-contents-list] a[data-active="true"] {
-    text-decoration: underline;
-  }
 }
 
 @media print {
@@ -980,5 +931,86 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   }
   [data-case-story] {
     max-width: none;
+  }
+}
+
+/* ─── Chapter index (CaseContents) ──────────────────────────────────────────── */
+/* Lumen's Anchor styles (.ui-anchor a, unlayered) load after this sheet with the same
+   specificity as a bare [data-case-contents-list] a, so Lumen's 4px rows won. Every rule here
+   names the rail and the class, and the block closes the file so no later, less specific
+   link rule reads as overriding it. */
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] {
+  border: 0;
+  counter-reset: case-index;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] ol {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--ink));
+  list-style: none;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] li {
+  counter-increment: case-index;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a {
+  display: grid;
+  grid-template-columns: calc(3 * var(--u)) minmax(0, 1fr);
+  align-items: baseline;
+  gap: calc(0.75 * var(--u));
+  margin: 0;
+  padding: clamp(0.5rem, 0.9vw, calc(0.75 * var(--u))) 0;
+  border: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink-soft));
+  font-size: clamp(1.125rem, 1.75vw, calc(1.75 * var(--u)));
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  text-wrap: balance;
+  transition: color 240ms ease;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a::before {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  content: "(" counter(case-index, decimal-leading-zero) ")";
+  content: "(" counter(case-index, decimal-leading-zero) ")" / "";
+  transition: color 240ms ease;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a:hover,
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a[data-active="true"] {
+  color: hsl(var(--ink));
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a[data-active="true"]::before {
+  color: hsl(var(--brand));
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+:root[data-theme="santi020k-dark"] [data-case-contents-rail] .ui-anchor[data-case-contents-list] ol {
+  border-top-color: hsl(var(--line));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-case-contents-rail] .ui-anchor[data-case-contents-list] a,
+  [data-case-contents-rail] .ui-anchor[data-case-contents-list] a::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-case-contents-rail] .ui-anchor[data-case-contents-list] a[data-active="true"] {
+    text-decoration: underline;
   }
 }

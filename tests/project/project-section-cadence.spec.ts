@@ -32,9 +32,9 @@ for (const theme of ['light', 'dark']) {
 
       await expect(heading).toHaveCount(1)
       await expect(heading).toHaveAttribute('id', section.id)
-      await expect(page.locator(`[data-project-desktop-toc] [data-reading-contents] a[href="#${section.id}"]`)).toHaveCount(1)
+      await expect(page.locator(`[data-case-contents-list] a[href="#${section.id}"]`)).toHaveCount(1)
     }
-    await expect(page.locator('[data-project-desktop-toc] [data-reading-contents] a')).toHaveCount(14)
+    await expect(page.locator('[data-case-contents-list] a')).toHaveCount(14)
     await expect(page.getByRole('heading', { name: 'Technical highlights', exact: true })).toBeAttached()
     await expect(page.getByRole('heading', { name: 'Inside the product', exact: true })).toBeAttached()
 
@@ -45,18 +45,25 @@ for (const theme of ['light', 'dark']) {
           document.documentElement.style.fontSize = `${value}%`
         }, size)
         await page.locator('#the-purchasing-challenge').scrollIntoViewIfNeeded()
-        expect(await page.locator('[data-project-section-heading] h3').evaluateAll(headings => headings.every(heading => {
-          const bounds = heading.getBoundingClientRect()
-          const parent = heading.parentElement?.getBoundingClientRect()
+        expect(
+          await page.locator('[data-project-section-heading] h3').evaluateAll(headings =>
+            headings.every(heading => {
+              const bounds = heading.getBoundingClientRect()
+              const parent = heading.parentElement?.getBoundingClientRect()
 
-          const fitsText = heading.scrollWidth <= heading.clientWidth + 1
+              const fitsText = heading.scrollWidth <= heading.clientWidth + 1
 
-          return parent && bounds.left >= parent.left && bounds.right <= parent.right + 1 && fitsText
-        }))).toBe(true)
+              return parent && bounds.left >= parent.left && bounds.right <= parent.right + 1 && fitsText
+            })
+          )
+        ).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       }
     }
-    const audit = await new AxeBuilder({ page }).include('[data-project-section-heading]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('[data-project-section-heading]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
   })
@@ -76,9 +83,9 @@ for (const theme of ['light', 'dark']) {
 
       await expect(heading).toHaveCount(1)
       await expect(heading).toHaveAttribute('id', section.id)
-      await expect(page.locator(`[data-project-desktop-toc] [data-reading-contents] a[href="#${section.id}"]`)).toHaveCount(1)
+      await expect(page.locator(`[data-case-contents-list] a[href="#${section.id}"]`)).toHaveCount(1)
     }
-    await expect(page.locator('[data-project-desktop-toc] [data-reading-contents] a')).toHaveCount(8)
+    await expect(page.locator('[data-case-contents-list] a')).toHaveCount(8)
     await expect(page.getByRole('heading', { name: 'Inside the product', exact: true })).toHaveCount(1)
     await expect(page.getByRole('heading', { name: 'Outcomes', exact: true })).toHaveCount(1)
 
@@ -92,14 +99,16 @@ for (const theme of ['light', 'dark']) {
           const heading = page.locator(`#${section.id}`)
 
           await heading.scrollIntoViewIfNeeded()
-          expect(await heading.evaluate(element => {
-            const bounds = element.getBoundingClientRect()
-            const parent = element.parentElement?.getBoundingClientRect()
+          expect(
+            await heading.evaluate(element => {
+              const bounds = element.getBoundingClientRect()
+              const parent = element.parentElement?.getBoundingClientRect()
 
-            const fitsText = element.scrollWidth <= element.clientWidth + 1
+              const fitsText = element.scrollWidth <= element.clientWidth + 1
 
-            return parent && bounds.left >= parent.left && bounds.right <= parent.right + 1 && fitsText
-          })).toBe(true)
+              return parent && bounds.left >= parent.left && bounds.right <= parent.right + 1 && fitsText
+            })
+          ).toBe(true)
           const followingBody = await heading.evaluate(element => {
             const body = element.parentElement?.nextElementSibling
 
@@ -111,7 +120,10 @@ for (const theme of ['light', 'dark']) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       }
     }
-    const audit = await new AxeBuilder({ page }).include('[data-project-section-heading]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('[data-project-section-heading]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
   })
@@ -123,9 +135,9 @@ test('Lumen subsection destinations remain usable without JavaScript', async ({ 
 
   for (const section of lumenSections) {
     await page.goto('/portfolio/lumen-ui/')
-    const navigation = page.locator('[data-project-mobile-toc]')
+    const navigation = page.locator('[data-case-contents-compact]')
 
-    await navigation.locator('[data-toc-summary]').click()
+    await navigation.locator(':scope > summary').click()
     await navigation.getByRole('link', { name: section.title, exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`#${section.id}$`, 'u'))
     await expect(page.getByRole('heading', { level: 3, name: section.title, exact: true })).toBeInViewport()

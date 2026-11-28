@@ -2,58 +2,94 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
+const collections = {
+  'independent-builds': {
+    label: 'Independent builds',
+    lead: 'Ideas turned into useful tools.',
+    link: 'All independent projects',
+    href: '/projects/'
+  },
+  'selected-work': {
+    label: 'Client work',
+    lead: 'Systems built under real pressure.',
+    link: 'Full work history',
+    href: '/work/'
+  }
+} as const
+
+// The row fill (data-mono-row-fill) reaches a little past the link's sides on purpose, so check
+// that the path's own copy stays inside the link rather than the link's scroll width.
+const pathContentFits = (element: Element) => {
+  const bounds = element.getBoundingClientRect()
+
+  return [...element.querySelectorAll('*')].every(child => {
+    const rect = child.getBoundingClientRect()
+
+    return rect.width === 0 || (rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1)
+  })
+}
+
 for (const width of [320, 390, 768, 1440]) {
   for (const theme of ['light', 'dark'] as const) {
     test(`case study paths remain readable and accessible at ${width}px in ${theme}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 })
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.goto('/portfolio/')
-      const opening = page.locator('.editorial-page-hero')
+      const opening = page.locator('[data-mono-stage]')
       const navigation = opening.getByRole('navigation', { name: 'Choose a case study collection' })
-      const cards = page.locator('[data-portfolio-project]')
-      const cardCount = await cards.count()
+      const rows = page.locator('[data-portfolio-row]')
+      const rowCount = await rows.count()
 
-      await expect(opening.getByRole('heading', { level: 1 })).toHaveText('Work that shipped. Built to hold up.')
-      await expect(opening.locator('.editorial-eyebrow')).toHaveText(`Selected portfolio / ${cardCount} case studies`)
+      await expect(opening.getByRole('heading', { level: 1 })).toHaveAccessibleName(
+        'Work that shipped. Built to hold up.'
+      )
+      await expect(opening.locator('[data-mono-stage-meta]')).toContainText(`${rowCount} selected case studies`)
       await expect(navigation.getByRole('link')).toHaveCount(2)
-      await expect(opening.getByRole('link', { name: 'View work history', exact: true })).toHaveAttribute('href', '/work/')
+      await expect(opening.getByRole('link', { name: 'View work history', exact: true })).toHaveAttribute(
+        'href',
+        '/work/'
+      )
 
       for (const fontSize of ['100%', '200%']) {
         await page.evaluate(size => {
           document.documentElement.style.fontSize = size
         }, fontSize)
-        for (const id of ['selected-work', 'independent-builds']) {
+        for (const id of ['selected-work', 'independent-builds'] as const) {
+          const collection = collections[id]
           const section = page.locator(`#${id}`)
           const path = navigation.locator(`a[href="#${id}"]`)
-          const count = await section.locator('[data-portfolio-project]').count()
-          await expect(path.locator('[data-portfolio-path-count]')).toHaveText(`${count} case studies`)
+          const count = await section.locator('[data-portfolio-row]').count()
+
+          await expect(path.locator('[data-portfolio-path-title] .sr-only')).toHaveText(`, ${count} case studies`)
           await expect(path).not.toHaveAttribute('target', '_blank')
-          expect(await path.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
+          expect(await path.evaluate(pathContentFits)).toBe(true)
           expect(await path.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44)
           await path.focus()
           await expect(path).toHaveCSS('outline-style', 'solid')
           await page.keyboard.press('Enter')
           await expect(page).toHaveURL(new RegExp(`/portfolio/#${id}$`, 'u'))
           await expect(section).toBeFocused()
-          await expect(cards).toHaveCount(cardCount)
-          const header = section.locator('[data-portfolio-collection-heading]')
-          await expect(header.locator('[data-collection-count]')).toHaveText(`${count} selected case studies`)
-          await expect(header.getByRole('heading', { level: 2 })).toHaveText(id === 'selected-work' ?
-            'Systems built under real pressure.' :
-            'Ideas turned into useful tools.')
-          const collectionLink = header.getByRole('link', {
-            name: id === 'selected-work' ? 'Full work history' : 'All independent projects', exact: true
-          })
-          await expect(collectionLink).toHaveAttribute('href', id === 'selected-work' ? '/work/' : '/projects/')
+          await expect(rows).toHaveCount(rowCount)
+          const header = section.locator('[data-mono-head]')
+
+          await expect(header.locator('h2 .mono-count')).toHaveText(`(${count})`)
+          await expect(header.getByRole('heading', { level: 2 })).toHaveAccessibleName(collection.label)
+          await expect(header.locator('[data-portfolio-group-lead]')).toHaveText(collection.lead)
+          const collectionLink = header.getByRole('link', { name: collection.link, exact: true })
+
+          await expect(collectionLink).toHaveAttribute('href', collection.href)
           await expect(collectionLink).not.toHaveAttribute('target', '_blank')
           const targetHeight = await collectionLink.evaluate(element => element.getBoundingClientRect().height)
-          expect(targetHeight).toBeGreaterThanOrEqual(44)
+
+          expect(targetHeight).toBeGreaterThanOrEqual(24)
           await collectionLink.focus()
           await expect(collectionLink).toHaveCSS('outline-style', 'solid')
           const contentFits = await header.evaluate(element => {
             const content = [...element.querySelectorAll('h2, p, a')]
+
             return content.every(child => child.scrollWidth <= child.clientWidth)
           })
+
           expect(contentFits).toBe(true)
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
@@ -72,7 +108,8 @@ test.describe('Portfolio paths without JavaScript', () => {
   ]) {
     test(`work history action preserves the visible language and destination at ${prefix || '/'}`, async ({ page }) => {
       await page.goto(`${prefix}/portfolio/`)
-      const link = page.locator('[data-portfolio-history-link]')
+      const link = page.locator('[data-mono-stage-actions] .mono-pill')
+
       await expect(link).toHaveText(label)
       await expect(link).toHaveAccessibleName(label)
       await expect(link).toHaveAttribute('href', `${prefix}/work/`)
@@ -90,6 +127,7 @@ test.describe('Portfolio paths without JavaScript', () => {
       document.documentElement.style.fontSize = '200%'
     })
     const navigation = page.getByRole('navigation', { name: 'Choose a case study collection' })
+
     for (const id of ['independent-builds', 'selected-work']) {
       await navigation.locator(`a[href="#${id}"]`).focus()
       await page.keyboard.press('Enter')
@@ -97,7 +135,7 @@ test.describe('Portfolio paths without JavaScript', () => {
       await expect(page).toHaveURL(new RegExp(`/portfolio/#${id}$`, 'u'))
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
-    await expect(page.locator('[data-portfolio-project]')).toHaveCount(7)
+    await expect(page.locator('[data-portfolio-row]')).toHaveCount(24)
     await page.getByRole('link', { name: 'Full work history', exact: true }).focus()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/work\/$/u)

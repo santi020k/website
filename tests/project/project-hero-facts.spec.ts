@@ -16,27 +16,63 @@ for (const theme of ['light', 'dark']) {
             document.documentElement.style.fontSize = `${size}%`
           }, textSize)
           await page.evaluate(() => document.fonts.ready)
-          const card = page.locator('[data-project-imprint]')
+          // v6 opens the sheet with the facts as ruled rows (CaseFacts); the stage carries the type.
+          const card = page.locator('[data-case-facts-grid]')
+          const passive = card.locator(
+            '[data-case-fact="client"], [data-case-fact="role"], [data-case-fact="timeline"], [data-case-fact="status"]'
+          )
 
           await expect(card).toBeVisible()
           await expect(page.getByRole('region', { name: 'At a glance', exact: true })).toHaveCount(0)
-          // The sidebar's scope ledger has its own terms; the hero facts occur once.
-          await expect(page.locator('dt').filter({ hasText: /^(?:Role|Timeline|Duration)$/u })).toHaveCount(3)
-          await expect(card.locator('dt')).toHaveText(['Role', 'Timeline', 'Duration'])
-          await expect(card.locator('dd').first()).toHaveText(slug === 'smith-commerce' ? 'Senior Front End Developer' : 'Creator')
-          await expect(page.locator('[data-project-opening] [data-site-eyebrow]')).toHaveText(slug === 'smith-commerce' ? 'Professional work' : 'Personal project')
-          await expect(card.locator('a, button, [tabindex]')).toHaveCount(0)
+          // The story's own ledgers have their own terms; the facts occur once.
+          await expect(page.locator('dt').filter({ hasText: /^(?:Role|Timeline|Status)$/u })).toHaveCount(3)
+          await expect(card.locator('dt')).toHaveText([
+            slug === 'smith-commerce' ? 'Client' : 'Type',
+            'Role',
+            'Timeline',
+            'Status',
+            /^Stack\(\d+\)$/u,
+            'Links'
+          ])
+          await expect(card.locator('[data-case-fact="role"] dd')).toHaveText(
+            slug === 'smith-commerce' ? 'Senior Front End Developer' : 'Creator'
+          )
+          await expect(page.locator('[data-case-stage] [data-mono-stage-kicker]')).toHaveText(
+            new RegExp(`^${slug === 'smith-commerce' ? 'Professional work' : 'Personal project'} \\d{4}`, 'u')
+          )
+          await expect(passive.locator('a, button, [tabindex]')).toHaveCount(0)
           const overflow = await card.evaluate(element => {
             const bounds = element.getBoundingClientRect()
             const clipped: string[] = []
-            for (const child of element.querySelectorAll('dt, dd, h2')) {
-              const range = document.createRange()
+            // A closed "More technologies" disclosure keeps its list out of the layout, so only
+            // read what is rendered: everything outside it, plus its summary.
+            const rendered = (node: Node) => {
+              const disclosure = node.parentElement?.closest('details')
 
-              range.selectNodeContents(child)
-              if ([...range.getClientRects()].some(rect => rect.width && (
-                rect.left < bounds.left || rect.right > bounds.right ||
-                rect.top < bounds.top || rect.bottom > bounds.bottom
-              ))) {
+              return !disclosure || disclosure.open || Boolean(node.parentElement?.closest('summary'))
+            }
+
+            for (const child of element.querySelectorAll('dt, dd, h2')) {
+              const walker = document.createTreeWalker(child, NodeFilter.SHOW_TEXT)
+              const rects: DOMRect[] = []
+
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                if (!rendered(node)) continue
+                const range = document.createRange()
+
+                range.selectNodeContents(node)
+                rects.push(...range.getClientRects())
+              }
+              if (
+                rects.some(
+                  rect =>
+                    rect.width &&
+                    (rect.left < bounds.left ||
+                      rect.right > bounds.right ||
+                      rect.top < bounds.top ||
+                      rect.bottom > bounds.bottom)
+                )
+              ) {
                 clipped.push(child.textContent)
               }
             }
@@ -56,19 +92,26 @@ for (const theme of ['light', 'dark']) {
       localStorage.setItem('theme', value)
     }, theme)
     await page.goto('/portfolio/smith-commerce/')
-    const card = page.locator('[data-project-imprint]')
+    // The plain facts (client, role, timeline, status) are text, not controls.
+    const card = page.locator('[data-case-fact="role"]')
 
     await card.scrollIntoViewIfNeeded()
-    const appearance = () => card.evaluate(element => [element, ...element.querySelectorAll('*')].map(child => {
-      const style = getComputedStyle(child)
+    const appearance = () =>
+      card.evaluate(element =>
+        [element, ...element.querySelectorAll('*')].map(child => {
+          const style = getComputedStyle(child)
 
-      return [style.backgroundColor, style.color, style.transform, style.borderColor]
-    }))
+          return [style.backgroundColor, style.color, style.transform, style.borderColor]
+        })
+      )
     const before = await appearance()
 
     await card.hover()
     expect(await appearance()).toEqual(before)
-    const audit = await new AxeBuilder({ page }).include('[data-project-imprint]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('[data-case-facts-grid]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
   })
