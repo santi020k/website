@@ -151,8 +151,6 @@
       overflow-wrap: break-word;
       word-break: normal;
       hyphens: auto;
-      /* Hyphenate only long words; short ones ("trabajado") move to the next line whole. */
-      hyphenate-limit-chars: 10 4 4;
     }
   }
 
