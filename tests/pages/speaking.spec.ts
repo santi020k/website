@@ -464,6 +464,9 @@ test.describe('Speaking page', () => {
 
   if (shouldRunVisualSnapshots) {
     test('should match visual snapshot', async ({ page }) => {
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.reload()
       await expect(
         page.locator('[data-mono-stage-actions]').getByRole('link', { name: 'Plan a session', exact: true })
       ).toBeVisible()

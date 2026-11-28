@@ -351,6 +351,8 @@ test('mobile navigation resets after navigating to another page', async ({ page 
 
 if (shouldRunVisualSnapshots) {
   test('homepage should match visual snapshot', async ({ page }) => {
+    // The entrance motion renders at rest, so the capture never lands mid-rise.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     await expect(page).toHaveScreenshot('home-page.png')
   })

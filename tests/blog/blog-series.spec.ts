@@ -44,6 +44,9 @@ test.describe('Blog series index page', () => {
 
   if (shouldRunVisualSnapshots) {
     test('should match visual snapshot', async ({ page }) => {
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.reload()
       await expect(page).toHaveScreenshot('blog-series-index.png')
     })
   }

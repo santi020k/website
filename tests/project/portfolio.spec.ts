@@ -386,6 +386,8 @@ test.describe('Portfolio page', () => {
 
   if (shouldRunVisualSnapshots) {
     test('index should match visual snapshot', async ({ page }) => {
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/portfolio/')
       await expect(page).toHaveScreenshot('portfolio-index.png')
     })
@@ -435,6 +437,8 @@ test.describe('Portfolio page', () => {
   if (shouldRunVisualSnapshots) {
     test('single project page should match visual snapshot', async ({ page }) => {
       const slug = 'eslint-config-santi020k'
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`/portfolio/${slug}/`)
       await expect(page).toHaveScreenshot('portfolio-project.png')
     })
