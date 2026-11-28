@@ -616,6 +616,11 @@ a[data-pager-previous]:hover {
   border-bottom: 1px solid hsl(var(--line));
 }
 
+/* The newsletter band opens with its own rule, so the shelf does not close with a second one. */
+[data-blog-series]:has(+ [data-blog-newsletter]) [data-blog-series-row]:last-child {
+  border-bottom: 0;
+}
+
 [data-blog-series-index] {
   padding-top: 0.5rem;
   color: hsl(var(--brand));
