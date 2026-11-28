@@ -1,11 +1,11 @@
 {
   "recommendations": [
-      "astro-build.astro-vscode",
-      "davidanson.vscode-markdownlint",
-      "dbaeumer.vscode-eslint",
-      "editorconfig.editorconfig",
-      "streetsidesoftware.code-spell-checker",
-      "mrmlnc.vscode-json5"
+    "astro-build.astro-vscode",
+    "biomejs.biome",
+    "davidanson.vscode-markdownlint",
+    "editorconfig.editorconfig",
+    "streetsidesoftware.code-spell-checker",
+    "mrmlnc.vscode-json5"
   ],
   "unwantedRecommendations": ["hookyqr.beautify", "dbaeumer.jshint"]
 }

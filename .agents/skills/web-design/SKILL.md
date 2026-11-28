@@ -33,7 +33,7 @@ Use semantic names: `canvas`, `surface`, `surface-muted`, `line`, `ink`, `ink-so
 `ink-muted`, `brand`, `brand-solid`, `brand-soft`, and `accent`. Do not introduce a second palette.
 Dark mode uses `data-theme="dark"` on `<html>` and the shared Tailwind `dark:` variant.
 
-Use the typography and spacing scale in the style guide, the shared `PageHero`, or an approved
+Use the typography and spacing scale in the style guide, the shared `MonoStage`, or an approved
 page composition. Do not restore legacy glass cards, floating hero notes, spinning borders,
 or oversized gradient headings from historical versions of the site.
 
@@ -41,23 +41,20 @@ or oversized gradient headings from historical versions of the site.
 
 - Check approved treatments and their shared components before proposing a new design.
   Reuse the existing component when it serves the same purpose on another page.
-- Prefer `PageSection`, `SectionHeader`, and the existing page-specific section headings.
-- Use `ProjectsGallery` and `PostsGallery` for collection layouts.
+- Prefer `MonoHeading` and the existing page-specific section headings.
+- Use the v6 row indexes (`BlogPostIndex`, `PortfolioRows`, `ProfileRows`) or `ProjectStack` for collection layouts.
 - Use Lumen `Card` when a distinct content surface is needed, with site-owned composition.
 - Use the local `Button` and `ButtonLink` wrappers for the existing sculpted action styles.
-- Use `Pill` for project status labels, `SculptedTag` for linked topics and technology counts,
+- Use the `mono-pill` utility for labels, `SculptedTag` for linked topics and technology counts,
   and `ReadingContents` for shared article and project navigation, embedded in
   `ReadingChapterOpener` on stacked layouts.
 - Retain `glass-pro` only where the current reading surfaces use it; it is not the default card.
 
-The retained layout utilities include `section-container-wide`, `section-copy`, `section-actions`,
-`section-label` and `editorial-rail`. Check their source before composing a new layout.
+The retained layout utilities include `section-container-wide` and `section-label`. Check their source before composing a new layout.
 `site-action` underpins `btn-primary`, `btn-secondary`, `btn-ghost`, and `btn-inline`; retain
 transitive `@apply` dependencies even if no template names them directly.
 
 Avoid nested decorative cards. Express hierarchy with typography, dividers, media, and spacing.
-Use `GradientDivider` only where it fits the current composition.
-
 ## Motion
 
 Lumen owns grouped motion and scroll reveals through `RevealGroup` and `MotionGroup`.
@@ -77,8 +74,9 @@ Use Astro's `Image` or `Picture` and the existing site media wrappers. Supply me
 text, intrinsic dimensions, accurate `sizes`, and bounded responsive widths. Keep originals
 when they are source material; measure generated browser assets before claiming size savings.
 
-Do not delete historical `apps/v1`, `apps/v2`, `apps/v3`, or `apps/v4` assets as unused current-site code.
-They are intentionally published under versioned routes. Generated OG aliases also have
+Do not delete the historical `apps/v5` site as unused current-site code. Earlier eras are
+frozen builds in `packages/website-history/archives/`; both are published under versioned
+routes, and nothing in `src/` needs to be kept for them. Generated OG aliases also have
 compatibility consumers: inspect the generator and manifest before removing a duplicate.
 
 ## Verification

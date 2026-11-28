@@ -38,61 +38,79 @@ const scenarios = [
 
 // Desktop copy path only: no native share, and a clipboard that either settles
 // immediately or does not exist, so every result is ready within one task.
-const stubClipboard = (page: Page, clipboard: ClipboardStub) => page.addInitScript(({ key, mode }) => {
-  Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
-  Object.defineProperty(navigator, 'clipboard', {
-    configurable: true,
-    value: mode === 'missing' ?
-      undefined :
-      {
-        writeText: (text: string) => {
-          const previous = sessionStorage.getItem(key)
+const stubClipboard = (page: Page, clipboard: ClipboardStub) =>
+  page.addInitScript(
+    ({ key, mode }) => {
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value:
+          mode === 'missing'
+            ? undefined
+            : {
+                writeText: (text: string) => {
+                  const previous = sessionStorage.getItem(key)
 
-          sessionStorage.setItem(key, previous === null ? text : `${previous}\n${text}`)
+                  sessionStorage.setItem(key, previous === null ? text : `${previous}\n${text}`)
 
-          return Promise.resolve()
-        }
-      }
-  })
-}, { key: CLIPBOARD_WRITES_KEY, mode: clipboard })
+                  return Promise.resolve()
+                }
+              }
+      })
+    },
+    { key: CLIPBOARD_WRITES_KEY, mode: clipboard }
+  )
 
-const readClipboardWrites = (page: Page) => page.evaluate(key => (sessionStorage.getItem(key) ?? '')
-  .split('\n')
-  .filter(text => text.length > 0), CLIPBOARD_WRITES_KEY)
+const readClipboardWrites = (page: Page) =>
+  page.evaluate(
+    key => (sessionStorage.getItem(key) ?? '').split('\n').filter(text => text.length > 0),
+    CLIPBOARD_WRITES_KEY
+  )
 
 // A message task runs only after the microtask queue drains, and the installed
 // clock does not fake it, so a result chained off an immediate settle has landed.
-const flushTasks = (page: Page) => page.evaluate(() => new Promise<void>(resolve => {
-  const channel = new MessageChannel()
+const flushTasks = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<void>(resolve => {
+        const channel = new MessageChannel()
 
-  channel.port1.onmessage = () => {
-    channel.port1.close()
+        channel.port1.onmessage = () => {
+          channel.port1.close()
 
-    resolve()
-  }
+          resolve()
+        }
 
-  channel.port2.postMessage(null)
-}))
+        channel.port2.postMessage(null)
+      })
+  )
 
 // Resolving inside this document proves Astro swapped the page client-side.
 const navigateWithClientRouter = async (page: Page, link: Locator, pathname: string) => {
   await Promise.all([
-    page.evaluate(destination => new Promise<void>(resolve => {
-      const onPageLoad = () => {
-        if (location.pathname !== destination) return
+    page.evaluate(
+      destination =>
+        new Promise<void>(resolve => {
+          const onPageLoad = () => {
+            if (location.pathname !== destination) return
 
-        document.removeEventListener('astro:page-load', onPageLoad)
-        resolve()
-      }
+            document.removeEventListener('astro:page-load', onPageLoad)
+            resolve()
+          }
 
-      document.addEventListener('astro:page-load', onPageLoad)
-    }), pathname),
+          document.addEventListener('astro:page-load', onPageLoad)
+        }),
+      pathname
+    ),
     link.click()
   ])
 }
 
-const nextInSeries = (page: Page) => page.getByRole('navigation', { name: 'Continue reading ESLint in Practice' })
-  .getByRole('link', { name: /Next in series/u })
+// v6 lists the series as numbered rows; the next chapter carries rel="next" and says so.
+const nextInSeries = (page: Page) =>
+  page
+    .getByRole('navigation', { name: 'Chapters in ESLint in Practice' })
+    .getByRole('link', { name: /Next in series$/u })
 
 const activate = async (page: Page, button: Locator) => {
   await button.focus()
@@ -143,7 +161,9 @@ test.beforeEach(async ({ page }) => {
 // DOM live-region timing only; this does not exercise real screen reader speech.
 test.describe('Share control — repeated result announcements', () => {
   for (const scenario of scenarios) {
-    test(`repeating ${scenario.name} empties the status for a distinct interval before announcing again`, async ({ page }) => {
+    test(`repeating ${scenario.name} empties the status for a distinct interval before announcing again`, async ({
+      page
+    }) => {
       const { button, label, status } = await openArticle(page, scenario.clipboard)
 
       await activate(page, button)

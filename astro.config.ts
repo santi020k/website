@@ -11,7 +11,7 @@ import rehypeExternalLinks from 'rehype-external-links'
 import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeUnwrapImages from 'rehype-unwrap-images'
 // Remark plugins
-import remarkDirective from 'remark-directive'/* handle ::: directives as nodes */
+import remarkDirective from 'remark-directive' /* handle ::: directives as nodes */
 
 import { buildContentSitemapMetadata } from './src/config/content-sitemap'
 import { defaultLocale, locales, stripLocale } from './src/i18n'
@@ -28,7 +28,7 @@ import { rehypeLumenCode } from './src/plugins/rehype-lumen-code'
 import { rehypePrintReferences } from './src/plugins/rehype-print-references'
 import { rehypeProjectLedger } from './src/plugins/rehype-project-ledger'
 import { rehypeReadableTables } from './src/plugins/rehype-readable-tables'
-import { remarkAdmonitions } from './src/plugins/remark-admonitions'/* add admonitions */
+import { remarkAdmonitions } from './src/plugins/remark-admonitions' /* add admonitions */
 import { isNoindexBuiltPage } from './src/utils/built-page'
 
 const enableProductionSourceMaps = process.env.ENABLE_PRODUCTION_SOURCE_MAPS === 'true'
@@ -43,10 +43,10 @@ const canonicalContentURL = (value: string): string => {
   return url.href
 }
 
-const {
-  lastmodMap: contentLastmodMap,
-  nonCanonicalPageUrls
-} = await buildContentSitemapMetadata({ siteOrigin })
+const { lastmodMap: contentLastmodMap, nonCanonicalPageUrls } = await buildContentSitemapMetadata({ siteOrigin })
+
+/** Chrome/Edge 117, Firefox 129, and Safari 17.5 (iOS 17.5), released by August 2024. */
+const browserTargets = ['chrome117', 'edge117', 'firefox129', 'safari17.5']
 
 // Keep only redirects that must work in Astro's local preview. The larger set
 // of legacy technology URLs is emitted as real HTTP 301 rules for production
@@ -54,7 +54,7 @@ const {
 // create hundreds of static redirect documents that crawlers can rediscover.
 const legacyRedirects: Record<string, string> = {
   '/blog/content-calendar/': '/blog/',
-  '/blog/tags/hombrew/': '/blog/tags/homebrew/'
+  '/blog/tags/hombrew/': '/blog/tags/developer-tools/'
 }
 
 // https://astro.build/config
@@ -69,7 +69,8 @@ export default defineConfig({
       i18n: { defaultLocale, locales: { en: 'en', es: 'es' } },
       // Draft filtering happens at route level (getStaticPaths / getCachedPosts / getAllProjects)
       // so draft pages never generate URLs and are never included in the sitemap.
-      filter: page => !page.endsWith('/offline/') &&
+      filter: page =>
+        !page.endsWith('/offline/') &&
         !page.endsWith('/404/') &&
         !page.endsWith('/work-with-me/sent/') &&
         !nonCanonicalPageUrls.has(page) &&
@@ -123,13 +124,24 @@ export default defineConfig({
     })
   },
   // https://docs.astro.build/en/guides/prefetch/
-  prefetch: true,
+  // Every internal link prefetches on hover or focus; the header's primary navigation is
+  // also warmed once the page has loaded and the browser is idle (`data-warm-prefetch`,
+  // Base.astro), so its pages are ready before the first tap without competing with the page
+  // being opened. Set explicitly so it never depends on which script calls init first.
+  prefetch: {
+    defaultStrategy: 'hover',
+    prefetchAll: true
+  },
   site: siteOrigin,
   vite: {
     build: {
-      // Drop the Vite modulepreload polyfill — all browsers we target (Chrome 66+,
-      // Firefox 115+, Safari 17.5+) support <link rel="modulepreload"> natively.
-      // Removing it cuts one level from the critical JS chain.
+      // The v6 browser floor (docs/browser-support.md): every engine that ships
+      // @starting-style, @property, :has(), and container queries. Scripts and CSS
+      // are compiled for these engines, so no syntax is lowered for older ones.
+      cssTarget: browserTargets,
+      target: browserTargets,
+      // Every engine in the floor supports <link rel="modulepreload"> natively, so the
+      // polyfill would only add a level to the critical JS chain.
       modulePreload: { polyfill: false },
       sourcemap: process.env.NODE_ENV !== 'production' || enableProductionSourceMaps,
       rollupOptions: {
@@ -153,10 +165,7 @@ export default defineConfig({
             // chunk exceeds the bundle budget on this site.
             if (id.includes('/libphonenumber-js/')) return 'phone-formatting'
 
-            if (
-              (id.includes('astro/dist/runtime') || id.includes('@astrojs/')) &&
-              !id.includes('client-router')
-            ) {
+            if ((id.includes('astro/dist/runtime') || id.includes('@astrojs/')) && !id.includes('client-router')) {
               return 'astro-runtime'
             }
 

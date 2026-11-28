@@ -1,0 +1,33 @@
+---
+/**
+ * The reference studio's blog-card pill: a small round "+" that grows into a "Read more" pill
+ * while its row or card is hovered or focused, as the arrow swaps in (ArrowExchange). Fine
+ * pointers get the growth; touch shows the round arrow (`compact`) or the whole pill. It is
+ * decorative: the surrounding link is named by its title. Put it inside the link, or inside an
+ * element marked `data-read-pill-owner` that contains the link. Styles:
+ * styles/pages/blog-read-pill.css.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+
+import '@/styles/pages/blog-read-pill.css'
+
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+interface Props {
+  /** Touch screens show only the round arrow, for dense rows. */
+  compact?: boolean
+  label?: string | undefined
+}
+
+const { compact = false, label } = Astro.props
+const t = pageTranslator(getLocale(Astro.url.pathname))
+---
+
+<span aria-hidden="true" data-read-pill={compact ? 'compact' : ''}>
+  <span data-read-pill-label>{label ?? t('v6.blog.readMore')}</span>
+  <span data-read-pill-icon>
+    <span data-read-pill-plus />
+    <ArrowExchange direction="up-right" />
+  </span>
+</span>

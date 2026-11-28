@@ -1,100 +1,50 @@
 ---
-import LumenAnimatedLogo from '@santi020k/lumen-astro/components/AnimatedLogo'
-import { fontFamily } from '@santi020k/theme'
-
-interface Props {
-  variant?: 'light' | 'dark'
-  class?: string
-  iconOnly?: boolean
-}
-
-const { variant = 'light', class: className = '', iconOnly = false } = Astro.props
-const isDark = variant === 'dark'
-const fillColor = 'hsl(var(--brand-solid))'
-const strokeColor = isDark ? 'hsl(var(--theme-bg))' : 'hsl(var(--surface))'
-const textColor = 'hsl(var(--ink))'
-const viewBox = iconOnly ? '0 0 80 80' : '0 0 504 80'
-const logoFontFamily = fontFamily.display
+/**
+ * The santi020k `>_` mark: a violet tile with a prompt and a caret, the only colored element
+ * in the v6 shell. The glyph takes the page tone, so it reads as cut out of the tile, and one
+ * SVG serves both themes. The prompt spans 0.4 of the tile, which the header's name matches
+ * with its cap height, so `>_ santi020k.` reads as one line of type.
+ *
+ * The header animates it (see "Logo" in styles/partials/nav.css): on load the tile rises, the
+ * prompt draws, and the caret types in; on hover the glyph scrolls up a line like a terminal
+ * and its twin, drawn one tile below, takes its place. The mark itself is decorative; the link
+ * around it carries the name.
+ */
 ---
 
-<LumenAnimatedLogo animation="sequence" className={className}>
-  <svg
-    class="h-full w-auto"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox={viewBox}
-    role="img"
-    aria-label="Santi020k"
-  >
-    {/* Logo mark with draw-in animation */}
-    <g data-logo-mark>
-      <rect
-        data-ui-logo-pop
-        width="80"
-        height="80"
-        rx="18"
-        fill={fillColor}
-      />
-      <path
-        d="M 26 28 L 40 40 L 26 52"
-        fill="none"
-        stroke={strokeColor}
-        stroke-width="8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        data-ui-logo-draw
-        style="--ui-logo-path-length: 60; --ui-logo-delay: 300ms;"
-      />
-      <line
-        x1="48"
-        y1="52"
-        x2="62"
-        y2="52"
-        stroke={strokeColor}
-        stroke-width="8"
-        stroke-linecap="round"
-        data-ui-logo-draw
-        style="--ui-logo-path-length: 60; --ui-logo-delay: 500ms;"
-      />
-    </g>
-
-    {/* Text with fade-in animation */}
-    {!iconOnly && (
-      <text
-        x="100"
-        y="54"
-        font-family={logoFontFamily}
-        font-weight="800"
-        font-size="48"
-        fill={textColor}
-        letter-spacing="-0.04em"
-        data-ui-logo-reveal
-        style="--ui-logo-delay: 700ms;"
-      >
-        Santi<tspan fill={fillColor} font-weight="600" letter-spacing="-0.02em">020k</tspan>
-      </text>
-    )}
-  </svg>
-</LumenAnimatedLogo>
+<svg aria-hidden="true" data-site-logo focusable="false" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <rect data-site-logo-tile width="80" height="80" rx="18" />
+  <g data-site-logo-glyph>
+    <path data-site-logo-prompt d="M26 28 40 40 26 52" pathLength="1" />
+    <line data-site-logo-caret x1="48" y1="52" x2="62" y2="52" />
+    <path data-site-logo-twin d="M26 108 40 120 26 132M48 132H62" />
+  </g>
+</svg>
 
 <style>
-  /* Subtle hover - only brightness change */
-  :global(a:hover) rect {
-    filter: brightness(1.1);
+  /* The clip matches the tile's corners, so the rising tile and the scrolling glyph stay inside it. */
+  [data-site-logo] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    clip-path: inset(0 round 22.5%);
   }
 
-  :global(a:hover) tspan {
-    filter: brightness(1.15);
+  [data-site-logo-tile] { fill: hsl(var(--brand-solid)); }
+
+  [data-site-logo-glyph] {
+    fill: none;
+    stroke: hsl(var(--surface));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 8;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    rect,
-    path,
-    line,
-    text {
-      animation: none !important;
-      transform: none !important;
-      opacity: 1 !important;
-      stroke-dashoffset: 0 !important;
-    }
+  :global(:root[data-theme="santi020k-dark"]) [data-site-logo-glyph] { stroke: hsl(var(--canvas)); }
+
+  @media (forced-colors: active) {
+    [data-site-logo] { forced-color-adjust: none; }
+    [data-site-logo-tile] { fill: CanvasText; }
+    [data-site-logo-glyph] { stroke: Canvas; }
   }
 </style>

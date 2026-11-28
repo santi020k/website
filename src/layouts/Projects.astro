@@ -1,23 +1,27 @@
 ---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
 import type { MarkdownHeading } from 'astro'
 
-import type { CollectionEntry } from 'astro:content'
-
 import ContentNotesHeader from '@/components/article/ContentNotesHeader.astro'
-import ReadingChapterOpener from '@/components/article/ReadingChapterOpener.astro'
 import ShareButtons from '@/components/article/ShareButtons.astro'
-import SectionHeader from '@/components/molecules/SectionHeader.astro'
-import PageSection from '@/components/organisms/PageSection.astro'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
+import CaseClose from '@/components/pages/portfolio/CaseClose.astro'
+import CaseContents from '@/components/pages/portfolio/CaseContents.astro'
+import CaseFacts from '@/components/pages/portfolio/CaseFacts.astro'
+import CaseRelated from '@/components/pages/portfolio/CaseRelated.astro'
 import ProjectCaseStudy from '@/components/project/ProjectCaseStudy.astro'
-import ProjectFooterNav from '@/components/project/ProjectFooterNav.astro'
-import ProjectHero from '@/components/project/ProjectHero.astro'
-import ProjectSidebar from '@/components/project/ProjectSidebar.astro'
 import ProjectStoryPair from '@/components/project/ProjectStoryPair.astro'
-import RelatedProjectCard from '@/components/project/RelatedProjectCard.astro'
 import BaseLayout from '@/layouts/Base.astro'
 
 import { getProjectWriting } from '@/utils/content'
+import { localizeProject } from '@/utils/content-translations'
 import { getProjectBrandStyle } from '@/utils/project-brand'
+import { getProjectCoverForUsage } from '@/utils/project-cover'
+import { getProjectPrimaryDestination } from '@/utils/project-destinations'
 import {
   getProjectNotesDescription,
   getProjectNotesLabel,
@@ -30,8 +34,9 @@ import { getSocialImageURL } from '@/utils/social-image'
 import { preserveHeadingIds } from '@/utils/translated-headings'
 
 import '@/styles/prose.css'
+import '@/styles/components/mono-page.css'
+import '@/styles/pages/case-study.css'
 
-import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ScrollProgress from '@santi020k/lumen-astro/components/ScrollProgress'
 
 import { ogManifest } from '@/data/og-manifest'
@@ -51,9 +56,15 @@ interface Props {
 }
 
 const { translated, headingIds, headings, project, relatedProjects = [] } = Astro.props
-const narrative = addProjectReadingBrief(preserveHeadingIds(await Astro.slots.render('default') ?? '', headingIds), locale)
+const narrative = addProjectReadingBrief(
+  preserveHeadingIds((await Astro.slots.render('default')) ?? '', headingIds),
+  locale
+)
 const relatedWriting = await getProjectWriting(project.data.relatedWriting)
-const metaTitle = project.data.seoTitle ?? `${project.data.title} · ${project.data.role ? localizeCollectionSource(locale, project.data.role) : t('shared.project')}`
+const relatedWork = await Promise.all(relatedProjects.map(related => localizeProject(related, locale)))
+const metaTitle =
+  project.data.seoTitle ??
+  `${project.data.title} · ${project.data.role ? localizeCollectionSource(locale, project.data.role) : t('shared.project')}`
 const metaDescription = project.data.seoDescription ?? project.data.description
 
 // Translated case studies have their own social metadata and artwork.
@@ -66,23 +77,38 @@ const socialImage = getSocialImageURL(
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const sameAs = [project.data.githubUrl, project.data.liveDemoUrl].filter(Boolean)
-const hasLiveDemo = Boolean(project.data.liveDemoUrl) && project.data.typesId !== 'community'
-const projectTypeLabel = getProjectTypeLabel(project.data.typesId)
-const projectStageLabel = getProjectStageLabel(project.data.typesId, project.data.endingDate, project.data.draft)
-const projectNotesLabel = getProjectNotesLabel(project.data.typesId)
-const projectNotesDescription = getProjectNotesDescription(project.data.typesId)
-const projectRelatedHeading = getProjectRelatedHeading(project.data.typesId)
+const hasLiveDemo = Boolean(project.data.liveDemoUrl) && project.data.kind !== 'community'
+const projectTypeLabel = getProjectTypeLabel(project.data.kind)
+const projectStageLabel = getProjectStageLabel(project.data.kind, project.data.endingDate, project.data.draft)
+const projectNotesLabel = getProjectNotesLabel(project.data.kind)
+const projectNotesDescription = getProjectNotesDescription(project.data.kind)
+const projectRelatedHeading = getProjectRelatedHeading(project.data.kind)
 const caseStudy = project.data.caseStudy
-const hasProductPreviews = Boolean(project.data.previews) && headings.some(heading => heading.slug === 'inside-the-product')
+const hasProductPreviews =
+  Boolean(project.data.previews) && headings.some(heading => heading.slug === 'inside-the-product')
+const destination = getProjectPrimaryDestination(project.data)
+// The stage's destinations nav is a landmark, so it renders only when it has a link to offer.
+const hasStageDestinations =
+  Boolean(destination) || hasProductPreviews || Boolean(project.data.liveDemoUrl && project.data.githubUrl)
+const cover = getProjectCoverForUsage(project.data.coverImage, 'hero')
+const hasCover = Boolean(cover && project.data.coverImage)
+// The stage label carries the type and the span in full years, like "(Career 2014–2026)".
+const startYear = project.data.startingDate.getUTCFullYear()
+const endYear = (project.data.endingDate ?? new Date()).getUTCFullYear()
+const span = startYear === endYear ? String(startYear) : `${startYear}–${endYear}`
+// The title sets its size by its longest word, so a package name never leaves the stage.
+const titleBody = project.data.title.endsWith('.') ? project.data.title.slice(0, -1) : project.data.title
+const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
+const longestWord = Math.max(...titleBody.split(/\s+/u).map(word => Array.from(graphemes.segment(word)).length), 4)
 
-const caseStudyRows = caseStudy ?
-  [
-    { body: caseStudy.problem, label: t('collection.problem') },
-    { body: caseStudy.approach, label: t('collection.approach') },
-    { body: caseStudy.outcome, label: t('collection.outcome') },
-    { body: caseStudy.metrics, label: t('collection.metrics') }
-  ].filter((row): row is { body: string, label: string } => Boolean(row.body?.trim())) :
-  []
+const caseStudyRows = caseStudy
+  ? [
+      { body: caseStudy.problem, label: t('collection.problem') },
+      { body: caseStudy.approach, label: t('collection.approach') },
+      { body: caseStudy.outcome, label: t('collection.outcome') },
+      { body: caseStudy.metrics, label: t('collection.metrics') }
+    ].filter((row): row is { body: string; label: string } => Boolean(row.body?.trim()))
+  : []
 
 const projectSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -101,11 +127,11 @@ const projectSchema: Record<string, unknown> = {
 }
 
 const parentPage = (() => {
-  if (project.data.typesId === 'community') {
+  if (project.data.kind === 'community') {
     return { name: t('collection.speakingAndCommunity'), url: localizePath('/speaking/', locale) }
   }
 
-  if (project.data.typesId === 'personal') {
+  if (project.data.kind === 'project') {
     return { name: t('nav.projects'), url: localizePath('/projects/', locale) }
   }
 
@@ -117,11 +143,12 @@ const breadcrumbs = [
   parentPage,
   { name: project.data.title, url: Astro.url.pathname }
 ]
-
 ---
 
 <BaseLayout
-mainClass="remaining-pages remaining-pages--reading"
+  backdrop="plain"
+  headerVariant="signature"
+  mainClass="mono-page-main remaining-pages--reading"
   meta={{
     breadcrumbs,
     contentLocale: translated ? undefined : project.data.contentLocale,
@@ -131,33 +158,84 @@ mainClass="remaining-pages remaining-pages--reading"
     structuredData: projectSchema,
     title: metaTitle
   }}
+  motion="page"
 >
   <ScrollProgress />
 
-  <article
-    class="section-container-wide flex flex-col"
-    data-project-brand
-    data-reading-layout
-    style={getProjectBrandStyle(project.data.brand)}
-  >
-    <ProjectHero
-      hasProductPreviews={hasProductPreviews}
-      parentPage={parentPage}
-      project={project}
-    />
-
+  <article data-case data-project-brand style={getProjectBrandStyle(project.data.brand)}>
+    <!-- The stage, after the reference studio's project page: the way back, the title at display
+         size, and beside its foot the type and years, the introduction, and the destinations.
+         It hangs into the cover on a lower arc (styles/components/mono-page.css). -->
     <section
-      class="grid grid-cols-1 gap-10"
-      data-project-reading
-      data-reading-body
+      aria-labelledby="case-heading"
+      data-case-stage
+      data-mono-sheet={hasCover ? '' : undefined}
+      data-mono-sheet-end={hasCover ? '' : undefined}
+      data-mono-stage
+      data-mono-stage-hang={hasCover ? '' : undefined}
+      data-size="display"
     >
-      <div class="min-w-0 space-y-8" data-project-story>
-        {headings.some(heading => heading.depth <= 3) && (
-          <div data-project-mobile-toc>
-            <ReadingChapterOpener headings={headings} />
+      <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
+        <div data-case-stage-lead data-mono-stage-lead>
+          <a class="mono-text-link" data-case-back href={localizePath(parentPage.url, locale)}>
+            <ArrowExchange direction="left" /> <RollText>{`${t('collection.backTo')} ${localizeCollectionSource(locale, parentPage.name)}`}</RollText>
+          </a>
+        </div>
+
+        <h1 id="case-heading" class="mono-title" data-case-stage-title data-mono-stage-title lang={project.data.contentLocale}>
+          {titleBody}<span data-mono-stop>.</span>
+        </h1>
+
+        <div data-case-stage-intro data-mono-stage-intro>
+          <p class="mono-kicker" data-mono-stage-kicker><span class="mono-label">{`${localizeCollectionSource(locale, projectTypeLabel)} ${span}`}</span></p>
+          <div data-mono-stage-copy>
+            <p lang={project.data.contentLocale}>{project.data.description}</p>
           </div>
-        )}
-        <div class="space-y-8 border-b border-line/45 pb-8">
+          {hasStageDestinations && (
+          <nav aria-label={t('collection.projectDestinations')} data-case-actions data-mono-stage-actions id="project-destinations">
+            {destination && (
+              <a class="mono-pill" href={destination.href} rel="noopener noreferrer" target="_blank"><RollText>{localizeCollectionSource(locale, destination.action)}</RollText> <ArrowExchange direction="up-right" /></a>
+            )}
+            {hasProductPreviews && (
+              <a class="mono-text-link" href="#inside-the-product"><RollText>{localizeCollectionSource(locale, project.data.previews?.linkLabel ?? 'View product previews')}</RollText> <ArrowExchange direction="down" /></a>
+            )}
+            {project.data.liveDemoUrl && project.data.githubUrl && (
+              <a class="mono-text-link" href={project.data.githubUrl} rel="noopener noreferrer" target="_blank"><RollText>{t('collection.openRepository')}</RollText> <ArrowExchange direction="up-right" /></a>
+            )}
+          </nav>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- The cover runs edge to edge between the stage's hang and the sheet's arc. -->
+    {hasCover && cover && project.data.coverImage && (
+      <figure data-case-cover data-mono-cover-band data-mono-cover-fit="art" data-mono-mask style={`--mono-cover-surface: ${project.data.brand.surface}`}>
+        <span data-mono-cover-media data-motion-parallax="drift">
+          <Image
+            alt={project.data.coverImage.alt}
+            src={cover}
+            widths={[640, 960, 1280, 1600, 2000, 2400]}
+            sizes="(min-width: 120rem) 54vw, (min-width: 64rem) 64rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </span>
+      </figure>
+    )}
+
+    <div class="mono-sheet" data-case-sheet data-mono-cover-sheet={hasCover ? '' : undefined} data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
+      <div class="mono-shell" data-case-opening>
+        <CaseFacts hasProductPreviews={hasProductPreviews} project={project} />
+        <ProjectCaseStudy contentLocale={project.data.contentLocale} rows={caseStudyRows} />
+      </div>
+
+      <section class="mono-shell" data-case-reading data-reading-layout>
+        <div data-case-rail>
+          <CaseContents contentLocale={project.data.contentLocale} headings={headings} />
+        </div>
+
+        <div data-case-story>
           {project.data.notesLayout !== 'context-lead' && (
             <ContentNotesHeader
               description={projectNotesDescription}
@@ -166,59 +244,33 @@ mainClass="remaining-pages remaining-pages--reading"
             />
           )}
 
-          <ProjectCaseStudy contentLocale={project.data.contentLocale} rows={caseStudyRows} />
-
           <div
-lang={project.data.contentLocale}
-class="prose-santi prose-project max-w-none"
-data-pagefind-body={locale === project.data.contentLocale ? '' : undefined}
+            class="prose-santi prose-project max-w-none"
+            data-pagefind-body={locale === project.data.contentLocale ? '' : undefined}
+            lang={project.data.contentLocale}
           >
             <Fragment set:html={narrative} />
           </div>
+
+          <div data-case-closing>
+            <ProjectStoryPair stories={relatedWriting} />
+            <ShareButtons title={project.data.title} url={canonicalURL.href} variant="colophon" />
+            <CaseClose hasProductPreviews={hasProductPreviews} parentPage={parentPage} project={project} />
+          </div>
         </div>
-      </div>
+      </section>
 
-      <ProjectSidebar headings={headings} project={project} />
-
-      <div class="min-w-0 space-y-8" data-project-closing>
-        <ProjectStoryPair stories={relatedWriting} />
-        <ShareButtons title={project.data.title} url={canonicalURL.href} />
-
-        <ProjectFooterNav
-          hasProductPreviews={hasProductPreviews}
-          parentPage={parentPage}
-          project={project}
-        />
-      </div>
-    </section>
+      {relatedWork.length > 0 && (
+        <section aria-labelledby="related-work" class="mono-shell" data-case-related>
+          <MonoHeading headingId="related-work" label={t('collection.relatedWork')} size="statement" title={localizeCollectionSource(locale, projectRelatedHeading)}>
+            <p>{t('collection.selectedWorkConnectedBySharedTechnologies')}</p>
+            <a class="mono-text-link" href={localizePath(parentPage.url, locale)}><RollText>{t('collection.browseAll', { collection: parentPage.name.toLowerCase() })}</RollText> <ArrowExchange direction="right" /></a>
+          </MonoHeading>
+          <CaseRelated labelledBy="related-work" projects={relatedWork} />
+        </section>
+      )}
+    </div>
   </article>
 
-  {!!relatedProjects.length && (
-    <PageSection layout="stacked">
-      <SectionHeader
-        description={t('collection.selectedWorkConnectedBySharedTechnologies')}
-        eyebrow={t('collection.relatedWork')}
-        id="related-work"
-        linkHref={localizePath(parentPage.url, locale)}
-        linkLabel={t('collection.browseAll', { collection: parentPage.name.toLowerCase() })}
-        title={projectRelatedHeading}
-        variant="shelf"
-      />
-      <RevealGroup
-        class="grid grid-cols-1 gap-0"
-        data-related-project-list
-        stagger={70}
-        threshold={0}
-      >
-        {relatedProjects.map((relatedProject, index) => (
-          <RelatedProjectCard index={index} project={relatedProject} />
-        ))}
-      </RevealGroup>
-    </PageSection>
-  )}
-
+  <MonoContact />
 </BaseLayout>
-
-<style>
-  [data-related-project-list] { container: related-list / inline-size; }
-</style>

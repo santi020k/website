@@ -30,5 +30,13 @@
     "commit": "2e8171e9e4c8bd7b3229aae9fdf94833a33a86a4",
     "release": "4.0.0",
     "description": "The released v4.0.0 design: warmer portraits, sculpted typography, and a personal studio for products, writing, and the stories behind the work."
+  },
+  {
+    "id": "v5",
+    "title": "An editorial studio.",
+    "date": "2026-11-16",
+    "commit": "a068e927f18a2ae2c918d0881cf43f9cdb78c7df",
+    "release": "5.3.0",
+    "description": "A site-wide editorial redesign, with layered covers, case-study evidence, clearer reading paths, and a living archive of every earlier chapter."
   }
 ]

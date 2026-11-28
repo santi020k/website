@@ -1,0 +1,54 @@
+---
+/**
+ * Three large counters in a row, each with a label, a one-line caption, and an optional
+ * source link. Only real numbers from the repository belong here. Like /about/'s numbers:
+ * the counters count up as they arrive (AnimatedNumber) while each rule draws in.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import '@/styles/pages/profile.css'
+
+import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+
+interface ProfileStat {
+  description: string
+  label: string
+  value: number
+  /** Set before the number, such as a minus sign for a reduction. */
+  prefix?: string | undefined
+  suffix?: string | undefined
+  unit?: string | undefined
+  source?: { href: string; label: string } | undefined
+}
+
+interface Props {
+  /** The parenthetical heading, such as "In numbers". */
+  heading: string
+  headingId: string
+  stats: readonly ProfileStat[]
+  id?: string | undefined
+}
+
+const { heading, headingId, id, stats } = Astro.props
+---
+
+<section id={id} class="mono-shell" aria-labelledby={headingId} data-profile-stats>
+  <h2 id={headingId} class="mono-kicker"><span class="mono-label">{heading}</span></h2>
+  <ul data-motion-stagger data-profile-stats-list>
+    {stats.map(({ description, label, prefix = '', source, suffix = '', unit, value }) => (
+      <li data-profile-stat>
+        <span data-profile-stat-rule data-motion-rule aria-hidden="true" />
+        <p class="mono-kicker" data-profile-stat-label>{label}</p>
+        <p data-profile-stat-value><AnimatedNumber locale="en-US" prefix={prefix} suffix={suffix} value={value} />{unit && <span>{unit}</span>}</p>
+        <p data-profile-stat-description>{description}</p>
+        {source && (
+          <a data-text-link data-profile-stat-source href={source.href}>
+            <span data-text-link-label><RollText>{source.label}</RollText></span>
+            <ArrowExchange direction="up-right" />
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>

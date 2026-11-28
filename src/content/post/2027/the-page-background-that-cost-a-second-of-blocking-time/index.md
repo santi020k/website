@@ -4,9 +4,9 @@ description: "A long article scored around 0.7 on Lighthouse with almost no Java
 publishDate: "2027-05-25T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "A large paint roller covers a long page strip that runs into the distance, next to a small amber dial with a single hand"
   src: "./cover.webp"
-tags: ["performance", "css", "lighthouse", "troubleshooting", "web-design"]
+tags: ["performance", "frontend"]
 postType: "Article"
 ---
 

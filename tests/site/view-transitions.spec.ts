@@ -7,34 +7,36 @@ const observeTransition = async (page: Page) => {
     document.startViewTransition = options => {
       const transition = startTransition(options)
 
-      void transition.ready.then(() => {
-        const root = document.documentElement
-        const animations = document.getAnimations().filter(animation => {
-          const effect = animation.effect
+      void transition.ready
+        .then(() => {
+          const root = document.documentElement
+          const animations = document.getAnimations().filter(animation => {
+            const effect = animation.effect
 
-          return effect instanceof KeyframeEffect && effect.pseudoElement?.startsWith('::view-transition')
+            return effect instanceof KeyframeEffect && effect.pseudoElement?.startsWith('::view-transition')
+          })
+          const targets = animations.map(animation => {
+            const effect = animation.effect
+
+            return effect instanceof KeyframeEffect ? effect.pseudoElement : null
+          })
+
+          const shellAnimated = targets.some(target => target && /\((site-header|site-progress)\)/u.test(target))
+
+          root.dataset.transitionShellAnimated = String(shellAnimated)
+          root.dataset.transitionContentAnimated = String(targets.includes('::view-transition-new(root)'))
+          root.dataset.transitionContentResized = String(targets.includes('::view-transition-group(root)'))
+          root.dataset.transitionAnimationCount = String(animations.length)
+          root.dataset.transitionRouteMotion = root.dataset.routeMotion ?? ''
+          root.dataset.transitionDotTraveled = String(targets.includes('::view-transition-group(site-nav-current)'))
+          const header = document.querySelector('.site-header')
+
+          root.dataset.transitionHeaderName = header ? getComputedStyle(header).viewTransitionName : ''
+          root.dataset.transitionReady = 'true'
         })
-        const targets = animations.map(animation => {
-          const effect = animation.effect
-
-          return effect instanceof KeyframeEffect ? effect.pseudoElement : null
+        .catch(() => {
+          document.documentElement.dataset.transitionReady = 'rejected'
         })
-
-        const shellAnimated = targets.some(target => target && /\((site-header|site-progress)\)/u.test(target))
-
-        root.dataset.transitionShellAnimated = String(shellAnimated)
-        root.dataset.transitionContentAnimated = String(targets.includes('::view-transition-new(root)'))
-        root.dataset.transitionContentResized = String(targets.includes('::view-transition-group(root)'))
-        root.dataset.transitionAnimationCount = String(animations.length)
-        const header = document.querySelector('.site-header')
-
-        root.dataset.transitionHeaderName = header ? getComputedStyle(header).viewTransitionName : ''
-        root.dataset.transitionReady = 'true'
-
-        return undefined
-      }).catch(() => {
-        document.documentElement.dataset.transitionReady = 'rejected'
-      })
 
       return transition
     }
@@ -101,44 +103,104 @@ test.describe('View transitions', () => {
         await expect(page.locator('.site-header')).toHaveCSS('view-transition-name', 'none')
         await expect(page.locator('body')).toHaveAttribute('data-client-navigation', '')
 
-        const entranceAnimations = await page.locator('#main .animate-slide-up, #main .animate-reveal-lcp, .site-header [data-ui-logo-draw]').evaluateAll(elements => elements.map(element => getComputedStyle(element).animationName))
+        const entranceAnimations = await page
+          .locator('#main .animate-slide-up, #main .animate-reveal-lcp, .site-header [data-site-logo-prompt]')
+          .evaluateAll(elements => elements.map(element => getComputedStyle(element).animationName))
 
         expect(entranceAnimations.length).toBeGreaterThan(0)
         expect(entranceAnimations.every(name => name === 'none')).toBe(true)
-        await expect(page.locator('.site-header [data-ui-logo-draw]').first()).toHaveCSS('stroke-dashoffset', '0px')
+        await expect(page.locator('.site-header [data-site-logo-prompt]').first()).toHaveCSS('stroke-dashoffset', '0px')
       })
     }
   }
 
-  test('keeps article covers connected through navigation and restores history scroll', async ({ page }) => {
+  // v6 retired the shared post-cover snapshot (4ba572b9 removed the v5 gallery cards): archive
+  // rows rise into the article's cover band, so no element may carry a stale shared name.
+  test('opens an article from its archive row without shared cover snapshots and restores history scroll', async ({
+    page
+  }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('/blog/')
     await observeTransition(page)
 
-    const card = page.locator('[data-post-gallery-card]').first()
-    const cover = card.locator('[data-post-gallery-cover]')
+    const card = page.locator('a[data-blog-row]').first()
+    const cover = card.locator('[data-blog-row-thumb]')
 
     await card.scrollIntoViewIfNeeded()
-    await card.getByRole('link').focus()
+    await card.focus()
 
     const name = await cover.evaluate(element => getComputedStyle(element).viewTransitionName)
     const scrollY = await page.evaluate(() => window.scrollY)
 
-    expect(name).toMatch(/^post-cover-/u)
-    await card.getByRole('link').press('Enter')
+    expect(name).toBe('none')
+    await card.press('Enter')
     await expect(page.locator('[data-article-opening]')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('data-transition-ready', 'true')
     await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition')
 
-    const names = await page.locator('[data-post-cover] *').evaluateAll(elements => elements.map(element => getComputedStyle(element).viewTransitionName))
+    const names = await page
+      .locator('[data-post-cover] *')
+      .evaluateAll(elements => elements.map(element => getComputedStyle(element).viewTransitionName))
 
-    expect(names.filter(value => value === name)).toHaveLength(1)
+    expect(names.filter(value => value !== 'none')).toHaveLength(0)
     await page.goBack()
     await expect(page).toHaveURL(/\/blog\/$/u)
     await expect(page.locator('html')).toHaveAttribute('data-transition-ready', 'true')
     await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition')
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeCloseTo(scrollY, 0)
     await expect(card).toBeInViewport()
+  })
+
+  test('pans between header sections in menu order and carries the section dot', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/work/')
+    await observeTransition(page)
+    await page.locator('.site-desktop-nav a[href="/blog/"]').click()
+
+    const root = page.locator('html')
+
+    await expect(root).toHaveAttribute('data-transition-ready', 'true')
+    await expect(root).toHaveAttribute('data-transition-route-motion', 'next')
+    await expect(root).toHaveAttribute('data-transition-dot-traveled', 'true')
+    await expect(root).toHaveAttribute('data-transition-shell-animated', 'false')
+    await expect(root).not.toHaveAttribute('data-route-motion')
+    await expect(page.locator('.site-desktop-nav-dot').first()).toHaveCSS('view-transition-name', 'none')
+
+    await root.evaluate(element => {
+      delete element.dataset.transitionReady
+    })
+    await page.goBack()
+    await expect(page).toHaveURL(/\/work\/$/u)
+    await expect(root).toHaveAttribute('data-transition-ready', 'true')
+    await expect(root).toHaveAttribute('data-transition-route-motion', 'prev')
+    await expect(root).toHaveAttribute('data-transition-dot-traveled', 'true')
+    await expect(root).not.toHaveAttribute('data-route-motion')
+  })
+
+  test('rises into an opened article and settles back to its archive', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/blog/')
+    await observeTransition(page)
+
+    const root = page.locator('html')
+    const article = page.locator('a[data-blog-row]').first()
+
+    // Archive rows stay hidden until the motion engine reveals them in view.
+    await article.scrollIntoViewIfNeeded()
+    await article.click()
+    await expect(page.locator('[data-article-opening]')).toBeVisible()
+    await expect(root).toHaveAttribute('data-transition-ready', 'true')
+    await expect(root).toHaveAttribute('data-transition-route-motion', 'deeper')
+
+    await root.evaluate(element => {
+      delete element.dataset.transitionReady
+    })
+    await page.goBack()
+    await expect(page).toHaveURL(/\/blog\/$/u)
+    await expect(root).toHaveAttribute('data-transition-ready', 'true')
+    await expect(root).toHaveAttribute('data-transition-route-motion', 'up')
+    await expect(root).not.toHaveAttribute('data-route-motion')
   })
 
   test('navigates without snapshot or entrance animations with reduced motion', async ({ page }) => {
@@ -197,9 +259,11 @@ test.describe('View transitions', () => {
       const values: number[] = []
 
       for (let frame = 0; frame < 12; frame += 1) {
-        await new Promise<void>(resolve => requestAnimationFrame(() => {
-          resolve()
-        }))
+        await new Promise<void>(resolve =>
+          requestAnimationFrame(() => {
+            resolve()
+          })
+        )
         values.push(bar.getBoundingClientRect().width / window.innerWidth)
       }
 
@@ -224,11 +288,7 @@ test.describe('View transitions', () => {
       element.dataset.transitionTest = 'persistent'
     })
 
-    await page
-      .getByRole('navigation', { name: 'Main menu' })
-      .first()
-      .getByRole('link', { name: 'About' })
-      .click()
+    await page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name: 'About' }).click()
 
     await expect(page).toHaveURL(/\/about\/$/)
     await expect(progress).toHaveAttribute('data-transition-test', 'persistent')
@@ -244,11 +304,7 @@ test.describe('View transitions', () => {
       await route.continue()
     })
 
-    await page
-      .getByRole('navigation', { name: 'Main menu' })
-      .first()
-      .getByRole('link', { name: 'Blog' })
-      .click()
+    await page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name: 'Blog' }).click()
 
     await expect(progress).toHaveClass(/is-loading/)
     await expect(page).toHaveURL(/\/blog\/$/)
@@ -276,7 +332,11 @@ test.describe('View transitions', () => {
   test('topic navigation opens the new archive without restoring an obsolete selected pill', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 })
     await page.goto('/blog/')
-    for (const [path, heading] of [['react', 'React'], ['typescript', 'TypeScript']] as const) {
+    for (const [path, heading] of [
+      // v6 stage titles close on the brand stop.
+      ['react', 'React.'],
+      ['typescript', 'TypeScript.']
+    ] as const) {
       await page.locator(`[data-blog-tag-filter] a[href="/blog/tags/${path}/"]`).press('Enter')
       await expect(page).toHaveURL(`/blog/tags/${path}/`)
       await expect(page.locator('#nav-progress')).toHaveClass(/is-complete/u)
@@ -290,16 +350,17 @@ test.describe('View transitions', () => {
     await page.locator('[data-topic-archive-blog]').press('Enter')
     await expect(page).toHaveURL('/blog/')
     await expect(page.locator('#main')).toBeFocused()
-    await expect(page.locator('[data-blog-tag-filter]').getByRole('link', { name: 'All posts' })).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('[data-blog-tag-filter]').getByRole('link', { name: 'All posts' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
   })
 
   test('disables smooth scrolling when reduced motion is requested', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
 
-    const scrollBehavior = await page.locator('html').evaluate(
-      element => getComputedStyle(element).scrollBehavior
-    )
+    const scrollBehavior = await page.locator('html').evaluate(element => getComputedStyle(element).scrollBehavior)
 
     expect(scrollBehavior).toBe('auto')
   })

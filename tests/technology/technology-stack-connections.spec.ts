@@ -26,14 +26,11 @@ test('Stack connections link to related archives using shared-entry counts', asy
     '/technologies/developer-experience-dx/'
   ])
   for (const link of await connections.all()) {
-    const path = await link.getAttribute('href') ?? ''
+    const path = (await link.getAttribute('href')) ?? ''
     const response = await page.request.get(path)
 
     expect(response.status()).toBe(200)
   }
-  await page.goto('/technologies/model-context-protocol/')
-  await expect(page.locator('[data-stack-connections-description]')).toHaveText('Other technologies listed in this entry.')
-  await expect(page.locator('[data-stack-connection-count]')).toHaveText(Array.from({ length: 6 }, () => '1 shared entry'))
 })
 
 for (const theme of ['light', 'dark'] as const) {
@@ -50,7 +47,7 @@ for (const theme of ['light', 'dark'] as const) {
       expect(await link.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44)
       await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
     }
-    for (const slug of ['react-js', 'model-context-protocol']) {
+    for (const slug of ['react-js', 'design-systems']) {
       await page.goto(`/technologies/${slug}/#stack-connections-heading`)
       for (const width of [320, 390, 768, 1440]) {
         for (const size of [100, 200]) {
@@ -63,22 +60,28 @@ for (const theme of ['light', 'dark'] as const) {
           const clipped = await ending.evaluate(element => {
             const bounds = element.getBoundingClientRect()
 
-            return [...element.querySelectorAll('h2, p, a')].filter(copy => {
-              const range = document.createRange()
+            return [...element.querySelectorAll('h2, p, a')]
+              .filter(copy => {
+                const range = document.createRange()
 
-              range.selectNodeContents(copy)
-              return [...range.getClientRects()].some(rect => rect.width > 0 && (
-                rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1
-              ))
-            }).map(copy => copy.textContent)
+                range.selectNodeContents(copy)
+                return [...range.getClientRects()].some(
+                  rect =>
+                    rect.width > 0 &&
+                    (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1)
+                )
+              })
+              .map(copy => copy.textContent)
           })
 
           expect(clipped, `${slug} at ${width}px and ${size}% text`).toEqual([])
         }
       }
     }
-    const audit = await new AxeBuilder({ page }).include('[data-stack-connections]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('[data-stack-connections]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
   })

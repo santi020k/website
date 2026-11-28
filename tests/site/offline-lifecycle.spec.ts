@@ -8,10 +8,10 @@ for (const theme of ['light', 'dark'] as const) {
 
     test('announces connectivity changes, updates its icon and supports retry', async ({ page, context }) => {
       await page.goto('/offline/')
-      const folio = page.getByRole('region', { name: 'What\'s cached', exact: true })
+      const folio = page.getByRole('region', { name: 'What’s cached', exact: true })
       const status = folio.locator('[data-connection-status]')
 
-      await expect(folio.getByRole('heading', { level: 2 })).toHaveText('What\'s cached')
+      await expect(folio.getByRole('heading', { level: 2 })).toHaveText('What’s cached')
       await expect(status).toHaveAttribute('aria-live', 'polite')
       await expect(status).toHaveAttribute('aria-atomic', 'true')
       await expect(status).toHaveText('Your browser reports a connection. Try again to load the latest page.')
@@ -33,8 +33,13 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(retry).toBeFocused()
       await Promise.all([page.waitForEvent('load'), retry.press('Enter')])
       await expect(page).toHaveURL('/offline/')
-      expect(await page.evaluate(() => performance.getEntriesByType('navigation')
-        .some(entry => entry instanceof PerformanceNavigationTiming && entry.type === 'reload'))).toBe(true)
+      expect(
+        await page.evaluate(() =>
+          performance
+            .getEntriesByType('navigation')
+            .some(entry => entry instanceof PerformanceNavigationTiming && entry.type === 'reload')
+        )
+      ).toBe(true)
       await expect(status).toHaveText('Your browser reports a connection. Try again to load the latest page.')
     })
 
@@ -45,7 +50,7 @@ for (const theme of ['light', 'dark'] as const) {
         document.documentElement.style.fontSize = '200%'
       })
       await page.evaluate(() => document.fonts.ready)
-      const folio = page.getByRole('region', { name: 'What\'s cached', exact: true })
+      const folio = page.getByRole('region', { name: 'What’s cached', exact: true })
       const brokenWords = await folio.evaluate(element => {
         const broken: string[] = []
         const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
@@ -108,7 +113,11 @@ test('releases connection listeners when leaving the offline page and rebinds on
     document.querySelector('main')?.append(link)
   })
 
-  await page.getByRole('link', { name: 'Return to offline page', exact: true }).click()
+  // v6's pinned home stage and rising footer sit over injected content, so follow it by keyboard.
+  const returnLink = page.getByRole('link', { name: 'Return to offline page', exact: true })
+
+  await returnLink.focus()
+  await page.keyboard.press('Enter')
 
   await expect(page).toHaveURL(/\/offline\/$/)
   await expect(status).toHaveText('Your browser reports no connection.')

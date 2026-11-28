@@ -4,9 +4,9 @@ description: "A sitemap should list pages with something distinct to say. How I 
 publishDate: "2027-03-16T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "Five solid blocks sit on a raised, softly lit tray beside a wide field of thin translucent tiles that stay linked to it by faint lines"
   src: "./cover.webp"
-tags: ["seo", "astro", "content", "i18n", "build-tools"]
+tags: ["seo", "astro", "frontend", "developer-tools"]
 postType: "Guide"
 ---
 

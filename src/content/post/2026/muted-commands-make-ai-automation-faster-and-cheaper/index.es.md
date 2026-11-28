@@ -2,8 +2,8 @@
 title: "Los comandos silenciosos hacen la automatización con IA más rápida y económica"
 description: "Los agentes de IA repiten verificaciones. Los registros concisos, los reportes compactos y la validación en paralelo reducen tokens sin bajar la calidad."
 coverImage:
-  alt: "Una salida densa de comandos se comprime en una señal compacta y se divide en carriles paralelos de verificación"
-sourceHash: "abf2c4d0da00"
+  alt: "Una maraña voluminosa de cintas de papel se estrecha en un embudo hacia tres rieles cortos y paralelos, cada uno con un pequeño cubo cian"
+sourceHash: "2977c3a9a8ba"
 ---
 
 En [Programar con IA es probabilístico. Tu proceso de entrega no debería serlo.](/es/blog/ai-coding-is-probabilistic-your-delivery-process-should-not-be/) defendí la necesidad de una automatización más sólida alrededor del desarrollo asistido por IA.

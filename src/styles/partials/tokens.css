@@ -1,7 +1,25 @@
 /* Lumen owns the santi020k palette; Theme supplies typography and brand assets. */
 @custom-variant dark ([data-theme="santi020k-dark"] &);
 
+/* v6 keeps the santi020k palette and pairs it with the studio structure: lavender stages,
+ * near-white sheets, purple accents, and brand-night closing sections. Light ink is deepened
+ * to a purple-black so poster-scale type holds its contrast against the stages. */
+@layer lumen.tokens {
+  :root[data-theme="santi020k-light"] {
+    --ink: 258 28% 10%;
+  }
+}
+
 :root {
+  /* v6 sets Inter through the theme and Lumen typography tokens, so components follow. The
+     faces live in base.css, each limited to the characters it ships. Theme's typography.css is
+     not imported: its Montserrat faces cover every character, so one glyph no font here has
+     (the marquee's ✦) downloaded a 200 KB file and still fell back to a system font. */
+  --santi020k-font-sans:
+    "Inter Variable", "Inter", "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --santi020k-font-display: var(--santi020k-font-sans);
+  --santi020k-font-mono: "Fira Code", "SFMono-Regular", "SF Mono", monospace;
+  --ui-font: var(--santi020k-font-sans);
   /* Preserve the website's backdrop API while using Lumen's semantic palette. */
   --theme-bg: var(--canvas);
   --glow: var(--accent);
@@ -9,7 +27,14 @@
 
 @theme {
   --font-sans: var(--santi020k-font-sans);
-  --font-display: var(--santi020k-font-display);
+  --font-display: var(--santi020k-font-sans);
+  /* Studio structure in brand colors: the lavender stage, brand night, and paper chips. */
+  --color-mono-stage: hsl(var(--surface));
+  --color-mono-night: hsl(258 41% 8%);
+  --color-mono-violet: hsl(262 87% 76%);
+  --color-mono-paper: #fff;
+  --radius-mono: 0.625rem;
+  --ease-mono: cubic-bezier(0.22, 1, 0.36, 1);
   --font-mono: var(--santi020k-font-mono);
   --color-glow: hsl(var(--glow));
   /* Shared editorial shapes; keep sizing and responsive rules in each composition. */

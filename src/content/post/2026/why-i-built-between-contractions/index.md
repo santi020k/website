@@ -3,14 +3,10 @@ title: "Why I Built Between Contractions"
 description: "How waiting for Aarón became a calm, private contraction timer across the web, iOS, Android, watches, widgets, and partner devices."
 publishDate: "2026-08-20T15:00:00.000Z"
 coverImage:
-  alt: "Two rhythmic timing pulses synchronizing across private devices around a warm central light"
+  alt: "A row of soft mounds with shrinking gaps between them leads to a single round button glowing warm coral"
   src: "./cover.webp"
-tags: ["product-engineering", "swiftui", "android", "astro", "privacy", "personal-projects"]
+tags: ["product-engineering", "mobile", "astro", "security"]
 postType: "Case Study"
-startHere:
-  order: 3
-  label: "Why I make things"
-  reason: "How waiting for my son became a calm, private tool built around one important interaction."
 ---
 
 Some projects begin with a market gap. Between Contractions began while Alejandra and I were waiting for our son, Aarón.
@@ -60,6 +56,8 @@ That boundary is especially important in a product built for a medically signifi
 [Aaronmgz](/blog/building-aaronmgz-as-a-family-platform/) and Between Contractions are different products, but they belong to the same family story.
 
 One is a long-lived digital home for Aarón. The other is a focused tool built while preparing for his arrival. Connecting them makes the motivation visible without mixing their jobs or their data.
+
+![Santiago's and Alejandra's hands cupped around Aarón's newborn feet.](./parents-hands.webp "Aarón, after the waiting was over.")
 
 The browser timer is [available now](https://between.santi020k.com/app/). The iOS and Android applications are prepared for release, with availability depending on the App Store and Google Play review timelines.
 

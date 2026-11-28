@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
 for (const theme of ['light', 'dark']) {
-  for (const route of ['/', '/portfolio/lumen-ui/', '/portfolio/postlens/']) {
+  for (const route of ['/portfolio/lumen-ui/', '/portfolio/postlens/']) {
     test(`${route} discovery content reflows in ${theme} at enlarged text`, async ({ page }) => {
       await page.addInitScript(value => {
         localStorage.setItem('theme', value)
@@ -14,7 +14,7 @@ for (const theme of ['light', 'dark']) {
       await page.evaluate(() => {
         document.documentElement.style.fontSize = '200%'
       })
-      const content = page.locator('[data-start-here], [data-product-previews]')
+      const content = page.locator('[data-product-previews]')
       await content.scrollIntoViewIfNeeded()
       const layout = await content.evaluate(element => ({
         width: element.clientWidth,

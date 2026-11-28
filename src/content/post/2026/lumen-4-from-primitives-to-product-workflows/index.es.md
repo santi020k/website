@@ -1,9 +1,9 @@
 ---
 title: "Lumen 4: de primitivas a flujos de producto"
-description: "Dentro de la candidata de Lumen 4: gráficos más completos, espacios multimedia, movimiento, mejoras nativas y una migración deliberada desde v3."
+description: "Lo que agregó Lumen 4: gráficos más completos, espacios multimedia, movimiento, mejoras nativas y una migración deliberada desde v3."
 coverImage:
   alt: "Un núcleo modular luminoso conecta un gráfico de escritorio, un marco móvil y una pieza multimedia translúcida"
-sourceHash: "a6bc7a6236b3"
+sourceHash: "d1b3a32e70c4"
 ---
 
 Cuando abrí la solicitud de cambios de la versión Lumen 4, su tamaño era difícil de ignorar: más de 6.500 archivos modificados y unas 343.000 líneas añadidas.
@@ -14,7 +14,7 @@ Aun así, el alcance refleja un cambio real en lo que quiero que [Lumen](https:/
 
 La primera versión estableció un lenguaje de interfaz compartido para Astro, React y Web Components. Los adaptadores nativos llevaron ese lenguaje a React Native, SwiftUI y Jetpack Compose. Con la versión 4, el trabajo profundiza en las interfaces que los productos realmente necesitan: paneles analíticos, formularios localizados, espacios multimedia e interacciones que siguen siendo utilizables cuando cambia el estado.
 
-**Este es un adelanto de la candidata v4.** Al 6 de octubre de 2026, [la solicitud de cambios de la versión](https://github.com/santi020k/lumen/pull/95) está abierta. Las funciones descritas aquí pertenecen a esa candidata; la publicación de paquetes, el despliegue de documentación y las actualizaciones de las tiendas son pasos separados.
+**Lumen 4 se publicó el 7 de octubre de 2026.** Escribí esto el día anterior, a partir de [la solicitud de cambios de la versión](https://github.com/santi020k/lumen/pull/95), y las funciones descritas aquí son las que se publicaron. Lumen 5 llegó en noviembre con CSS de componentes por ruta; las ideas de este artículo siguen describiendo la capa de producto sobre la que se construye.
 
 ## Las aplicaciones reales dieron forma a la versión
 
@@ -82,7 +82,7 @@ V4 incluye mejoras de gráficos y distribución nativos, cambios de apariencia y
 
 SwiftUI debe seguir sintiéndose como SwiftUI. Compose debe seguir usando las convenciones de Android. React Native debe seguir su propio modelo de interacción.
 
-Los cambios nativos de la candidata también requieren que los consumidores vuelvan a compilar. Una llamada de código que sigue compilando no demuestra compatibilidad binaria, y una vista previa del repositorio no demuestra que la versión de la tienda contenga la misma revisión.
+Los cambios nativos de la versión también requieren que los consumidores vuelvan a compilar. Una llamada de código que sigue compilando no demuestra compatibilidad binaria, y una vista previa del repositorio no demuestra que la versión de la tienda contenga la misma revisión.
 
 ## Una versión mayor necesita una migración deliberada
 
@@ -112,4 +112,4 @@ El tamaño de la solicitud de cambios llama la atención, pero el resultado que 
 
 Lumen 4 acerca esos bloques a flujos completos de producto mientras mantiene las reglas de negocio, la responsabilidad sobre los datos y la estructura de plataforma en la aplicación.
 
-Puedes [seguir la solicitud de cambios de la versión](https://github.com/santi020k/lumen/pull/95), [explorar Lumen](https://lumen.santi020k.com/) o leer la [auditoría de consumidores](https://github.com/santi020k/lumen/blob/release/v4.0.0/docs/lumen-4-consumer-audit.md) de la candidata. Cuando se publique la versión, empieza por la guía de migración y verifica las versiones reales de los paquetes antes de actualizar una aplicación de producción.
+Puedes [leer la solicitud de cambios de la versión](https://github.com/santi020k/lumen/pull/95), [explorar Lumen](https://lumen.santi020k.com/) o leer la [auditoría de consumidores](https://github.com/santi020k/lumen/blob/v4.0.0/docs/lumen-4-consumer-audit.md). Si todavía usas v3, empieza por la [guía de migración de v3 a v4](https://github.com/santi020k/lumen/blob/v4.0.0/docs/migrating-v3-to-v4.md) y verifica las versiones reales de los paquetes antes de actualizar una aplicación en producción.

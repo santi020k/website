@@ -4,9 +4,9 @@ description: "How I generate /llms.txt in Astro from the same published collecti
 publishDate: "2027-06-15T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "A signpost with four blank arrow plaques stands among four pedestals of stacked pages, joined to each by a cyan line"
   src: "./cover.webp"
-tags: ["ai", "astro", "seo", "content", "developer-experience"]
+tags: ["ai", "astro", "seo", "developer-experience"]
 postType: "Guide"
 ---
 

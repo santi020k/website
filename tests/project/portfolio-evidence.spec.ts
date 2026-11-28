@@ -2,29 +2,33 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
+// Each /portfolio/ row carries the case study's first outcome beside its role, so the claim is
+// visible in the index and read as part of the row's link name.
 for (const width of [320, 768, 1440]) {
   for (const theme of ['light', 'dark'] as const) {
     test(`Portfolio evidence retains claims and navigation at ${width}px in ${theme}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 })
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.goto('/portfolio/')
-      const cards = page.locator('[data-portfolio-project]')
-      const voidCard = cards.filter({ has: page.getByRole('heading', { name: 'Void.GG', exact: true }) })
-      const smithCard = cards.filter({ has: page.getByRole('heading', { name: 'Smith Commerce', exact: true }) })
-      const postlensCard = cards.filter({ has: page.getByRole('heading', { name: 'PostLens', exact: true }) })
-      const xgamesCard = cards.filter({ has: page.getByRole('heading', { name: 'X Games', exact: true }) })
+      const rows = page.locator('[data-portfolio-row]')
+      const voidRow = rows.filter({ has: page.getByRole('heading', { name: 'Void.GG', exact: true }) })
+      const smithRow = rows.filter({ has: page.getByRole('heading', { name: 'Smith Commerce', exact: true }) })
+      const postlensRow = rows.filter({ has: page.getByRole('heading', { name: 'PostLens', exact: true }) })
+      const xgamesRow = rows.filter({ has: page.getByRole('heading', { name: 'X Games', exact: true }) })
 
-      await expect(cards).toHaveCount(7)
-      await expect(voidCard.locator('[data-portfolio-value]')).toHaveText('35%')
-      await expect(voidCard.locator('[data-portfolio-label]')).toHaveText('Better system performance')
-      await expect(voidCard.getByText('35% better system performance', { exact: true })).toHaveClass('sr-only')
-      await expect(xgamesCard.locator('[data-portfolio-value]')).toHaveText('56+')
-      await expect(smithCard.locator('[data-portfolio-value]')).toHaveText(['35 → 98', '75% less'])
-      await expect(smithCard.locator('[data-portfolio-label]')).toHaveText([
-        'Marcone: Lighthouse score', 'Marcone: Time to Interactive'
-      ])
-      await expect(postlensCard.locator('[data-portfolio-value]')).toHaveCount(0)
-      await expect(postlensCard.locator('[data-portfolio-label]')).toHaveText(
+      await expect(rows).toHaveCount(24)
+      await expect(voidRow.locator('[data-portfolio-row-outcome]')).toHaveText('35% better system performance')
+      await expect(voidRow.locator('[data-portfolio-row-role]')).toHaveText('Technical Lead')
+      await expect(voidRow).toHaveAccessibleName('Void.GG Technical Lead 35% better system performance 2023')
+      await expect(xgamesRow.locator('[data-portfolio-row-outcome]')).toHaveText(
+        '56+ pull requests merged across two codebases'
+      )
+      await expect(smithRow.locator('[data-portfolio-row-outcome]')).toHaveText(
+        'Marcone: Lighthouse score improved from 35 to 98'
+      )
+      await expect(smithRow.locator('[data-portfolio-row-role]')).toHaveText('Senior Front End Developer')
+      await expect(postlensRow.locator('[data-portfolio-row-outcome]')).toHaveCount(1)
+      await expect(postlensRow.locator('[data-portfolio-row-outcome]')).toHaveText(
         'Keeps core photo analysis, scoring, editing, and caption preparation on the device'
       )
 
@@ -32,25 +36,26 @@ for (const width of [320, 768, 1440]) {
         await page.evaluate(size => {
           document.documentElement.style.fontSize = size
         }, fontSize)
-        for (const card of await cards.all()) {
-          await expect(card.getByRole('list', { name: 'Project outcomes' })).toBeVisible()
-          const link = card.getByRole('link')
-          await expect(link).toHaveCount(1)
-          await expect(link).toHaveAccessibleName(/^Read case study: /u)
-          await link.focus()
-          await expect(link).toBeFocused()
-          await expect(card).toHaveCSS('outline-style', 'solid')
-          const evidenceFits = await card.locator('[data-portfolio-outcomes]').evaluate(element => {
-            const items = [element, ...element.querySelectorAll('li, [data-portfolio-value], [data-portfolio-label]')]
+        for (const row of await rows.all()) {
+          await expect(row.locator('[data-portfolio-row-outcome]')).toBeVisible()
+          await expect(row).toHaveAttribute('href', /^\/portfolio\/.+\/$/u)
+          await expect(row).toHaveAccessibleName(/\S \d{4}$/u)
+          await row.focus()
+          await expect(row).toBeFocused()
+          await expect(row).toHaveCSS('outline-style', 'solid')
+          const evidenceFits = await row.evaluate(element => {
+            const items = [...element.querySelectorAll('[data-portfolio-row-outcome], [data-portfolio-row-role]')]
+
             return items.every(item => item.scrollWidth <= item.clientWidth + 1)
           })
+
           expect(evidenceFits).toBe(true)
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       }
 
       await expectNoUnexpectedAccessibilityViolations(page)
-      await voidCard.getByRole('link').focus()
+      await voidRow.focus()
       await page.keyboard.press('Enter')
       await expect(page).toHaveURL(/\/portfolio\/void\/$/u)
     })

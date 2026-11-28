@@ -1,10 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
-import {
-  shouldRunVisualSnapshots,
-  visualSnapshotSkipReason
-} from '../helpers/visual-regression'
+import { shouldRunVisualSnapshots, visualSnapshotSkipReason } from '../helpers/visual-regression'
 
 const navigateFromMobileMenu = async (
   page: Page,
@@ -20,14 +17,14 @@ const navigateFromMobileMenu = async (
   await expect(menuToggle).toHaveAttribute('aria-expanded', /^true$/)
   await expect(menuLink).toBeVisible()
 
-  await Promise.all([
-    page.waitForURL(options.urlPattern),
-    menuLink.click()
-  ])
+  await Promise.all([page.waitForURL(options.urlPattern), menuLink.click()])
 }
 
 test('homepage has branded search metadata and main sections', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 })
+  // v6 reveals frames and copy with scroll-scrubbed motion that the shared animation wait cannot
+  // settle, so the audit measures the settled page under reduced motion.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
   await expect(page).toHaveTitle('Santiago Molina — Engineering Leader & Architect | santi020k')
@@ -37,9 +34,7 @@ test('homepage has branded search metadata and main sections', async ({ page }) 
   )
   await expect(page.getByText(/Hey, I’m Santiago/)).toBeVisible()
 
-  const structuredData = await page
-    .locator('script[type="application/ld+json"]')
-    .allTextContents()
+  const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents()
   const homePageSchema = structuredData.find(schema => schema.includes('"@type":"WebPage"'))
 
   expect(homePageSchema).toContain('"name":"Santiago Molina | santi020k"')
@@ -70,15 +65,16 @@ test('homepage exposes shared accessibility affordances', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'santi020k-dark')
   await themeToggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'santi020k-light')
-  await expect(
-    page.locator('header').getByRole('link', { name: 'santi020k — Santiago Molina home' })
-  ).toHaveAttribute('href', /^\/$/)
+  await expect(page.locator('header').getByRole('link', { name: 'santi020k — Santiago Molina home' })).toHaveAttribute(
+    'href',
+    /^\/$/
+  )
 })
 
 test('homepage presents four readable impact measures', async ({ page }) => {
   await page.goto('/')
 
-  const stats = page.locator('#home-stats article')
+  const stats = page.locator('#home-stats > li')
   const values = ['12+', '14', '-75%', '100+']
 
   await expect(stats).toHaveCount(4)
@@ -89,16 +85,22 @@ test('homepage presents four readable impact measures', async ({ page }) => {
     await expect(stat.locator('[data-ui-animated-number-output]')).toHaveText(value)
   }
   await expect(stats.locator('[data-ui-animated-number-output]')).toHaveText(values)
-  await expect(stats).toContainText(['Years building', 'People, one team', 'Release cycle time', 'People learning together'])
+  await expect(stats).toContainText([
+    'Years building',
+    'People, one team',
+    'Release cycle time',
+    'People learning together'
+  ])
 })
 
 test('homepage keeps speaking out of the header and exposes it in the footer', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.locator('header a[href="/speaking/"]')).toHaveCount(0)
-  await expect(
-    page.locator('[data-site-footer]').getByRole('link', { name: 'Speaking', exact: true })
-  ).toHaveAttribute('href', '/speaking/')
+  await expect(page.locator('[data-site-footer]').getByRole('link', { name: 'Speaking', exact: true })).toHaveAttribute(
+    'href',
+    '/speaking/'
+  )
 })
 
 test('footer keeps technical XML endpoints out of user-facing resources', async ({ page }) => {
@@ -108,9 +110,7 @@ test('footer keeps technical XML endpoints out of user-facing resources', async 
 
   await expect(footer.locator('a[href="/feed.xml"]')).toHaveCount(0)
   await expect(footer.locator('a[href="/sitemap.xml"]')).toHaveCount(0)
-  await expect(footer.getByRole('link', { name: 'Terms', exact: true })).toHaveAttribute(
-    'href', /^\/terms\/$/
-  )
+  await expect(footer.getByRole('link', { name: 'Terms', exact: true })).toHaveAttribute('href', /^\/terms\/$/)
 })
 
 test('homepage ships no analytics beacon unless a Cloudflare token is configured', async ({ page }) => {
@@ -123,18 +123,12 @@ test('homepage ships no analytics beacon unless a Cloudflare token is configured
 test('homepage exposes IndieAuth.com discovery and rel=me on silo links', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.locator('link[rel="authorization_endpoint"]')).toHaveAttribute(
-    'href', 'https://indieauth.com/auth'
-  )
-  await expect(page.locator('link[rel="token_endpoint"]')).toHaveAttribute(
-    'href', 'https://tokens.indieauth.com/token'
-  )
+  await expect(page.locator('link[rel="authorization_endpoint"]')).toHaveAttribute('href', 'https://indieauth.com/auth')
+  await expect(page.locator('link[rel="token_endpoint"]')).toHaveAttribute('href', 'https://tokens.indieauth.com/token')
 
   const githubProfile = page.locator('[data-site-footer] a[href="https://github.com/santi020k"]')
   const githubRel = await githubProfile.getAttribute('rel')
-  expect(githubRel?.split(/\s+/).filter(Boolean).sort()).toEqual(
-    ['me', 'noopener', 'noreferrer'].sort()
-  )
+  expect(githubRel?.split(/\s+/).filter(Boolean).sort()).toEqual(['me', 'noopener', 'noreferrer'].sort())
 
   for (const link of await page.locator('[data-site-footer] a[href^="https://wa.me/"]').all()) {
     const rel = await link.getAttribute('rel')
@@ -218,53 +212,48 @@ test('keyboard navigation opens selected search result', async ({ page }) => {
 test('homepage project cards have descriptive accessible names', async ({ page }) => {
   await page.goto('/')
 
-  // The new design uses cards that contain headings and are wrapped in links
-  // We specifically target h3 elements inside project cards to avoid community cards
-  const projectTitles = page.locator('[data-project-card] h3')
-  const projectCount = await projectTitles.count()
+  const cards = page.locator('[data-showcase-row] a')
+  const cardCount = cards
 
-  expect(projectCount).toBeGreaterThan(0)
+  await expect(cardCount).toHaveCount(8)
 
-  for (let index = 0; index < projectCount; index += 1) {
-    const titleElement = projectTitles.nth(index)
-    const titleText = await titleElement.innerText()
+  for (const card of await cards.all()) {
+    const name = await card.evaluate(element => element.textContent.replace(/\s+/gu, ' ').trim())
 
-    // The link is the ancestor 'a' of the title element
-    const cardLink = titleElement.locator('xpath=ancestor::a').first()
-
-    expect(titleText.trim().length).toBeGreaterThan(0)
-    await expect(cardLink).toContainText(titleText.trim())
+    expect(name.length).toBeGreaterThan(3)
+    await expect(card).toHaveAttribute('href', /^\/portfolio\/[\w-]+\/$/u)
   }
 })
 
 test('homepage project imagery has usable sources and readable titles', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
-  const cards = page.locator('[data-showcase-feature]')
+  const frames = page.locator('[data-showcase-row] .mono-frame')
 
-  await expect(cards).toHaveCount(3)
+  await expect(frames).toHaveCount(8)
 
-  for (const card of await cards.all()) {
-    await card.scrollIntoViewIfNeeded()
-    await expect(card.locator('h3')).not.toHaveText('')
-    expect(await card.locator('img').count()).toBeGreaterThan(0)
-    for (const image of await card.locator('img').all()) {
-      await expect(image).toBeVisible()
-      await expect.poll(() => image.evaluate(
-        element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0
-      )).toBe(true)
-    }
+  for (const frame of await frames.all()) {
+    await frame.scrollIntoViewIfNeeded()
+    const image = frame.locator('img')
+
+    await expect(image).toBeVisible()
+    await expect
+      .poll(() =>
+        image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
+      )
+      .toBe(true)
   }
 })
 
-test('homepage featured project card stays in place on hover', async ({ page }) => {
+test('homepage project cards stay in place on hover', async ({ page }) => {
   await page.goto('/')
 
-  const featuredCard = page.locator('[data-showcase-feature]').first()
+  const card = page.locator('[data-showcase-row] a').first()
 
-  await featuredCard.scrollIntoViewIfNeeded()
-  await featuredCard.hover()
-  await expect(featuredCard).toHaveCSS('transform', 'none')
+  await card.scrollIntoViewIfNeeded()
+  await card.hover()
+  await expect(card).toHaveCSS('transform', 'none')
 })
 
 test('mobile navigation toggle keeps its accessible name aligned with its visible label', async ({ page }) => {
@@ -362,6 +351,8 @@ test('mobile navigation resets after navigating to another page', async ({ page 
 
 if (shouldRunVisualSnapshots) {
   test('homepage should match visual snapshot', async ({ page }) => {
+    // The entrance motion renders at rest, so the capture never lands mid-rise.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     await expect(page).toHaveScreenshot('home-page.png')
   })
@@ -377,7 +368,7 @@ test('desktop navigation to work works', async ({ page }) => {
   await page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name: 'Work' }).click()
 
   await expect(page).toHaveURL(/\/work\/$/)
-  await expect(page.getByRole('heading', { level: 1, name: /Products shipped/i })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: /Selected work/i })).toBeVisible()
 })
 
 test('mobile navigation to work works', async ({ page }) => {
@@ -390,7 +381,7 @@ test('mobile navigation to work works', async ({ page }) => {
   })
 
   await expect(page).toHaveURL(/\/work\/$/)
-  await expect(page.getByRole('heading', { level: 1, name: /Products shipped/i })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: /Selected work/i })).toBeVisible()
 })
 
 test('desktop navigation to blog works', async ({ page }) => {

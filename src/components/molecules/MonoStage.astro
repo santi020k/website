@@ -1,0 +1,99 @@
+---
+/**
+ * The v6 opening for studio pages that are not home, /about/, or /work/: a whitesmoke stage
+ * that slides under the transparent bar, with a parenthetical label, a poster-scale title with
+ * a violet period and an optional superscript count, an introduction and actions, the row of
+ * column marks (the `_` of the `>_` mark) on the four-column grid, and an optional meta row. The next section rises over it as a
+ * `mono-sheet` (see `[data-mono-page-sheet]` in styles/components/mono-page.css).
+ *
+ * Use it with Base's `backdrop="plain"`, `headerVariant="signature"`, and
+ * `mainClass="mono-page-main"`. `motion="page"` adds the letter rise and the shared reveals.
+ *
+ * Slots: default (the introduction), `actions` (pills and text links), `aside` (left column,
+ * under the label: an index, filters, or facts), and `meta` (a row under the column marks).
+ */
+import '@/styles/components/mono-page.css'
+
+interface Props {
+  /** Parenthetical kicker, such as "Blog 2024–2026". */
+  label: string
+  /** The title; a final period takes the brand violet. */
+  title: string
+  /** A second title line in soft ink, such as About's "Always curious.". */
+  subtitle?: string | undefined
+  /** A superscript collection count beside the title. */
+  count?: number | undefined
+  /** The heading id; pages that link to the stage keep their existing one. */
+  headingId?: string
+  /** `split` (default): label left, introduction right, title across the bottom. `center`: one centred column, like /work/. */
+  layout?: 'center' | 'split'
+  /** `poster` (default) for short titles; `display` for longer ones, such as a post or case study title. */
+  size?: 'display' | 'poster'
+  class?: string | undefined
+}
+
+const {
+  class: className,
+  count,
+  headingId = 'page-heading',
+  label,
+  layout = 'split',
+  size = 'poster',
+  subtitle,
+  title
+} = Astro.props
+
+const lastLine = subtitle ?? title
+const withoutStop = (text: string) => (text.endsWith('.') ? text.slice(0, -1) : text)
+const titleBody = subtitle === undefined ? withoutStop(title) : title
+const subtitleBody = subtitle === undefined ? undefined : withoutStop(subtitle)
+const hasStop = lastLine.endsWith('.')
+// The poster size follows the longest word, so a long Spanish word never leaves the stage.
+const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
+const longestWord = Math.max(
+  ...[title, subtitle ?? '']
+    .flatMap(line => line.split(/\s+/u))
+    .map(word => Array.from(graphemes.segment(word)).length),
+  4
+)
+const hasAside = Astro.slots.has('aside')
+const hasActions = Astro.slots.has('actions')
+const hasMeta = Astro.slots.has('meta')
+const hasIntro = Astro.slots.has('default')
+---
+
+<section
+  aria-labelledby={headingId}
+  class:list={[className]}
+  data-layout={layout}
+  data-mono-stage
+  data-size={size}
+>
+  <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
+    <div data-mono-stage-lead>
+      <p class="mono-kicker"><span class="mono-label">{label}</span></p>
+      {hasAside && <div data-mono-stage-aside><slot name="aside" /></div>}
+    </div>
+
+    {(hasIntro || hasActions) && (
+      <div data-mono-stage-intro>
+        {hasIntro && <div data-mono-stage-copy><slot /></div>}
+        {hasActions && <div data-mono-stage-actions><slot name="actions" /></div>}
+      </div>
+    )}
+
+    {layout === 'split' && <div aria-hidden="true" data-mono-stage-dots><span /><span /><span /><span /></div>}
+
+    {hasMeta && <div data-mono-stage-meta><slot name="meta" /></div>}
+
+    <h1 id={headingId} class="mono-title" data-mono-stage-title>
+      {titleBody}{subtitle === undefined && hasStop && <span data-mono-stop>.</span>}{count !== undefined && (
+        <sup class="mono-count" aria-hidden="true">({count})</sup>
+      )}
+      {subtitleBody !== undefined && ' '}
+      {subtitleBody !== undefined && (
+        <span data-mono-stage-soft>{subtitleBody}{hasStop && <span data-mono-stop>.</span>}</span>
+      )}
+    </h1>
+  </div>
+</section>

@@ -2,387 +2,1391 @@
 
 /* Styles used only by /about/. src/pages/about.astro imports this file, so these rules stay
  * out of the render-blocking Base bundle that every page loads (and /es/ routes reuse the same
- * page component). Rules shared across routes belong in ../partials. */
+ * page component). Rules shared across routes belong in ../partials.
+ *
+ * v6 Studio About: a whitesmoke stage with the profile index and a poster-scale title, a night
+ * band of career chapters that scrolls sideways while pinned, one white sheet with the story,
+ * approach, numbers, collaboration, principles, life, and recommendations, and the shared
+ * contact panel (components/mono-contact.css). docs/monochrome-style-guide.md records it. */
 
-/* ─── Moved from partials/about.css ─── */
-.about-hero.signature-frame { padding-bottom: 2.5rem; }
-
-.about-hero-copy > .about-eyebrow { display: block; text-wrap: balance; }
-
-.about-eyebrow > span { color: var(--about-accent); }
-
-.about-hero h1 {
-  margin-top: 1.75rem;
-  font-size: clamp(3rem, 5.3vw, 5rem);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.073em;
+#main.about-main {
+  --page-flow-gap: 0;
+  --mono-arc-max: clamp(3.5rem, 14vw, calc(14 * var(--mono-rem)));
+  max-width: none;
+  padding: 0;
+  gap: 0;
 }
 
-.about-hero h1 > span { display: block; color: var(--about-accent); }
-
-.about-link svg { width: 1rem; height: 1rem; }
-
-.about-link:hover { color: var(--about-accent); text-decoration-color: currentColor; }
-
-.about-page a:focus-visible, .about-page button:focus-visible { outline: 2px solid var(--about-accent); outline-offset: 5px; }
-
-.about-availability > span { width: 0.375rem; height: 0.375rem; flex-shrink: 0; border-radius: 50%; background: hsl(var(--success)); }
-
-.about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center bottom; border-radius: 5rem 0.75rem 0 0; }
-
-.about-portrait figcaption { display: grid; grid-template-columns: minmax(0, 1fr) 7.875rem; }
-
-.about-portrait [data-about-portrait-identity] { min-width: 0; padding: 1.5rem 1.375rem 0.25rem 0; }
-
-.about-portrait [data-about-portrait-handle] { display: block; margin-bottom: 0.5rem; color: var(--about-accent); font-size: 0.6875rem; font-weight: 500; line-height: 1.6; letter-spacing: 0.06em; }
-
-.about-portrait [data-about-portrait-name] { display: block; font-size: 1.75rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.055em; text-wrap: balance; }
-
-.about-portrait [data-about-portrait-location] { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.5625rem; padding: 1.375rem 1rem; border-end-end-radius: 2rem; background: hsl(var(--brand-soft)); font-size: 0.6875rem; line-height: 1.7; letter-spacing: 0; }
-
-.about-portrait [data-about-portrait-location] > span:last-child { color: hsl(var(--ink-soft)); }
-
-.about-portrait [data-about-portrait-location]::before { position: absolute; top: 0; right: 100%; width: 1.5rem; height: 1.5rem; background: radial-gradient(circle at bottom left, transparent calc(1.5rem - 0.5px), hsl(var(--brand-soft)) 1.5rem); content: ''; }
-
-@container about-portrait (width < 21.25rem) {
-  .about-portrait figcaption { grid-template-columns: minmax(0, 1fr) 6.625rem; }
-  .about-portrait [data-about-portrait-identity] { padding-top: 1.25rem; padding-right: 1rem; }
-  .about-portrait [data-about-portrait-name] { font-size: 1.5625rem; }
-  .about-portrait [data-about-portrait-location] { padding: 1.125rem 0.8125rem; border-end-end-radius: 1.75rem; }
+/* ─── Stage ─────────────────────────────────────────────────────────────────── */
+/* Slides under the transparent bar, like the home stage, and is sized in --mono-rem so it
+   scales with the measure on ultrawide screens. */
+[data-about-stage] {
+  --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(40rem, 100svh);
+  margin-top: calc(-1 * var(--hero-header));
+  padding: calc(var(--hero-header) + clamp(1.5rem, 5vh, 3.5rem)) 0 calc(var(--mono-arc-max) + 1.5rem);
+  background: hsl(var(--surface));
+  container: about-stage / inline-size;
 }
 
-@container about-portrait (width < 16.25rem) {
-  .about-portrait figcaption { grid-template-columns: minmax(0, 1fr); }
-  .about-portrait [data-about-portrait-identity] { padding: 1.25rem 0; }
-  .about-portrait [data-about-portrait-name] { font-size: min(1.5625rem, 12cqi); }
-  .about-portrait [data-about-portrait-location] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0.75rem; padding: 1rem 1.25rem; border-radius: 0.3125rem 0 1.75rem 0; }
-  .about-portrait [data-about-portrait-location]::before, .about-portrait [data-about-portrait-location] br { display: none; }
+[data-about-stage-grid] {
+  --u: var(--mono-rem);
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: var(--mono-gutter);
+  width: 100%;
+  max-width: var(--mono-measure);
+  margin-inline: auto;
+  padding-inline: var(--mono-gutter);
 }
 
-@container about-portrait (width < 11rem) {
-  .about-portrait [data-about-portrait-location] { grid-template-columns: minmax(0, 1fr); padding: 0.75rem; }
+[data-about-stage-index] {
+  display: grid;
+  grid-column: 1 / 3;
+  grid-row: 1;
+  align-content: start;
+  gap: calc(0.75 * var(--u));
 }
 
-.about-stats .about-stat { display: flex; flex-direction: column; gap: 1.5rem; padding: 2rem; border: 0; border-right: 1px solid hsl(var(--line) / 0.65); border-radius: 0; box-shadow: none; background: transparent; }
-
-.about-stats .about-stat:first-child { padding-left: 0; }
-
-.about-stats .about-stat:last-child { padding-right: 0; border-right: 0; }
-
-.about-stat [data-about-stat-copy] { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-
-.about-stat h2 { font-size: 1.25rem; font-weight: 500; line-height: 1.5; letter-spacing: -0.025em; }
-
-.about-stat [data-about-stat-description] { max-width: 38rem; margin-top: 0.625rem; margin-bottom: 0.75rem; color: hsl(var(--ink-soft)); font-size: 0.875rem; line-height: 1.8; }
-
-.about-stat [data-about-stat-source] { display: flex; align-items: center; gap: 0.875rem; min-height: 2.75rem; width: fit-content; max-width: 100%; margin-top: auto; color: hsl(var(--ink)); font-size: 0.8125rem; line-height: 1.8; text-decoration: none; overflow-wrap: anywhere; }
-
-.about-stat [data-about-stat-source]:hover { color: var(--about-accent); }
-
-.about-stat [data-about-stat-source] > [data-slot='icon'] { flex-shrink: 0; }
-
-.about-stat-value > span { display: inline-block; font-size: 1.125rem; line-height: 1.5; letter-spacing: -0.025em; }
-
-@container about-page (width < 53.125rem) {
-  .about-stats { grid-template-columns: minmax(0, 1fr); }
-  .about-stats .about-stat { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding: 1.75rem 0; border-right: 0; border-bottom: 1px solid hsl(var(--line) / 0.65); }
-  .about-stats .about-stat:last-child { border-bottom: 0; }
-  .about-stat [data-about-stat-copy] { padding-left: 1.5rem; border-left: 2px solid var(--about-accent); }
-  .about-stat-value { font-size: 3.25rem; }
+[data-about-stage-index] .mono-kicker {
+  font-size: calc(0.8125 * var(--u));
 }
 
-@container about-page (width < 31.25rem) {
-  .about-stats .about-stat { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; gap: 1rem; padding-block: 1.5rem; }
-  .about-stat-value { font-size: 2.75rem; }
-  .about-stat-value > span { display: block; margin-top: 0.375rem; font-size: 0.875rem; }
-  .about-stat [data-about-stat-copy] { padding-left: 1rem; }
-  .about-stat h2 { font-size: 1.125rem; }
+[data-about-stage-index] ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@container about-page (width < 20rem) {
-  .about-stats .about-stat { grid-template-columns: minmax(0, 1fr); }
-  .about-stat [data-about-stat-copy] { padding-left: 0; border-left: 0; }
-  .about-stat-value > span { display: inline-block; margin-top: 0; }
+[data-about-stage-index] a {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.75 * var(--u));
+  /* The 44px target every other studio control keeps. */
+  min-height: max(2.75rem, calc(1.75 * var(--u)));
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-decoration: none;
 }
 
-@container about-page (width < 14rem) {
-  .about-stat-value { font-size: min(3.25rem, 22cqi); }
+/* Enlarged text in a narrow stage: a long label breaks inside the column instead of past it. */
+[data-about-stage-index] a {
+  max-width: 100%;
 }
 
-.about-guide > p { color: hsl(var(--ink-soft)); font-size: 0.6875rem; line-height: 1.8; letter-spacing: 0.08em; text-transform: uppercase; }
-
-.about-guide ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; list-style: none; }
-
-.about-guide li { min-width: 0; }
-
-.about-guide a { display: flex; flex-direction: column; gap: 0.5rem; min-height: 3.5rem; padding-block: 0.1875rem; color: hsl(var(--ink)); text-decoration: none; }
-
-.about-guide a > [aria-hidden] { color: var(--about-accent); font-size: 0.6875rem; line-height: 1.8; }
-
-.about-guide a > span:last-child { min-width: 0; font-size: 0.8125rem; font-weight: 500; line-height: 1.65; overflow-wrap: anywhere; }
-
-.about-guide a:hover > span:last-child { color: var(--about-accent); text-decoration: underline; text-underline-offset: 0.25rem; }
-
-.about-page .about-guide a:focus-visible { outline-color: var(--about-accent); }
-
-@container about-page (width <= 30rem) {
-  .about-guide ol { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0.75rem; }
-  .about-guide a { flex-direction: row; align-items: center; gap: 1rem; min-height: 3rem; }
+[data-about-stage-index] a > [data-roll] {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.about-section-heading h2, .about-next h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.065em; text-wrap: balance; hyphens: none; }
-
-.about-section-heading > p { justify-self: end; max-width: 23rem; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.85; }
-
-.about-story-copy p:first-child { color: hsl(var(--ink)); font-size: 1.25rem; line-height: 1.7; letter-spacing: -0.03em; }
-
-.about-story-copy p + p { margin-top: 1.25rem; }
-
-.about-working-modes h3 { padding-left: 1.25rem; border-left: 2px solid var(--about-accent); font-size: 1.75rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.05em; text-wrap: balance; }
-
-.about-working-modes ul { margin-top: 1.75rem; }
-
-.about-working-modes li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem; border-top: 1px solid hsl(var(--line) / 0.65); }
-
-.about-working-modes li:last-child { border-bottom: 1px solid hsl(var(--line) / 0.65); }
-
-.about-working-modes li > span { color: var(--about-accent); font-size: 2rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.06em; }
-
-.about-working-modes li > div { min-width: 0; padding-left: 1.25rem; border-left: 1px solid hsl(var(--line) / 0.65); }
-
-.about-working-modes h4 { font-size: 1.375rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.035em; }
-
-.about-working-modes p { margin-top: 0.5rem; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.85; }
-
-@container about-working-modes (width < 18.75rem) {
-  .about-working-modes li { grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; }
-  .about-working-modes li > span { font-size: 1.625rem; }
-  .about-working-modes li > div { padding-left: 0.75rem; }
-  .about-working-modes h4 { font-size: 1.25rem; }
+[data-about-stage-index] a > span:first-child {
+  color: hsl(var(--brand));
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
 }
 
-@container about-working-modes (width < 14.6875rem) {
-  .about-working-modes li { grid-template-columns: minmax(0, 1fr); }
-  .about-working-modes li > div { padding-left: 0; border-left: 0; }
+[data-about-stage-index] a:hover {
+  color: hsl(var(--brand));
 }
 
-.about-lanes article { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 2rem; padding-block: 1.75rem; border-top: 1px solid hsl(var(--line) / 0.65); }
-
-.about-lanes .about-eyebrow { grid-row: span 3; align-self: start; color: var(--about-accent); font-size: 2rem; font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
-
-.about-lanes h3 { grid-row: span 3; font-size: 1.5rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.045em; text-wrap: balance; }
-
-.about-lanes h3 + p { padding-left: 1.5rem; border-left: 1px solid hsl(var(--line) / 0.65); color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.85; }
-
-.about-lanes .about-lane-fit { grid-column: 3; padding-top: 0.875rem; padding-left: 1.5rem; border-left: 1px solid hsl(var(--line) / 0.65); color: hsl(var(--ink-soft)); font-size: 0.8125rem; line-height: 1.85; }
-
-.about-lanes [data-about-lane-source] { grid-column: 3; min-width: 0; padding-top: 0.875rem; padding-left: 1.5rem; border-left: 1px solid hsl(var(--line) / 0.65); }
-
-.about-lanes [data-about-lane-source] > span { display: block; color: hsl(var(--ink-soft)); font-size: 0.6875rem; line-height: 1.8; }
-
-.about-lanes [data-about-lane-source] a { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; width: fit-content; max-width: 100%; min-height: 2.75rem; color: var(--about-accent); font-size: 0.75rem; line-height: 1.8; text-decoration: none; overflow-wrap: anywhere; }
-
-.about-lanes [data-about-lane-source] a:hover { text-decoration: underline; text-underline-offset: 0.25rem; }
-
-.about-lanes [data-about-lane-source] [data-slot="icon"] { flex-shrink: 0; }
-
-@container about-page (width < 50rem) {
-  .about-lanes article { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 1.25rem; }
-  .about-lanes .about-eyebrow { grid-row: span 4; }
-  .about-lanes h3 { grid-row: auto; margin-bottom: 0.875rem; }
-  .about-lanes h3 + p, .about-lanes .about-lane-fit, .about-lanes [data-about-lane-source] { grid-column: 2; padding-left: 0; border-left: 0; }
+[data-about-stage-index] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
 }
 
-@container about-page (width < 33.75rem) {
-  .about-lanes article { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .about-lanes .about-eyebrow, .about-lanes h3 { grid-row: auto; margin: 0; }
-  .about-lanes h3 + p, .about-lanes .about-lane-fit, .about-lanes [data-about-lane-source] { grid-column: 1; padding: 0; }
+[data-about-stage-intro] {
+  grid-column: 3 / 5;
+  grid-row: 1;
+  max-width: calc(36 * var(--u));
 }
 
-.about-page .about-principle { display: flex; flex-direction: column; padding: 1.5rem 0 0; border: 0; border-top: 1px solid hsl(var(--line) / 0.65); border-radius: 0; background: transparent; box-shadow: none; }
+[data-about-stage-statement] {
+  color: hsl(var(--ink));
+  font-size: clamp(1.25rem, 1.75vw, calc(1.75 * var(--u)));
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
 
-.about-page .about-principle h3 { font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.035em; font-weight: 500; }
+[data-about-stage-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(0.75 * var(--u)) calc(1.5 * var(--u));
+  margin-top: calc(1.75 * var(--u));
+}
 
-.about-page [data-principle-body] { font-size: 0.9375rem; line-height: 1.85; }
+[data-about-stage-actions] .mono-pill {
+  min-height: calc(3 * var(--u));
+  padding-inline: min(calc(1.5 * var(--u)), 5vw);
+  font-size: calc(0.875 * var(--u));
+}
 
-.about-page .about-principle [data-principle-index] { color: var(--about-accent); letter-spacing: 0.13em; }
+[data-about-stage-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.5 * var(--u));
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+}
 
-.about-page [data-principle-source] { margin-top: auto; padding-top: 1.5rem; }
+[data-about-stage-link] svg,
+[data-about-stage-socials] svg {
+  width: var(--u);
+  height: var(--u);
+}
 
-.about-page [data-principle-source] > p { padding-top: 1rem; border-top: 1px solid hsl(var(--line) / 0.65); color: hsl(var(--ink-soft)); font-size: 0.6875rem; line-height: 1.8; }
+[data-about-stage-availability] {
+  display: flex;
+  align-items: baseline;
+  gap: calc(0.625 * var(--u));
+  margin-top: calc(1.75 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
+}
 
-.about-page [data-principle-source] a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 4rem; padding-block: 0.5625rem; color: var(--about-accent); font-size: 0.75rem; line-height: 1.65; text-decoration: none; }
+/* A live dot: the availability line is current, so it breathes slowly. */
+[data-about-stage-availability] > span {
+  width: calc(0.5 * var(--u));
+  height: calc(0.5 * var(--u));
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: hsl(var(--brand-solid));
+  box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
+  translate: 0 -0.1em;
+}
 
-.about-page [data-principle-source] svg { flex-shrink: 0; }
-
-.about-page [data-principle-source] a:hover { text-decoration: underline; text-underline-offset: 0.25rem; }
-
-.about-page [data-principle-source] a:focus-visible { outline: 2px solid var(--about-accent); outline-offset: 4px; }
-
-.about-life-photos figure { min-width: 0; }
-
-.about-life-photos [data-about-life-frame] { overflow: hidden; aspect-ratio: 3 / 2; border-radius: 1.5rem; background: hsl(var(--surface-muted)); }
-
-.about-life-photos [data-about-life-photo='clouds'] [data-about-life-frame] { aspect-ratio: 4 / 5; border-radius: 4rem 1.5rem 1.5rem 1.5rem; }
-
-.about-life-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-.about-life-photos [data-about-life-photo='clouds'] img { object-position: right center; }
-
-/* Each photo drifts a few percent inside its frame while it crosses the viewport,
-   matching the homepage photos. The frame, caption, and layout do not move. */
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .about-life-photos [data-about-life-frame] { view-timeline: --about-life-photo block; }
-
-    .about-life-photos img { transform-origin: center; animation: about-life-drift linear both; }
-
-    /* Kept apart from the shorthand: the minifier folds a timeline declared
-       beside it into `animation`, which browsers then reject. */
-    .about-life-photos [data-about-life-frame] img { animation-timeline: --about-life-photo; animation-range: cover; }
-
-    .about-life-photos [data-about-life-photo='clouds'] img { transform-origin: right center; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-about-stage-availability] > span {
+    animation: about-live 2.4s ease-out infinite;
   }
 }
 
-@keyframes about-life-drift {
-  from { transform: scale(1.08) translateY(-3%); }
-  to { transform: scale(1.08) translateY(3%); }
+@keyframes about-live {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.5em hsl(var(--brand-solid) / 0);
+  }
 }
 
-.about-life-photos figcaption { margin-top: 0.875rem; color: hsl(var(--ink-soft)); font-size: 0.8125rem; line-height: 1.7; }
-
-.about-life-footer > span { color: hsl(var(--ink-soft)); font-size: 0.8125rem; }
-
-#about-recommendations [data-testimonial][data-slot='card'] { display: flex; flex-direction: column; overflow: visible; padding-top: 1.75rem; border: 0; border-top: 1px solid hsl(var(--line) / 0.65); border-radius: 0; background: transparent; box-shadow: none; }
-
-#about-recommendations [data-testimonial-body] { display: block; padding: 0 0 1.75rem; }
-
-#about-recommendations [data-testimonial-quote] { margin-bottom: 1rem; }
-
-#about-recommendations [data-testimonial-quote] svg { width: 1.75rem; height: 1.75rem; }
-
-#about-recommendations [data-testimonial] blockquote p { font-size: 1.25rem; line-height: 1.7; }
-
-#about-recommendations [data-testimonial-identity] { grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; gap: 0.375rem 0.875rem; margin: auto 0 0; padding: 0; border: 0; }
-
-#about-recommendations [data-testimonial-avatar] { grid-row: span 2; width: 2.75rem; height: 2.75rem; }
-
-#about-recommendations [data-testimonial-author] { font-size: 0.9375rem; line-height: 1.6; }
-
-#about-recommendations [data-testimonial-role] { font-size: 0.8125rem; line-height: 1.65; }
-
-#about-recommendations [data-testimonial-relationship] { grid-column: 2; justify-self: start; max-width: none; font-size: 0.75rem; line-height: 1.65; text-align: left; }
-
-@container about-page (width < 56rem) {
-  .about-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-about-stage-socials] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(1.25 * var(--u));
+  margin: calc(0.5 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-@container about-page (width < 48rem) {
-  .about-testimonials { grid-template-columns: minmax(0, 1fr); }
+[data-about-stage-socials] a {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.375 * var(--u));
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
 }
 
-@container about-page (width < 38rem) {
-  .about-life-photos { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .about-life-photos [data-about-life-photo='clouds'] [data-about-life-frame] { aspect-ratio: 3 / 2; }
-  #about-recommendations [data-testimonial] blockquote p { font-size: 1.125rem; line-height: 1.8; }
+[data-about-stage-dots] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: subgrid;
+  margin-top: clamp(2.5rem, 7vh, 5rem);
 }
 
-@container about-page (width < 18rem) {
-  #about-recommendations [data-testimonial-identity] { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
-  #about-recommendations [data-testimonial-avatar] { grid-row: auto; }
-  #about-recommendations [data-testimonial-relationship] { grid-column: 1; }
+/* Column marks: the `_` of the `>_` mark, the last one the brand caret (see home.css). */
+[data-about-stage-dots] span {
+  width: var(--u);
+  height: calc(0.1875 * var(--u));
+  border-radius: 1px;
+  background: hsl(var(--ink));
+  transform-origin: 0 50%;
 }
 
-.about-next [data-about-explore-copy] { min-width: 0; padding-left: 1.5rem; border-left: 2px solid var(--about-accent); }
-
-.about-next .about-eyebrow { color: var(--about-accent); }
-
-.about-next [data-about-explore-copy] > p:last-child { max-width: 29rem; margin-top: 1rem; color: hsl(var(--ink-soft)); font-size: 0.875rem; line-height: 1.85; }
-
-.about-next nav { min-width: 0; }
-
-.about-explore-link[data-slot="button-link"] { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; min-height: 2.75rem; padding-block: 1.75rem; border-top: 1px solid hsl(var(--line) / 0.65); border-radius: 0; color: hsl(var(--ink)); text-align: left; text-decoration: none; }
-
-.about-explore-link:last-child { border-bottom: 1px solid hsl(var(--line) / 0.65); }
-
-.about-explore-link [data-about-explore-index] { color: var(--about-accent); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.05em; }
-
-.about-explore-link [data-about-explore-label] { min-width: 0; }
-
-.about-explore-link small { display: block; color: hsl(var(--ink-soft)); font-size: 0.6875rem; font-weight: 400; line-height: 1.8; }
-
-.about-explore-link strong { display: block; margin-top: 0.375rem; font-size: 1.625rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.05em; }
-
-.about-explore-link svg { color: var(--about-accent); }
-
-.about-explore-link:hover strong, .about-explore-link:focus-visible strong { color: var(--about-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-
-.about-next .about-explore-link:focus-visible { outline-color: var(--about-accent); }
-
-@container about-page (width < 53.125rem) {
-  .about-next { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+[data-about-stage-dots] span:last-child {
+  background: hsl(var(--brand));
 }
 
-@container about-page (width < 33.75rem) {
-  .about-next { gap: 1.5rem; }
-  .about-next [data-about-explore-copy] { padding-left: 1rem; }
-  .about-explore-link[data-slot="button-link"] { grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: 0.625rem; padding-block: 1.375rem; }
-  .about-explore-link strong { font-size: 1.375rem; }
+[data-about-stage-meta] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  grid-template-columns: subgrid;
+  align-items: center;
+  align-self: end;
+  padding-block: calc(2 * var(--u)) calc(1.25 * var(--u));
 }
 
-@container about-page (width < 17.5rem) {
-  .about-explore-link[data-slot="button-link"] { grid-template-columns: minmax(0, 1fr) auto; }
-  .about-explore-link [data-about-explore-index] { grid-column: 1 / -1; }
-  .about-explore-link strong { font-size: min(1.375rem, 10cqi); }
+[data-about-stage-portrait] {
+  grid-column: 1;
+  grid-row: 1;
+  width: calc(3.25 * var(--u));
+  height: calc(3.25 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-:root[data-theme="santi020k-dark"] .about-page { --about-accent: hsl(var(--accent)); }
-
-.about-page .text-brand { color: var(--about-accent); }
-
-@media (max-width: 63.999rem) {
-  .about-hero { gap: 2.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
-  .about-section-heading, .about-story { gap: 2.5rem; }
-  .about-principles { gap: 1.5rem; }
+[data-about-stage-name] {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  padding-left: calc(4.125 * var(--u));
 }
 
-@container about-page (max-width: 48rem) {
-  .about-hero { grid-template-columns: 1fr; gap: 2rem; }
-  .about-portrait { width: min(100%, 25rem); margin-inline: auto; }
+[data-about-stage-meta] p {
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.45;
 }
 
-@media (max-width: 47.999rem) {
-  .about-hero { grid-template-columns: 1fr; gap: 2rem; }
-  .about-hero h1 { font-size: clamp(2.625rem, 11vw, 4rem); }
-  .about-hero-intro { font-size: 1rem; }
-  .about-portrait { width: min(100%, 25rem); margin-inline: auto; }
-  .about-section { padding-top: 4.5rem; }
-  .about-section-heading, .about-story { grid-template-columns: 1fr; gap: 1.5rem; }
-  .about-section-heading { margin-bottom: 2rem; }
-  .about-section-heading > p { justify-self: start; max-width: 100%; }
-  .about-principles, .about-testimonials { grid-template-columns: 1fr; }
-  .about-next { margin-top: 4rem; }
+[data-about-stage-meta] div p + p,
+[data-about-stage-meta] p span,
+[data-about-stage-place] {
+  color: hsl(var(--ink-muted));
+  font-weight: 400;
 }
 
-@container about-page (width < 40rem) {
-  .about-section-heading, .about-story { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .about-section-heading { margin-bottom: 2rem; }
-  .about-section-heading > p { justify-self: start; max-width: 100%; }
-  .about-principles, .about-testimonials { grid-template-columns: minmax(0, 1fr); }
+[data-about-stage-place] {
+  grid-column: 3;
 }
 
-@container about-page (width < 14rem) {
-  .about-hero.signature-frame { padding-inline: 0.5rem; }
-  /* 19cqi left "Ingeniero." under 4px of room, so some renderers moved its period to a new line. */
-  .about-hero h1 { font-size: min(2.625rem, 18cqi); overflow-wrap: break-word; hyphens: none; }
-  .about-section-heading h2, .about-next h2 { font-size: min(2rem, 15cqi); }
-  .about-page :is(h2, h3) { overflow-wrap: break-word; }
-  .about-eyebrow, .about-link, .about-portrait figcaption { overflow-wrap: anywhere; }
-  .about-eyebrow { letter-spacing: 0.08em; }
+/* Mirrors the home stage: when Santiago started writing code, and when it became his job. */
+[data-about-stage-since] {
+  grid-column: 4;
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* The title: two lines across the whole grid, each rising letter by letter. A line sets about
+   0.55em per character, so the size follows the longest line (--title-line, from the
+   component) and keeps it on one line on wide screens; narrower stages wrap between words and
+   follow the longest word (--title-word) instead. */
+[data-about-stage-title] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: min(calc(9.25 * var(--u)), 9.25cqi, calc(168cqi / var(--title-line, 19)));
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  text-wrap: nowrap;
+}
+
+[data-about-stage-line] {
+  display: block;
+}
+
+/* Each word is its own mask, so letters rise inside it even when a line wraps. */
+[data-about-stage-word] {
+  display: inline-block;
+  overflow: clip;
+  margin-block: -0.06em -0.16em;
+  padding-block: 0.06em 0.16em;
+  white-space: nowrap;
+}
+
+[data-about-stage-word] > span {
+  display: inline-block;
+}
+
+[data-about-stage-line] + [data-about-stage-line] {
+  color: hsl(var(--ink-soft));
+}
+
+[data-about-stage-period] {
+  color: hsl(var(--brand-solid));
+}
+
+@container about-stage (width < 56rem) {
+  [data-about-stage-grid] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-about-stage-index] {
+    grid-column: 1;
+  }
+  [data-about-stage-intro] {
+    grid-column: 2;
+  }
+  [data-about-stage-dots] span:is(:nth-child(2), :nth-child(3)) {
+    display: none;
+  }
+  [data-about-stage-place] {
+    display: none;
+  }
+  [data-about-stage-since] {
+    grid-column: 2;
+  }
+  [data-about-stage-title] {
+    font-size: min(12.5cqi, calc(168cqi / var(--title-word, 10)));
+    text-wrap: wrap;
+  }
+}
+
+@container about-stage (width < 36rem) {
+  [data-about-stage-grid] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+  [data-about-stage-intro] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  [data-about-stage-index] {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 2.5rem;
+  }
+  [data-about-stage-dots] {
+    grid-row: 3;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  [data-about-stage-dots] span:is(:nth-child(2), :nth-child(3)) {
+    display: block;
+  }
+  [data-about-stage-meta] {
+    grid-row: 4;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-about-stage-name] {
+    grid-column: 1;
+  }
+  [data-about-stage-since] {
+    grid-column: 1;
+    justify-self: start;
+    margin-top: 0.75rem;
+    text-align: left;
+  }
+  [data-about-stage-title] {
+    grid-row: 5;
+    font-size: min(16.5cqi, calc(168cqi / var(--title-word, 10)));
+  }
+}
+
+/* ─── Chapters: the night band of roles and organizations ─────────────────── */
+/* It rises over the stage on its own arc. Without the pinned choreography the heading sits
+   above a native horizontal scroller with snap points. On desktop the motion engine pins the
+   band and moves the whole rail sideways as the page scrolls (data-pinned): the heading is
+   the first panel, then each chapter as a large landscape panel sized to the viewport height.
+   Each chapter carries its brand surface and accent; while pinned, the band leans toward the
+   surface of the chapter in view (--chapter-tint, set by the engine). */
+[data-about-chapters] {
+  --mono-arc-progress: 0.38;
+  --mono-arc: calc(
+    clamp(1.5rem, 3vw, 3rem) +
+    (clamp(4rem, 16vw, calc(15 * var(--mono-rem))) - clamp(1.5rem, 3vw, 3rem)) *
+    var(--mono-arc-progress)
+  );
+  --u: var(--mono-rem);
+  --rail-inset: max(var(--mono-gutter), calc((100vw - var(--mono-measure)) / 2 + var(--mono-gutter)));
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--mono-arc-max));
+  padding-block: calc(var(--mono-arc-max) * 0.75) calc(var(--mono-arc-max) + 4rem);
+  border-radius: 50% 50% 0 0 / var(--mono-arc) var(--mono-arc) 0 0;
+  background: var(--color-mono-night);
+  color: #fff;
+  transition: background-color 1.2s var(--ease-mono);
+}
+
+[data-about-chapters][data-pinned] {
+  background-color: color-mix(in oklab, var(--chapter-tint, var(--color-mono-night)) 62%, var(--color-mono-night));
+}
+
+[data-about-chapters-pin] {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 4vh, 3rem);
+}
+
+/* Pinned, the band is exactly one viewport: the rail takes what the bar and the timeline
+   leave, and the panels size themselves from that height. */
+[data-about-chapters][data-pinned] [data-about-chapters-pin] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+  height: 100svh;
+  padding-block: calc(0.75rem + 4rem * var(--mono-bar-zoom) + 1rem) clamp(1rem, 2.5vh, 1.75rem);
+  overflow: clip;
+}
+
+[data-about-chapters][data-pinned] [data-about-chapters-rail] {
+  display: flex;
+  align-items: center;
+  gap: clamp(3rem, 6vw, calc(7 * var(--u)));
+  width: max-content;
+  min-height: 0;
+  padding-left: var(--rail-inset);
+  will-change: transform;
+}
+
+[data-about-chapters-heading] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, calc(22 * var(--u)));
+  align-items: end;
+  gap: 1rem var(--mono-gutter);
+  margin-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+
+[data-about-chapters-heading] .mono-kicker {
+  grid-column: 1 / -1;
+  color: hsl(0 0% 100% / 0.78);
+}
+
+[data-about-chapters] .mono-label::before,
+[data-about-chapters] .mono-label::after {
+  color: var(--color-mono-violet);
+}
+
+[data-about-chapters-heading] .mono-title {
+  grid-column: 1;
+  color: #fff;
+  font-size: clamp(2.5rem, 4.6vw, calc(4.6 * var(--u)));
+}
+
+[data-about-chapters-description] {
+  grid-column: 2;
+  margin: 0;
+  color: hsl(0 0% 100% / 0.72);
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+/* Pinned, the heading is the opening panel of the rail. */
+[data-about-chapters][data-pinned] [data-about-chapters-heading] {
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+  width: clamp(20rem, 30vw, calc(34 * var(--u)));
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-about-chapters][data-pinned] [data-about-chapters-heading] .mono-title {
+  font-size: clamp(2.75rem, 4.4vw, calc(4.75 * var(--u)));
+}
+[data-about-chapters][data-pinned] [data-about-chapters-description] {
+  grid-column: 1;
+  max-width: 24em;
+}
+
+/* The counter and the timeline only mean something while the band is pinned. */
+[data-about-chapters-progress] {
+  display: none;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  width: 100%;
+  color: hsl(0 0% 100% / 0.72);
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pinned, the timeline stops short of the floating back-to-top button. */
+[data-about-chapters][data-pinned] [data-about-chapters-progress] {
+  display: flex;
+  padding-right: max(var(--mono-gutter), calc(9rem - max(0px, (100vw - var(--mono-measure)) / 2)));
+}
+
+[data-about-chapters-count] {
+  flex: 0 0 auto;
+}
+
+[data-about-chapters-current] {
+  color: #fff;
+}
+
+[data-about-chapters-timeline] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+[data-about-chapters-bar] {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: hsl(0 0% 100% / 0.18);
+}
+
+[data-about-chapters-bar] > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-mono-violet);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+[data-about-chapters-viewport] {
+  --track-inset: max(var(--mono-gutter), calc((100% - var(--mono-measure)) / 2 + var(--mono-gutter)));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 0.75rem;
+  scroll-padding-inline: var(--track-inset);
+  scroll-snap-type: x mandatory;
+  scrollbar-color: hsl(0 0% 100% / 0.3) transparent;
+  scrollbar-width: thin;
+}
+
+[data-about-chapters][data-pinned] [data-about-chapters-viewport] {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+[data-about-chapters-track] {
+  display: flex;
+  align-items: start;
+  gap: var(--mono-gutter);
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--track-inset);
+  list-style: none;
+}
+
+[data-about-chapters][data-pinned] [data-about-chapters-track] {
+  align-items: center;
+  gap: clamp(2rem, 3.5vw, calc(4 * var(--u)));
+  padding: 0 var(--rail-inset) 0 0;
+}
+
+/* Narrow screens: tall cards on the portrait covers. Desktop: landscape panels on the wide
+   covers. Pinned: as wide as the viewport height allows, so the panel, its copy, the bar and
+   the timeline fit one screen. */
+[data-about-chapter] {
+  container: about-chapter / inline-size;
+  flex: 0 0 auto;
+  width: min(84vw, 26rem);
+  scroll-snap-align: start;
+}
+
+[data-about-chapter] > a {
+  display: grid;
+  gap: clamp(1rem, 2.4vh, 1.5rem);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* The project's cover (logo on its brand art) in a fixed crop that keeps the whole logo.
+   The year sits on it in white with difference blending, so it reads on the light covers
+   and the dark ones alike. */
+[data-about-chapter-frame] {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-mono);
+  background: var(--chapter-surface, hsl(262 31% 14%));
+  isolation: isolate;
+}
+
+[data-about-chapter-frame] picture {
+  display: contents;
+}
+
+[data-about-chapter-art] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 900ms var(--ease-mono);
+}
+
+[data-about-chapter-year] {
+  position: absolute;
+  top: clamp(0.875rem, 3.5cqi, calc(1.75 * var(--u)));
+  left: clamp(1rem, 4cqi, calc(2 * var(--u)));
+  color: #fff;
+  font-size: clamp(2.25rem, 10cqi, calc(6.5 * var(--u)));
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  mix-blend-mode: difference;
+}
+
+/* On the night band and the night board the brand period takes the light violet. */
+:is([data-about-chapters], [data-about-talks-board]) [data-year-mark-period] {
+  color: var(--color-mono-violet);
+}
+
+[data-about-chapter-index] {
+  position: absolute;
+  top: clamp(1rem, 4cqi, calc(2 * var(--u)));
+  right: clamp(1rem, 4cqi, calc(2 * var(--u)));
+  color: #fff;
+  font-size: calc(0.75 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  mix-blend-mode: difference;
+}
+
+[data-about-chapter-copy] {
+  display: grid;
+  gap: 0.875rem;
+}
+
+[data-about-chapter-head],
+[data-about-chapter-body] {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+[data-about-chapter-span] {
+  color: var(--color-mono-violet);
+  font-size: calc(0.75 * var(--u));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+[data-about-chapter] h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.75rem, 6.2cqi, calc(3.5 * var(--u)));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+[data-about-chapter-role] {
+  color: hsl(0 0% 100% / 0.86);
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+}
+
+[data-about-chapter-context] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin: 0;
+  color: hsl(0 0% 100% / 0.7);
+  font-size: calc(0.875 * var(--u));
+  line-height: 1.5;
+}
+
+/* The chapter's headline result, marked with its brand accent. */
+[data-about-chapter-impact] {
+  position: relative;
+  margin: 0;
+  padding-left: 0.875rem;
+  color: #fff;
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-about-chapter-impact]::before {
+  position: absolute;
+  top: 0.15em;
+  bottom: 0.15em;
+  left: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--chapter-accent, var(--color-mono-violet)) 78%, #fff);
+  content: "";
+}
+
+[data-about-chapter-action] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 600;
+}
+
+[data-about-chapter-action] svg {
+  width: var(--u);
+  height: var(--u);
+  transition: rotate 420ms var(--ease-mono);
+}
+
+@container about-chapter (width >= 34rem) {
+  [data-about-chapter-copy] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0 clamp(1.5rem, 5cqi, 3.5rem);
+  }
+}
+
+[data-about-chapter] > a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: var(--radius-mono);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-about-chapter] > a:hover [data-about-chapter-art] {
+    scale: 1.04;
+  }
+  [data-about-chapter] > a:hover [data-about-chapter-action] svg {
+    rotate: 45deg;
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-about-chapter] {
+    width: min(58vw, calc(46 * var(--u)));
+  }
+  [data-about-chapter-frame] {
+    aspect-ratio: 16 / 10;
+  }
+  [data-about-chapter-art] {
+    scale: 1.1;
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-about-chapter] > a:hover [data-about-chapter-art] {
+    scale: 1.16;
+  }
+}
+
+[data-about-chapters][data-pinned] [data-about-chapter] {
+  width: clamp(26rem, calc((100svh - 22 * var(--u)) * 1.6), 58vw);
+}
+
+@media (max-width: 51.999rem) {
+  [data-about-chapters-heading] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-about-chapters-description] {
+    grid-column: 1;
+  }
+}
+
+/* ─── The sheet ────────────────────────────────────────────────────────────── */
+[data-about-sheet] {
+  --u: var(--mono-rem);
+  margin-top: calc(-1 * var(--mono-arc-max));
+  padding-block: calc(var(--mono-arc-max) * 0.85) var(--mono-arc-max);
+  container: about-content / inline-size;
+}
+
+[data-about-sheet] > * + * {
+  margin-top: clamp(6rem, 12vw, calc(11 * var(--u)));
+}
+
+[data-about-section-heading] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, calc(24 * var(--u)));
+  align-items: end;
+  gap: 1.25rem var(--mono-gutter);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+[data-about-section-heading] > .mono-kicker {
+  grid-column: 1 / -1;
+}
+
+[data-about-section-heading] > .mono-title {
+  grid-column: 1;
+}
+
+[data-about-sheet] [data-mono-section-aside] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding-bottom: 0.5rem;
+}
+
+[data-about-sheet] [data-mono-section-aside] p,
+[data-about-principles-heading] > p,
+[data-about-approach-description] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-about-sheet] .mono-text-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@container about-content (width < 52rem) {
+  [data-about-section-heading] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Story: the title and its introduction. */
+[data-about-story-intro] {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Approach: where I help, as a numbered list. */
+[data-about-approach-copy] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+[data-about-approach-heading] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(2.25rem, 4.2vw, calc(4.25 * var(--u)));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+[data-about-approach-list] {
+  width: 100%;
+  margin: 1.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+[data-about-approach-list] li {
+  display: grid;
+  grid-template-columns: calc(3 * var(--u)) minmax(0, 1fr);
+  gap: 0.375rem 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-about-approach-list] li:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-about-approach-list] li > span {
+  grid-row: span 2;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.2;
+}
+
+[data-about-approach-list] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.375rem, 2vw, calc(2 * var(--u)));
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+[data-about-approach-list] p {
+  max-width: calc(34 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+/* Numbers: three large counters with their sources. */
+[data-about-stats] > .mono-kicker {
+  margin-bottom: 1.5rem;
+}
+
+[data-about-stat-label] {
+  color: hsl(var(--ink-soft));
+}
+
+[data-about-stat-value] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(4rem, 8.5vw, calc(8.5 * var(--u)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+[data-about-stat-value] > span:last-child:not(:first-child) {
+  color: hsl(var(--brand));
+  font-size: max(1rem, 0.2em);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+[data-about-stat-description] {
+  max-width: calc(24 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-about-stat-source] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+}
+
+[data-about-stat-source] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Collaboration: three numbered lanes, each with its evidence. */
+[data-about-lanes-list],
+[data-about-principles-list],
+[data-about-explore-list] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-about-lane] {
+  display: grid;
+  grid-template-columns: calc(5 * var(--u)) minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-about-lane]:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-about-lane-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.2;
+}
+
+[data-about-lane] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 2.6vw, calc(2.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+[data-about-lane-copy] {
+  display: grid;
+  gap: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-about-lane-fit] {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-about-lane-source] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  font-size: calc(0.8125 * var(--u));
+}
+
+[data-about-lane-source] > span {
+  color: hsl(var(--ink-muted));
+}
+
+[data-about-lane-source] a,
+[data-about-principle] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-about-lane-source] svg,
+[data-about-principle] a svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+@container about-content (width < 52rem) {
+  [data-about-lane] {
+    grid-template-columns: calc(3.5 * var(--u)) minmax(0, 1fr);
+  }
+  [data-about-lane-copy] {
+    grid-column: 2;
+  }
+}
+
+/* Narrow sheets and enlarged text: the index sits above the lane, so the copy keeps the width. */
+@container about-content (width < 24rem) {
+  [data-about-lane] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-about-lane-copy] {
+    grid-column: auto;
+  }
+}
+
+/* Principles: a sticky heading beside six numbered beliefs. */
+[data-about-principles] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 3rem var(--mono-gutter);
+}
+
+[data-about-principles-heading] {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+[data-about-principles-heading] > p {
+  max-width: calc(26 * var(--u));
+}
+
+/* The section titles stay inside their column where the browser cannot hyphenate a long word
+   (Chromium on Linux), so break-word wraps it instead of pushing the title off screen. */
+[data-about-principles-heading] > h2,
+[data-about-story-intro] > h2 {
+  min-width: 0;
+  max-width: 100%;
+}
+
+[data-about-principle] {
+  display: grid;
+  grid-template-columns: calc(3 * var(--u)) minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-about-principle]:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-about-principle-index] {
+  grid-row: span 3;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.1;
+}
+
+[data-about-principle] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.25rem, 1.8vw, calc(1.75 * var(--u)));
+  /* Display headings wrap between words; hyphenation would split them at enlarged text. */
+  hyphens: manual;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+[data-about-principle] p {
+  max-width: calc(38 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-about-principle] a {
+  justify-self: start;
+  font-size: calc(0.8125 * var(--u));
+}
+
+@container about-content (width < 52rem) {
+  [data-about-principles] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-about-principles-heading] {
+    position: static;
+  }
+}
+
+/* Narrow sheets and enlarged text: the index sits above each belief, so its words stay whole. */
+@container about-content (width < 24rem) {
+  [data-about-principle] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-about-principle-index] {
+    grid-row: auto;
+  }
+}
+
+/* Life: three photographs at sizes their sources can fill sharply. The wide night photo and the
+   two 4:5 portraits share one row, and their heights nearly match at these proportions. */
+[data-about-life-photos] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--mono-gutter);
+  max-width: calc(76 * var(--u));
+}
+
+[data-about-life-photo] {
+  margin: 0;
+}
+
+[data-about-life-photo="city"] .mono-frame {
+  aspect-ratio: 16 / 10;
+}
+
+[data-about-life-photo="family"] .mono-frame,
+[data-about-life-photo="newborn"] .mono-frame {
+  aspect-ratio: 4 / 5;
+}
+
+[data-about-life-photo="family"] img {
+  object-position: center 35%;
+}
+
+[data-about-life-photo] figcaption {
+  margin-top: 0.75rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+}
+
+[data-about-life-photo] figcaption .mono-label {
+  color: hsl(var(--ink-muted));
+}
+
+[data-about-life] .mono-pill svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Narrower: the night photo spans its own row and the two portraits stay side by side, so the
+   full-length family photo keeps its 4:5 frame instead of a crop that cuts heads or feet. */
+@container about-content (width < 56rem) {
+  [data-about-life-photos] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-about-life-photo="city"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Explore: two destinations set as large rows. */
+[data-about-explore-heading] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+[data-about-explore-heading] h2 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(2.25rem, 4.2vw, calc(4.25 * var(--u)));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+[data-about-explore-heading] p {
+  max-width: calc(34 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-about-explore-link] {
+  display: grid;
+  grid-template-columns: calc(4 * var(--u)) minmax(0, 14rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-about-explore-list] li:last-child [data-about-explore-link] {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-about-explore-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-about-explore-kicker] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+}
+
+[data-about-explore-label] {
+  font-size: clamp(2rem, 5vw, calc(5 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  transition: color 280ms ease;
+}
+
+[data-about-explore-arrow] {
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 4vw, calc(4 * var(--u)));
+  height: clamp(3rem, 4vw, calc(4 * var(--u)));
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  transition:
+    background-color 280ms ease,
+    rotate 520ms var(--ease-mono);
+}
+
+/* Size the arrow's own box, not every SVG inside it: the glyph's nested SVGs fill that box,
+   so a percentage on them alone shrank the arrow to a speck. */
+[data-about-explore-arrow] [data-arrow-exchange] {
+  width: 40%;
+  height: 40%;
+}
+
+[data-about-explore-arrow] svg {
+  width: 100%;
+  height: 100%;
+}
+
+[data-about-explore-link]:is(:hover, :focus-visible) [data-about-explore-label] {
+  color: hsl(var(--brand));
+}
+
+[data-about-explore-link]:is(:hover, :focus-visible) [data-about-explore-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  rotate: 45deg;
+}
+
+[data-about-explore-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+@container about-content (width < 44rem) {
+  [data-about-explore-link] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-about-explore-index] {
+    display: none;
+  }
+  [data-about-explore-kicker] {
+    grid-column: 1;
+  }
+  [data-about-explore-label] {
+    grid-column: 1;
+  }
+  [data-about-explore-arrow] {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+/* Dark theme: the stage becomes the night surface; the sheet stays one step lighter. */
+:root[data-theme="santi020k-dark"] [data-about-stage] {
+  background: hsl(var(--canvas));
+}
+
+:root[data-theme="santi020k-dark"] [data-about-sheet] {
+  --mono-curtain: hsl(var(--surface));
+  background: hsl(var(--surface));
+}
+
+@media (forced-colors: active) {
+  [data-about-sheet] {
+    border-top: 1px solid CanvasText;
+  }
+  [data-about-stage-dots] span,
+  [data-about-stage-dots] span:last-child,
+  [data-about-stage-availability] > span {
+    background: CanvasText;
+  }
+  [data-about-chapter-frame] {
+    border: 1px solid CanvasText;
+  }
+  [data-about-chapter-impact]::before {
+    background: CanvasText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-page *, .about-page *::before, .about-page *::after { animation: none; transition: none; }
+  [data-about-chapters],
+  [data-about-chapter-art],
+  [data-about-chapter-action] svg,
+  [data-about-explore-label],
+  [data-about-explore-arrow] {
+    transition: none;
+  }
+}
+
+/* ─── Motion states (see src/components/motion/mono-motion.ts) ─────────────── */
+/* Before the engine sets its own starting values, keep the opening out of sight. The boot
+   script in Base removes these states if the engine never arrives. Opacity only: GSAP folds a
+   CSS `translate` into its own offsets. */
+html[data-motion="pending"]
+  :is(
+    [data-about-stage-word] > span,
+    [data-about-stage-index] .mono-kicker,
+    [data-about-stage-index] li,
+    [data-about-stage-actions] > *,
+    [data-about-stage-availability],
+    [data-about-stage-socials] li,
+    [data-about-stage-meta] > *,
+    [data-about-stage-dots] span
+  ) {
+  opacity: 0;
+}
+
+@media (min-width: 64rem) {
+  html[data-motion="pending"] [data-about-stage-statement] {
+    opacity: 0;
+  }
+}
+
+/* On phones and tablets the statement opens here rather than line by line in the engine, so
+   the largest text on the screen paints with the first frame (as on home: home.css). */
+@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
+  body:not([data-client-navigation]) [data-about-stage-statement] {
+    animation: mono-copy-rise 900ms var(--ease-mono) 100ms both;
+  }
+
+  html[data-intro=""] [data-about-stage-statement] {
+    animation-play-state: paused;
+  }
 }

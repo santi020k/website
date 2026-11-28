@@ -6,7 +6,9 @@ import { resumeProjectIds } from '../../src/data/resume.ts'
 
 const projectRoot = resolvePath(import.meta.dirname, '../..')
 // The résumé's projects come from one list, so the fingerprint can't miss a newly shown project.
-const resumeProjectFiles = Object.values(resumeProjectIds).flat().map(id => `${id}/index.mdx`)
+const resumeProjectFiles = Object.values(resumeProjectIds)
+  .flat()
+  .map(id => `${id}/index.mdx`)
 
 export const resumeSourcePaths = [
   'package.json',
@@ -26,6 +28,7 @@ export const resumeSourcePaths = [
   'src/components/atoms/ArrowSprite.astro',
   'src/components/atoms/BackToTop.astro',
   'src/components/atoms/ButtonLink.astro',
+  'src/components/atoms/RollText.astro',
   'src/components/atoms/ThemeToggle.astro',
   'src/components/molecules/LanguageSwitcher.astro',
   'src/components/molecules/LinkRecovery.astro',
@@ -76,14 +79,12 @@ export const resumeSourcePaths = [
   'src/site.config.ts',
   'src/styles/global.css',
   'src/styles/pages/resume.css',
-  'src/styles/partials/about.css',
   'src/styles/partials/animations.css',
   'src/styles/partials/base.css',
   'src/styles/partials/footer.css',
-  'src/styles/partials/home-content.css',
   'src/styles/partials/home-hero.css',
+  'src/styles/partials/mono.css',
   'src/styles/partials/nav.css',
-  'src/styles/partials/projects.css',
   'src/styles/partials/remaining-pages.css',
   'src/styles/partials/tokens.css',
   'src/styles/partials/ui.css',

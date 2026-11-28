@@ -1,6 +1,6 @@
 import { getFormattedDate } from './date'
 
-type ProjectType = 'community' | 'experimental' | 'personal' | 'professional' | undefined
+type ProjectType = 'community' | 'project' | 'work' | undefined
 
 export type ProjectStatus = 'Active' | 'Completed' | 'Draft'
 
@@ -13,7 +13,7 @@ const getMonthDifference = (startDate: Date, endDate: Date): number => {
   return Math.max(1, totalMonths + (endDate.getUTCDate() >= startDate.getUTCDate() ? 1 : 0))
 }
 
-const key = (type: ProjectType): 'community' | 'experimental' | 'personal' | 'professional' => type ?? 'professional'
+const key = (type: ProjectType): 'community' | 'project' | 'work' => type ?? 'work'
 
 const PROJECT_TYPE_META = {
   community: {
@@ -24,26 +24,20 @@ const PROJECT_TYPE_META = {
     stageActive: 'Active community',
     stageCompleted: 'Past community work'
   },
-  personal: {
+  project: {
     typeLabel: 'Personal project',
     notesLabel: 'Project notes',
-    notesDescription: 'A closer look at the design decisions, technical choices, and problems this project was built to solve.',
+    notesDescription:
+      'A closer look at the design decisions, technical choices, and problems this project was built to solve.',
     relatedHeading: 'More projects in a similar lane.',
     stageActive: 'Active project',
     stageCompleted: 'Completed project'
   },
-  experimental: {
-    typeLabel: 'Experimental work',
-    notesLabel: 'Experiment notes',
-    notesDescription: 'A closer look at the hypothesis, the approach taken, and what the experiment revealed.',
-    relatedHeading: 'More experiments in a similar lane.',
-    stageActive: 'Active experiment',
-    stageCompleted: 'Completed experiment'
-  },
-  professional: {
+  work: {
     typeLabel: 'Professional work',
     notesLabel: 'Work notes',
-    notesDescription: 'A closer look at the delivery decisions, technical tradeoffs, and product constraints behind this work.',
+    notesDescription:
+      'A closer look at the delivery decisions, technical tradeoffs, and product constraints behind this work.',
     relatedHeading: 'More work in a similar lane.',
     stageActive: 'Active work',
     stageCompleted: 'Completed work'
@@ -74,7 +68,9 @@ export const getProjectRelatedHeading = (type: ProjectType): string => PROJECT_T
 
 export const getProjectTimelineLabel = (startingDate: Date, endingDate?: Date): string => {
   const startLabel = getFormattedDate(startingDate, { day: undefined, month: 'short', year: 'numeric' })
-  const endLabel = endingDate ? getFormattedDate(endingDate, { day: undefined, month: 'short', year: 'numeric' }) : 'Present'
+  const endLabel = endingDate
+    ? getFormattedDate(endingDate, { day: undefined, month: 'short', year: 'numeric' })
+    : 'Present'
 
   return `${startLabel} - ${endLabel}`
 }

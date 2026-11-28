@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import RollText from '@/components/atoms/RollText.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+import MonoReel from '@/components/pages/home/MonoReel.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getPortfolioPath } from '@/utils/links'
+
+interface Props {
+  projects: CollectionEntry<'project'>[]
+  total: number
+}
+
+const { projects, total } = Astro.props
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+---
+
+{projects.length > 0 && (
+  <section class="mono-shell" data-mono-builds aria-labelledby="projects-heading" data-home-showcase="projects">
+    <div data-mono-section-heading data-mono-reveal>
+      <p class="mono-kicker"><span class="mono-label">{t('home.mono.builds.label')}</span></p>
+      <h2 id="projects-heading" class="mono-title">{t('home.mono.builds.title')}<sup
+class="mono-count"
+aria-hidden="true"
+                                                                                >({total})</sup></h2>
+      <div data-mono-section-aside>
+        <p>{t('home.mono.builds.description')}</p>
+        <a class="mono-pill" data-tone="outline" href={localizePath('/projects/', pageLocale)}><RollText>{t('page.allProjects')}</RollText></a>
+      </div>
+    </div>
+
+    <ul data-mono-grid>
+      {projects.map(project => {
+        const cover = project.data.coverImage?.horizontal ?? project.data.coverImage?.src
+
+        return (
+          <li data-showcase-row>
+            <a data-mono-grid-card data-mono-cursor={t('home.mono.builds.cursor')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
+              <div class="mono-frame" data-mono-grid-frame data-mono-mask>
+                {cover && <Image alt="" src={cover} widths={[480, 720, 960, 1280]} sizes="(min-width: 48rem) 48vw, 100vw" loading="lazy" />}
+              </div>
+              <div data-mono-grid-caption>
+                <h3>{project.data.title}</h3>
+                <YearMark year={project.data.startingDate.getUTCFullYear()} />
+              </div>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+
+    <MonoReel />
+  </section>
+)}

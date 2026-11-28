@@ -1,0 +1,27 @@
+---
+/**
+ * A short label whose characters roll up one after another when its card is hovered, after
+ * the reference's contact cards: each letter slides up and an identical one rises into its
+ * place, a few milliseconds behind the one before. The label is read once, as text; the
+ * letters are decorative and stay out of search. Words stay whole and wrap at their spaces.
+ * Which hover starts the roll is up to the page's stylesheet (`[data-roll-chars]` in
+ * styles/pages/contact.css); fine pointers without reduced motion get it, everyone else sees
+ * the plain label.
+ */
+interface Props {
+  text: string
+}
+
+const { text } = Astro.props
+// Graphemes, so accented letters and other composed characters roll as one; the index runs on
+// across words, so the roll travels through the whole label.
+const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+let index = 0
+const words = text
+  .split(' ')
+  .map(word => Array.from(segmenter.segment(word), ({ segment }) => ({ character: segment, index: index++ })))
+---
+
+<span data-roll-chars><span class="sr-only">{text}</span><span aria-hidden="true" data-pagefind-ignore data-roll-chars-glyphs>{words.map((word, position) => (
+<>{position > 0 && ' '}<span data-roll-chars-word>{word.map(({ character, index: order }) => <span style={`--char: ${order}`}>{character}</span>)}</span></>
+))}</span></span>

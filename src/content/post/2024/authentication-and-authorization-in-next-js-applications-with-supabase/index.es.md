@@ -3,8 +3,8 @@ title: "Autenticación y autorización en aplicaciones Next.js con Supabase"
 description: "Implementa autenticación mantenible en Next.js con Supabase SSR, rutas protegidas, sesiones y patrones de autorización claros para equipos de producción."
 seoTitle: "Autenticación con Supabase en Next.js: SSR y rutas protegidas"
 coverImage:
-  alt: "Tarjeta de identidad que atraviesa controles de verificación y autorización hacia servicios protegidos"
-sourceHash: "45a0bb215819"
+  alt: "Una credencial descansa más allá de un torniquete, frente a tres puertas de distintas alturas; solo la del medio está abierta, iluminada en verde desde dentro"
+sourceHash: "58c547dbed0f"
 ---
 
 [Lee el artículo anterior: integración y despliegue continuos para proyectos Next.js](/es/blog/continuous-integration-and-deployment-for-next-js-projects/)

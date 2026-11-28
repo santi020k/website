@@ -1,0 +1,86 @@
+---
+/**
+ * Independent projects as a stack of full-width covers, after the reference studio's work
+ * list: each card sticks under the bar while the next one slides over it. The cover fills
+ * the card, with a running (nn) index, the short description at its foot, and a paper chip
+ * with the name and the year mark, as on the home page's client work. Covers are always dark
+ * (generate-project-images.mjs), so the white copy reads on every one. On short screens and
+ * in print the cards simply follow one another. Where the motion engine runs, the first card of each stack lifts the shared
+ * curtain and every cover drifts gently as it passes (`data-motion-parallax="drift"`).
+ * Styles live in styles/pages/projects.css.
+ */
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import YearMark from '@/components/atoms/YearMark.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getPortfolioPath } from '@/utils/links'
+import { getProjectCoverForUsage } from '@/utils/project-cover'
+
+interface Props {
+  /** Entries already localized for the page. */
+  projects: CollectionEntry<'project'>[]
+  /** Cards on the page before this stack, so the (nn) index runs across every chapter. */
+  start?: number
+  /** Accessible name of the list, such as the id of the chapter heading. */
+  labelledBy?: string | undefined
+}
+
+const { labelledBy, projects, start = 0 } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = pageTranslator(locale)
+
+const cards = projects.map((project, index) => ({
+  id: project.id,
+  cover: getProjectCoverForUsage(project.data.coverImage, 'hero'),
+  // The cover's own dark field: the card shows it while the cover loads, and narrow cards
+  // extend it below the cover for the copy.
+  surface: project.data.brand.surface,
+  description: project.data.cardDescription ?? project.data.description,
+  href: localizePath(getPortfolioPath(project.id), locale),
+  index: String(start + index + 1).padStart(2, '0'),
+  lang: project.data.contentLocale,
+  title: project.data.title,
+  year: project.data.startingDate.getUTCFullYear()
+}))
+---
+
+{cards.length > 0 && (
+  <ol aria-labelledby={labelledBy} data-project-stack>
+    {cards.map((card, index) => (
+      <li data-project-stack-item>
+        <a data-mono-cursor={t('page.viewCaseStudy')} data-project-card href={card.href}>
+          {/* Only the first card lifts a curtain: it enters over the sheet. The rest slide over
+              the card before them, where a sheet-coloured curtain would read as a hole. */}
+          <div
+            class="mono-frame"
+            data-mono-mask={index === 0 ? '' : undefined}
+            data-project-card-frame
+            style={`--card-surface: ${card.surface}`}
+          >
+            {card.cover && (
+              <span data-motion-parallax="drift" data-project-card-media>
+                <Image
+                  alt=""
+                  src={card.cover}
+                  widths={[640, 960, 1280, 1600, 2400]}
+                  sizes="(min-width: 120rem) 80vw, (min-width: 100rem) 92rem, 96vw"
+                  loading="lazy"
+                />
+              </span>
+            )}
+            <span aria-hidden="true" data-project-card-index>({card.index})</span>
+            <div data-project-card-foot>
+              <div class="mono-chip" data-project-card-chip>
+                <h3 lang={card.lang}>{card.title}</h3>
+                <YearMark year={card.year} />
+              </div>
+              <p data-project-card-description lang={card.lang}>{card.description}</p>
+            </div>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ol>
+)}

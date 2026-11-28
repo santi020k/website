@@ -1,0 +1,1016 @@
+@reference "../global.css";
+
+/* ─── Case studies: /portfolio/<slug>/ (and /es/) ─────────────────────────────
+ * The frame around the MDX story, after the reference studio's project page:
+ *   - the stage: the way back, the title at display size, and beside its foot the type and
+ *     years, the introduction, and the destinations; it hangs into the cover on a lower arc;
+ *   - the cover, edge to edge between the two curves (the cover band, mono-page.css);
+ *   - a white sheet: the focus areas as a large numbered list beside the facts as ruled rows,
+ *     the case-study ledger, then the story in the right half beside a large sticky index of
+ *     its chapters in the left one (the reference's centre axis), the way back, and the
+ *     related case studies as covers;
+ *   - the shared contact panel.
+ * src/layouts/Projects.astro imports this file. The story keeps prose.css; the project
+ * components it uses carry their own v6 styles.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+[data-case] {
+  --u: var(--mono-rem);
+  --case-rail: calc(17 * var(--u));
+  --case-measure: calc(48 * var(--u));
+}
+
+/* ─── Stage ─────────────────────────────────────────────────────────────────── */
+/* Row 1: the way back. Row 2: the title across three columns, and the introduction in the
+   fourth, both resting on the same baseline, as in the reference. */
+[data-case-stage] [data-mono-stage-grid] {
+  align-items: end;
+  row-gap: clamp(3rem, 9vh, calc(6.5 * var(--u)));
+}
+
+[data-case-stage] [data-mono-stage-lead][data-case-stage-lead] {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+}
+
+[data-mono-stage][data-case-stage] [data-mono-stage-title][data-case-stage-title] {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  /* The longest word sets the ceiling across three of the four columns. */
+  font-size: min(calc(10 * var(--u)), 10.5cqi, calc(70cqi / (var(--title-word) * 0.6)));
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+[data-mono-stage][data-case-stage] [data-mono-stage-intro][data-case-stage-intro] {
+  grid-column: 4 / 5;
+  grid-row: 2;
+  gap: calc(1.125 * var(--u));
+  max-width: none;
+  /* Sit the introduction on the title's last baseline, not its descender. */
+  padding-bottom: 0.4em;
+}
+
+[data-case-stage-intro] [data-mono-stage-copy] > p:first-child {
+  font-size: clamp(1rem, 1.2vw, calc(1.1875 * var(--u)));
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+
+[data-case-stage] [data-mono-stage-kicker] {
+  margin: 0;
+}
+
+[data-case-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(0.5 * var(--u)) calc(1.5 * var(--u));
+  max-width: 100%;
+}
+
+[data-case-actions] > a {
+  max-width: 100%;
+}
+
+[data-case-back] {
+  color: hsl(var(--ink-soft));
+}
+
+[data-case-back]:is(:hover, :focus-visible) {
+  color: hsl(var(--ink));
+}
+
+[data-case-back]:focus-visible,
+[data-case-actions] .mono-text-link:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* Between a tablet and a laptop the introduction moves under the title, at the right half. */
+@container mono-stage (width < 80rem) {
+  [data-mono-stage][data-case-stage] [data-mono-stage-title][data-case-stage-title] {
+    grid-column: 1 / -1;
+    font-size: min(calc(9 * var(--u)), 12cqi, calc(94cqi / (var(--title-word) * 0.6)));
+  }
+
+  [data-mono-stage][data-case-stage] [data-mono-stage-intro][data-case-stage-intro] {
+    grid-column: 3 / 5;
+    grid-row: 3;
+    padding-bottom: 0;
+  }
+}
+
+@container mono-stage (width < 52rem) {
+  [data-case-stage] [data-mono-stage-grid] {
+    row-gap: 2rem;
+  }
+  [data-case-stage] [data-mono-stage-lead][data-case-stage-lead] {
+    grid-column: 1;
+  }
+
+  [data-mono-stage][data-case-stage] [data-mono-stage-title][data-case-stage-title] {
+    grid-column: 1;
+    font-size: min(calc(9 * var(--u)), 16cqi, calc(100cqi / (var(--title-word) * 0.6)));
+  }
+
+  [data-mono-stage][data-case-stage] [data-mono-stage-intro][data-case-stage-intro] {
+    grid-column: 1;
+  }
+}
+
+/* ─── Overview: the focus beside the facts, then the case-study ledger ─────── */
+[data-case-opening] {
+  display: grid;
+  gap: clamp(4.5rem, 9vw, calc(8 * var(--u)));
+}
+
+/* The left half holds the focus areas as a large numbered list; the right half the facts as
+   ruled rows that start on the page's centre axis, as the story does further down. */
+[data-case-facts] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(3rem, 6vw, 4.5rem) var(--mono-gutter);
+}
+
+[data-case-fact="focus"] {
+  display: grid;
+  grid-column: 1 / 3;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  min-width: 0;
+}
+
+[data-case-fact="focus"] .mono-count,
+[data-case-fact="stack"] > dt .mono-count {
+  font-size: calc(0.6875 * var(--u));
+}
+
+[data-case-focus] {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--ink));
+  list-style: none;
+}
+
+[data-case-focus] li {
+  display: grid;
+  grid-template-columns: calc(3 * var(--u)) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem calc(0.75 * var(--u));
+  padding-block: clamp(1.25rem, 2.2vw, calc(1.875 * var(--u)));
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-case-focus-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-case-focus-label] {
+  min-width: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.75rem, 3.1vw, calc(3 * var(--u)));
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+[data-case-focus-description] {
+  grid-column: 2;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.55;
+  letter-spacing: -0.006em;
+}
+
+[data-case-facts-column] {
+  display: grid;
+  grid-column: 3 / 5;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  min-width: 0;
+}
+
+[data-case-facts-column]:only-child {
+  grid-column: 1 / -1;
+}
+
+/* Both columns open on a kicker of the same height, so their ink rules line up. */
+[data-case-facts] .mono-kicker {
+  display: flex;
+  align-items: flex-start;
+  min-height: 1.75rem;
+  margin: 0;
+}
+
+[data-case-facts-grid] {
+  min-width: 0;
+  margin: 0;
+  border-top: 1px solid hsl(var(--ink));
+}
+
+/* (Label) at the start of the row, the value at its end, as in the reference's project rows. */
+[data-case-facts-grid] > [data-case-fact] {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 0.7fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 0.5rem var(--mono-gutter);
+  min-width: 0;
+  padding-block: clamp(1rem, 1.6vw, calc(1.375 * var(--u)));
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-case-fact] > dt {
+  color: hsl(var(--ink));
+}
+
+[data-case-fact] > dd {
+  display: grid;
+  justify-items: end;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1rem, 1.25vw, calc(1.25 * var(--u)));
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+[data-case-fact-note] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.006em;
+}
+
+/* Several clients stack at the row's end, one per line, like the timeline's value and note. */
+[data-case-clients] {
+  display: grid;
+  justify-items: inherit;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-case-clients] > li {
+  color: inherit;
+}
+
+[data-case-status] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+[data-case-status]::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: hsl(var(--ink-muted));
+  content: "";
+}
+
+[data-case-status="live"]::before {
+  background: hsl(var(--brand-solid));
+  box-shadow: 0 0 0 0.3rem hsl(var(--brand-solid) / 0.16);
+}
+
+[data-case-stack] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-case-stack] li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+[data-case-stack-link] {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: hsl(var(--surface));
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+a[data-case-stack-link]:is(:hover, :focus-visible) {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+[data-case-stack-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+[data-case-stack-more] {
+  display: grid;
+  justify-items: end;
+  margin-top: 0.5rem;
+}
+
+[data-case-stack-more] > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+}
+
+[data-case-stack-more] > summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-case-stack-more] > summary svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: rotate 320ms var(--ease-mono);
+}
+
+[data-case-stack-more][open] > summary svg {
+  rotate: 180deg;
+}
+
+[data-case-stack-more] > summary:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+[data-case-links] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 calc(1.5 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-case-links] .mono-text-link:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+@container mono-page (width < 60rem) {
+  [data-case-facts] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-case-fact="focus"],
+  [data-case-facts-column] {
+    grid-column: 1;
+  }
+}
+
+@container mono-page (width < 30rem) {
+  [data-case-facts-grid] > [data-case-fact] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-case-fact] > dd {
+    justify-items: start;
+    text-align: start;
+  }
+  [data-case-stack],
+  [data-case-links] {
+    justify-content: flex-start;
+  }
+  [data-case-stack-more] {
+    justify-items: start;
+  }
+  [data-case-focus] li {
+    grid-template-columns: calc(2.5 * var(--u)) minmax(0, 1fr);
+  }
+}
+
+/* Large text on a phone (200% at 320–390px): the index column and the display floor leave too
+   little width for a word such as "Modernization" or "foundations", which then splits. Put the
+   index above the label and let the label follow the container. */
+@container mono-page (width < 12rem) {
+  [data-case-focus] li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-case-focus-description] {
+    grid-column: 1;
+  }
+  [data-case-focus-label] {
+    font-size: min(1.75rem, 11cqi);
+  }
+}
+
+/* ─── Reading: a large sticky index beside the story ──────────────────────── */
+/* The reference's centre axis: the chapters at statement size stay in the left half while
+   the story reads in the right one; the section in view takes the ink and its number the
+   brand. Narrower sheets fold the index into a disclosure above the story. */
+[data-case-reading] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 2.5rem var(--mono-gutter);
+  scroll-margin-top: 6rem;
+}
+
+[data-case-rail] {
+  position: sticky;
+  top: 7rem;
+  grid-column: 1 / 3;
+  min-width: 0;
+  max-height: calc(100dvh - 8.5rem);
+  padding-inline-end: clamp(1rem, 4vw, calc(5 * var(--u)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+[data-case-story] {
+  display: grid;
+  grid-column: 3 / 5;
+  gap: clamp(2.5rem, 4vw, 3.5rem);
+  width: 100%;
+  min-width: 0;
+}
+
+[data-case-story] > * {
+  min-width: 0;
+}
+
+[data-case-contents-rail] {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+[data-case-contents-rail] .mono-kicker .mono-count,
+[data-case-contents-compact] .mono-count {
+  font-size: calc(0.6875 * var(--u));
+}
+
+[data-case-contents-compact] {
+  display: none;
+}
+
+[data-case-contents-compact] > summary {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-block: 0.5rem;
+  border-block: 1px solid hsl(var(--ink));
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+[data-case-contents-compact] > summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-case-contents-compact] > summary::after {
+  margin-left: auto;
+  color: hsl(var(--brand));
+  font-size: 1.25rem;
+  line-height: 1;
+  content: "+";
+  content: "+" / "";
+}
+
+[data-case-contents-compact][open] > summary::after {
+  content: "−";
+  content: "−" / "";
+}
+
+[data-case-contents-compact] > summary:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+[data-case-contents-compact] ol {
+  margin: 0;
+  padding: 0;
+  counter-reset: case-index;
+  list-style: none;
+}
+
+[data-case-contents-compact] li {
+  counter-increment: case-index;
+}
+
+[data-case-contents-compact] a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+[data-case-contents-compact] a::before {
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  content: "(" counter(case-index, decimal-leading-zero) ")";
+  content: "(" counter(case-index, decimal-leading-zero) ")" / "";
+}
+
+@container mono-page (width < 72rem) {
+  [data-case-reading] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-case-rail] {
+    position: static;
+    grid-column: 1;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+  }
+  [data-case-contents-rail] {
+    display: none;
+  }
+  [data-case-contents-compact] {
+    display: block;
+  }
+  [data-case-story] {
+    grid-column: 1;
+    max-width: 48rem;
+  }
+}
+
+/* ─── Story: prose in the studio voice ───────────────────────────────────────── */
+/* The project components the story still borrows from v5 read the shared shapes and washes;
+   inside the story those resolve to the studio frame radius and the stage colour. */
+[data-case-story] {
+  --radius-sheet: var(--radius-mono);
+  --radius-folio: var(--radius-mono);
+  --brand-soft: var(--surface);
+}
+
+/* The bold-lead lists (rehype project ledger) lose the v5 brand bar: the lead reads in ink
+   beside its detail, and each row is ruled. */
+[data-case-story] .prose-project :is([data-project-ledger], [data-checklist-ledger]) {
+  border-top: 1px solid hsl(var(--ink));
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-case-story] .prose-project :is([data-project-ledger-lead], [data-checklist-ledger-lead]) {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+  color: hsl(var(--ink));
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+[data-case-story] .prose-project [data-checklist-ledger] > li {
+  padding-inline-start: 0;
+}
+
+[data-case-story]
+  .prose-project
+  :is([data-project-ledger-split], [data-checklist-ledger-split])
+  > :is([data-project-ledger-detail], [data-checklist-ledger-detail]) {
+  padding-inline-start: 0;
+}
+
+[data-case-story] .prose-project :is([data-project-ledger], [data-checklist-ledger]) :is(a, code) {
+  color: hsl(var(--ink));
+}
+
+[data-case-story] .prose-project > :is(h2, h3) {
+  letter-spacing: -0.045em;
+}
+
+[data-case-story] .prose-project h2::after {
+  display: none;
+}
+
+[data-case-story] .prose-project p:first-of-type {
+  max-width: none;
+}
+
+[data-case-story] .prose-project img:not(:where(.not-prose, .not-prose *)) {
+  border: 0;
+  border-radius: var(--radius-mono);
+  box-shadow: none;
+}
+
+/* Share: the colophon, with its label in parentheses, as on articles. */
+[data-case-closing] [data-share-card][data-share-variant="colophon"][data-slot="card"] {
+  grid-template-columns: 7rem minmax(0, 1fr);
+  column-gap: var(--mono-gutter);
+  padding-block: 1.75rem;
+  border-top: 1px solid hsl(var(--ink));
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-case-closing] #share-heading[id] {
+  padding-top: 0.25rem;
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+[data-case-closing] #share-heading::before {
+  color: hsl(var(--brand));
+  content: "(" / "";
+}
+
+[data-case-closing] #share-heading::after {
+  color: hsl(var(--brand));
+  content: ")" / "";
+}
+
+[data-case-closing] [data-share-variant="colophon"] [data-share-lead][data-share-lead] {
+  color: hsl(var(--ink));
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+[data-case-closing] [data-share-variant="colophon"] [data-share-platforms] a {
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+}
+
+[data-case-closing] [data-share-platforms] a svg {
+  color: hsl(var(--ink-soft));
+}
+
+[data-case-closing] [data-share-platforms] a:is(:hover, :focus-visible) svg {
+  color: hsl(var(--brand));
+}
+
+[data-case-closing] #copy-link-btn {
+  min-height: 2.75rem;
+  border-color: hsl(var(--line));
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--ink));
+  font-weight: 500;
+  box-shadow: none;
+}
+
+[data-case-closing] #copy-link-btn:is(:hover, :focus-visible) {
+  border-color: hsl(var(--brand-solid));
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+:root[data-theme="santi020k-dark"]
+  [data-case-closing]
+  [data-share-card][data-share-variant="colophon"][data-slot="card"],
+:root[data-theme="santi020k-dark"]
+  [data-case-story]
+  .prose-project
+  :is([data-project-ledger], [data-checklist-ledger]) {
+  border-top-color: hsl(var(--line));
+}
+
+/* ─── Closing: the project's destinations and the way back ────────────────── */
+[data-case-closing] {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+[data-case-close] {
+  container: case-close / inline-size;
+}
+
+[data-case-close] nav {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+[data-case-close-destinations] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-case-close-destinations] li {
+  max-width: 100%;
+}
+
+[data-case-close-row] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  border-top: 1px solid hsl(var(--ink));
+}
+
+[data-case-close-back] {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.875rem, 2vw, 1.5rem);
+  min-width: 0;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-case-close-arrow] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: clamp(3rem, 4vw, calc(3.75 * var(--u)));
+  height: clamp(3rem, 4vw, calc(3.75 * var(--u)));
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  transition:
+    background-color 280ms ease,
+    translate 420ms var(--ease-mono);
+}
+
+[data-case-close-arrow] svg {
+  width: calc(1.125 * var(--u));
+  height: calc(1.125 * var(--u));
+}
+
+[data-case-close-copy] {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+[data-case-close-copy] .mono-kicker {
+  color: hsl(var(--ink-soft));
+}
+
+[data-case-close-destination] {
+  font-size: clamp(1.75rem, 3.4vw, calc(3 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+  transition: color 280ms ease;
+}
+
+[data-case-close-back]:is(:hover, :focus-visible) [data-case-close-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  translate: -0.25rem 0;
+}
+
+[data-case-close-back]:is(:hover, :focus-visible) [data-case-close-destination] {
+  color: hsl(var(--brand));
+}
+
+[data-case-close-back]:focus-visible,
+[data-case-close-top]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+/* ─── Related work: covers side by side ───────────────────────────────────── */
+[data-case-related] [data-mono-head] {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+[data-case-related-list] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 4vw, 3.5rem) var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-case-related-card] {
+  display: grid;
+  gap: 0.375rem;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-case-related-frame] {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.625rem;
+  background: var(--card-surface, hsl(var(--surface-strong)));
+}
+
+[data-case-related-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+[data-case-related-title] {
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.375rem, 2vw, calc(2 * var(--u)));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  transition: color 240ms ease;
+}
+
+[data-case-related-meta] [data-year-mark] {
+  flex-shrink: 0;
+  font-size: calc(0.9375 * var(--u));
+  font-weight: 500;
+}
+
+[data-case-related-role] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  line-height: 1.5;
+}
+
+[data-case-related-card]:is(:hover, :focus-visible) [data-case-related-title] {
+  color: hsl(var(--brand));
+}
+
+[data-case-related-card]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 6px;
+  border-radius: var(--radius-mono);
+}
+
+@container mono-page (width < 40rem) {
+  [data-case-related-list] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Themes, motion, and media ─────────────────────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-case-focus],
+:root[data-theme="santi020k-dark"] [data-case-facts-grid],
+:root[data-theme="santi020k-dark"] [data-case-close-row] {
+  border-top-color: hsl(var(--line));
+}
+
+:root[data-theme="santi020k-dark"] [data-case-stack-link] {
+  background: hsl(var(--surface-strong));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-case-stack-link],
+  [data-case-stack-more] > summary svg,
+  [data-case-close-arrow],
+  [data-case-close-destination],
+  [data-case-related-title] {
+    transition: none;
+  }
+
+  [data-case-close-back]:is(:hover, :focus-visible) [data-case-close-arrow] {
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-case-status]::before {
+    background: CanvasText;
+    box-shadow: none;
+  }
+  [data-case-stack-link] {
+    border: 1px solid CanvasText;
+  }
+  [data-case-close-arrow] {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  [data-case-rail],
+  [data-case-close],
+  [data-case-related],
+  [data-case-actions] {
+    display: none;
+  }
+
+  [data-case-reading] {
+    display: block;
+  }
+  [data-case-story] {
+    max-width: none;
+  }
+}
+
+/* ─── Chapter index (CaseContents) ──────────────────────────────────────────── */
+/* Lumen's Anchor styles (.ui-anchor a, unlayered) load after this sheet with the same
+   specificity as a bare [data-case-contents-list] a, so Lumen's 4px rows won. Every rule here
+   names the rail and the class, and the block closes the file so no later, less specific
+   link rule reads as overriding it. */
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] {
+  border: 0;
+  counter-reset: case-index;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] ol {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--ink));
+  list-style: none;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] li {
+  counter-increment: case-index;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a {
+  display: grid;
+  grid-template-columns: calc(3 * var(--u)) minmax(0, 1fr);
+  align-items: baseline;
+  gap: calc(0.75 * var(--u));
+  margin: 0;
+  padding: clamp(0.5rem, 0.9vw, calc(0.75 * var(--u))) 0;
+  border: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink-soft));
+  font-size: clamp(1.125rem, 1.75vw, calc(1.75 * var(--u)));
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  text-wrap: balance;
+  transition: color 240ms ease;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a::before {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  content: "(" counter(case-index, decimal-leading-zero) ")";
+  content: "(" counter(case-index, decimal-leading-zero) ")" / "";
+  transition: color 240ms ease;
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a:hover,
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a[data-active="true"] {
+  color: hsl(var(--ink));
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a[data-active="true"]::before {
+  color: hsl(var(--brand));
+}
+
+[data-case-contents-rail] .ui-anchor[data-case-contents-list] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+:root[data-theme="santi020k-dark"] [data-case-contents-rail] .ui-anchor[data-case-contents-list] ol {
+  border-top-color: hsl(var(--line));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-case-contents-rail] .ui-anchor[data-case-contents-list] a,
+  [data-case-contents-rail] .ui-anchor[data-case-contents-list] a::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-case-contents-rail] .ui-anchor[data-case-contents-list] a[data-active="true"] {
+    text-decoration: underline;
+  }
+}

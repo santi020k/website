@@ -2,18 +2,16 @@
 // cspell:words Experiencia Historia Hoja juntos Mapa mí Países Perfil Portafolio Proyectos Sobre Sitio Talleres Trabajemos Trayectoria Versiones Viajes vida
 // cspell:words Ahora Enfoque Actualidad Herramientas Equipo Configuración
 import { getImage } from 'astro:assets'
-
+import type { APIRoute, ImageMetadata } from 'astro'
+import type { Locale } from '@/i18n'
+import { localizePath, sharedTranslator } from '@/i18n'
+import { localizePageSource, pageTranslator } from '@/i18n/page-copy'
 import type { SearchIndexEntry } from '@/types/search'
 import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { localizePost, localizeProject } from '@/utils/content-translations'
 import { getPortfolioPath, getPostPath } from '@/utils/links'
 import { getProjectCoverForUsage } from '@/utils/project-cover'
-
-import type { APIRoute, ImageMetadata } from 'astro'
-
-import type { Locale } from '@/i18n'
-import { localizePath, sharedTranslator } from '@/i18n'
-import { localizePageSource, pageTranslator } from '@/i18n/page-copy'
+import { getBlogTopicLabel } from '@/utils/tags'
 
 const corePageEntries = (locale: Locale): SearchIndexEntry[] => {
   const t = pageTranslator(locale)
@@ -104,9 +102,7 @@ const corePageEntries = (locale: Locale): SearchIndexEntry[] => {
 
 type SearchThumbFields = Partial<Pick<SearchIndexEntry, 'coverAvifUrl' | 'coverUrl'>>
 
-const searchThumb = async (
-  cover: ImageMetadata | undefined
-): Promise<SearchThumbFields> => {
+const searchThumb = async (cover: ImageMetadata | undefined): Promise<SearchThumbFields> => {
   if (!cover) return {}
 
   const [webp, avif] = await Promise.all([
@@ -126,14 +122,19 @@ export const createSearchIndex = async (locale: Locale) => {
   const projects = await Promise.all(originalProjects.map(project => localizeProject(project, locale)))
 
   const postEntries = await Promise.all(
-    posts.map(async (post): Promise<SearchIndexEntry> => ({
-      description: post.data.description,
-      path: localizePath(getPostPath(post.id), locale),
-      tags: post.data.tags,
-      title: post.data.title,
-      type: 'post',
-      ...(await searchThumb(post.data.coverImage?.src))
-    }))
+    posts.map(
+      async (post): Promise<SearchIndexEntry> => ({
+        description: post.data.description,
+        // Topics read as their labels ("Developer experience"), as on the site, so the popular
+        // topics never show a slug; the slugs stay searchable as keywords.
+        keywords: post.data.tags,
+        path: localizePath(getPostPath(post.id), locale),
+        tags: post.data.tags.map(tag => getBlogTopicLabel(tag)),
+        title: post.data.title,
+        type: 'post',
+        ...(await searchThumb(post.data.coverImage?.src))
+      })
+    )
   )
 
   const projectEntries = await Promise.all(
@@ -145,7 +146,7 @@ export const createSearchIndex = async (locale: Locale) => {
         path: localizePath(getPortfolioPath(project.id), locale),
         tags: project.data.technologies,
         title: project.data.title,
-        type: project.data.typesId === 'community' ? 'community' : 'project',
+        type: project.data.kind === 'community' ? 'community' : 'project',
         ...(await searchThumb(thumbnail))
       }
     })

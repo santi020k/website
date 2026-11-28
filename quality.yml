@@ -12,7 +12,8 @@ tools:
     enabled: true
     check: false
     required: true
-  eslint:
+  biome:
+    # pawl runs Biome with the repository baseline through verify:quality below.
     enabled: true
     check: false
     required: true

@@ -4,9 +4,9 @@ description: "How I built country pages for my travel notebook with a schema tha
 publishDate: "2027-07-20T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "An open notebook with filled blocks on one page and three empty outlines on the other, in front of a plain globe holding three amber pins"
   src: "./cover.webp"
-tags: ["travel", "astro", "content", "typescript", "personal-projects"]
+tags: ["travel", "astro", "typescript", "product-engineering"]
 postType: "Case Study"
 ---
 

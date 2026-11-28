@@ -17,15 +17,20 @@ const reachClosing = async (page: Page) => {
 }
 
 const expectRailBeforeClosing = async (page: Page) => {
-  await expect.poll(() => page.locator('[data-post-desktop-toc]').evaluate(rail => {
-    const prose = document.querySelector('#article-content')
-    const closing = document.querySelector('[data-post-continuation]')?.firstElementChild
+  const railEndsBeforeClosing = () =>
+    page.locator('[data-post-desktop-toc]').evaluate(rail => {
+      const prose = document.querySelector('#article-content')
+      const closing = document.querySelector('[data-post-continuation]')?.firstElementChild
 
-    if (!prose || !closing) throw new Error('Missing article reading content')
+      if (!prose || !closing) throw new Error('Missing article reading content')
 
-    return rail.getBoundingClientRect().bottom <= prose.getBoundingClientRect().bottom + 1 &&
-      rail.getBoundingClientRect().bottom < closing.getBoundingClientRect().top
-  })).toBe(true)
+      return (
+        rail.getBoundingClientRect().bottom <= prose.getBoundingClientRect().bottom + 1 &&
+        rail.getBoundingClientRect().bottom < closing.getBoundingClientRect().top
+      )
+    })
+
+  await expect.poll(railEndsBeforeClosing).toBe(true)
 }
 
 for (const route of [seriesArticle, standaloneArticle]) {
@@ -43,8 +48,7 @@ for (const route of [seriesArticle, standaloneArticle]) {
         const bounds = element.getBoundingClientRect()
         scrollTo({ top: bounds.top + scrollY + bounds.height / 2, behavior: 'instant' })
       })
-      await expect.poll(() => rail.evaluate(element => Math.round(element.getBoundingClientRect().top)))
-        .toBe(112)
+      await expect.poll(() => rail.evaluate(element => Math.round(element.getBoundingClientRect().top))).toBe(104)
       await reachClosing(page)
       await expectRailBeforeClosing(page)
       const gap = await page.locator('[data-post-continuation]').evaluate(element => {
@@ -55,15 +59,20 @@ for (const route of [seriesArticle, standaloneArticle]) {
         return first.top - prose.bottom
       })
 
-      expect(gap).toBeCloseTo(route === seriesArticle ? 64 : 40, 0)
-      await expect(page.getByRole('progressbar', { name: 'Reading progress', exact: true }))
-        .toHaveAttribute('aria-valuenow', '100')
-      expect(await page.locator('[data-post-continuation]').evaluate(element => {
-        const prose = document.querySelector('#article-content')?.getBoundingClientRect()
-        const bounds = element.getBoundingClientRect()
+      // v6 sets the series and the closing on the sheet's 6rem row rhythm, with or without a series.
+      expect(gap).toBeCloseTo(96, 0)
+      await expect(page.getByRole('progressbar', { name: 'Reading progress', exact: true })).toHaveAttribute(
+        'aria-valuenow',
+        '100'
+      )
+      expect(
+        await page.locator('[data-post-continuation]').evaluate(element => {
+          const prose = document.querySelector('#article-content')?.getBoundingClientRect()
+          const bounds = element.getBoundingClientRect()
 
-        return prose && Math.abs(bounds.left - prose.left) <= 1 && Math.abs(bounds.width - prose.width) <= 1
-      })).toBe(true)
+          return prose && Math.abs(bounds.left - prose.left) <= 1 && Math.abs(bounds.width - prose.width) <= 1
+        })
+      ).toBe(true)
       await page.locator('#comments').evaluate(element => {
         scrollTo({ top: element.getBoundingClientRect().top + scrollY - 128, behavior: 'instant' })
       })
@@ -84,33 +93,47 @@ for (const width of [390, 1024]) {
     })
     await expect(page.locator('[data-post-mobile-toc]')).toBeVisible()
     await expect(page.locator('[data-post-rail-boundary]')).toBeHidden()
-    expect(await page.locator('[data-post-continuation]').evaluate(element => {
-      const prose = document.querySelector('#article-content')?.getBoundingClientRect()
-      const bounds = element.getBoundingClientRect()
+    expect(
+      await page.locator('[data-post-continuation]').evaluate(element => {
+        const prose = document.querySelector('#article-content')?.getBoundingClientRect()
+        const bounds = element.getBoundingClientRect()
 
-      return prose && bounds.top >= prose.bottom - 0.02 && Math.abs(bounds.width - prose.width) <= 1 &&
-        document.documentElement.scrollWidth <= innerWidth
-    })).toBe(true)
+        return (
+          prose &&
+          bounds.top >= prose.bottom - 0.02 &&
+          Math.abs(bounds.width - prose.width) <= 1 &&
+          document.documentElement.scrollWidth <= innerWidth
+        )
+      })
+    ).toBe(true)
   })
 }
 
-test('a connected series retains its compact gap before the chapter navigation', async ({ page }) => {
+test('a connected series closes the prose and keeps the sheet rhythm before the chapter navigation', async ({
+  page
+}) => {
   await page.goto('/blog/authentication-and-authorization-in-next-js-applications-with-supabase/')
-  expect(await page.locator('[data-series-connection]').evaluate(element => {
-    const next = document.querySelector('#series-navigation')
+  expect(
+    await page.locator('[data-series-connection]').evaluate(element => {
+      const next = document.querySelector('#series-navigation')
+      const prose = document.querySelector('#article-content')
 
-    if (!next) throw new Error('Missing the current series navigation')
-    const gap = next.getBoundingClientRect().top - element.getBoundingClientRect().bottom
-    const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
+      if (!next || !prose) throw new Error('Missing the current series navigation')
+      const gap = next.getBoundingClientRect().top - element.getBoundingClientRect().bottom
+      const rowGap = next.getBoundingClientRect().top - prose.getBoundingClientRect().bottom
+      const rootSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
+      const lastBlock = [...prose.children].filter(child => child.getBoundingClientRect().height > 0).at(-1)
 
-    return Math.abs(gap - rootSize * 1.25) <= 1
-  })).toBe(true)
+      // The connection is the prose's last block: only its 3rem margin precedes the sheet's row gap.
+      return lastBlock === element && Math.abs(gap - rowGap - rootSize * 3) <= 1
+    })
+  ).toBe(true)
 })
 
 test('the boundary survives article navigation and Back', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto(seriesArticle)
-  await page.locator('#series-navigation').getByRole('link', { name: /Previous in series/u }).click()
+  await page.locator('#series-navigation a[rel="prev"]').click()
   await expect(page).toHaveURL('/blog/authentication-and-authorization-in-next-js-applications-with-supabase/')
   await reachClosing(page)
   await expectRailBeforeClosing(page)
@@ -135,15 +158,15 @@ test('keyboard reading continues from the contents into the closing flow', async
   await page.keyboard.press(nextKey)
   await expect(page.locator('#comments').getByRole('link', { name: /Browse GitHub discussions/u })).toBeFocused()
   await page.keyboard.press(nextKey)
-  await expect(page.locator('#related-writing').getByRole('link').first()).toBeFocused()
-  await page.locator('[data-page-section]:has(#related-writing)').getByRole('link').last().focus()
+  await expect(page.locator('[data-post-related]').getByRole('link').first()).toBeFocused()
+  await page.locator('[data-post-related]').getByRole('link').last().focus()
   await page.keyboard.press(nextKey)
   await expect(page.locator('[data-article-newsletter] input[type="email"]')).toBeFocused()
   await page.locator('[data-article-newsletter] a[href="/feed.xml"]').focus()
   await page.keyboard.press(nextKey)
   await expect(page.locator('[data-article-newsletter] [data-newsletter-copy]')).toBeFocused()
   await page.keyboard.press(nextKey)
-  await expect(page.locator('[data-post-final-return]').getByRole('link', { name: 'Back to Blog' })).toBeFocused()
+  await expect(page.locator('[data-post-final-return]').getByRole('link', { name: 'Back to blog' })).toBeFocused()
 })
 
 test('the rail boundary and section links work without JavaScript', async ({ browser }) => {
@@ -154,7 +177,10 @@ test('the rail boundary and section links work without JavaScript', async ({ bro
     await page.goto(seriesArticle)
     await reachClosing(page)
     await expectRailBeforeClosing(page)
-    await page.locator('[data-post-desktop-toc]').getByRole('link', { name: 'Run the examples locally', exact: true }).press('Enter')
+    await page
+      .locator('[data-post-desktop-toc]')
+      .getByRole('link', { name: 'Run the examples locally', exact: true })
+      .press('Enter')
     await expect(page).toHaveURL(`${seriesArticle}#run-the-examples-locally`)
     await expect(page.locator('#run-the-examples-locally')).toBeInViewport()
   } finally {

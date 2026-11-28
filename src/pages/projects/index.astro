@@ -1,9 +1,11 @@
 ---
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-import SculptedTag from '@/components/atoms/SculptedTag.astro'
-import SectionHeader from '@/components/molecules/SectionHeader.astro'
-import ProjectsGallery from '@/components/project/ProjectsGallery.astro'
-import TechnologyPillGrid from '@/components/technology/TechnologyPillGrid.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import ToolkitLanes from '@/components/molecules/ToolkitLanes.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
+import ProjectStack from '@/components/pages/projects/ProjectStack.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedProjects } from '@/utils/content'
@@ -13,198 +15,174 @@ import { sortTechnologyCountsByInterest } from '@/utils/technologies'
 
 import '@/styles/pages/projects.css'
 
-import LumenButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
-import Link from '@santi020k/lumen-astro/components/Link'
-
 import { createProjectCollectionSchema, getUniqueTechnologiesWithCount } from '@/data/project'
-import { projectPurposeIds, projectPurposes } from '@/data/project-purposes'
+import { type ProjectPurpose, projectPurposeIds, projectPurposes } from '@/data/project-purposes'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
 import { siteConfig } from '@/site.config'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
+const tp = pageTranslator(locale)
 const allProjects = (await getCachedProjects()).sort(collectionDateSortProjects)
-const sideProjects = await Promise.all(allProjects.filter(p => p.data.typesId === 'personal').map(project => localizeProject(project, locale)))
+const sideProjects = await Promise.all(
+  allProjects.filter(p => p.data.kind === 'project').map(project => localizeProject(project, locale))
+)
 const rankedProjects = [...sideProjects].sort(collectionRelevanceSortProjects)
 
-const purposeGroups = projectPurposeIds.map(purpose => ({
-  id: purpose,
-  ...projectPurposes[purpose],
-  projects: rankedProjects.filter(project => project.data.purpose === purpose)
-})).filter(group => group.projects.length > 0)
+const purposeKickers: Record<ProjectPurpose, string> = {
+  'developer-tools': tp('v6.portfolio.forBuilders'),
+  apps: tp('v6.portfolio.forEverydayLife'),
+  experiments: tp('v6.portfolio.ideasInPublic')
+}
+
+const visibleGroups = projectPurposeIds
+  .map(purpose => ({
+    id: purpose,
+    kicker: purposeKickers[purpose],
+    title: localizeCollectionSource(locale, projectPurposes[purpose].title),
+    description: localizeCollectionSource(locale, projectPurposes[purpose].description),
+    projects: rankedProjects.filter(project => project.data.purpose === purpose)
+  }))
+  .filter(group => group.projects.length > 0)
+
+const projectLabel = (count: number) => (count === 1 ? t('collection.project') : t('collection.projects'))
+
+// The (nn) index on the covers runs across every chapter, so each chapter starts where the last ended.
+const purposeGroups = visibleGroups.map((group, index) => ({
+  ...group,
+  countLabel: `${group.projects.length} ${projectLabel(group.projects.length)}, `,
+  start: visibleGroups.slice(0, index).reduce((total, previous) => total + previous.projects.length, 0)
+}))
 
 const showcaseProjects = purposeGroups.flatMap(group => group.projects)
+const projectCount = showcaseProjects.length
+const firstYear = Math.min(
+  ...sideProjects.map(project => project.data.startingDate.getUTCFullYear()),
+  new Date().getFullYear()
+)
+const span = `${firstYear}–${new Date().getFullYear()}`
+// The toolkit: the six tools most in reach, then the rest of the top eighteen.
 const allTechnologies = getUniqueTechnologiesWithCount(sideProjects)
 const technologies = sortTechnologyCountsByInterest(allTechnologies).slice(0, 18)
+
+const toolkitLanes = [
+  {
+    id: 'top-of-mind',
+    title: t('collection.topOfMind'),
+    description: t('collection.theToolsIMMostInterested'),
+    items: technologies.slice(0, 6)
+  },
+  {
+    id: 'in-rotation',
+    title: t('collection.inRotation'),
+    description: t('collection.supportingToolsAcrossDeliveryTestingAnd'),
+    items: technologies.slice(6)
+  }
+].filter(lane => lane.items.length > 0)
+
+const snapshotKeys = {
+  one: sideProjects.length === 1 ? 'technology.snapshotOneOne' : 'technology.snapshotOneMany',
+  many: sideProjects.length === 1 ? 'technology.snapshotManyOne' : 'technology.snapshotManyMany'
+} as const
+
+const snapshotKey = technologies.length === 1 ? snapshotKeys.one : snapshotKeys.many
+const withoutStop = (text: string) => (text.endsWith('.') ? text.slice(0, -1) : text)
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
   { name: t('nav.projects'), url: localizePath('/projects/', locale) }
 ]
 
-const projectsListSchema = createProjectCollectionSchema(t('collection.sideProjectsSantiagoMolina'), '/projects/', showcaseProjects, Astro.site, locale)
+const projectsListSchema = createProjectCollectionSchema(
+  t('collection.sideProjectsSantiagoMolina'),
+  '/projects/',
+  showcaseProjects,
+  Astro.site,
+  locale
+)
 ---
 
 <PageLayout
   backdrop="plain"
+  guides
   headerVariant="signature"
-  mainClass="projects-page"
+  mainClass="mono-page-main"
   meta={{
     breadcrumbs,
     description: t('collection.independentAppsDeveloperToolsAndExperiments'),
     structuredData: projectsListSchema,
     title: t('collection.sideProjectsSantiagoMolina')
   }}
+  motion="page"
 >
-  <section class="signature-frame maker-hero projects-intro" aria-labelledby="projects-heading" data-projects-page>
-    <p class="maker-hero-eyebrow">
-      <span aria-hidden="true" class="maker-hero-signal"></span>
-      <span>{t('collection.independentMaking')} / {showcaseProjects.length} {showcaseProjects.length === 1 ? t('collection.project') : t('collection.projects')}</span>
-    </p>
-    <div class="projects-intro-stage">
-      <h1 id="projects-heading">
-        <span>{t('collection.builtForThe')}{' '}</span>
-        <span class="maker-hero-emphasis">{t('collection.loveOfIt')}</span>
-      </h1>
-      <p class="maker-hero-description">{t('collection.usefulProductsBetterToolsRoomTo')}</p>
-    </div>
-    <nav
-      aria-label={t('collection.browseProjectsByPurpose')}
-      class="@container/sculpted-tags projects-intro-paths"
-    >
-      {purposeGroups.map(group => (
-        <SculptedTag
-          count={group.projects.length}
-          href={`#${group.id}`}
-          label={localizeCollectionSource(locale, group.title)}
-        />
-      ))}
+  <MonoStage
+    count={projectCount}
+    headingId="projects-heading"
+    label={`${t('nav.projects')} ${span}`}
+    subtitle={t('collection.loveOfIt')}
+    title={t('collection.builtForThe')}
+  >
+    <p>{t('collection.usefulProductsBetterToolsRoomTo')}</p>
+    <p>{t('collection.openSourceAndSelfDirectedWork')}</p>
+    <Fragment slot="actions">
+      <a class="mono-pill" href={siteConfig.contact.github} rel="noopener noreferrer" target="_blank"><RollText>{t('collection.viewGithub')}</RollText> <ArrowExchange /></a>
+      <a class="mono-text-link" href={localizePath('/work/', locale)}><RollText>{t('collection.clientWork')}</RollText> <ArrowExchange direction="right" /></a>
+    </Fragment>
+    <nav slot="aside" aria-label={t('collection.browseProjectsByPurpose')} data-projects-paths>
+      <ol>
+        {purposeGroups.map((group, index) => (
+          <li>
+            <a href={`#${group.id}`}>
+              <span aria-hidden="true" data-projects-path-index>({String(index + 1).padStart(2, '0')})</span>
+              <span data-projects-path-copy>
+                <span data-projects-path-title>
+                  {group.title}<sup class="mono-count" aria-hidden="true">({group.projects.length})</sup>
+                </span>
+                <span data-projects-path-description>
+                  <span class="sr-only">{group.countLabel}</span>{group.kicker}
+                </span>
+              </span>
+              <span data-projects-path-arrow><ArrowExchange direction="down" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </nav>
-    <div class="projects-intro-footer">
-      <p>{t('collection.fromDeveloperFoundationsToEverydayApps')}</p>
-      <LumenButtonLink class="maker-hero-secondary" href={siteConfig.contact.github} newTab variant="unstyled">{t('collection.viewGithub')}<ArrowExchange />
-      </LumenButtonLink>
-    </div>
-  </section>
+    <Fragment slot="meta">
+      <span>{t('collection.fromDeveloperFoundationsToEverydayApps')}</span>
+      <span>{t('project.personalCount', { count: projectCount })}</span>
+    </Fragment>
+  </MonoStage>
 
-  <section
-    aria-label={t('project.personalCount', { count: showcaseProjects.length })}
-    class="section-container-wide scroll-mt-28 page-section-space"
-    id="projects"
-  >
-    <SectionHeader
-      description={t('collection.startWithWhatYouWantTo')}
-      eyebrow={t('project.storyCount', { count: showcaseProjects.length })}
-      title={t('collection.theWorkBehindTheLogos')}
-    />
-  </section>
+  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-projects-page>
+    {purposeGroups.map(group => (
+      <section
+        aria-labelledby={`${group.id}-heading`}
+        class="mono-shell"
+        data-project-purpose-group={group.id}
+        data-projects-group
+        id={group.id}
+        tabindex="-1"
+      >
+        <MonoHeading count={group.projects.length} headingId={`${group.id}-heading`} label={group.kicker} title={group.title}>
+          <p>{group.description}</p>
+        </MonoHeading>
+        <ProjectStack labelledBy={`${group.id}-heading`} projects={group.projects} start={group.start} />
+      </section>
+    ))}
 
-  {purposeGroups.map(group => (
-    <section
-      aria-label={localizeCollectionSource(locale, group.title)}
-      class="section-container-wide scroll-mt-28 space-y-8 page-section-space"
-      data-project-purpose-group={group.id}
-      id={group.id}
-      tabindex="-1"
-    >
-      <div data-project-chapter>
-        <div data-project-chapter-heading>
-          <SectionHeader
-            description={localizeCollectionSource(locale, group.description)}
-            eyebrow={`${group.projects.length} ${group.projects.length === 1 ? t('collection.projectStory') : t('collection.projectStories')}`}
-            title={localizeCollectionSource(locale, group.title)}
-          />
-          {purposeGroups.length > 1 && (
-            <nav aria-label={t('collection.exploreBeyond', { name: localizeCollectionSource(locale, group.title) })} data-project-chapter-links>
-              <p>{t('collection.keepExploring')}</p>
-              <ul>
-                {purposeGroups.filter(destination => destination.id !== group.id).map(destination => (
-                  <li>
-                    <Link
-                      data-project-chapter-link
-                      href={`#${destination.id}`}
-                      variant="inherit"
-                    >
-                      <span data-project-chapter-label>
-                        <span>{localizeCollectionSource(locale, destination.title)}</span>{' '}
-                        <span data-project-chapter-count>
-                          {destination.projects.length}<span class="sr-only"> {destination.projects.length === 1 ? t('collection.project') : t('collection.projects')}</span>
-                        </span>
-                      </span>
-                      <ArrowExchange direction="right" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
-        </div>
-      </div>
-      <ProjectsGallery productFirst projects={group.projects} />
-    </section>
-  ))}
+    {toolkitLanes.length > 0 && (
+      <section aria-labelledby="technology-snapshot-heading" class="mono-shell" data-projects-toolkit id="technology-snapshot">
+        <MonoHeading count={technologies.length} headingId="technology-snapshot-heading" label={t('collection.behindTheProjects')} title={withoutStop(t('collection.followTheStack'))}>
+          <p>{t(snapshotKey, { count: technologies.length, projects: sideProjects.length })}</p>
+          <a class="mono-text-link" href={localizePath('/technologies/', locale)}><RollText>{t('collection.allTechnologies')}</RollText> <ArrowExchange direction="right" /></a>
+        </MonoHeading>
+        <ToolkitLanes idPrefix="projects-lane" lanes={toolkitLanes} />
+      </section>
+    )}
+  </div>
 
-  <section
-aria-labelledby="technology-snapshot-heading"
-class="section-container-wide page-section-space"
-  >
-    <TechnologyPillGrid
-      projectCount={sideProjects.length}
-      technologies={technologies}
-      totalTechnologyCount={allTechnologies.length}
-    />
-  </section>
+  <MonoContact />
 </PageLayout>
-
-<style>
-  [data-project-chapter] { container: project-chapter / inline-size; }
-  [data-project-chapter-heading] {
-    display: grid;
-    gap: 1.75rem;
-    border-top: 1px solid hsl(var(--line));
-    padding-top: 1.75rem;
-    overflow-wrap: anywhere;
-  }
-  [data-project-chapter-heading]:has(nav) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
-    align-items: end;
-    column-gap: 3rem;
-  }
-  [data-project-chapter-links] {
-    min-width: 0;
-    border-left: 1px solid hsl(var(--line));
-    padding-left: 1.75rem;
-  }
-  [data-project-chapter-links] p {
-    margin-bottom: 0.5rem;
-    color: hsl(var(--ink-muted));
-    font-size: 0.75rem;
-    line-height: 1.6;
-  }
-  [data-project-chapter-links] ul { display: grid; }
-  [data-project-chapter-links] :global([data-project-chapter-link]) {
-    display: grid;
-    min-height: 2.75rem;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem;
-    border-bottom: 1px solid hsl(var(--line));
-    padding-block: 0.75rem;
-    color: hsl(var(--ink-soft));
-    font-size: 0.875rem;
-    line-height: 1.6;
-    text-decoration: none;
-  }
-  [data-project-chapter-links] :global([data-project-chapter-link]:hover) { color: hsl(var(--brand)); }
-  [data-project-chapter-label] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
-  [data-project-chapter-count] { color: hsl(var(--ink-muted)); font-size: 0.75rem; }
-  @container project-chapter (width < 44rem) {
-    [data-project-chapter-heading]:has(nav) { grid-template-columns: minmax(0, 1fr); }
-    [data-project-chapter-links] { border-left: 0; padding-left: 0; }
-    [data-project-chapter-links] ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-  }
-  @container project-chapter (width < 28rem) {
-    [data-project-chapter-links] ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  }
-</style>

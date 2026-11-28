@@ -3,7 +3,11 @@ import { expect, test } from '@playwright/test'
 import { getTravelVisitLabel, travelCountries } from '../../src/data/travel'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
+import { keyboardNavigationKeys } from '../helpers/keyboard'
 import { waitForFonts } from '../helpers/rendering'
+import { chooseTravelCountry, travelPicker } from '../helpers/travel'
+
+const placeTotal = String(travelCountries.reduce((total, country) => total + country.places.length, 0))
 
 const draftSlugs = [
   'how-i-became-a-digital-nomad',
@@ -15,10 +19,12 @@ const draftSlugs = [
 
 test('travel separates home, residence, countries, and repeat visits', async ({ page }) => {
   await page.goto('/travel/')
-  await expect(page.locator('h1')).toHaveText(/A life in\s*more than one place\./u)
-  await expect(page.locator('[aria-label="14 countries visited abroad and 29 country visits"]')).toBeVisible()
-  await expect(page.locator('[data-travel-counts] dt')).toHaveText(['countries abroad', 'visits'])
-  await expect(page.locator('[data-travel-counts] dd')).toHaveText(['14', '29'])
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'A life in more than one place.', exact: true })
+  ).toBeVisible()
+  await expect(page.locator('h1 .mono-count')).toHaveText(`(${travelCountries.length})`)
+  await expect(page.locator('[data-travel-counts] dt')).toHaveText(['countries abroad', 'visits', 'places'])
+  await expect(page.locator('[data-travel-counts] dd .ui-sr-only')).toHaveText(['14', '29', placeTotal])
   await expect(page.locator('[data-ui-world-map]')).toHaveAttribute('data-variant', 'dotted')
   await expect(page.locator('[data-travel-selection]')).toBeHidden()
   await expect(page.locator('#travel-countries article')).toHaveCount(15)
@@ -27,26 +33,29 @@ test('travel separates home, residence, countries, and repeat visits', async ({ 
   await expect(page.locator('#country-mx')).toContainText('there are more to add')
   await expect(page.locator('#country-ar')).toContainText('Patagonia is a region')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://santi020k.com/travel/')
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\/pages\/travel\.webp\?v=[a-f0-9]{12}$/u)
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    /\/og\/pages\/travel\.webp\?v=[a-f0-9]{12}$/u
+  )
 })
 
 test('Lumen country selection updates travel details and clears them for unlisted places', async ({ page }) => {
   await page.goto('/travel/')
-  const chooser = page.locator('[data-travel-explorer] select')
   const details = page.locator('[data-travel-selection]')
 
-  await chooser.focus()
-  await chooser.selectOption('PY')
+  await chooseTravelCountry(page, 'PY')
   await expect(details.locator('[data-travel-place-name]')).toHaveText(['Asunción', 'Encarnación', 'Ciudad del Este'])
   await expect(details).toContainText('7 visits · Country of residence')
-  await chooser.selectOption('JP')
+  await expect(travelPicker(page)).toHaveText('Paraguay')
+  await chooseTravelCountry(page, 'JP')
   await expect(details.locator('[data-travel-place-name]')).toHaveText(['Tokyo', 'Osaka'])
   await expect(details).toContainText('1 visit')
-  await chooser.selectOption('CA')
+  await chooseTravelCountry(page, 'CA')
   await expect(details).toContainText('No entry in my travel journal')
   await expect(details.locator('h2')).toHaveText('Canada')
   await expect(details).not.toContainText('Tokyo')
-  await chooser.selectOption('CO')
+  await expect(travelPicker(page)).toHaveText('Choose…')
+  await chooseTravelCountry(page, 'CO')
   await expect(details).toContainText('Home country')
   await expect(details).toBeVisible()
 })
@@ -67,8 +76,7 @@ test('map supports pointer selection, keyboard zoom, and return navigation', asy
   await page.getByRole('link', { name: 'Travel', exact: true }).last().click()
   await expect(page).toHaveURL(/\/travel\/$/u)
   await expect(page.locator('[data-travel-explorer]')).toHaveAttribute('data-bound', 'true')
-  await page.locator('[data-travel-explorer] select').focus()
-  await page.locator('[data-travel-explorer] select').selectOption('MX')
+  await chooseTravelCountry(page, 'MX')
   await expect(page.locator('[data-travel-selection]')).toContainText('7 visits')
 })
 
@@ -84,7 +92,10 @@ for (const theme of ['light', 'dark']) {
       await expect(page.locator('[data-ui-world-map-viewport]')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
       await expectNoUnexpectedAccessibilityViolations(page)
-      await page.locator('[data-ui-world-map-select]').selectOption('PY')
+      await travelPicker(page).click()
+      await expect(page.locator('[data-travel-picker] [data-ui-select-list]')).toBeVisible()
+      await expectNoUnexpectedAccessibilityViolations(page)
+      await chooseTravelCountry(page, 'PY')
       await page.locator('[data-travel-next]').hover()
       await expectNoUnexpectedAccessibilityViolations(page)
     })
@@ -92,7 +103,9 @@ for (const theme of ['light', 'dark']) {
 }
 
 for (const theme of ['light', 'dark'] as const) {
-  test(`travel totals keep labels and values readable without JavaScript at 200% text in ${theme}`, async ({ browser }) => {
+  test(`travel totals keep labels and values readable without JavaScript at 200% text in ${theme}`, async ({
+    browser
+  }) => {
     const context = await browser.newContext({
       javaScriptEnabled: false,
       colorScheme: theme,
@@ -105,8 +118,8 @@ for (const theme of ['light', 'dark'] as const) {
     })
     await waitForFonts(page)
     const totals = page.locator('[data-travel-counts]')
-    await expect(totals.locator('dt')).toHaveText(['countries abroad', 'visits'])
-    await expect(totals.locator('dd')).toHaveText(['14', '29'])
+    await expect(totals.locator('dt')).toHaveText(['countries abroad', 'visits', 'places'])
+    await expect(totals.locator('dd .ui-sr-only')).toHaveText(['14', '29', placeTotal])
     const readable = await totals.evaluate(element => {
       const bounds = element.getBoundingClientRect()
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
@@ -128,7 +141,9 @@ for (const theme of ['light', 'dark'] as const) {
     await context.close()
   })
 
-  test(`roots and returns story preserves complete words without JavaScript at 200% text in ${theme}`, async ({ browser }) => {
+  test(`roots and returns story preserves complete words without JavaScript at 200% text in ${theme}`, async ({
+    browser
+  }) => {
     const context = await browser.newContext({
       javaScriptEnabled: false,
       colorScheme: theme,
@@ -164,7 +179,9 @@ for (const theme of ['light', 'dark'] as const) {
     await context.close()
   })
 
-  test(`travel stories invitation stays readable and opens the blog without JavaScript in ${theme}`, async ({ browser }) => {
+  test(`travel stories invitation stays readable and opens the blog without JavaScript in ${theme}`, async ({
+    browser
+  }) => {
     const context = await browser.newContext({
       javaScriptEnabled: false,
       colorScheme: theme,
@@ -215,11 +232,12 @@ for (const theme of ['light', 'dark'] as const) {
       document.documentElement.style.fontSize = '200%'
     })
     await waitForFonts(page)
-    const summary = page.locator('#travel-notebook summary')
-    await expect(summary).toHaveAccessibleName(`All ${travelCountries.length} countries & the places within them`)
-    await summary.focus()
-    await page.keyboard.press('Enter')
-    await expect(summary).toBeFocused()
+    const notebook = page.locator('#travel-countries')
+    await expect(notebook.getByRole('heading', { level: 2 })).toHaveAccessibleName('Places I’ve kept along the way.')
+    await expect(notebook.locator('[data-travel-row]')).toHaveCount(travelCountries.length)
+    const firstCountry = notebook.getByRole('link', { name: requireValue(travelCountries[0]).name, exact: true })
+    await firstCountry.focus()
+    await expect(firstCountry).toBeFocused()
     for (const country of travelCountries) {
       const entry = page.locator(`#country-${country.code.toLowerCase()}`)
       await expect(entry.getByRole('heading', { level: 3 })).toHaveText(country.name)
@@ -231,7 +249,7 @@ for (const theme of ['light', 'dark'] as const) {
     }
     await expect(page.locator('#country-co')).toContainText('Medellín is where I live.')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
-    const splitWords = await page.locator('#travel-notebook').evaluate(element => {
+    const splitWords = await notebook.evaluate(element => {
       const problems: string[] = []
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
       while (walker.nextNode()) {
@@ -247,8 +265,8 @@ for (const theme of ['light', 'dark'] as const) {
       return problems
     })
     expect(splitWords).toEqual([])
-    await page.keyboard.press('Space')
-    await expect(page.locator('#country-jp')).toBeHidden()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\/travel\/colombia\/$/u)
     await context.close()
   })
 }
@@ -290,13 +308,16 @@ test('country details close, reopen the same country, and cycle through places',
 for (const width of [320, 390, 768, 1440, 1920]) {
   test(`map controls follow the geography at ${width}px and selected details remain accessible`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
+    // The roots statement scrubs in word by word as it is scrolled to; audit it at rest.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/travel/')
     await expect(page.locator('[data-travel-controls]')).toBeVisible()
     const viewport = requireValue(await page.locator('[data-ui-world-map-viewport]').boundingBox())
     const controls = requireValue(await page.locator('.ui-world-map__zoom-controls').boundingBox())
-    const picker = requireValue(await page.locator('[data-ui-world-map-select]').boundingBox())
+    const picker = requireValue(await travelPicker(page).boundingBox())
     const hero = requireValue(await page.locator('[data-travel-explorer]').boundingBox())
-    const introduction = requireValue(await page.locator('[data-travel-intro]').boundingBox())
+    // The notebook sheet follows the atlas band.
+    const introduction = requireValue(await page.locator('#travel-countries').boundingBox())
     expect(viewport.y + viewport.height).toBeLessThanOrEqual(introduction.y)
     expect(hero.x).toBeCloseTo(0, 0)
     expect(hero.width).toBeCloseTo(width, 0)
@@ -319,16 +340,21 @@ for (const width of [320, 390, 768, 1440, 1920]) {
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
 
-  test(`${locale} map folio keeps selection, zoom, reset and keyboard order after return navigation`, async ({ page, browserName }) => {
+  test(`${locale} map folio keeps selection, zoom, reset and keyboard order after return navigation`, async ({
+    page,
+    browserName
+  }) => {
     await page.goto(`${prefix}/travel/`)
-    const chooser = page.getByRole('combobox', { name: locale === 'es' ? 'Explora un país' : 'Explore a country', exact: true })
+    const chooser = page.getByRole('combobox', {
+      name: locale === 'es' ? 'Explora un país' : 'Explore a country',
+      exact: true
+    })
     const zoomIn = page.getByRole('button', { name: locale === 'es' ? 'Acercar' : 'Zoom in', exact: true })
     const zoomOut = page.getByRole('button', { name: locale === 'es' ? 'Alejar' : 'Zoom out', exact: true })
     const reset = page.getByRole('button', { name: locale === 'es' ? 'Restablecer' : 'Reset', exact: true })
     const tab = { chromium: 'Tab', firefox: 'Tab', webkit: 'Alt+Tab' }[browserName]
     await expect(chooser).toBeEnabled()
-    await chooser.focus()
-    await chooser.selectOption('PY')
+    await chooseTravelCountry(page, 'PY')
     await expect(chooser).toBeFocused()
     await page.keyboard.press(tab)
     await expect(zoomIn).toBeFocused()
@@ -346,51 +372,76 @@ for (const locale of ['en', 'es'] as const) {
     await expect(page.locator('[data-travel-country]')).toHaveText('Paraguay')
     await page.getByRole('link', { name: locale === 'es' ? 'Leer el blog' : 'Read the blog', exact: true }).click()
     await expect(page).toHaveURL(url => url.pathname === `${prefix}/blog/`)
-    await page.getByRole('link', { name: locale === 'es' ? 'Viajes' : 'Travel', exact: true }).last().click()
+    await page
+      .getByRole('link', { name: locale === 'es' ? 'Viajes' : 'Travel', exact: true })
+      .last()
+      .click()
     await expect(page).toHaveURL(url => url.pathname === `${prefix}/travel/`)
     await expect(page.locator('[data-travel-controls]')).toHaveCount(1)
     await expect(chooser).toBeEnabled()
-    await chooser.selectOption('MX')
+    await chooseTravelCountry(page, 'MX')
     await zoomIn.click()
     await expect(page.locator('[data-ui-world-map-zoom-status]')).toHaveText('150%')
     await expect(page.locator('[data-travel-country]')).toHaveText(locale === 'es' ? 'México' : 'Mexico')
   })
 }
 
-test('keyboard exploration reveals off-screen countries on mobile and clears empty selections', async ({ page }) => {
+test('keyboard exploration reveals off-screen countries on mobile and Escape clears the selection', async ({
+  page
+}) => {
   await page.setViewportSize({ width: 390, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/travel/')
-  const chooser = page.locator('[data-travel-explorer] select')
+  const chooser = travelPicker(page)
+  await expect(page.locator('[data-ui-world-map-select]')).toBeEnabled()
   await chooser.focus()
-  await chooser.selectOption('JP')
+  await page.keyboard.press('j')
+  await expect(page.locator('[data-travel-picker] [data-ui-select-option][data-value="JP"]')).toBeFocused()
+  await page.keyboard.press('Enter')
   await expect(page.locator('[data-travel-place-name]')).toHaveText(['Tokyo', 'Osaka'])
-  await expect.poll(() => page.locator('[data-ui-world-map-viewport]').evaluate(element => element.scrollLeft)).toBeGreaterThan(0)
-  await chooser.selectOption('')
+  await expect(chooser).toBeFocused()
+  await expect
+    .poll(() => page.locator('[data-ui-world-map-viewport]').evaluate(element => element.scrollLeft))
+    .toBeGreaterThan(0)
+  // Escape first closes an open list, then the country details.
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('[data-travel-picker] [data-ui-select-list]')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('[data-travel-picker] [data-ui-select-list]')).toBeHidden()
+  await expect(page.locator('[data-travel-selection]')).toBeVisible()
+  await page.keyboard.press('Escape')
   await expect(page.locator('[data-travel-selection]')).toBeHidden()
+  await expect(chooser).toHaveText('Choose…')
 })
 
 for (const width of [375, 1440]) {
-  test(`editorial sections align with the hero and the notebook works by keyboard at ${width}px`, async ({ page }) => {
+  test(`editorial sections align with the notebook and the notebook works by keyboard at ${width}px`, async ({
+    page,
+    browserName
+  }) => {
     await page.setViewportSize({ width, height: 900 })
+    // The roots statement scrubs in word by word as it is scrolled to; audit it at rest.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/travel/')
-    const introduction = requireValue(await page.locator('[data-travel-intro]').boundingBox())
-    for (const section of await page.locator('[data-travel-section]').all()) {
+    const introduction = requireValue(await page.locator('#travel-countries').boundingBox())
+    const sections = page.locator('[data-travel-sheet] > section.mono-shell')
+    await expect(sections).toHaveCount(4)
+    for (const section of await sections.all()) {
       const bounds = requireValue(await section.boundingBox())
       expect(bounds.x).toBeCloseTo(introduction.x, 0)
       expect(bounds.width).toBeCloseTo(introduction.width, 0)
     }
-    const summary = page.locator('#travel-notebook summary')
-    await expect(summary).toHaveAccessibleName(`All ${travelCountries.length} countries & the places within them`)
-    await expect(page.locator('#country-jp')).toBeHidden()
-    await summary.focus()
-    await page.keyboard.press('Enter')
+    const notebook = page.locator('#travel-countries')
+    await expect(notebook.getByRole('heading', { level: 2 })).toHaveAccessibleName('Places I’ve kept along the way.')
     await expect(page.locator('#country-jp')).toBeVisible()
-    await expect(summary).toBeFocused()
+    const colombia = page.locator('#country-co').getByRole('link', { name: 'Colombia', exact: true })
+    await colombia.focus()
+    await page.keyboard.press(keyboardNavigationKeys(browserName).next)
+    await expect(page.locator('#country-us').getByRole('link', { name: 'United States', exact: true })).toBeFocused()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
     await expectNoUnexpectedAccessibilityViolations(page)
-    await page.keyboard.press('Space')
-    await expect(page.locator('#country-jp')).toBeHidden()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\/travel\/united-states\/$/u)
   })
 }
 
@@ -402,11 +453,23 @@ for (const width of [375, 390]) {
     await expect(page.locator('[data-ui-world-map-select]')).toBeEnabled()
     await expect(page.locator('[data-travel-explorer]')).toHaveAttribute('data-bound', 'true')
     const viewport = page.locator('[data-ui-world-map-viewport]')
+    // The atlas follows the stage; bring the map into view as a visitor scrolling to it would.
+    await viewport.evaluate(element => {
+      element.scrollIntoView({ block: 'center' })
+    })
     const map = requireValue(await viewport.boundingBox())
     const plot = requireValue(await page.locator('.ui-world-map__plot').boundingBox())
     expect(map.height).toBeGreaterThanOrEqual(512)
     expect(plot.height).toBeGreaterThanOrEqual(map.height - 1)
-    await expect(page.locator('[data-ui-world-map-country="CO"]')).toBeInViewport({ ratio: 1 })
+    // Colombia opens fully inside the map's own view. IntersectionObserver reports this SVG path
+    // a float short of 1 (0.9999995), so its box is compared with the map's bounds instead.
+    const colombia = page.locator('[data-ui-world-map-country="CO"]')
+    await expect(colombia).toBeInViewport()
+    const home = requireValue(await colombia.boundingBox())
+    expect(home.x).toBeGreaterThanOrEqual(map.x)
+    expect(home.x + home.width).toBeLessThanOrEqual(map.x + map.width)
+    expect(home.y).toBeGreaterThanOrEqual(map.y)
+    expect(home.y + home.height).toBeLessThanOrEqual(map.y + map.height)
     await page.locator('[data-ui-world-map-country="BR"]').click()
     const details = page.locator('[data-travel-selection]')
     await expect(details).toBeVisible()
@@ -423,33 +486,43 @@ for (const width of [375, 390]) {
   })
 }
 
-test('country notebook preserves partial lists, home copy, and matching silhouettes when switching destinations', async ({ page }) => {
+test('country notebook preserves partial lists, home copy, and matching silhouettes when switching destinations', async ({
+  page
+}) => {
   await page.goto('/travel/')
-  const chooser = page.locator('[data-ui-world-map-select]')
   const details = page.locator('[data-travel-selection]')
-  await expect(chooser).toBeEnabled()
-  await chooser.focus()
-  await chooser.selectOption('MX')
-  await expect(details.locator('[data-travel-place-name]')).toHaveText(['Mexico City (DF)', 'Cancún', 'Puebla', 'Querétaro'])
+  await chooseTravelCountry(page, 'MX')
+  await expect(details.locator('[data-travel-place-name]')).toHaveText([
+    'Mexico City (DF)',
+    'Cancún',
+    'Puebla',
+    'Querétaro'
+  ])
   await expect(details.locator('[data-travel-note]')).toContainText('there are more to add')
-  await expect(details.locator('[data-travel-silhouette] path')).toHaveAttribute('d', requireValue(await page.locator('[data-ui-world-map-country="MX"]').getAttribute('d')))
-  await chooser.selectOption('AR')
+  await expect(details.locator('[data-travel-silhouette] path')).toHaveAttribute(
+    'd',
+    requireValue(await page.locator('[data-ui-world-map-country="MX"]').getAttribute('d'))
+  )
+  await chooseTravelCountry(page, 'AR')
   await expect(details.locator('[data-travel-note]')).toContainText('Patagonia is a region')
-  await chooser.selectOption('CO')
+  await chooseTravelCountry(page, 'CO')
   const colombia = requireValue(travelCountries.find(country => country.code === 'CO'))
   await expect(details.locator('[data-travel-place-name]')).toHaveText([...colombia.places])
   await expect(details.locator('[data-travel-places-heading]')).toBeVisible()
   await expect(details.locator('[data-travel-note]')).toContainText('Medellín is where I live.')
   await expect(details.locator('[data-travel-empty]')).toBeHidden()
   await expect(details.locator('[data-travel-visits]')).toHaveText('Home country')
-  await chooser.selectOption('CA')
+  await chooseTravelCountry(page, 'CA')
   await expect(details.locator('[data-travel-empty]')).toContainText('Choose a highlighted country')
-  await expect(details.locator('[data-travel-silhouette] path')).toHaveAttribute('d', requireValue(await page.locator('[data-ui-world-map-country="CA"]').getAttribute('d')))
-  await expect(chooser).toBeFocused()
+  await expect(details.locator('[data-travel-silhouette] path')).toHaveAttribute(
+    'd',
+    requireValue(await page.locator('[data-ui-world-map-country="CA"]').getAttribute('d'))
+  )
+  await expect(travelPicker(page)).toHaveText('Choose…')
 })
 
 for (const width of [390, 1440]) {
-  test(`travel country picker stays visible and prioritizes notebook destinations at ${width}px`, async ({ page }) => {
+  test(`travel country picker stays visible and lists only notebook destinations at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/travel/')
     const chooser = page.getByRole('combobox', { name: 'Explore a country', exact: true })
@@ -461,21 +534,64 @@ for (const width of [390, 1440]) {
     expect(picker.height).toBeGreaterThanOrEqual(44)
     expect(picker.x).toBeGreaterThanOrEqual(0)
     expect(picker.x + picker.width).toBeLessThanOrEqual(width)
-    await expect(chooser.locator('optgroup[label="My notebook"] option')).toHaveCount(15)
-    await expect(chooser.locator('optgroup[label="My notebook"] option').first()).toHaveText('Colombia')
-    await chooser.selectOption('PY')
+    await chooser.click()
+    const options = page.getByRole('listbox', { name: 'Explore a country', exact: true }).getByRole('option')
+    await expect(options).toHaveText(travelCountries.map(country => country.name))
+    await expect(page.locator('[data-travel-picker] [data-ui-select-option][data-value="CA"]')).toHaveCount(0)
+    await options.filter({ hasText: 'Paraguay' }).click()
     await expect(page.locator('[data-travel-country]')).toHaveText('Paraguay')
     await expect(page.locator('[data-travel-next-country]')).toHaveText('Uruguay')
   })
 }
 
+test('the map shows one label, beside the hovered or the selected country', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/travel/')
+  await chooseTravelCountry(page, 'PY')
+  const label = page.locator('[data-ui-world-map-inspection]')
+  // Browser-drawn SVG titles would be a second tooltip.
+  await expect(page.locator('[data-ui-world-map-country] title')).toHaveCount(0)
+  await expect(label).toHaveText('Paraguay')
+  await expect(label).toBeVisible()
+  const paraguay = requireValue(await page.locator('[data-ui-world-map-country="PY"]').boundingBox())
+  const resting = requireValue(await label.boundingBox())
+  expect(Math.abs(resting.x + resting.width / 2 - (paraguay.x + paraguay.width / 2))).toBeLessThan(paraguay.width)
+  expect(resting.y + resting.height).toBeLessThanOrEqual(paraguay.y + paraguay.height)
+  const brazil = page.locator('[data-ui-world-map-country="BR"]')
+  await brazil.hover()
+  const pointer = requireValue(await brazil.boundingBox())
+  await expect(label).toHaveText('Brazil')
+  const following = requireValue(await label.boundingBox())
+  expect(Math.abs(following.x + following.width / 2 - (pointer.x + pointer.width / 2))).toBeLessThanOrEqual(2)
+  expect(following.y + following.height).toBeLessThan(pointer.y + pointer.height / 2)
+  await page.mouse.move(4, 4)
+  await expect(label).toHaveText('Paraguay')
+})
+
+test('on a wide, short screen the whole map is centred and the picker shares its screen', async ({ page }) => {
+  await page.setViewportSize({ width: 2560, height: 1080 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/travel/')
+  await expect(page.locator('[data-travel-explorer]')).toHaveAttribute('data-bound', 'true')
+  await page.locator('[data-ui-world-map-viewport]').evaluate(element => {
+    element.scrollIntoView({ block: 'start' })
+  })
+  const viewport = requireValue(await page.locator('[data-ui-world-map-viewport]').boundingBox())
+  const plot = requireValue(await page.locator('.ui-world-map__plot').boundingBox())
+  const left = plot.x - viewport.x
+  const right = viewport.x + viewport.width - plot.x - plot.width
+  expect(left).toBeGreaterThan(0)
+  expect(Math.abs(left - right)).toBeLessThanOrEqual(1)
+  expect(plot.y + plot.height).toBeLessThanOrEqual(viewport.y + viewport.height + 1)
+  await expect(travelPicker(page)).toBeInViewport({ ratio: 1 })
+})
+
 test('travel notebook navigation names destinations, wraps in both directions, and retains focus', async ({ page }) => {
   await page.goto('/travel/')
-  const chooser = page.locator('[data-ui-world-map-select]')
   const heading = page.locator('[data-travel-country]')
   const previous = page.locator('[data-travel-previous]')
   const next = page.locator('[data-travel-next]')
-  await chooser.selectOption('CO')
+  await chooseTravelCountry(page, 'CO')
   await expect(previous).toHaveAccessibleName('Previous country: Japan')
   await previous.focus()
   await page.keyboard.press('Enter')
@@ -484,23 +600,26 @@ test('travel notebook navigation names destinations, wraps in both directions, a
   await expect(next).toHaveAccessibleName('Next country Colombia')
   await next.click()
   await expect(heading).toHaveText('Colombia')
-  await expect(chooser).toHaveValue('CO')
+  await expect(travelPicker(page)).toHaveText('Colombia')
   await next.focus()
   await page.keyboard.press('Enter')
   await expect(heading).toHaveText('United States')
   await expect(next).toBeFocused()
-  await chooser.selectOption('CA')
+  await expect(travelPicker(page)).toHaveText('United States')
+  await chooseTravelCountry(page, 'CA')
   await expect(previous).toHaveAccessibleName('Previous country: Japan')
   await expect(next).toHaveAccessibleName('Next country Colombia')
 })
 
-test('closing travel details on a phone returns to the map without losing zoom or horizontal position', async ({ page }) => {
+test('closing travel details on a phone returns to the map without losing zoom or horizontal position', async ({
+  page
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/travel/')
   const viewport = page.locator('[data-ui-world-map-viewport]')
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
-  await page.locator('[data-ui-world-map-select]').selectOption('JP')
+  await chooseTravelCountry(page, 'JP')
   await expect(page.locator('[data-travel-country]')).toHaveText('Japan')
   const scrollLeft = await viewport.evaluate(element => element.scrollLeft)
   await page.locator('[data-travel-close]').click()
@@ -511,28 +630,23 @@ test('closing travel details on a phone returns to the map without losing zoom o
   expect(await viewport.evaluate(element => element.scrollLeft)).toBeCloseTo(scrollLeft, 0)
 })
 
-test('a pointer choice in the travel picker reveals the phone card without moving keyboard focus', async ({ page }) => {
+test('a pointer choice in the travel picker reveals the phone card and returns focus to the picker', async ({
+  page
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/travel/')
-  const chooser = page.locator('[data-ui-world-map-select]')
-  // V5 enables the native chooser after its asynchronous map enhancement.
-  await expect(chooser).toBeEnabled()
-  await chooser.focus()
-  await expect(chooser).toBeFocused()
-  await chooser.dispatchEvent('pointerdown', { pointerType: 'touch' })
-  await chooser.selectOption('PY')
+  await chooseTravelCountry(page, 'PY')
   await expect(page.locator('[data-travel-selection]')).toBeInViewport({ ratio: 1 })
-  await expect(chooser).toBeFocused()
+  await expect(travelPicker(page)).toBeFocused()
 })
 
 test('travel desktop cards leave the selected country visible on either side of the map', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/travel/')
-  const chooser = page.locator('[data-ui-world-map-select]')
   const details = page.locator('[data-travel-selection]')
   for (const code of ['PY', 'JP']) {
-    await chooser.selectOption(code)
+    await chooseTravelCountry(page, code)
     const card = requireValue(await details.boundingBox())
     const country = requireValue(await page.locator(`[data-ui-world-map-country="${code}"]`).boundingBox())
     expect(card.x + card.width <= country.x || card.x >= country.x + country.width).toBe(true)
@@ -541,18 +655,19 @@ test('travel desktop cards leave the selected country visible on either side of 
 
 test('passport folio preserves all notebook counts and places when changing countries', async ({ page }) => {
   await page.goto('/travel/')
-  const chooser = page.getByRole('combobox', { name: 'Explore a country', exact: true })
   const details = page.locator('[data-travel-selection]')
   for (const country of travelCountries) {
-    await chooser.selectOption(country.code)
+    await chooseTravelCountry(page, country.code)
     await expect(details.locator('h2')).toHaveText(country.name)
     await expect(details.locator('[data-travel-visits]')).toHaveText(getTravelVisitLabel(country))
     await expect(details.locator('[data-travel-visit-total]')).toHaveText(country.visits?.toString() ?? '')
     await expect(details.locator('[data-travel-visit-total]')).toBeVisible({ visible: country.visits !== null })
     await expect(details.locator('[data-travel-place-name]')).toHaveText([...country.places])
-    await expect(details.locator('[data-travel-place-number][aria-hidden="true"]')).toHaveText(country.places.map((_, index) => String(index + 1).padStart(2, '0')))
+    await expect(details.locator('[data-travel-place-number][aria-hidden="true"]')).toHaveText(
+      country.places.map((_, index) => String(index + 1).padStart(2, '0'))
+    )
   }
-  await chooser.selectOption('CA')
+  await chooseTravelCountry(page, 'CA')
   await expect(details.locator('[data-travel-visit-total]')).toBeHidden()
   await expect(details.locator('[data-travel-visit-total]')).toBeEmpty()
   await expect(details.locator('[data-travel-visits]')).toHaveText('No entry in my travel journal')
@@ -570,20 +685,33 @@ for (const theme of ['light', 'dark']) {
       document.documentElement.dataset.theme = `santi020k-${value}`
       document.documentElement.style.fontSize = '200%'
     }, theme)
-    const chooser = folio.getByRole('combobox', { name: 'Explore a country', exact: true })
-    await chooser.selectOption('GT')
+    await chooseTravelCountry(page, 'GT')
     await folio.getByRole('button', { name: 'Zoom in', exact: true }).click()
     await expect(folio.getByLabel('Zoom level', { exact: true })).toHaveText('150%')
-    expect(await folio.evaluate(element => {
-      const box = element.getBoundingClientRect()
-      const controls = [...element.querySelectorAll<HTMLButtonElement | HTMLSelectElement>('button:not([data-ui-world-map-zoom="fit"]), select')]
-      return element.scrollWidth <= element.clientWidth && controls.every(control => {
-        const rect = control.getBoundingClientRect()
-        return rect.width >= 44 && rect.height >= 44 &&
-          rect.left >= box.left && rect.right <= box.right &&
-          rect.top >= box.top && rect.bottom <= box.bottom
+    expect(
+      await folio.evaluate(element => {
+        const box = element.getBoundingClientRect()
+        const controls = [
+          ...element.querySelectorAll<HTMLButtonElement>(
+            '[data-ui-select-trigger], [data-slot="world-map-zoom-controls"] button:not([data-ui-world-map-zoom="fit"])'
+          )
+        ]
+        return (
+          element.scrollWidth <= element.clientWidth &&
+          controls.every(control => {
+            const rect = control.getBoundingClientRect()
+            return (
+              rect.width >= 44 &&
+              rect.height >= 44 &&
+              rect.left >= box.left &&
+              rect.right <= box.right &&
+              rect.top >= box.top &&
+              rect.bottom <= box.bottom
+            )
+          })
+        )
       })
-    })).toBe(true)
+    ).toBe(true)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await folio.getByRole('button', { name: 'Reset', exact: true }).click()
     await expect(folio.getByLabel('Zoom level', { exact: true })).toHaveText('100%')
@@ -594,16 +722,19 @@ for (const theme of ['light', 'dark']) {
     await page.setViewportSize({ width: 320, height: 700 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/travel/')
-    const regularHeadingSize = await page.locator('[data-travel-country]').evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize))
+    const regularHeadingSize = await page
+      .locator('[data-travel-country]')
+      .evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize))
     await page.evaluate(value => {
       document.documentElement.dataset.theme = `santi020k-${value}`
       document.documentElement.style.fontSize = '200%'
     }, theme)
-    const chooser = page.getByRole('combobox', { name: 'Explore a country', exact: true })
     const details = page.locator('[data-travel-selection]')
     for (const code of ['GT', 'MX', 'PY', 'CO', 'CA']) {
-      await chooser.selectOption(code)
-      expect(await details.locator('h2').evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThan(regularHeadingSize)
+      await chooseTravelCountry(page, code)
+      expect(
+        await details.locator('h2').evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize))
+      ).toBeGreaterThan(regularHeadingSize)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
       expect(await details.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
       const splitWords = await details.evaluate(element => {

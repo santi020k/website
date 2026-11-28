@@ -13,11 +13,13 @@ export const chapters = [...versions, current].map((era, index) => ({
   ...era,
   start: 4 + index * chapterDuration,
   still: 5.5 + index * chapterDuration,
-  change: [
-    'A personal introduction. Selected work. A place to begin.',
-    'A bolder identity. More writing. Room for projects.',
-    'One shared system. A growing family of products.',
-    'Warmer portraits. Sculpted type. A more personal studio.',
-    'Editorial spreads. Clear evidence. Connected stories.'
-  ][index] ?? era.description
+  change:
+    [
+      'A personal introduction. Selected work. A place to begin.',
+      'A bolder identity. More writing. Room for projects.',
+      'One shared system. A growing family of products.',
+      'Warmer portraits. Sculpted type. A more personal studio.',
+      'Editorial spreads. Clear evidence. Connected stories.',
+      'A monochrome stage. Poster type. One connected map.'
+    ][index] ?? era.description
 }))

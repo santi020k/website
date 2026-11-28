@@ -1,0 +1,358 @@
+---
+/**
+ * The Monochrome era's crosshair: a hairline down the viewport, one across it, and a brand
+ * dot where they meet. On a fine pointer the crosshair follows the mouse with a soft lag,
+ * and the dot opens into a label pill over anything marked `data-mono-cursor="Label"`
+ * (work cards read "View case study"). Two touches make it ours rather than the template's:
+ * the label types itself in behind a caret, and when the pointer rests the dot flattens
+ * into the `_` of the `>_` mark and blinks a few times before holding still. Touch,
+ * keyboard, and reduced-motion visitors keep the still guides at the centre. Landing pages
+ * opt in through Base's `guides` prop.
+ *
+ * Everything here is decorative: hidden from assistive technology and never takes input.
+ * The label repeats each card's purpose; the card's own link text still names it.
+ */
+---
+
+<site-guides aria-hidden="true">
+  <span data-site-guide="vertical" />
+  <span data-site-guide="horizontal" />
+  <span data-site-guide="cursor">
+    <span data-site-guide-dot />
+    <span data-site-guide-label>
+      <span data-site-guide-ghost />
+      <span data-site-guide-typed><span data-site-guide-text /><span data-site-guide-caret>_</span></span>
+    </span>
+  </span>
+</site-guides>
+
+<style>
+  /* The element generates no box: each guide is its own fixed layer, so its blend mode
+     mixes with the page rather than with an isolated, transparent group. */
+  site-guides { display: contents; }
+
+  [data-site-guide] {
+    position: fixed;
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  /* Difference with a faint white reads as a light rule over paper and as a lighter rule
+     over night and photography, in both themes, without a second colour. */
+  [data-site-guide="vertical"],
+  [data-site-guide="horizontal"] {
+    background: hsl(0 0% 100% / 0.17);
+    mix-blend-mode: difference;
+  }
+
+  [data-site-guide="vertical"] {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+  }
+
+  [data-site-guide="horizontal"] {
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 1px;
+  }
+
+  [data-site-guide="cursor"] {
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+  }
+
+  [data-site-guide-dot],
+  [data-site-guide-label] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    translate: -50% -50%;
+  }
+
+  /* The brand dot carries a paper ring so it reads over stages, photographs, and night. */
+  [data-site-guide-dot] {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: hsl(var(--brand-solid));
+    box-shadow: 0 0 0 3px hsl(0 0% 100% / 0.85);
+    transition:
+      scale 420ms var(--ease-mono),
+      opacity 240ms ease,
+      width 320ms var(--ease-mono),
+      height 320ms var(--ease-mono),
+      border-radius 320ms var(--ease-mono),
+      margin-top 320ms var(--ease-mono);
+  }
+
+  [data-site-guide-label] {
+    display: grid;
+    padding: 0.6875rem 1.125rem;
+    border-radius: 999px;
+    background: hsl(var(--brand-solid));
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: 0 1rem 2rem -1rem hsl(258 60% 8% / 0.6);
+    opacity: 0;
+    scale: 0;
+    transition: scale 520ms var(--ease-mono), opacity 200ms ease;
+  }
+
+  /* The ghost holds the whole label, so the pill opens at its final width while the
+     visible copy types in over it from the left. */
+  [data-site-guide-ghost],
+  [data-site-guide-typed] { grid-area: 1 / 1; }
+
+  [data-site-guide-ghost] { visibility: hidden; }
+
+  /* Live: the guides sit at the origin and the script moves them with transforms. */
+  site-guides[data-live] [data-site-guide="vertical"] { left: 0; }
+
+  site-guides[data-live] [data-site-guide="horizontal"] { top: 0; }
+
+  site-guides[data-live] [data-site-guide="cursor"] {
+    top: 0;
+    left: 0;
+  }
+
+  site-guides[data-live] :is([data-site-guide], [data-site-guide-dot]) { will-change: transform; }
+
+  site-guides[data-hover] [data-site-guide-dot] { scale: 0.55; }
+
+  site-guides[data-label] [data-site-guide-dot] {
+    opacity: 0;
+    scale: 0;
+  }
+
+  site-guides[data-label] [data-site-guide-label] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  site-guides[data-label] [data-site-guide-caret] { animation: site-guide-blink 1060ms steps(1, end) 4; }
+
+  /* At rest the dot becomes the underscore of the `>_` mark, sitting just under the pointer. */
+  site-guides[data-idle] [data-site-guide-dot] {
+    width: 0.875rem;
+    height: 0.1875rem;
+    margin-top: 0.375rem;
+    border-radius: 1px;
+    animation: site-guide-blink 1060ms steps(1, end) 4;
+  }
+
+  /* A terminal's rhythm four times, then a steady caret, so the decorative blink stays
+     under five seconds (WCAG 2.2.2). */
+  @keyframes site-guide-blink {
+    50% { opacity: 0; }
+  }
+
+  site-guides[data-away] [data-site-guide="cursor"] {
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  @media (max-width: 47.999rem) {
+    site-guides:not([data-live]) :is([data-site-guide="horizontal"], [data-site-guide="cursor"]) { display: none; }
+  }
+
+  @media print, (forced-colors: active) {
+    [data-site-guide] { display: none; }
+  }
+</style>
+
+<script>
+  const FOLLOW = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+  const INTERACTIVE = 'a[href], button, [role="button"], input, select, textarea, summary, label'
+
+  // How far each layer closes the gap to the pointer per frame: the rules trail, the dot leads.
+  const LINE_EASE = 0.12
+  const CURSOR_EASE = 0.24
+
+  // Rest this long (ms) and the dot becomes the caret; the label types one letter per step.
+  const IDLE_DELAY = 1100
+  const TYPE_STEP = 26
+
+  class SiteGuides extends HTMLElement {
+    controller: AbortController | null = null
+    frame = 0
+    target = { x: 0, y: 0 }
+    lines = { x: 0, y: 0 }
+    cursor = { x: 0, y: 0 }
+    vertical: HTMLElement | null = null
+    horizontal: HTMLElement | null = null
+    pointer: HTMLElement | null = null
+    ghost: HTMLElement | null = null
+    typed: HTMLElement | null = null
+    labelText = ''
+    idleTimer = 0
+    typeTimer = 0
+
+    connectedCallback() {
+      if (!window.matchMedia(FOLLOW).matches) return
+
+      this.vertical = this.querySelector('[data-site-guide="vertical"]')
+      this.horizontal = this.querySelector('[data-site-guide="horizontal"]')
+      this.pointer = this.querySelector('[data-site-guide="cursor"]')
+      this.ghost = this.querySelector('[data-site-guide-ghost]')
+      this.typed = this.querySelector('[data-site-guide-text]')
+      this.controller = new AbortController()
+
+      const { signal } = this.controller
+      const root = document.documentElement
+
+      document.addEventListener('pointermove', event => {
+        this.move(event)
+      }, { passive: true, signal })
+
+      document.addEventListener('pointerover', event => {
+        this.inspect(event.target)
+      }, { passive: true, signal })
+
+      root.addEventListener('pointerleave', () => {
+        this.away()
+      }, { signal })
+
+      window.addEventListener('blur', () => {
+        this.away()
+      }, { signal })
+
+      // Scrolling moves content under a still pointer; read what now sits beneath it.
+      // Scrolling also counts as activity, so the caret waits until the page settles.
+      window.addEventListener('scroll', () => {
+        if (!this.hasAttribute('data-live')) return
+
+        this.inspect(document.elementFromPoint(this.target.x, this.target.y))
+        this.wake()
+      }, { passive: true, signal })
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort()
+      this.controller = null
+      cancelAnimationFrame(this.frame)
+      this.frame = 0
+      clearTimeout(this.idleTimer)
+      this.idleTimer = 0
+      clearInterval(this.typeTimer)
+      this.typeTimer = 0
+    }
+
+    move(event: PointerEvent) {
+      if (event.pointerType !== 'mouse') return
+
+      this.target.x = event.clientX
+      this.target.y = event.clientY
+      this.removeAttribute('data-away')
+      this.wake()
+
+      if (!this.hasAttribute('data-live')) {
+        // Start from the centre the still guides drew, so the first move glides out of it.
+        const centre = { x: document.documentElement.clientWidth / 2, y: window.innerHeight / 2 }
+
+        this.lines = { ...centre }
+        this.cursor = { ...centre }
+        this.render()
+        this.setAttribute('data-live', '')
+      }
+
+      if (!this.frame) this.frame = requestAnimationFrame(this.tick)
+    }
+
+    inspect(node: EventTarget | null) {
+      const element = node instanceof Element ? node : null
+      const card = element?.closest<HTMLElement>('[data-mono-cursor]')
+      const text = card?.dataset.monoCursor
+
+      if (text) {
+        // Type only on the way in (or when the label changes), not on every pointerover.
+        if (!this.hasAttribute('data-label') || text !== this.labelText) this.type(text)
+
+        this.setAttribute('data-label', '')
+        this.removeAttribute('data-idle')
+      } else if (this.hasAttribute('data-label')) {
+        this.removeAttribute('data-label')
+        clearInterval(this.typeTimer)
+        this.typeTimer = 0
+      }
+
+      this.toggleAttribute('data-hover', !text && Boolean(element?.closest(INTERACTIVE)))
+    }
+
+    type(text: string) {
+      const letters = Array.from(text)
+      let count = 0
+
+      clearInterval(this.typeTimer)
+      this.labelText = text
+
+      if (this.ghost) this.ghost.textContent = `${text}_`
+
+      if (this.typed) this.typed.textContent = ''
+
+      this.typeTimer = window.setInterval(() => {
+        count += 1
+
+        if (this.typed) this.typed.textContent = letters.slice(0, count).join('')
+
+        if (count >= letters.length) {
+          clearInterval(this.typeTimer)
+          this.typeTimer = 0
+        }
+      }, TYPE_STEP)
+    }
+
+    // Any sign of life turns the caret back into the dot and restarts the rest timer.
+    wake(rearm = true) {
+      clearTimeout(this.idleTimer)
+      this.idleTimer = 0
+      this.removeAttribute('data-idle')
+
+      if (rearm) this.idleTimer = window.setTimeout(this.rest, IDLE_DELAY)
+    }
+
+    // Only a bare dot rests: never over a label pill, a link, or once the pointer has left.
+    rest = () => {
+      this.idleTimer = 0
+
+      if (this.hasAttribute('data-away') || this.hasAttribute('data-label') || this.hasAttribute('data-hover')) return
+
+      this.setAttribute('data-idle', '')
+    }
+
+    away() {
+      this.setAttribute('data-away', '')
+      this.wake(false)
+    }
+
+    tick = () => {
+      this.lines.x += (this.target.x - this.lines.x) * LINE_EASE
+      this.lines.y += (this.target.y - this.lines.y) * LINE_EASE
+      this.cursor.x += (this.target.x - this.cursor.x) * CURSOR_EASE
+      this.cursor.y += (this.target.y - this.cursor.y) * CURSOR_EASE
+      this.render()
+
+      const settled = Math.abs(this.target.x - this.lines.x) < 0.1 && Math.abs(this.target.y - this.lines.y) < 0.1
+
+      this.frame = settled ? 0 : requestAnimationFrame(this.tick)
+    }
+
+    render() {
+      if (this.vertical) this.vertical.style.transform = `translate3d(${this.lines.x}px, 0, 0)`
+
+      if (this.horizontal) this.horizontal.style.transform = `translate3d(0, ${this.lines.y}px, 0)`
+
+      if (this.pointer) this.pointer.style.transform = `translate3d(${this.cursor.x}px, ${this.cursor.y}px, 0)`
+    }
+  }
+
+  if (!customElements.get('site-guides')) customElements.define('site-guides', SiteGuides)
+</script>

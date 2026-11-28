@@ -3,8 +3,8 @@ title: "Integración y despliegue continuos para proyectos Next.js"
 description: "Crea un flujo CI/CD práctico para Next.js con GitHub Actions: instalación limpia, análisis, pruebas, verificación de compilación y despliegue de código validado."
 seoTitle: "CI/CD de Next.js con GitHub Actions"
 coverImage:
-  alt: "Artefactos de código atraviesan cinco controles verificados de entrega hacia una versión protegida"
-sourceHash: "f85e10cbb979"
+  alt: "Una pequeña esfera rueda por un circuito de cuatro rampas en zigzag hacia un recipiente al final, marcado con una luz verde"
+sourceHash: "8b5288b7b1ec"
 ---
 
 [Lee el artículo anterior: pruebas de componentes React con Vitest y React Testing Library](/es/blog/testing-react-components-with-vitest-and-react-testing-library/)

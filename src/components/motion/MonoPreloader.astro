@@ -1,0 +1,169 @@
+---
+/**
+ * The first-visit greeting: "Hello" in the languages of the places in the travel notebook,
+ * then the night panel lifts on a curve that flattens as it leaves. Every page carries it,
+ * and Base's boot script marks a visit (`data-intro` on <html>) once per visitor (again after
+ * 30 days), on whichever page the visit opens in a visible tab: never after a client-side
+ * navigation, with reduced motion, or without JavaScript.
+ *
+ * It is a real loader rather than a fixed delay. The words run once (about a second), then
+ * the panel lifts as soon as the page beneath can open: the fonts have loaded and, on pages
+ * that run the motion engine, it has placed the opening (or given up). Late pages keep it cycling for up to LONGEST, and any
+ * click, key, wheel, or touch lifts it at once.
+ *
+ * Everything visible runs on the compositor through the Web Animations API: the words are
+ * stacked and take turns by opacity, so they keep their rhythm while the page's scripts
+ * start up on the main thread, and the greeting never waits on the GSAP engine. When the
+ * panel starts to lift it sets `data-intro="lift"` and dispatches `santi020k:intro-lift`,
+ * which starts the opening. The mark is cleared when the lift ends, or after a timeout if a
+ * hidden tab has stopped its animations, so the page is never left covered.
+ */
+import { getLocale } from '@/i18n'
+
+const locale = getLocale(Astro.url.pathname)
+
+const greetings =
+  locale === 'es'
+    ? ['Hola', 'Hello', 'Olá', 'Bonjour', 'Ciao', 'Hallo']
+    : ['Hello', 'Hola', 'Olá', 'Bonjour', 'Ciao', 'Hallo']
+---
+
+<div aria-hidden="true" data-preloader>
+  <p>
+    <span data-preloader-dot />
+    <span data-preloader-words>{greetings.map(greeting => <span data-preloader-word>{greeting}</span>)}</span>
+  </p>
+  <svg data-preloader-edge preserveAspectRatio="none" viewBox="0 0 100 22"><path d="M0 0 L100 0 Q50 44 0 0 Z" /></svg>
+</div>
+
+<script is:inline>
+  // Inline, so the greeting starts with the first paint rather than after the page's modules
+  // download. Inline scripts are not bundled, so this stays plain JavaScript.
+  (() => {
+    const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)'
+    const EASE_LIFT = 'cubic-bezier(0.76, 0, 0.24, 1)'
+    // The first word holds long enough to read; the rest pass quickly. One full run takes
+    // about a second, and the panel never stays longer than LONGEST if the page is late.
+    const FIRST_WORD = 420
+    const NEXT_WORD = 115
+    const LONGEST = 2400
+    const LIFT = 800
+    const root = document.documentElement
+    const preloader = document.querySelector('[data-preloader]')
+    const line = preloader?.querySelector('p')
+    const words = [...(preloader?.querySelectorAll('[data-preloader-word]') ?? [])]
+    const edge = preloader?.querySelector('[data-preloader-edge]')
+    // Only the boot script's mark starts the greeting: '' while it shows, 'skip' once the
+    // visitor has asked to come in (Base listens for that from the first moment).
+    // ClientRouter runs this script again after each navigation, when there is no mark.
+    const waiting = () => root.dataset.intro === '' || root.dataset.intro === 'skip'
+
+    if (!waiting() || !preloader || !line || words.length === 0) return
+
+    const started = performance.now()
+    let fontsReady = false
+    let wake = null
+    // Stop, rather than reopen the panel, once Base's failsafe has cleared the mark or a
+    // navigation has swapped this document's body out. The stage beneath is ready once the
+    // engine has placed its opening (or given up) and the fonts are in, so lifting never
+    // reveals an empty or reflowing hero.
+    const showing = () => waiting() && preloader.isConnected
+    const skipped = () => root.dataset.intro === 'skip'
+    const pageReady = () => fontsReady && root.dataset.motion !== 'pending'
+
+    // A pause that a visitor's input cuts short.
+    const wait = ms => new Promise(resolve => {
+      const timer = setTimeout(resolve, ms)
+
+      wake = () => {
+        clearTimeout(timer)
+
+        resolve()
+      }
+    })
+
+    // A skip cuts the current pause short.
+    const skip = () => {
+      wake?.()
+    }
+
+    const lift = () => {
+      if (!preloader.isConnected) return
+
+      root.dataset.intro = 'lift'
+
+      document.dispatchEvent(new CustomEvent('santi020k:intro-lift'))
+    }
+
+    // The first word rises in and holds. From FIRST_WORD on, every word owns one slot of a
+    // repeating cycle that starts with the second word, so the run reads Hola, Olá, …,
+    // Hello and goes round again if the page is still on its way.
+    const cycle = NEXT_WORD * words.length
+
+    words[0].animate([{ opacity: 0, transform: 'translateY(0.35em)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: EASE_OUT, fill: 'backwards' })
+
+    const turns = words.map((word, index) => {
+      const slot = (index + words.length - 1) % words.length
+      const from = slot / words.length
+      const to = (slot + 1) / words.length
+
+      return word.animate([
+        { offset: 0, opacity: 0 },
+        { offset: from, opacity: 0 },
+        { offset: from, opacity: 1 },
+        { offset: to, opacity: 1 },
+        { offset: to, opacity: 0 },
+        { offset: 1, opacity: 0 }
+      ], { delay: FIRST_WORD, duration: cycle, iterations: Infinity })
+    })
+
+    const run = async () => {
+      // One full run, then as many quick checks as the page needs, within LONGEST.
+      if (!skipped()) await wait(FIRST_WORD + cycle)
+
+      while (showing() && !skipped() && !pageReady() && performance.now() - started < LONGEST) await wait(50)
+
+      document.removeEventListener('santi020k:intro-skip', skip)
+
+      if (!showing()) return
+
+      // Hold whichever word is up while it leaves with the panel.
+      for (const turn of turns) turn.pause()
+
+      const panel = preloader.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: LIFT, easing: EASE_LIFT, fill: 'forwards' })
+
+      edge?.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: LIFT, easing: EASE_LIFT, fill: 'forwards' })
+
+      line.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-1em)' }], { duration: LIFT / 2, easing: EASE_LIFT, fill: 'forwards' })
+
+      // The opening starts as the panel clears its top, or at once for a visitor who skipped.
+      if (skipped()) lift()
+      else setTimeout(lift, 200)
+
+      // A tab hidden mid-lift stops its animations; the timeout uncovers the page anyway.
+      try {
+        await Promise.race([panel.finished, new Promise(resolve => setTimeout(resolve, LIFT + 600))])
+      } catch {
+        // A cancelled lift still ends below.
+      } finally {
+        if (preloader.isConnected) {
+          if (waiting()) lift()
+
+          delete root.dataset.intro
+        }
+
+        for (const turn of turns) turn.cancel()
+      }
+    }
+
+    document.addEventListener('santi020k:intro-skip', skip)
+
+    void (async () => {
+      await document.fonts.ready
+
+      fontsReady = true
+    })()
+
+    void run()
+  })()
+</script>

@@ -1,7 +1,6 @@
 ---
-import type { ImageMetadata } from 'astro'
-
 import Image from '@santi020k/lumen-astro/components/Image'
+import type { ImageMetadata } from 'astro'
 
 import { getLocale } from '@/i18n'
 import { projectStoryTranslator } from '@/i18n/project-story'
@@ -45,7 +44,7 @@ const { src, alt, caption } = Astro.props
   [data-context-copy] :global(p) { margin: 0; color: hsl(var(--ink-soft)); font-size: 1rem; line-height: 1.9; }
   [data-context-copy] :global(p + p) { margin-top: 1rem; }
   [data-context-figure] { margin: 0; min-width: 0; border-inline-start: 1px solid hsl(var(--line)); padding-inline-start: 1.25rem; }
-  [data-context-image] { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 1.25rem 1.25rem 0.3125rem 1.25rem; box-shadow: none; }
+  [data-context-image] { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: var(--radius-mono); box-shadow: none; }
   [data-context-figure] figcaption { padding-top: 0.75rem; color: hsl(var(--ink-soft)); font-size: 0.6875rem; line-height: 1.7; overflow-wrap: anywhere; }
   [data-context-figure] figcaption span { display: block; color: hsl(var(--brand)); font-weight: 500; }
   :global([data-theme='santi020k-dark']) [data-context-figure] figcaption span { color: hsl(var(--accent)); }

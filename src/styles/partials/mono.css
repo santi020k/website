@@ -1,0 +1,633 @@
+/* ─── v6 Monochrome primitives ────────────────────────────────────────────────
+ * Shared by the home page, /work/, and the shell. The language is small and strict:
+ * parenthetical labels, superscript counts, black pills, whitesmoke stages, and
+ * sheets that rise on a shallow arc. docs/monochrome-style-guide.md explains each.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* (Label): the parentheses are drawn, so assistive technology reads only the word. */
+@utility mono-label {
+  &::before {
+    color: hsl(var(--brand));
+    content: "(";
+    content: "(" / "";
+  }
+
+  &::after {
+    color: hsl(var(--brand));
+    content: ")";
+    content: ")" / "";
+  }
+}
+
+@utility mono-kicker {
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+/* Superscript collection counts beside display headings: Work (4). */
+@utility mono-count {
+  margin-left: 0.12em;
+  color: hsl(var(--brand));
+  font-size: max(0.75rem, 0.2em);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: top;
+}
+
+/* A count beside a display title sits on the title's last line, its figures level with the
+   title's x-height. The title's size is registered as a length, so the count can read it in
+   its own units. Not the top of the line box, where it floated above the capitals, and not the
+   cap height: display titles are set tight (line-height 0.9), so the line above hangs its
+   descenders (the y of "enjoy," or "my") down to the capitals of the last line, right where a
+   cap-height count would sit. The motion engine keeps counts out of its letter split
+   (splitHeading in mono-motion.ts), because a word mask would undo this alignment. */
+@property --mono-head-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:is(.mono-title, [data-mono-stage-title], [data-mono-head] > :is(h2, h3), .work-heading) {
+  --mono-head-size: 1em;
+}
+
+:is(.mono-title, [data-mono-stage-title], [data-mono-head] > :is(h2, h3), .work-heading) > .mono-count {
+  line-height: 1;
+  vertical-align: calc(0.55 * var(--mono-head-size) - 0.73em);
+}
+
+/* The call to action. It never moves: on hover or keyboard focus a fill rises from below on
+   a shallow arc (the sheet's curve) while the RollText label rolls up in step, and once the
+   pill is covered its own background takes the fill colour so no dark fringe survives at the
+   rounded edge. Leaving drops the fill straight back. Each tone sets the four colours. */
+@utility mono-pill {
+  --pill-bg: hsl(var(--ink));
+  --pill-fg: hsl(var(--canvas));
+  --pill-fill: hsl(var(--brand-solid));
+  --pill-fill-fg: #fff;
+  --pill-shadow: 0 1.25rem 2rem -1rem hsl(0 0% 0% / 0.45);
+  --pill-fill-shadow: 0 1.5rem 2.25rem -1rem hsl(var(--brand-solid) / 0.55);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.625rem;
+  min-height: 3rem;
+  padding: 0.5rem min(1.5rem, 5vw);
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--pill-bg);
+  color: var(--pill-fg);
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  box-shadow: var(--pill-shadow);
+  /* The label flips colour as the fill passes it, so it never sits grey on either colour. */
+  transition:
+    background-color 0s,
+    color 140ms ease 60ms,
+    box-shadow 480ms var(--ease-mono);
+
+  /* Twice the pill's height with an arched top; it waits just below the pill. */
+  &::before {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: -12%;
+    width: 124%;
+    height: 200%;
+    border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+    background-color: var(--pill-fill);
+    content: "";
+    pointer-events: none;
+    translate: 0 50%;
+    transition: translate 560ms var(--ease-mono);
+  }
+
+  &:is(:hover, :focus-visible) {
+    background-color: var(--pill-fill);
+    color: var(--pill-fill-fg);
+    box-shadow: var(--pill-fill-shadow);
+    transition:
+      background-color 0s 360ms,
+      color 140ms ease 20ms,
+      box-shadow 480ms var(--ease-mono);
+  }
+
+  &:is(:hover, :focus-visible)::before {
+    translate: 0 -25%;
+  }
+
+  &:focus-visible {
+    outline: 2px solid hsl(var(--ink));
+    outline-offset: 3px;
+  }
+
+  & svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &[data-tone="paper"] {
+    --pill-bg: var(--color-mono-paper);
+    --pill-fg: var(--color-mono-night);
+  }
+
+  &[data-tone="paper"]:focus-visible {
+    outline-color: var(--color-mono-paper);
+  }
+
+  &[data-tone="outline"] {
+    --pill-bg: transparent;
+    --pill-fg: hsl(var(--ink));
+    --pill-shadow: inset 0 0 0 1px hsl(var(--line));
+    --pill-fill-shadow: inset 0 0 0 1px hsl(var(--brand-solid));
+  }
+
+  &[data-tone="brand"] {
+    --pill-bg: hsl(var(--brand-solid));
+    --pill-fg: #fff;
+    --pill-fill: hsl(var(--ink));
+    --pill-fill-fg: hsl(var(--canvas));
+    --pill-fill-shadow: var(--pill-shadow);
+  }
+
+  /* Without motion the colours simply cross-fade. */
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      display: none;
+    }
+
+    &,
+    &:is(:hover, :focus-visible) {
+      transition:
+        background-color 200ms ease,
+        color 200ms ease,
+        box-shadow 200ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonText;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  @media print {
+    box-shadow: none;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+/* The arc lengths and the progress the motion engine scrubs are registered as non-inherited.
+   Every element that draws an arc sets its own values (the sheets below, the About chapters
+   band, the stage hang, the article's after-sheet, the résumé sheet), so nothing inherits
+   them, and a scrubbed frame restyles the sheet alone instead of the whole page inside it. */
+@property --mono-arc-progress {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.38;
+}
+@property --mono-arc-end-progress {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.42;
+}
+@property --mono-arc {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --mono-arc-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* A section that rises over the one before it on a shallow, full-width arc. */
+@utility mono-sheet {
+  /* 0 is flat, 1 is the deepest arc; the motion engine scrubs the progress as it rises. */
+  --mono-arc-progress: 0.38;
+  --mono-arc: calc(var(--mono-arc-flat) + (var(--mono-arc-deep) - var(--mono-arc-flat)) * var(--mono-arc-progress));
+  position: relative;
+  z-index: 1;
+  border-radius: 50% 50% 0 0 / var(--mono-arc) var(--mono-arc) 0 0;
+  background: hsl(var(--canvas));
+}
+
+/* A sheet that also hangs into the next section on a lower half ellipse, which the motion
+   engine flattens as it leaves (--mono-arc-end-progress). The contact panel tucks under it
+   by the deepest the arc gets (components/mono-contact.css). A surface that continues a
+   sheet without its own top arc (the article's after-sheet) uses the same lengths. */
+[data-mono-sheet-end] {
+  --mono-arc-end-progress: 0.42;
+  --mono-arc-end: calc(
+    clamp(1rem, 2vw, 2rem) +
+    (clamp(4rem, 14vw, 13rem) - clamp(1rem, 2vw, 2rem)) *
+    var(--mono-arc-end-progress)
+  );
+}
+
+[data-mono-sheet][data-mono-sheet-end] {
+  z-index: 2;
+  border-radius: 50% 50% 50% 50% / var(--mono-arc) var(--mono-arc) var(--mono-arc-end) var(--mono-arc-end);
+}
+
+/* Display type for section titles: tight Inter Display at the optical size of a poster. */
+@utility mono-title {
+  color: hsl(var(--ink));
+  font-size: clamp(3rem, 7.5vw, calc(7.5 * var(--mono-rem)));
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+@utility mono-statement {
+  color: hsl(var(--ink));
+  font-size: clamp(1.75rem, 3.4vw, calc(3.25 * var(--mono-rem)));
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Media frames: a fixed crop that the image settles into as it enters. */
+@utility mono-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-mono);
+  background: hsl(var(--surface-strong));
+  isolation: isolate;
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 900ms var(--ease-mono);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(a:hover, a:focus-visible) & img {
+      scale: 1.04;
+    }
+  }
+}
+
+/* Captions on photography: a paper chip in the corner of the frame. */
+@utility mono-chip {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  /* Name and handle share a line when they fit; with enlarged text on a narrow frame the
+     handle drops under the name instead of running past the frame's clip. */
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.375rem;
+  max-width: calc(100% - 1.5rem);
+  overflow-wrap: anywhere;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 0.375rem;
+  background: var(--color-mono-paper);
+  color: var(--color-mono-night);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+
+  & > :first-child {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  & > span:last-child {
+    color: hsl(0 0% 40%);
+    font-weight: 500;
+  }
+
+  /* A year mark takes the chip's ink, so its soft century keeps AA contrast on the paper. */
+  & > [data-year-mark]:last-child {
+    color: inherit;
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Motion lives in src/components/motion/mono-motion.ts (GSAP + Lenis) and only enhances:
+   without JavaScript, or with reduced motion, every element above is already at rest. */
+
+/* The curtain over a work frame while motion runs (mono-motion.ts revealFrames). It takes the
+   colour of the surface around the frame: set --mono-curtain where that surface changes. */
+[data-mono-curtain] {
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  background: var(--mono-curtain, hsl(var(--canvas)));
+  pointer-events: none;
+}
+
+:root[data-theme="santi020k-dark"] :is([data-mono-home], [data-work-sheet]) {
+  --mono-curtain: hsl(var(--surface));
+}
+
+/* Under a curtain the frame takes the same colour, so no placeholder shows at its corners. */
+[data-mono-mask]:has(> [data-mono-curtain]) {
+  background: var(--mono-curtain, hsl(var(--canvas)));
+}
+
+/* The Monochrome content measure: wider than the v5 frame, with one fluid gutter. */
+@utility mono-shell {
+  width: 100%;
+  max-width: var(--mono-measure);
+  margin-inline: auto;
+  padding-inline: var(--mono-gutter);
+}
+
+/* Wide and ultrawide screens: --mono-rem is exactly 1rem up to a 1920px viewport and grows
+   with the viewport beyond it (to 1.5625rem at 3000px). The measure and the stage are sized
+   in it, so the studio layout scales as one piece instead of stranding a 96rem column in a
+   sea of margin. Below 1920px nothing changes; the 1rem floor keeps the user's text size. */
+:root {
+  --mono-rem: clamp(1rem, 0.8334vw, 1.5625rem);
+  --mono-measure: calc(96 * var(--mono-rem));
+  --mono-gutter: clamp(1.25rem, 2.4vw, calc(2 * var(--mono-rem)));
+  /* The two ends of the arc every rising sheet and the footer share: flat once settled,
+     deep as it enters. The contact panel reads the deep end to stay under the footer's
+     corners (components/mono-contact.css). */
+  --mono-arc-flat: clamp(1.5rem, 3vw, 3rem);
+  --mono-arc-deep: clamp(4rem, 16vw, calc(15 * var(--mono-rem)));
+  /* The bar scales in steps alongside (nav.css); openings that slide under it read the
+     same value to keep their top edge flush. --hero-header on home and /work/ is the bar's
+     top padding (0.75rem; framed bars drop the bottom one) plus its 4rem height. */
+  --mono-bar-zoom: 1;
+}
+
+@media (min-width: 135rem) {
+  :root {
+    --mono-bar-zoom: 1.125;
+  }
+}
+
+@media (min-width: 150rem) {
+  :root {
+    --mono-bar-zoom: 1.25;
+  }
+}
+
+@media (min-width: 170rem) {
+  :root {
+    --mono-bar-zoom: 1.375;
+  }
+}
+
+@media (min-width: 187.5rem) {
+  :root {
+    --mono-bar-zoom: 1.5;
+  }
+}
+
+/* The bar and footer follow the studio measure and zoom only on the studio pages (home and
+   /work/, marked by Base's `guides` prop); reading pages keep the 96rem shell at 1x. */
+body {
+  --mono-shell-measure: 96rem;
+  --mono-shell-zoom: 1;
+}
+
+body[data-studio] {
+  --mono-shell-measure: var(--mono-measure);
+  --mono-shell-zoom: var(--mono-bar-zoom);
+}
+
+@utility mono-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+
+  & svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* The arrow's box matches its glyph and keeps its size, so a long label wraps instead of
+     the glyph spilling past the link (enlarged text in a narrow aside). */
+  & > [data-arrow-exchange] {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* Smooth scrolling (Lenis) owns the scroll position on motion pages; native smooth
+   behavior would fight it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Split-text masks: room for ascenders and descenders inside each clipped word or line. */
+.motion-word-mask,
+.motion-line-mask {
+  margin-block: -0.12em -0.16em;
+  padding-block: 0.12em 0.16em;
+}
+
+/* Hover roll (atoms/RollText.astro): the label slides up and its text-shadow twin rises into
+   place. Fine pointers only, never in forced colours, and single-line: on narrow screens or
+   at large text sizes, labels may wrap, so they stay plain. */
+[data-roll] {
+  display: inline-block;
+  max-width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (
+    min-width: 40rem
+  ) {
+  [data-roll] {
+    --roll-distance: 1.5em;
+    line-height: 1.2;
+    vertical-align: top;
+    white-space: nowrap;
+    clip-path: inset(0 -0.3em);
+  }
+
+  [data-roll] > span {
+    display: inline-block;
+    text-shadow: 0 var(--roll-distance) currentcolor;
+    transition: translate 560ms var(--ease-mono);
+  }
+
+  :is(a, button):is(:hover, :focus-visible) [data-roll] > span {
+    translate: 0 calc(-1 * var(--roll-distance));
+  }
+}
+
+/* Year mark (atoms/YearMark.astro): the century soft, the last two digits on odometer reels
+   one line tall, and the brand period. At rest each reel sits on its middle turn. Where the
+   engine runs it waits at zero (pending, then armed) and rolls into place when first seen
+   (rolling); inside a link it spins into the third turn on hover or focus and snaps back to
+   the same digit when released. */
+[data-year-mark] {
+  white-space: nowrap;
+}
+
+[data-year-mark-glyphs] {
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* The soft century still meets WCAG AA. 0.6 clears 4.5:1 for text-size marks in ink on the
+   canvas and the stage in both themes. Display-size marks (24px and up) only need 3:1, so they
+   keep a lighter 0.5; marks set in violet or an already soft ink need 0.8. Hosts tune it with
+   --year-mark-soft. Marks set over photographs in a blend mode are decoration on the image. */
+[data-year-mark-century] {
+  opacity: var(--year-mark-soft, 0.6);
+}
+
+:is([data-work-row-year], [data-resume-stamp], [data-session-year], [data-about-year-mark], [data-about-chapter-year]) {
+  --year-mark-soft: 0.5;
+}
+
+:is([data-history-era-stamp], [data-technology-project-year], [data-about-talk-year]) {
+  --year-mark-soft: 0.8;
+}
+
+[data-year-mark-digit] {
+  display: block;
+  height: 1em;
+  overflow: clip;
+}
+
+[data-year-mark-reel] {
+  display: block;
+  white-space: pre;
+  translate: 0 calc(-1em * (var(--digit) + 10));
+}
+
+[data-year-mark-period] {
+  color: hsl(var(--brand-solid));
+}
+
+html[data-motion="pending"] [data-year-mark-reel],
+[data-year-mark="armed"] [data-year-mark-reel] {
+  translate: 0 0;
+}
+
+[data-year-mark="rolling"] [data-year-mark-reel] {
+  transition: translate 1.6s var(--ease-mono) calc(var(--digit-index) * 0.14s);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a:is(:hover, :focus-visible) [data-year-mark-reel] {
+    translate: 0 calc(-1em * (var(--digit) + 20));
+    transition: translate 1.1s var(--ease-mono) calc(var(--digit-index) * 0.07s);
+  }
+}
+
+/* ─── First-visit greeting ────────────────────────────────────────────────── */
+/* components/motion/MonoPreloader.astro, on every page: night panel, cycling words, and a
+   curved lower edge as it lifts. `data-intro` is "" while it shows, "skip" once the visitor
+   asks to come in, and "lift" as it leaves; Base's boot script sets it before first paint on
+   the page a visit opens. */
+[data-preloader] {
+  display: none;
+}
+
+html[data-intro] {
+  overflow: clip;
+}
+
+html[data-intro] [data-preloader] {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--color-mono-night);
+  color: #fff;
+}
+
+[data-preloader] p {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: #fff;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+/* The words share one cell and take turns by opacity (the cycle runs on the compositor).
+   The cell is as wide as the longest word, so the dot holds still while they change. */
+[data-preloader-words] {
+  display: grid;
+}
+
+[data-preloader-word] {
+  grid-area: 1 / 1;
+}
+
+[data-preloader-word] + [data-preloader-word] {
+  opacity: 0;
+}
+
+[data-preloader-dot] {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-mono-violet);
+}
+
+/* The lower edge bulges as the panel starts to lift and flattens as it leaves. */
+[data-preloader-edge] {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 20vh;
+  fill: var(--color-mono-night);
+  transform-origin: 50% 0;
+}

@@ -1,9 +1,8 @@
 ---
-import { getLocalizedProject } from '@/utils/content-translations'
-import { getProjectNotesLabel, getProjectStageLabel } from '@/utils/project-meta'
-
 import { getLocale } from '@/i18n'
 import { localizeCollectionSource } from '@/i18n/collection-copy'
+import { getLocalizedProject } from '@/utils/content-translations'
+import { getProjectNotesLabel, getProjectStageLabel } from '@/utils/project-meta'
 
 interface Props {
   headingId: string
@@ -17,8 +16,8 @@ if (project?.data.notesLayout !== 'context-lead') {
   throw new Error(`Project ${projectId} must declare notesLayout: context-lead before rendering its authored opening.`)
 }
 
-const label = getProjectNotesLabel(project.data.typesId)
-const stage = getProjectStageLabel(project.data.typesId, project.data.endingDate, project.data.draft)
+const label = getProjectNotesLabel(project.data.kind)
+const stage = getProjectStageLabel(project.data.kind, project.data.endingDate, project.data.draft)
 ---
 
 <section aria-labelledby={headingId} class="not-prose" data-project-context-lead>
@@ -30,20 +29,20 @@ const stage = getProjectStageLabel(project.data.typesId, project.data.endingDate
 </section>
 
 <style>
+  /* v6: the story's opening, as the reference studio's labelled statements: a (Label) row with
+     the stage at its end, the heading at statement size, a ruled reading brief, and the lead. */
   [data-project-context-lead] {
     container: project-context / inline-size;
-    border-top: 1px solid hsl(var(--line));
-    padding-top: 1.5rem;
     color: hsl(var(--ink));
   }
 
   [data-context-meta] {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1.875rem;
+    gap: 0.5rem 1rem;
+    margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
   }
 
   [data-context-meta] p {
@@ -51,27 +50,25 @@ const stage = getProjectStageLabel(project.data.typesId, project.data.endingDate
     margin: 0;
     color: hsl(var(--ink-soft));
     font-size: 0.8125rem;
-    line-height: 1.6;
+    font-weight: 500;
+    line-height: 1.5;
     overflow-wrap: anywhere;
   }
 
-  [data-context-meta] [data-context-label] {
-    color: hsl(var(--brand));
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
+  [data-context-meta] [data-context-label] { color: hsl(var(--ink)); }
 
-  :global([data-theme='santi020k-dark']) [data-context-meta] [data-context-label] {
-    color: hsl(var(--accent));
-  }
+  [data-context-meta] [data-context-label]::before { color: hsl(var(--brand)); content: "(" / ""; }
+
+  [data-context-meta] [data-context-label]::after { color: hsl(var(--brand)); content: ")" / ""; }
 
   [data-project-context-lead] :global(h2) {
     margin: 0;
     border: 0;
     padding: 0;
     color: hsl(var(--ink));
-    font: 500 2rem/1.25 var(--font-sans);
-    letter-spacing: -0.035em;
+    font: 600 clamp(1.875rem, 3vw, 2.75rem)/1.02 var(--font-sans);
+    letter-spacing: -0.05em;
+    text-wrap: pretty;
     hyphens: none;
     overflow-wrap: anywhere;
   }
@@ -79,17 +76,13 @@ const stage = getProjectStageLabel(project.data.typesId, project.data.endingDate
   [data-project-context-lead] :global(h2::after) { content: none; }
 
   [data-project-context-lead] :global([data-project-reading-brief]) {
-    --brief-accent: hsl(var(--brand));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.25rem 1.5rem;
-    margin: 1.75rem 0;
-    border-block: 1px solid hsl(var(--line));
-    padding-block: 1.375rem;
-  }
-
-  :global([data-theme='santi020k-dark']) [data-project-context-lead] :global([data-project-reading-brief]) {
-    --brief-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
+    margin: clamp(1.5rem, 3vw, 2.25rem) 0;
+    border-top: 1px solid hsl(var(--ink));
+    border-bottom: 1px solid hsl(var(--line));
+    padding-block: 1.125rem;
   }
 
   [data-project-context-lead] :global([data-project-reading-brief] > div) {
@@ -104,17 +97,18 @@ const stage = getProjectStageLabel(project.data.typesId, project.data.endingDate
     color: hsl(var(--ink-soft));
     font-size: 0.8125rem;
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.5;
     overflow-wrap: anywhere;
   }
 
   [data-project-context-lead] :global([data-project-reading-brief] dd) {
     grid-row: 1;
     margin: 0;
-    color: var(--brief-accent);
+    color: hsl(var(--ink));
     font-size: 1.375rem;
-    font-weight: 500;
-    line-height: 1.4;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
     overflow-wrap: anywhere;
   }
 
@@ -122,12 +116,20 @@ const stage = getProjectStageLabel(project.data.typesId, project.data.endingDate
     margin: 1.5rem 0 0;
     color: hsl(var(--ink-soft));
     font-size: 1.125rem;
-    line-height: 1.8;
+    line-height: 1.75;
+  }
+
+  [data-project-context-lead] :global(h2 ~ p:first-of-type) {
+    color: hsl(var(--ink));
+    font-size: clamp(1.1875rem, 1.5vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
   }
 
   [data-project-context-lead] :global(strong) {
     color: hsl(var(--ink));
-    font-weight: 500;
+    font-weight: 600;
   }
 
   @container project-context (width < 35rem) {

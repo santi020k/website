@@ -3,9 +3,9 @@ title: "Configuring MongoDB with Homebrew on macOS: Converting a Standalone Inst
 seoTitle: "MongoDB Replica Set on macOS with Homebrew"
 description: "Convert a standalone MongoDB instance to a replica set on macOS using Homebrew. Covers mongod.conf changes, replication settings, and local verification steps."
 publishDate: "2024-04-05T18:33:37.000Z"
-tags: ["mongo", "configuration", "homebrew", "mac"]
+tags: ["developer-tools", "macos"]
 coverImage:
-  alt: "A standalone database node becoming three synchronized nodes in a replication ring"
+  alt: "One database cylinder on its own base leads to three identical cylinders on a shared base, linked by a green ring"
   src: "./cover.webp"
 canonicalUrl: "https://towardsdev.com/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set-482623476dcf"
 originalPublication:

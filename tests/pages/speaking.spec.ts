@@ -1,7 +1,30 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations, waitForVisibleAnimations } from '../helpers/accessibility'
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
+
+// A focus move scrolls the page natively, and the smooth scroller (Lenis) treats the next 400ms
+// as a native scroll, during which an in-page jump starts from a stale position. Wait until the
+// page has been still for longer than that window, as it is when a person presses Enter.
+const settleScroll = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<void>(resolve => {
+        let timer = setTimeout(done, 450)
+
+        function done() {
+          removeEventListener('scroll', restart)
+          resolve()
+        }
+
+        function restart() {
+          clearTimeout(timer)
+          timer = setTimeout(done, 450)
+        }
+
+        addEventListener('scroll', restart, { passive: true })
+      })
+  )
 
 test.describe('Speaking page', () => {
   test.beforeEach(async ({ page }) => {
@@ -21,23 +44,33 @@ test.describe('Speaking page', () => {
     await expect(page.getByRole('heading', { name: /Available formats/i, level: 2 })).toBeVisible()
   })
 
-  test('statistic captions connect to supporting work in the same tab', async ({ page, request }) => {
-    const sources = page.locator('[data-stats-section] [data-stat-source]').getByRole('link')
-    await expect(sources).toHaveText(['Career timeline', 'ReactJS Colombia', 'Read the articles'])
+  test('statistics count the talk record and the topics lead to the writing in the same tab', async ({
+    page,
+    request
+  }) => {
+    const stats = page.locator('[data-speaking-stats] [data-speaking-stat]')
+    await expect(stats.locator('[data-speaking-stat-label]')).toHaveText(['Talks', 'Events', 'Years on record'])
+    await expect(stats.locator('[data-speaking-stat-description]')).toHaveText([
+      'Public and private sessions on record.',
+      'Meetups, communities, and companies that hosted a session.',
+      'From the first talk on record in 2017 to the latest in 2024.'
+    ])
+    await expect(stats.first().locator('[data-speaking-stat-value]')).toContainText(
+      String(await page.locator('[data-speaking-row]').count())
+    )
 
-    for (const source of await sources.all()) {
-      await expect(source).not.toHaveAttribute('target', '_blank')
-      const href = await source.evaluate((anchor: HTMLAnchorElement) => anchor.pathname)
-      expect((await request.get(href)).status()).toBe(200)
-    }
+    const articles = page.locator('[data-speaking-topics]').getByRole('link', { name: 'Read the articles' })
+    await expect(articles).toHaveAttribute('href', '/blog/')
+    await expect(articles).not.toHaveAttribute('target', '_blank')
+    const href = await articles.evaluate((anchor: HTMLAnchorElement) => anchor.pathname)
+    expect((await request.get(href)).status()).toBe(200)
 
-    const career = sources.first()
-    await career.focus()
-    await expect(career).toBeFocused()
-    await expect(career).toHaveCSS('outline-style', 'solid')
+    await articles.focus()
+    await expect(articles).toBeFocused()
+    await expect(articles).toHaveCSS('outline-style', 'solid')
     await page.keyboard.press('Enter')
-    await expect(page).toHaveURL('/work/#experience-heading')
-    await expect(page.locator('#experience-heading')).toBeInViewport()
+    await expect(page).toHaveURL('/blog/')
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
   })
 
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
@@ -55,6 +88,7 @@ test.describe('Speaking page', () => {
         await link.focus()
         await expect(link).toBeFocused()
         await expect(link).toHaveCSS('outline-style', 'solid')
+        await settleScroll(page)
         await page.keyboard.press('Enter')
         await expect(page).toHaveURL(`/speaking/${destination}`)
         await expect(page.locator(destination).getByRole('heading', { level: 2 })).toBeInViewport()
@@ -65,11 +99,15 @@ test.describe('Speaking page', () => {
   }
 
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-    test(`hero invitation leads to the brief in the same document with ${reducedMotion} motion`, async ({ browserName, page }) => {
+    test(`hero invitation leads to the brief in the same document with ${reducedMotion} motion`, async ({
+      browserName,
+      page
+    }) => {
       await page.emulateMedia({ reducedMotion })
-      const hero = page.locator('[data-speaking-hero]')
-      const invitation = hero.getByRole('link', { name: 'Plan a session', exact: true })
-      await expect(hero.getByRole('link')).toHaveCount(1)
+      const hero = page.locator('[data-mono-stage]')
+      const actions = hero.locator('[data-mono-stage-actions]')
+      const invitation = actions.getByRole('link', { name: 'Plan a session', exact: true })
+      await expect(actions.getByRole('link')).toHaveCount(2)
       await expect(hero).toContainText('Start with the brief, then message me on WhatsApp or book a call.')
       await expect(invitation).toHaveAttribute('href', '#speaking-booking-heading')
       await expect(invitation).not.toHaveAttribute('target', '_blank')
@@ -78,12 +116,15 @@ test.describe('Speaking page', () => {
       await invitation.focus()
       await expect(invitation).toBeFocused()
       await expect(invitation).toHaveCSS('outline-style', 'solid')
+      await settleScroll(page)
       await page.keyboard.press('Enter')
       await expect(page).toHaveURL('/speaking/#speaking-booking-heading')
       await expect(page.locator('#speaking-booking-heading')).toBeInViewport()
       expect(await page.evaluate(initial => initial === document, originalDocument)).toBe(true)
       await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
-      await expect(page.getByRole('region', { name: 'Start with a brief.' }).getByRole('link', { name: 'Message on WhatsApp' })).toBeFocused()
+      await expect(
+        page.getByRole('region', { name: 'Start with a brief.' }).getByRole('link', { name: 'Message on WhatsApp' })
+      ).toBeFocused()
       await originalDocument.dispose()
     })
   }
@@ -96,17 +137,21 @@ test.describe('Speaking page', () => {
 
   test('should expose the complete speaker identity and loaded portrait', async ({ page }) => {
     const profile = page.getByRole('complementary', { name: 'Speaker profile' })
-    await expect(profile.getByRole('heading', { level: 2, name: 'Santiago Molina' })).toBeVisible()
+    await expect(profile.locator('[data-speaking-profile-name]')).toContainText('Santiago Molina @santi020k')
     await expect(profile).toContainText('Engineering leader, full-stack architect, and ReactJS Colombia co-organizer.')
     await expect(profile.locator('dt')).toHaveText(['Community', 'Based in'])
     await expect(profile.locator('dd')).toHaveText(['Since 2017', 'Medellín'])
     const portrait = profile.getByRole('img', { name: 'Santiago Molina, engineering leader and speaker' })
     await expect(portrait).toBeVisible()
-    await expect.poll(() => portrait.evaluate(image => {
-      if (!(image instanceof HTMLImageElement)) return false
+    await expect
+      .poll(() =>
+        portrait.evaluate(image => {
+          if (!(image instanceof HTMLImageElement)) return false
 
-      return image.complete && image.naturalWidth > 0
-    })).toBe(true)
+          return image.complete && image.naturalWidth > 0
+        })
+      )
+      .toBe(true)
   })
 
   test('should keep the booking brief and protected contact actions accessible', async ({ browserName, page }) => {
@@ -149,15 +194,59 @@ test.describe('Speaking page', () => {
     await expect(linkedIn).toHaveCSS('outline-style', 'solid')
   })
 
+  test('booking actions wrap between words at 320px with enlarged text', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.reload()
+    await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '200%'
+      await document.fonts.ready
+    })
+    const booking = page.getByRole('region', { name: 'Start with a brief.' })
+    const contact = booking.getByRole('link', { name: 'Message on WhatsApp' })
+
+    await expect(contact).toBeVisible()
+    const brokenWords = await booking.locator('[data-speaking-brief]').evaluate(element => {
+      const broken: string[] = []
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+
+      while (walker.nextNode()) {
+        const node = walker.currentNode
+
+        if (node.parentElement?.closest('[aria-hidden="true"]')) continue
+        for (const match of (node.textContent ?? '').matchAll(/\S+/gu)) {
+          const range = document.createRange()
+
+          range.setStart(node, match.index)
+          range.setEnd(node, match.index + match[0].length)
+          if (
+            new Set([...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.y))).size > 1
+          ) {
+            broken.push(match[0])
+          }
+        }
+      }
+
+      return broken
+    })
+
+    expect(brokenWords).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  })
+
   test('should present ReactJS Colombia as community work', async ({ browserName, page }) => {
     const communityHeading = page.getByRole('heading', { name: /ReactJS Colombia/i, level: 2 })
     const communitySection = page.locator('section').filter({ has: communityHeading })
 
     await expect(communitySection.getByText('Co-Organizer')).toBeVisible()
-    await expect(communitySection.getByRole('link', { name: /Visit the community/i }))
-      .toHaveAttribute('href', /meetup\.com/)
-    await expect(communitySection.getByRole('link', { name: /Read the community story/i }))
-      .toHaveAttribute('href', '/portfolio/react-js-colombia/')
+    await expect(communitySection.getByRole('link', { name: /Visit the community/i })).toHaveAttribute(
+      'href',
+      /meetup\.com/
+    )
+    await expect(communitySection.getByRole('link', { name: /Read the community story/i })).toHaveAttribute(
+      'href',
+      '/portfolio/react-js-colombia/'
+    )
 
     const evidence = communitySection.getByRole('list', { name: 'Community impact' }).getByRole('listitem')
     await expect(evidence).toHaveText([
@@ -185,16 +274,21 @@ test.describe('Speaking page', () => {
     await expect(timeline.locator('[data-speaking-row][data-evidence="public"]')).toHaveCount(6)
     await expect(timeline.locator('[data-speaking-row][data-evidence="private"]')).toHaveCount(1)
     await expect(timeline.locator('[data-speaking-row][data-evidence="reconstructed"]')).toHaveCount(1)
-    await expect(page.getByRole('heading', { name: 'Unit Testing with React' }))
-      .toBeVisible()
-    await expect(page.getByRole('link', { name: 'View record', exact: true }).first())
-      .toHaveAttribute('href', /meetup\.com/)
+    await expect(page.getByRole('heading', { name: 'Unit Testing with React' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'View record', exact: true }).first()).toHaveAttribute(
+      'href',
+      /meetup\.com/
+    )
 
     const first = rows.first()
     await expect(first.locator('time')).toHaveAttribute('datetime', '2024-06-26')
-    await expect(first.locator('time')).toHaveText('Jun 26 2024')
-    await expect(first.getByRole('list', { name: 'Topics', exact: true }).getByRole('listitem'))
-      .toHaveText(['Frontend', 'Automation', 'DX'])
+    await expect(first.locator('time')).toHaveText('Jun 26')
+    await expect(first.locator('[data-session-year] .sr-only')).toHaveText('2024')
+    await expect(first.getByRole('list', { name: 'Topics', exact: true }).getByRole('listitem')).toHaveText([
+      'Frontend',
+      'Automation',
+      'DX'
+    ])
     const privateSessions = rows.filter({ hasText: 'Company Talks and Client Workshops' })
     const reconstructed = rows.filter({ hasText: 'CSS, Sass, and Preprocessors' })
     await expect(privateSessions).toContainText('2017–2018')
@@ -215,19 +309,28 @@ test.describe('Speaking page', () => {
     expect(timelineTag).toBe('OL')
   })
 
-  test('history resource captions expose only available destinations in keyboard order', async ({ browserName, page }) => {
+  test('history resource captions expose only available destinations in keyboard order', async ({
+    browserName,
+    page
+  }) => {
     const rows = page.locator('[data-speaking-row]')
     const interview = rows.filter({ hasText: 'Surviving Technical Interviews in React' })
     const links = interview.getByRole('link')
-    await expect(interview.locator('[data-session-resource] > p')).toHaveText(['Event', 'Slides', 'Recording'])
+    await expect(interview.locator('[data-session-link-kind]')).toHaveText(['Event', 'Slides', 'Recording'])
     await expect(links).toHaveText(['View record', 'Open deck', 'Watch talk'])
     await expect(links.nth(0)).toHaveAttribute('href', 'https://www.meetup.com/react-js-medellin/events/298624910/')
     await expect(links.nth(1)).toHaveAttribute('href', 'https://interviews.santi020k.com/1')
     await expect(links.nth(2)).toHaveAttribute('href', 'https://www.youtube.com/watch?v=UtBZP93cOUs')
 
-    await expect(rows.first().locator('[data-session-resource] > p')).toHaveText(['Event', 'Slides'])
-    await expect(rows.filter({ hasText: 'Styling Server-Side Rendered Next.js Applications' }).locator('[data-session-resource] > p')).toHaveText(['Event', 'Recording'])
-    await expect(rows.filter({ has: page.getByRole('heading', { name: 'React Hooks', exact: true }) }).locator('[data-session-resource] > p')).toHaveText(['Event'])
+    await expect(rows.first().locator('[data-session-link-kind]')).toHaveText(['Event', 'Slides'])
+    await expect(
+      rows.filter({ hasText: 'Styling Server-Side Rendered Next.js Applications' }).locator('[data-session-link-kind]')
+    ).toHaveText(['Event', 'Recording'])
+    await expect(
+      rows
+        .filter({ has: page.getByRole('heading', { name: 'React Hooks', exact: true }) })
+        .locator('[data-session-link-kind]')
+    ).toHaveText(['Event'])
     for (const name of ['Company Talks and Client Workshops', 'CSS, Sass, and Preprocessors']) {
       await expect(rows.filter({ hasText: name }).locator('[data-session-links]')).toHaveCount(0)
     }
@@ -246,7 +349,7 @@ test.describe('Speaking page', () => {
   test('should preserve complete topic headings and matching expertise', async ({ page }) => {
     const topicsSection = page.getByRole('heading', { name: /What I speak about/i })
     await expect(topicsSection).toBeVisible()
-    const topicArticles = page.locator('section').filter({ has: topicsSection }).locator('article')
+    const topicArticles = page.locator('#speaking-topics [data-speaking-topic]')
     const titles = [
       'Engineering leadership for teams that still ship',
       'Developer experience that compounds',
@@ -265,8 +368,12 @@ test.describe('Speaking page', () => {
     for (const title of titles) expect(schema.join('\n')).toContain(JSON.stringify(title))
   })
 
-  test('topic captions connect each subject to relevant reading in the same tab', async ({ browserName, page, request }) => {
-    const topics = page.locator('[data-talk-card="topic"]')
+  test('topic captions connect each subject to relevant reading in the same tab', async ({
+    browserName,
+    page,
+    request
+  }) => {
+    const topics = page.locator('[data-speaking-topic]')
     const sources = topics.getByRole('link')
     await expect(sources).toHaveText([
       'Standards that scale',
@@ -293,7 +400,7 @@ test.describe('Speaking page', () => {
       await expect(source).not.toHaveAttribute('target', '_blank')
       expect((await request.get(path)).status()).toBe(200)
     }
-    await expect(page.locator('[data-talk-card="format"] [data-talk-source]')).toHaveCount(0)
+    await expect(page.locator('[data-speaking-format] [data-speaking-source]')).toHaveCount(0)
 
     await sources.first().focus()
     await expect(sources.first()).toHaveCSS('outline-style', 'solid')
@@ -301,11 +408,13 @@ test.describe('Speaking page', () => {
     await expect(sources.nth(1)).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(paths[1])
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Why Developer Experience Work Should Be Measured Like Product Work')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Why Developer Experience Work Should Be Measured Like Product Work'
+    )
   })
 
   test('should preserve complete format headings and structured data', async ({ page }) => {
-    const cards = page.locator('[data-talk-card="format"]')
+    const cards = page.locator('[data-speaking-format]')
     const titles = [
       'Meetups and community talks',
       'Workshops and live build sessions',
@@ -323,14 +432,14 @@ test.describe('Speaking page', () => {
   })
 
   test('format outcome captions lead to the booking brief with the keyboard', async ({ browserName, page }) => {
-    const cards = page.locator('[data-talk-card="format"]')
+    const cards = page.locator('[data-speaking-format]')
     const links = cards.getByRole('link')
     await expect(links).toHaveText(['Plan a meetup', 'Plan a workshop', 'Plan a team session', 'Plan a panel'])
-    await expect(cards.locator('[data-talk-fit]')).toHaveText([
-      'Introduce an idea and open a conversation.',
-      'Practice a technique with your team.',
-      'Build a shared approach to an engineering challenge.',
-      'Explore perspectives and questions with your audience.'
+    await expect(cards.locator('[data-speaking-format-fit]')).toHaveText([
+      'Good fit Introduce an idea and open a conversation.',
+      'Good fit Practice a technique with your team.',
+      'Good fit Build a shared approach to an engineering challenge.',
+      'Good fit Explore perspectives and questions with your audience.'
     ])
     for (const link of await links.all()) {
       await expect(link).toHaveAttribute('href', '#speaking-booking-heading')
@@ -341,6 +450,7 @@ test.describe('Speaking page', () => {
     await expect(links.first()).toHaveCSS('outline-style', 'solid')
     await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
     await expect(links.nth(1)).toBeFocused()
+    await settleScroll(page)
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL('/speaking/#speaking-booking-heading')
     await expect(page.locator('#speaking-booking-heading')).toBeInViewport()
@@ -354,7 +464,12 @@ test.describe('Speaking page', () => {
 
   if (shouldRunVisualSnapshots) {
     test('should match visual snapshot', async ({ page }) => {
-      await expect(page.locator('[data-speaking-hero]').getByRole('link', { name: 'Plan a session', exact: true })).toBeVisible()
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.reload()
+      await expect(
+        page.locator('[data-mono-stage-actions]').getByRole('link', { name: 'Plan a session', exact: true })
+      ).toBeVisible()
       await waitForVisibleAnimations(page)
       await expect(page).toHaveScreenshot('speaking-page.png')
     })

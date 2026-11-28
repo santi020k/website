@@ -1,17 +1,20 @@
 ---
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import ContactRows from '@/components/pages/contact/ContactRows.astro'
 import PageLayout from '@/layouts/Base.astro'
 
-import Icon from '@santi020k/lumen-astro/components/Icon'
+import '@/styles/pages/contact.css'
 
 import { getLocale, localizePath } from '@/i18n'
 import { getDirectContactMessage } from '@/i18n/intake'
 import { pageTranslator } from '@/i18n/page-copy'
+import { getLocalizedWorkWithMe } from '@/i18n/work-with-me'
 import { createWhatsAppHref, siteConfig } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
+const { workProcess } = getLocalizedWorkWithMe(pageLocale)
 const whatsappHref = createWhatsAppHref(getDirectContactMessage(pageLocale))
 
 // Retain the old handoff URL without treating a direct visit as a sent message.
@@ -21,76 +24,80 @@ const meta = {
   title: t('page.startAConversation')
 }
 
+// MonoStage sets the subtitle right after the title; the trailing space keeps the heading's
+// accessible name readable ("Have something in mind? Let’s talk.", not the two lines run together).
+const stageTitle = `${t('page.haveSomethingInMind')} `
+
+const channels = [
+  {
+    attributes: { 'data-sent-channel': true, 'data-sent-whatsapp': true },
+    href: localizePath(whatsappHref, pageLocale),
+    kicker: t('page.opensWhatsappWebOrTheApp'),
+    label: t('page.openWhatsappDirectly'),
+    newTab: true
+  },
+  {
+    attributes: { 'data-sent-channel': true },
+    href: localizePath(siteConfig.contact.calendar, pageLocale),
+    kicker: t('page.pickATimeOnMyCalendar'),
+    label: t('page.bookACall'),
+    newTab: true
+  },
+  {
+    attributes: { 'data-sent-channel': true },
+    href: localizePath(`mailto:${siteConfig.contact.email}`, pageLocale),
+    kicker: siteConfig.contact.email,
+    label: t('page.sendAnEmail')
+  }
+]
 ---
 
-<PageLayout footerVariant="compact" mainClass="remaining-pages" meta={meta}>
-  <PageHero
-    compact
-    description={t('page.returnToTheFormToWrite')}
-    eyebrow={t('page.startAConversation')}
-    gradientText={t('page.letSTalk')}
-    title={t('page.haveSomethingInMind')}
+<PageLayout
+  backdrop="plain"
+  headerVariant="signature"
+  mainClass="mono-page-main"
+  meta={meta}
+  motion="page"
+>
+  <MonoStage
+    headingId="sent-heading"
+    label={t('page.startAConversation')}
+    subtitle={t('page.letSTalk')}
+    title={stageTitle}
   >
-    <ButtonLink href={localizePath('/work-with-me/#start', pageLocale)} variant="secondary">
-      {t('page.writeAMessage')}
-    </ButtonLink>
-    <ButtonLink href={localizePath('/portfolio/', pageLocale)} variant="ghost">
-      {t('page.browseTheWork')}
-    </ButtonLink>
-  </PageHero>
+    <p>{t('page.returnToTheFormToWrite')}</p>
 
-  <section
-aria-labelledby="sent-fallback-heading"
-class="section-container-wide"
-data-sent-fallback
-  >
-    <h2 id="sent-fallback-heading">{t('page.otherWaysToReachMe')}</h2>
-    <p>{t('page.openWhatsappDirectlyBookACall')}</p>
-    <div data-sent-channels>
-      <a data-sent-channel data-sent-whatsapp href={localizePath(whatsappHref, pageLocale)} rel="noopener noreferrer" target="_blank">
-        <Icon class="size-5 shrink-0" name="message-circle" />
-        <span><strong>{t('page.openWhatsappDirectly')}</strong><span>{t('page.opensWhatsappWebOrTheApp')}</span></span>
-      </a>
-      <a data-sent-channel href={localizePath(siteConfig.contact.calendar, pageLocale)} rel="noopener noreferrer" target="_blank">
-        <Icon class="size-5 shrink-0" name="calendar-days" />
-        <span><strong>{t('page.bookACall')}</strong><span>{t('page.pickATimeOnMyCalendar')}</span></span>
-      </a>
-      <a data-sent-channel href={localizePath(`mailto:${siteConfig.contact.email}`, pageLocale)}>
-        <Icon class="size-5 shrink-0" name="mail" />
-        <span><strong>{t('page.sendAnEmail')}</strong><span>{siteConfig.contact.email}</span></span>
-      </a>
-    </div>
-  </section>
+    <Fragment slot="actions">
+      <a class="mono-pill" href={localizePath('/work-with-me/#start', pageLocale)}><RollText>{t('page.writeAMessage')}</RollText></a>
+      <a class="mono-pill" data-tone="outline" href={localizePath('/portfolio/', pageLocale)}><RollText>{t('page.browseTheWork')}</RollText></a>
+    </Fragment>
+  </MonoStage>
+
+  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet>
+    <section class="mono-shell" aria-labelledby="sent-fallback-heading" data-sent-fallback>
+      <div data-sent-heading>
+        <p class="mono-kicker"><span class="mono-label">{t('page.preferAnotherChannel')}</span></p>
+        <h2 id="sent-fallback-heading">{t('page.otherWaysToReachMe')}</h2>
+        <p>{t('page.openWhatsappDirectlyBookACall')}</p>
+      </div>
+      <ContactRows layout="stacked" rows={channels} size="compact" />
+    </section>
+
+    <section class="mono-shell" aria-labelledby="sent-steps-heading" data-sent-steps>
+      <div data-sent-heading>
+        <p class="mono-kicker"><span class="mono-label">{t('page.startAConversation')}</span></p>
+        <h2 id="sent-steps-heading">{t('page.whatHappensNext')}</h2>
+      </div>
+      <ol data-motion-stagger>
+        {workProcess.map((step, index) => (
+          <li>
+            <span data-sent-step-rule data-motion-rule aria-hidden="true" />
+            <span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
 </PageLayout>
-
-<style>
-  [data-sent-fallback] {
-    --sent-accent: var(--brand);
-    margin-top: 2rem;
-    padding: 1.75rem;
-    border: 1px solid hsl(var(--line));
-    border-radius: 1.5rem 1.5rem 0.5rem 1.5rem;
-    background: hsl(var(--surface));
-  }
-  :global(:root[data-theme='santi020k-dark']) [data-sent-fallback] { --sent-accent: var(--accent); }
-  [data-sent-fallback] h2 { margin: 0; color: hsl(var(--ink)); font-size: 1.375rem; font-weight: 500; letter-spacing: -0.04em; }
-  [data-sent-fallback] > p { margin: 0.5rem 0 1.25rem; color: hsl(var(--ink-soft)); font-size: 0.875rem; line-height: 1.8; }
-  [data-sent-channels] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.75rem; }
-  [data-sent-channel] {
-    display: flex;
-    min-height: 4rem;
-    align-items: center;
-    gap: 0.875rem;
-    padding: 0.875rem 1rem;
-    border: 1px solid hsl(var(--line));
-    border-radius: 1rem;
-    color: hsl(var(--ink));
-    text-decoration: none;
-  }
-  [data-sent-channel] > span { display: flex; min-width: 0; flex-direction: column; }
-  [data-sent-channel] strong { font-size: 0.875rem; font-weight: 600; }
-  [data-sent-channel] > span > span { color: hsl(var(--ink-soft)); font-size: 0.75rem; overflow-wrap: anywhere; }
-  [data-sent-channel] :global(svg) { color: hsl(var(--sent-accent)); }
-  [data-sent-channel]:hover { border-color: hsl(var(--sent-accent) / 0.6); }
-  [data-sent-channel]:focus-visible { outline: 2px solid hsl(var(--sent-accent)); outline-offset: 2px; }
-</style>

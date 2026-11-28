@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "pawl: check",
+      "type": "shell",
+      "command": "npx --no pawl check --format editor",
+      "presentation": { "clear": true },
+      "problemMatcher": {
+        "owner": "pawl",
+        "source": "pawl",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning|info): (.*) \\[([^\\]]+)\\]$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5,
+          "code": 6
+        }
+      }
+    },
+    {
+      "label": "pawl: fix",
+      "type": "shell",
+      "command": "npx --no pawl fix --format editor",
+      "presentation": { "clear": true },
+      "problemMatcher": {
+        "owner": "pawl",
+        "source": "pawl",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning|info): (.*) \\[([^\\]]+)\\]$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5,
+          "code": 6
+        }
+      }
+    }
+  ]
+}

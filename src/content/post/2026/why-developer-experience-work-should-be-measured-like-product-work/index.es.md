@@ -3,8 +3,8 @@ title: "Por qué la experiencia de desarrollo debe medirse como el trabajo de pr
 description: "Mide la experiencia de desarrollo con tiempo de ciclo, velocidad de respuesta, incorporación, recuperación e interrupciones de herramientas. Empieza con una referencia."
 seoTitle: "Cómo medir la experiencia de desarrollo"
 coverImage:
-  alt: "Señales del flujo de desarrollo alimentan un ciclo de medición y resultados similar al de un producto"
-sourceHash: "2d0c914b859f"
+  alt: "Un reloj de arena, un medidor redondo y cinco columnas de altura creciente en fila sobre una fina línea de base cian"
+sourceHash: "c35e047d4094"
 ---
 
 El trabajo de experiencia de desarrollo tiende a desaparecer de la conversación.

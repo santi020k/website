@@ -1,0 +1,264 @@
+@reference "../global.css";
+
+/* The studio contact panel (components/pages/home/MonoContact.astro), shared by the home
+ * and About pages. The component imports this file, so only pages that render the panel
+ * load it. It closes a page: the sheet above hangs into it on its lower arc
+ * ([data-mono-sheet-end] in partials/mono.css) and the footer rises over it. */
+
+/* The sheet hangs into this panel on its lower arc, so the panel starts under it by the
+   deepest that arc gets. The glow is drawn in CSS, so it stays sharp at any width. */
+[data-mono-contact] {
+  --mono-curtain: var(--color-mono-night);
+  --contact-tuck: clamp(4rem, 14vw, 13rem);
+  /* The space between the panel's last line and the footer's settled edge. */
+  --contact-close: calc(clamp(7rem, 12vw, 10rem) - 3.5rem);
+  position: relative;
+  margin-top: calc(-1 * var(--contact-tuck));
+  overflow: hidden;
+  background: var(--color-mono-night);
+  color: #fff;
+  isolation: isolate;
+  container: home-contact / inline-size;
+}
+
+[data-mono-contact-glow] {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+}
+
+[data-mono-contact-glow] span {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, hsl(262 83% 58% / 0.42), transparent);
+}
+
+[data-mono-contact-glow] span:nth-child(1) {
+  top: 10%;
+  left: -22vmax;
+}
+
+[data-mono-contact-glow] span:nth-child(2) {
+  right: -26vmax;
+  bottom: -30vmax;
+  background: radial-gradient(closest-side, hsl(286 70% 46% / 0.38), transparent);
+}
+
+[data-mono-contact-glow] span:nth-child(3) {
+  top: 34%;
+  left: 38%;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(closest-side, hsl(250 90% 70% / 0.2), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mono-contact-glow] span {
+    animation: mono-contact-drift 22s ease-in-out infinite alternate;
+  }
+
+  [data-mono-contact-glow] span:nth-child(2) {
+    animation-duration: 28s;
+    animation-direction: alternate-reverse;
+  }
+
+  [data-mono-contact-glow] span:nth-child(3) {
+    animation-duration: 18s;
+  }
+}
+
+@keyframes mono-contact-drift {
+  from {
+    translate: 0 0;
+  }
+  50% {
+    translate: 6vmax -4vmax;
+  }
+  to {
+    translate: -4vmax 5vmax;
+  }
+}
+
+[data-mono-contact-inner] {
+  display: grid;
+  padding-block: calc(var(--contact-tuck) + clamp(3.5rem, 7vw, 6rem)) calc(var(--contact-close) + var(--mono-arc-deep));
+}
+
+[data-mono-contact-kicker] {
+  color: hsl(0 0% 100% / 0.78);
+}
+
+[data-mono-contact-kicker] .mono-label::before,
+[data-mono-contact-kicker] .mono-label::after {
+  color: var(--color-mono-violet);
+}
+
+/* The last cap measures the shell's text column (the panel less both gutters, which grow with
+   enlarged text), so the longest localized title, "Conversemos." at about 5.8em, keeps one line
+   on a 320px phone at 200% text. It only binds there; elsewhere the first two caps are smaller. */
+[data-mono-contact-title] {
+  margin: 0.5rem 0 0 -0.04em;
+  color: #fff;
+  font-size: min(calc(15 * var(--mono-rem)), 13.5cqi, calc((100cqi - 2 * var(--mono-gutter)) / 6));
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+[data-mono-contact-period] {
+  color: var(--color-mono-violet);
+}
+
+[data-mono-contact-grid] {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 27rem) minmax(0, 1fr);
+  align-items: end;
+  gap: 2.5rem var(--mono-gutter);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+[data-mono-contact-portrait] {
+  margin: 0;
+}
+
+[data-mono-contact-portrait] .mono-frame {
+  aspect-ratio: 4 / 5;
+  background: hsl(262 31% 14%);
+}
+
+[data-mono-contact-portrait] img {
+  object-position: 50% 30%;
+}
+
+[data-mono-contact-card] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border: 1px solid hsl(0 0% 100% / 0.16);
+  border-radius: 0.875rem;
+  background: hsl(0 0% 100% / 0.07);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+}
+
+[data-mono-contact-description] {
+  color: hsl(0 0% 100% / 0.86);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+[data-mono-contact-actions] {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+[data-mono-contact-actions] .mono-pill {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+[data-mono-contact-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* The studio link rule: a faint line under the label, and a full one that draws across it. */
+[data-mono-contact-link] [data-roll] {
+  padding-bottom: 0.2em;
+  background:
+    linear-gradient(#fff, #fff) 0 100% / 0% 1px no-repeat,
+    linear-gradient(hsl(0 0% 100% / 0.3), hsl(0 0% 100% / 0.3)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 600ms var(--ease-mono);
+}
+
+[data-mono-contact-link]:is(:hover, :focus-visible) [data-roll] {
+  background-size:
+    100% 1px,
+    100% 1px;
+}
+
+[data-mono-contact-link] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+[data-mono-contact-link]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Capped by the panel's width (cqi), so a long Spanish word such as "Construyendo" still fits a
+   small phone with enlarged text. */
+[data-mono-contact-banner] {
+  justify-self: end;
+  max-width: 30rem;
+  color: #fff;
+  font-size: min(clamp(1.75rem, 2.6vw, 2.5rem), 9cqi);
+  overflow-wrap: break-word;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-align: right;
+  text-wrap: balance;
+}
+
+/* Three columns need room for the banner beside the 20rem portrait and the 27rem card: below
+   about 76rem its column fell under 11rem and the line broke into eight short rows, so the
+   banner takes its own row instead. */
+@container home-contact (width < 76rem) {
+  [data-mono-contact-grid] {
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  }
+  [data-mono-contact-banner] {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 36rem;
+    text-align: left;
+  }
+}
+
+@container home-contact (width < 40rem) {
+  [data-mono-contact-grid] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-contact-portrait] {
+    width: min(100%, 16rem);
+  }
+  [data-mono-contact-card] {
+    padding: 1.25rem;
+  }
+}
+
+/* The footer rises over the contact panel on its own arc, which is deepest as it enters
+   (partials/footer.css). It overlaps the panel by that depth, so its corners always land on
+   the night panel and never uncover the page canvas behind it; the panel's foot grows by the
+   same depth, so the settled spacing doesn't change. */
+body:has([data-mono-contact]) .maker-footer {
+  margin-top: calc(-1 * var(--mono-arc-deep));
+}
+
+@media (max-width: 39.999rem) {
+  [data-mono-contact] {
+    --contact-close: 5.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-mono-contact-card] {
+    border-color: CanvasText;
+  }
+}

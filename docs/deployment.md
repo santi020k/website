@@ -17,7 +17,7 @@ Cloudflare Pages picks both files up at the edge automatically. The header defau
 
 - **Content-Security-Policy**: allows the configured Giscus, Webmention, Buttondown, and optional Cloudflare Web Analytics integrations. The analytics beacon is emitted only in production with `CLOUDFLARE_WEB_ANALYTICS_TOKEN` set at build time.
   [`public/_headers`](../public/_headers) lists `'unsafe-inline'` for scripts only as the source
-  policy for the archived sites (`/v1/`–`/v4/`), which use inline event handlers. After
+  policy for the archived sites (`/v1/`–`/v5/`), which use inline event handlers. After
   `astro build`, [`scripts/js/apply-script-policy.mjs`](../scripts/js/apply-script-policy.mjs)
   hashes every inline script of the current site and writes the same `script-src` (the header's
   script origins plus those hashes, without `'unsafe-inline'`) in two places: one
@@ -47,7 +47,7 @@ Cloudflare Pages picks both files up at the edge automatically. The header defau
 - **Cross-Origin-Opener-Policy**: `same-origin`, so pages opened from the site get no handle on it.
 - **X-Content-Type-Options**: `nosniff`
 - **`/_astro/*`** → 1 year `immutable`.
-- **`/v1/_astro/*` through `/v4/_astro/*`** → 1 year `immutable`, added by archive assembly.
+- **`/v1/_astro/*` through `/v5/_astro/*`** → 1 year `immutable`, added by archive assembly.
 - **`/fonts/*`** and **`/og/manifest.json`** → browser revalidation.
 - **`/og/*.webp`** → 1 year `immutable`.
 - **`/sw.js`** → `Cache-Control: public, max-age=0, must-revalidate` so service worker updates propagate.
@@ -225,14 +225,18 @@ they should appear in a release. GitHub Releases remain deployment markers, not
 a second deployment gate, and the workflow never publishes the private website
 package to npm.
 
-CodeQL scans pull requests and also runs monthly or on demand against the
-protected default branch. The pull-request jobs stay read-only, and the
+CodeQL scans pull requests that change JavaScript, TypeScript, Astro, HTML, package
+manifests or its own workflow, every push to `main`, and also runs monthly or on demand
+against the protected default branch. The pull-request jobs stay read-only, and the
 dependency audit reuses the static job's dependency installation.
 
 CI runs for pull requests into `main` and `release/**`. The static job runs the
 selected checks while the build job produces the site in parallel and uploads `dist/`
 as a one-day artifact. Six stable Chromium shards and the Lighthouse job reuse that
-build, so each job stays well inside its timeout. `Quality gate` reports their combined
+build, so each job stays well inside its timeout. Shards split the suite by test and run
+two Playwright workers each (`PW_WORKERS`). Lighthouse audits each route once on ordinary
+pull requests and three times on release pull requests and manual runs; assertions keep
+the best run, so a single-run failure can be noise and is worth one rerun before a fix. `Quality gate` reports their combined
 result: it fails when any selected job fails or is cancelled and passes when a
 documentation-only change skips the build-dependent jobs. Keep `Quality gate` as
 the required status check.
@@ -410,7 +414,7 @@ so an alias may legitimately return a different canonical `wm-target`.
 ## Historical versions
 
 The existing `pnpm run build` command now assembles the current website and the
-four archive apps into `dist/`. Keep the output directory at `dist`; archives
-are static subdirectories. Preserve the generated `_headers`: `/v1`, `/v2`,
-`/v3`, and `/v4` and their descendants carry `X-Robots-Tag: noindex, follow`. Do not add
+five archive apps into `dist/`. Keep the output directory at `dist`; archives
+are static subdirectories. Preserve the generated `_headers`: `/v1` through
+`/v5` and their descendants carry `X-Robots-Tag: noindex, follow`. Do not add
 robots.txt exclusions for these paths. See [website history](website-history.md).

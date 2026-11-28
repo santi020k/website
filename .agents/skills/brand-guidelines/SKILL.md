@@ -81,7 +81,7 @@ Light theme neutrals are hue-shifted purple (`~268°`) — not neutral gray. Dar
 
 ### Badges / Pills
 
-Use `Pill.astro` for project status labels with its semantic `tone` prop. Use `SculptedTag.astro` for linked topics and technology counts. Never recreate badge styles inline.
+Use the `mono-pill` utility (`src/styles/partials/mono.css`) for labels. Use `SculptedTag.astro` for linked topics and technology counts. Never recreate badge styles inline.
 
 ### Cards
 
@@ -95,7 +95,7 @@ All cards use the glass utility system (`panel-card`, `card-interactive`, `mini-
 
 ### OG Images
 
-Generated via Satori at `src/pages/og/`. Every page needs one. Size: 1200×630px PNG.
+Generated before the build by `pnpm run generate:og` (`scripts/js/generate-og-images.js`, drawn by `scripts/js/render-og-card.mjs`). Every indexable page needs one: 1200×630 WebP in the v6 studio style, with a label and a poster title, never the description. See `docs/monochrome-style-guide.md#social-cards`.
 
 ---
 

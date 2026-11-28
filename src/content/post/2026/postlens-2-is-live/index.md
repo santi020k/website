@@ -7,7 +7,7 @@ draft: false
 coverImage:
   src: "./cover.webp"
   alt: "Purple landscape frames lead to a finished photo, with a small closed glass gate at the end of a separate connection."
-tags: ["ios", "swiftui", "on-device-ai", "privacy", "photography"]
+tags: ["mobile", "ai", "security", "photography"]
 postType: "Article"
 ---
 

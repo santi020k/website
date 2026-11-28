@@ -1,7 +1,9 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
-// Lumen's default ratio is unreachable for some groups; those consumers explicitly use zero.
-const defaultThreshold = 0.15
+// v6 reveals lists with the motion engine (mono-motion.ts): a staggered list plays once its top
+// passes 88% of the viewport, with no visible-ratio requirement. A ratio threshold such as 0.15
+// would never be met by a list taller than the viewport, so a sliver must be enough.
+const sliverShare = 0.15
 
 const openWithTextSize = async (page: Page, route: string, textSize: number) => {
   await page.addInitScript(size => {
@@ -25,48 +27,53 @@ const openWithTextSize = async (page: Page, route: string, textSize: number) => 
   await page.evaluate(() => document.fonts.ready)
 }
 
-// The selected-projects group, bound by the native runtime and still waiting below the fold.
+// The client-work index, staggered by the engine and still waiting below the fold.
 const pendingProjectsGroup = async (page: Page) => {
-  const group = page.locator('[data-ui-reveal-group]').last()
+  const group = page.locator('#selected-work [data-portfolio-rows][data-motion-stagger]')
 
-  await expect(group).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
-  await expect(group).toHaveAttribute('data-ui-reveal-threshold', '0')
-  // Let native observation settle while the group is still below the viewport.
-  await page.evaluate(() => new Promise<void>(resolve => {
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    }))
-  }))
-  expect(await group.evaluate(element => element.getBoundingClientRect().top > innerHeight),
-    'The group must start below the viewport').toBe(true)
-  await expect(group).not.toHaveClass(/\bis-revealed\b/u)
-  await expect(group.locator(':scope > *').first(),
-    'Motion must hide unrevealed cards, or the reveal assertions prove nothing').toHaveCSS('opacity', '0')
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'ready')
+  await expect(group).toHaveAttribute('data-motion-stagger', '')
+  await expect(
+    group.locator(':scope > *').first(),
+    'Motion must hide unrevealed rows, or the reveal assertions prove nothing'
+  ).toHaveCSS('opacity', '0')
+  // Let the engine settle while the group is still below the viewport.
+  await page.evaluate(
+    () =>
+      new Promise<void>(resolve => {
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            resolve()
+          })
+        )
+      })
+  )
+  expect(
+    await group.evaluate(element => element.getBoundingClientRect().top > innerHeight),
+    'The group must start below the viewport'
+  ).toBe(true)
+  // Every row waits for the group to enter, not only the first.
+  await expect(group.locator(':scope > *').last()).toHaveCSS('opacity', '0')
   return group
 }
 
-const visibleShare = (group: Locator) => group.evaluate(element => {
-  const rect = element.getBoundingClientRect()
-  const visible = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0))
+const visibleShare = (group: Locator) =>
+  group.evaluate(element => {
+    const rect = element.getBoundingClientRect()
+    const visible = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0))
 
-  return { height: rect.height, ratio: visible / rect.height, viewport: innerHeight }
-})
+    return { height: rect.height, ratio: visible / rect.height, viewport: innerHeight }
+  })
 
-// Lets the reveal start, then waits for every staggered transition before reading paint.
-const paintedOpacities = (group: Locator) => group.evaluate(async element => {
-  await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-    resolve()
-  })))
-  await Promise.all(element.getAnimations({ subtree: true }).map(animation => animation.finished))
-  return [...element.children].map(child => getComputedStyle(child).opacity)
-})
+// The engine animates inline styles, not Web Animations; read the paint once every row settles.
+const paintedOpacities = (group: Locator) =>
+  group.evaluate(element => [...element.children].map(child => getComputedStyle(child).opacity))
 
 const expectPainted = async (group: Locator) => {
-  await expect(group, 'Viewport entry must reveal the group below the default ratio').toHaveClass(/\bis-revealed\b/u)
-  const opacities = await paintedOpacities(group)
+  const unpainted = async () => (await paintedOpacities(group)).filter(opacity => opacity !== '1')
 
-  expect(opacities.length).toBeGreaterThan(0)
-  expect(opacities.filter(opacity => opacity !== '1'), 'Every card must be painted, not just have a box').toEqual([])
+  expect((await paintedOpacities(group)).length).toBeGreaterThan(0)
+  await expect.poll(unpainted, { message: 'Every row must be painted, not just have a box' }).toEqual([])
 }
 
 test.describe('Reveal groups on viewport entry', () => {
@@ -75,20 +82,21 @@ test.describe('Reveal groups on viewport entry', () => {
   test.describe('at 390px and 200% text', () => {
     test.use({ viewport: { width: 390, height: 844 } })
 
-    test('a group too tall to reach the default ratio reveals after a jump to its last card', async ({ page }) => {
+    test('a group too tall to be wholly in view reveals after a jump to its last card', async ({ page }) => {
       await openWithTextSize(page, '/portfolio/', 200)
       const group = await pendingProjectsGroup(page)
       const { height, viewport } = await visibleShare(group)
 
-      expect(height, 'The group must be unable to reach the default ratio in this viewport')
-        .toBeGreaterThan(viewport / defaultThreshold)
+      expect(height, 'The group must be too tall to ever be wholly in view').toBeGreaterThan(viewport)
 
-      const card = group.locator('[data-portfolio-project]').last()
+      const card = group.locator(':scope > li').last()
 
       await card.scrollIntoViewIfNeeded()
       await expectPainted(group)
 
-      const caseStudy = card.getByRole('link', { name: /^Read case study/u })
+      const caseStudy = card.locator('a[data-portfolio-row]')
+
+      await expect(caseStudy).toHaveAttribute('href', /^\/portfolio\/[^/]+\/$/u)
 
       await expect(card.getByRole('link')).toHaveCount(1)
       await page.keyboard.press('Tab')
@@ -122,14 +130,15 @@ test.describe('Reveal groups on viewport entry', () => {
       await group.evaluate(element => {
         const top = element.getBoundingClientRect().top + scrollY
 
-        scrollTo({ top: top - innerHeight + 48, behavior: 'instant' })
+        // Bring the top 14% of a viewport into view, past the 88% start line.
+        scrollTo({ top: top - Math.round(innerHeight * 0.86), behavior: 'instant' })
       })
       await expectPainted(group)
 
       const { ratio } = await visibleShare(group)
 
-      expect(ratio, 'Only a sliver may be visible, below the default ratio').toBeGreaterThan(0)
-      expect(ratio).toBeLessThan(defaultThreshold)
+      expect(ratio, 'Only a sliver of the group may be visible').toBeGreaterThan(0)
+      expect(ratio).toBeLessThan(sliverShare)
     })
   })
 })

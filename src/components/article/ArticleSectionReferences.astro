@@ -1,10 +1,8 @@
 ---
-import type { MarkdownHeading } from 'astro'
-
-import LinkRecovery from '@/components/molecules/LinkRecovery.astro'
-
 import Button from '@santi020k/lumen-astro/components/Button'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import type { MarkdownHeading } from 'astro'
+import LinkRecovery from '@/components/molecules/LinkRecovery.astro'
 
 import { getLocale, localeLanguage } from '@/i18n'
 import { articleTranslator } from '@/i18n/article-copy'
@@ -235,16 +233,17 @@ const sections = headings.filter(heading => heading.depth === 2 || heading.depth
     min-height: 2.75rem;
     padding: 0;
     border: 1px solid hsl(var(--line));
-    border-radius: .75rem .75rem .25rem .75rem;
+    border-radius: 50%;
     background: hsl(var(--canvas));
-    color: hsl(var(--brand));
+    color: hsl(var(--ink));
     box-shadow: none;
     transform: none;
   }
 
   [data-section-reference-for] :global([data-section-copy]:hover) {
-    border-color: currentColor;
-    background: hsl(var(--brand-soft));
+    border-color: hsl(var(--ink));
+    background: hsl(var(--ink));
+    color: hsl(var(--canvas));
   }
 
   [data-section-reference-for] :global([data-section-copy]:focus-visible) {
@@ -252,13 +251,15 @@ const sections = headings.filter(heading => heading.depth === 2 || heading.depth
     outline-offset: 4px;
   }
 
-  :global([data-theme='santi020k-dark']) [data-section-reference-for] :global([data-section-copy]) { color: hsl(var(--accent)); }
   [data-section-reference-for] :global(svg) { width: 1rem; height: 1rem; }
 
+  /* The feedback sits under the round button on the sheet, so it keeps the sheet's ink rather
+     than inheriting the button's inverted hover colour. */
   [data-section-copy-feedback] {
     position: absolute;
     inset-inline-end: 0;
     top: calc(100% + .1875rem);
+    color: hsl(var(--ink));
     font-size: .75rem;
     font-weight: 500;
     line-height: 1.4;

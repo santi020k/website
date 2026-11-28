@@ -4,9 +4,9 @@ description: "Positive conditionals usually reduce mental load and make branches
 publishDate: "2025-10-13T12:56:00.000Z"
 updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
-  alt: "A tangled decision path transforming into two clear direct branches"
+  alt: "A sphere at the start of two tracks to the same platform: one straight and lit in cyan, the other rising through a full loop first"
   src: "./cover.webp"
-tags: ["readability", "javascript", "frontend", "clean-code"]
+tags: ["code-quality", "javascript", "frontend"]
 postType: "Opinion"
 seriesId: "the-santi020k-way"
 seriesOrder: 9

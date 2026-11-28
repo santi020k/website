@@ -32,9 +32,13 @@ const setTextSize = async (page: Page, textSize: number) => {
 
 const finishAnimations = async (target: Locator) => {
   await target.evaluate(async element => {
-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    })))
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
+    )
     const animations = element.getAnimations({ subtree: true })
 
     // Bounding boxes also include transforms from the cover's entrance-animation ancestors.
@@ -42,28 +46,51 @@ const finishAnimations = async (target: Locator) => {
       animations.push(...ancestor.getAnimations())
     }
 
-    await Promise.all(animations
-      .filter(animation => animation.effect?.getTiming().iterations !== Infinity)
-      .map(animation => animation.finished.catch(() => undefined)))
+    await Promise.all(
+      animations
+        .filter(animation => animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY)
+        .map(animation => animation.finished.catch(() => undefined))
+    )
   })
 }
 
-const coverAppearance = (cover: Locator) => cover.evaluate(element => [element, ...element.querySelectorAll('*')].map(node => {
-  const style = getComputedStyle(node)
-  const rect = node.getBoundingClientRect()
+const coverAppearance = (cover: Locator) =>
+  cover.evaluate(element =>
+    [element, ...element.querySelectorAll('*')].map(node => {
+      const style = getComputedStyle(node)
+      const rect = node.getBoundingClientRect()
 
-  return {
-    width: rect.width,
-    height: rect.height,
-    scale: style.scale,
-    transform: style.transform,
-    shadow: style.boxShadow,
-    opacity: style.opacity,
-    background: style.backgroundImage
+      return {
+        width: rect.width,
+        height: rect.height,
+        scale: style.scale,
+        transform: style.transform,
+        shadow: style.boxShadow,
+        opacity: style.opacity,
+        background: style.backgroundImage
+      }
+    })
+  )
+
+// The v6 engine settles covers from 1.2x and drifts them with the (smoothed) scroll through
+// inline styles, which Web Animations cannot await; sample until two reads agree.
+const settledAppearance = async (cover: Locator) => {
+  let previous = ''
+  let settled: Awaited<ReturnType<typeof coverAppearance>> = []
+  const isSettled = async () => {
+    settled = await coverAppearance(cover)
+    const current = JSON.stringify(settled)
+    const same = current === previous
+
+    previous = current
+    return same
   }
-}))
 
-const tabKey = (browserName: string) => browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
+  await expect.poll(isSettled, { intervals: [150] }).toBe(true)
+  return settled
+}
+
+const tabKey = (browserName: string) => (browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
 
 const tabTo = async (page: Page, target: Locator, key: string) => {
   for (let step = 0; step < 80; step++) {
@@ -87,7 +114,7 @@ const expectInsideViewport = async (target: Locator) => {
 const clickVisibleTopicLabel = async (page: Page, target: Locator) => {
   // Activate the inner label to exercise pointer focus restoration after the swap.
   await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition')
-  const label = target.locator('[data-sculpted-tag-label]')
+  const label = target.locator('[data-blog-chip-label]')
   const box = await label.boundingBox()
 
   if (!box) throw new Error('Expected a visible topic label')
@@ -108,7 +135,10 @@ for (const width of [390, 1440]) {
       test.describe(`Older surfaces ${width}px / ${textSize}% / ${theme}`, () => {
         test.use({ viewport: { width, height: width === 390 ? 844 : 900 }, colorScheme: theme })
 
-        test('wrapping topic navigation keeps keyboard access and opens each archive at its heading', async ({ page, browserName }) => {
+        test('wrapping topic navigation keeps keyboard access and opens each archive at its heading', async ({
+          page,
+          browserName
+        }) => {
           await page.emulateMedia({ reducedMotion: 'reduce' })
           await setTextSize(page, textSize)
           await page.goto('/blog/')
@@ -141,11 +171,14 @@ for (const width of [390, 1440]) {
 
           await page.locator('[data-topic-archive-blog]').press('Enter')
           await expect(page).toHaveURL('/blog/')
-          await expect(filter.getByRole('link', { name: 'All posts', exact: true })).toHaveAttribute('aria-current', 'page')
+          await expect(filter.getByRole('link', { name: 'All posts', exact: true })).toHaveAttribute(
+            'aria-current',
+            'page'
+          )
           await expect(page.locator('#main')).toBeFocused()
           await expectNoUnexpectedAccessibilityViolations(page)
 
-          const firstPost = page.locator('[data-post-gallery-card] a').first()
+          const firstPost = page.locator('[data-blog-index-item] [data-blog-row]').first()
           await firstPost.press('Enter')
           await expect(page.locator('[data-post-cover]')).toBeAttached()
           await expect(page.locator('#main')).toBeFocused()
@@ -153,7 +186,10 @@ for (const width of [390, 1440]) {
 
         test('passive article and project covers remain still on hover', async ({ page }) => {
           await setTextSize(page, textSize)
-          for (const [route, selector] of [[article, '[data-post-cover]'], ['/portfolio/lumen-ui/', '[data-project-cover]']] as const) {
+          for (const [route, selector] of [
+            [article, '[data-post-cover]'],
+            ['/portfolio/lumen-ui/', '[data-case-cover]']
+          ] as const) {
             await page.goto(route)
             await page.evaluate(() => document.fonts.ready)
             const cover = page.locator(selector)
@@ -163,32 +199,44 @@ for (const width of [390, 1440]) {
               await cover.scrollIntoViewIfNeeded()
               await page.mouse.move(0, 0)
               await finishAnimations(cover)
-              const before = await coverAppearance(cover)
+              const before = await settledAppearance(cover)
 
               await cover.hover()
               await finishAnimations(cover)
-              expect(await coverAppearance(cover)).toEqual(before)
+              expect(await settledAppearance(cover)).toEqual(before)
               await expectInsideViewport(cover)
-              await expect.poll(() => cover.locator('img').evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)).toBe(true)
+              await expect
+                .poll(() =>
+                  cover
+                    .locator('img')
+                    .evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
+                )
+                .toBe(true)
             }
           }
         })
 
-        test('series steps expose the same reading emphasis to keyboard and pointer users', async ({ page, browserName }) => {
+        test('series steps expose the same reading emphasis to keyboard and pointer users', async ({
+          page,
+          browserName
+        }) => {
           await page.route('https://giscus.app/**', route => route.abort())
           await setTextSize(page, textSize)
           await page.goto(article)
           await page.evaluate(() => document.fonts.ready)
-          await page.locator('[data-series-fold-summary]').focus()
-          await page.keyboard.press('Enter')
+          // v6 lists every chapter of the series as a row; there is no fold to open first.
+          await expect(page.locator('[data-post-series] [data-series-step]').first()).toBeVisible()
           const step = page.locator('[data-series-step]:not([aria-current])').first()
 
           await expect(step).toBeVisible()
-          const appearance = () => step.evaluate(element => [element, ...element.children].map(node => {
-            const style = getComputedStyle(node)
+          const appearance = () =>
+            step.evaluate(element =>
+              [element, ...element.children].map(node => {
+                const style = getComputedStyle(node)
 
-            return { background: style.backgroundColor, color: style.color, opacity: style.opacity }
-          }))
+                return { background: style.backgroundColor, color: style.color, opacity: style.opacity }
+              })
+            )
 
           await page.keyboard.press(tabKey(browserName))
           await step.focus()

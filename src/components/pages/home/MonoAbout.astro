@@ -1,0 +1,59 @@
+---
+import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+interface Props {
+  yearsOfExperience: string
+}
+
+const { yearsOfExperience } = Astro.props
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+const stats = [
+  {
+    value: Number.parseInt(yearsOfExperience, 10),
+    suffix: '+',
+    label: t('page.yearsBuilding'),
+    description: t('page.acrossWebMobileAndTheSystems')
+  },
+  { value: 14, suffix: '', label: t('page.peopleOneTeam'), description: t('page.theLargestCrossFunctionalTeamI') },
+  {
+    value: -75,
+    suffix: '%',
+    label: t('page.releaseCycleTime'),
+    description: t('page.throughBetterPipelinesAndAutomatedQuality')
+  },
+  {
+    value: 100,
+    suffix: '+',
+    label: t('page.peopleLearningTogether'),
+    description: t('page.typicalAttendanceAtOurCommunityEvents')
+  }
+] as const
+---
+
+<section class="mono-shell" data-mono-about aria-labelledby="home-about-heading" data-home-about>
+  <div data-mono-about-intro data-mono-reveal>
+    <h2 id="home-about-heading" class="mono-kicker"><span class="mono-label">{t('home.mono.about.label')}</span></h2>
+    <p class="mono-statement">{t('home.mono.about.statement')}</p>
+    <a class="mono-text-link" data-text-link href={localizePath('/about/', pageLocale)}>
+      <span data-text-link-label><RollText>{t('home.mono.about.action')}</RollText></span>
+      <ArrowExchange direction="right" />
+    </a>
+  </div>
+  <ul data-motion-stagger data-mono-stats aria-label={t('page.experienceAndImpact')} id="home-stats">
+    {stats.map((stat, index) => (
+      <li data-mono-stat>
+        <p class="mono-kicker" data-mono-stat-label><span class="mono-label">{stat.label}</span></p>
+        <AnimatedNumber data-mono-stat-value locale="en-US" suffix={stat.suffix} value={stat.value} />
+        <p data-mono-stat-description>{stat.description}</p>
+        <span data-mono-stat-index aria-hidden="true">({String(index + 1).padStart(3, '0')})</span>
+      </li>
+    ))}
+  </ul>
+</section>

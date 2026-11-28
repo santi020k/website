@@ -1,0 +1,183 @@
+@reference "../global.css";
+
+/* ─── /portfolio/ (and /es/portfolio/) ────────────────────────────────────────
+ * A MonoStage with the two collections as a numbered index, then one white sheet with
+ * every case study as a text-first index (PortfolioRows), client work first, and the
+ * shared contact panel. The rows have their own stylesheet (portfolio-rows.css).
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* Stage index: the collections, numbered, with counts and a line each. /projects/ imports this
+   file too, for the same index of its purposes. */
+[data-portfolio-paths] {
+  --u: var(--mono-rem);
+  max-width: calc(30 * var(--u));
+  margin-top: calc(0.75 * var(--u));
+}
+
+[data-portfolio-paths] ol {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-portfolio-paths] a {
+  display: grid;
+  grid-template-columns: calc(2.5 * var(--u)) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.25rem calc(0.75 * var(--u));
+  min-height: 2.75rem;
+  padding-block: calc(1 * var(--u));
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-portfolio-path-index] {
+  padding-top: 0.3em;
+  color: hsl(var(--brand));
+  font-size: calc(0.75 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-portfolio-path-copy] {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  /* At 200% text on a phone the copy column is narrower than a long word ("Experiments",
+     "Independent"): let words break instead of spilling past the row. */
+  overflow-wrap: anywhere;
+}
+
+[data-portfolio-path-title] {
+  color: hsl(var(--ink));
+  font-size: calc(1.25 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+[data-portfolio-path-title] .mono-count {
+  font-size: calc(0.75 * var(--u));
+  line-height: 1;
+  vertical-align: 0.5em;
+}
+
+[data-portfolio-path-description] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
+}
+
+[data-portfolio-path-arrow] {
+  display: grid;
+  place-items: center;
+  width: calc(2 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 50%;
+  background: hsl(var(--canvas));
+  color: hsl(var(--ink));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    translate 420ms var(--ease-mono);
+}
+
+[data-portfolio-path-arrow] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-portfolio-paths] a:is(:hover, :focus-visible) [data-portfolio-path-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  translate: 0 0.125rem;
+}
+
+[data-portfolio-paths] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* On a fine pointer an ink fill rises under the row (data-mono-row-fill, mono-page.css) and
+   the row reads in the canvas colour; the arrow keeps its violet turn. */
+@media (hover: hover) and (pointer: fine) {
+  [data-portfolio-paths]
+    a[data-mono-row-fill]:is(:hover, :focus-visible)
+    :is([data-portfolio-path-title], [data-portfolio-path-description], .mono-count) {
+    color: inherit;
+  }
+}
+
+/* Collection headings: the lead line in ink above the supporting copy. */
+[data-portfolio-group] {
+  scroll-margin-top: 6rem;
+}
+
+[data-portfolio-group]:focus {
+  outline: none;
+}
+
+[data-portfolio-group-lead] {
+  color: hsl(var(--ink));
+  font-size: clamp(1.125rem, 1.5vw, calc(1.375 * var(--mono-rem)));
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+[data-portfolio-group] [data-mono-head-aside] {
+  gap: 0.75rem;
+}
+
+[data-portfolio-group] [data-mono-head-aside] .mono-text-link {
+  margin-top: 0.25rem;
+}
+
+:root[data-theme="santi020k-dark"] [data-portfolio-path-arrow] {
+  background: hsl(var(--surface-strong));
+}
+
+/* Large text on a phone (200% at 320–390px): the index and arrow columns would squeeze the
+   copy to a few characters, so they share a row above the copy, which takes the full width. */
+@container mono-stage (width < 16rem) {
+  [data-portfolio-paths] a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  [data-portfolio-path-index] {
+    grid-row: 1;
+    padding-top: 0;
+  }
+  [data-portfolio-path-arrow] {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  [data-portfolio-path-copy] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  /* The title follows the stage's width, so "independientes" stays whole. */
+  [data-portfolio-path-title] {
+    font-size: min(calc(1.25 * var(--u)), 11cqi);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-portfolio-path-arrow] {
+    transition: none;
+  }
+  [data-portfolio-paths] a:is(:hover, :focus-visible) [data-portfolio-path-arrow] {
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-portfolio-path-arrow] {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Counts beside display titles sit on the x-height of the last line: see `.mono-count` in
+   partials/mono.css. */

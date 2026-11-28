@@ -1,7 +1,8 @@
 import type { Element, ElementContent, Root } from 'hast'
 import type { Plugin } from 'unified'
 
-const hasContent = (node: ElementContent): boolean => node.type === 'text' ? Boolean(node.value.trim()) : node.type === 'element'
+const hasContent = (node: ElementContent): boolean =>
+  node.type === 'text' ? Boolean(node.value.trim()) : node.type === 'element'
 
 const wrapper = (property: string, children: ElementContent[]): Element => ({
   children,
@@ -22,6 +23,42 @@ const itemParts = (item: Element) => {
   return { content, lead, leadIndex, paragraph, remainder, tail }
 }
 
+// In running text the explanation continues the bold lead ("**Lead**, explanation" or
+// "**Lead**: explanation"). Once it moves to its own column, that joining mark would open the
+// column, so it is dropped there; the Markdown copy stays as written.
+const joiningMark = /^\s*[,:;\u2013\u2014-]\s*/u
+
+const withoutJoiningMark = (nodes: ElementContent[]): ElementContent[] => {
+  const index = nodes.findIndex(hasContent)
+  const first = nodes[index]
+
+  if (first?.type !== 'text' || !joiningMark.test(first.value)) return nodes
+
+  const value = first.value.replace(joiningMark, '')
+
+  return [...nodes.slice(0, index), ...(value ? [{ ...first, value }] : []), ...nodes.slice(index + 1)]
+}
+
+// Some project leads carry the joining comma or colon inside the bold run ("**Lead,** explanation").
+// Article checklists keep their lead punctuation as authored.
+const trailingMark = /\s*[,:;]\s*$/u
+
+const withoutTrailingMark = (lead: Element): Element => {
+  const index = lead.children.length - 1 - [...lead.children].reverse().findIndex(hasContent)
+  const last = lead.children[index]
+
+  if (last?.type !== 'text' || !trailingMark.test(last.value)) return lead
+
+  return {
+    ...lead,
+    children: [
+      ...lead.children.slice(0, index),
+      { ...last, value: last.value.replace(trailingMark, '') },
+      ...lead.children.slice(index + 1)
+    ]
+  }
+}
+
 /** Shared editorial composition; article checklists require a label and explanation in every row. */
 export const applyLedger = (list: Element, kind: 'Project' | 'Checklist'): void => {
   const prefix = `data${kind}Ledger`
@@ -30,12 +67,21 @@ export const applyLedger = (list: Element, kind: 'Project' | 'Checklist'): void 
 
   const items = list.children.filter((node): node is Element => node.type === 'element' && node.tagName === 'li')
 
-  if (kind === 'Checklist' && (!items.length || !items.every(item => {
-    const { lead, tail, remainder } = itemParts(item)
+  if (
+    kind === 'Checklist' &&
+    (!items.length ||
+      !items.every(item => {
+        const { lead, tail, remainder } = itemParts(item)
 
-    return lead?.type === 'element' && lead.tagName === 'strong' && lead.children.some(hasContent) &&
-      (tail.some(hasContent) || remainder.some(hasContent))
-  }))) return
+        return (
+          lead?.type === 'element' &&
+          lead.tagName === 'strong' &&
+          lead.children.some(hasContent) &&
+          (tail.some(hasContent) || remainder.some(hasContent))
+        )
+      }))
+  )
+    return
 
   list.properties[prefix] = ''
 
@@ -46,12 +92,20 @@ export const applyLedger = (list: Element, kind: 'Project' | 'Checklist'): void 
     const row = wrapper(`${prefix}Row`, [])
 
     if (lead?.type === 'element' && lead.tagName === 'strong') {
-      row.children.push(wrapper(`${prefix}Lead`, content.slice(0, leadIndex + 1)))
+      const split = tail.some(hasContent) || remainder.some(hasContent)
 
-      if (tail.some(hasContent) || remainder.some(hasContent)) {
+      row.children.push(
+        wrapper(`${prefix}Lead`, [
+          ...content.slice(0, leadIndex),
+          split && kind === 'Project' ? withoutTrailingMark(lead) : lead
+        ])
+      )
+
+      if (split) {
         row.properties[`${prefix}Split`] = ''
 
-        const explanation = paragraph && tail.some(hasContent) ? [{ ...paragraph, children: tail }] : tail
+        const detail = withoutJoiningMark(tail)
+        const explanation = paragraph && tail.some(hasContent) ? [{ ...paragraph, children: detail }] : detail
 
         row.children.push(wrapper(`${prefix}Detail`, [...explanation, ...remainder]))
       } else {

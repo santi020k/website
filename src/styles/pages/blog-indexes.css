@@ -1,0 +1,2057 @@
+@reference "../global.css";
+
+/* ─── v6 blog indexes ─────────────────────────────────────────────────────────
+ * /blog/ and its pages, /blog/series/, /blog/tags/ and each topic archive, /technologies/
+ * and each technology archive. Every page imports this file (the /es/ routes reuse the same
+ * page components). The opening is the shared MonoStage and the white sheet rises over it
+ * (styles/components/mono-page.css); this file draws what sits inside the sheet: the latest
+ * post frame, the dated archive rows, topic pills, pagination, series rows, explore rows,
+ * counters, the topic index, and the technology table. Hooks are data attributes.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* ─── Stage extras ──────────────────────────────────────────────────────────── */
+[data-blog-stage-index] ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-blog-stage-index] a {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.75 * var(--u));
+  /* The 44px target every other studio control keeps. */
+  min-height: max(2.75rem, calc(1.75 * var(--u)));
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+[data-blog-stage-index] a > span:first-child {
+  color: hsl(var(--brand));
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-blog-stage-index] a:hover {
+  color: hsl(var(--brand));
+}
+
+:is([data-blog-stage-index], [data-mono-stage-meta]) a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+[data-mono-stage-meta] .mono-text-link {
+  min-height: 2.75rem;
+  font-size: inherit;
+}
+
+/* ─── Sheet ─────────────────────────────────────────────────────────────────── */
+[data-blog-sheet] {
+  --mono-curtain: hsl(var(--canvas));
+}
+
+[data-blog-sheet] [data-mono-head-aside] .mono-text-link {
+  color: hsl(var(--ink));
+}
+
+[data-blog-sheet] [data-mono-head-aside] p {
+  margin: 0;
+}
+
+/* ─── Latest post: one large frame beside its story ─────────────────────────── */
+[data-latest-link] {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 2rem var(--mono-gutter);
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-blog-latest-frame] {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+}
+
+[data-blog-latest-frame] picture {
+  position: absolute;
+  inset: 0;
+}
+
+[data-blog-latest-stamp] {
+  color: hsl(var(--ink-soft));
+  font-size: clamp(4rem, 12cqi, calc(10 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+[data-blog-latest-copy] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding-bottom: 0.25rem;
+}
+
+[data-blog-latest-date] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+}
+
+[data-blog-latest-title] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.875rem, 3.6cqi, calc(3.25 * var(--u)));
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+[data-blog-latest-description] {
+  max-width: 34rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-blog-latest-topics] {
+  margin: 0;
+  color: hsl(var(--ink-muted));
+  font-size: calc(0.8125 * var(--u));
+}
+
+[data-blog-latest-pill] {
+  margin-top: 0.5rem;
+}
+
+/* The whole block is the link, so its pill answers to the block's hover and focus. */
+[data-latest-link]:is(:hover, :focus-visible) [data-blog-latest-pill] {
+  background-color: var(--pill-fill);
+  color: var(--pill-fill-fg);
+  box-shadow: var(--pill-fill-shadow);
+  transition:
+    background-color 0s 360ms,
+    color 140ms ease 20ms,
+    box-shadow 480ms var(--ease-mono);
+}
+
+[data-latest-link]:is(:hover, :focus-visible) [data-blog-latest-pill]::before {
+  translate: 0 -25%;
+}
+
+[data-latest-link]:hover [data-blog-latest-title] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+[data-latest-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 6px;
+  border-radius: var(--radius-mono);
+}
+
+@container mono-page (width < 52rem) {
+  [data-latest-link] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Topic pills ───────────────────────────────────────────────────────────── */
+[data-blog-topic-guide] {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+[data-topic-guide-heading] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+[data-topic-guide-heading] .mono-kicker {
+  margin: 0;
+}
+
+[data-topic-guide-catalog] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+[data-topic-guide-catalog] [data-arrow-exchange] {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-blog-tag-filter] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+[data-blog-chip] {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-blog-chip-count] {
+  color: hsl(var(--brand));
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-blog-chip-count]::before {
+  content: "(";
+  content: "(" / "";
+}
+
+[data-blog-chip-count]::after {
+  content: ")";
+  content: ")" / "";
+}
+
+[data-blog-chip]:hover {
+  box-shadow: inset 0 0 0 1px hsl(var(--ink));
+}
+
+[data-blog-chip][aria-current] {
+  background: hsl(var(--ink));
+  box-shadow: none;
+  color: hsl(var(--canvas));
+}
+
+[data-blog-chip][aria-current] [data-blog-chip-count] {
+  color: inherit;
+  opacity: 0.72;
+}
+
+[data-blog-chip]:focus-visible,
+[data-topic-guide-catalog]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* ─── Archive: dated index rows ─────────────────────────────────────────────── */
+/* The top rule draws in from the left (data-motion-rule) before the rows rise. */
+[data-blog-index-rule] {
+  display: block;
+  height: 1px;
+  background: hsl(var(--line));
+}
+
+[data-blog-index] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* The hover cover may sit past a row's edge, never past the page. */
+  overflow-x: clip;
+}
+
+[data-blog-row] {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(4 * var(--u)) minmax(9rem, 2fr) minmax(0, 6fr) minmax(8rem, 2fr) auto;
+  align-items: start;
+  gap: 0.5rem var(--mono-gutter);
+  padding-block: clamp(1.5rem, 2.4vw, 2.25rem);
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-blog-row-index] {
+  padding-top: 0.25rem;
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-blog-row-meta],
+[data-blog-row-aside] {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  padding-top: 0.25rem;
+  color: hsl(var(--ink-muted));
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+[data-blog-row-meta] time {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-blog-row-meta] strong {
+  color: hsl(var(--brand));
+  font-weight: 600;
+}
+
+[data-blog-row-main] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+[data-blog-row-title] {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+[data-blog-row-excerpt] {
+  max-width: 40rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+[data-blog-row-topics] {
+  color: hsl(var(--ink));
+}
+
+/* The "+" that grows into "Read more" (BlogReadPill). On fine pointers the cell keeps the open
+   pill's width, so the pill grows into its own space and the columns never move. */
+[data-blog-row-arrow] {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-blog-row-arrow] {
+    min-width: 8.5rem;
+  }
+}
+
+[data-blog-row]:hover [data-blog-row-title] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+/* The index clips its inline overflow, so the ring sits inside the row to stay whole. */
+[data-blog-row]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: -2px;
+}
+
+/*
+ * The cover that rises on hover: fine pointers only, and never in the way of a click. It floats
+ * just outside the hovered row, above it or below it (BlogPostIndex.astro picks the side), and
+ * trails the cursor along it, so it never covers the post being read.
+ */
+[data-blog-row-thumb] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Rows rise in with a transform, which makes each a stacking context: lift the hovered one so
+     its cover passes over its neighbours. */
+  [data-blog-index-item]:has([data-blog-row]:hover) {
+    position: relative;
+    z-index: 2;
+  }
+
+  [data-blog-row-thumb] {
+    --thumb-clip: inset(100% 0 0 0 round var(--radius-mono));
+    position: absolute;
+    z-index: 2;
+    bottom: calc(100% + 0.75rem);
+    left: var(--thumb-x, 50%);
+    display: block;
+    overflow: hidden;
+    width: clamp(12rem, 18vw, 17rem);
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-mono);
+    background: hsl(var(--surface-strong));
+    box-shadow: 0 1.5rem 3rem -1.5rem hsl(var(--ink) / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    clip-path: var(--thumb-clip);
+    transition:
+      opacity 240ms ease,
+      clip-path 560ms var(--ease-mono),
+      left var(--cover-glide, 420ms) var(--ease-mono);
+  }
+
+  [data-blog-row][data-thumb-side="below"] [data-blog-row-thumb] {
+    --thumb-clip: inset(0 0 100% 0 round var(--radius-mono));
+    top: calc(100% + 0.75rem);
+    bottom: auto;
+  }
+
+  [data-blog-row-thumb] :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-blog-row-thumb] img {
+    scale: 1.12;
+    transition: scale 900ms var(--ease-mono);
+  }
+
+  [data-blog-row]:hover [data-blog-row-thumb] {
+    opacity: 1;
+    clip-path: inset(0 round var(--radius-mono));
+  }
+
+  [data-blog-row]:hover [data-blog-row-thumb] img {
+    scale: 1;
+  }
+}
+
+@container mono-page (width < 64rem) {
+  [data-blog-row] {
+    grid-template-columns: minmax(8rem, 2fr) minmax(0, 6fr) auto;
+  }
+  [data-blog-row-index] {
+    display: none;
+  }
+  [data-blog-row-aside] {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-top: 0.25rem;
+  }
+  [data-blog-row-arrow] {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@container mono-page (width < 40rem) {
+  [data-blog-row] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.75rem;
+  }
+  [data-blog-row-meta] {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    padding: 0;
+  }
+  [data-blog-row-main] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  [data-blog-row-aside] {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 0;
+  }
+  /* The open pill's reserved width would outgrow a phone row at enlarged text sizes; here
+     it opens over the meta line instead. */
+  [data-blog-row-arrow] {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+  }
+  [data-blog-row-arrow] [data-read-pill] {
+    --read-pill-size: 2.25rem;
+  }
+}
+
+/* ─── Pagination ────────────────────────────────────────────────────────────── */
+[data-blog-pager] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+[data-pager-pages] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.25rem;
+}
+
+[data-pager-number],
+[data-pager-gap] {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--ink-muted));
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+/* The leading zero is drawn, not read, so "01" keeps the "Page 1" name. */
+[data-pager-pad]::before {
+  content: "0" / "";
+}
+
+[data-pager-number]:hover {
+  color: hsl(var(--ink));
+}
+
+[data-pager-number][aria-current="page"] {
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--brand-solid));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+[data-pager-actions] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+[data-pager-previous] {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+[data-pager-previous] [data-arrow-exchange],
+[data-pager-next] [data-arrow-exchange] {
+  width: 1rem;
+  height: 1rem;
+}
+
+a[data-pager-previous]:hover {
+  background: hsl(var(--ink));
+  box-shadow: none;
+  color: hsl(var(--canvas));
+}
+
+[data-pagination-placeholder] {
+  opacity: 0.35;
+}
+
+[data-pagination-placeholder].mono-pill {
+  box-shadow: none;
+}
+
+[data-pagination-placeholder].mono-pill::before {
+  display: none;
+}
+
+:is([data-pager-number], [data-pager-previous]):focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+/* ─── Series: big numbered rows ─────────────────────────────────────────────── */
+[data-blog-series-list] {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-blog-series-row] {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(4 * var(--u)) minmax(0, 7fr) minmax(14rem, 4fr) auto;
+  align-items: start;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+/* The newsletter band opens with its own rule, so the shelf does not close with a second one. */
+[data-blog-series]:has(+ [data-blog-newsletter]) [data-blog-series-row]:last-child {
+  border-bottom: 0;
+}
+
+[data-blog-series-index] {
+  padding-top: 0.5rem;
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-blog-series-main] {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* The floor gives way to the container on narrow screens, so "Production" still fits a phone at
+   enlarged text sizes. */
+[data-blog-series-main] h3 {
+  margin: 0;
+  font-size: clamp(min(2rem, 10cqi), 4.4cqi, calc(4 * var(--u)));
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+/* The title is the row's link; it covers the row so the whole band answers to a click. */
+[data-blog-series-link] {
+  color: hsl(var(--ink));
+  text-decoration: none;
+  transition: color 280ms ease;
+}
+
+[data-blog-series-link]::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+[data-blog-series-main] p {
+  max-width: 36rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+[data-blog-series-facts] {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+[data-blog-series-count] {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-blog-series-count] span {
+  color: hsl(var(--ink-muted));
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+[data-blog-series-focus] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-blog-series-focus] li {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink-soft));
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* A second link above the row's cover: start with the first article. */
+[data-blog-series-start] {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.125rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+[data-blog-series-start-label] {
+  color: hsl(var(--brand));
+  font-weight: 500;
+}
+
+[data-blog-series-start-title] {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--line));
+  text-underline-offset: 0.25em;
+}
+
+[data-blog-series-start]:hover [data-blog-series-start-title] {
+  text-decoration-color: currentcolor;
+}
+
+[data-blog-series-arrow] {
+  display: grid;
+  width: clamp(3rem, 4vw, calc(4 * var(--u)));
+  height: clamp(3rem, 4vw, calc(4 * var(--u)));
+  place-items: center;
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  transition:
+    background-color 280ms ease,
+    rotate 520ms var(--ease-mono);
+}
+
+[data-blog-series-arrow] [data-arrow-exchange] {
+  width: 40%;
+  height: 40%;
+}
+
+[data-blog-series-row]:has([data-blog-series-link]:is(:hover, :focus-visible)) [data-blog-series-link] {
+  color: hsl(var(--brand));
+}
+
+[data-blog-series-row]:has([data-blog-series-link]:is(:hover, :focus-visible)) [data-blog-series-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  rotate: 45deg;
+}
+
+[data-blog-series-link]:focus-visible {
+  outline: none;
+}
+
+[data-blog-series-row]:has([data-blog-series-link]:focus-visible) {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+[data-blog-series-start]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+@container mono-page (width < 60rem) {
+  [data-blog-series-row] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-blog-series-index] {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+  [data-blog-series-main] {
+    grid-column: 1;
+  }
+  [data-blog-series-facts] {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+  [data-blog-series-arrow] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* ─── Newsletter: the shared signup, flattened into the sheet ───────────────── */
+[data-blog-newsletter] {
+  container: blog-newsletter / inline-size;
+}
+
+/* No card: a ruled band on the sheet, the invitation at the left and the form at the right,
+   as on articles. */
+[data-blog-newsletter] [data-newsletter][data-slot="card"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--mono-gutter);
+  padding: clamp(2rem, 4cqi, 3rem) 0 0;
+  border: 0;
+  border-top: 1px solid hsl(var(--line));
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-header] {
+  grid-row: 1 / span 2;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-masthead] {
+  margin-bottom: 1.25rem;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-eyebrow] {
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-eyebrow]::before {
+  color: hsl(var(--brand));
+  content: "(";
+  content: "(" / "";
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-eyebrow]::after {
+  color: hsl(var(--brand));
+  content: ")";
+  content: ")" / "";
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-postmark] {
+  display: none;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-header] h2 {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 6cqi, calc(5 * var(--u)));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-form] {
+  align-self: end;
+  padding: 0;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-email] {
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border-color: hsl(var(--line));
+  border-radius: 999px;
+  background: hsl(var(--canvas));
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-submit] {
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  font-size: 0.875rem;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-submit]:hover {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+[data-blog-newsletter] [data-newsletter] [data-newsletter-footer] {
+  grid-column: 2;
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 0 0;
+}
+
+@container blog-newsletter (width < 48rem) {
+  [data-blog-newsletter] [data-newsletter][data-slot="card"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+  }
+  [data-blog-newsletter] [data-newsletter] [data-newsletter-header] {
+    grid-row: auto;
+  }
+  [data-blog-newsletter] [data-newsletter] [data-newsletter-footer] {
+    grid-column: 1;
+    margin-top: 0;
+  }
+}
+
+@container blog-newsletter (width < 26rem) {
+  [data-blog-newsletter] [data-newsletter] [data-newsletter-header] h2 {
+    font-size: 2.25rem;
+  }
+}
+
+/* ─── Stage facts: two or three big numbers under the label ─────────────────── */
+[data-blog-stage-facts] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem calc(3 * var(--u));
+  margin: calc(0.5 * var(--u)) 0 0;
+}
+
+[data-blog-stage-facts] > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+[data-blog-stage-facts] dt {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.45;
+}
+
+[data-blog-stage-facts] dd {
+  order: -1;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(2.5rem, 4vw, calc(4 * var(--u)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* ─── Explore rows (as on /about/) ──────────────────────────────────────────── */
+[data-blog-explore-list] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-blog-explore-link] {
+  display: grid;
+  grid-template-columns: calc(4 * var(--u)) minmax(0, 14rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-blog-explore-list] li:last-child [data-blog-explore-link] {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-blog-explore-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-blog-explore-kicker] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+}
+
+[data-blog-explore-label] {
+  font-size: clamp(2rem, 5vw, calc(5 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  transition: color 280ms ease;
+}
+
+[data-blog-explore-arrow] {
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 4vw, calc(4 * var(--u)));
+  height: clamp(3rem, 4vw, calc(4 * var(--u)));
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  transition:
+    background-color 280ms ease,
+    rotate 520ms var(--ease-mono);
+}
+
+[data-blog-explore-arrow] [data-arrow-exchange] {
+  width: 40%;
+  height: 40%;
+}
+
+[data-blog-explore-link]:is(:hover, :focus-visible) [data-blog-explore-label] {
+  color: hsl(var(--brand));
+}
+
+[data-blog-explore-link]:is(:hover, :focus-visible) [data-blog-explore-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  rotate: 45deg;
+}
+
+[data-blog-explore-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+/* Fine pointers: the row fills with ink (data-mono-row-fill), so the label keeps the fill's paper
+   colour and the round arrow turns to paper with an ink arrow. */
+@media (hover: hover) and (pointer: fine) {
+  [data-blog-explore-link]:is(:hover, :focus-visible) [data-blog-explore-label] {
+    color: inherit;
+  }
+
+  [data-blog-explore-link]:is(:hover, :focus-visible) [data-blog-explore-arrow] {
+    background: hsl(var(--canvas));
+    color: hsl(var(--ink));
+  }
+}
+
+@container mono-page (width < 44rem) {
+  [data-blog-explore-link] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-blog-explore-index] {
+    display: none;
+  }
+  [data-blog-explore-kicker] {
+    grid-column: 1;
+  }
+  [data-blog-explore-label] {
+    grid-column: 1;
+  }
+  [data-blog-explore-arrow] {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+/* ─── Counters: three numbers with a one-line caption ───────────────────────── */
+[data-blog-counters] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-blog-counter] {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.625rem;
+}
+
+/* The top rule draws in from the left as the counter rises (data-motion-rule). */
+[data-blog-counter-rule] {
+  display: block;
+  justify-self: stretch;
+  height: 1px;
+  margin-bottom: 0.875rem;
+  background: hsl(var(--ink));
+}
+
+[data-blog-counter-value] {
+  margin: 0 0 1rem;
+  color: hsl(var(--ink));
+  font-size: clamp(3.5rem, 8cqi, calc(7 * var(--u)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+}
+
+[data-blog-counter-value] span {
+  margin-left: 0.35em;
+  color: hsl(var(--brand));
+  font-size: max(0.875rem, 0.16em);
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: top;
+}
+
+[data-blog-counter] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+[data-blog-counter-description] {
+  max-width: 22rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+[data-blog-counter-source] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+[data-blog-counter-source] [data-arrow-exchange] {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-blog-counter-source]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+@container mono-page (width < 52rem) {
+  [data-blog-counters] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Topic index: a search line and a dense directory of topics ────────────── */
+[data-topic-search-sort] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+[data-topic-search-options] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+[data-topic-search-options] [data-sort-btn] {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+  font: 500 0.875rem / 1.3 var(--font-sans);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-topic-search-options] [data-sort-btn]:hover {
+  box-shadow: inset 0 0 0 1px hsl(var(--ink));
+}
+
+[data-topic-search-options] [data-sort-btn][aria-pressed="true"] {
+  background: hsl(var(--ink));
+  box-shadow: none;
+  color: hsl(var(--canvas));
+}
+
+[data-topic-search-options] [data-sort-btn]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+[data-topic-index] {
+  container: topic-index / inline-size;
+}
+
+/* Search: one large line over a rule, the live count beside it. */
+[data-topic-search-field],
+[data-technology-search-field] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem var(--mono-gutter);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid hsl(var(--ink));
+}
+
+:is([data-topic-search-field], [data-technology-search-field]) label {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.5rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+:is([data-topic-search-input], [data-technology-search-input]) {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 3.5rem;
+  padding: 0.25rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: hsl(var(--ink));
+  font: 500 clamp(1.75rem, 4cqi, calc(3 * var(--u))) / 1.1 var(--font-sans);
+  letter-spacing: -0.035em;
+}
+
+:is([data-topic-search-input], [data-technology-search-input])::placeholder {
+  color: hsl(var(--ink-muted));
+  opacity: 1;
+}
+
+:is([data-topic-search-input], [data-technology-search-input]):focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 6px;
+  box-shadow: none;
+}
+
+#tag-filter-status,
+[data-technology-search-counter] {
+  margin: 0;
+  padding-bottom: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  text-align: end;
+}
+
+/* The directory: rows of name and count, set in columns like a logo wall. */
+[data-topic-wall] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  column-gap: var(--mono-gutter);
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-topic-entry] {
+  min-width: 0;
+}
+
+[data-topic-card] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-topic-name] {
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  transition:
+    translate 420ms var(--ease-mono),
+    color 240ms ease;
+}
+
+[data-topic-count] {
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-topic-arrow] {
+  width: 0.875rem;
+  height: 0.875rem;
+  align-self: center;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+[data-topic-card]:is(:hover, :focus-visible) [data-topic-name] {
+  color: hsl(var(--brand));
+  translate: 0.375rem 0;
+}
+
+[data-topic-card]:is(:hover, :focus-visible) [data-topic-arrow] {
+  opacity: 1;
+}
+
+[data-topic-card]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+/* Fine pointers: the topic fills with ink from below (data-mono-row-fill), so its name keeps the
+   fill's paper colour instead of turning violet. */
+@media (hover: hover) and (pointer: fine) {
+  [data-topic-card]:is(:hover, :focus-visible) [data-topic-name] {
+    color: inherit;
+  }
+}
+
+[data-tags-empty]:not([hidden]),
+[data-technologies-empty]:not([hidden]) {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 2rem;
+  border-block: 1px solid hsl(var(--line));
+}
+
+:is([data-topic-empty-icon], [data-technology-empty-icon]) {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--brand));
+}
+
+:is([data-tags-empty], [data-technologies-empty]) h2 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 3cqi, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+[data-technologies-empty] p {
+  margin: 0.5rem 0 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+}
+
+@container topic-index (width < 32rem) {
+  [data-topic-search-field] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #tag-filter-status {
+    padding: 0;
+    text-align: start;
+  }
+  /* Two narrow columns keep the directory short on phones; enlarged text falls back to one, so
+     a topic name never splits mid-word. */
+  [data-topic-wall] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+    column-gap: 1rem;
+  }
+  [data-topic-card] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.75rem;
+  }
+  [data-topic-name] {
+    font-size: 0.9375rem;
+  }
+  [data-topic-arrow] {
+    display: none;
+  }
+}
+
+@container technology-index (width < 30rem) {
+  [data-technology-item] > a {
+    min-height: 2.75rem;
+    padding-block: 0.625rem;
+  }
+}
+
+/* ─── Topic archive ─────────────────────────────────────────────────────────── */
+[data-topic-related] {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+[data-topic-empty] {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  padding-block: 3rem;
+  border-block: 1px solid hsl(var(--line));
+  color: hsl(var(--ink-soft));
+  font-size: 1.125rem;
+}
+
+[data-topic-empty] p {
+  margin: 0;
+}
+
+[data-topic-empty] strong {
+  color: hsl(var(--ink));
+}
+
+/* ─── Technologies: a table of tools with labeled columns ───────────────────── */
+[data-technology-shortcut-meta] {
+  color: hsl(var(--ink-muted));
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+[data-technology-index] {
+  container: technology-index / inline-size;
+}
+
+[data-technology-search-counter] {
+  white-space: nowrap;
+}
+
+[data-technology-result-count] {
+  color: hsl(var(--ink));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-technology-group]:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: 2rem var(--mono-gutter);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-technology-group]:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+[data-technology-intro] {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+[data-technology-number] {
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-technology-intro] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  /* The floor gives way on a phone with enlarged text, so "Específicas" and its count still fit the sheet. */
+  font-size: clamp(min(2.5rem, 14cqi), 5cqi, calc(4.5 * var(--u)));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  scroll-margin-top: 7rem;
+}
+
+[data-technology-intro] h3:focus {
+  outline: none;
+}
+
+[data-technology-group-count] {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-technology-intro] p:last-child {
+  max-width: 22rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* One grid for the header and every row, so the columns line up. */
+[data-technology-columns],
+[data-technology-item] > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem 6rem 5rem 1.5rem;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+[data-technology-table] {
+  container: technology-table / inline-size;
+}
+
+[data-technology-head] {
+  display: grid;
+  column-gap: 2.5rem;
+}
+
+[data-technology-head] > :nth-child(2) {
+  display: none;
+}
+
+[data-technology-columns] {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid hsl(var(--ink));
+  color: hsl(var(--ink-soft));
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+[data-technology-columns] > span:not(:first-child) {
+  text-align: end;
+}
+
+[data-technology-links],
+[data-technology-matches-list] {
+  display: block;
+}
+
+[data-technology-item] {
+  display: block;
+}
+
+[data-technology-item][hidden] {
+  display: none;
+}
+
+[data-technology-item] > a {
+  min-height: 3.25rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+[data-technology-label] {
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  transition:
+    color 240ms ease,
+    translate 420ms var(--ease-mono);
+}
+
+[data-technology-match-group] {
+  display: none;
+}
+
+:is([data-technology-project-count], [data-technology-post-count], [data-technology-since]) {
+  color: hsl(var(--ink-soft));
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+[data-technology-project-count] {
+  color: hsl(var(--brand));
+  font-weight: 500;
+}
+
+[data-technology-match-arrow] {
+  grid-column: 5;
+  justify-self: end;
+}
+
+[data-technology-match-arrow] [data-arrow-exchange] {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-technology-item] > a:is(:hover, :focus-visible) [data-technology-label] {
+  color: hsl(var(--brand));
+  translate: 0.375rem 0;
+}
+
+[data-technology-item] > a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+/* Search results: one table across the groups, each row naming its group. */
+[data-technology-matches]:not([hidden]) {
+  display: grid;
+  gap: 1.25rem;
+}
+
+[data-technology-matches-header] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 3cqi, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+[data-technology-matches-list] [data-technology-label] {
+  display: grid;
+}
+
+[data-technology-matches-list] [data-technology-match-group] {
+  display: block;
+  grid-column: 1;
+  color: hsl(var(--ink-muted));
+  font-size: 0.75rem;
+}
+
+[data-technology-summary-scope] {
+  margin: 1.5rem 0 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+}
+
+/* Wide tables split into two runs of rows, read down each column, each with its header. */
+@container technology-table (width >= 46rem) {
+  [data-technology-head] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-technology-head] > :nth-child(2) {
+    display: grid;
+  }
+  [data-technology-links],
+  [data-technology-matches-list] {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+  [data-technology-item] {
+    break-inside: avoid;
+  }
+  [data-technology-columns],
+  [data-technology-item] > a {
+    grid-template-columns: minmax(0, 1fr) 4.5rem 3.5rem 3.5rem 1rem;
+    column-gap: 0.75rem;
+  }
+}
+
+@container technology-index (width < 52rem) {
+  [data-technology-group]:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-technology-intro] {
+    position: static;
+  }
+}
+
+@container technology-index (width < 30rem) {
+  [data-technology-columns],
+  [data-technology-item] > a {
+    grid-template-columns: minmax(0, 1fr) 3.25rem 3rem 3rem;
+    column-gap: 0.5rem;
+  }
+  [data-technology-columns] {
+    font-size: 0.6875rem;
+  }
+  [data-technology-match-arrow] {
+    display: none;
+  }
+  [data-technology-label] {
+    font-size: 1rem;
+  }
+  [data-technology-search-field] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-technology-search-counter] {
+    padding: 0;
+    text-align: start;
+  }
+}
+
+/* Very narrow tables (a small phone, or enlarged text): three right-aligned figure columns no longer
+   fit their labels, so the header steps aside and each row reads as a sentence. The name takes its
+   own line and the figures follow with their words, the same words screen readers already hear. */
+@container technology-table (width < 18rem) {
+  [data-technology-head] {
+    display: none;
+  }
+  [data-technology-item] > a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+  [data-technology-label],
+  [data-technology-match-group] {
+    flex-basis: 100%;
+  }
+  :is([data-technology-project-count], [data-technology-post-count], [data-technology-since]) {
+    text-align: start;
+  }
+  :is([data-technology-project-count], [data-technology-post-count], [data-technology-since]) > .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  [data-technology-post-count] > [aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ─── Technology archive ────────────────────────────────────────────────────── */
+[data-technology-evidence-index] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem calc(2.5 * var(--u));
+}
+
+[data-technology-evidence-link] {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 0.5rem;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-technology-evidence-count] {
+  grid-column: 1 / -1;
+  font-size: clamp(2.5rem, 4vw, calc(4 * var(--u)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+[data-technology-evidence-label] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+}
+
+[data-technology-evidence-link] [data-arrow-exchange] {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: hsl(var(--brand));
+}
+
+[data-technology-evidence-link]:hover [data-technology-evidence-count] {
+  color: hsl(var(--brand));
+}
+
+[data-technology-evidence-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* Entries as "related work" rows: a small frame, the name with its year stamp, the role
+   and summary, the stack, and the span. */
+[data-technology-projects] {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-technology-project] {
+  display: grid;
+  grid-template-columns: minmax(8rem, 3fr) minmax(0, 6fr) minmax(9rem, 3fr) auto;
+  align-items: start;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.25rem, 2.4vw, 2rem);
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-technology-project-frame] {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+}
+
+[data-technology-project-frame] :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-technology-project-frame] > span {
+  color: hsl(var(--ink-soft));
+  font-size: clamp(1.5rem, 3cqi, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+[data-technology-project-main] {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+[data-technology-project-main] h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3cqi, calc(2.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+[data-technology-project-year] {
+  margin-left: 0.35em;
+  color: hsl(var(--brand));
+  font-size: 0.45em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  vertical-align: top;
+}
+
+[data-technology-project-role] {
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-technology-project-description] {
+  max-width: 38rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+[data-technology-project-facts] {
+  display: grid;
+  gap: 0.25rem;
+  color: hsl(var(--ink-muted));
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+[data-technology-project-facts] > :first-child {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-technology-project-facts] mark {
+  background: none;
+  color: hsl(var(--brand));
+  font-weight: 500;
+}
+
+[data-technology-project-arrow] {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    transform 420ms var(--ease-mono);
+}
+
+[data-technology-project-arrow] [data-arrow-exchange] {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-technology-project]:is(:hover, :focus-visible) [data-technology-project-arrow] {
+  background: hsl(var(--brand-solid));
+  box-shadow: none;
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+[data-technology-project]:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+[data-technology-project]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+@container mono-page (width < 56rem) {
+  [data-technology-project] {
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr) auto;
+  }
+  [data-technology-project-facts] {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  [data-technology-project-arrow] {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@container mono-page (width < 34rem) {
+  [data-technology-project] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-technology-project-frame] {
+    grid-column: 1 / -1;
+  }
+  [data-technology-project-main] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  [data-technology-project-facts] {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  [data-technology-project-arrow] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* Connected technologies: a two-column index of name and shared entries. */
+[data-stack-connections-list] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-stack-connections-list] a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding-block: 1.125rem;
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-stack-connection-label] {
+  font-size: clamp(1.25rem, 2.4cqi, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  transition: color 240ms ease;
+}
+
+[data-stack-connection-count] {
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+}
+
+[data-stack-connections-list] [data-arrow-exchange] {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: hsl(var(--brand));
+}
+
+[data-stack-connections-list] a:is(:hover, :focus-visible) [data-stack-connection-label] {
+  color: hsl(var(--brand));
+}
+
+[data-stack-connections-list] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+[data-stack-connections-return] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-top: 1.5rem;
+}
+
+@container mono-page (width < 40rem) {
+  [data-stack-connections-list] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Theme, forced colours, motion ─────────────────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-blog-sheet] {
+  --mono-curtain: hsl(var(--surface));
+}
+
+@media (forced-colors: active) {
+  [data-blog-chip],
+  [data-blog-series-focus] li,
+  [data-pager-previous] {
+    border: 1px solid CanvasText;
+  }
+
+  [data-blog-chip][aria-current] {
+    border-color: Highlight;
+    color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-blog-chip],
+  [data-blog-row-arrow],
+  [data-blog-row-thumb],
+  [data-pager-previous],
+  [data-blog-series-link],
+  [data-blog-series-arrow],
+  [data-blog-explore-label],
+  [data-blog-explore-arrow],
+  [data-topic-search-options] [data-sort-btn],
+  [data-topic-name],
+  [data-topic-arrow],
+  [data-technology-label],
+  [data-technology-project-arrow],
+  [data-stack-connection-label] {
+    transition: none;
+  }
+
+  [data-technology-item] > a:is(:hover, :focus-visible) [data-technology-label] {
+    translate: none;
+  }
+
+  [data-topic-card]:is(:hover, :focus-visible) [data-topic-name] {
+    translate: none;
+  }
+
+  [data-blog-row-thumb] img {
+    scale: 1;
+  }
+}
+
+@media print {
+  [data-technology-search-field],
+  [data-technology-project-arrow],
+  [data-blog-row-thumb],
+  [data-blog-row-arrow],
+  [data-blog-series-arrow],
+  [data-blog-pager],
+  [data-blog-newsletter] {
+    display: none;
+  }
+}

@@ -1,55 +1,316 @@
 @reference "../global.css";
 
-/* Styles used only by /projects/. src/pages/projects/index.astro imports this file, so these
- * rules stay out of the render-blocking Base bundle that every page loads (and /es/ routes
- * reuse the same page component). Rules shared across routes belong in ../partials. */
+/* ─── /projects/ (and /es/projects/) ──────────────────────────────────────────
+ * A MonoStage with the purposes as a numbered index, then one white sheet where each
+ * purpose is a chapter: a MonoHeading and a stack of full-width covers that stick under the
+ * bar while the next one slides over it (components/pages/projects/ProjectStack.astro),
+ * after the reference studio's "Work I" list. The toolkit closes the sheet, and the shared
+ * contact panel follows. src/pages/projects/index.astro imports this file, so these rules
+ * stay out of the Base bundle (and /es/ reuses the same page component).
+ * ─────────────────────────────────────────────────────────────────────────── */
 
-/* ─── Moved from partials/projects.css ─── */
-.projects-intro h1 { width: auto; max-width: 100%; }
-
-.projects-intro .maker-hero-eyebrow > span:last-child { min-width: 0; overflow-wrap: anywhere; }
-
-.projects-intro .maker-hero-signal { flex-shrink: 0; }
-
-.projects-intro .maker-hero-description { margin-top: 0; }
-
-.projects-intro-paths [data-sculpted-tag] {
-  border-radius: 1rem 1rem .3125rem 1rem;
-  background: hsl(var(--brand-soft));
-  font-weight: 400;
+/* ─── Stage index: the purposes, numbered, with counts (mirrors /portfolio/) ── */
+/* The titles stay plain text, without the hover roll, so a long Spanish title such as
+   "Herramientas de desarrollo" wraps with its count after the last word. */
+[data-projects-paths] {
+  --u: var(--mono-rem);
+  max-width: calc(30 * var(--u));
+  margin-top: calc(0.75 * var(--u));
 }
 
-.projects-intro-paths [data-sculpted-tag-count] { background: transparent; color: hsl(var(--brand)); }
+[data-projects-paths] ol {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--line));
+  list-style: none;
+}
 
-[data-theme='santi020k-dark'] .projects-intro-paths [data-sculpted-tag-count] { color: hsl(var(--accent)); }
-
-.projects-intro-footer p { margin: 0; color: hsl(var(--ink-soft)); font-size: .75rem; line-height: 1.7; }
-
-/* Same rhythm as the About and Work hero links: the arrow needs its own gap from the label. */
-.projects-intro-footer .maker-hero-secondary {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: .5rem;
+[data-projects-paths] a {
+  display: grid;
+  grid-template-columns: calc(2.5 * var(--u)) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.25rem calc(0.75 * var(--u));
   min-height: 2.75rem;
-  font-size: .75rem;
+  padding-block: calc(0.875 * var(--u));
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-projects-path-index] {
+  padding-top: 0.3em;
+  color: hsl(var(--brand));
+  font-size: calc(0.75 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-projects-path-copy] {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  /* At 200% text on a phone the copy column is narrower than a long word ("Experiments",
+     "Independent"): let words break instead of spilling past the row. */
+  overflow-wrap: anywhere;
+}
+
+[data-projects-path-title] {
+  color: hsl(var(--ink));
+  font-size: calc(1.25 * var(--u));
   font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
 
-@container projects-intro (width < 40rem) {
-  .projects-intro-stage { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+[data-projects-path-title] .mono-count {
+  font-size: calc(0.75 * var(--u));
 }
 
-@container projects-intro (width < 34rem) {
-  .projects-intro-paths [data-sculpted-tag] { width: 100%; justify-content: space-between; }
-  .projects-intro-footer { flex-direction: column; align-items: start; gap: .5rem; }
+[data-projects-path-description] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
 }
 
-@container projects-intro (width < 14rem) {
-  .projects-intro-paths [data-sculpted-tag] { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .projects-intro-paths [data-sculpted-tag-count] { border-left: 0; border-top: 1px solid hsl(var(--line)); border-radius: 0; }
+[data-projects-path-arrow] {
+  display: grid;
+  place-items: center;
+  width: calc(2 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 50%;
+  background: hsl(var(--canvas));
+  color: hsl(var(--ink));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    translate 420ms var(--ease-mono);
 }
 
-@media (max-width: 767px) {
-  .projects-intro-stage { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+[data-projects-path-arrow] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-projects-paths] a:is(:hover, :focus-visible) [data-projects-path-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  translate: 0 0.125rem;
+}
+
+[data-projects-paths] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+:root[data-theme="santi020k-dark"] [data-projects-path-arrow] {
+  background: hsl(var(--surface-strong));
+}
+
+/* ─── Chapters ────────────────────────────────────────────────────────────── */
+[data-projects-group],
+[data-projects-toolkit] {
+  scroll-margin-top: 6rem;
+}
+
+[data-projects-group]:focus {
+  outline: none;
+}
+
+/* ─── The stack ───────────────────────────────────────────────────────────── */
+/* Every card sticks just under the bar (its 0.75rem top padding plus 4rem, at the bar's
+   zoom) and is never taller than the space left below it, so the next card can cover it
+   whole; the room also keeps the chip clear of the back-to-top button. Block layout on
+   purpose: a sticky grid item is held inside its own grid area. */
+[data-project-stack] {
+  --stack-top: calc(1.5rem + 4rem * var(--mono-bar-zoom));
+  --stack-gap: clamp(1.5rem, 3vw, calc(2.5 * var(--mono-rem)));
+  --stack-room: calc(100svh - var(--stack-top) - 5.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  container: project-stack / inline-size;
+}
+
+[data-project-stack-item] {
+  position: sticky;
+  top: var(--stack-top);
+  margin-bottom: var(--stack-gap);
+}
+
+[data-project-stack-item]:last-child {
+  margin-bottom: 0;
+}
+
+/* A keyboard user moving back up the stack reaches cards the next one covers: lift the
+   focused card above the rest so its ring and content are seen. */
+[data-project-stack-item]:has(:focus-visible) {
+  z-index: 1;
+}
+
+[data-project-card] {
+  display: block;
+  border-radius: var(--radius-mono);
+  color: #fff;
+  text-decoration: none;
+}
+
+[data-project-card]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+/* Wide covers are 16:9, capped to the room under the bar; the cover crops around its
+   centred mark, so a cap never loses it. */
+[data-project-card-frame] {
+  height: min(56.25cqi, var(--stack-room));
+  min-height: 16rem;
+  background: var(--card-surface, hsl(var(--surface-strong)));
+}
+
+/* The frame and the media layer carry the project's surface colour (ProjectStack sets
+   --card-surface), so a cover still loading shows its own dark field and narrow cards can
+   let the cover fade into it. */
+[data-project-card-media] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--card-surface, hsl(var(--surface-strong)));
+}
+
+/* A soft scrim at the foot keeps the white description legible over each cover's glow. */
+[data-project-card-frame]::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 45%);
+  content: "";
+  pointer-events: none;
+}
+
+/* The copy sits over the scrim (z-index 1); the shared curtain (z-index 2, appended last)
+   still covers it while the first card waits to be revealed. */
+[data-project-card-index] {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1rem, 2vw, 1.5rem);
+  left: clamp(1rem, 2vw, 1.5rem);
+  color: rgb(255 255 255 / 0.72);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* The chip comes first in the source, so the link reads name, year, then description;
+   on wide cards the row is reversed to put the chip in the corner, as in the reference. */
+[data-project-card-foot] {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+[data-project-card-chip] {
+  position: static;
+  flex-shrink: 0;
+  max-width: min(100%, 26rem);
+  font-size: 0.9375rem;
+}
+
+[data-project-card-description] {
+  max-width: 34rem;
+  margin: 0;
+  color: rgb(255 255 255 / 0.88);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+/* Narrow cards stand portrait: the cover sits at the top and fades into its own dark field,
+   where the chip and the description stack clear of the mark. */
+@container project-stack (width < 40rem) {
+  [data-project-card-frame] {
+    height: min(125cqi, var(--stack-room));
+  }
+  [data-project-card-media] img {
+    height: 58%;
+    mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  }
+  [data-project-card-foot] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  [data-project-card-chip] {
+    max-width: 100%;
+  }
+}
+
+/* On short screens there is no room for a card under the bar, and print needs every card:
+   the stack becomes a plain column. */
+@media (max-height: 32rem), print {
+  [data-project-stack-item] {
+    position: relative;
+    top: auto;
+  }
+  [data-project-card-frame] {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
+/* Large text on a phone (200% at 320–390px): the index and arrow columns would squeeze the
+   copy to a few characters, so they share a row above the copy, which takes the full width. */
+@container mono-stage (width < 16rem) {
+  [data-projects-paths] a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  [data-projects-path-index] {
+    grid-row: 1;
+    padding-top: 0;
+  }
+  [data-projects-path-arrow] {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  [data-projects-path-copy] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  /* The title follows the stage's width, so "independientes" stays whole. */
+  [data-projects-path-title] {
+    font-size: min(calc(1.25 * var(--u)), 11cqi);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-projects-path-arrow] {
+    transition: none;
+  }
+  [data-projects-paths] a:is(:hover, :focus-visible) [data-projects-path-arrow] {
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-projects-path-arrow] {
+    border: 1px solid CanvasText;
+  }
+  [data-project-card-frame]::after {
+    display: none;
+  }
+  [data-project-card-description],
+  [data-project-card-index] {
+    background: Canvas;
+    color: CanvasText;
+  }
 }

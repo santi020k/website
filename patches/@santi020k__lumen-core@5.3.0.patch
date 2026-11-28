@@ -1,0 +1,42 @@
+diff --git a/styles/critical.css b/styles/critical.css
+index 3ef8e0c..924bf65 100644
+--- a/styles/critical.css
++++ b/styles/critical.css
+@@ -1422,7 +1422,8 @@ lumen-dialog.ui-dialog:not([hidden]):has(> [data-slot="dialog-body"]) {
+   flex-direction: column;
+ }
+ 
+-.ui-dialog:has(> [data-slot="dialog-body"]) > * + * {
++.ui-dialog > [data-slot="dialog-body"],
++.ui-dialog > [data-slot="dialog-body"] ~ * {
+   margin-block-start: 0;
+ }
+ 
+diff --git a/styles/lumen.css b/styles/lumen.css
+index d4851bf..33868d7 100644
+--- a/styles/lumen.css
++++ b/styles/lumen.css
+@@ -2906,7 +2906,8 @@ lumen-dialog.ui-dialog:not([hidden]):has(> [data-slot="dialog-body"]) {
+   flex-direction: column;
+ }
+ 
+-.ui-dialog:has(> [data-slot="dialog-body"]) > * + * {
++.ui-dialog > [data-slot="dialog-body"],
++.ui-dialog > [data-slot="dialog-body"] ~ * {
+   margin-block-start: 0;
+ }
+ 
+diff --git a/styles/parts/dialog.css b/styles/parts/dialog.css
+index e9c5b1d..9b6396f 100644
+--- a/styles/parts/dialog.css
++++ b/styles/parts/dialog.css
+@@ -205,7 +205,8 @@ lumen-dialog.ui-dialog:not([hidden]):has(> [data-slot="dialog-body"]) {
+ }
+ 
+ @layer lumen.components {
+-.ui-dialog:has(> [data-slot="dialog-body"]) > * + * {
++.ui-dialog > [data-slot="dialog-body"],
++.ui-dialog > [data-slot="dialog-body"] ~ * {
+   margin-block-start: 0;
+ }
+ }

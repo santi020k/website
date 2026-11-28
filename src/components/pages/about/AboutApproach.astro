@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets'
+import Clouds from '@/assets/photos/home/city-in-the-clouds.webp'
+import WorkPortrait from '@/assets/photos/home/santiago-smiling.webp'
+import ApproachPortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import AboutStats from '@/components/pages/about/AboutStats.astro'
+
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { siteConfig } from '@/site.config'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+const workingModes = [
+  { title: t('page.architecture'), description: t('page.architectureAndModernizationForProductsThat') },
+  { title: t('page.deliverySystems'), description: t('page.developerExperienceAutomationTestingLintingAnd') },
+  { title: t('page.technicalLeadership7'), description: t('page.technicalLeadershipForTeamsThatNeed') }
+]
+
+// After the reference studio's introduction: the copy and the numbers on the left, a column of
+// photographs on the right that drifts up against them as the section scrolls (desktop). The
+// sources are 800, 560 and 900 pixels wide, so the column stays near 26rem.
+const photographs = [
+  { image: WorkPortrait, alt: t('page.portraitOfSantiagoMolinaSmiling'), shape: 'square' },
+  { image: ApproachPortrait, alt: t('about.hero.portraitAlt'), shape: 'portrait' },
+  { image: Clouds, alt: t('about.photo.cloudsAlt'), shape: 'wide' }
+]
+---
+
+<section id="about-working-modes" class="mono-shell" data-about-intro aria-labelledby="about-working-modes-heading">
+  <div data-about-approach-copy>
+    <p class="mono-kicker"><span class="mono-label">{t('about.mono.approach')}</span></p>
+    <h2 id="about-working-modes-heading" data-about-approach-heading>{t('page.whereIUsuallyHelp')}</h2>
+    <p data-about-approach-description>{t('page.aWorkingModelOfWhatI')}</p>
+    <ol data-motion-stagger data-about-approach-list>
+      {workingModes.map(({ description, title }, index) => (
+        <li>
+          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ol>
+    <a class="mono-pill" href={localizePath(siteConfig.contact.workWithMe, pageLocale)}><RollText>{t('home.mono.services.action')}</RollText> <ArrowExchange direction="right" /></a>
+    <AboutStats />
+  </div>
+  <div data-about-intro-photos data-about-drift>
+    {photographs.map(({ alt, image, shape }) => (
+      <figure data-about-intro-photo={shape}>
+        <div class="mono-frame" data-mono-mask>
+          <Image
+            alt={alt}
+            src={image}
+            widths={[...new Set([320, 480, 640, image.width].filter(width => width <= image.width))]}
+            sizes="(min-width: 64rem) 26rem, 90vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+          />
+        </div>
+      </figure>
+    ))}
+  </div>
+</section>

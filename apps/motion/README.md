@@ -13,7 +13,6 @@ Use the repository's Node 24 and pnpm 11 versions, from the repository root:
 ```bash
 pnpm --filter @santi020k/website-motion dev
 pnpm --filter @santi020k/website-motion build
-pnpm --filter @santi020k/website-motion lint
 pnpm --filter @santi020k/website-motion check
 pnpm --filter @santi020k/website-motion test
 pnpm --filter @santi020k/website-motion check:composition
@@ -40,10 +39,10 @@ and render commands do not use this flag.
 
 Local rendering needs Chrome, FFmpeg, and FFprobe. All exports use 30 fps:
 
-| Format | Dimensions | Output |
-| --- | --- | --- |
-| Portrait | 1080 × 1920 | `renders/website-history-portrait.mp4` |
-| Square | 1080 × 1080 | `renders/website-history-square.mp4` |
+| Format    | Dimensions  | Output                                  |
+| --------- | ----------- | --------------------------------------- |
+| Portrait  | 1080 × 1920 | `renders/website-history-portrait.mp4`  |
+| Square    | 1080 × 1080 | `renders/website-history-square.mp4`    |
 | Landscape | 1920 × 1080 | `renders/website-history-landscape.mp4` |
 
 The three films include an edited excerpt of **Chills by Holizna**, dedicated to
@@ -55,15 +54,15 @@ local; rendering does not publish or deploy them.
 
 ## Story and source
 
-| Time | Chapter |
-| --- | --- |
-| 0–4 s | Purple brand reveal: A website, over time |
-| 4–8 s | V1: personal introduction and selected work |
-| 8–12 s | V2: purple identity, writing, and projects |
-| 12–16 s | V3: shared design system and product family |
-| 16–20 s | V4: warmer portrait and sculpted editorial canvas |
+| Time    | Chapter                                                       |
+| ------- | ------------------------------------------------------------- |
+| 0–4 s   | Purple brand reveal: A website, over time                     |
+| 4–8 s   | V1: personal introduction and selected work                   |
+| 8–12 s  | V2: purple identity, writing, and projects                    |
+| 12–16 s | V3: shared design system and product family                   |
+| 16–20 s | V4: warmer portrait and sculpted editorial canvas             |
 | 20–24 s | V5: editorial spreads, case-study evidence, and reading paths |
-| 24–30 s | Closing signature: Always a work in progress |
+| 24–30 s | Closing signature: Always a work in progress                  |
 
 The metadata comes from `packages/website-history/versions.json` and `current.json`.
 The real desktop and mobile captures come from `src/assets/website-history/`.
@@ -120,14 +119,14 @@ and poster when opened, keeping controls and typography visible at narrow sizes.
 It uses the shared Theme tokens, Montserrat, and the existing CC0 soundtrack.
 The home page serves the exported MP4 only after a visitor requests playback.
 
-| Time | Scene | Source |
-| --- | --- | --- |
-| 0–3s | I build products | Santiago brand mark and typography |
-| 3–9s | Lumen UI | Recorded task input and priority switch in the real Lumen workbench |
-| 9–13s | Web, native, connected | Existing web and SwiftUI playground captures |
-| 13–21s | PostLens | Recorded Filters, Vibrant, and original comparison |
-| 21–26s | Developer tools | Existing project logos, including the square ESLint Config Basic mark |
-| 26–30s | Built by Santiago | Brand ending and canonical author URL |
+| Time   | Scene                  | Source                                                                |
+| ------ | ---------------------- | --------------------------------------------------------------------- |
+| 0–3s   | I build products       | Santiago brand mark and typography                                    |
+| 3–9s   | Lumen UI               | Recorded task input and priority switch in the real Lumen workbench   |
+| 9–13s  | Web, native, connected | Existing web and SwiftUI playground captures                          |
+| 13–21s | PostLens               | Recorded Filters, Vibrant, and original comparison                    |
+| 21–26s | Developer tools        | Existing project logos, including the square ESLint Config Basic mark |
+| 26–30s | Built by Santiago      | Brand ending and canonical author URL                                 |
 
 Recordings in `captures/` were made locally on October 28, 2026. Lumen used the
 local docs workbench with illustrative data. PostLens used the development

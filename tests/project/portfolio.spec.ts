@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import {
-  getProjectGradientMinimumContrast,
+  getProjectColorContrast,
   MINIMUM_PROJECT_TEXT_CONTRAST,
   PROJECT_DARK_CANVAS,
   PROJECT_LIGHT_CANVAS
@@ -10,7 +10,7 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
 
 const openProjectContents = async (page: Page) => {
-  const opener = page.locator('[data-project-mobile-toc] [data-toc-summary]')
+  const opener = page.locator('[data-case-contents-compact] > summary')
 
   if (await opener.isVisible()) await opener.click()
 }
@@ -18,11 +18,11 @@ const openProjectContents = async (page: Page) => {
 const expectImageLoaded = async (image: Locator) => {
   await image.scrollIntoViewIfNeeded()
   await expect(image).toBeVisible()
-  await expect.poll(async () => image.evaluate(element => (
-    element instanceof HTMLImageElement &&
-    element.complete &&
-    element.naturalWidth > 0
-  ))).toBe(true)
+  await expect
+    .poll(async () =>
+      image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
+    )
+    .toBe(true)
 }
 
 // Intrinsic srcset dimensions and rendered CSS pixels can round independently
@@ -34,11 +34,15 @@ const expectImageAspectRatio = async (image: Locator, ratio: number, renderedRat
 
     const rect = element.getBoundingClientRect()
     const style = getComputedStyle(element)
-    const horizontalInset = Number.parseFloat(style.borderLeftWidth) +
-      Number.parseFloat(style.borderRightWidth) + Number.parseFloat(style.paddingLeft) +
+    const horizontalInset =
+      Number.parseFloat(style.borderLeftWidth) +
+      Number.parseFloat(style.borderRightWidth) +
+      Number.parseFloat(style.paddingLeft) +
       Number.parseFloat(style.paddingRight)
-    const verticalInset = Number.parseFloat(style.borderTopWidth) +
-      Number.parseFloat(style.borderBottomWidth) + Number.parseFloat(style.paddingTop) +
+    const verticalInset =
+      Number.parseFloat(style.borderTopWidth) +
+      Number.parseFloat(style.borderBottomWidth) +
+      Number.parseFloat(style.paddingTop) +
       Number.parseFloat(style.paddingBottom)
 
     return {
@@ -53,7 +57,9 @@ const expectImageAspectRatio = async (image: Locator, ratio: number, renderedRat
   expect(Math.abs(dimensions.height - dimensions.width / renderedRatio)).toBeLessThanOrEqual(1)
 }
 
-const expectReadableProjectTitleGradient = async (page: Page) => {
+// v6 case studies set the title in ink on the stage with a violet period (data-mono-stop);
+// the v5 brand gradient is gone. Check the ink against the stage it sits on.
+const expectReadableProjectTitle = async (page: Page) => {
   const root = page.locator('html')
 
   await expect(root).toHaveAttribute('data-theme', /^santi020k-(?:dark|light)$/)
@@ -64,46 +70,48 @@ const expectReadableProjectTitleGradient = async (page: Page) => {
     throw new TypeError(`Expected a resolved color theme, received: ${String(theme)}`)
   }
 
-  const titleGradient = page.locator('[data-project-title-gradient]')
+  const title = page.locator('[data-case-stage-title]')
 
-  await expect(titleGradient).toBeVisible()
+  await expect(title).toBeVisible()
 
-  const renderedGradient = await titleGradient.evaluate((element, activeTheme) => {
-    const project = element.closest('[data-project-brand]')
+  const rendered = await title.evaluate(element => {
+    const stage = element.closest('[data-case-stage]')
+    const stop = element.querySelector('[data-mono-stop]')
 
-    if (!(project instanceof HTMLElement)) {
-      throw new TypeError('Expected the title gradient inside a project-branded surface')
+    if (!(stage instanceof HTMLElement && stop instanceof HTMLElement)) {
+      throw new TypeError('Expected the title and its period inside the case-study stage')
     }
 
-    const projectStyle = getComputedStyle(project)
-    const suffix = activeTheme === 'santi020k-dark' ? '-dark' : ''
+    const toHex = (color: string) => {
+      const channels = color.match(/\d+(?:\.\d+)?/gu)?.slice(0, 3) ?? []
+
+      return `#${channels.map(channel => Math.round(Number(channel)).toString(16).padStart(2, '0')).join('')}`
+    }
+    const style = getComputedStyle(element)
 
     return {
-      backgroundImage: getComputedStyle(element).backgroundImage,
-      primary: projectStyle.getPropertyValue(
-        `--project-title-primary-readable${suffix}`
-      ).trim(),
-      secondary: projectStyle.getPropertyValue(
-        `--project-title-secondary-readable${suffix}`
-      ).trim()
+      backgroundImage: style.backgroundImage,
+      ink: toHex(style.color),
+      stage: toHex(getComputedStyle(stage).backgroundColor),
+      stop: toHex(getComputedStyle(stop).color)
     }
-  }, theme)
+  })
 
-  expect(renderedGradient.backgroundImage).toContain('linear-gradient')
-  expect(renderedGradient.primary).toMatch(/^#[\da-f]{6}$/iu)
-  expect(renderedGradient.secondary).toMatch(/^#[\da-f]{6}$/iu)
+  expect(rendered.backgroundImage).toBe('none')
+  expect(rendered.ink).toMatch(/^#[\da-f]{6}$/iu)
+  expect(rendered.stop).not.toBe(rendered.ink)
 
   const canvas = theme === 'santi020k-dark' ? PROJECT_DARK_CANVAS : PROJECT_LIGHT_CANVAS
 
-  expect(getProjectGradientMinimumContrast(
-    renderedGradient.primary,
-    renderedGradient.secondary,
-    canvas
-  )).toBeGreaterThanOrEqual(MINIMUM_PROJECT_TEXT_CONTRAST)
+  expect(getProjectColorContrast(rendered.ink, rendered.stage)).toBeGreaterThanOrEqual(MINIMUM_PROJECT_TEXT_CONTRAST)
+  expect(getProjectColorContrast(rendered.ink, canvas)).toBeGreaterThanOrEqual(MINIMUM_PROJECT_TEXT_CONTRAST)
 }
 
 test.describe('Portfolio page', () => {
-  test('keeps project artwork clear and the opening in reading order at narrow and enlarged sizes', async ({ page }) => {
+  test('keeps project artwork clear and the opening in reading order at narrow and enlarged sizes', async ({
+    page
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/portfolio/roadscore/')
 
     for (const width of [375, 1440]) {
@@ -113,24 +121,27 @@ test.describe('Portfolio page', () => {
           document.documentElement.style.fontSize = size
         }, fontSize)
 
-        const cover = page.locator('[data-project-cover]')
+        // The stage hangs into a full-bleed cover band; the facts open the sheet below it.
+        const cover = page.locator('[data-case-cover]')
         await expect(cover).toBeVisible()
-        await expect(page.locator('[data-project-cover-caption]')).toHaveCount(0)
-        await expect(cover.locator('[data-cover-gradient]')).toHaveCount(0)
-        await expect(page.locator('[data-editorial-meta-group]')).toBeVisible()
+        await expect(cover.locator('figcaption')).toHaveCount(0)
+        await expect(cover).toHaveAttribute('data-mono-cover-fit', 'art')
+        await expect(page.locator('[data-case-facts]')).toBeVisible()
 
-        const layout = await page.locator('[data-project-opening]').evaluate(async element => {
+        const layout = await page.locator('[data-case]').evaluate(async element => {
           const title = element.querySelector('h1')
-          const image = element.querySelector('img')
-          const summary = element.querySelector('[data-editorial-summary]')
-          const facts = element.querySelector('[data-editorial-meta-group]')
-          if (!title || !image || !summary || !facts) throw new TypeError('Expected a complete project opening')
+          const image = element.querySelector('[data-case-cover] img')
+          const summary = element.querySelector('[data-mono-stage-copy]')
+          const facts = element.querySelector('[data-case-facts]')
+          if (!(title && image instanceof HTMLImageElement && summary && facts)) {
+            throw new TypeError('Expected a complete project opening')
+          }
           await image.decode()
           const art = image.getBoundingClientRect()
           return {
-            titleClearsArtwork: title.getBoundingClientRect().bottom <= art.top + art.height * 0.23,
-            summaryAfterArtwork: summary.getBoundingClientRect().top >= art.bottom,
-            factsAfterSummary: facts.getBoundingClientRect().top >= summary.getBoundingClientRect().bottom,
+            titleClearsArtwork: title.getBoundingClientRect().bottom <= art.top,
+            artworkAfterSummary: art.top >= summary.getBoundingClientRect().bottom,
+            factsAfterArtwork: facts.getBoundingClientRect().top >= art.bottom - 1,
             renderedRatio: art.width / art.height,
             declaredRatio: Number(image.getAttribute('width')) / Number(image.getAttribute('height')),
             loaded: image.naturalWidth > 0,
@@ -139,8 +150,8 @@ test.describe('Portfolio page', () => {
         })
 
         expect(layout.titleClearsArtwork).toBe(true)
-        expect(layout.summaryAfterArtwork).toBe(true)
-        expect(layout.factsAfterSummary).toBe(true)
+        expect(layout.artworkAfterSummary).toBe(true)
+        expect(layout.factsAfterArtwork).toBe(true)
         expect(layout.renderedRatio).toBeCloseTo(layout.declaredRatio, 2)
         expect(layout.loaded).toBe(true)
         expect(layout.overflow).toBe(false)
@@ -154,7 +165,7 @@ test.describe('Portfolio page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
     // Ensure the two sections (Work and Projects) are listed
-    const sections = page.locator('[data-portfolio-section]')
+    const sections = page.locator('[data-portfolio-group]')
     await expect(sections).toHaveCount(2)
     await expect(sections.first().getByRole('link', { name: /Full work history/i })).toBeVisible()
     await expect(sections.last().getByRole('link', { name: /All independent projects/i })).toBeVisible()
@@ -163,31 +174,34 @@ test.describe('Portfolio page', () => {
   test('technology index link should open the full toolkit', async ({ page }) => {
     await page.goto('/work/')
 
-    const technologyIndexLink = page.getByRole('navigation', { name: 'Continue exploring work' }).getByRole('link', {
-      name: 'Technology index Explore the full toolkit Browse the tools used across all projects.', exact: true
+    const technologyIndexLink = page.getByRole('navigation', { name: 'Keep exploring' }).getByRole('link', {
+      name: 'Explore the full toolkit Browse the tools used across all projects.',
+      exact: true
     })
 
     await expect(technologyIndexLink).toBeVisible()
     await technologyIndexLink.click()
     await expect(page).toHaveURL(/\/technologies\/$/)
-    await expect(page.getByRole('heading', { level: 1, name: 'Tools, connected to real work.', exact: true })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Tools, connected to real work.', exact: true })
+    ).toBeVisible()
   })
 
-  test('work timeline should render chronological folios', async ({ page }) => {
+  test('work timeline should render chronological rows', async ({ page }) => {
     await page.goto('/work/')
 
-    const timelineRows = page.locator('[data-career-timeline] [data-timeline-row]')
+    const timelineRows = page.locator('[data-work-timeline] [data-work-row-item]')
     const timelineRowCount = await timelineRows.count()
 
     expect(timelineRowCount).toBeGreaterThan(0)
-    await expect(timelineRows.first()).toContainText('Current')
-    await expect(timelineRows.first()).toContainText('May 2025 - Present')
-    // Company marks are decorative; the row text already names each company.
-    await expect(timelineRows.locator('img:not([alt=""])')).toHaveCount(0)
+    await expect(timelineRows.first()).toHaveAttribute('data-work-row-item', 'current')
+    await expect(timelineRows.first()).toContainText('May 2025 – Present')
+    // The rows are text-first: the covers live in the gallery above them.
+    await expect(timelineRows.locator('img')).toHaveCount(0)
 
     const activeRowGeometry = await timelineRows.first().evaluate(row => {
       const link = row.querySelector('a')
-      const timeline = row.closest('[data-career-timeline]')
+      const timeline = row.closest('[data-work-timeline]')
 
       if (!(link instanceof HTMLAnchorElement) || !(timeline instanceof HTMLOListElement)) {
         throw new TypeError('Expected a linked timeline row inside an ordered timeline')
@@ -205,24 +219,23 @@ test.describe('Portfolio page', () => {
     expect(activeRowGeometry.leftOffset).toBeLessThanOrEqual(1)
     expect(activeRowGeometry.widthDifference).toBeLessThanOrEqual(2)
 
-    const activeLink = timelineRows.first().locator('[data-career-link]')
-    const title = activeLink.locator('[data-career-title]')
+    const activeLink = timelineRows.first().locator('[data-work-row]')
+    const title = activeLink.locator('[data-work-row-title]')
     const restingColor = await title.evaluate(element => getComputedStyle(element).color)
 
     await activeLink.hover()
-    await expect.poll(async () => title.evaluate(element => getComputedStyle(element).color))
-      .not.toBe(restingColor)
+    await expect.poll(async () => title.evaluate(element => getComputedStyle(element).color)).not.toBe(restingColor)
   })
 
   test('work page keeps readable content and case-study navigation on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/work/')
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Products shipped. Teams led.' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Selected work' })).toBeVisible()
     await expect(page.getByRole('region', { name: 'Career at a glance' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Open resume', exact: true })).toHaveAttribute('href', '/resume/')
 
-    const firstCaseStudy = page.locator('[data-career-link]').first()
+    const firstCaseStudy = page.locator('[data-work-row]').first()
     await firstCaseStudy.focus()
     await expect(firstCaseStudy).toBeFocused()
     await firstCaseStudy.press('Enter')
@@ -253,7 +266,7 @@ test.describe('Portfolio page', () => {
     await expectNoUnexpectedAccessibilityViolations(page)
   })
 
-  test('project title gradient remains readable across color themes', async ({ page }) => {
+  test('project title remains readable across color themes', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' })
     await page.goto('/portfolio/smith-commerce/')
 
@@ -261,15 +274,15 @@ test.describe('Portfolio page', () => {
     const themeToggle = page.getByRole('button', { name: 'Switch theme' })
 
     await expect(root).toHaveAttribute('data-theme', 'santi020k-light')
-    await expectReadableProjectTitleGradient(page)
-    await expect(page.locator('h1 .blur-sm')).toHaveCount(0)
-    await expect(page.locator('[data-project-title-glow]')).toHaveCount(0)
+    await expectReadableProjectTitle(page)
+    await expect(page.locator('h1 [data-mono-stop]')).toHaveText('.')
+    await expect(page.locator('h1')).toHaveAccessibleName('Smith Commerce.')
     await expectNoUnexpectedAccessibilityViolations(page)
 
     await themeToggle.click()
 
     await expect(root).toHaveAttribute('data-theme', 'santi020k-dark')
-    await expectReadableProjectTitleGradient(page)
+    await expectReadableProjectTitle(page)
     await expectNoUnexpectedAccessibilityViolations(page)
   })
 
@@ -279,54 +292,56 @@ test.describe('Portfolio page', () => {
         localStorage.setItem('theme', value)
       }, theme)
       await page.goto('/portfolio/')
-      const spotlights = page.locator('[data-portfolio-project]')
+      // v6 rows are text on the sheet: no card fill, a hairline rule between rows.
+      const rows = page.locator('[data-portfolio-row]')
 
-      expect(await spotlights.count()).toBeGreaterThan(0)
-      for (const card of await spotlights.all()) {
-        await expect(card).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-        await expect(card.locator('[data-portfolio-project-body]')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      expect(await rows.count()).toBeGreaterThan(0)
+      for (const row of await rows.all()) {
+        await expect(row).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+        await expect(row).not.toHaveCSS('border-bottom-style', 'none')
       }
       for (const route of ['/portfolio/smith-commerce/', '/portfolio/lumen-ui/']) {
         await page.goto(route)
-        const cards = page.locator('[data-related-project]')
+        const cards = page.locator('[data-case-related-card]')
 
         await expect(cards).toHaveCount(2)
         for (const card of await cards.all()) {
           await expect(card).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-          await expect(card.locator('[data-related-artwork]')).toBeVisible()
+          await expect(card.locator('[data-case-related-frame]')).toBeVisible()
         }
       }
     })
   }
 
-  // Approved spotlight design (docs/sculpted-style-guide.md): featured cards use
-  // 4:3 artwork beside the sheet from 56rem of card width, 2:1 artwork above it at
-  // intermediate widths, and a 4:3 crop below 36.25rem. Supporting cards keep 16:10
-  // until the same 36.25rem threshold. Include the two-column breakpoint explicitly.
+  // Index rows (styles/pages/portfolio-rows.css) crop the 16:9 cover to a 4:3 frame at every
+  // width: a thumbnail at the row's start on narrow lists, and the hover reveal that rises out
+  // of the row on wide lists with a fine pointer. Include the 52rem row breakpoint explicitly.
   const portfolioIndexLayouts = [
-    // Single column, card about 335px wide.
-    { featured: 4 / 3, name: 'narrow', supporting: 4 / 3, width: 375 },
-    // Single column, cards about 652px wide.
-    { featured: 2, name: 'mid single-column', supporting: 16 / 10, width: 700 },
-    // Featured about 720px wide; supporting pairs about 348px wide.
-    { featured: 2, name: 'mid two-column', supporting: 4 / 3, width: 768 },
-    // Featured about 1152px wide; supporting pairs about 564px wide.
-    { featured: 4 / 3, name: 'wide', supporting: 4 / 3, width: 1280 }
+    { name: 'narrow', width: 375 },
+    { name: 'mid single-column', width: 700 },
+    { name: 'mid two-column', width: 768 },
+    { name: 'wide', width: 1280 }
   ] as const
 
   for (const layout of portfolioIndexLayouts) {
     test(`index project images use the intended ${layout.name} aspect ratios`, async ({ page }) => {
       await page.setViewportSize({ height: 900, width: layout.width })
+      // The wide reveal scales and turns into place; reduced motion shows it at rest.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/portfolio/')
 
-      const featuredImage = page.locator('[data-portfolio-project="featured"] img').first()
-      const supportingImage = page.locator('[data-portfolio-project="supporting"] img').first()
+      const clientRow = page.locator('#selected-work [data-portfolio-row]').first()
+      const independentRow = page.locator('#independent-builds [data-portfolio-row]').first()
+      const clientImage = clientRow.locator('[data-portfolio-row-thumb] img')
+      const independentImage = independentRow.locator('[data-portfolio-row-thumb] img')
 
-      await expectImageLoaded(featuredImage)
-      await expectImageLoaded(supportingImage)
+      await clientRow.hover()
+      await expectImageLoaded(clientImage)
+      await independentRow.hover()
+      await expectImageLoaded(independentImage)
 
-      await expectImageAspectRatio(featuredImage, 16 / 10, layout.featured)
-      await expectImageAspectRatio(supportingImage, 16 / 10, layout.supporting)
+      await expectImageAspectRatio(clientImage, 16 / 9, 4 / 3)
+      await expectImageAspectRatio(independentImage, 16 / 9, 4 / 3)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(layout.width)
     })
   }
@@ -335,21 +350,22 @@ test.describe('Portfolio page', () => {
     await page.setViewportSize({ height: 720, width: 1280 })
     await page.goto('/portfolio/smith-commerce/')
 
-    const projectHero = page.locator('main article img[src*="cover-commerce-system"]').first()
+    const projectHero = page.locator('[data-case-cover] img')
 
     await expectImageLoaded(projectHero)
 
     await expectImageAspectRatio(projectHero, 16 / 9)
 
-    const relatedImage = page.locator('[data-related-project] img').first()
+    // Related case studies (CaseRelated) frame their 16:9 covers at 4:3 on every width.
+    const relatedImage = page.locator('[data-case-related-card] img').first()
 
     await expectImageLoaded(relatedImage)
 
-    await expectImageAspectRatio(relatedImage, 16 / 9, 16 / 10)
+    await expectImageAspectRatio(relatedImage, 16 / 9, 4 / 3)
 
     await page.setViewportSize({ height: 812, width: 375 })
     await expect(relatedImage).toBeVisible()
-    await expectImageAspectRatio(relatedImage, 16 / 9, 1)
+    await expectImageAspectRatio(relatedImage, 16 / 9, 4 / 3)
 
     const mobileLayout = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
@@ -370,6 +386,8 @@ test.describe('Portfolio page', () => {
 
   if (shouldRunVisualSnapshots) {
     test('index should match visual snapshot', async ({ page }) => {
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/portfolio/')
       await expect(page).toHaveScreenshot('portfolio-index.png')
     })
@@ -380,7 +398,7 @@ test.describe('Portfolio page', () => {
 
     const summary = page.getByRole('region', { name: 'Case study summary' })
     await expect(summary).toBeVisible()
-    await expect(summary.getByRole('heading', { level: 2 })).toHaveText('Case study')
+    await expect(summary.getByRole('heading', { level: 2 })).toHaveAccessibleName('Case study')
     await expect(summary.getByRole('heading', { level: 3 })).toHaveText(['Problem', 'Approach', 'Outcome', 'Metrics'])
     await expect(summary.getByRole('listitem')).toHaveCount(4)
 
@@ -409,8 +427,7 @@ test.describe('Portfolio page', () => {
     await page.evaluate(() => {
       window.scrollTo(0, document.documentElement.scrollHeight)
     })
-    await expect.poll(async () => Number(await readingProgress.getAttribute('aria-valuenow')))
-      .toBeGreaterThan(90)
+    await expect.poll(async () => Number(await readingProgress.getAttribute('aria-valuenow'))).toBeGreaterThan(90)
 
     // Accessibility audit
     await expect(page.locator('body')).toBeVisible()
@@ -420,6 +437,8 @@ test.describe('Portfolio page', () => {
   if (shouldRunVisualSnapshots) {
     test('single project page should match visual snapshot', async ({ page }) => {
       const slug = 'eslint-config-santi020k'
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`/portfolio/${slug}/`)
       await expect(page).toHaveScreenshot('portfolio-project.png')
     })

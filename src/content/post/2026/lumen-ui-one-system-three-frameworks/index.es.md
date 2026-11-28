@@ -2,8 +2,8 @@
 title: "Lumen UI: un sistema, tres frameworks"
 description: "Cómo construí 123 primitivas accesibles para Astro, React y Web Components compartiendo tokens y comportamiento, sin imponer un único modelo de ejecución."
 coverImage:
-  alt: "Primitivas y tokens de interfaz compartidos fluyen hacia tres implementaciones distintas de frameworks"
-sourceHash: "e9aeb59026e5"
+  alt: "La misma pieza con forma de píldora en blanco hueso, violeta y vidrio esmerilado sobre tres pedestales, cada uno unido por una línea ámbar a un solo molde al frente"
+sourceHash: "0f8d606afd5b"
 ---
 
 «Funciona con varios frameworks» puede significar cosas muy diferentes.

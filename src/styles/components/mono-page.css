@@ -1,0 +1,630 @@
+@reference "../global.css";
+
+/* ─── v6 studio pages ─────────────────────────────────────────────────────────
+ * Shared by every v6 route that is not home, /about/, or /work/: the opening stage
+ * (MonoStage.astro), section headings (MonoHeading.astro), and the white sheet that rises
+ * over the stage on the shared arc. Imported by those components, so it loads only on the
+ * routes that use them. docs/monochrome-style-guide.md ("Studio pages") records the pattern.
+ *
+ * Page shape:
+ *   <Base backdrop="plain" headerVariant="signature" mainClass="mono-page-main" motion="page">
+ *     <MonoStage … />
+ *     <div class="mono-sheet" data-mono-page-sheet data-mono-sheet [data-mono-sheet-end]>
+ *       <section class="mono-shell">…</section> …
+ *     </div>
+ *     [<MonoContact />]
+ *   </Base>
+ * Add data-mono-sheet-end when the shared contact panel follows the sheet.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+#main.mono-page-main {
+  --page-flow-gap: 0;
+  --mono-arc-max: clamp(3.5rem, 14vw, calc(14 * var(--mono-rem)));
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+
+/* ─── Stage ─────────────────────────────────────────────────────────────────── */
+/* Slides under the transparent bar and is sized in --mono-rem, like the home stage. */
+[data-mono-stage] {
+  --u: var(--mono-rem);
+  --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
+  position: relative;
+  margin-top: calc(-1 * var(--hero-header));
+  padding: calc(var(--hero-header) + clamp(1.5rem, 6vh, 4rem)) 0 calc(var(--mono-arc-max) + 1.5rem);
+  background: hsl(var(--surface));
+  container: mono-stage / inline-size;
+}
+
+[data-mono-stage-grid] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  column-gap: var(--mono-gutter);
+  width: 100%;
+  max-width: var(--mono-measure);
+  margin-inline: auto;
+  padding-inline: var(--mono-gutter);
+}
+
+[data-mono-stage-lead] {
+  display: grid;
+  grid-column: 1 / 3;
+  align-content: start;
+  gap: calc(1 * var(--u));
+}
+
+[data-mono-stage] .mono-kicker {
+  font-size: calc(0.8125 * var(--u));
+}
+
+[data-mono-stage-aside] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  line-height: 1.6;
+}
+
+[data-mono-stage-intro] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-column: 3 / 5;
+  align-content: start;
+  gap: calc(1.5 * var(--u));
+  max-width: calc(36 * var(--u));
+}
+
+[data-mono-stage-copy] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(0.75 * var(--u));
+}
+
+/* The first paragraph is the statement; any others support it in soft ink. */
+[data-mono-stage-copy] > p:first-child {
+  color: hsl(var(--ink));
+  font-size: clamp(1.25rem, 1.75vw, calc(1.625 * var(--u)));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+[data-mono-stage-copy] > p:not(:first-child) {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.65;
+}
+
+[data-mono-stage-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(0.75 * var(--u)) calc(1.5 * var(--u));
+}
+
+[data-mono-stage-actions] > a {
+  max-width: 100%;
+}
+
+[data-mono-stage-dots] {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin-block: clamp(2.5rem, 6vh, calc(4.5 * var(--u))) clamp(1.25rem, 3vh, calc(2 * var(--u)));
+}
+
+/* Column marks: the `_` of the `>_` mark, the last one the brand caret, sized like home's and
+   /about/'s. The motion engine types them in from the left and blinks the caret (pageOpening). */
+[data-mono-stage-dots] > span {
+  width: var(--u);
+  height: calc(0.1875 * var(--u));
+  border-radius: 1px;
+  background: hsl(var(--ink));
+  transform-origin: 0 50%;
+}
+
+[data-mono-stage-dots] > span:last-child {
+  background: hsl(var(--brand));
+}
+
+@media (forced-colors: active) {
+  [data-mono-stage-dots] > span,
+  [data-mono-stage-dots] > span:last-child {
+    background: CanvasText;
+  }
+}
+
+[data-mono-stage-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem var(--mono-gutter);
+  margin-bottom: clamp(1.5rem, 4vh, calc(2.5 * var(--u)));
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+[data-mono-stage-title] {
+  grid-column: 1 / -1;
+  max-width: 100%;
+  margin: 0;
+  /* The longest word sets the ceiling, so "Desarrollador" still fits (MonoStage --title-word). */
+  font-size: min(calc(9 * var(--u)), 12.5cqi, calc(100cqi / (var(--title-word) * 0.6)));
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  overflow-wrap: break-word;
+}
+
+[data-mono-stage][data-size="display"] [data-mono-stage-title] {
+  font-size: min(calc(6 * var(--u)), 9cqi, calc(100cqi / (var(--title-word) * 0.6)));
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+[data-mono-stage-soft] {
+  display: block;
+  color: hsl(var(--ink-soft));
+}
+
+[data-mono-stop] {
+  color: hsl(var(--brand-solid));
+}
+
+/* The solid violet is about 2.3:1 on the night stage; dark themes take the light brand violet,
+   which keeps the stop above 3:1 for display type (WCAG 1.4.11). */
+:root[data-theme="santi020k-dark"] [data-mono-stop] {
+  color: hsl(var(--brand));
+}
+
+[data-mono-stage-title] .mono-count {
+  font-size: max(0.875rem, 0.17em);
+}
+
+/* Counts beside titles: see the `.mono-count` alignment in partials/mono.css. */
+
+/* Centre: one column, like the /work/ stage. */
+[data-mono-stage][data-layout="center"] {
+  text-align: center;
+}
+
+[data-mono-stage][data-layout="center"] [data-mono-stage-grid] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  row-gap: 1.25rem;
+}
+
+[data-mono-stage][data-layout="center"]
+  :is([data-mono-stage-lead], [data-mono-stage-intro], [data-mono-stage-meta], [data-mono-stage-title]) {
+  grid-column: 1;
+}
+
+[data-mono-stage][data-layout="center"] [data-mono-stage-lead] {
+  justify-items: center;
+}
+
+[data-mono-stage][data-layout="center"] [data-mono-stage-title] {
+  order: 1;
+}
+
+[data-mono-stage][data-layout="center"] [data-mono-stage-intro] {
+  order: 2;
+  justify-items: center;
+  max-width: calc(40 * var(--u));
+  margin-top: calc(0.75 * var(--u));
+}
+
+[data-mono-stage][data-layout="center"] [data-mono-stage-actions] {
+  justify-content: center;
+}
+
+[data-mono-stage][data-layout="center"] [data-mono-stage-meta] {
+  order: 3;
+  justify-content: center;
+  margin: calc(1.5 * var(--u)) 0 0;
+}
+
+@container mono-stage (width < 52rem) {
+  [data-mono-stage-grid] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+  }
+  [data-mono-stage-lead],
+  [data-mono-stage-intro] {
+    grid-column: 1;
+  }
+  /* One column: the marks keep their own four, as on the home stage on phones. */
+  [data-mono-stage-dots] {
+    grid-column: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block: 0.75rem 0;
+  }
+  [data-mono-stage-meta] {
+    margin-block: 0.5rem 0;
+  }
+  [data-mono-stage-title] {
+    font-size: min(calc(9 * var(--u)), 15cqi, calc(100cqi / (var(--title-word) * 0.6)));
+  }
+}
+
+/* Before the engine sets its own starting values (pageOpening in motion/mono-motion.ts), keep
+   the opening out of sight. Base's boot script sets this state only where motion runs and
+   clears it after a few seconds if the engine never arrives. Opacity only: GSAP folds a CSS
+   `translate` into its own offsets. */
+html[data-motion="pending"]
+  [data-mono-stage]
+  :is(
+    [data-mono-stage-lead] > *,
+    [data-mono-stage-kicker],
+    [data-mono-stage-actions] > *,
+    [data-mono-stage-meta] > *,
+    [data-mono-stage-dots] > span,
+    [data-post-stage-crumbs],
+    [data-post-stage-byline],
+    [data-post-stage-intro] > :not(p)
+  ) {
+  opacity: 0;
+}
+
+@media (min-width: 64rem) {
+  html[data-motion="pending"]
+    [data-mono-stage]
+    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
+    opacity: 0;
+  }
+}
+
+/* On phones and tablets the title and introduction open here rather than letter by letter and
+   line by line in the engine (pageOpening in mono-motion.ts), as on home and /about/. They are
+   the largest text on the screen, so they paint with the first frame instead of waiting for the
+   engine to load, split, and play. Only pages that run the engine open this way; the others
+   keep their stage at rest. */
+@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
+  body:not([data-client-navigation]):has([data-motion-page])
+    [data-mono-stage]
+    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
+    animation: mono-copy-rise 900ms var(--ease-mono) both;
+  }
+
+  body:not([data-client-navigation]):has([data-motion-page])
+    [data-mono-stage]
+    :is([data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
+    animation-delay: 100ms;
+  }
+
+  /* At least as specific as the rise above, whose shorthand would otherwise reset the state. */
+  html[data-intro=""]
+    body:has([data-motion-page])
+    [data-mono-stage]
+    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
+    animation-play-state: paused;
+  }
+}
+
+/* ─── Sheet ─────────────────────────────────────────────────────────────────── */
+[data-mono-page-sheet] {
+  --u: var(--mono-rem);
+  margin-top: calc(-1 * var(--mono-arc-max));
+  padding-block: calc(var(--mono-arc-max) * 0.8) clamp(5rem, 10vw, calc(9 * var(--u)));
+  container: mono-page / inline-size;
+}
+
+[data-mono-page-sheet][data-mono-sheet-end] {
+  padding-bottom: var(--mono-arc-max);
+}
+
+[data-mono-page-sheet] > * + * {
+  margin-top: clamp(5rem, 10vw, calc(9 * var(--u)));
+}
+
+/* A night band between sheets (a chapter strip, a featured row): give it the next sheet's
+   arc by following it with another mono-sheet. */
+[data-mono-page-band] {
+  --u: var(--mono-rem);
+  margin-top: calc(-1 * var(--mono-arc-max));
+  padding-block: calc(var(--mono-arc-max) + 2rem) calc(var(--mono-arc-max) + 3rem);
+  background: var(--color-mono-night);
+  color: #fff;
+  container: mono-band / inline-size;
+}
+
+:root[data-theme="santi020k-dark"] [data-mono-stage] {
+  background: hsl(var(--canvas));
+}
+
+:root[data-theme="santi020k-dark"] [data-mono-page-sheet] {
+  --mono-curtain: hsl(var(--surface));
+  background: hsl(var(--surface));
+}
+
+/* ─── Detail pages: the hanging stage and the cover band ──────────────────────
+ * Case studies and articles, after the reference studio's project and post pages: the stage
+ * hangs into a full-bleed cover on a lower half ellipse, the cover runs edge to edge and drifts
+ * as it passes, and the white sheet rises over its foot on the shared arc, so the cover reads
+ * as a window between two curves.
+ *
+ *   <section data-mono-stage data-mono-stage-hang data-mono-sheet data-mono-sheet-end>…</section>
+ *   <figure data-mono-cover-band data-mono-mask>
+ *     <span data-motion-parallax="drift" data-mono-cover-media><img …></span>
+ *   </figure>
+ *   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-cover-sheet>…</div>
+ *
+ * The stage carries the sheet-end hooks so the engine flattens its hang as the page scrolls
+ * (flattenSheets in motion/mono-motion.ts); its own top edge stays square under the bar. A
+ * stage without a cover keeps the plain shape: the attribute only applies with a band after it.
+ * ─────────────────────────────────────────────────────────────────────────── */
+[data-mono-stage][data-mono-stage-hang][data-mono-sheet-end] {
+  /* The deepest the hang gets; the cover tucks under it by this much. */
+  --mono-hang-max: clamp(2.5rem, 7vw, calc(7 * var(--mono-rem)));
+  --mono-hang-flat: clamp(1rem, 1.5vw, calc(1.5 * var(--mono-rem)));
+  --mono-arc: 0px;
+  --mono-arc-end: calc(
+    var(--mono-hang-flat) +
+    (var(--mono-hang-max) - var(--mono-hang-flat)) *
+    var(--mono-arc-end-progress)
+  );
+  padding-bottom: calc(var(--mono-hang-max) * 0.8 + clamp(2.5rem, 7vh, calc(4.5 * var(--mono-rem))));
+}
+
+[data-mono-cover-band] {
+  --mono-hang-max: clamp(2.5rem, 7vw, calc(7 * var(--mono-rem)));
+  /* What stays in view between the two curves; the band adds the hang above and the deepest
+     sheet arc below, so no corner ever opens onto the page behind it. */
+  --mono-cover-window: clamp(20rem, 50vw, 88svh);
+  --mono-cover-field: var(--mono-cover-surface, var(--color-mono-night));
+  --mono-curtain: hsl(var(--surface));
+  position: relative;
+  z-index: 0;
+  height: calc(var(--mono-cover-window) + var(--mono-hang-max) + var(--mono-arc-deep));
+  margin: calc(-1 * var(--mono-hang-max)) 0 0;
+  overflow: hidden;
+  /* The cover's own field: it shows while the cover loads and around artwork that does not
+     fill the band (covers are dark, generate-project-images.mjs). */
+  background: var(--mono-cover-field);
+  container-type: inline-size;
+}
+
+/* While the curtain lifts, the field stays the cover's own, not the curtain's. */
+[data-mono-cover-band][data-mono-mask]:has(> [data-mono-curtain]) {
+  background: var(--mono-cover-field);
+}
+
+/* Scenes (articles) keep their own 16:9 across the full width, centred in the window, so they
+   are never blown up; on narrow screens they grow to fill the window instead. The top and
+   bottom edges fade into the field, so the letterbox under the curves never shows a seam. */
+[data-mono-cover-media] {
+  --mono-cover-media-width: 100cqi;
+  --mono-cover-media-height: max(56.25cqi, var(--mono-cover-window) + var(--mono-hang-max));
+  position: absolute;
+  top: calc(var(--mono-hang-max) + (var(--mono-cover-window) - var(--mono-cover-media-height)) / 2);
+  left: calc((100cqi - var(--mono-cover-media-width)) / 2);
+  display: block;
+  width: var(--mono-cover-media-width);
+  height: var(--mono-cover-media-height);
+  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Artwork (case studies: a mark on its brand field) sits at a fixed width in the middle of the
+   field and fades into it on every side, so the mark keeps a studio scale on wide screens. */
+[data-mono-cover-band][data-mono-cover-fit="art"] [data-mono-cover-media] {
+  --mono-cover-media-width: min(100cqi, calc(64 * var(--mono-rem)));
+  --mono-cover-media-height: calc(var(--mono-cover-media-width) * 0.5625);
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to right, transparent, #000 24%, #000 76%, transparent);
+  mask-composite: intersect;
+}
+
+[data-mono-cover-media] :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-mono-cover-media] img {
+  object-fit: cover;
+  object-position: 50% var(--mono-cover-focus, 50%);
+}
+
+/* The sheet climbs over the band by the deepest its arc gets, so its corners always land on
+   the cover. */
+[data-mono-page-sheet][data-mono-cover-sheet] {
+  margin-top: calc(-1 * var(--mono-arc-deep));
+  padding-top: clamp(4rem, 9vw, calc(9 * var(--mono-rem)));
+}
+
+:root[data-theme="santi020k-dark"] [data-mono-cover-band] {
+  --mono-curtain: hsl(var(--canvas));
+}
+
+/* On dark themes the curves meet a dark cover, so each keeps the footer's faint lavender rim. */
+:root[data-theme="santi020k-dark"] [data-mono-stage][data-mono-stage-hang][data-mono-sheet-end] {
+  box-shadow: 0 1px 0 hsl(262 87% 76% / 0.18);
+}
+
+:root[data-theme="santi020k-dark"] [data-mono-page-sheet][data-mono-cover-sheet] {
+  box-shadow: 0 -1px 0 hsl(262 87% 76% / 0.18);
+}
+
+@media (forced-colors: active) {
+  [data-mono-stage][data-mono-stage-hang] {
+    border-bottom: 1px solid CanvasText;
+    border-radius: 0;
+  }
+  [data-mono-page-sheet][data-mono-cover-sheet] {
+    border-top: 1px solid CanvasText;
+  }
+}
+
+/* ─── Section heading ───────────────────────────────────────────────────────── */
+[data-mono-head] {
+  --u: var(--mono-rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 1.25rem var(--mono-gutter);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+[data-mono-head][data-has-aside] {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, calc(24 * var(--u)));
+}
+
+[data-mono-head] > .mono-kicker {
+  grid-column: 1 / -1;
+}
+
+[data-mono-head] > :is(h2, h3) {
+  grid-column: 1;
+  margin: 0;
+}
+
+/* The display size yields to the longest word (MonoHeading --title-word), as on the stage:
+   the sheet's width less its gutters, shared by that many letters. Zero specificity beyond the
+   class, so a page that sets its own title size keeps it. */
+:where([data-mono-head][data-size="title"]) > .mono-title {
+  font-size: min(
+    clamp(3rem, 7.5vw, calc(7.5 * var(--mono-rem))),
+    calc((100cqi - 2 * var(--mono-gutter)) / (var(--title-word, 1) * 0.55))
+  );
+}
+
+[data-mono-head][data-size="statement"] > :is(h2, h3) {
+  color: hsl(var(--ink));
+  font-size: clamp(1.75rem, 3.4vw, calc(3.25 * var(--u)));
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+[data-mono-head-aside] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding-bottom: 0.5rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+@container (width < 52rem) {
+  [data-mono-head][data-has-aside] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  [data-mono-stage] {
+    margin-top: 0;
+    padding: 0 0 2rem;
+    background: none;
+  }
+  [data-mono-stage][data-mono-stage-hang] {
+    padding-bottom: 2rem;
+    border-radius: 0;
+  }
+  [data-mono-cover-band] {
+    display: none;
+  }
+  [data-mono-page-sheet][data-mono-cover-sheet] {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  [data-mono-stage-dots] {
+    display: none;
+  }
+  [data-mono-page-sheet] {
+    margin-top: 0;
+    padding-top: 0;
+    border-radius: 0;
+  }
+}
+
+/* ─── Row fill ──────────────────────────────────────────────────────────────── */
+/* The reference's table rows (its awards list): on hover or keyboard focus a fill rises from
+   below the row's rule and the row's text turns to the canvas colour; leaving drops it back.
+   Put `data-mono-row-fill` on the row's link or button (or on a row that contains one), and give
+   decorative accents (indexes, counts) `data-mono-row-accent` so they soften on the fill. The fill
+   is ink by default; `data-mono-row-fill="brand"` uses the violet. Reduced motion cross-fades.
+   Rows sit on a white sheet, so the fill keeps a small inline inset to stay off the gutter. */
+[data-mono-row-fill] {
+  --row-fill: hsl(var(--ink));
+  --row-fill-ink: hsl(var(--canvas));
+  position: relative;
+  isolation: isolate;
+  /* The fill rises from below the row: clip it to the row's height so it never crosses into
+     the next row, while it may still reach a little past the row's sides. */
+  overflow-y: clip;
+  transition: color 420ms var(--ease-mono);
+}
+
+[data-mono-row-fill="brand"] {
+  --row-fill: hsl(var(--brand-solid));
+  --row-fill-ink: #fff;
+}
+
+[data-mono-row-fill]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * clamp(0.5rem, 1.2vw, 1rem));
+  border-radius: var(--radius-mono);
+  background: var(--row-fill);
+  content: "";
+  pointer-events: none;
+  transform: translateY(103%);
+  clip-path: inset(0 0 0 0 round var(--radius-mono));
+  opacity: 0;
+  transition:
+    transform 520ms cubic-bezier(0.64, 0, 0.78, 0),
+    opacity 0s linear 520ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a[data-mono-row-fill], button[data-mono-row-fill], [data-mono-row-fill]:has(a, button)):is(
+    :hover,
+    :focus-within
+  ) {
+    color: var(--row-fill-ink);
+  }
+
+  :is(a[data-mono-row-fill], button[data-mono-row-fill], [data-mono-row-fill]:has(a, button)):is(
+    :hover,
+    :focus-within
+  )::before {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0s;
+  }
+
+  :is(a[data-mono-row-fill], button[data-mono-row-fill], [data-mono-row-fill]:has(a, button)):is(:hover, :focus-within)
+    :is(h2, h3, p, span, time, dt, dd) {
+    color: inherit;
+  }
+
+  :is(a[data-mono-row-fill], button[data-mono-row-fill], [data-mono-row-fill]:has(a, button)):is(:hover, :focus-within)
+    [data-mono-row-accent] {
+    color: inherit;
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mono-row-fill]::before {
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-mono-row-fill]::before {
+    display: none;
+  }
+}

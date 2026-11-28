@@ -1,0 +1,91 @@
+---
+/**
+ * The career on /work/ as v6 index rows, newest first, in the résumé's columns: (Years) with the
+ * year mark and the dates, (Company) with the main technologies, and (Role) with the summary.
+ * Each row links to its case study: on hover or keyboard focus the company turns violet, the
+ * round arrow fills, and the other rows step back, as on /portfolio/. The year mark's reels
+ * spin on hover. Styles live in styles/pages/work.css.
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getFormattedDate } from '@/utils/date'
+import { getPortfolioPath } from '@/utils/links'
+import { sortTechnologiesByInterest } from '@/utils/technologies'
+
+interface Props {
+  /** Professional entries already localized for the page, newest first. */
+  projects: CollectionEntry<'project'>[]
+}
+
+const { projects } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const tp = pageTranslator(locale)
+const dateLocale = locale === 'es' ? 'es-419' : 'en-US'
+const monthYear = (date: Date) =>
+  getFormattedDate(date, { day: undefined, month: 'short', year: 'numeric' }, dateLocale)
+
+const rows = projects.map(project => {
+  const { endingDate, role, startingDate, technologies, title } = project.data
+
+  return {
+    company: title,
+    description: project.data.description,
+    end: endingDate ? { iso: endingDate.toISOString().slice(0, 10), label: monthYear(endingDate) } : undefined,
+    href: localizePath(getPortfolioPath(project.id), locale),
+    id: project.id,
+    isCurrent: !endingDate,
+    lang: project.data.contentLocale,
+    role: role ? localizeCollectionSource(locale, role) : t('collection.engineer'),
+    start: { iso: startingDate.toISOString().slice(0, 10), label: monthYear(startingDate) },
+    technologies: sortTechnologiesByInterest(technologies).slice(0, 4),
+    year: startingDate.getUTCFullYear()
+  }
+})
+---
+
+<div data-work-timeline-wrap>
+  <div aria-hidden="true" data-work-timeline-head>
+    <span class="mono-label">{tp('v6.profile.resume.years')}</span>
+    <span class="mono-label">{tp('v6.profile.resume.company')}</span>
+    <span class="mono-label">{tp('v6.profile.resume.role')}</span>
+    <span data-motion-rule data-work-timeline-rule></span>
+  </div>
+  <ol aria-label={t('collection.professionalExperienceNewestFirst')} data-work-timeline>
+    {rows.map(row => (
+      <li data-mono-reveal data-work-row-item={row.isCurrent ? 'current' : 'completed'}>
+        {/* The link is named by its whole row, like /portfolio/'s rows, so its name always
+            contains the visible text (WCAG 2.5.3). */}
+        <a data-mono-cursor={tp('page.viewCaseStudy')} data-work-row href={row.href}>
+          <div data-work-row-years>
+            <span data-work-row-year><YearMark year={row.year} /></span>
+            <span data-work-row-span>
+              <time datetime={row.start.iso}>{row.start.label}</time>
+              {' – '}
+              {row.end ? <time datetime={row.end.iso}>{row.end.label}</time> : <span data-work-row-present>{t('collection.present')}</span>}
+            </span>
+          </div>
+          <div data-work-row-company>
+            <h3 data-work-row-title lang={row.lang}>{row.company}</h3>
+            {row.technologies.length > 0 && (
+              <ul data-work-row-tech>
+                {row.technologies.map(technology => <li>{technology}</li>)}
+              </ul>
+            )}
+          </div>
+          <div data-work-row-copy>
+            <p data-work-row-role>{row.role}</p>
+            <p data-work-row-description lang={row.lang}>{row.description}</p>
+            <span data-work-row-action>{t('collection.readCaseStudy')}</span>
+          </div>
+          <span aria-hidden="true" data-work-row-arrow><ArrowExchange direction="up-right" /></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>

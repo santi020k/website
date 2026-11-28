@@ -23,11 +23,11 @@ const TRANSLATION = /\.es(\.mdx?)$/u
 export const splitFrontmatter = raw => {
   const match = FRONTMATTER.exec(raw)
 
-  if (!match) return undefined
+  if (!match) return
 
   const parsed = parseFrontmatter(raw)
 
-  if (!parsed) return undefined
+  if (!parsed) return
 
   return {
     body: raw.slice(match[0].length),
@@ -40,9 +40,8 @@ export const splitFrontmatter = raw => {
 export const sourcePathFor = translationPath => translationPath.replace(TRANSLATION, '$1')
 
 /** @param {unknown} value @param {string[]} fields */
-const copyFields = (value, fields) => isFrontmatter(value) ?
-  Object.fromEntries(fields.map(field => [field, value[field] ?? null])) :
-  null
+const copyFields = (value, fields) =>
+  isFrontmatter(value) ? Object.fromEntries(fields.map(field => [field, value[field] ?? null])) : null
 
 /** Match the copy-only projection used by the translation schemas and merge helpers.
  * @param {import('./utils/frontmatter.mjs').Frontmatter} data
@@ -53,12 +52,10 @@ const sourceCopy = (data, field) => {
   if (field === 'closingLinkLabels' || field === 'relatedWritingLabels') {
     const links = data[field === 'closingLinkLabels' ? 'closingLinks' : 'relatedWriting']
 
-    return Array.isArray(links) ? links.map(link => isFrontmatter(link) ? link.label ?? null : null) : null
+    return Array.isArray(links) ? links.map(link => (isFrontmatter(link) ? (link.label ?? null) : null)) : null
   }
 
   if (field === 'coverImage') return copyFields(data.coverImage, ['alt'])
-
-  if (field === 'startHere') return copyFields(data.startHere, ['label', 'reason'])
 
   if (field === 'previews' && isFrontmatter(data.previews)) {
     const { images } = data.previews
@@ -81,13 +78,18 @@ export const computeSourceHash = (englishRaw, fields) => {
 
   if (!english) throw new Error('English entry has no frontmatter.')
 
-  const owned = Object.fromEntries([...new Set(fields)]
-    .filter(field => field !== 'sourceHash')
-    .sort()
-    .map(field => [field, sourceCopy(english.data, field)]))
+  const owned = Object.fromEntries(
+    [...new Set(fields)]
+      .filter(field => field !== 'sourceHash')
+      .sort()
+      .map(field => [field, sourceCopy(english.data, field)])
+  )
 
   // Trailing spaces and blank-line runs are formatting, not content.
-  const body = english.body.replace(/[\t ]+$/gmu, '').replace(/\n{3,}/gu, '\n\n').trim()
+  const body = english.body
+    .replace(/[\t ]+$/gmu, '')
+    .replace(/\n{3,}/gu, '\n\n')
+    .trim()
 
   return createHash('sha256').update(JSON.stringify(owned)).update('\0').update(body).digest('hex').slice(0, 12)
 }
@@ -102,10 +104,13 @@ export const checkTranslationSource = async translationPath => {
 
   if (!translation) throw new Error(`${translationPath}: missing frontmatter`)
 
-  const expected = computeSourceHash(await readFile(sourcePathFor(translationPath), 'utf8'), Object.keys(translation.data))
+  const expected = computeSourceHash(
+    await readFile(sourcePathFor(translationPath), 'utf8'),
+    Object.keys(translation.data)
+  )
   const recorded = typeof translation.data.sourceHash === 'string' ? translation.data.sourceHash : undefined
 
-  return { expected, ...recorded === undefined ? {} : { recorded } }
+  return { expected, ...(recorded === undefined ? {} : { recorded }) }
 }
 
 /**
@@ -125,7 +130,10 @@ export const stampTranslation = async translationPath => {
   const lines = parsed.raw.split(/\r?\n/u).filter(line => !/^sourceHash:/u.test(line))
   const frontmatter = [...lines, `sourceHash: "${expected}"`].join('\n')
 
-  await writeFile(translationPath, raw.replace(parsed.raw, () => frontmatter))
+  await writeFile(
+    translationPath,
+    raw.replace(parsed.raw, () => frontmatter)
+  )
 
   return true
 }

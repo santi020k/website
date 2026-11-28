@@ -4,9 +4,9 @@ description: "How I restructured CI for a static Astro site: one production buil
 publishDate: "2027-01-19T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "A large cube feeds a tray of six identical blocks, which leads to a single arch gate topped by a green light"
   src: "./cover.webp"
-tags: ["testing", "e2e", "ci-cd", "playwright", "developer-experience"]
+tags: ["testing", "ci-cd", "developer-experience"]
 postType: "Deep Dive"
 ---
 

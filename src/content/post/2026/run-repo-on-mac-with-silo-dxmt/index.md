@@ -6,9 +6,9 @@ publishDate: "2026-09-04T18:56:45.000Z"
 updatedDate: "2026-11-09"
 draft: false
 coverImage:
-  alt: "A game artifact passing through a precise translation bridge from Windows graphics into a Metal-rendered environment"
+  alt: "A plus-shaped game token rides a track from a platform of square blocks through a frosted glass adapter toward a platform of rounded forms"
   src: "./cover.webp"
-tags: ["macos", "apple-silicon", "gaming", "wine", "dxmt"]
+tags: ["macos", "gaming"]
 postType: "Guide"
 ---
 

@@ -10,7 +10,10 @@ test.beforeEach(async ({ page }) => {
   // Observe delegation without opening an operating-system print dialog in the test runner.
   await page.addInitScript(() => {
     window.print = () => {
-      sessionStorage.setItem('print-shortcut-calls', String(Number(sessionStorage.getItem('print-shortcut-calls') ?? 0) + 1))
+      sessionStorage.setItem(
+        'print-shortcut-calls',
+        String(Number(sessionStorage.getItem('print-shortcut-calls') ?? 0) + 1)
+      )
     }
   })
 })
@@ -22,16 +25,22 @@ for (const route of [guide, standalone, medium]) {
 
     await expect(button).toHaveCount(1)
     await expect(button).toBeVisible()
-    await expect(page.locator('[data-publication-reading]').getByRole('button', { name: 'Print article' })).toBeVisible()
+    await expect(
+      page.locator('[data-publication-reading]').getByRole('button', { name: 'Print article' })
+    ).toBeVisible()
     await expect(page.locator('[data-article-utilities] [data-article-print]')).toHaveCount(0)
-    const before = await page.locator('[data-example-fold]').evaluateAll(folds => folds.map(fold => fold.hasAttribute('open')))
+    const before = await page
+      .locator('[data-example-fold]')
+      .evaluateAll(folds => folds.map(fold => fold.hasAttribute('open')))
     const theme = await page.locator('html').getAttribute('data-theme')
 
     await button.click()
     expect(await calls(page)).toBe(1)
     await expect(page).toHaveURL(route)
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme ?? '')
-    expect(await page.locator('[data-example-fold]').evaluateAll(folds => folds.map(fold => fold.hasAttribute('open')))).toEqual(before)
+    expect(
+      await page.locator('[data-example-fold]').evaluateAll(folds => folds.map(fold => fold.hasAttribute('open')))
+    ).toEqual(before)
     await page.emulateMedia({ media: 'print' })
     await expect(button).toBeHidden()
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
@@ -69,7 +78,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'no-preference' })
     await page.goto(guide)
     // The approved hero entrance moves and fades this group; inspect its settled state.
-    await page.locator('[data-editorial-meta-group]').evaluate(async element => {
+    await page.locator('[data-post-stage-meta]').evaluate(async element => {
       await document.fonts.ready
       await Promise.all(element.getAnimations({ subtree: true }).map(animation => animation.finished))
     })
@@ -118,5 +127,5 @@ test('without browser print support the shortcut stays hidden', async ({ page })
   await page.goto(guide)
   await expect(page.locator('[data-article-print]')).toBeHidden()
   // The reading details that share its row stay in place.
-  await expect(page.locator('[data-reading-utilities] [data-publication-field="words"]')).toBeVisible()
+  await expect(page.locator('[data-publication-reading] [data-publication-field="words"]')).toBeVisible()
 })

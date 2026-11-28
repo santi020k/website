@@ -1,0 +1,49 @@
+---
+/**
+ * A dated, text-first index of posts for profile pages: (001), the date with the post type
+ * and reading time, the title, and a round arrow that fills on hover. The same rhythm as the
+ * home page's writing index. Used by /now/ and /developer-experience/. Each row is one link,
+ * so the shared row fill (`data-mono-row-fill`, styles/components/mono-page.css) rises behind it.
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+
+import { localizePost } from '@/utils/content-translations'
+import { getFormattedDate } from '@/utils/date'
+import { getPostPath } from '@/utils/links'
+import { getReadingTime } from '@/utils/reading-time'
+
+import '@/styles/pages/profile.css'
+
+import { getLocale, localeLanguage, localizePath } from '@/i18n'
+import { localizeCollectionSource } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+
+interface Props {
+  posts: readonly CollectionEntry<'post'>[]
+  /** The id of the heading that names the list. */
+  labelledBy: string
+}
+
+const { labelledBy, posts: originalPosts } = Astro.props
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+const posts = await Promise.all(originalPosts.map(post => localizePost(post, pageLocale)))
+---
+
+<ol aria-labelledby={labelledBy} data-motion-stagger data-profile-posts>
+  {posts.map((post, index) => (
+    <li>
+      <a data-mono-row-fill data-profile-post href={localizePath(getPostPath(post.id), pageLocale)}>
+        <span data-profile-post-index data-mono-row-accent aria-hidden="true">({String(index + 1).padStart(3, '0')})</span>
+        <span data-profile-post-meta>
+          <time datetime={post.data.publishDate.toISOString()}>{getFormattedDate(post.data.publishDate, {}, localeLanguage(pageLocale))}</time>
+          <span>{localizeCollectionSource(pageLocale, post.data.postType)} · {getReadingTime(post.body)} {t('page.minRead')}</span>
+        </span>
+        <h3 data-profile-post-title lang={post.data.contentLocale}>{post.data.title}</h3>
+        <span data-profile-post-arrow><ArrowExchange direction="up-right" /></span>
+      </a>
+    </li>
+  ))}
+</ol>

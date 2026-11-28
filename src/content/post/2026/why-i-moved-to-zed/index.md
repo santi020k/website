@@ -3,9 +3,9 @@ title: "Why I Moved from VS Code-Based Editors to Zed"
 description: "Why Zed became my editor of choice: responsive work across multiple projects, flexible AI integrations, and Dep Beacon now available as a Zed extension."
 publishDate: "2026-09-07"
 coverImage:
-  alt: "Three floating off-white and lilac panels connected by cyan paths to a purple central hub"
+  alt: "Three project slabs stand along one curved rail with a small sphere gliding between them, beside a socket block holding one plug while another waits"
   src: "./cover.webp"
-tags: ["zed", "developer-experience", "productivity", "ai", "developer-tools"]
+tags: ["developer-tools", "developer-experience", "ai"]
 postType: "Opinion"
 ---
 

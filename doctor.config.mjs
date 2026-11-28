@@ -2,6 +2,18 @@
 export default {
   overrides: [
     {
+      // The repository scan also reaches the frozen v5 app; apps/v5/doctor.config.mjs explains
+      // why these three sinks are safe. Keep the two lists in step.
+      files: [
+        'apps/v5/src/layouts/Post.astro',
+        'apps/v5/src/layouts/Projects.astro',
+        'apps/v5/src/components/article/ArticleCode.astro'
+      ],
+      rules: {
+        'astro-doctor/no-set-html': 'off'
+      }
+    },
+    {
       files: ['src/components/article/ArticleCode.astro'],
       rules: {
         // renderArticleCode creates a literal code node and serializes escaped HAST

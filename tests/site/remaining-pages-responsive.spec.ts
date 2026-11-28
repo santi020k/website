@@ -21,9 +21,13 @@ const openWithTextSize = async (page: Page, route: string, fontSize = '200%') =>
   await page.goto(route)
   await page.evaluate(async () => {
     await document.fonts.ready
-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    })))
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
+    )
   })
 }
 
@@ -39,10 +43,16 @@ const expectVisibleCopyOnScreen = async (root: Locator) => {
       const text = node.textContent?.trim()
       const scrollRegion = parent?.closest('[data-blog-tag-filter], [data-prose-table]')
       const inScrollingRegion = scrollRegion && ['auto', 'scroll'].includes(getComputedStyle(scrollRegion).overflowX)
-      if (text && !inScrollingRegion && parent?.checkVisibility() && !parent.closest('.sr-only, .ui-sr-only, script, style, [hidden]')) {
+      // The blog's read pill is decorative (aria-hidden) and its label stays folded until hover.
+      if (
+        text &&
+        !inScrollingRegion &&
+        parent?.checkVisibility() &&
+        !parent.closest('.sr-only, .ui-sr-only, script, style, [hidden], [data-read-pill]')
+      ) {
         const range = document.createRange()
         range.selectNodeContents(node)
-        const clippingBounds: { left: number, right: number }[] = [{ left: 0, right: innerWidth }]
+        const clippingBounds: { left: number; right: number }[] = [{ left: 0, right: innerWidth }]
         let ancestor: Element | null = parent
 
         while (ancestor) {
@@ -59,9 +69,11 @@ const expectVisibleCopyOnScreen = async (root: Locator) => {
           }
           ancestor = ancestor.parentElement
         }
-        const outside = [...range.getClientRects()].some(rect => (
-          rect.width > 0 && clippingBounds.some(bounds => rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
-        ))
+        const outside = [...range.getClientRects()].some(
+          rect =>
+            rect.width > 0 &&
+            clippingBounds.some(bounds => rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
+        )
 
         if (outside) {
           failures.push(text.slice(0, 100))
@@ -137,7 +149,10 @@ for (const theme of ['light', 'dark'] as const) {
       }
     }
 
-    test('technology search remains visible and usable with keyboard at tablet width', async ({ page, browserName }) => {
+    test('technology search remains visible and usable with keyboard at tablet width', async ({
+      page,
+      browserName
+    }) => {
       await page.setViewportSize({ width: 1024, height: 900 })
       await openWithTextSize(page, '/technologies/')
       const search = page.getByRole('searchbox', { name: 'Find a technology' })
@@ -151,10 +166,7 @@ for (const theme of ['light', 'dark'] as const) {
       await search.fill('typescript')
       await expect(page.locator('[data-technologies-empty]')).toBeHidden()
       await expect(page.locator('[data-technology-item]:visible')).toHaveCount(1)
-      await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
-      await expect(page.locator('[data-technology-opening-actions]').getByRole('link', { name: 'Browse work' })).toBeFocused()
-      await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
-      await expect(page.locator('[data-technology-opening-actions]').getByRole('link', { name: 'Portfolio', exact: true })).toBeFocused()
+      // The stage actions come before the search in the v6 stage, so the next stop is the match itself.
       await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
       await expect(page.locator('[data-technology-matches-list]').getByRole('link')).toBeFocused()
       await expectVisibleCopyOnScreen(page.locator('main'))
@@ -191,45 +203,51 @@ for (const width of [768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/speaking/')
-    const brokenWords = await page.locator('h1, [data-speaking-row] h3').evaluateAll(headings => headings.flatMap(heading => {
-      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
-      const broken: string[] = []
-      let node = walker.nextNode()
-      while (node) {
-        for (const match of (node.textContent ?? '').matchAll(/(?<!\S)[a-z]+(?=[.!?]?(?:\s|$))/giu)) {
-          const range = document.createRange()
-          range.setStart(node, match.index)
-          range.setEnd(node, match.index + match[0].length)
-          if (range.getClientRects().length > 1) broken.push(match[0])
+    const brokenWords = await page.locator('h1, [data-speaking-row] h3').evaluateAll(headings =>
+      headings.flatMap(heading => {
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+        const broken: string[] = []
+        let node = walker.nextNode()
+        while (node) {
+          for (const match of (node.textContent ?? '').matchAll(/(?<!\S)[a-z]+(?=[.!?]?(?:\s|$))/giu)) {
+            const range = document.createRange()
+            range.setStart(node, match.index)
+            range.setEnd(node, match.index + match[0].length)
+            if (range.getClientRects().length > 1) broken.push(match[0])
+          }
+          node = walker.nextNode()
         }
-        node = walker.nextNode()
-      }
-      return broken
-    }))
+        return broken
+      })
+    )
     expect(brokenWords).toEqual([])
   })
 }
 
 for (const theme of ['light', 'dark'] as const) {
-  test(`career links have a visible inset keyboard outline in ${theme}`, async ({ page }) => {
+  test(`career links have a visible keyboard outline in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await page.goto('/work/')
-    const career = page.locator('[data-career-link]').first()
+    const career = page.locator('[data-work-row]').first()
     await page.keyboard.press('Tab')
     await career.focus()
     await expect(career).toBeFocused()
-    await expect(career).toHaveCSS('outline-offset', '-4px')
+    // As on /portfolio/'s rows, the ring sits just outside the row, in the page gutter.
     const outline = await career.evaluate(element => {
       const style = getComputedStyle(element)
+      const bounds = element.getBoundingClientRect()
+      const reach = Number.parseFloat(style.outlineOffset) + Number.parseFloat(style.outlineWidth)
       return {
         style: style.outlineStyle,
         width: Number.parseFloat(style.outlineWidth),
-        offset: Number.parseFloat(style.outlineOffset)
+        left: bounds.left - reach,
+        right: bounds.right + reach
       }
     })
     expect(outline.style).toBe('solid')
     expect(outline.width).toBeGreaterThanOrEqual(2)
-    expect(outline.offset).toBeLessThanOrEqual(-2)
+    expect(outline.left).toBeGreaterThanOrEqual(0)
+    expect(outline.right).toBeLessThanOrEqual(page.viewportSize()?.width ?? Number.POSITIVE_INFINITY)
   })
 }
 
@@ -238,13 +256,23 @@ for (const size of ['100%', '200%']) {
     await page.setViewportSize({ width: 375, height: 667 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/developer-experience/', size)
-    await page.locator('a[href="#field-guides"]').click()
+    await page.getByRole('link', { name: 'Field guides', exact: true }).click()
     await expect(page).toHaveURL(/#field-guides$/u)
-    await expect.poll(async () => page.locator('#field-guides').evaluate(element => (
-      Math.abs(element.getBoundingClientRect().top -
-        Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))
-    ))).toBeLessThanOrEqual(1)
-    await expect(page.getByRole('heading', { name: 'Evidence, decisions, and implementation details.' })).toBeInViewport()
+    await expect
+      .poll(async () =>
+        page
+          .locator('#field-guides')
+          .evaluate(element =>
+            Math.abs(
+              element.getBoundingClientRect().top -
+                Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+            )
+          )
+      )
+      .toBeLessThanOrEqual(1)
+    await expect(
+      page.getByRole('heading', { name: 'Evidence, decisions, and implementation details.' })
+    ).toBeInViewport()
   })
 }
 
@@ -266,20 +294,21 @@ test('Work statistics reflow when text grows after the page loads', async ({ pag
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/work/')
   await page.evaluate(() => document.fonts.ready)
-  const stats = page.locator('.work-stats [data-slot="stat"]')
-  const rowCount = () => stats.evaluateAll(elements => new Set(
-    elements.map(element => Math.round(element.getBoundingClientRect().top))
-  ).size)
+  const stats = page.locator('[data-work-stats] [data-work-stat]')
+  const rowCount = () =>
+    stats.evaluateAll(
+      elements => new Set(elements.map(element => Math.round(element.getBoundingClientRect().top))).size
+    )
   await expect(stats).toHaveCount(4)
   await expect.poll(rowCount).toBe(1)
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '200%'
   })
   await expect.poll(rowCount).toBe(2)
-  await expectVisibleCopyOnScreen(page.locator('.work-stats'))
+  await expectVisibleCopyOnScreen(page.locator('[data-work-stats]'))
   await page.setViewportSize({ width: 768, height: 900 })
   await expect.poll(rowCount).toBe(4)
-  await expectVisibleCopyOnScreen(page.locator('.work-stats'))
+  await expectVisibleCopyOnScreen(page.locator('[data-work-stats]'))
 })
 
 for (const width of [320, 375]) {
@@ -287,8 +316,8 @@ for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/work/')
-    const broken = await page.locator('.work-heading, [data-career-title]').evaluateAll(headings => {
-      const words = ['Products', 'shipped', 'Teams', 'Smith', 'Commerce']
+    const broken = await page.locator('.work-heading, [data-work-row-title]').evaluateAll(headings => {
+      const words = ['Selected', 'work', 'Smith', 'Commerce']
       return headings.flatMap(heading => {
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
         const failures: string[] = []
@@ -311,9 +340,14 @@ for (const width of [320, 375]) {
   })
 }
 
-for (const width of [768, 1440]) {
+// v6 policy rows: index, heading and copy side by side on a wide sheet; under the 60rem container
+// query the heading and copy share one column, copy directly under its heading.
+for (const [width, layout] of [
+  [768, 'stacked'],
+  [1440, 'side-by-side']
+] as const) {
   for (const route of ['/privacy/', '/terms/', '/accessibility/']) {
-    test(`${route} retains its normal-size policy columns at ${width}px`, async ({ page }) => {
+    test(`${route} keeps its ${layout} policy rows at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await openWithTextSize(page, route, '100%')
@@ -321,24 +355,40 @@ for (const width of [768, 1440]) {
       const positions = await row.evaluate(element => {
         const heading = element.querySelector('h2')?.getBoundingClientRect()
         const copy = element.querySelector('p')?.getBoundingClientRect()
-        return { headingRight: heading?.right, copyLeft: copy?.left }
+        return {
+          headingBottom: heading?.bottom,
+          headingLeft: heading?.left,
+          headingRight: heading?.right,
+          copyLeft: copy?.left,
+          copyTop: copy?.top
+        }
       })
       expect(positions.headingRight).toBeDefined()
-      expect(positions.copyLeft).toBeGreaterThan(positions.headingRight ?? Infinity)
+      if (layout === 'stacked') {
+        expect(positions.copyTop).toBeGreaterThanOrEqual(positions.headingBottom ?? Number.POSITIVE_INFINITY)
+        expect(
+          Math.abs((positions.copyLeft ?? 0) - (positions.headingLeft ?? Number.POSITIVE_INFINITY))
+        ).toBeLessThanOrEqual(1)
+      } else {
+        expect(positions.copyLeft).toBeGreaterThan(positions.headingRight ?? Number.POSITIVE_INFINITY)
+      }
       await expectVisibleCopyOnScreen(page.locator('main'))
     })
   }
 }
 
 for (const width of [1024, 1440]) {
-  test(`Speaking retains its normal desktop hero at ${width}px`, async ({ page }) => {
+  test(`Speaking keeps its speaker profile row above the desktop title at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/speaking/', '100%')
     const heading = await page.getByRole('heading', { level: 1 }).boundingBox()
     const profile = await page.getByRole('complementary', { name: 'Speaker profile' }).boundingBox()
     expect(heading).not.toBeNull()
-    expect(profile?.x).toBeGreaterThan((heading?.x ?? Infinity) + (heading?.width ?? Infinity))
+    expect(profile).not.toBeNull()
+    // The profile is the stage's meta row: it spans the sheet under the column marks, above the title.
+    expect((profile?.y ?? Number.POSITIVE_INFINITY) + (profile?.height ?? 0)).toBeLessThanOrEqual(heading?.y ?? 0)
+    expect(profile?.width).toBeGreaterThanOrEqual((heading?.width ?? Number.POSITIVE_INFINITY) - 1)
     await expectVisibleCopyOnScreen(page.locator('main'))
   })
 }

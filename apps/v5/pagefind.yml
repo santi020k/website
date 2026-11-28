@@ -1,0 +1,3 @@
+# Index published article and case-study bodies in their document language.
+site: dist
+glob: "{blog,portfolio,es/blog,es/portfolio}/**/*.html"

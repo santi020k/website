@@ -15,13 +15,16 @@ for (const theme of ['light', 'dark'] as const) {
       const introduction = page.locator('[data-series-introduction]')
       const focus = page.locator('[data-series-focus]')
       const chapters = page.locator('[data-post-gallery-card]')
-      const destinations = await chapters.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))
+      const destinations = await chapters
+        .getByRole('link')
+        .evaluateAll(links => links.map(link => link.getAttribute('href')))
 
       expect(destinations.length).toBeGreaterThan(1)
       await expect(focus.getByRole('list')).toBeVisible()
-      await expect(focus.getByRole('link')).toHaveCount(slug === 'building-a-production-nextjs-app' ? 4 : 3)
-      const heading = requireValue(await introduction.getByRole('heading').boundingBox())
-      const focusHeading = requireValue(await focus.getByRole('heading').boundingBox())
+      const focusLinks: Record<string, number> = { 'building-a-production-nextjs-app': 4, 'the-santi020k-way': 2 }
+      await expect(focus.getByRole('link')).toHaveCount(focusLinks[slug] ?? 3)
+      const heading = requireValue(await introduction.boundingBox())
+      const focusHeading = requireValue(await focus.boundingBox())
 
       expect(Math.abs(heading.y - focusHeading.y)).toBeLessThan(1)
       expect(focusHeading.x).toBeGreaterThan(heading.x + heading.width)
@@ -32,18 +35,34 @@ for (const theme of ['light', 'dark'] as const) {
             document.documentElement.style.fontSize = `${size}%`
             await document.fonts.ready
           }, textSize)
-          const clipped = await page.locator('[data-series-overview], [data-post-gallery-grid]').evaluateAll(sections => sections.flatMap(section => {
-            const bounds = section.getBoundingClientRect()
+          const clipped = await page
+            .locator('[data-series-overview], [data-series-chapter-list]')
+            .evaluateAll(sections =>
+              sections.flatMap(section => {
+                const bounds = section.getBoundingClientRect()
 
-            return [...section.querySelectorAll('h2, h3, p, li, time, [data-post-gallery-footer]')].filter(copy => {
-              const range = document.createRange()
+                // Decorative copy hidden from assistive technology, such as the "Read more" pill
+                // label that only appears on hover, is not part of the readable text.
+                return [...section.querySelectorAll('h2, h3, p, li, time, [data-series-chapter-time]')]
+                  .filter(copy => {
+                    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT)
+                    const rects: DOMRect[] = []
 
-              range.selectNodeContents(copy)
-              return [...range.getClientRects()].some(rect => rect.width > 0 && (
-                rect.left < bounds.left - 1 || rect.right > bounds.right + 1
-              ))
-            }).map(copy => copy.textContent)
-          }))
+                    while (walker.nextNode()) {
+                      const text = walker.currentNode
+                      const range = document.createRange()
+
+                      if (text.parentElement?.closest('[aria-hidden="true"]')) continue
+                      range.selectNodeContents(text)
+                      rects.push(...range.getClientRects())
+                    }
+                    return rects.some(
+                      rect => rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
+                    )
+                  })
+                  .map(copy => copy.textContent)
+              })
+            )
 
           expect(clipped, `${width}px at ${textSize}%`).toEqual([])
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
@@ -54,44 +73,47 @@ for (const theme of ['light', 'dark'] as const) {
         }
       }
       await expectNoUnexpectedAccessibilityViolations(page)
-      expect(await chapters.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(destinations)
+      expect(
+        await chapters.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))
+      ).toEqual(destinations)
       const firstLink = chapters.first().getByRole('link')
 
-      await expect(firstLink).toContainText('Part 1')
+      await expect(chapters.first()).toContainText('Part 1')
       await firstLink.focus()
-      await expect(firstLink).toHaveCSS('outline-style', 'solid')
+      await expect(chapters.first()).toHaveCSS('outline-style', 'solid')
       await firstLink.press('Enter')
       await expect(page).toHaveURL(requireValue(destinations[0]))
     })
   }
 
-  test(`editorial shelves align their complete copy in ${theme}`, async ({ page }) => {
+  test(`editorial index rows align their complete copy in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     for (const width of [1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 })
-      for (const route of ['/blog/', '/blog/3/', '/blog/tags/developer-experience/', '/developer-experience/', '/blog/atomic-module-component-structure-for-react/']) {
+      for (const route of ['/blog/', '/blog/3/', '/blog/tags/developer-experience/', '/blog/tags/typescript/']) {
         await page.goto(route)
         await page.evaluate(() => document.fonts.ready)
-        const differences = await page.locator('[data-post-gallery-grid="grid"]').evaluateAll(galleries => galleries.flatMap(gallery => {
-          const cards = [...gallery.querySelectorAll('[data-post-gallery-card]')]
-          const issues: string[] = []
+        await expect(page.locator('[data-blog-row]').first()).toBeVisible()
+        const differences = await page.locator('[data-blog-row]').evaluateAll(rows =>
+          rows.flatMap(row => {
+            const issues: string[] = []
+            const positions = [
+              '[data-blog-row-index]',
+              '[data-blog-row-meta]',
+              '[data-blog-row-main]',
+              '[data-blog-row-aside]',
+              '[data-blog-row-arrow]'
+            ].flatMap(selector => {
+              const copy = row.querySelector(selector)
 
-          for (const card of cards) {
-            const top = card.getBoundingClientRect().top
-            const neighbors = cards.filter(other => Math.abs(other.getBoundingClientRect().top - top) < 1)
+              return copy ? [copy.getBoundingClientRect().top] : []
+            })
 
-            for (const selector of ['[data-post-gallery-meta]', 'h3', '[data-post-gallery-copy] > p', '[data-post-gallery-copy] > ul', '[data-post-gallery-footer]']) {
-              const positions = neighbors.flatMap(neighbor => {
-                const copy = neighbor.querySelector(selector)
-
-                return copy ? [copy.getBoundingClientRect().top] : []
-              })
-
-              if (positions.length > 1 && Math.max(...positions) - Math.min(...positions) > 1) issues.push(selector)
-            }
-          }
-          return issues
-        }))
+            if (positions.length < 5 || Math.max(...positions) - Math.min(...positions) > 1)
+              issues.push(row.getAttribute('href') ?? '')
+            return issues
+          })
+        )
 
         expect(differences, `${route} at ${width}px`).toEqual([])
       }

@@ -1,0 +1,71 @@
+---
+/**
+ * Portfolio entries on a technology archive as "related work" rows: a small frame that the
+ * curtain reveals, the title with its year mark, role and summary, the span, and the stack
+ * with the archive's technology first. Styles: styles/pages/blog-indexes.css. Entries must
+ * already be localized.
+ */
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { localizeCollectionSource } from '@/i18n/collection-copy'
+import { getPortfolioPath, getTechnologySlug } from '@/utils/links'
+import { getProjectCoverForUsage } from '@/utils/project-cover'
+import { getProjectDateRangeLabel } from '@/utils/project-meta'
+
+interface Props {
+  labelledBy: string
+  projects: CollectionEntry<'project'>[]
+  technology: string
+}
+
+const { labelledBy, projects, technology } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+// Short chapters stagger in as one group; a long one reveals each row as it enters.
+const staggered = projects.length <= 12
+const matchedSlug = getTechnologySlug(technology)
+
+const rows = projects.map(project => {
+  const { data } = project
+  const others = data.technologies.filter(label => getTechnologySlug(label) !== matchedSlug)
+
+  return {
+    cover: getProjectCoverForUsage(data.coverImage, 'hero'),
+    description: data.cardDescription ?? data.description,
+    href: localizePath(getPortfolioPath(project.id), locale),
+    lang: data.contentLocale,
+    range: getProjectDateRangeLabel(data.startingDate, data.endingDate),
+    role: data.role ? localizeCollectionSource(locale, data.role) : undefined,
+    stack: others.slice(0, 2),
+    title: data.title,
+    year: data.startingDate.getUTCFullYear()
+  }
+})
+---
+
+<ol aria-labelledby={labelledBy} data-motion-stagger={staggered ? '' : undefined} data-technology-projects>
+  {rows.map(row => (
+    <li data-mono-reveal={staggered ? undefined : ''}>
+      <a data-technology-project href={row.href}>
+        <span class="mono-frame" data-mono-mask data-technology-project-frame>
+          {row.cover ?
+            <Image alt="" loading="lazy" sizes="(min-width: 64rem) 18rem, 40vw" src={row.cover} widths={[320, 480, 640]} /> :
+            <span aria-hidden="true"><YearMark year={row.year} /></span>}
+        </span>
+        <span data-technology-project-main>
+          <h3 lang={row.lang}>{row.title}<span aria-hidden="true" data-technology-project-year><YearMark year={row.year} /></span></h3>
+          {row.role && <span data-technology-project-role>{row.role}</span>}
+          <span data-technology-project-description lang={row.lang}>{row.description}</span>
+        </span>
+        <span data-technology-project-facts>
+          <span>{row.range}</span>
+          <span><mark>{technology}</mark>{row.stack.length > 0 && <> · {row.stack.join(' · ')}</>}</span>
+        </span>
+        <span data-technology-project-arrow><ArrowExchange direction="up-right" /></span>
+      </a>
+    </li>
+  ))}
+</ol>

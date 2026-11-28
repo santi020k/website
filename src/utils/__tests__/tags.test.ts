@@ -16,19 +16,28 @@ describe('getRelatedBlogTags', () => {
       ['unrelated']
     ])
 
-    expect(getRelatedBlogTags(posts, 'current')).toEqual([['related', 2], ['popular', 4]])
+    expect(getRelatedBlogTags(posts, 'current')).toEqual([
+      ['related', 2],
+      ['popular', 4]
+    ])
   })
 
   test('breaks shared-article ties alphabetically and limits the set to four', () => {
     const posts = makePosts([['current', 'zeta', 'beta', 'delta', 'alpha', 'gamma'], ['zeta']])
 
     expect(getRelatedBlogTags(posts, 'current')).toEqual([
-      ['alpha', 1], ['beta', 1], ['delta', 1], ['gamma', 1]
+      ['alpha', 1],
+      ['beta', 1],
+      ['delta', 1],
+      ['gamma', 1]
     ])
   })
 
   test('counts each shared article once even when its tags repeat', () => {
-    const posts = makePosts([['current', 'beta', 'beta', 'alpha'], ['current', 'alpha']])
+    const posts = makePosts([
+      ['current', 'beta', 'beta', 'alpha'],
+      ['current', 'alpha']
+    ])
 
     expect(getRelatedBlogTags(posts, 'current').map(([tag]) => tag)).toEqual(['alpha', 'beta'])
   })
@@ -47,7 +56,10 @@ describe('getRelatedBlogTags', () => {
   })
 
   test('does not change the input order or tag arrays', () => {
-    const posts = makePosts([['current', 'beta'], ['alpha', 'current']])
+    const posts = makePosts([
+      ['current', 'beta'],
+      ['alpha', 'current']
+    ])
     const original = structuredClone(posts)
 
     getRelatedBlogTags(posts, 'current')
@@ -60,15 +72,13 @@ describe('getBlogTopicLabel', () => {
     ['typescript', 'TypeScript'],
     ['nextjs', 'Next.js'],
     ['eslint', 'ESLint'],
-    ['css', 'CSS'],
+    ['ci-cd', 'CI/CD'],
     ['seo', 'SEO'],
-    ['openapi', 'OpenAPI'],
-    ['i18n', 'i18n'],
-    ['jetpack-compose', 'Jetpack Compose'],
-    ['cross-platform', 'Cross-platform'],
+    ['macos', 'macOS'],
+    ['security', 'Security and privacy'],
     ['developer-experience', 'Developer experience'],
     ['open-source', 'Open source'],
-    ['reading', 'Reading'],
+    ['unlisted-topic', 'Unlisted topic'],
     ['React', 'React'],
     ['', '']
   ])('formats %s as a readable topic label', (tag, label) => {
@@ -141,7 +151,7 @@ describe('getBlogBrowseTags', () => {
       ['css', 8],
       ['html', 7],
       ['gaming', 1],
-      ['reading', 1]
+      ['hardware', 1]
     ]
     const original = structuredClone(tags)
     const result = getBlogBrowseTags(tags)
@@ -149,7 +159,7 @@ describe('getBlogBrowseTags', () => {
     expect(result).toHaveLength(8)
     expect(result.slice(0, 2)).toEqual([
       ['gaming', 1],
-      ['reading', 1]
+      ['hardware', 1]
     ])
     expect(result.slice(2)).toEqual(tags.slice(0, 6))
     expect(new Set(result.map(([tag]) => tag)).size).toBe(8)

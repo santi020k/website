@@ -4,9 +4,9 @@ description: "Why strong engineers care about product outcomes, users, and syste
 publishDate: "2024-12-08T16:12:00.000Z"
 updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
-  alt: "Product, users, engineering, and reliability connected around one shared outcome"
+  alt: "Four pawns in different tints stand around a round table whose center dish holds one token from each, lit coral from below"
   src: "./cover.webp"
-tags: ["engineering-culture", "leadership", "product-thinking", "software-teams"]
+tags: ["engineering-culture", "product-engineering"]
 postType: "Opinion"
 seriesId: "the-santi020k-way"
 seriesOrder: 1

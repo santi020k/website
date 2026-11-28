@@ -4,10 +4,26 @@ import { getTestimonials } from '../../src/data/profile'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
 const locales = [
-  { route: '/about/', locale: 'en', lifeLabel: 'Outside work', lifeHeading: 'Life beyond the screen.', travel: '/travel/' },
-  { route: '/es/about/', locale: 'es', lifeLabel: 'Fuera del trabajo', lifeHeading: 'La vida fuera de la pantalla.', travel: '/es/travel/' }
+  {
+    route: '/about/',
+    locale: 'en',
+    lifeLabel: 'Outside work',
+    lifeHeading: 'Life beyond the screen.',
+    travel: '/travel/'
+  },
+  {
+    route: '/es/about/',
+    locale: 'es',
+    lifeLabel: 'Fuera del trabajo',
+    lifeHeading: 'La vida fuera de la pantalla.',
+    travel: '/es/travel/'
+  }
 ] as const
+// v6 reveals the recommendations as a Lumen reveal group and the photographs under the shared
+// curtain, where each image settles from a blur once it is in view.
 const motionGroups = '[data-about-life-photos], [data-about-testimonials]'
+const revealGroup = '[data-about-testimonials]'
+const curtainPhotos = '#about-life img'
 const layouts = [
   { width: 1440, textSize: 100 },
   { width: 1024, textSize: 100 },
@@ -19,41 +35,57 @@ const layouts = [
   { width: 1440, textSize: 200 }
 ]
 
+const isPainted = (group: Locator) =>
+  group.evaluate(element => [...element.children].every(child => getComputedStyle(child).opacity === '1'))
+
+const isLoaded = (photograph: Locator) =>
+  photograph.evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
+
 const expectPainted = async (group: Locator) => {
-  await expect.poll(() => group.evaluate(element => [...element.children].every(child => (
-    getComputedStyle(child).opacity === '1'
-  )))).toBe(true)
+  await expect.poll(() => isPainted(group)).toBe(true)
+}
+
+const isSharp = (photographs: Locator) =>
+  photographs.evaluateAll(images => images.every(image => getComputedStyle(image).filter === 'none'))
+
+const expectSharp = async (photographs: Locator) => {
+  await expect.poll(() => isSharp(photographs)).toBe(true)
 }
 
 for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
   for (const theme of ['light', 'dark'] as const) {
-    test(`About personal chapters keep photos, full quotes and links readable in ${locale}, ${theme}`, async ({ page }) => {
+    test(`About personal chapters keep photos, full quotes and links readable in ${locale}, ${theme}`, async ({
+      page
+    }) => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.goto(route)
-      const portrait = page.locator('[data-about-hero-portrait] img')
+      const portrait = page.locator('[data-about-stage-portrait]')
       const life = page.locator('#about-life')
 
       await expect(life.getByRole('heading', { level: 2 })).toHaveText(lifeHeading)
-      await expect(page.locator('#about-guide').getByRole('link', { name: lifeLabel, exact: true })).toHaveAttribute('href', '#about-life')
+      await expect(
+        page.locator('[data-about-stage-index]').getByRole('link', { name: lifeLabel, exact: true })
+      ).toHaveAttribute('href', '#about-life')
       await expect(life.getByRole('link')).toHaveAttribute('href', travel)
-      const photographs = page.locator('[data-about-hero-portrait] img, #about-life img')
+      const photographs = page.locator('[data-about-stage-portrait], #about-life img')
 
-      await expect(photographs).toHaveCount(3)
+      await expect(photographs).toHaveCount(4)
       for (const photograph of await photographs.all()) {
         await expect(photograph).not.toHaveAttribute('alt', '')
         await photograph.scrollIntoViewIfNeeded()
-        await expect.poll(() => photograph.evaluate(image => (
-          image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0
-        ))).toBe(true)
+        await expect.poll(() => isLoaded(photograph)).toBe(true)
       }
 
       await expect(portrait).toHaveAttribute('src', /^\//u)
-      const heroSource = await portrait.evaluate((image: HTMLImageElement) => new URL(image.src).pathname)
-
-      await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveAttribute('href', heroSource)
+      // The stage portrait is small and eager, so it needs no preload hint; the profile schema
+      // names the portrait with his son, which the approach column shows.
+      await expect(portrait).toHaveAttribute('loading', 'eager')
+      await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(0)
       const profileSchemas = await page.locator('script[type="application/ld+json"]').allTextContents()
 
-      expect(profileSchemas.find(schema => schema.includes('"@type":"ProfilePage"'))).toContain(heroSource)
+      expect(profileSchemas.find(schema => schema.includes('"@type":"ProfilePage"'))).toMatch(
+        /"image":"https:\/\/santi020k\.com\/_astro\/santiago-with-son-smiling\.[\w-]+\.webp"/u
+      )
       const recommendations = page.locator('#about-recommendations [data-testimonial]')
       const expected = getTestimonials(locale)
 
@@ -74,20 +106,37 @@ for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
           document.documentElement.style.fontSize = `${size}%`
           await document.fonts.ready
         }, textSize)
-        const clipped = await page.locator('[data-about-hero], #about-life, #about-recommendations').evaluateAll(sections => sections.flatMap(section => {
-          const bounds = section.getBoundingClientRect()
+        const clipped = await page
+          .locator('[data-about-hero], #about-life, #about-recommendations')
+          .evaluateAll(sections =>
+            sections.flatMap(section => {
+              const bounds = section.getBoundingClientRect()
 
-          return [...section.querySelectorAll('h1, h2, p, figcaption, a')].filter(element => {
-            const range = document.createRange()
+              return [...section.querySelectorAll('h1, h2, p, figcaption, a')]
+                .filter(element => {
+                  // Visually hidden copies (the split title's name, animated figures) are clipped, so skip them.
+                  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+                  const rects: DOMRect[] = []
 
-            range.selectNodeContents(element)
-            return [...range.getClientRects()].some(rect => rect.width > 0 && (
-              rect.left < Math.max(0, bounds.left) - 1 ||
-              rect.right > Math.min(innerWidth, bounds.right) + 1 ||
-              rect.bottom > bounds.bottom + 1
-            ))
-          }).map(element => element.textContent)
-        }))
+                  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                    if (node.parentElement?.closest('.sr-only, .ui-sr-only')) continue
+                    const range = document.createRange()
+
+                    range.selectNodeContents(node)
+                    rects.push(...range.getClientRects())
+                  }
+
+                  return rects.some(
+                    rect =>
+                      rect.width > 0 &&
+                      (rect.left < Math.max(0, bounds.left) - 1 ||
+                        rect.right > Math.min(innerWidth, bounds.right) + 1 ||
+                        rect.bottom > bounds.bottom + 1)
+                  )
+                })
+                .map(element => element.textContent)
+            })
+          )
 
         const splitWords = await page.locator('[data-about-hero-heading]').evaluate(heading => {
           const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
@@ -120,7 +169,10 @@ for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
   }
 }
 
-for (const { width, textSize } of [{ width: 1440, textSize: 100 }, { width: 390, textSize: 200 }]) {
+for (const { width, textSize } of [
+  { width: 1440, textSize: 100 },
+  { width: 390, textSize: 200 }
+]) {
   test(`About entrances reveal every child at ${width}px and ${textSize}% text`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.setViewportSize({ width, height: 844 })
@@ -129,14 +181,19 @@ for (const { width, textSize } of [{ width: 1440, textSize: 100 }, { width: 390,
       document.documentElement.style.fontSize = `${size}%`
     }, textSize)
     const groups = page.locator(motionGroups)
+    const group = page.locator(revealGroup)
+    const photographs = page.locator(curtainPhotos)
 
     await expect(groups).toHaveCount(2)
-    for (const group of await groups.all()) {
-      await expect(group).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
-      await expect(group.locator(':scope > *').first()).toHaveCSS('opacity', '0')
-      await group.locator(':scope > *').last().scrollIntoViewIfNeeded()
-      await expectPainted(group)
-    }
+    // The photographs come before the recommendations, so read both pending states first.
+    await expect(photographs.first()).toHaveCSS('filter', /blur/u)
+    await expect(group).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
+    await expect(group.locator(':scope > *').first()).toHaveCSS('opacity', '0')
+    await group.locator(':scope > *').last().scrollIntoViewIfNeeded()
+    await expectPainted(group)
+    await photographs.last().scrollIntoViewIfNeeded()
+    await expectSharp(photographs)
+    await expectPainted(page.locator('[data-about-life-photos]'))
   })
 }
 
@@ -145,12 +202,14 @@ test('turning on reduced motion reveals all pending About content', async ({ pag
   await page.goto('/about/')
   const groups = page.locator(motionGroups)
 
-  await expect(groups.first().locator(':scope > *').first()).toHaveCSS('opacity', '0')
+  await expect(page.locator(revealGroup).locator(':scope > *').first()).toHaveCSS('opacity', '0')
+  await expect(page.locator(curtainPhotos).first()).toHaveCSS('filter', /blur/u)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const group of await groups.all()) {
     await expectPainted(group)
     await expect(group.locator(':scope > *').first()).toHaveCSS('transform', 'none')
   }
+  await expectSharp(page.locator(curtainPhotos))
 })
 
 test.describe('About personal chapter without JavaScript', () => {
@@ -160,8 +219,10 @@ test.describe('About personal chapter without JavaScript', () => {
     test(`keeps complete quotes and native photo-chapter navigation in ${locale}`, async ({ page }) => {
       await page.goto(route)
       for (const group of await page.locator(motionGroups).all()) await expectPainted(group)
-      await expect(page.locator('#about-recommendations blockquote')).toHaveText(getTestimonials(locale).map(({ quote }) => `“${quote}”`))
-      const chapterLink = page.locator('#about-guide').getByRole('link', { name: lifeLabel, exact: true })
+      await expect(page.locator('#about-recommendations blockquote')).toHaveText(
+        getTestimonials(locale).map(({ quote }) => `“${quote}”`)
+      )
+      const chapterLink = page.locator('[data-about-stage-index]').getByRole('link', { name: lifeLabel, exact: true })
 
       // Complete the setup scroll before native activation starts its own smooth scroll.
       await chapterLink.scrollIntoViewIfNeeded()

@@ -47,6 +47,42 @@ crashes with that beta on any platform. An override pins that runtime to the sta
 it once `@emnapi/runtime` 2 is stable. The same review raised the `basic-ftp` override to 6.2.4
 and added `hono` 4.13.16 and `@hono/node-server` 2.1.6 overrides for the motion app.
 
+## November 25, 2026 review
+
+<!-- cspell:ignore fflate smol -->
+
+Linting moved from ESLint and the seven `@santi020k/eslint-config-*` packages to
+[pawl](https://pawl.santi020k.com) 0.5.0 with Biome 2.6.8 and `@santi020k/pawl-policy` 0.5.0.
+Pawl reads Biome's report format and declares one exact Biome release, so Biome stays on 2.6.8
+until a pawl release declares another; Renovate leaves Biome alone and groups pawl with its policy.
+Removing the ESLint stack retires the JSX A11y and Import X minimatch 11 patches, the TSDoc override
+and the installed-plugin regression test that covered them.
+
+Every other catalog entry moved to its newest release that is at least seven days old, the same
+window Renovate uses. Notable moves: Astro 7.4.12, MDX 8.1.6, Playwright 1.65.1, jsdom 31.0.1,
+Lighthouse CI 0.16.1, markdownlint 0.42.1, cspell 10.5.1, Turbo 2.11.12, HyperFrames 0.9.65,
+Lumen 5.3.0 for the current site, OG 1.2.2 and Theme 3.0.0 for the current site and the motion
+workspace. Our own releases younger than seven days are listed in `minimumReleaseAgeExclude`.
+
+- Lighthouse CI 0.16.1 loads YAML through js-yaml 5 and depends on Lighthouse 13.6.0, uuid 14 and
+  proxy-agent 8. The `@lhci/utils` patch and the Lighthouse, tmp, uuid, proxy-agent and js-yaml
+  overrides are removed; the chrome-launcher 0.15.2 override stays.
+- OG 1.2.2 publishes the portable fingerprint fix, so its local patch is removed.
+- A resolution without the version-bounded overrides showed that only KaTeX, postcss-selector-parser
+  and fflate still resolve affected releases. The basic-ftp, Puppeteer Core, body-parser,
+  brace-expansion, fast-uri, Hono, `@hono/node-server`, glob, http-cache-semantics, ip-address,
+  js-yaml, minimatch, nanoid, qs, sharp, shell-quote, smol-toml, source-map-js, undici and Zod
+  overrides are removed because every parent now resolves a patched release. The
+  `@graphql-tools/utils`, `external-editor>tmp` and `read-yaml-file>js-yaml` overrides and the
+  `unrs-resolver` build approval no longer match any installed package.
+- The lockfile was resolved fresh. It lists 1,192 packages, down from 1,732.
+  `pnpm audit --audit-level=moderate` and `pnpm peers check` report no issues.
+
+Held back on purpose: TypeScript stays on 6.0.3 (see below), `@types/node` stays on 24 to match the
+Node 24 runtime, and the archived v1 to v4 sites keep Lumen 4.4.0. The v3 and v4 archives keep
+Theme 2.0.1 through the `archive` catalog, because Theme 3 changes the monospace font and bundles its
+own Montserrat faces.
+
 ## Previous dependency review
 
 The 2026-10-07 dependency review upgraded 17 direct packages to their latest
@@ -163,10 +199,9 @@ and fix the runner with regression coverage before reopening the release gate.
 
 The mobile-interaction cleanup removes six direct dependencies and 21 lockfile
 package entries. `pnpm audit --audit-level=moderate` finds no known vulnerabilities.
-`pnpm peers check` still reports the pre-existing `eslint-plugin-jsx-a11y@6.10.2`
-peer range (`^3` through `^9`) against ESLint 10.12.0. The npm registry still lists
-6.10.2 as latest; the plugin runs successfully in the canonical lint gate. Do not
-hide the peer diagnostic or downgrade the shared lint stack to silence it.
+`pnpm peers check` reported the `eslint-plugin-jsx-a11y@6.10.2` peer range (`^3`
+through `^9`) against ESLint 10.12.0 until the November 25 move to pawl removed ESLint;
+it now reports no issues. Do not hide a future peer diagnostic to silence it.
 
 ## October 23 Zod advisory follow-up
 

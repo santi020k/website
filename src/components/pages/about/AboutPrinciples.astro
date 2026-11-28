@@ -1,0 +1,36 @@
+---
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import type { EngineeringPrinciple } from '@/data/profile'
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+interface Props {
+  principles: readonly EngineeringPrinciple[]
+}
+
+const { principles } = Astro.props
+const t = pageTranslator(getLocale(Astro.url.pathname))
+---
+
+<section id="about-principles" class="mono-shell" data-about-principles aria-labelledby="about-principles-heading">
+  <div data-about-principles-heading>
+    <p class="mono-kicker"><span class="mono-label">{t('page.principles')}</span></p>
+    <h2 id="about-principles-heading" class="mono-title">{t('page.whatIBelieveAboutEngineering')}</h2>
+    <p>{t('page.thePrinciplesIComeBackTo')}</p>
+  </div>
+  <ol data-motion-stagger data-about-principles-list>
+    {principles.map(({ body, source, title }, index) => (
+      <li data-about-principle>
+        <span data-about-principle-index aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <h3>{title}</h3>
+        <p>{body}</p>
+        <a data-text-link href={source.href}>
+          <span data-text-link-label><RollText>{source.label}</RollText></span>
+          <ArrowExchange direction="up-right" />
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>

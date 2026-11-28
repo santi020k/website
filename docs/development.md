@@ -27,8 +27,9 @@ layout, keeping the reading sidebar aligned with the rendered content.
 Article microformats keep the local permalink as hidden, non-interactive metadata and scope the
 visible author link as its own `h-card`, so author properties do not become article properties.
 The current site uses its own posts and project schemas; historical integrations and styles
-belong to the preserved `apps/v1`, `apps/v2`, `apps/v3`, and `apps/v4` sites. Keep those archives separate
-when tracing unused code. New styling follows the [sculpted style guide](sculpted-style-guide.md)
+belong to the preserved `apps/v5` site or to the frozen v1–v4 builds
+(`packages/website-history/archives/`), so nothing in `src/` exists only to serve them. Keep
+`apps/v5` separate when tracing unused code. New styling follows the [Monochrome style guide](monochrome-style-guide.md)
 and existing Lumen contracts, rather than restoring retired utility layers.
 
 Shared styles live in `src/styles/partials/` and load on every page through `global.css`. A
@@ -38,8 +39,12 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 ## Content model
 
 - **Blog:** one chronological feed for software, reading, gaming, hobbies, and everyday experiences.
-  Published tags generate topic archives; reading and gaming remain discoverable in the filters.
-  Topics and technologies with fewer than three entries stay reachable but out of search indexes.
+  Posts take their tags from the topic vocabulary in `src/data/blog-topics.json`; each topic
+  generates an archive, and personal topics (travel, gaming, hardware) stay first in the filters.
+  Add a topic only when at least two posts will use it, and map any tag you retire in
+  `retired` so its old URL redirects. A technology gets an archive once two projects use it;
+  one project's technology links to that case study. Topics and technologies with fewer than
+  three entries stay reachable but out of search indexes.
   Each topic archive links to up to four related topics, ranked by shared published articles
   across all its pages. Counts describe the destination's complete archive, not an intersection.
 - **Travel:** Lumen `WorldMap` connects country visit counts with personal notes. Follow the
@@ -48,10 +53,6 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
   The Projects page groups entries by `purpose`: `developer-tools`, `apps`, and `experiments`,
   preserving relevance within each group and matching structured data to the visible order.
   Category links work without JavaScript; drafts remain unpublished.
-- **Start here:** three published articles introduce the tools, decisions, and motivations behind
-  the work. Edit `startHere.order`, `label`, and `reason` in post frontmatter; drafts and scheduled
-  posts are excluded. Recent writing shows the four newest remaining posts, so no article appears
-  in both homepage sections.
 - **Project destinations:** the shared hero uses Destination brief for the website or repository.
   Named return reuses those names in the closing navigation, with a link back to product previews.
   Set `liveDemoName` when its identity differs from the case-study title. Archived website links
@@ -121,54 +122,57 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 
 ## Source map
 
-| Path | Responsibility |
-| --- | --- |
-| `src/site.config.ts` | Metadata, navigation, and social links. |
-| `src/content.config.ts` / `src/content/` | Schemas, posts, projects, and editorial data. |
-| `src/layouts/` | Page shells. |
-| `src/components/{article,project,search,technology,layout}/` | UI for one feature: articles and series, project case studies, site search, technology archives, and the site header and footer. |
-| `src/components/{atoms,molecules,organisms,shared}/` | Shared UI used across features. New feature-specific components go in a feature folder. |
-| `src/components/pages/` | Sections used by a single page. |
-| `src/loaders/` | Data a page needs, loaded and shaped outside its template so it can be unit-tested. |
-| `src/data/` | Static data and the ids pages select, such as the résumé's projects. |
-| `src/config/` | Build-time helpers for `astro.config.ts`, such as sitemap dates. |
-| `src/styles/global.css` / `src/styles/partials/` | Shared style boundary, tokens, and styles every page loads. |
-| `src/styles/pages/` / `src/styles/prose.css` | Route-only styles and article prose, loaded only where they are used. |
-| `scripts/` | Assets, content checks, CV generation, sitemap, script policy, and deployment helpers. `scripts/js/utils/frontmatter.mjs` is the one frontmatter reader for scripts and the Astro config. |
-| `markdownlint.config.json` | Markdown rules and file scope, checked through the engine and native file discovery. |
-| `src/**/__tests__/` | Unit tests beside the code they cover. |
-| `tests/<area>/` | Browser tests against the built site, grouped by area: `about`, `accessibility`, `archive`, `article`, `blog`, `home`, `i18n`, `pages`, `project`, `search`, `site`, `technology`. Run one area with `pnpm exec playwright test tests/search`. |
-| `docs/` | Editorial, UI, security, SEO, and deployment guidance. |
+| Path                                                         | Responsibility                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/site.config.ts`                                         | Metadata, navigation, and social links.                                                                                                                                                                                                        |
+| `src/content.config.ts` / `src/content/`                     | Schemas, posts, projects, and editorial data.                                                                                                                                                                                                  |
+| `src/layouts/`                                               | Page shells.                                                                                                                                                                                                                                   |
+| `src/components/{article,project,search,technology,layout}/` | UI for one feature: articles and series, project case studies, site search, technology archives, and the site header and footer.                                                                                                               |
+| `src/components/{atoms,molecules,organisms,shared}/`         | Shared UI used across features. New feature-specific components go in a feature folder.                                                                                                                                                        |
+| `src/components/pages/`                                      | Sections used by a single page.                                                                                                                                                                                                                |
+| `src/loaders/`                                               | Data a page needs, loaded and shaped outside its template so it can be unit-tested.                                                                                                                                                            |
+| `src/data/`                                                  | Static data and the ids pages select, such as the résumé's projects.                                                                                                                                                                           |
+| `src/config/`                                                | Build-time helpers for `astro.config.ts`, such as sitemap dates.                                                                                                                                                                               |
+| `src/styles/global.css` / `src/styles/partials/`             | Shared style boundary, tokens, and styles every page loads.                                                                                                                                                                                    |
+| `src/styles/pages/` / `src/styles/prose.css`                 | Route-only styles and article prose, loaded only where they are used.                                                                                                                                                                          |
+| `scripts/`                                                   | Assets, content checks, CV generation, sitemap, script policy, and deployment helpers. `scripts/js/utils/frontmatter.mjs` is the one frontmatter reader for scripts and the Astro config.                                                      |
+| `markdownlint.config.json`                                   | Markdown rules and file scope, checked through the engine and native file discovery.                                                                                                                                                           |
+| `src/**/__tests__/`                                          | Unit tests beside the code they cover.                                                                                                                                                                                                         |
+| `tests/<area>/`                                              | Browser tests against the built site, grouped by area: `about`, `accessibility`, `archive`, `article`, `blog`, `home`, `i18n`, `pages`, `project`, `search`, `site`, `technology`. Run one area with `pnpm exec playwright test tests/search`. |
+| `docs/`                                                      | Editorial, UI, security, SEO, and deployment guidance.                                                                                                                                                                                         |
 
 ## Git hooks
 
-[Quality CLI](https://github.com/santi020k/quality) v1.3.0 powers repository Git hooks. Install it
+[Quality CLI](https://github.com/santi020k/quality) v2.1.0 powers repository Git hooks. Install it
 with the checksum-verifying installer, then mount the hooks:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/main/install.sh \
-  | sh -s -- santi020k/quality v1.3.0
+  https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh \
+  | sh -s -- santi020k/quality v2.1.0
 pnpm run hooks:install
 ```
 
 Dependency installation remains non-blocking when Quality is absent and prints recovery instructions.
-Normal commands use published Lumen packages. The isolated
-[candidate preview](lumen-integration.md#lumen-4-candidate-preview) is available for evaluating
-future library changes without committing tarballs.
+Normal commands use published Lumen packages.
 
 ## Verify a change
 
-| Command | Evidence |
-| --- | --- |
-| `pnpm run verify:fast` | Spellcheck, zero-warning lint, strict Astro checks, Markdown/content checks, CV consistency, unit tests, and build. |
-| `pnpm run check:current` | Strict Astro checks for the current site, then `tsc -p scripts` over the build scripts' JSDoc. |
-| `pnpm run lint:apps` / `pnpm run check:apps` | Lint or type-check the archive apps and the motion workspace through Turbo. Unchanged apps are cache hits, so these take seconds after the first run. |
-| `pnpm run audit` | Moderate-and-higher dependency vulnerability audit, including development dependencies. |
-| `pnpm run ci:verify` | Coverage, production build, Lighthouse assertions, and stable Chromium E2E alongside quality checks. |
-| `pnpm run audit:seo` | Built-page metadata, canonical, and social-image audit. |
-| `pnpm run audit:pages` | Every built document: local links/assets within the build directory (including responsive image candidates), fragments through page aliases and redirects, duplicate IDs, and page landmarks. |
-| `pnpm run lint:content` | Frontmatter and editorial quality checks. |
+| Command                  | Evidence                                                                                                                                                                                      |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run verify:fast`   | Spellcheck, zero-warning lint, strict Astro checks, Markdown/content checks, CV consistency, unit tests, and build.                                                                           |
+| `pnpm run check:current` | Strict Astro checks for the current site, then `tsc -p scripts` over the build scripts' JSDoc.                                                                                                |
+| `pnpm run lint`          | `pawl check` once from the root: Biome lint and format checks with the `.pawl/baseline.json` ratchet (see below).                                                                             |
+| `pnpm run check:apps`    | Type-check the archive apps and the motion workspace through Turbo. Unchanged apps are cache hits, so this takes seconds after the first run.                                                 |
+| `pnpm run audit`         | Moderate-and-higher dependency vulnerability audit, including development dependencies.                                                                                                       |
+| `pnpm run ci:verify`     | Coverage, production build, Lighthouse assertions, and stable Chromium E2E alongside quality checks.                                                                                          |
+| `pnpm run audit:seo`     | Built-page metadata, canonical, and social-image audit.                                                                                                                                       |
+| `pnpm run audit:pages`   | Every built document: local links/assets within the build directory (including responsive image candidates), fragments through page aliases and redirects, duplicate IDs, and page landmarks. |
+| `pnpm run lint:content`  | Frontmatter and editorial quality checks.                                                                                                                                                     |
+
+`pnpm run lint` covers the current site, the archive apps, and the motion workspace. `pnpm run lint:fix`
+runs `pawl fix`; do not run it on Markdown, because Biome 2.6's Markdown formatter rewrites YAML
+front matter into invalid lists. The pre-commit hook only checks `.md` and `.mdx` files.
 
 For a focused browser run against an existing build:
 
@@ -191,13 +195,13 @@ workflow runs and do not certify an unpublished release candidate.
 ## Generated assets and release boundaries
 
 Builds regenerate favicons, fonts, and OG images before Astro renders pages.
-OG 1.2.0 writes content-versioned image URLs to `public/og/manifest.json`; page
+OG 1.2.2 writes content-versioned image URLs to `public/og/manifest.json`; page
 metadata uses those URLs so changed cards invalidate social preview caches.
-A version-pinned [cache portability patch](cache-strategy.md#portable-og-fingerprints)
-keeps those fingerprints stable when the checkout directory changes.
+[Portable fingerprints](cache-strategy.md#portable-og-fingerprints) keep them stable
+when the checkout directory changes.
 Explicit custom artwork and unlisted utility-page fallbacks remain supported.
-ESLint Basic 3.6.0 owns browser-test detection through `testingFiles.playwright`,
-with `tests/**/*.spec.ts` declared in the site configuration. After-build scripts
+Pawl detects Playwright from the dependencies and turns on Biome's Playwright rules for
+`tests/**/*.spec.ts`. After-build scripts
 assemble the cross-site sitemap, generate Cloudflare redirects, and audit SEO and local page integrity.
 
 `pnpm run generate:project-images` discovers frontmatter and logos, producing thumbnail,
@@ -215,9 +219,10 @@ The [release checklist](release-checklist.md) lists the remaining publication ga
 
 ## Affected static checks
 
-Ordinary pull requests limited to current `src/` files run current-site lint and
-types, every unit and motion test, spelling, Markdown/content/CV checks and scope
-regressions. Historical application lint/type checks stay in the full lane.
+Ordinary pull requests limited to current `src/` files run the workspace lint (one pawl pass
+covers every app), current-site types, every unit and motion test, spelling,
+Markdown/content/CV checks and scope regressions. Historical application type checks stay in
+the full lane.
 Production builds still include every historical site, assembly and audits;
 browser and Lighthouse validation remain unchanged. Shared packages, assets,
 configuration and unknown files select all checks. Release branches, pushes,

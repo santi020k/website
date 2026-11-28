@@ -17,6 +17,8 @@ for (const prefix of ['', '/es']) {
       await expect(page.locator('[data-hero-series-position]')).toHaveText(caption)
       await expect(link).toHaveAttribute('href', `${prefix}${overview}`)
       await expect(link.locator('span[lang="en"]')).toHaveText('Building a Production Next.js App')
+      // The stage opening holds its facts back for a moment; focus once the link is shown.
+      await expect(link).toBeVisible()
       await link.focus()
       await page.keyboard.press('Enter')
       await expect(page).toHaveURL(`${prefix}${overview}`)
@@ -30,22 +32,29 @@ for (const prefix of ['', '/es']) {
 const expectCenteredIcon = async (button: Locator) => {
   const icons = button.locator('[data-copy-icon]:visible, [data-share-icon]:visible, [data-check-icon]:visible')
   await expect(icons).toHaveCount(1)
-  expect(await button.evaluate(element => {
-    const compartment = element.querySelector('[data-copy-action-icon]')
-    const icon = [...element.querySelectorAll('[data-copy-icon], [data-share-icon], [data-check-icon]')]
-      .find(candidate => candidate.getBoundingClientRect().width > 0)
+  expect(
+    await button.evaluate(element => {
+      const compartment = element.querySelector('[data-copy-action-icon]')
+      const icon = [...element.querySelectorAll('[data-copy-icon], [data-share-icon], [data-check-icon]')].find(
+        candidate => candidate.getBoundingClientRect().width > 0
+      )
 
-    if (!compartment || !icon) return false
+      if (!compartment || !icon) return false
 
-    const bounds = element.getBoundingClientRect()
-    const slot = compartment.getBoundingClientRect()
-    const glyph = icon.getBoundingClientRect()
+      const bounds = element.getBoundingClientRect()
+      const slot = compartment.getBoundingClientRect()
+      const glyph = icon.getBoundingClientRect()
 
-    return bounds.height >= 44 && slot.right <= bounds.right - 8 &&
-      Math.abs(glyph.x + glyph.width / 2 - slot.x - slot.width / 2) < 1 &&
-      Math.abs(glyph.y + glyph.height / 2 - slot.y - slot.height / 2) < 1 &&
-      glyph.width >= 18 && glyph.height >= 18
-  })).toBe(true)
+      return (
+        bounds.height >= 44 &&
+        slot.right <= bounds.right - 8 &&
+        Math.abs(glyph.x + glyph.width / 2 - slot.x - slot.width / 2) < 1 &&
+        Math.abs(glyph.y + glyph.height / 2 - slot.y - slot.height / 2) < 1 &&
+        glyph.width >= 18 &&
+        glyph.height >= 18
+      )
+    })
+  ).toBe(true)
 }
 
 for (const theme of ['light', 'dark'] as const) {
@@ -89,14 +98,20 @@ for (const theme of ['light', 'dark'] as const) {
       await button.blur()
       await button.hover()
       await expect(button).toHaveCSS('border-color', retryBorder)
-      expect((await new AxeBuilder({ page }).include(`#${id}`).include(`#${id}-recovery`).analyze()).violations).toEqual([])
+      expect(
+        (await new AxeBuilder({ page }).include(`#${id}`).include(`#${id}-recovery`).analyze()).violations
+      ).toEqual([])
       await page.evaluate(() => {
         sessionStorage.removeItem('reject-copy')
       })
       await button.click()
       await expect(button.locator('[data-check-icon]')).toBeVisible()
+      // Read the settled state away from the pointer, which shares the retry's violet border.
+      await page.mouse.move(0, 0)
       await expect(button).not.toHaveCSS('border-color', retryBorder)
-      expect(await page.evaluate(() => sessionStorage.getItem('copied-control-url'))).toBe(`https://santi020k.com/es${article}`)
+      expect(await page.evaluate(() => sessionStorage.getItem('copied-control-url'))).toBe(
+        `https://santi020k.com/es${article}`
+      )
     }
 
     for (const width of [320, 1440]) {

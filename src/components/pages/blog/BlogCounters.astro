@@ -1,0 +1,43 @@
+---
+/**
+ * Three large counters with a one-line caption and an optional source link, as in the
+ * reference studio's "in numbers" rows: each rises in turn as its top rule draws in. Values
+ * come from the collections, never invented.
+ * Styles: styles/pages/blog-indexes.css.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+interface Counter {
+  value: number | string
+  /** A small unit set after the value, such as "posts". */
+  suffix?: string | undefined
+  label: string
+  description: string
+  source?: { href: string; label: string } | undefined
+}
+
+interface Props {
+  items: Counter[]
+  labelledBy: string
+}
+
+const { items, labelledBy } = Astro.props
+---
+
+<ul aria-labelledby={labelledBy} data-blog-counters data-motion-stagger>
+  {items.map(({ description, label, source, suffix, value }) => (
+    <li data-blog-counter>
+      <span aria-hidden="true" data-blog-counter-rule data-motion-rule />
+      <p data-blog-counter-value>{value}{suffix && <span>{suffix}</span>}</p>
+      <h3>{label}</h3>
+      <p data-blog-counter-description>{description}</p>
+      {source && (
+        <a data-blog-counter-source data-text-link href={source.href}>
+          <span data-text-link-label><RollText>{source.label}</RollText></span>
+          <ArrowExchange direction={source.href.startsWith('#') ? 'up' : 'right'} />
+        </a>
+      )}
+    </li>
+  ))}
+</ul>

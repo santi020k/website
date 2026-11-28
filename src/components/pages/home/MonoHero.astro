@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets'
+import HeroPortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
+import AndesFromAbove from '@/assets/photos/travel/andes-from-above.webp'
+import BalloonsAtSunrise from '@/assets/photos/travel/balloons-at-sunrise.webp'
+import BayAtNight from '@/assets/photos/travel/bay-at-night.webp'
+import FallsInTheMist from '@/assets/photos/travel/falls-in-the-mist.webp'
+import LakeAndIslands from '@/assets/photos/travel/lake-and-islands.webp'
+import RuinsAndPeak from '@/assets/photos/travel/ruins-and-peak.webp'
+import SkylineFromAbove from '@/assets/photos/travel/skyline-from-above.webp'
+import AstroDoctorHome from '@/assets/screens/astro-doctor-home.webp'
+import AuthHome from '@/assets/screens/auth-home.webp'
+import BetweenContractionsPhone from '@/assets/screens/between-contractions-phone.webp'
+import DepBeaconHome from '@/assets/screens/dep-beacon-home.webp'
+import LumenUiDashboard from '@/assets/screens/lumen-ui-dashboard.webp'
+import LumenUiHome from '@/assets/screens/lumen-ui-home.webp'
+import OgPhone from '@/assets/screens/og-phone.webp'
+import PadsHome from '@/assets/screens/pads-home.webp'
+import PawlHome from '@/assets/screens/pawl-home.webp'
+import QualityHome from '@/assets/screens/quality-home.webp'
+import RoadScoreHome from '@/assets/screens/roadscore-home.webp'
+import ThemeHome from '@/assets/screens/santi020k-theme-home.webp'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import DatagranCover from '@/content/project/datagran/cover-horizontal.webp'
+import OpticPowerCover from '@/content/project/optic-power/cover-horizontal.webp'
+import PostLensEditor from '@/content/project/postlens/preview-editor.webp'
+import PostLensPhotos from '@/content/project/postlens/preview-photos.webp'
+import SmithCommerceCover from '@/content/project/smith-commerce/cover-horizontal.webp'
+import VoidHome from '@/content/project/void/home.webp'
+import XGamesHome from '@/content/project/xgames/body.webp'
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { CAREER_START_YEAR, CODING_START_YEAR, siteConfig } from '@/site.config'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+const disciplines = [
+  t('home.mono.hero.leadership'),
+  t('home.mono.hero.architecture'),
+  t('home.mono.hero.systems'),
+  t('home.mono.hero.native'),
+  t('home.mono.hero.developerExperience')
+]
+
+// The wall the stage reveals as it becomes a card, after the reference's hero columns: client
+// and product sites in browser frames (src/assets/screens), app screens in pairs, travel
+// photographs (src/assets/photos/travel), and the covers of clients whose sites can't be shown.
+// Four columns drift in opposite directions (mono-motion.ts `driftMosaic`). Decorative: every
+// project is linked below.
+type Shot =
+  | { kind: 'browser' | 'cover'; image: ImageMetadata }
+  | { kind: 'photo'; image: ImageMetadata; ratio: '3 / 2' | '4 / 5' }
+  | { kind: 'phones'; images: [ImageMetadata, ImageMetadata] }
+
+const columns: Shot[][] = [
+  [
+    { kind: 'browser', image: LumenUiHome },
+    { kind: 'photo', image: AndesFromAbove, ratio: '4 / 5' },
+    { kind: 'browser', image: PadsHome },
+    { kind: 'phones', images: [PostLensPhotos, PostLensEditor] },
+    { kind: 'browser', image: AstroDoctorHome },
+    { kind: 'cover', image: SmithCommerceCover }
+  ],
+  [
+    { kind: 'photo', image: BalloonsAtSunrise, ratio: '3 / 2' },
+    { kind: 'browser', image: RoadScoreHome },
+    { kind: 'cover', image: DatagranCover },
+    { kind: 'browser', image: VoidHome },
+    { kind: 'photo', image: RuinsAndPeak, ratio: '4 / 5' },
+    { kind: 'browser', image: QualityHome }
+  ],
+  [
+    { kind: 'browser', image: ThemeHome },
+    { kind: 'phones', images: [BetweenContractionsPhone, OgPhone] },
+    { kind: 'photo', image: SkylineFromAbove, ratio: '3 / 2' },
+    { kind: 'browser', image: XGamesHome },
+    { kind: 'browser', image: DepBeaconHome },
+    { kind: 'photo', image: LakeAndIslands, ratio: '3 / 2' }
+  ],
+  [
+    { kind: 'browser', image: PawlHome },
+    { kind: 'photo', image: FallsInTheMist, ratio: '4 / 5' },
+    { kind: 'browser', image: LumenUiDashboard },
+    { kind: 'cover', image: OpticPowerCover },
+    { kind: 'browser', image: AuthHome },
+    { kind: 'photo', image: BayAtNight, ratio: '3 / 2' }
+  ]
+]
+
+// Each track holds its column three times and loops over one copy, so no edge ever shows.
+const copies = [0, 1, 2]
+const shotImage = { decoding: 'async', fetchpriority: 'low', loading: 'lazy', quality: 72 } as const
+// Each name line rises letter by letter. The letters are presentational; the heading's
+// accessible name stays the plain name.
+const graphemes = new Intl.Segmenter('en', { granularity: 'grapheme' })
+
+const nameLines = ['Santiago', 'Molina'].map(line => ({
+  line,
+  letters: Array.from(graphemes.segment(line), ({ segment }) => segment)
+}))
+---
+
+<div data-hero-pin>
+<div data-hero-mosaic aria-hidden="true">
+  {columns.map((column, index) => (
+    <div data-hero-column data-drift={index % 2 === 0 ? 'up' : 'down'}>
+      <div data-hero-track>
+        {copies.flatMap(() => column.map(shot => {
+          if (shot.kind === 'phones') {
+            return (
+              <div data-hero-tile data-shot="phones">
+                {shot.images.map(image => <Image alt="" src={image} widths={[240, 360, 480]} sizes="10vw" {...shotImage} />)}
+              </div>
+            )
+          }
+
+          return (
+            <div data-hero-tile data-shot={shot.kind} style={shot.kind === 'photo' ? `--shot-ratio: ${shot.ratio}` : undefined}>
+              {shot.kind === 'browser' && <span data-hero-shot-bar><span /><span /><span /></span>}
+              <Image alt="" src={shot.image} widths={[480, 720, 960]} sizes="25vw" {...shotImage} />
+            </div>
+          )
+        }))}
+      </div>
+    </div>
+  ))}
+</div>
+<section data-mono-hero aria-labelledby="home-heading" data-home-hero>
+  <div data-mono-hero-grid>
+    <ul data-mono-hero-disciplines aria-label={t('home.mono.hero.disciplines')}>
+      {disciplines.map(discipline => <li>{discipline}</li>)}
+    </ul>
+
+    <div data-mono-hero-intro data-home-hero-intro>
+      <p data-mono-hero-statement>{t('home.hero.title')} {t('home.hero.connective')} {t('home.hero.emphasis')} {t('home.hero.ending')}</p>
+      <p data-mono-hero-description>{t('home.hero.description')}</p>
+      <div data-mono-hero-actions>
+        <a class="mono-pill" href={localizePath(siteConfig.contact.workWithMe, pageLocale)}><RollText>{t('shared.letSTalk')}</RollText></a>
+        <a data-mono-hero-link data-text-link href={localizePath('/portfolio/', pageLocale)}>
+          <span data-text-link-label><RollText>{t('page.seeSelectedWork')}</RollText></span>
+          <ArrowExchange direction="right" />
+        </a>
+      </div>
+    </div>
+
+    <div data-mono-hero-dots aria-hidden="true"><span /><span /><span /><span /></div>
+
+    <div data-mono-hero-meta data-home-photo>
+      <span data-mono-hero-avatar>
+        <Image
+          alt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')}
+          data-mono-hero-portrait
+          src={HeroPortrait}
+          widths={[112, 224, 336, 448]}
+          sizes="7rem"
+          width={224}
+          height={224}
+          format="webp"
+          quality={85}
+          loading="eager"
+        />
+      </span>
+      <div>
+        <p>{t('home.hero.greeting')}</p>
+        <p>{t('home.mono.hero.base')}</p>
+      </div>
+      <div data-mono-hero-since>
+        <p>{t('home.mono.hero.codingSince', { year: CODING_START_YEAR })}</p>
+        <p>{t('home.mono.hero.professionalSince', { year: CAREER_START_YEAR })}</p>
+      </div>
+    </div>
+
+    <h1 id="home-heading" data-mono-hero-name data-home-hero-heading>
+      <span class="sr-only">Santiago Molina</span>
+      {nameLines.map(({ letters, line }) => (
+        <span data-mono-hero-line aria-hidden="true" data-line={line}>
+          {letters.map(letter => <span>{letter}</span>)}
+          {line === 'Molina' && <span data-mono-hero-period>.</span>}
+        </span>
+      ))}
+    </h1>
+  </div>
+
+  <a data-mono-hero-scroll href="#home-work">
+    <span>{t('home.mono.hero.scroll')}</span>
+    <ArrowExchange direction="down" />
+  </a>
+</section>
+</div>

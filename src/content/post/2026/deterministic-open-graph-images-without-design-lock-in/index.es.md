@@ -2,8 +2,8 @@
 title: "Imágenes Open Graph deterministas sin quedar atado a un diseño"
 description: "Por qué separé los mecanismos de generación de imágenes sociales del diseño de cada proyecto y construí caché, limpieza segura, concurrencia con workers y comprobaciones de CI alrededor de ese límite."
 coverImage:
-  alt: "Un motor de generación determinista produce varias plantillas de tarjetas sociales propias de cada proyecto"
-sourceHash: "e4c8613ea63d"
+  alt: "Una prensa con una luz verde entre una bandeja con tres moldes de tarjeta y tres tarjetas terminadas que coinciden con ellos en diseño y tono"
+sourceHash: "a9d09bcb591e"
 ---
 
 Las imágenes Open Graph ocupan un lugar incómodo en un proyecto web.

@@ -1,0 +1,93 @@
+{
+  "extends": [
+    "@santi020k/pawl/biome",
+    "@santi020k/pawl/biome/astro",
+    "@santi020k/pawl/biome/tailwind",
+    "@santi020k/pawl/biome/playwright",
+    "@santi020k/pawl/biome/turbo"
+  ],
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "linter": {
+    "rules": {
+      "complexity": {
+        "noBannedTypes": "error"
+      },
+      "correctness": {
+        "noConstantCondition": "error",
+        "noUnusedImports": "error",
+        "noUnusedInstantiation": "error",
+        "useValidTypeof": "error"
+      },
+      "nursery": {
+        "noDynamicDelete": "warn",
+        "noExcessiveNestedBlocks": "warn",
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "noSelfImport": "error",
+        "noUnsafeReturn": "error",
+        "noUselessAssignment": "error",
+        "noUselessSpread": "warn",
+        "noUselessTypeAssertion": "error",
+        "noYamlEmptySequenceEntries": "error",
+        "useAwaitThenable": "error",
+        "useCatchErrorName": "warn",
+        "useConsistentHeadingLevel": "error",
+        "useFencedCodeLanguage": "error",
+        "useIncludes": "warn",
+        "useNullishCoalescing": "warn",
+        "usePromiseRejectErrors": "error",
+        "useStringStartsEndsWith": "warn"
+      },
+      "performance": {
+        "noAwaitInLoops": "warn"
+      },
+      "style": {
+        "noNonNullAssertion": "error",
+        "noParameterAssign": "error",
+        "useConsistentTestIt": {
+          "level": "warn",
+          "options": {
+            "function": "test",
+            "withinDescribe": "test"
+          }
+        },
+        "useImportType": {
+          "level": "error",
+          "options": {
+            "style": "auto"
+          }
+        },
+        "useThrowNewError": "error"
+      },
+      "suspicious": {
+        "noConfusingVoidType": "error",
+        "noConstantBinaryExpressions": "error",
+        "noEmptyBlockStatements": "error",
+        "noExplicitAny": "error",
+        "noFallthroughSwitchClause": "error",
+        "noImportCycles": "error",
+        "noShadow": "error",
+        "noSkippedTests": "error",
+        "noTsIgnore": "error",
+        "useAwait": "warn",
+        "useIterableCallbackReturn": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["scripts/**", "**/scripts/**", "**/bin/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    }
+  ]
+}

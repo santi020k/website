@@ -1,0 +1,173 @@
+---
+/**
+ * The v6 article opening, after the reference studio's post page: one centred column on the
+ * whitesmoke stage (styles/components/mono-page.css). The breadcrumb sits at the top left; then
+ * the parenthetical label ("(Article · Guide)"), the title at display size, the summary, the
+ * byline, a quiet row of publication facts (dates, reading time, print), the topics as chips,
+ * and the series position. With a cover, the stage hangs into it on a lower arc and the white
+ * sheet rises over its foot; without one, the sheet rises over the stage.
+ *
+ * It keeps the article's microformats (p-name, p-summary, p-author h-card) and the hooks the
+ * reading features and print edition use (data-publication-imprint, data-cover-byline, …).
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArticlePrintAction from '@/components/article/ArticlePrintAction.astro'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import FormattedDate from '@/components/atoms/FormattedDate.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import { getSeriesPath, getTagPath } from '@/utils/links'
+import { getReadingStats } from '@/utils/reading-time'
+import { getBlogTopicLabel } from '@/utils/tags'
+
+import '@/styles/components/mono-page.css'
+
+import Icon from '@santi020k/lumen-astro/components/Icon'
+
+import { getSeriesContext } from '@/data/series'
+import { getLocale, localeLanguage, localizePath, sharedTranslator } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import { siteConfig } from '@/site.config'
+
+interface Props {
+  post: CollectionEntry<'post'>
+}
+
+const { post } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const shared = sharedTranslator(locale)
+const page = pageTranslator(locale)
+const { canonicalUrl, contentLocale, description, postType, publishDate, tags, title, updatedDate } = post.data
+const { minutes, words } = getReadingStats(post.body)
+const seriesContext = await getSeriesContext(post)
+const typeLabel = localizeCollectionSource(locale, postType)
+const article = t('collection.article')
+
+// Drafts only render in development; their label says so.
+const label = [
+  article,
+  typeLabel === article ? undefined : typeLabel,
+  post.data.draft ? t('collection.draft') : undefined
+]
+  .filter(part => part !== undefined)
+  .join(' · ')
+
+// A closing period takes the brand violet, as on every v6 display title.
+const titleBody = title.endsWith('.') ? title.slice(0, -1) : title
+const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
+const longestWord = Math.max(...title.split(/[\s/-]+/u).map(word => Array.from(graphemes.segment(word)).length), 4)
+const titleScale = title.length > 70 ? 'long' : 'default'
+const isEnglishInSpanish = locale === 'es' && contentLocale === 'en'
+const hasCover = Boolean(post.data.coverImage)
+---
+
+<section
+  aria-labelledby="post-heading"
+  data-article-opening
+  data-layout="center"
+  data-mono-sheet={hasCover ? '' : undefined}
+  data-mono-sheet-end={hasCover ? '' : undefined}
+  data-mono-stage
+  data-mono-stage-hang={hasCover ? '' : undefined}
+  data-post-stage
+  data-size="display"
+>
+  <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
+    <h1 id="post-heading" lang={contentLocale} class="p-name mono-title" data-mono-stage-title data-post-stage-title data-scale={titleScale}>
+      {titleBody}{titleBody !== title && <span data-mono-stop>.</span>}
+    </h1>
+
+    <div data-mono-stage-lead data-post-stage-lead>
+      <p class="mono-kicker"><span class="mono-label">{label}</span></p>
+    </div>
+
+    <nav aria-label={page('v6.post.stage.breadcrumb')} data-post-stage-crumbs>
+      <ol>
+        <li><a href={localizePath('/blog/', locale)}>Blog</a></li>
+        <li><span aria-current="page">{article}</span></li>
+      </ol>
+    </nav>
+
+    <p data-cover-byline data-post-stage-byline>
+      <span>{t('collection.writtenBy')}</span>
+      <a class="p-author h-card" href={localizePath('/about/', locale)} rel="author">{siteConfig.author}</a>
+    </p>
+
+    <div data-mono-stage-intro data-post-stage-intro>
+      <p lang={contentLocale} class="p-summary" data-editorial-summary>{description}</p>
+      {canonicalUrl && (
+        <div data-article-utilities data-post-stage-actions>
+          <a class="mono-text-link" data-article-utility href={canonicalUrl} rel="noopener noreferrer" target="_blank">
+            <span data-publication-label><RollText>{shared('shared.readOnMedium')}</RollText></span>
+            <ArrowExchange direction="up-right" />
+          </a>
+        </div>
+      )}
+    </div>
+
+    <div data-mono-stage-meta data-publication-imprint data-post-stage-meta data-has-series={seriesContext ? '' : undefined}>
+      <dl data-publication-dates data-post-fact>
+        <div data-publication-field="published">
+          <dt><span class="mono-label">{t('collection.published')}</span></dt>
+          <dd><FormattedDate date={publishDate} /></dd>
+        </div>
+        {updatedDate && (
+          <div data-publication-field="updated">
+            <dt>{t('collection.updated')}</dt>
+            <dd><FormattedDate date={updatedDate} /></dd>
+          </div>
+        )}
+      </dl>
+
+      <div data-publication-reading data-post-fact>
+        <dl>
+          <div data-publication-field="reading">
+            <dt><span class="mono-label">{t('collection.reading')}</span></dt>
+            <dd>{t('reading.duration', { minutes })}</dd>
+          </div>
+          <div data-publication-field="words">
+            <dt class="sr-only">{t('collection.wordCount')}</dt>
+            <dd>{words.toLocaleString(localeLanguage(locale))} {t('collection.words')}</dd>
+          </div>
+        </dl>
+        <ArticlePrintAction />
+        {isEnglishInSpanish && (
+          <p data-article-language>
+            <Icon name="languages" class="size-4 shrink-0" />
+            <span>{t('reading.englishArticle')}</span>
+          </p>
+        )}
+      </div>
+
+      {tags.length > 0 && (
+        <div data-article-topics-container data-post-fact>
+          <h2 id="article-topics-heading" class="sr-only"><span class="mono-label">{t('collection.topics')}</span></h2>
+          <nav aria-labelledby="article-topics-heading" data-article-topics>
+            <ul>
+              {tags.map(tag => (
+                <li>
+                  <a data-topic-link href={localizePath(getTagPath(tag), locale)}>{getBlogTopicLabel(tag)}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )}
+
+      {seriesContext && (
+        <div data-series-byline data-post-fact>
+          <p data-hero-series-position>
+            {t('series.from')} · {t('series.position', { position: seriesContext.position, total: seriesContext.total })}
+          </p>
+          <a data-hero-series-link href={localizePath(getSeriesPath(seriesContext.series.id), locale)}>
+            <span lang="en">{seriesContext.series.data.title}</span>
+            <ArrowExchange direction="right" data-hero-series-arrow />
+          </a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

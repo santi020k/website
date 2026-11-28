@@ -1,0 +1,570 @@
+@reference "../global.css";
+
+/* ─── v6 profile pages ─────────────────────────────────────────────────────────
+ * Shared by /now/, /uses/, /developer-experience/, and /history/ through the components in
+ * src/components/pages/profile/: the stage index, numbered rows, the dated post index, and
+ * the counters. They sit inside the MonoStage opening and the white sheet that rises over it
+ * (styles/components/mono-page.css), whose inline-size container is `mono-page`.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* ─── Stage index: (01) Section, under the stage label ─────────────────────── */
+[data-profile-index] ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-profile-index] a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(0.75 * var(--u, 1rem));
+  min-height: max(2.75rem, calc(1.75 * var(--u, 1rem)));
+  max-width: 100%;
+  padding-block: 0.25rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u, 1rem));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* Two rows of 44px targets read as a list, not a column of buttons. */
+@media (min-width: 52rem) {
+  [data-profile-index] a {
+    min-height: calc(1.75 * var(--u, 1rem));
+  }
+}
+
+[data-profile-index] .mono-count {
+  display: inline-block;
+  font-size: 0.75em;
+  line-height: 1;
+  vertical-align: 0.45em;
+}
+
+[data-profile-index-number] {
+  color: hsl(var(--brand));
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-profile-index-detail] {
+  color: hsl(var(--ink-muted));
+  font-weight: 400;
+}
+
+[data-profile-index] a:hover [data-profile-index-label],
+[data-profile-index] a[data-current] [data-profile-index-label] {
+  color: hsl(var(--brand));
+}
+
+[data-profile-index] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* ─── Numbered rows ─────────────────────────────────────────────────────────── */
+[data-profile-rows],
+[data-profile-posts],
+[data-profile-stats-list] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-profile-row] {
+  display: grid;
+  grid-template-columns: calc(5 * var(--u, 1rem)) minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem var(--mono-gutter);
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-profile-row]:last-child {
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+[data-profile-row-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u, 1rem));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.2;
+}
+
+[data-profile-row-head] {
+  display: grid;
+  /* An explicit track, so a long unbroken title ("santi020k.com") wraps instead of widening it. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+[data-profile-row-category] {
+  margin: 0;
+  color: hsl(var(--ink-muted));
+  font-size: calc(0.8125 * var(--u, 1rem));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-profile-row] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.75rem, 3.2vw, calc(3.25 * var(--u, 1rem)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+[data-profile-row-copy] {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+[data-profile-row-copy] > p {
+  max-width: calc(34 * var(--u, 1rem));
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u, 1rem));
+  line-height: 1.6;
+}
+
+:is([data-profile-row-copy], [data-profile-stat], [data-profile-footnote]) a[data-text-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u, 1rem));
+  font-weight: 500;
+}
+
+:is([data-profile-row-copy], [data-profile-stat], [data-profile-footnote]) a[data-text-link] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* The row's one link reaches over the whole row, so the row fill (mono-page.css) answers to a
+   pointer anywhere on it and the click lands where the fill shows. */
+[data-profile-row] a[data-text-link]::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+/* On the fill the row reads in the canvas colour: the link drops its violet hover. */
+@media (hover: hover) and (pointer: fine) {
+  [data-profile-row][data-mono-row-fill]:is(:hover, :focus-within) a[data-text-link] {
+    color: inherit;
+  }
+}
+
+@container mono-page (width < 52rem) {
+  [data-profile-row] {
+    grid-template-columns: calc(3.5 * var(--u, 1rem)) minmax(0, 1fr);
+  }
+  [data-profile-row-copy] {
+    grid-column: 2;
+  }
+}
+
+@container mono-page (width < 30rem) {
+  [data-profile-row] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  [data-profile-row-copy] {
+    grid-column: 1;
+  }
+}
+
+/* ─── Dated post index ──────────────────────────────────────────────────────── */
+[data-profile-posts] {
+  border-top: 1px solid hsl(var(--line));
+}
+
+[data-profile-post] {
+  display: grid;
+  grid-template-columns: minmax(4rem, 1fr) minmax(0, 2fr) minmax(0, 6fr) auto;
+  align-items: center;
+  gap: 0.5rem var(--mono-gutter);
+  padding-block: 1.75rem;
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-profile-post-index] {
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-profile-post-meta] {
+  display: grid;
+  gap: 0.125rem;
+  color: hsl(var(--ink-muted));
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+[data-profile-post-meta] time {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-profile-post-title] {
+  margin: 0;
+  color: inherit;
+  /* Container-sized and unhyphenated, so enlarged text wraps between words, never inside one. */
+  font-size: min(clamp(1.25rem, 2vw, 1.75rem), 7cqi);
+  hyphens: manual;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+[data-profile-post-arrow] {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    rotate 420ms var(--ease-mono);
+}
+
+[data-profile-post-arrow] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-profile-post]:is(:hover, :focus-visible) [data-profile-post-arrow] {
+  background: hsl(var(--brand-solid));
+  box-shadow: none;
+  color: #fff;
+  rotate: 45deg;
+}
+
+[data-profile-post]:hover [data-profile-post-title] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+[data-profile-post]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+/* Row fill (mono-page.css): on the ink the title keeps no underline and the round arrow turns
+   to a paper disc, so nothing on the row stays violet or dark. */
+@media (hover: hover) and (pointer: fine) {
+  [data-profile-post][data-mono-row-fill]:is(:hover, :focus-visible) [data-profile-post-title] {
+    text-decoration: none;
+  }
+
+  [data-profile-post][data-mono-row-fill]:is(:hover, :focus-visible) [data-profile-post-arrow] {
+    background: var(--row-fill-ink);
+    box-shadow: none;
+    color: var(--row-fill);
+  }
+
+  [data-profile-post][data-mono-row-fill]:focus-visible {
+    outline-offset: calc(clamp(0.5rem, 1.2vw, 1rem) + 4px);
+  }
+
+  /* A focused row link sits on the fill, so its ring takes the canvas colour. */
+  [data-profile-row][data-mono-row-fill] a[data-text-link]:focus-visible {
+    outline-color: var(--row-fill-ink);
+  }
+}
+
+@container mono-page (width < 56rem) {
+  [data-profile-post] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-profile-post-index] {
+    display: none;
+  }
+  [data-profile-post-meta] {
+    grid-column: 1;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 0 0.75rem;
+  }
+  [data-profile-post-title] {
+    grid-column: 1;
+  }
+  [data-profile-post-arrow] {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+@container mono-page (width < 26rem) {
+  [data-profile-post-meta] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Counters ──────────────────────────────────────────────────────────────── */
+[data-profile-stats] > .mono-kicker {
+  margin: 0 0 1.5rem;
+}
+
+[data-profile-stats-list] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem var(--mono-gutter);
+}
+
+[data-profile-stat] {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+}
+
+/* Rules on their own elements, so the motion engine draws them in from the left
+   (data-motion-rule): above each counter, and under each manifesto line. */
+:is([data-profile-stat-rule], [data-profile-manifesto-rule]) {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+[data-profile-stat-rule] {
+  top: 0;
+  background: hsl(var(--ink));
+}
+
+[data-profile-stat-label] {
+  margin: 0;
+  color: hsl(var(--ink-soft));
+}
+
+[data-profile-stat-value] {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  color: hsl(var(--ink));
+  /* The sheet's width caps it, so "−75%" stays on screen with enlarged text on phones. */
+  font-size: min(clamp(4rem, 8.5vw, calc(8.5 * var(--u, 1rem))), 24cqi);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+[data-profile-stat-value] > span:last-child:not(:first-child) {
+  color: hsl(var(--brand));
+  font-size: max(1rem, 0.2em);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+[data-profile-stat-description] {
+  max-width: calc(24 * var(--u, 1rem));
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u, 1rem));
+  line-height: 1.6;
+}
+
+@container mono-page (width < 48rem) {
+  [data-profile-stats-list] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Footnotes and aside links ─────────────────────────────────────────────── */
+[data-profile-footnote] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin: 1.5rem 0 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u, 1rem));
+  line-height: 1.6;
+}
+
+:root[data-theme="santi020k-dark"] [data-profile-stat-rule] {
+  background: hsl(var(--line));
+}
+
+@media (forced-colors: active) {
+  [data-profile-post-arrow] {
+    border: 1px solid CanvasText;
+  }
+  [data-profile-stat] > [data-profile-stat-rule] {
+    background: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-profile-post-arrow] {
+    transition: none;
+  }
+}
+
+/* ─── Manifesto: stacked imperative lines ───────────────────────────────────── */
+[data-profile-manifesto] {
+  display: grid;
+  justify-items: start;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+[data-profile-manifesto-list] {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--ink));
+  list-style: none;
+}
+
+[data-profile-manifesto-line] {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(5 * var(--u, 1rem)) minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem var(--mono-gutter);
+  padding-block: clamp(1.5rem, 2.8vw, 2.5rem);
+}
+
+[data-profile-manifesto-rule] {
+  bottom: 0;
+  background: hsl(var(--line));
+}
+
+[data-profile-manifesto-index] {
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u, 1rem));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-profile-manifesto-line] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  /* Container-sized and unhyphenated, so enlarged text wraps between words, never inside one. */
+  font-size: min(clamp(2rem, 4.4vw, calc(4.5 * var(--u, 1rem))), 12cqi);
+  hyphens: manual;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+[data-profile-manifesto-line] h3 > span {
+  color: hsl(var(--ink-soft));
+}
+
+[data-profile-manifesto-line] p {
+  max-width: calc(30 * var(--u, 1rem));
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u, 1rem));
+  line-height: 1.6;
+}
+
+[data-profile-manifesto] .mono-pill svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@container mono-page (width < 60rem) {
+  [data-profile-manifesto-line] {
+    grid-template-columns: calc(3.5 * var(--u, 1rem)) minmax(0, 1fr);
+  }
+  [data-profile-manifesto-line] p {
+    grid-column: 2;
+  }
+}
+
+@container mono-page (width < 30rem) {
+  [data-profile-manifesto-line] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-profile-manifesto-line] p {
+    grid-column: 1;
+  }
+}
+
+:root[data-theme="santi020k-dark"] [data-profile-manifesto-list] {
+  border-top-color: hsl(var(--line));
+}
+
+@media (forced-colors: active) {
+  [data-profile-manifesto-line] > [data-profile-manifesto-rule] {
+    background: CanvasText;
+  }
+}
+
+/* ─── Two-column definition: paired statements under one rule ───────────────── */
+[data-profile-pair] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-profile-pair] > li {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid hsl(var(--ink));
+}
+
+[data-profile-pair] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.75rem, 3.2vw, calc(3.25 * var(--u, 1rem)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+[data-profile-pair] p:not(.mono-kicker) {
+  max-width: calc(36 * var(--u, 1rem));
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(1 * var(--u, 1rem));
+  line-height: 1.65;
+}
+
+@container mono-page (width < 44rem) {
+  [data-profile-pair] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+:root[data-theme="santi020k-dark"] [data-profile-pair] > li {
+  border-top-color: hsl(var(--line));
+}

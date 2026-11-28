@@ -1,0 +1,32 @@
+---
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import TestimonialSpotlight from '@/components/molecules/TestimonialSpotlight.astro'
+
+import type { Testimonial } from '@/data/profile'
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { siteConfig } from '@/site.config'
+
+interface Props {
+  testimonials: readonly Testimonial[]
+}
+
+const { testimonials } = Astro.props
+const t = pageTranslator(getLocale(Astro.url.pathname))
+---
+
+<section id="about-recommendations" class="mono-shell" data-about-voices aria-labelledby="about-recommendations-heading">
+  <div data-mono-section-heading data-about-section-heading>
+    <p class="mono-kicker"><span class="mono-label">{t('page.recommendations')}</span></p>
+    <h2 id="about-recommendations-heading" class="mono-title">{t('page.whatCollaboratorsSayAboutTheWork')}</h2>
+    <div data-mono-section-aside>
+      <p>{t('page.communicationReliabilityAndHelpingPeopleDo')}</p>
+      <a class="mono-text-link" data-text-link href={siteConfig.contact.linkedin} rel="noopener noreferrer" target="_blank">
+        <span data-text-link-label><RollText>{t('page.seeAllLinkedinRecommendations')}</RollText></span>
+        <ArrowExchange direction="up-right" />
+      </a>
+    </div>
+  </div>
+  <TestimonialSpotlight items={testimonials} data-about-testimonials />
+</section>

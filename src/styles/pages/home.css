@@ -2,373 +2,1330 @@
 
 /* Styles used only by the home page (/ and /es/). src/pages/index.astro imports this file, so
  * these rules stay out of the render-blocking Base bundle that every page loads (and /es/
- * routes reuse the same page component). Rules shared across routes belong in ../partials. */
+ * routes reuse the same page component). Rules shared across routes belong in ../partials.
+ *
+ * v6 Monochrome home: a whitesmoke stage with the name set at poster scale, one white
+ * sheet that rises over it on an arc, and a night photograph the footer rises over in turn.
+ * docs/monochrome-style-guide.md records the composition. */
 
-/* ─── Moved from partials/home-hero.css ─── */
-.signature-frame[data-home-hero] { padding-block: 1.5rem 0; container: home-hero / inline-size; }
-
-[data-home-hero] h1 { max-width: 100%; font-size: clamp(3.125rem, 5.7vw, 5rem); }
-
-/* The translated phrases need their own measure to retain the hero's rhythm. */
-[data-home-hero]:lang(es) h1 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
-
-/* Keep the shared action and description utilities stable on other pages. */
-[data-home-hero] .maker-hero-description { max-width: 29rem; }
-
-[data-home-hero] .maker-hero-actions { gap: 0.75rem 1.5rem; }
-
-[data-home-hero] .maker-hero-actions a { font-size: 0.875rem; }
-
-[data-home-hero] .maker-hero-primary { padding-left: 1rem; }
-
-[data-home-hero] .maker-hero-secondary { gap: 0.5rem; }
-
-[data-home-hero] .maker-hero-arrow { width: 2rem; height: 2rem; flex-shrink: 0; }
-
-.maker-hero-project:hover strong {
-  color: hsl(var(--brand));
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25rem;
+/* The home runs full bleed; each section sets its own measure through .mono-shell. */
+#main.home-page {
+  --page-flow-gap: 0;
+  --mono-arc-max: clamp(3.5rem, 14vw, calc(14 * var(--mono-rem)));
+  max-width: none;
+  padding: 0;
+  gap: 0;
 }
 
-:root[data-theme="santi020k-dark"] .maker-hero-project:hover strong,
-:root[data-theme="santi020k-dark"] .maker-hero-index:hover { color: hsl(var(--accent)); }
+/* ─── Stage ─────────────────────────────────────────────────────────────────── */
+/* The pin wrapper slides under the transparent bar; GSAP pins it on desktop while the
+   stage shrinks into a card over the mosaic. */
+[data-hero-pin] {
+  --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
+  position: relative;
+  margin-top: calc(-1 * var(--hero-header));
+  background: var(--color-mono-night);
+}
 
-.maker-hero-project > span { min-width: 0; }
+/* The wall behind the card: four columns of mixed shots (browser-framed screens, app screens
+   in pairs, photographs, brand covers). Each track repeats its column three times; GSAP loops
+   it over one copy, odd columns upward and even ones downward. */
+[data-hero-mosaic] {
+  --hero-mosaic-gap: clamp(1rem, 1.4vw, calc(1.75 * var(--mono-rem)));
+  position: absolute;
+  inset: 0;
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hero-mosaic-gap);
+  padding-inline: var(--hero-mosaic-gap);
+  overflow: hidden;
+}
 
-.maker-hero-project strong {
+/* Only the desktop choreography shows the mosaic; elsewhere its lazy images never load. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  html[data-motion="ready"] [data-hero-mosaic] {
+    display: grid;
+  }
+}
+
+[data-hero-column] {
+  min-width: 0;
+}
+
+/* The trailing padding makes the three copies equal, so one copy is exactly a third. */
+[data-hero-track] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hero-mosaic-gap);
+  padding-bottom: var(--hero-mosaic-gap);
+  will-change: transform;
+}
+
+[data-hero-tile] {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--radius-mono);
+  background: hsl(258 32% 13%);
+  outline: 1px solid hsl(0 0% 100% / 0.07);
+  outline-offset: -1px;
+}
+
+[data-hero-tile] img {
   display: block;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-shot="cover"] {
+  aspect-ratio: 16 / 9;
+}
+
+[data-shot="photo"] {
+  aspect-ratio: var(--shot-ratio, 3 / 2);
+}
+
+/* A quiet browser chrome: three dots and an empty address pill, no text. */
+[data-shot="browser"] img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-position: top center;
+}
+
+[data-hero-shot-bar] {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.5rem;
+  padding-inline: 0.625rem;
+  background: hsl(258 28% 18%);
+}
+
+[data-hero-shot-bar] > span {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: hsl(0 0% 100% / 0.24);
+}
+
+[data-hero-shot-bar]::after {
+  width: 36%;
+  height: 0.5rem;
+  margin-inline: auto;
+  translate: -0.75rem 0;
+  border-radius: 999px;
+  background: hsl(0 0% 100% / 0.09);
+  content: "";
+}
+
+/* Two app screens rise from a violet glow and run off the bottom edge. */
+[data-shot="phones"] {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 7%;
+  aspect-ratio: 1;
+  padding: 11% 10% 0;
+  background: radial-gradient(90% 65% at 50% 105%, hsl(262 72% 50% / 0.5), transparent 70%), hsl(258 34% 12%);
+}
+
+[data-shot="phones"] img {
+  width: 38%;
+  height: auto;
+  border: 0.1875rem solid hsl(258 30% 5%);
+  border-radius: 1rem;
+  box-shadow: 0 1.5rem 3rem -1rem hsl(258 60% 3% / 0.7);
+}
+
+[data-shot="phones"] img:nth-child(2) {
+  margin-top: 13%;
+}
+
+[data-mono-hero] {
+  --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: max(40rem, 100svh);
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  padding: calc(var(--hero-header) + clamp(1.5rem, 5vh, 3.5rem)) 0 calc(var(--mono-arc-max) + 1.5rem);
+  background: hsl(var(--surface));
+  container: home-hero / inline-size;
+}
+
+/* The stage is sized in --mono-rem (mono.css): identical to rem up to 1920px, then scaled
+   with the viewport, so on wide and ultrawide screens the grid, type, and name grow together. */
+[data-mono-hero-grid] {
+  --u: var(--mono-rem);
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: var(--mono-gutter);
+  width: 100%;
+  max-width: var(--mono-measure);
+  margin-inline: auto;
+  padding-inline: var(--mono-gutter);
+}
+
+[data-mono-hero-disciplines] {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-mono-hero-disciplines] li {
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
   line-height: 1.5;
+  letter-spacing: -0.01em;
 }
 
-.maker-hero-project strong + span {
-  display: block;
-  margin-top: 0.25rem;
+[data-mono-hero-intro] {
+  grid-column: 3 / 5;
+  grid-row: 1;
+  max-width: calc(36 * var(--u));
+}
+
+[data-mono-hero-statement] {
+  color: hsl(var(--ink));
+  font-size: clamp(1.375rem, 2.1vw, calc(2 * var(--u)));
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+[data-mono-hero-description] {
+  max-width: calc(30 * var(--u));
+  margin-top: var(--u);
   color: hsl(var(--ink-soft));
-  font-size: 0.75rem;
-  line-height: 1.7;
-  letter-spacing: -0.015em;
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
 }
 
-.maker-hero-index:hover { color: hsl(var(--brand)); }
-
-@container home-hero (width < 60rem) {
-  .maker-hero-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .maker-hero-shelf-label, .maker-hero-index { grid-column: 1 / -1; }
-  .maker-hero-project { padding-left: 0; border-left: 0; }
+[data-mono-hero-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(0.75 * var(--u)) calc(1.5 * var(--u));
+  margin-top: calc(1.75 * var(--u));
 }
 
-@container home-hero (width < 39.5rem) {
-  .maker-hero-shelf { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .maker-hero-shelf-label { padding-bottom: 0.5rem; }
-  .maker-hero-project { padding-block: 1rem; }
-  .maker-hero-project + .maker-hero-project { border-top: 1px solid var(--hero-rule); }
+[data-mono-hero-actions] .mono-pill {
+  min-height: calc(3 * var(--u));
+  padding-inline: min(calc(1.5 * var(--u)), 5vw);
+  font-size: calc(0.875 * var(--u));
 }
 
-@container home-hero (width < 18rem) {
-  .maker-hero-project { grid-template-columns: 2.75rem minmax(0, 1fr); }
-  .maker-hero-project-arrow { display: none; }
+[data-mono-hero-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.5 * var(--u));
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
 }
 
-@container home-hero (width < 14rem) {
-  .maker-hero-project { grid-template-columns: minmax(0, 1fr); }
-  .maker-hero-index { flex-wrap: wrap; }
+[data-mono-hero-link] svg {
+  width: var(--u);
+  height: var(--u);
 }
 
-@media (max-width: 63.999rem) {
-  .maker-hero-stage {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    min-height: 29rem;
-    gap: 2rem;
-    padding-top: 1rem;
-  }
-  [data-home-hero] h1 { font-size: clamp(2.625rem, 5.6vw, 4.5rem); }
+[data-mono-hero-dots] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: subgrid;
+  margin-top: clamp(2.5rem, 7vh, 5rem);
 }
 
-@media (max-width: 47.999rem) {
-  .signature-frame[data-home-hero] { padding-top: 1.75rem; }
-  .maker-hero-stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    min-height: 0;
-    padding-block: 0 1.5rem;
-  }
+/* Column marks: the `_` of the `>_` mark on each column, typed in from the left. The last
+   one is the brand caret; the opening sets `data-caret-blink` on it once the marks land. */
+[data-mono-hero-dots] span {
+  width: var(--u);
+  height: calc(0.1875 * var(--u));
+  border-radius: 1px;
+  background: hsl(var(--ink));
+  transform-origin: 0 50%;
 }
 
-@container home-hero (width < 41rem) {
-  .maker-hero-stage { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-height: 0; padding-block: 0 1.5rem; }
-  [data-home-hero] .maker-hero-actions { gap: 0.75rem 0.5rem; }
+[data-mono-hero-dots] span:last-child {
+  background: hsl(var(--brand));
 }
 
-@media (max-width: 47.999rem) {
-  .signature-frame[data-home-hero] { padding-top: 1.5rem; }
-  [data-home-hero] .maker-hero-eyebrow { display: none; }
-  [data-home-hero] h1 { font-size: clamp(2rem, 9.6vw, 4.5rem); line-height: 1.08; letter-spacing: -0.06em; }
-  [data-home-hero]:lang(es) h1 { font-size: clamp(1.75rem, 7.45vw, 3.5rem); }
-  [data-home-hero] .maker-hero-description { margin-top: 1.25rem; line-height: 1.65; }
-  [data-home-hero] .maker-hero-actions { margin-top: 1.25rem; }
-
-  @container home-hero (width >= 15rem) {
-    .maker-hero-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0.75rem; }
-    .maker-hero-shelf-label { padding-bottom: 0; }
-    .maker-hero-project { grid-template-columns: 1.75rem minmax(0, 1fr); align-content: start; gap: 0.75rem 0.5rem; padding-block: 0.75rem; }
-    .maker-hero-project + .maker-hero-project { padding-left: 0.75rem; border-top: 0; border-left: 1px solid var(--hero-rule); }
-    .maker-hero-project-logo { width: 1.75rem; height: 1.75rem; border-radius: 0.375rem; }
-    .maker-hero-project > [data-home-product-copy] { display: contents; }
-    .maker-hero-project strong { align-self: center; font-size: 0.875rem; white-space: nowrap; }
-    .maker-hero-project strong + span { grid-column: 1 / -1; margin-top: 0; line-height: 1.6; }
-    .maker-hero-project-arrow { display: none; }
-  }
-
-  @container home-hero (width < 18rem) {
-    [data-home-hero] .maker-hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-    [data-home-hero] .maker-hero-primary { justify-content: space-between; }
-    [data-home-hero] .maker-hero-secondary { justify-self: start; min-height: 2.75rem; }
-  }
+[data-mono-hero-meta] {
+  display: flex;
+  grid-column: 3 / 5;
+  grid-row: 3;
+  align-items: center;
+  align-self: end;
+  gap: calc(0.875 * var(--u));
+  padding-block: calc(2 * var(--u)) calc(1.25 * var(--u));
 }
 
-@container home-hero (width < 18rem) {
-  [data-home-hero] h1 { font-size: min(2rem, 22cqi); line-height: 1.12; hyphens: manual; }
-  [data-home-hero]:lang(es) h1 { font-size: min(1.75rem, 16cqi); }
+/* At avatar size the crop zooms in just enough to fill the circle with both faces whole and
+   centred (Santiago's head and his son's face, chin included): the frame clips, and the
+   photo scales from a point left of and below centre. */
+[data-mono-hero-avatar] {
+  display: block;
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  flex-shrink: 0;
+  overflow: clip;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px hsl(var(--ink) / 0.1);
 }
 
-[data-home-hero] .maker-hero-primary > [data-home-action-label] { min-width: 0; overflow-wrap: anywhere; }
-
-/* Home's opening connects the headline with the two real interface previews.
-   Every resting state is visible; only the brief entrance is enhanced. */
-[data-home-hero] .maker-hero-emphasis { position: relative; display: inline-block; }
-
-[data-home-hero] .maker-hero-emphasis::after { content: ''; position: absolute; inset-inline: 0; bottom: -0.035em; height: 0.045em; background: currentColor; transform-origin: left; }
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-home-hero] h1 > span { animation: home-headline-rise 560ms var(--ui-ease-emphasized) backwards; }
-  [data-home-hero] h1 > span:nth-child(2) { animation-delay: 100ms; }
-  [data-home-hero] h1 > span:nth-child(3) { animation-delay: 200ms; }
-  [data-home-hero] [data-hero-plate='lumen-ui'] { animation: home-plate-settle 620ms var(--ui-ease-emphasized) 80ms backwards; }
-  [data-home-hero] [data-hero-plate='postlens'] { animation: home-phone-rise 540ms var(--ui-ease-emphasized) 190ms backwards; }
-  [data-home-hero] .maker-hero-emphasis::after { animation: home-tool-mark 480ms cubic-bezier(0.2, 0.85, 0.2, 1) 300ms backwards; }
-  [data-home-hero] [data-hero-plate='lumen-ui']::before { animation: home-sheet-settle 360ms var(--ui-ease-emphasized) 380ms backwards; transition: transform 200ms var(--ui-ease-emphasized); }
-  [data-home-hero] [data-hero-workspace-crop] { transition: border-color 200ms ease; }
-  [data-home-hero] [data-hero-plate='postlens'] { transition: translate 200ms var(--ui-ease-emphasized); }
+[data-mono-hero-portrait] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 11% 56%;
+  scale: 1.18;
 }
 
-@keyframes home-headline-rise {
-  from { transform: translateY(0.18em); }
-  to { transform: none; }
+[data-mono-hero-meta] p {
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: nowrap;
 }
 
-[data-home-hero]:has([data-hero-link='lumen-ui']:focus-visible) [data-hero-plate='lumen-ui']::before { transform: translate(0.625rem, -0.625rem); }
-
-[data-home-hero]:has([data-hero-link='lumen-ui']:focus-visible) [data-hero-workspace-crop] { border-color: hsl(var(--brand)); }
-
-[data-home-hero]:has([data-hero-link='postlens']:focus-visible) [data-hero-plate='postlens'] { outline: 2px solid hsl(var(--brand)); outline-offset: 4px; }
-
-@media (hover: hover) and (pointer: fine) {
-  [data-home-hero]:has([data-hero-link='lumen-ui']:hover) [data-hero-plate='lumen-ui']::before { transform: translate(0.625rem, -0.625rem); }
-  [data-home-hero]:has([data-hero-link='lumen-ui']:hover) [data-hero-workspace-crop] { border-color: hsl(var(--brand)); }
-  [data-home-hero]:has([data-hero-link='postlens']:hover) [data-hero-plate='postlens'] { outline: 2px solid hsl(var(--brand)); outline-offset: 4px; }
+[data-mono-hero-meta] div p + p {
+  color: hsl(var(--ink-muted));
+  font-weight: 400;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-home-hero] [data-hero-plate],
-  [data-home-hero] [data-hero-plate]::before,
-  [data-home-hero] [data-hero-workspace-crop] { transition: none; }
+/* Mirrors the greeting: when Santiago started writing code, and when it became his job. */
+[data-mono-hero-since] {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
-@media (forced-colors: active) {
-  [data-home-hero] .maker-hero-emphasis::after { display: none; }
-}
-
-@container home-hero (width < 14rem) {
-  .maker-hero-actions .maker-hero-arrow { display: none; }
-}
-
-@media (max-width: 47.999rem) {
-  .maker-hero-visual { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 1rem; width: 100%; margin: 0; }
-  .maker-hero-portrait-frame { border-radius: 0.75rem; }
-  .maker-hero-caption { margin: 0; }
-}
-
-/* Viewport breakpoints ignore root text scaling. When enlarged text leaves the
-   Home frame too narrow to share a row with the portrait, adopt the phone
-   composition's layout while keeping the viewport's type scale. The frame's own
-   padding still follows the viewport because a container cannot query itself. */
-@container home-hero (width < 41rem) {
-  .maker-hero h1 { max-width: 100%; }
-  .maker-hero-visual { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 1rem; width: 100%; margin: 0; }
-  .maker-hero-portrait-frame { border-radius: 0.75rem; }
-  .maker-hero-caption { margin: 0; }
-}
-
-@container home-hero (width < 18rem) {
-  .maker-hero-visual { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-  .maker-hero-portrait-frame { width: 4.5rem; max-width: 100%; }
-}
-
-/* Phones lead with the maker's identity, then the work and its destinations. */
-@media (max-width: 47.999rem) {
-  .maker-hero-visual { order: -1; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0.875rem; }
-  .maker-hero-portrait-frame { width: 3.5rem; }
-  .maker-hero-caption [data-home-portrait-name] { font-size: 0.875rem; font-weight: 600; }
-
-  @container home-hero (width < 14rem) {
-    .maker-hero-visual { grid-template-columns: minmax(0, 1fr); }
-  }
-}
-
-@keyframes home-plate-settle {
-  from { transform: translateY(1.25rem) scale(0.985); }
-  to { transform: none; }
-}
-@keyframes home-phone-rise {
-  from { transform: translateY(2rem); }
-  to { transform: none; }
-}
-@keyframes home-tool-mark {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@keyframes home-sheet-settle {
-  from { transform: translate(0, 0); }
-  to { transform: translate(0.4375rem, -0.4375rem); }
-}
-
-[data-client-navigation] [data-home-hero] h1 > span,
-[data-client-navigation] [data-home-hero] [data-hero-plate],
-[data-client-navigation] [data-home-hero] [data-hero-plate]::before,
-[data-client-navigation] [data-home-hero] .maker-hero-emphasis::after { animation: none; }
-
-/* ─── Moved from partials/home-content.css ─── */
-/* The homepage follows the sculpted header and hero; other routes keep their own layout. */
-
-/* Home owns the final section gap instead of adding the layout and footer gaps. */
-#main.home-page { padding-bottom: 0; }
-
-.home-page + .maker-footer[data-variant="default"] { margin-top: 0; }
-
-:root[data-theme="santi020k-dark"] .studio-home {
-  --studio-emphasis: hsl(var(--accent));
-}
-
-.studio-stat[data-slot="stat"] {
-  padding: 1.5rem 0 0;
-  border: 0;
-  border-top: 1px solid var(--studio-rule);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.studio-stat [data-slot="stat-label"] {
+/* The name: two lines on the four-column grid, each rising letter by letter. */
+[data-mono-hero-name] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  grid-template-columns: subgrid;
+  align-items: end;
   margin: 0;
   color: hsl(var(--ink));
-  font-size: 0.8125rem;
+  /* "Santiago" sets about 3.55em wide and each line owns half the grid (about 45u at the
+     full measure), so the cap keeps it inside with room for the last glyph. The cap follows
+     the measure, so the name keeps its share of the grid on ultrawide screens; container
+     units keep each line inside its half on narrower ones and at any text size. */
+  font-size: min(calc(12.25 * var(--u)), 11.5cqi);
   font-weight: 600;
-  line-height: 1.65;
-  letter-spacing: -0.02em;
-  text-transform: none;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-wrap: nowrap;
 }
 
-.studio-stat p {
-  margin: 0.5rem 0 0;
+[data-mono-hero-line] {
+  display: block;
+  overflow: clip;
+  margin-block: -0.06em -0.16em;
+  padding-block: 0.06em 0.16em;
+}
+
+[data-mono-hero-line][data-line="Santiago"] {
+  grid-column: 1 / 3;
+}
+
+[data-mono-hero-line][data-line="Molina"] {
+  grid-column: 3 / 5;
+}
+
+[data-mono-hero-line] > span {
+  display: inline-block;
+}
+
+/* The purple period ties the name to the santi020k. wordmark. */
+[data-mono-hero-period] {
+  color: hsl(var(--brand-solid));
+}
+
+[data-mono-hero-scroll] {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--mono-arc-max) * 0.45 + 1rem);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.375 * var(--mono-rem));
+  min-height: max(2.75rem, calc(2.75 * var(--mono-rem)));
+  padding: 0 var(--mono-rem);
+  border-radius: 999px;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+  font-size: calc(0.75 * var(--mono-rem));
+  font-weight: 500;
+  translate: -50% 0;
+}
+
+[data-mono-hero-scroll] svg {
+  width: calc(0.875 * var(--mono-rem));
+  height: calc(0.875 * var(--mono-rem));
+}
+
+[data-mono-hero-scroll]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+@container home-hero (width < 56rem) {
+  [data-mono-hero-grid] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-mono-hero-intro] {
+    grid-column: 2;
+  }
+  [data-mono-hero-meta] {
+    grid-column: 1 / -1;
+  }
+  [data-mono-hero-name] {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: min(9rem, 19cqi);
+  }
+  [data-mono-hero-line][data-line] {
+    grid-column: 1;
+  }
+  [data-mono-hero-dots] span:is(:nth-child(2), :nth-child(3)) {
+    display: none;
+  }
+}
+
+@container home-hero (width < 36rem) {
+  [data-mono-hero-grid] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+  [data-mono-hero-disciplines] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+  }
+  [data-mono-hero-disciplines] li:not(:last-child)::after {
+    margin-left: 0.75rem;
+    color: hsl(var(--ink-muted));
+    content: "/";
+  }
+  [data-mono-hero-intro] {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 2.5rem;
+  }
+  [data-mono-hero-dots] {
+    grid-row: 3;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  [data-mono-hero-dots] span:is(:nth-child(2), :nth-child(3)) {
+    display: block;
+  }
+  [data-mono-hero-meta] {
+    grid-row: 4;
+  }
+  [data-mono-hero-name] {
+    grid-row: 5;
+    font-size: min(7rem, 21cqi);
+  }
+  [data-mono-hero-scroll] {
+    display: none;
+  }
+}
+
+/* Where one row would wrap (phones, and the half-width column below about 1216px), the years
+   move under the greeting, so the four lines sit beside the avatar. */
+@container home-hero (width < 40rem) or (56rem <= width < 76rem) {
+  [data-mono-hero-meta] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    row-gap: calc(0.375 * var(--u));
+  }
+  [data-mono-hero-meta] p {
+    text-wrap: wrap;
+  }
+  [data-mono-hero-avatar] {
+    grid-row: span 2;
+  }
+  [data-mono-hero-since] {
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+/* ─── The white sheet ──────────────────────────────────────────────────────── */
+/* Both edges are half ellipses (mono.css, [data-mono-sheet-end]): the top rises over the
+   stage and the bottom hangs into the contact panel. */
+[data-mono-home] {
+  margin-top: calc(-1 * var(--mono-arc-max));
+  padding-block: calc(var(--mono-arc-max) * 0.85) var(--mono-arc-max);
+}
+
+[data-mono-home] > * + * {
+  margin-top: clamp(6rem, 12vw, 11rem);
+}
+
+/* v5's floating bubbles, kept to the sheet: the layer sits under every section (the sheet is a
+   stacking context) and inherits both arcs, so no bubble crosses into the stage or the contact
+   panel. Lumen's Particles adds the bubbles and skips them under reduced motion. */
+[data-mono-home] > [data-mono-bubbles] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  min-height: 0;
+  margin: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@media print, (forced-colors: active) {
+  [data-mono-home] > [data-mono-bubbles] {
+    display: none;
+  }
+}
+
+/* Section headings: label, display title, and an aside that holds the description and action. */
+[data-mono-section-heading] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+  align-items: end;
+  gap: 1.25rem var(--mono-gutter);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+[data-mono-section-heading] > .mono-kicker {
+  grid-column: 1 / -1;
+}
+
+[data-mono-section-heading] > .mono-title {
+  grid-column: 1;
+}
+
+[data-mono-section-aside] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 1.25rem;
+  padding-bottom: 0.5rem;
+}
+
+/* A long action label wraps inside the column instead of widening it (narrow, enlarged text). */
+[data-mono-section-aside] > .mono-text-link {
+  max-width: 100%;
+}
+
+[data-mono-section-aside] p {
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@container home-content (width < 52rem) {
+  [data-mono-section-heading] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+[data-mono-home] {
+  container: home-content / inline-size;
+}
+
+/* ─── Partners ─────────────────────────────────────────────────────────────── */
+[data-mono-partners] {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 1.5rem var(--mono-gutter);
+}
+
+[data-mono-partners-heading] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+[data-mono-partners-heading] h2 {
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+[data-mono-partners-heading] p {
+  color: hsl(var(--ink-muted));
+}
+
+[data-mono-partners] ul {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-mono-partners] li {
+  min-width: 0;
+}
+
+/* At rest the row is quiet: no tiles, every mark in one soft ink straight on the sheet. On hover
+   or focus a mark lifts onto its own brand surface in full color. */
+[data-mono-partners] [data-logo-tile] {
+  --logo-tile-surface: hsl(var(--project-surface));
+  display: grid;
+  height: 4.5rem;
+  place-items: center;
+  padding: 0.5rem;
+  border-radius: var(--radius-mono);
+  background: transparent;
   color: hsl(var(--ink-soft));
   font-size: 0.75rem;
-  line-height: 1.8;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    background-color 360ms ease,
+    transform 360ms var(--ease-mono);
 }
 
-@container home-content (width < 53.125rem) {
-  .studio-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* MonoPartners sets each mark's share of the tile so the logos carry equal visual weight. The
+   mark is drawn from its alpha alone (brightness 0), so light, dark, and colored logos all land
+   on the same ink; dark mode inverts that ink to paper. */
+[data-mono-partners] [data-logo-tile] img {
+  width: min(var(--logo-width, 78%), var(--logo-max-width, 100%));
+  max-width: none;
+  height: auto;
+  translate: var(--logo-shift, 0 0);
+  object-fit: contain;
+  filter: brightness(0);
+  opacity: 0.64;
+  transition:
+    filter 360ms ease,
+    opacity 360ms ease;
 }
 
-@container home-content (width < 33.75rem) {
-  .studio-stats { gap: 2rem 1.25rem; }
-  .studio-stat-value { font-size: 2.5rem; }
-  .studio-stat-icon { display: none; }
+:root[data-theme="santi020k-dark"] [data-mono-partners] [data-logo-tile] img {
+  filter: brightness(0) invert(1);
+  opacity: 0.7;
 }
 
-@container home-content (width < 18rem) {
-  .studio-stats { grid-template-columns: minmax(0, 1fr); }
-  .studio-stat-metric { margin-bottom: 1rem; }
+[data-mono-partners] [data-logo-tile]:is(:hover, :focus-visible) {
+  background: var(--logo-tile-surface);
+  color: var(--color-portrait-ink);
+  transform: translateY(-2px);
 }
 
-.studio-eyebrow > span:first-child {
-  color: var(--studio-emphasis, currentColor);
-  font-variant-numeric: tabular-nums;
+:root [data-mono-partners] [data-logo-tile]:is(:hover, :focus-visible) img {
+  filter: none;
+  opacity: 1;
 }
 
-.studio-text-link svg {
-  width: 1.125rem;
-  height: 1.125rem;
-  flex-shrink: 0;
+/* Marks authored for a light surface reveal on their own paper surface. */
+[data-mono-partners] :is([data-logo-surface="light"], [data-logo-surface="neutral"]):is(:hover, :focus-visible) {
+  --logo-tile-surface: var(--color-logo-paper);
+  color: var(--color-portrait-scrim);
 }
 
-.studio-home a {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
-}
-
-.studio-home a:focus-visible {
-  outline: 2px solid hsl(var(--accent));
-  outline-offset: 5px;
-}
-
-.studio-text-link:hover {
-  color: var(--studio-emphasis);
-}
-
-.studio-project:has(> .studio-project-link:focus-visible) {
-  outline: 2px solid hsl(var(--accent));
-  outline-offset: 5px;
-}
-
-@supports selector(:has(*)) {
-  .studio-home .studio-project-link:focus-visible { outline: none; }
+[data-mono-partners] [data-logo-tile]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
 }
 
 @container home-content (width < 64rem) {
-  .studio-section-heading { gap: 2.5rem; }
+  [data-mono-partners] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-partners-heading] {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@container home-content (width < 40rem) {
+  [data-mono-partners] ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  [data-mono-partners] [data-logo-tile] {
+    padding: 0.5rem;
+  }
+}
+
+/* ─── Client work: a sticky index beside large frames ─────────────────────── */
+[data-mono-work] {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.6fr);
+  gap: 2rem var(--mono-gutter);
+}
+
+[data-mono-work-aside] {
+  min-width: 0;
+}
+
+[data-mono-work-sticky] {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+[data-mono-work-sticky] .mono-title {
+  font-size: clamp(3.5rem, 7vw, 7.5rem);
+}
+
+[data-mono-work-description] {
+  max-width: 22rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+[data-mono-work-list] {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-mono-work-card] {
+  display: grid;
+  gap: 0.75rem;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-mono-work-frame] {
+  aspect-ratio: 16 / 10;
+}
+
+[data-mono-work-meta] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: hsl(var(--ink-muted));
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+[data-mono-work-arrow] {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: hsl(var(--surface));
+  color: hsl(var(--ink));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    transform 420ms var(--ease-mono);
+}
+
+[data-mono-work-arrow] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-mono-work-card]:is(:hover, :focus-visible) [data-mono-work-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+/* One complete keyboard ring around the whole card; pointer focus shows none. */
+:is([data-mono-work-card], [data-mono-grid-card]):focus-visible {
+  border-radius: var(--radius-mono);
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 6px;
+}
+
+@container home-content (width < 52rem) {
+  [data-mono-work] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-work-sticky] {
+    position: static;
+  }
+}
+
+/* ─── About: statement and counters ────────────────────────────────────────── */
+[data-mono-about-intro] {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  max-width: 68rem;
+}
+
+[data-mono-about-intro] h2 {
+  margin: 0;
+}
+
+[data-mono-stats] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--mono-gutter);
+  margin: clamp(3rem, 6vw, 5.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-mono-stat] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 17rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-mono);
+  background: hsl(var(--surface));
+}
+
+/* Clear of the index in the corner: a long label ("People learning together", or its Spanish)
+   wraps before it instead of running under it on four narrow columns (1024px). */
+[data-mono-stat-label] {
+  padding-inline-end: 3rem;
+  color: hsl(var(--ink-soft));
+}
+
+/* A fixed distance from the label, not pushed down by the description: a one-line caption
+   must not drop its number below the others in the row. */
+[data-mono-stat-value] {
+  margin-top: clamp(3rem, 5.5vw, 5rem);
+  color: hsl(var(--ink));
+  font-size: clamp(3rem, 5vw, 4.75rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+[data-mono-stat-description] {
+  max-width: 16rem;
+  margin-top: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+[data-mono-stat-index] {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: hsl(var(--brand));
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@container home-content (width < 64rem) {
+  [data-mono-stats] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container home-content (width < 30rem) {
+  [data-mono-stats] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-stat] {
+    min-height: 13rem;
+  }
+}
+
+/* ─── Independent builds: the two-column work grid and the showreel ───────── */
+[data-mono-grid] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-mono-grid-card] {
+  display: grid;
+  gap: 0.875rem;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-mono-grid-frame] {
+  aspect-ratio: 4 / 3;
+}
+
+[data-mono-grid-caption] {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+[data-mono-grid-caption] h3 {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+[data-mono-grid-caption] > span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The showreel (MonoReel): a label row, then the film itself as one wide frame. The film is
+   always night, in both themes, so its frame keeps the film's own ground while it loads. */
+[data-mono-reel] {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+[data-mono-reel-head] {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: 0.5rem var(--mono-gutter);
+}
+
+[data-mono-reel-caption] {
+  max-width: 36rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+[data-mono-reel-frame] {
+  aspect-ratio: 16 / 9;
+  background: hsl(250 38% 6%);
+}
+
+[data-mono-reel-frame] :is(img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-mono-reel-frame] video {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+[data-mono-reel-frame] video[data-playing] {
+  opacity: 1;
 }
 
 @container home-content (width < 48rem) {
-  .studio-stats { padding-top: max(0px, calc(4.5rem - var(--page-flow-gap))); }
-  .studio-section { padding-top: 4.5rem; }
-  .studio-section-heading { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .studio-section-intro { max-width: 30rem; justify-self: start; }
-  .studio-title { margin-top: 0.75rem; max-width: 11em; }
+  [data-mono-grid] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-reel-head] {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-@container home-content (width < 20rem) {
-  .studio-title { font-size: 2rem; }
+/* ─── Services: numbered rows ──────────────────────────────────────────────── */
+[data-mono-services-list] {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--line));
+  list-style: none;
 }
 
-@container home-content (width < 16rem) {
-  .studio-title { font-size: 1.625rem; }
+[data-mono-service] {
+  display: grid;
+  grid-template-columns: minmax(4rem, 1fr) minmax(0, 3fr) minmax(0, 3fr) auto;
+  align-items: center;
+  gap: 1rem var(--mono-gutter);
+  min-height: 7.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
 }
 
-@container home-content (width < 12rem) {
-  .studio-title { font-size: 1.375rem; }
-  .studio-eyebrow { flex-wrap: wrap; gap: 0.375rem 0.75rem; }
+[data-mono-service-index] {
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 767px) {
-  .studio-feature-grid-pair,
-  .studio-project-list-pair { grid-template-columns: minmax(0, 1fr); }
+[data-mono-service-title] {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  transition: translate 480ms var(--ease-mono);
 }
 
-@container home-content (width < 44rem) {
-  .studio-feature-grid-pair,
-  .studio-project-list-pair { grid-template-columns: minmax(0, 1fr); }
+[data-mono-service-description] {
+  max-width: 30rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+[data-mono-service-arrow] {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    transform 420ms var(--ease-mono);
+}
+
+[data-mono-service-arrow] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-mono-service]:is(:hover, :focus-visible) [data-mono-service-title] {
+  color: hsl(var(--brand));
+  translate: 0.5rem 0;
+}
+
+[data-mono-service]:is(:hover, :focus-visible) [data-mono-service-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+[data-mono-service]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+@container home-content (width < 56rem) {
+  [data-mono-service] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-mono-service-index] {
+    grid-column: 1 / -1;
+  }
+  [data-mono-service-description] {
+    grid-column: 1;
+  }
+  [data-mono-service-arrow] {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+}
+
+/* ─── Writing: an index of dated rows ──────────────────────────────────────── */
+[data-mono-writing-list] {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-mono-writing-row] {
+  display: grid;
+  grid-template-columns: minmax(4rem, 1fr) minmax(0, 2fr) minmax(0, 6fr) auto;
+  align-items: center;
+  gap: 0.5rem var(--mono-gutter);
+  padding-block: 1.75rem;
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-mono-writing-index] {
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-mono-writing-meta] {
+  display: grid;
+  gap: 0.125rem;
+  color: hsl(var(--ink-muted));
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+[data-mono-writing-meta] time {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-mono-writing-title] {
+  margin: 0;
+  color: inherit;
+  /* Titles wrap between words; automatic hyphenation split "authentication" at 150% text. */
+  hyphens: manual;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+[data-mono-writing-arrow] {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    transform 420ms var(--ease-mono);
+}
+
+[data-mono-writing-arrow] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-mono-writing-row]:is(:hover, :focus-visible) [data-mono-writing-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+[data-mono-writing-row]:hover [data-mono-writing-title] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+[data-mono-writing-row]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+@container home-content (width < 56rem) {
+  [data-mono-writing-row] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-mono-writing-index] {
+    display: none;
+  }
+  [data-mono-writing-meta] {
+    grid-column: 1;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 0 0.75rem;
+  }
+  /* Container-sized, so long words such as "authentication" stay whole at enlarged text. */
+  [data-mono-writing-title] {
+    grid-column: 1;
+    /* The title column is about half the sheet beside the arrow, so 6.5cqi keeps a 14-letter word
+       such as "authentication" on one line even at 200% text. */
+    font-size: min(clamp(1.25rem, 2vw, 1.75rem), 6.5cqi);
+  }
+  [data-mono-writing-arrow] {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+/* ─── Voices and questions ─────────────────────────────────────────────────── */
+[data-mono-faq] {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 2.5rem var(--mono-gutter);
+}
+
+[data-mono-faq-heading] {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+[data-mono-faq-heading] .mono-title {
+  font-size: clamp(2.75rem, 5vw, 5rem);
+}
+
+[data-mono-faq-heading] > p:not(.mono-kicker) {
+  max-width: 24rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@container home-content (width < 52rem) {
+  [data-mono-faq] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-faq-heading] {
+    position: static;
+  }
+}
+
+/* Dark theme: the stage becomes the night surface; the sheet stays one step lighter. */
+:root[data-theme="santi020k-dark"] [data-mono-hero] {
+  background: hsl(var(--canvas));
+}
+
+/* A night card over the mosaic: the wall steps back so light screens do not glare, and the
+   card keeps a hairline edge. */
+:root[data-theme="santi020k-dark"] [data-hero-mosaic]::after {
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--canvas) / 0.3);
+  content: "";
+  pointer-events: none;
+}
+
+:root[data-theme="santi020k-dark"] [data-hero-pin] [data-mono-hero] {
+  outline: 1px solid hsl(0 0% 100% / 0.08);
+  outline-offset: -1px;
+}
+
+:root[data-theme="santi020k-dark"] [data-mono-home] {
+  background: hsl(var(--surface));
+}
+
+:root[data-theme="santi020k-dark"] :is([data-mono-stat], [data-mono-work-arrow]) {
+  background: hsl(var(--surface-strong));
+}
+
+@media (forced-colors: active) {
+  [data-mono-home] {
+    border-top: 1px solid CanvasText;
+  }
+  /* Forced colors drop the brand surfaces, so the marks stay single-ink and follow the scheme. */
+  :root:root [data-mono-partners] [data-logo-tile] img {
+    filter: brightness(0);
+    opacity: 1;
+  }
+  [data-mono-hero-dots] span,
+  [data-mono-hero-dots] span:last-child {
+    background: CanvasText;
+  }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  :root:root [data-mono-partners] [data-logo-tile] img {
+    filter: brightness(0) invert(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .studio-home a,
-  .studio-home img {
+  [data-mono-partners] [data-logo-tile],
+  [data-mono-partners] [data-logo-tile] img,
+  [data-mono-work-arrow],
+  [data-mono-service-title],
+  [data-mono-service-arrow],
+  [data-mono-writing-arrow] {
     transition: none;
   }
+}
 
-  .studio-project-link:hover .studio-project-media img {
-    transform: none;
+/* ─── Motion states (see src/components/motion/mono-motion.ts) ─────────────── */
+/* Before the engine sets its own starting values, keep the opening out of sight. The boot
+   script in Base removes these states after 2.5 seconds if the engine has not arrived. */
+/* Opacity only: GSAP folds a CSS `translate` into its own offsets. */
+html[data-motion="pending"]
+  :is(
+    [data-mono-hero-line] > span,
+    [data-mono-hero-disciplines] li,
+    [data-mono-hero-actions] > *,
+    [data-mono-hero-meta] > *,
+    [data-mono-hero-scroll],
+    [data-mono-hero-dots] span
+  ) {
+  opacity: 0;
+}
+
+@media (min-width: 64rem) {
+  html[data-motion="pending"] :is([data-mono-hero-statement], [data-mono-hero-description]) {
+    opacity: 0;
+  }
+}
+
+/* On phones and tablets the statement and description open here rather than line by line in
+   the engine (openingLines in mono-motion.ts). They are the largest text on the screen, so
+   they paint with the first frame instead of waiting for the engine to load, split, and play.
+   They keep the opening's rhythm (in at 0.1s and 0.16s, 0.9s long), wait while the greeting
+   covers the page, and stay at rest after client navigation, like the rest of the opening
+   (the keyframes live in animations.css). */
+@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
+  body:not([data-client-navigation]) :is([data-mono-hero-statement], [data-mono-hero-description]) {
+    animation: mono-copy-rise 900ms var(--ease-mono) 100ms both;
+  }
+
+  body:not([data-client-navigation]) [data-mono-hero-description] {
+    animation-delay: 160ms;
+  }
+
+  html[data-intro=""] :is([data-mono-hero-statement], [data-mono-hero-description]) {
+    animation-play-state: paused;
+  }
+}
+
+/* ─── Marquee ─────────────────────────────────────────────────────────────── */
+[data-mono-marquee] {
+  overflow: hidden;
+  padding-block: clamp(1rem, 3vw, 2.5rem);
+  border-block: 1px solid hsl(var(--line));
+}
+
+[data-marquee-track] {
+  display: flex;
+  width: max-content;
+}
+
+[data-marquee-set] {
+  display: flex;
+  flex-shrink: 0;
+}
+
+[data-marquee-word] {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-right: clamp(1.5rem, 3vw, 3rem);
+  color: hsl(var(--ink));
+  font-size: clamp(3.5rem, 9vw, 9rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+[data-marquee-word][data-outline] {
+  color: transparent;
+  -webkit-text-stroke: 1.5px hsl(var(--brand));
+}
+
+[data-marquee-star] {
+  color: hsl(var(--brand));
+  font-size: 0.4em;
+  -webkit-text-stroke: 0;
+}
+
+@media (forced-colors: active) {
+  [data-marquee-word][data-outline] {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
   }
 }

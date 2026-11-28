@@ -20,7 +20,7 @@
 @layer utilities.prose {
   .prose-santi {
     @apply prose prose-invert max-w-none break-words;
-    @apply prose-headings:font-display prose-headings:tracking-tight prose-headings:text-ink;
+    @apply prose-headings:font-display prose-headings:tracking-[-0.035em] prose-headings:text-ink;
     @apply prose-h1:text-4xl prose-h1:md:text-5xl prose-h1:mb-8;
     @apply prose-h2:text-2xl prose-h2:sm:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h2:border-l-4 prose-h2:border-brand prose-h2:pl-4;
     @apply prose-h3:text-xl prose-h3:sm:text-2xl prose-h3:mt-8 prose-h3:mb-4;
@@ -31,40 +31,62 @@
     @apply prose-code:before:content-none prose-code:after:content-none;
 
     /* Section cadence preserves native headings, fragments, and inline formatting. */
-    &[data-article-prose] { container: article-prose / inline-size; }
+    &[data-article-prose] {
+      container: article-prose / inline-size;
+    }
     /* Reading measure keeps prose compact while editorial and technical blocks stay wide. */
-    &[data-article-prose] > :is(p, ul, ol, dl) { max-inline-size: 40rem; }
+    &[data-article-prose] > :is(p, ul, ol, dl) {
+      max-inline-size: 40rem;
+    }
     & h2[data-article-section-heading] {
       display: flex;
       align-items: center;
       gap: 1.5rem;
-      margin-block: 2.5rem 1.5rem;
+      margin-block: 3.25rem 1.25rem;
       border: 0;
       padding: 0;
-      font-size: 1.6875rem;
-      font-weight: 500;
-      line-height: 1.4;
-      letter-spacing: -.035em;
+      font-size: clamp(1.625rem, 2.3vw, 2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
       hyphens: manual;
     }
     & h2[data-article-section-heading]::after {
-      content: '';
+      content: "";
       flex: 1 0 2.5rem;
       height: 1px;
       background: hsl(var(--line));
     }
-    & [data-article-heading-text] { min-width: 0; overflow-wrap: anywhere; }
+    & [data-article-heading-text] {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
     &[data-article-prose] > h3 {
-      margin-block: 2.25rem .75rem;
-      font-size: 1.3125rem;
-      font-weight: 500;
-      line-height: 1.4;
-      letter-spacing: -.025em;
+      margin-block: 2.5rem 0.75rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+    /* Short labeled sections, as in the reference studio's articles. */
+    &[data-article-prose] > h4 {
+      margin-block: 2rem 0.5rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
     }
     @container article-prose (width < 32rem) {
-      & h2[data-article-section-heading] { gap: 1rem; font-size: 1.5rem; }
-      & h2[data-article-section-heading]::after { display: none; }
-      &[data-article-prose] > h3 { font-size: 1.1875rem; }
+      & h2[data-article-section-heading] {
+        gap: 1rem;
+        font-size: 1.5rem;
+      }
+      &[data-article-prose] > h3 {
+        font-size: 1.25rem;
+      }
+      & h2[data-article-section-heading]::after {
+        display: none;
+      }
     }
 
     /* Margin lead uses the original paragraph and its inline markup at build time. */
@@ -81,38 +103,50 @@
     & [data-article-format] {
       min-width: 0;
       margin: 0;
-      padding-top: .375rem;
-      color: hsl(var(--brand));
-      font-size: .8125rem;
+      padding-top: 0.375rem;
+      color: hsl(var(--ink));
+      font-size: 0.8125rem;
       font-weight: 500;
       line-height: 1.7;
       overflow-wrap: anywhere;
     }
+    /* v6: the format reads as a parenthetical label beside an ink statement. */
+    & [data-article-format]::before {
+      color: hsl(var(--brand));
+      content: "(" / "";
+    }
+    & [data-article-format]::after {
+      color: hsl(var(--brand));
+      content: ")" / "";
+    }
     & [data-article-lead] {
       min-width: 0;
       margin: 0;
-      border-inline-start: 2px solid hsl(var(--brand));
-      padding-inline-start: 1.5rem;
       color: hsl(var(--ink));
-      font-size: 1.25rem;
-      font-weight: 400;
-      line-height: 1.85;
-      letter-spacing: -.018em;
-    }
-    @variant dark {
-      & [data-article-format] { color: hsl(var(--accent)); }
-      & [data-article-lead] { border-inline-start-color: hsl(var(--accent)); }
+      font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: -0.025em;
+      text-wrap: pretty;
     }
     @container article-lead (width < 32rem) {
-      & [data-article-lead-layout] { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
-      & [data-article-format] { padding-top: 0; }
-      & [data-article-lead] { padding-inline-start: 1.125rem; }
+      & [data-article-lead-layout] {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.875rem;
+      }
+      & [data-article-format] {
+        padding-top: 0;
+      }
     }
     @container article-lead (width < 20rem) {
-      & [data-article-lead] { padding-inline-start: .75rem; font-size: 1.125rem; }
+      & [data-article-lead] {
+        font-size: 1.125rem;
+      }
     }
     @container article-lead (width < 14rem) {
-      & [data-article-lead] { font-size: 1rem; }
+      & [data-article-lead] {
+        font-size: 1rem;
+      }
     }
 
     /* Margin quotation keeps the native quote and its authored paragraphs intact. */
@@ -138,7 +172,7 @@
     & [data-quote-mark] {
       width: 1.5rem;
       height: 1.5rem;
-      margin-top: .3125rem;
+      margin-top: 0.3125rem;
       color: hsl(var(--brand));
     }
     & [data-quote-body] {
@@ -147,7 +181,7 @@
       border-inline-start: 2px solid hsl(var(--brand));
       font-size: 1.1875rem;
       line-height: 1.8;
-      letter-spacing: -.015em;
+      letter-spacing: -0.009em;
       overflow-wrap: anywhere;
     }
     & [data-quote-body] p {
@@ -155,27 +189,50 @@
       font-size: inherit;
       line-height: inherit;
     }
-    & [data-quote-body] > :first-child { margin-block-start: 0; }
-    & [data-quote-body] > :last-child { margin-block-end: 0; }
+    & [data-quote-body] > :first-child {
+      margin-block-start: 0;
+    }
+    & [data-quote-body] > :last-child {
+      margin-block-end: 0;
+    }
     & [data-quote-body] p::before,
-    & [data-quote-body] p::after { content: none; }
+    & [data-quote-body] p::after {
+      content: none;
+    }
     @variant dark {
-      & [data-quote-mark] { color: hsl(var(--accent)); }
-      & [data-quote-body] { border-inline-start-color: hsl(var(--accent)); }
+      & [data-quote-mark] {
+        color: hsl(var(--accent));
+      }
+      & [data-quote-body] {
+        border-inline-start-color: hsl(var(--accent));
+      }
     }
     @container article-quote (width < 29rem) {
-      & [data-quote-layout] { grid-template-columns: minmax(0, 1fr); gap: .875rem; padding-block: 1.25rem; }
-      & [data-quote-mark] { margin-top: 0; }
-      & [data-quote-body] { padding-inline-start: 1.125rem; font-size: 1rem; }
+      & [data-quote-layout] {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.875rem;
+        padding-block: 1.25rem;
+      }
+      & [data-quote-mark] {
+        margin-top: 0;
+      }
+      & [data-quote-body] {
+        padding-inline-start: 1.125rem;
+        font-size: 1rem;
+      }
     }
     @container article-quote (width < 18rem) {
-      & [data-quote-body] { padding-inline-start: .75rem; }
+      & [data-quote-body] {
+        padding-inline-start: 0.75rem;
+      }
     }
 
     & :not(pre) > code {
       @apply text-brand bg-brand/10 px-1.5 py-0.5 rounded-md font-medium;
     }
-    &[data-article-prose] :not(pre) > code { font-family: var(--font-code); }
+    &[data-article-prose] :not(pre) > code {
+      font-family: var(--font-code);
+    }
     /* ─── Lumen Code / Shiki ─────────────────────────────────────────────────── */
 
     & > [data-ui-code],
@@ -208,7 +265,10 @@
       align-items: center;
     }
 
-    & [data-ui-code]:not([data-article-code-folio], [data-package-manager-code-tabs] *) > figcaption > span:not([aria-hidden]) {
+    &
+      [data-ui-code]:not([data-article-code-folio], [data-package-manager-code-tabs] *)
+      > figcaption
+      > span:not([aria-hidden]) {
       flex: 1 1 auto;
       justify-content: center;
     }
@@ -267,11 +327,17 @@
     }
 
     /* Pair Shiki's syntax colors with their intended surface in both themes. */
-    & [data-article-code-folio] pre { --ui-code-bg: var(--shiki-light-bg, hsl(var(--surface))); }
+    & [data-article-code-folio] pre {
+      --ui-code-bg: var(--shiki-light-bg, hsl(var(--surface)));
+    }
 
     @variant dark {
-      & [data-article-code-folio] { --folio-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink))); }
-      & [data-article-code-folio] pre { --ui-code-bg: var(--shiki-dark-bg, hsl(var(--surface))); }
+      & [data-article-code-folio] {
+        --folio-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
+      }
+      & [data-article-code-folio] pre {
+        --ui-code-bg: var(--shiki-dark-bg, hsl(var(--surface)));
+      }
     }
 
     & [data-article-code-folio] > figcaption {
@@ -296,7 +362,7 @@
       justify-content: start;
       gap: 0.25rem 0.75rem;
       color: hsl(var(--ink-soft));
-      font: 500 0.75rem/1.6 var(--font-sans);
+      font: 500 0.75rem / 1.6 var(--font-sans);
     }
 
     & [data-article-code-folio] [data-prose-code-language] {
@@ -325,7 +391,7 @@
       background: transparent;
       padding-inline: 0.375rem;
       color: hsl(var(--ink-soft));
-      font: 500 0.75rem/1.6 var(--font-sans);
+      font: 500 0.75rem / 1.6 var(--font-sans);
     }
 
     & [data-article-code-folio] [data-ui-code-copy]:hover,
@@ -363,14 +429,14 @@
       border-top: 1px solid hsl(var(--line));
       color: var(--folio-accent);
       cursor: pointer;
-      font: 400 0.875rem/1.6 var(--font-sans);
+      font: 400 0.875rem / 1.6 var(--font-sans);
     }
 
     & [data-fold-count] {
       display: block;
       margin-inline-start: 1.125rem;
       color: hsl(var(--ink-soft));
-      font: 400 0.75rem/1.6 var(--font-sans);
+      font: 400 0.75rem / 1.6 var(--font-sans);
     }
 
     & [data-example-fold]:not([open]) [data-fold-collapse],
@@ -385,9 +451,15 @@
 
     @media print {
       & [data-example-fold] > summary,
-      & [data-code-preview] { display: none; }
-      & [data-example-fold]::details-content { content-visibility: visible; }
-      & [data-example-fold] > [data-code-fold-region] { display: block; }
+      & [data-code-preview] {
+        display: none;
+      }
+      & [data-example-fold]::details-content {
+        content-visibility: visible;
+      }
+      & [data-example-fold] > [data-code-fold-region] {
+        display: block;
+      }
     }
 
     & :is([data-article-code-folio], [data-package-manager-code-tabs]) [data-scroll-cue-message]:not([hidden]) {
@@ -397,7 +469,7 @@
       padding: 0.8125rem 1.5rem;
       border-top: 1px solid hsl(var(--line));
       color: hsl(var(--ink-soft));
-      font: 400 0.75rem/1.6 var(--font-sans);
+      font: 400 0.75rem / 1.6 var(--font-sans);
     }
 
     & [data-article-code-folio] [data-line] {
@@ -413,7 +485,7 @@
       padding-inline-end: 0.875rem;
       border-inline-end: 1px solid hsl(var(--line));
       color: hsl(var(--ink-soft));
-      font: 400 0.75rem/1.85 var(--font-code);
+      font: 400 0.75rem / 1.85 var(--font-code);
       line-height: inherit;
     }
 
@@ -423,19 +495,39 @@
     }
 
     @container code-folio (width < 27rem) {
-      & [data-example-fold] > summary { padding-inline: 1.375rem; }
-      & [data-article-code-folio] > figcaption { padding-inline: 1.375rem; }
-      & [data-article-code-folio] pre { padding: 1.375rem; }
-      & [data-article-code-folio] [data-scroll-cue-message]:not([hidden]) { padding-inline: 1.375rem; }
-      & [data-article-code-folio] [data-line-numbers] > [data-line]::before { margin-inline-end: 0.75rem; }
+      & [data-example-fold] > summary {
+        padding-inline: 1.375rem;
+      }
+      & [data-article-code-folio] > figcaption {
+        padding-inline: 1.375rem;
+      }
+      & [data-article-code-folio] pre {
+        padding: 1.375rem;
+      }
+      & [data-article-code-folio] [data-scroll-cue-message]:not([hidden]) {
+        padding-inline: 1.375rem;
+      }
+      & [data-article-code-folio] [data-line-numbers] > [data-line]::before {
+        margin-inline-end: 0.75rem;
+      }
     }
 
     @container code-folio (width < 18rem) {
-      & [data-example-fold] > summary { padding-inline: 0.75rem; }
-      & [data-article-code-folio] > figcaption { padding: 0.625rem 0.75rem; }
-      & [data-article-code-folio] pre { padding: 1rem 0.75rem; }
-      & [data-article-code-folio] [data-scroll-cue-message]:not([hidden]) { padding-inline: 0.75rem; }
-      & [data-article-code-folio] [data-line-numbers] > [data-line]::before { padding-inline-end: 0.5rem; }
+      & [data-example-fold] > summary {
+        padding-inline: 0.75rem;
+      }
+      & [data-article-code-folio] > figcaption {
+        padding: 0.625rem 0.75rem;
+      }
+      & [data-article-code-folio] pre {
+        padding: 1rem 0.75rem;
+      }
+      & [data-article-code-folio] [data-scroll-cue-message]:not([hidden]) {
+        padding-inline: 0.75rem;
+      }
+      & [data-article-code-folio] [data-line-numbers] > [data-line]::before {
+        padding-inline-end: 0.5rem;
+      }
     }
 
     /* ─── Typography Modifiers ───────────────────────────────────────────────── */
@@ -444,7 +536,6 @@
     /* Caption spread keeps the complete image above a transparent caption cutout. */
     & [data-article-figure] {
       --figure-accent: hsl(var(--brand));
-      --figure-mount: hsl(var(--brand) / 0.08);
       container: article-figure / inline-size;
       margin-block: 3rem;
     }
@@ -452,10 +543,11 @@
     @variant dark {
       & [data-article-figure] {
         --figure-accent: hsl(var(--accent));
-        --figure-mount: hsl(var(--accent) / 0.12);
       }
     }
 
+    /* v6 frame: the complete image with the studio radius, then a caption row with the figure
+       label and its number in parentheses. */
     & [data-article-figure] > img {
       display: block;
       width: 100%;
@@ -463,94 +555,68 @@
       max-width: 100%;
       margin: 0;
       border: 0;
-      border-radius: 1.875rem 0.3125rem 0 0;
+      border-radius: calc(1.5 * var(--radius-mono));
       box-shadow: none;
     }
 
     & [data-article-figure] > figcaption {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 6.5rem;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 1.25rem;
       margin: 0;
+      padding-top: 1.125rem;
       color: hsl(var(--ink));
     }
 
     & [data-figure-copy] {
       min-width: 0;
-      min-height: 6.875rem;
-      padding: 1.5625rem 1.875rem 0 0;
     }
 
     & [data-figure-label] {
       display: block;
-      margin-bottom: 0.5rem;
-      color: var(--figure-accent);
-      font-size: 0.6875rem;
+      margin-bottom: 0.375rem;
+      color: hsl(var(--ink-soft));
+      font-size: 0.8125rem;
       font-weight: 500;
-      line-height: 1.6;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
+      line-height: 1.5;
     }
 
     & [data-figure-caption] {
       margin: 0;
       color: hsl(var(--ink));
-      font-size: clamp(1.25rem, 4cqi, 1.75rem);
-      font-weight: 500;
-      line-height: 1.3;
-      letter-spacing: -0.045em;
+      font-size: clamp(1.125rem, 3.4cqi, 1.375rem);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
       text-wrap: balance;
       hyphens: manual;
     }
 
     & [data-figure-number] {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-block: 1.125rem;
-      border-end-end-radius: 2.125rem;
-      background: var(--figure-mount);
-      color: var(--figure-accent);
-      font-size: 2.875rem;
+      color: hsl(var(--ink));
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
       font-weight: 500;
-      line-height: 1.1;
-      letter-spacing: -0.055em;
+      line-height: 1.5;
     }
 
     & [data-figure-number]::before {
-      position: absolute;
-      top: 0;
-      right: 100%;
-      width: 1.875rem;
-      height: 1.875rem;
-      background: radial-gradient(circle at bottom left, transparent calc(1.875rem - 0.5px), var(--figure-mount) 1.875rem);
-      content: '';
+      color: var(--figure-accent);
+      content: "(" / "";
     }
-
-    @container article-figure (width < 25rem) {
-      & [data-article-figure] > figcaption { grid-template-columns: minmax(0, 1fr) 4.125rem; }
-      & [data-figure-copy] { min-height: 6.375rem; padding: 1.1875rem 1.125rem 0 0; }
-      & [data-figure-number] { font-size: 2rem; }
-      & [data-figure-number]::before {
-        width: 1.375rem;
-        height: 1.375rem;
-        background: radial-gradient(circle at bottom left, transparent calc(1.375rem - 0.5px), var(--figure-mount) 1.375rem);
-      }
-    }
-
-    @container article-figure (width < 18rem) {
-      & [data-article-figure] > figcaption { grid-template-columns: minmax(0, 1fr) 3rem; }
-      & [data-figure-copy] { padding-right: 0.75rem; }
-      & [data-figure-caption] { font-size: 1.125rem; }
-      & [data-figure-number] { font-size: 1.5rem; }
+    & [data-figure-number]::after {
+      color: var(--figure-accent);
+      content: ")" / "";
     }
 
     @container article-figure (width < 12rem) {
-      & [data-article-figure] > figcaption { grid-template-columns: minmax(0, 1fr); }
-      & [data-figure-copy] { min-height: 0; padding: 1rem 0; }
-      & [data-figure-number] { justify-self: end; width: 3rem; padding-block: 0.5rem; border-radius: 0.25rem 0 1.25rem 0; }
-      & [data-figure-number]::before { display: none; }
+      & [data-article-figure] > figcaption {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      & [data-figure-number] {
+        justify-self: end;
+      }
     }
 
     @apply prose-ul:list-disc prose-ol:list-decimal prose-li:marker:text-brand prose-li:my-2;
@@ -558,13 +624,19 @@
       @apply text-base leading-relaxed sm:text-lg;
     }
     @apply prose-th:whitespace-nowrap prose-th:text-ink prose-td:text-ink-soft;
+    /* v6: tables are ruled like the studio's index rows: an ink rule above the column
+       labels, hairlines between rows, and no folio, fill, or sculpted corner. Sticky row
+       labels take the sheet's colour so values scroll beneath them. */
     & :is([data-article-table-folio], [data-prose-table]) {
       --table-folio-accent: hsl(var(--brand));
+      --table-sheet: hsl(var(--canvas));
       container: table-folio / inline-size;
       margin-block: 2em;
-      border: 1px solid hsl(var(--line));
-      border-radius: 0.375rem 1.75rem 0.375rem 1.75rem;
-      background: hsl(var(--surface));
+      border: 0;
+      border-top: 1px solid hsl(var(--ink));
+      border-bottom: 1px solid hsl(var(--line));
+      border-radius: 0;
+      background: transparent;
       box-shadow: none;
       overscroll-behavior-inline: contain;
     }
@@ -583,11 +655,14 @@
     & [data-article-table-folio] > [data-scroll-cue-message]:not([hidden]) {
       gap: 0.5625rem;
       padding: 0.8125rem 1.25rem;
-      font: 400 0.75rem/1.6 var(--font-sans);
+      font: 400 0.75rem / 1.6 var(--font-sans);
     }
 
     @variant dark {
-      & [data-prose-table] { --table-folio-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink))); }
+      & :is([data-article-table-folio], [data-prose-table]) {
+        --table-folio-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
+        --table-sheet: hsl(var(--surface));
+      }
     }
 
     & [data-prose-table] table {
@@ -600,12 +675,13 @@
 
     & [data-prose-table] thead {
       border-bottom: 0;
-      background: hsl(var(--brand-soft));
+      background: transparent;
     }
 
     & [data-prose-table] thead th {
-      padding: 1.0625rem 1.25rem;
-      color: var(--table-folio-accent);
+      padding: 0.875rem 1.25rem;
+      color: hsl(var(--ink-soft));
+      font-size: 0.8125rem;
       font-weight: 500;
       vertical-align: top;
     }
@@ -619,16 +695,25 @@
       vertical-align: top;
     }
 
-    & [data-prose-table] tbody tr { border-color: hsl(var(--line)); }
+    & [data-prose-table] tbody tr {
+      border-color: hsl(var(--line));
+    }
 
     & [data-prose-table] tbody :is(td, th):first-child {
-      background: color-mix(in srgb, hsl(var(--brand-soft)) 28%, hsl(var(--surface)));
+      background: var(--table-sheet);
       color: hsl(var(--ink));
       font-weight: 500;
     }
 
+    & [data-prose-table] :is(thead, tbody, tfoot) :is(td, th):first-child {
+      padding-inline-start: 0;
+    }
+
     /* Anchored comparison keeps row labels beside the values during native scrolling. */
-    & [data-article-table-folio] table { border-collapse: separate; border-spacing: 0; }
+    & [data-article-table-folio] table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
     & [data-article-table-folio] thead th,
     & [data-article-table-folio] tbody tr:not(:last-child) > :is(td, th) {
       border-block-end: 1px solid hsl(var(--line));
@@ -639,15 +724,23 @@
       z-index: 1;
       border-inline-end: 1px solid hsl(var(--line));
     }
-    & [data-article-table-folio] thead th:first-child { background: hsl(var(--brand-soft)); }
-    & [data-article-table-folio] tfoot :is(td, th):first-child { background: hsl(var(--surface)); }
+    & [data-article-table-folio] thead th:first-child {
+      background: var(--table-sheet);
+    }
+    & [data-article-table-folio] tfoot :is(td, th):first-child {
+      background: var(--table-sheet);
+    }
 
     /* At enlarged text sizes, leave the full viewport available to each column. */
     @container table-folio (width < 12rem) {
-      & [data-article-table-folio] tr > :is(td, th):first-child { position: static; }
+      & [data-article-table-folio] tr > :is(td, th):first-child {
+        position: static;
+      }
     }
 
-    & [data-prose-table] :is(a, code) { color: var(--table-folio-accent); }
+    & [data-prose-table] :is(a, code) {
+      color: var(--table-folio-accent);
+    }
 
     & [data-prose-table] caption {
       padding: 1.25rem;
@@ -656,16 +749,22 @@
     }
 
     @container table-folio (width < 24rem) {
-      & [data-prose-table] :is(thead, tbody, tfoot) :is(th, td) { padding-inline: 0.75rem; }
+      & [data-prose-table] :is(thead, tbody, tfoot) :is(th, td) {
+        padding-inline: 0.75rem;
+      }
     }
 
     @container table-folio (width < 18rem) {
-      & [data-prose-table] :is(thead, tbody, tfoot) :is(th, td) { padding-inline: 0.375rem; }
-      & [data-prose-table] thead th { white-space: normal; }
+      & [data-prose-table] :is(thead, tbody, tfoot) :is(th, td) {
+        padding-inline: 0.375rem;
+      }
+      & [data-prose-table] thead th {
+        white-space: normal;
+      }
     }
 
     & [data-prose-table]:focus-visible {
-      outline: 2px solid hsl(var(--accent));
+      outline: 2px solid hsl(var(--ink));
       outline-offset: 4px;
     }
     & :is([data-project-ledger], [data-checklist-ledger]) {
@@ -674,12 +773,29 @@
       padding: 0;
       border-block: 1px solid hsl(var(--line));
     }
-    & ul:is([data-project-ledger], [data-checklist-ledger]) { list-style: none; }
-    & ol:is([data-project-ledger], [data-checklist-ledger]) { padding-inline-start: 1.5rem; list-style: decimal; }
-    & :is([data-project-ledger], [data-checklist-ledger]) > li { margin: 0; padding: 1.625rem 0; }
-    & :is([data-project-ledger], [data-checklist-ledger]) > li + li { border-top: 1px solid hsl(var(--line)); }
-    & :is([data-project-ledger-row], [data-checklist-ledger-row]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
-    & :is([data-project-ledger-split], [data-checklist-ledger-split]) { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem; }
+    & ul:is([data-project-ledger], [data-checklist-ledger]) {
+      list-style: none;
+    }
+    & ol:is([data-project-ledger], [data-checklist-ledger]) {
+      padding-inline-start: 1.5rem;
+      list-style: decimal;
+    }
+    & :is([data-project-ledger], [data-checklist-ledger]) > li {
+      margin: 0;
+      padding: 1.625rem 0;
+    }
+    & :is([data-project-ledger], [data-checklist-ledger]) > li + li {
+      border-top: 1px solid hsl(var(--line));
+    }
+    & :is([data-project-ledger-row], [data-checklist-ledger-row]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.125rem;
+    }
+    & :is([data-project-ledger-split], [data-checklist-ledger-split]) {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 2rem;
+    }
     & :is([data-project-ledger-lead], [data-checklist-ledger-lead]) {
       min-width: 0;
       border-inline-start: 3px solid hsl(var(--brand));
@@ -688,39 +804,98 @@
       font-size: 1.125rem;
       line-height: 1.5;
       font-weight: 500;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.012em;
     }
-    & :is([data-project-ledger-lead], [data-checklist-ledger-lead]) > strong { color: inherit; font-weight: inherit; }
-    & :is([data-project-ledger], [data-checklist-ledger]) :is(a, code) { @apply dark:text-accent; }
+    & :is([data-project-ledger-lead], [data-checklist-ledger-lead]) > strong {
+      color: inherit;
+      font-weight: inherit;
+    }
+    & :is([data-project-ledger], [data-checklist-ledger]) :is(a, code) {
+      @apply dark:text-accent;
+    }
     @variant dark {
-      & :is([data-project-ledger-lead], [data-checklist-ledger-lead]) { border-inline-start-color: hsl(var(--accent)); }
-      & [data-checklist-ledger] > li::marker { color: hsl(var(--accent)); }
+      & :is([data-project-ledger-lead], [data-checklist-ledger-lead]) {
+        border-inline-start-color: hsl(var(--accent));
+      }
+      & [data-checklist-ledger] > li::marker {
+        color: hsl(var(--accent));
+      }
     }
-    & :is([data-project-ledger-detail], [data-checklist-ledger-detail]) { min-width: 0; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.733; }
-    & :is([data-project-ledger], [data-checklist-ledger]) :is([data-project-ledger-detail], [data-checklist-ledger-detail]) > p { margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
-    & :is([data-project-ledger-detail], [data-checklist-ledger-detail]) > p + p { margin-top: 1rem; }
+    & :is([data-project-ledger-detail], [data-checklist-ledger-detail]) {
+      min-width: 0;
+      color: hsl(var(--ink-soft));
+      font-size: 0.9375rem;
+      line-height: 1.733;
+    }
+    &
+      :is([data-project-ledger], [data-checklist-ledger])
+      :is([data-project-ledger-detail], [data-checklist-ledger-detail])
+      > p {
+      margin: 0;
+      color: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+    & :is([data-project-ledger-detail], [data-checklist-ledger-detail]) > p + p {
+      margin-top: 1rem;
+    }
     @container prose-ledger (width < 32.5rem) {
-      & :is([data-project-ledger-split], [data-checklist-ledger-split]) { grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
-      & :is([data-project-ledger-split], [data-checklist-ledger-split]) > :is([data-project-ledger-detail], [data-checklist-ledger-detail]) { padding-inline-start: calc(1.125rem + 3px); }
+      & :is([data-project-ledger-split], [data-checklist-ledger-split]) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.125rem;
+      }
+      &
+        :is([data-project-ledger-split], [data-checklist-ledger-split])
+        > :is([data-project-ledger-detail], [data-checklist-ledger-detail]) {
+        padding-inline-start: calc(1.125rem + 3px);
+      }
     }
     @container prose-ledger (width < 18rem) {
-      & :is([data-project-ledger-lead], [data-checklist-ledger-lead]) { padding-inline-start: 0.375rem; }
-      & :is([data-project-ledger-split], [data-checklist-ledger-split]) > :is([data-project-ledger-detail], [data-checklist-ledger-detail]) { padding-inline-start: calc(0.375rem + 3px); }
+      & :is([data-project-ledger-lead], [data-checklist-ledger-lead]) {
+        padding-inline-start: 0.375rem;
+      }
+      &
+        :is([data-project-ledger-split], [data-checklist-ledger-split])
+        > :is([data-project-ledger-detail], [data-checklist-ledger-detail]) {
+        padding-inline-start: calc(0.375rem + 3px);
+      }
     }
 
     /* Checklist ledger keeps the shared composition with a smaller article label column. */
-    & [data-checklist-ledger] > li { padding: 1.4375rem 0 1.4375rem 0.5rem; }
-    & [data-checklist-ledger-split] { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.7fr); gap: 1.75rem; }
-    & [data-checklist-ledger-lead] { align-self: start; padding-inline-start: 1rem; }
-    & [data-checklist-ledger-detail] { font-size: 1rem; line-height: 1.7; }
+    & [data-checklist-ledger] > li {
+      padding: 1.4375rem 0 1.4375rem 0.5rem;
+    }
+    & [data-checklist-ledger-split] {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.7fr);
+      gap: 1.75rem;
+    }
+    & [data-checklist-ledger-lead] {
+      align-self: start;
+      padding-inline-start: 1rem;
+    }
+    & [data-checklist-ledger-detail] {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
     @container prose-ledger (width < 32.5rem) {
-      & [data-checklist-ledger] > li { padding-block: 1.25rem; }
-      & [data-checklist-ledger-split] { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-      & [data-checklist-ledger-split] > [data-checklist-ledger-detail] { padding-inline-start: calc(1rem + 3px); }
+      & [data-checklist-ledger] > li {
+        padding-block: 1.25rem;
+      }
+      & [data-checklist-ledger-split] {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+      & [data-checklist-ledger-split] > [data-checklist-ledger-detail] {
+        padding-inline-start: calc(1rem + 3px);
+      }
     }
     @container prose-ledger (width < 18rem) {
-      & [data-checklist-ledger-lead] { padding-inline-start: 0.375rem; }
-      & [data-checklist-ledger-split] > [data-checklist-ledger-detail] { padding-inline-start: calc(0.375rem + 3px); }
+      & [data-checklist-ledger-lead] {
+        padding-inline-start: 0.375rem;
+      }
+      & [data-checklist-ledger-split] > [data-checklist-ledger-detail] {
+        padding-inline-start: calc(0.375rem + 3px);
+      }
     }
 
     @apply prose-hr:border-line prose-hr:my-16;
@@ -739,11 +914,7 @@
       width: 5rem;
       height: 1px;
       margin-top: 1rem;
-      background: linear-gradient(
-        90deg,
-        hsl(var(--brand)),
-        hsl(var(--brand) / 0.16)
-      );
+      background: linear-gradient(90deg, hsl(var(--brand)), hsl(var(--brand) / 0.16));
     }
 
     & h3 {

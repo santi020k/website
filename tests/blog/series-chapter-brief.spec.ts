@@ -17,41 +17,56 @@ for (const locale of ['en', 'es'] as const) {
         await page.goto(`${prefix}/blog/series/${slug}/`)
         const chapters = page.locator('[data-post-gallery-card]')
         const firstChapter = chapters.first()
-        const chapterHeading = firstChapter.getByRole('heading')
+        const chapterLink = firstChapter.getByRole('link')
         const first = page.locator('[data-series-entry-first]')
-        const href = await firstChapter.getByRole('link').getAttribute('href')
-        const title = await chapterHeading.innerText()
-        const language = await chapterHeading.getAttribute('lang')
-        const minutes = await firstChapter.locator('[data-post-gallery-footer] > span:last-child').innerText()
+        const href = await chapterLink.getAttribute('href')
+        const title = await chapterLink.innerText()
+        const language = await firstChapter.getByRole('heading').getAttribute('lang')
+        const minutes = await chapters.locator('[data-series-chapter-time]').allTextContents()
+        const totalMinutes = minutes.reduce((total, label) => total + Number.parseInt(label, 10), 0)
         const count = await chapters.count()
-        const destinations = await chapters.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))
+        const destinations = await chapters
+          .getByRole('link')
+          .evaluateAll(links => links.map(link => link.getAttribute('href')))
 
         await expect(first).toHaveAttribute('href', href ?? '')
-        await expect(first.getByRole('heading')).toHaveText(title)
-        await expect(first.getByRole('heading')).toHaveAttribute('lang', language ?? '')
-        await expect(first.locator('[data-series-entry-meta]')).toContainText(minutes)
-        await expect(page.locator('[data-series-entry-count]')).toHaveText(locale === 'es' ? `${count} artículos conectados` : `${count} connected articles`)
-        await expect(first.locator('[data-series-entry-label]')).toHaveText(locale === 'es' ? 'Empieza por el artículo 1' : 'Begin with article 1')
+        await expect(chapterLink).toHaveAccessibleName(title)
+        await expect(firstChapter.locator('[data-series-chapter-summary]')).toHaveAttribute('lang', language ?? '')
+        await expect(page.locator('[data-mono-stage-meta]')).toContainText(`${totalMinutes} min`)
+        await expect(page.locator('[data-series-entry-count]')).toHaveText(
+          locale === 'es' ? `${count} artículos conectados` : `${count} connected articles`
+        )
+        await expect(first).toHaveText(locale === 'es' ? 'Empieza por el artículo 1' : 'Start with article 1')
         await expect(page.locator('[data-series-summary]')).toHaveCount(0)
         await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('lang', 'en')
         await expect(page.locator('[data-series-entry-return]')).toHaveAttribute('href', `${prefix}/blog/series/`)
-        const chapterCaption = page.locator('[data-series-chapter-caption]')
+        const chapterCaption = page.locator('#series-chapters [data-mono-head]')
 
-        await expect(chapterCaption.getByRole('heading', { level: 2 })).toHaveText(locale === 'es' ? 'Artículos en orden de lectura.' : 'Articles in reading order.')
-        await expect(chapterCaption.locator('[data-series-chapter-count]')).toHaveText(locale === 'es' ? `${count} artículos` : `${count} articles`)
+        await expect(chapterCaption.getByRole('heading', { level: 2 })).toHaveAccessibleName(
+          locale === 'es' ? 'Artículos en orden de lectura.' : 'Articles in reading order.'
+        )
+        await expect(chapterCaption.locator('[data-series-chapter-count]')).toHaveText(
+          locale === 'es' ? `${count} artículos` : `${count} articles`
+        )
 
-        for (const [width, fontSize, stacked] of [[1440, '100%', false], [768, '100%', false], [390, '100%', true], [320, '200%', true]] as const) {
+        for (const [width, fontSize, stacked] of [
+          [1440, '100%', false],
+          [1024, '100%', false],
+          [768, '100%', true],
+          [390, '100%', true],
+          [320, '200%', true]
+        ] as const) {
           await page.setViewportSize({ width, height: 1100 })
           await page.evaluate(value => {
             document.documentElement.style.fontSize = value
           }, fontSize)
-          const geometry = await page.locator('[data-series-entry-spread]').evaluate(element => {
-            const copy = element.querySelector('[data-series-entry-copy]')?.getBoundingClientRect()
-            const card = element.querySelector('[data-series-entry-card]')?.getBoundingClientRect()
-            if (!copy || !card) throw new Error('Missing Chapter brief content')
+          const geometry = await page.locator('[data-series-entry]').evaluate(element => {
+            const lead = element.querySelector('[data-mono-stage-lead]')?.getBoundingClientRect()
+            const intro = element.querySelector('[data-mono-stage-intro]')?.getBoundingClientRect()
+            if (!lead || !intro) throw new Error('Missing Chapter brief content')
 
             return {
-              stacked: card.top > copy.bottom,
+              stacked: intro.top > lead.bottom,
               fits: [...element.querySelectorAll('h1,h2,p,a')].every(node => node.scrollWidth <= node.clientWidth + 1)
             }
           })
@@ -74,7 +89,9 @@ for (const locale of ['en', 'es'] as const) {
           expect(caption.distinct).toBe(true)
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
         }
-        expect(await chapters.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(destinations)
+        expect(
+          await chapters.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))
+        ).toEqual(destinations)
         await expectNoUnexpectedAccessibilityViolations(page)
         await page.evaluate(() => {
           document.documentElement.style.fontSize = '100%'
@@ -84,7 +101,7 @@ for (const locale of ['en', 'es'] as const) {
         await expect(allChapters).toHaveCSS('outline-style', 'solid')
         await allChapters.press('Enter')
         await expect(page).toHaveURL(`${prefix}/blog/series/${slug}/#series-chapters`)
-        const arrival = await page.locator('#series-chapters').evaluate(element => ({
+        const arrival = await page.locator('#series-chapters-heading').evaluate(element => ({
           top: element.getBoundingClientRect().top,
           bottom: element.getBoundingClientRect().bottom,
           viewport: innerHeight

@@ -2,38 +2,52 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
+// v6 replaced the v5 card gallery (focused, grid, and chapter layouts) with one dated row index
+// on every archive (`components/pages/blog/BlogPostIndex.astro`): the cover rises beside the
+// hovered row on fine pointers, and the topics sit in the row's aside.
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`${locale} focused topic cover and copy reflow accessibly in ${theme}`, async ({ page }) => {
+    // v6 topics come from a fixed vocabulary and hold at least two posts; gaming is one of the smallest.
+    test(`${locale} small topic row and its cover reflow accessibly in ${theme}`, async ({ page }) => {
       await page.addInitScript(value => {
         localStorage.setItem('theme', value)
       }, theme)
-      await page.goto(`${prefix}/blog/tags/wine/`)
-      const gallery = page.locator('[data-post-gallery-grid]')
-      const card = gallery.locator('[data-post-gallery-card]')
-      const link = card.getByRole('link')
-      await expect(gallery).toHaveAttribute('data-post-gallery-grid', 'focused')
-      await expect(card).toHaveCount(1)
-      await expect(card.locator('[data-post-gallery-topics] li > [lang="en"]')).toHaveText(['macOS', 'Apple silicon'])
-      await expect(card.locator('[data-post-topic-separator]')).toHaveAttribute('aria-hidden', 'true')
+      // Reduced motion keeps the rows' rise still, so the box compares only the hover.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(`${prefix}/blog/tags/gaming/`)
+      const index = page.locator('[data-blog-index]')
+      const link = index.locator(`[data-blog-row][href="${prefix}/blog/run-repo-on-mac-with-silo-dxmt/"]`)
+      await expect(index).toHaveAttribute('aria-labelledby', 'topic-posts-heading')
+      await expect(index.locator('[data-blog-row]')).toHaveCount(2)
+      await expect(link).toHaveCount(1)
+      await expect(link.locator('[data-blog-row-topics]')).toHaveText('macOS · Gaming')
+      await expect(link.locator('[data-blog-row-topics]')).toHaveAttribute('lang', 'en')
 
-      for (const [width, size, spread] of [[1440, '100%', true], [768, '100%', true], [390, '100%', false], [320, '200%', false]] as const) {
+      for (const [width, size, spread] of [
+        [1440, '100%', true],
+        [768, '100%', true],
+        [390, '100%', false],
+        [320, '200%', false]
+      ] as const) {
         await page.setViewportSize({ width, height: 1100 })
         await page.evaluate(value => {
           document.documentElement.style.fontSize = value
         }, size)
-        const geometry = await card.evaluate(element => {
-          const cover = element.querySelector('[data-post-gallery-cover]')?.getBoundingClientRect()
-          const copy = element.querySelector('[data-post-gallery-copy]')?.getBoundingClientRect()
-          if (!cover || !copy) throw new Error('Missing focused cover or copy')
+        const geometry = await link.evaluate(element => {
+          const meta = element.querySelector('[data-blog-row-meta]')?.getBoundingClientRect()
+          const copy = element.querySelector('[data-blog-row-main]')?.getBoundingClientRect()
+          if (!meta || !copy) throw new Error('Missing row meta or copy')
 
           return {
-            spread: copy.left > cover.right,
-            stacked: copy.top > cover.bottom,
-            aspectRatio: cover.width / cover.height,
-            fits: [...element.querySelectorAll('h3,p,ul,a,[data-post-gallery-meta],[data-post-gallery-footer]')].every(child => {
+            spread: copy.left > meta.right,
+            stacked: copy.top > meta.bottom,
+            fits: [
+              ...element.querySelectorAll(
+                'h3,[data-blog-row-meta],[data-blog-row-main],[data-blog-row-excerpt],[data-blog-row-aside]'
+              )
+            ].every(child => {
               const rect = child.getBoundingClientRect()
               return child.scrollWidth <= child.clientWidth + 1 && rect.left >= 0 && rect.right <= innerWidth + 1
             })
@@ -41,7 +55,6 @@ for (const locale of ['en', 'es'] as const) {
         })
         expect(geometry.spread).toBe(spread)
         expect(geometry.stacked).toBe(!spread)
-        expect(geometry.aspectRatio).toBeCloseTo(16 / 9, 2)
         expect(geometry.fits).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }
@@ -51,13 +64,16 @@ for (const locale of ['en', 'es'] as const) {
       })
       await page.setViewportSize({ width: 1440, height: 1100 })
       await link.scrollIntoViewIfNeeded()
-      const coverBounds = await card.locator('[data-post-gallery-cover]').boundingBox()
+      const rowBounds = await link.boundingBox()
+      const thumb = link.locator('[data-blog-row-thumb]')
       await link.hover()
-      expect(await card.locator('[data-post-gallery-cover]').boundingBox()).toEqual(coverBounds)
+      await expect(thumb).toHaveCSS('opacity', '1')
+      const cover = await thumb.boundingBox()
+      expect((cover?.width ?? 0) / (cover?.height ?? 1)).toBeCloseTo(16 / 10, 2)
+      expect(await link.boundingBox()).toEqual(rowBounds)
       await link.focus()
       await expect(link).toHaveCSS('outline-style', 'solid')
-      await page.emulateMedia({ reducedMotion: 'reduce' })
-      await expect(card.locator('h3')).toHaveCSS('transition-duration', '0.001s')
+      await expect(link.locator('[data-blog-row-arrow]')).toHaveCSS('transition-property', 'none')
       await expectNoUnexpectedAccessibilityViolations(page)
       await link.press('Enter')
       await expect(page).toHaveURL(`${prefix}/blog/run-repo-on-mac-with-silo-dxmt/`)
@@ -65,80 +81,95 @@ for (const locale of ['en', 'es'] as const) {
     })
   }
 
-  test(`${locale} two-post topics fill a balanced shelf and stack on phones`, async ({ page }) => {
-    await page.goto(`${prefix}/blog/tags/ios/`)
-    const cards = page.locator('[data-post-gallery-card]')
-    await expect(cards).toHaveCount(2)
+  test(`${locale} two-post topics keep aligned rows on desktop and phones`, async ({ page }) => {
+    await page.goto(`${prefix}/blog/tags/hardware/`)
+    const rows = page.locator('[data-blog-row]')
+    await expect(rows).toHaveCount(2)
     await page.setViewportSize({ width: 1440, height: 1100 })
-    const geometry = await cards.evaluateAll(elements => elements.map(element => {
-      const box = element.getBoundingClientRect()
-      const footer = element.querySelector('[data-post-gallery-footer]')?.getBoundingClientRect()
-      return { x: box.x, top: box.top, width: box.width, right: box.right, footer: footer?.top }
-    }))
-    expect(geometry[0]?.top).toBe(geometry[1]?.top)
-    expect(geometry[0]?.footer).toBe(geometry[1]?.footer)
+    const geometry = await rows.evaluateAll(elements =>
+      elements.map(element => {
+        const box = element.getBoundingClientRect()
+        const arrow = element.querySelector('[data-blog-row-arrow]')?.getBoundingClientRect()
+        return { x: box.x, top: box.top, bottom: box.bottom, width: box.width, arrow: arrow?.right }
+      })
+    )
+    expect(geometry[0]?.x).toBe(geometry[1]?.x)
+    expect(geometry[0]?.arrow).toBe(geometry[1]?.arrow)
     expect(geometry[0]?.width).toBeCloseTo(geometry[1]?.width ?? 0, 1)
     expect(geometry[0]?.width).toBeGreaterThan(500)
+    expect(geometry[1]?.top).toBeGreaterThanOrEqual((geometry[0]?.bottom ?? Number.POSITIVE_INFINITY) - 1)
     await page.setViewportSize({ width: 390, height: 1100 })
-    const positions = await cards.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().x))
+    const positions = await rows.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().x))
     expect(positions[0]).toBe(positions[1])
   })
 
-  test(`${locale} larger archives and other gallery consumers retain their layouts`, async ({ page }) => {
+  test(`${locale} larger archives and other post lists retain their layouts`, async ({ page }) => {
     for (const slug of ['macos/', 'developer-experience/', 'developer-experience/2/', 'typescript/2/']) {
       await page.goto(`${prefix}/blog/tags/${slug}`)
-      await expect(page.locator('[data-post-gallery-grid]')).toHaveAttribute('data-post-gallery-grid', 'grid')
-      await expect(page.locator('[data-post-gallery-grid]')).toHaveClass(/lg:card-grid-3/u)
+      await expect(page.locator('[data-blog-index]')).toHaveCount(1)
+      await expect(page.locator('[data-blog-index]')).toHaveAttribute('aria-labelledby', 'topic-posts-heading')
     }
-    await expect(page.locator('[data-post-gallery-card]')).toHaveCount(1)
+    await expect(page.locator('[data-blog-row]')).toHaveCount(1)
     await page.goto(`${prefix}/blog/`)
-    await expect(page.locator('[data-post-gallery-grid]')).toHaveAttribute('data-post-gallery-grid', 'grid')
+    await expect(page.locator('#posts [data-blog-index]')).toHaveAttribute('aria-labelledby', 'blog-archive-heading')
     await page.goto(`${prefix}/blog/series/eslint-in-practice/`)
-    await expect(page.locator('[data-post-gallery-grid]')).toHaveAttribute('data-post-gallery-grid', 'chapters')
+    await expect(page.locator('[data-series-chapter-list] [data-series-chapter]').first()).toBeVisible()
   })
 
   const captionExamples = [
-    { route: '/blog/', post: 'postlens-2-is-live', labels: ['iOS', 'SwiftUI'] },
-    { route: '/blog/tags/developer-tools/', post: 'building-santi020k-developer-tool-ecosystem', labels: ['Developer experience', 'Developer tools'] },
-    { route: '/blog/series/eslint-in-practice/', labels: ['ESLint', 'TypeScript'] },
-    { route: '/developer-experience/', labels: ['Developer experience', 'Engineering culture'] },
-    { route: '/blog/run-repo-on-mac-with-silo-dxmt/', labels: ['macOS', 'Swift'] }
-  ].map(example => ({
-    ...example,
-    selector: example.post ? `[data-post-gallery-card]:has(a[href="${prefix}/blog/${example.post}/"])` : '[data-post-gallery-card]'
-  }))
+    { route: '/blog/', post: 'postlens-2-is-live', labels: 'Mobile · AI' },
+    {
+      route: '/blog/tags/developer-tools/',
+      post: 'building-santi020k-developer-tool-ecosystem',
+      labels: 'Developer experience · Developer tools'
+    },
+    { route: '/blog/tags/mobile/', post: 'postlens-private-on-device-content-studio', labels: 'Mobile · AI' },
+    { route: '/blog/tags/macos/', post: 'coolstead-safety-first-mac-cooling', labels: 'macOS · Hardware' },
+    { route: '/blog/tags/gaming/', post: 'run-repo-on-mac-with-silo-dxmt', labels: 'macOS · Gaming' }
+  ]
 
-  test(`${locale} shared article cards use named captions without nested links`, async ({ page }) => {
+  test(`${locale} archive rows caption their topics without nested links`, async ({ page }) => {
     for (const example of captionExamples) {
       await page.goto(`${prefix}${example.route}`)
-      const card = page.locator(example.selector).first()
-      const topics = card.getByRole('list', { name: locale === 'es' ? 'Temas' : 'Topics', exact: true })
-      await expect(topics.locator('li > [lang="en"]')).toHaveText(example.labels)
+      const item = page.locator(`[data-blog-index-item]:has(a[href="${prefix}/blog/${example.post}/"])`)
+      const topics = item.locator('[data-blog-row-topics]')
+      await expect(topics).toHaveText(example.labels)
       await expect(topics.getByRole('link')).toHaveCount(0)
-      await expect(card.getByRole('link')).toHaveCount(1)
-      await expect(topics.locator('[data-post-topic-separator]')).toHaveCount(1)
-      await expect(topics).toHaveAccessibleName(locale === 'es' ? 'Temas' : 'Topics')
-      for (const [width, size] of [[390, '100%'], [320, '200%']] as const) {
+      await expect(item.getByRole('link')).toHaveCount(1)
+      await expect(topics).toHaveAttribute('lang', 'en')
+      const title = ((await item.locator('h3').textContent()) ?? '').trim().replaceAll(/[$()*+.?[\\\]^{|}]/gu, '\\$&')
+      await expect(item.getByRole('link')).toHaveAccessibleName(new RegExp(title, 'u'))
+      for (const [width, size] of [
+        [390, '100%'],
+        [320, '200%']
+      ] as const) {
         await page.setViewportSize({ width, height: 1100 })
         await page.evaluate(value => {
           document.documentElement.style.fontSize = value
         }, size)
-        expect(await topics.evaluate(element => [...element.querySelectorAll('li')].every(item => item.scrollWidth <= item.clientWidth + 1))).toBe(true)
+        expect(
+          await topics.evaluate(element => {
+            const aside = element.closest('[data-blog-row-aside]')?.getBoundingClientRect()
+            const box = element.getBoundingClientRect()
+            return element.scrollWidth <= element.clientWidth + 1 && aside !== undefined && box.right <= aside.right + 1
+          })
+        ).toBe(true)
       }
     }
   })
 
-  const nativeReadingTitle = locale === 'es' ?
-    'Cómo logré ejecutar R.E.P.O. en Mac sin Whisky' :
-    'How I Got R.E.P.O. Running on Mac Without Whisky'
+  const nativeReadingTitle =
+    locale === 'es'
+      ? 'Cómo logré ejecutar R.E.P.O. en Mac sin Whisky'
+      : 'How I Got R.E.P.O. Running on Mac Without Whisky'
 
-  test.describe(`${locale} focused gallery without JavaScript`, () => {
+  test.describe(`${locale} small topic without JavaScript`, () => {
     test.use({ javaScriptEnabled: false })
 
-    test('the complete article card remains a native reading destination', async ({ page }) => {
-      await page.goto(`${prefix}/blog/tags/wine/`)
-      const link = page.locator('[data-post-gallery-card] > a')
-      await expect(link.locator('[data-post-gallery-topics] li > [lang="en"]')).toHaveText(['macOS', 'Apple silicon'])
+    test('the complete article row remains a native reading destination', async ({ page }) => {
+      await page.goto(`${prefix}/blog/tags/gaming/`)
+      const link = page.locator(`[data-blog-index-item] > a[href="${prefix}/blog/run-repo-on-mac-with-silo-dxmt/"]`)
+      await expect(link.locator('[data-blog-row-topics]')).toHaveText('macOS · Gaming')
       await expect(link).not.toHaveAttribute('target', '_blank')
       await link.press('Enter')
       await expect(page).toHaveURL(`${prefix}/blog/run-repo-on-mac-with-silo-dxmt/`)

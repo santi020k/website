@@ -1,15 +1,37 @@
 import:
-  - '@cspell/dict-es-es/cspell-ext.json'
+  - "@cspell/dict-es-es/cspell-ext.json"
 
 version: "0.2"
 language: en,es,es_ES
 # The imported dictionary enables strict casing; preserve this mixed-language
 # codebase's existing case-insensitive policy for identifiers and proper names.
 languageSettings:
-  - languageId: '*'
+  - languageId: "*"
     locale: en,es,es_ES
     caseSensitive: false
 words:
+  # Image tooling and design references named in docs.
+  - fontconfig
+  - fontkit
+  - librsvg
+  - midtones
+  - Mōno
+  - rsvg
+  - ultrawide
+  # The tar format the frozen archives use (packages/website-history/frozen-archive.mjs).
+  - ustar
+  # Font tables and axes read by the OG card renderer (scripts/js/render-og-card.mjs).
+  - cmap
+  - hhea
+  - hmtx
+  - opsz
+  - subtables
+  # Monochrome era vocabulary: the v6 home showreel and the whitesmoke stage.
+  - showreel
+  - failsafes
+  - GSAP
+  - Paginación
+  - whitesmoke
   # Now page credit, IndexNow key file, and the testing stack named on the Uses page.
   - Sivers
   - indexnow
@@ -81,6 +103,8 @@ words:
   - multisitio
   - multiusuario
   - notarizadas
+  - notariza
+  - notarización
   - observabilidad
   - previsualizar
   - previsualizan
@@ -518,6 +542,7 @@ words:
   - tlsv
   - Ghostty
   - Powerline
+  - Workscene
   - iterm
   - cloudflareinsights
   - labelledby

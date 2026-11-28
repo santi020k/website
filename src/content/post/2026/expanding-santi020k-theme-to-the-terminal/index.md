@@ -4,9 +4,9 @@ description: "How a VS Code palette became a generated terminal system with six 
 publishDate: "2026-07-15T15:00:00.000Z"
 updatedDate: "2026-07-26T15:00:00.000Z"
 coverImage:
-  alt: "One violet color palette branching into coordinated terminal themes and prompt styles"
+  alt: "A fan of five violet swatch cards linked by a glowing line to six small windows, three dark and three light, all using the same tints"
   src: "./cover.webp"
-tags: ["terminal", "design-systems", "developer-experience", "homebrew", "open-source"]
+tags: ["developer-tools", "design-systems", "developer-experience", "open-source"]
 postType: "Case Study"
 ---
 

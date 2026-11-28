@@ -27,7 +27,7 @@ const cacheCollection = <Entry>(load: () => Promise<Entry[]>) => {
   let pending: Promise<Entry[]> | null = null
 
   return async (): Promise<Entry[]> => {
-    if (!import.meta.env.PROD) return [...await load()]
+    if (!import.meta.env.PROD) return [...(await load())]
 
     pending ??= load().catch((error: unknown) => {
       pending = null
@@ -35,28 +35,32 @@ const cacheCollection = <Entry>(load: () => Promise<Entry[]>) => {
       throw error
     })
 
-    return [...await pending]
+    return [...(await pending)]
   }
 }
 
 /** Returns published posts from newest to oldest, with drafts available during development. */
 export const getCachedPosts = cacheCollection(async (): Promise<CollectionEntry<'post'>[]> => {
   const now = new Date()
-  const all = await getCollection('post', ({ data }) => import.meta.env.PROD ? !data.draft && data.publishDate <= now : true)
+  const all = await getCollection('post', ({ data }) =>
+    import.meta.env.PROD ? !data.draft && data.publishDate <= now : true
+  )
 
   // Every listing, feed, and route reads this load, so they all reject a shared URL.
   assertUniquePostPaths(all, getPostPath)
 
-  return [...all].sort(
-    (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
-  )
+  return [...all].sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
 })
 
 /** Returns published projects, with drafts available during development. */
-export const getCachedProjects = cacheCollection(() => getCollection('project', ({ data }) => import.meta.env.PROD ? !data.draft : true))
+export const getCachedProjects = cacheCollection(() =>
+  getCollection('project', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+)
 
 /** Returns published series, with drafts available during development. */
-export const getCachedSeries = cacheCollection(() => getCollection('series', ({ data }) => import.meta.env.PROD ? !data.draft : true))
+export const getCachedSeries = cacheCollection(() =>
+  getCollection('series', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+)
 
 /** Curated project reading, always excluding drafts and scheduled posts, including in dev. */
 export const getProjectWriting = async (selections: CollectionEntry<'project'>['data']['relatedWriting'] = []) => {
@@ -124,18 +128,21 @@ export const getRelatedPosts = async ({
 
       if (excludeSeriesId && p.data.seriesId === excludeSeriesId) return false
 
-      if ([getPostPath(p.id), ...(p.data.canonicalUrl ? [p.data.canonicalUrl] : [])]
-        .some(href => {
+      if (
+        [getPostPath(p.id), ...(p.data.canonicalUrl ? [p.data.canonicalUrl] : [])].some(href => {
           const destination = readingDestination(href)
 
           return destination !== undefined && excluded.has(destination)
-        })) return false
+        })
+      )
+        return false
 
       return p.data.tags.some(t => tagSet.has(t))
     })
     .map(p => ({ post: p, sharedTags: p.data.tags.filter(t => tagSet.has(t)).length }))
-    .sort((a, b) => b.sharedTags - a.sharedTags ||
-      b.post.data.publishDate.getTime() - a.post.data.publishDate.getTime())
+    .sort(
+      (a, b) => b.sharedTags - a.sharedTags || b.post.data.publishDate.getTime() - a.post.data.publishDate.getTime()
+    )
     .slice(0, limit)
     .map(item => item.post)
 }
@@ -170,12 +177,12 @@ export const getRelatedProjects = async ({
   currentProjectId,
   limit = 3,
   technologies,
-  typesId
+  kind
 }: {
   currentProjectId: string
   limit?: number
   technologies: string[]
-  typesId?: 'community' | 'experimental' | 'personal' | 'professional'
+  kind?: CollectionEntry<'project'>['data']['kind']
 }): Promise<CollectionEntry<'project'>[]> => {
   const projects = await getCachedProjects()
   const technologySet = new Set(technologies)
@@ -184,7 +191,7 @@ export const getRelatedProjects = async ({
     .filter(project => {
       if (project.id === currentProjectId) return false
 
-      if (typesId && project.data.typesId !== typesId) return false
+      if (kind && project.data.kind !== kind) return false
 
       return true
     })
@@ -192,8 +199,11 @@ export const getRelatedProjects = async ({
       project,
       sharedTechnologies: project.data.technologies.filter(technology => technologySet.has(technology)).length
     }))
-    .sort((a, b) => b.sharedTechnologies - a.sharedTechnologies ||
-      b.project.data.startingDate.getTime() - a.project.data.startingDate.getTime())
+    .sort(
+      (a, b) =>
+        b.sharedTechnologies - a.sharedTechnologies ||
+        b.project.data.startingDate.getTime() - a.project.data.startingDate.getTime()
+    )
     .slice(0, limit)
     .map(item => item.project)
 }

@@ -3,9 +3,9 @@ title: "Between Contractions: Local-First Partner Sync"
 description: "How I designed optional cross-platform Partner Sync without making a contraction timer depend on the network, an account, or a central history database."
 publishDate: "2026-08-21T07:00:00.000Z"
 coverImage:
-  alt: "Three independent device platforms connected through an optional cloud synchronization layer around a local timer"
+  alt: "A phone, a tablet and a watch each carry their own small timer, joined on the floor by a light dashed coral loop"
   src: "./cover.webp"
-tags: ["distributed-systems", "cloudflare", "websockets", "swiftui", "android", "local-first"]
+tags: ["architecture", "cloudflare", "mobile"]
 postType: "Deep Dive"
 ---
 

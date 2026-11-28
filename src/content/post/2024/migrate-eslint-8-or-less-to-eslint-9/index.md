@@ -4,9 +4,9 @@ description: "Migrate ESLint 8 to 9 by converting .eslintrc to eslint.config.js,
 publishDate: "2024-05-19T15:41:30.167Z"
 updatedDate: "2026-11-09"
 seoTitle: "ESLint 8 to 9 Migration Guide: Flat Config"
-tags: ["eslint", "typescript", "react", "nextjs", "migration"]
+tags: ["eslint", "typescript", "react", "nextjs"]
 coverImage:
-  alt: "Tangled configuration layers passing through migration gates into a clean flat configuration"
+  alt: "A tall leaning stack of mismatched plates, a rolling pin and one flat plate holding three neat blocks, joined by an amber line"
   src: "./cover.webp"
 postType: "Guide"
 seriesId: "eslint-in-practice"

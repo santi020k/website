@@ -6,9 +6,15 @@ import { routeManifestSchema } from '../../src/data/og-manifest'
 
 const findSchema = async (page: Page, type: string) => {
   const contents = await page.locator('script[type="application/ld+json"]').allTextContents()
-  const schemas = contents.map((content): unknown => JSON.parse(content)).flat()
+  const schemas = contents.flatMap((content): unknown => JSON.parse(content))
 
-  return schemas.find((value): value is Record<string, unknown> => typeof value === 'object' && value !== null && '@type' in value && (value['@type'] === type || (Array.isArray(value['@type']) && value['@type'].includes(type))))
+  return schemas.find(
+    (value): value is Record<string, unknown> =>
+      typeof value === 'object' &&
+      value !== null &&
+      '@type' in value &&
+      (value['@type'] === type || (Array.isArray(value['@type']) && value['@type'].includes(type)))
+  )
 }
 
 test.describe('SEO — meta tags', () => {
@@ -19,7 +25,9 @@ test.describe('SEO — meta tags', () => {
     const sitemap = await (await page.request.get('/sitemap-0.xml')).text()
     const lastModified = await page.evaluate(xml => {
       const document = new DOMParser().parseFromString(xml, 'application/xml')
-      const location = [...document.querySelectorAll('loc')].find(node => node.textContent === 'https://santi020k.com/portfolio/lumen-ui/')
+      const location = [...document.querySelectorAll('loc')].find(
+        node => node.textContent === 'https://santi020k.com/portfolio/lumen-ui/'
+      )
 
       return location?.parentElement?.querySelector('lastmod')?.textContent
     }, sitemap)
@@ -72,11 +80,12 @@ test.describe('SEO — meta tags', () => {
 
     await expect(page).toHaveTitle(/Developer Experience/)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      'href', 'https://santi020k.com/developer-experience/'
+      'href',
+      'https://santi020k.com/developer-experience/'
     )
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Build a system that')
-    await expect(page.locator('article a[href^="/blog/"]')).toHaveCount(6)
+    await expect(page.locator('[data-profile-posts] a[href^="/blog/"]')).toHaveCount(6)
   })
 
   test('utility pages are noindex and the offline page is excluded from the sitemap', async ({ page }) => {
@@ -95,12 +104,13 @@ test.describe('SEO — meta tags', () => {
   test('thin taxonomy archives stay reachable but out of the index and sitemap', async ({ page }) => {
     const manifestResponse = await page.request.get('/og/manifest.json')
     const manifest = routeManifestSchema.parse(await manifestResponse.json())
-    // Fewer than three entries: reachable from navigation, out of search indexes, sharing the index card.
+    // Two entries: reachable from navigation, out of search indexes, sharing the index card.
+    // A single entry no longer gets a page (src/data/blog-topics.json, src/data/project.ts).
     const thinArchives = [
-      ['/blog/tags/alpine/', '/blog/tags/'],
-      ['/technologies/actionlint/', '/technologies/'],
-      ['/es/blog/tags/alpine/', '/es/blog/tags/'],
-      ['/es/technologies/actionlint/', '/es/technologies/']
+      ['/blog/tags/gaming/', '/blog/tags/'],
+      ['/technologies/3rd-party-apis/', '/technologies/'],
+      ['/es/blog/tags/gaming/', '/es/blog/tags/'],
+      ['/es/technologies/3rd-party-apis/', '/es/technologies/']
     ] as const
 
     for (const [path, indexPath] of thinArchives) {
@@ -109,7 +119,10 @@ test.describe('SEO — meta tags', () => {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow')
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0)
       const indexImage = z.string().parse(getRouteManifestImage(manifest, indexPath)?.url)
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new URL(indexImage, 'https://santi020k.com').href)
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        new URL(indexImage, 'https://santi020k.com').href
+      )
       expect(getRouteManifestImage(manifest, path), `${path} should not have its own route card`).toBeUndefined()
     }
 
@@ -133,17 +146,21 @@ test.describe('SEO — meta tags', () => {
     await page.goto('/blog/atomic-module-component-structure-for-react/')
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      'href', 'https://medium.com/@santi020k/atomic-module-component-structure-for-react-34464b05832c'
+      'href',
+      'https://medium.com/@santi020k/atomic-module-component-structure-for-react-34464b05832c'
     )
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
-      'content', 'https://medium.com/@santi020k/atomic-module-component-structure-for-react-34464b05832c'
+      'content',
+      'https://medium.com/@santi020k/atomic-module-component-structure-for-react-34464b05832c'
     )
 
     for (const path of ['/sitemap-0.xml', '/sitemap.xml']) {
       const response = await page.request.get(path)
 
       expect(response.ok()).toBe(true)
-      expect(await response.text()).not.toContain('https://santi020k.com/blog/atomic-module-component-structure-for-react/')
+      expect(await response.text()).not.toContain(
+        'https://santi020k.com/blog/atomic-module-component-structure-for-react/'
+      )
     }
   })
 
@@ -152,11 +169,13 @@ test.describe('SEO — meta tags', () => {
       { path: '/404/', description: 'The page you are looking for could not be found.' },
       {
         path: '/portfolio/xgames/',
-        description: 'Built and scaled the official X Games digital platform — a high-traffic sports media site serving millions of fans — with real-time live streaming, geo-based access control, and a programmatic ad infrastructure powered by Google Ad Manager.'
+        description:
+          'Built and scaled the official X Games digital platform — a high-traffic sports media site serving millions of fans — with real-time live streaming, geo-based access control, and a programmatic ad infrastructure powered by Google Ad Manager.'
       },
       {
         path: '/blog/why-developer-experience-work-should-be-measured-like-product-work/',
-        description: 'Measure developer experience with cycle time, feedback speed, onboarding time, recovery time, and tooling interruptions. Start with a baseline.'
+        description:
+          'Measure developer experience with cycle time, feedback speed, onboarding time, recovery time, and tooling interruptions. Start with a baseline.'
       }
     ]
 
@@ -171,7 +190,9 @@ test.describe('SEO — meta tags', () => {
   test('a concise search title preserves the full visible and social headline', async ({ page }) => {
     const headline = 'Configuring MongoDB with Homebrew on macOS: Converting a Standalone Instance to a Replica Set'
 
-    await page.goto('/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/')
+    await page.goto(
+      '/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/'
+    )
 
     await expect(page).toHaveTitle('MongoDB Replica Set on macOS with Homebrew | santi020k')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(headline)
@@ -187,10 +208,12 @@ test.describe('SEO — meta tags', () => {
     expect(title.length).toBeLessThanOrEqual(60)
     await expect(page).toHaveTitle('Santiago Molina — Engineering Leader & Architect | santi020k')
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-      'content', 'Engineering Leader & Full-Stack Architect'
+      'content',
+      'Engineering Leader & Full-Stack Architect'
     )
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
-      'content', 'Engineering Leader & Full-Stack Architect'
+      'content',
+      'Engineering Leader & Full-Stack Architect'
     )
   })
 
@@ -285,7 +308,8 @@ test.describe('SEO — meta tags', () => {
 
     await expect(page).toHaveURL(/\/technologies\/design-systems\/$/)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      'href', 'https://santi020k.com/technologies/design-systems/'
+      'href',
+      'https://santi020k.com/technologies/design-systems/'
     )
   })
 
@@ -341,13 +365,11 @@ test.describe('SEO — meta tags', () => {
           if (!content) continue
           const json: unknown = JSON.parse(content)
 
-          if (
-            typeof json === 'object' &&
-            json !== null &&
-            '@type' in json &&
-            json['@type'] === 'ProfilePage'
-          ) return json
-        } catch { /* skip */ }
+          if (typeof json === 'object' && json !== null && '@type' in json && json['@type'] === 'ProfilePage')
+            return json
+        } catch {
+          /* skip */
+        }
       }
 
       return null
@@ -364,14 +386,15 @@ test.describe('SEO — meta tags', () => {
     expect(dateModified.getTime()).toBeLessThanOrEqual(Date.now())
   })
 
-  test('resume print styles hide the decorative particle layer', async ({ page }) => {
+  // v6 dropped the particle backdrop; the stage's column marks are the resume's decorative layer.
+  test('resume print styles hide the decorative column marks', async ({ page }) => {
     await page.goto('/resume/')
 
-    const particles = page.locator('[data-particles-bg]')
+    const marks = page.locator('[data-resume-stage-dots]')
 
-    await expect(particles).toHaveCount(1)
+    await expect(marks).toHaveCount(1)
     await page.emulateMedia({ media: 'print' })
-    await expect(particles).toBeHidden()
+    await expect(marks).toBeHidden()
   })
 
   test('homepage has a valid og:image pointing to the generated WebP', async ({ page }) => {
@@ -443,8 +466,8 @@ test.describe('SEO — meta tags', () => {
   test('blog post has an og:image URL that includes the post slug', async ({ page }) => {
     await page.goto('/blog/')
 
-    // Navigate specifically into a blog post (avoiding series links)
-    const firstPost = page.locator('article a[href^="/blog/"]').first()
+    // Navigate specifically into a blog post (avoiding series links): the first archive row
+    const firstPost = page.locator('a[data-blog-row]').first()
     await expect(firstPost).toHaveAttribute('href', /^\/blog\/.+\/$/)
     const href = await firstPost.getAttribute('href')
 
@@ -561,7 +584,7 @@ test.describe('SEO — JSON-LD structured data', () => {
 
   test('blog post page has its own JSON-LD schema', async ({ page }) => {
     await page.goto('/blog/')
-    const firstPostHref = await page.locator('article a[href^="/blog/"]').first().getAttribute('href')
+    const firstPostHref = await page.locator('a[data-blog-row]').first().getAttribute('href')
     expect(firstPostHref).not.toBeNull()
     await page.goto(firstPostHref ?? '/blog/')
 
@@ -609,10 +632,14 @@ test.describe('SEO — JSON-LD structured data', () => {
       const schemaContents = await page.locator('script[type="application/ld+json"]').allTextContents()
       const projectSchema = schemaContents
         .map(content => JSON.parse(content) as unknown)
-        .find(value => typeof value === 'object' && value !== null && '@type' in value && (
-          value['@type'] === 'CreativeWork' ||
-          (Array.isArray(value['@type']) && value['@type'].includes('CreativeWork'))
-        ))
+        .find(
+          value =>
+            typeof value === 'object' &&
+            value !== null &&
+            '@type' in value &&
+            (value['@type'] === 'CreativeWork' ||
+              (Array.isArray(value['@type']) && value['@type'].includes('CreativeWork')))
+        )
 
       expect(socialImage).toMatch(
         new RegExp(`^https://santi020k\\.com/og/portfolio/${projectId}-logo\\.webp\\?v=[a-f0-9]{12}$`, 'u')

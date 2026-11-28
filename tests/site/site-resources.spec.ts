@@ -6,37 +6,40 @@ import { requireValue } from '../helpers/assertions'
 
 test('a landscape article reuses its listing image transforms', async ({ page }) => {
   await page.goto('/blog/')
-  const route = requireValue(await page.locator('[data-post-gallery-card]').evaluateAll(cards => {
-    const landscapeCard = cards.find(card => {
-      const image = card.querySelector('img')
-      const width = Number(image?.getAttribute('width'))
-      const height = Number(image?.getAttribute('height'))
+  // The first archive page leads with the newest post as a wide landscape feature.
+  const feature = page.locator('[data-latest-link]')
+  const route = requireValue(await feature.getAttribute('href'))
+  const ratio = await feature
+    .locator('img')
+    .evaluate(image => Number(image.getAttribute('width')) / Number(image.getAttribute('height')))
 
-      return width >= 1600 && height > 0 && width / height > 1.08
-    })
+  expect(ratio).toBeGreaterThan(1.08)
 
-    return landscapeCard?.querySelector('a')?.getAttribute('href')
-  }))
+  const listing = feature.locator('picture').first()
 
-  const listing = page.locator(`[data-post-gallery-card] a[href="${route}"] picture`).first()
-
-  const listingSources = await listing.locator('source, img').evaluateAll(elements => elements.map(element => element.getAttribute('srcset') ?? ''))
+  const listingSources = await listing
+    .locator('source, img')
+    .evaluateAll(elements => elements.map(element => element.getAttribute('srcset') ?? ''))
 
   await page.goto(route)
   const hero = page.locator('[data-post-cover] picture')
 
-  const transitionName = `post-cover-${requireValue(route.split('/').filter(Boolean).at(-1))}`
-  const namedCovers = await page.locator('[data-post-cover] *').evaluateAll(elements => elements.map(element => getComputedStyle(element).viewTransitionName))
+  // v6 dropped named cover transitions (4ba572b9): an opened article rises over the archive. The
+  // cover band holds exactly one picture, so the shared variants are the only cover download.
+  await expect(hero).toHaveCount(1)
 
-  expect(namedCovers.filter(name => name === transitionName)).toHaveLength(1)
-
-  const heroSources = await hero.locator('source, img').evaluateAll(elements => elements.map(element => element.getAttribute('srcset') ?? ''))
+  const heroSources = await hero
+    .locator('source, img')
+    .evaluateAll(elements => elements.map(element => element.getAttribute('srcset') ?? ''))
 
   expect(listingSources).toHaveLength(2)
   expect(heroSources).toHaveLength(2)
   for (const [index, sources] of heroSources.entries()) {
-    for (const width of [800, 1600]) {
-      const candidate = sources.split(',').map(value => value.trim()).find(value => value.endsWith(` ${width}w`))
+    for (const width of [640, 1280]) {
+      const candidate = sources
+        .split(',')
+        .map(value => value.trim())
+        .find(value => value.endsWith(` ${width}w`))
 
       expect(candidate).toBeDefined()
       expect(listingSources[index]).toContain(candidate)
@@ -46,7 +49,7 @@ test('a landscape article reuses its listing image transforms', async ({ page })
 
 test('blog pictures keep responsive AVIF sources and compact WebP fallbacks', async ({ page, request }) => {
   await page.goto('/blog/')
-  const pictures = page.locator('[data-blog-latest] picture, [data-post-gallery-card] picture')
+  const pictures = page.locator('[data-blog-latest] picture, [data-blog-row-thumb] picture')
 
   expect(await pictures.count()).toBeGreaterThan(1)
 
@@ -58,7 +61,7 @@ test('blog pictures keep responsive AVIF sources and compact WebP fallbacks', as
     await expect(fallback).toHaveAttribute('srcset', /\.webp \d+w/u)
     await expect(fallback).toHaveAttribute('sizes', /\S/u)
 
-    const src = await fallback.getAttribute('src') ?? ''
+    const src = (await fallback.getAttribute('src')) ?? ''
 
     expect(src).not.toBe('')
 
@@ -69,20 +72,23 @@ test('blog pictures keep responsive AVIF sources and compact WebP fallbacks', as
   }
 })
 
-for (const route of ['/projects/', '/technologies/typescript/']) {
-  test(`Lumen covers use responsive AVIF and WebP on ${route}`, async ({ page, request }) => {
+// v6 project covers are single responsive WebP images (astro:assets Image), without PNG fallbacks.
+for (const [route, selector] of [
+  ['/projects/', '[data-project-card-media] img'],
+  ['/technologies/typescript/', '[data-technology-project-frame] img']
+] as const) {
+  test(`project covers use responsive WebP on ${route}`, async ({ page, request }) => {
     await page.goto(route)
-    const pictures = page.locator('.ui-cover-image picture')
+    const covers = page.locator(selector)
 
-    expect(await pictures.count()).toBeGreaterThan(0)
+    expect(await covers.count()).toBeGreaterThan(0)
 
-    for (const picture of await pictures.all()) {
-      await expect(picture.locator('source')).toHaveAttribute('type', 'image/avif')
-      const fallback = picture.locator('img')
+    for (const cover of await covers.all()) {
+      await expect(cover).toHaveAttribute('sizes', /\S/u)
 
-      await expect(fallback).toHaveAttribute('src', /\.webp$/u)
-      await expect(fallback).toHaveAttribute('srcset', /\.webp \d+w/u)
-      const src = await fallback.getAttribute('src') ?? ''
+      await expect(cover).toHaveAttribute('src', /\.webp$/u)
+      await expect(cover).toHaveAttribute('srcset', /\.webp \d+w/u)
+      const src = (await cover.getAttribute('src')) ?? ''
 
       expect(src).not.toBe('')
       const response = await request.get(src)
@@ -112,15 +118,18 @@ test('article covers retain responsive AVIF and WebP with natural image dimensio
 })
 
 for (const route of ['/portfolio/smith-commerce/', '/portfolio/lumen-ui/']) {
-  test(`project covers carry one named transition on ${route}`, async ({ page }) => {
+  test(`project covers keep one eager cover band on ${route}`, async ({ page }) => {
     await page.goto(route)
-    const cover = page.locator('[data-project-cover]')
-    const transitionName = `project-cover-${requireValue(route.split('/').filter(Boolean).at(-1))}`
+    const cover = page.locator('[data-case-cover]')
 
     await expect(cover).toHaveCount(1)
-    const names = await cover.locator('*').evaluateAll(elements => elements.map(element => getComputedStyle(element).viewTransitionName))
+    // v6 dropped the project-cover transition name (4ba572b9); the case study rises over the page
+    // it came from. Its cover band carries one image, fetched first as the opening's artwork.
+    const images = cover.locator('img')
 
-    expect(names.filter(name => name === transitionName)).toHaveLength(1)
+    await expect(images).toHaveCount(1)
+    await expect(images).toHaveAttribute('loading', 'eager')
+    await expect(images).toHaveAttribute('fetchpriority', 'high')
   })
 }
 
@@ -144,13 +153,24 @@ test('crawler policies preserve discovery and exclude only the duplicate search 
   expect(response.ok()).toBe(true)
   expect(response.headers()['content-type']).toContain('text/plain')
   const robots = await response.text()
-  const policies = robots.replace(/^Sitemap:.*$/mu, '').trim().split(/\n\s*\n/u)
+  const policies = robots
+    .replace(/^Sitemap:.*$/mu, '')
+    .trim()
+    .split(/\n\s*\n/u)
 
   expect(policies).toHaveLength(5)
 
-  for (const [index, userAgent] of ['OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot', 'Claude-User', '*'].entries()) {
+  for (const [index, userAgent] of [
+    'OAI-SearchBot',
+    'PerplexityBot',
+    'Claude-SearchBot',
+    'Claude-User',
+    '*'
+  ].entries()) {
     // Both localized title indexes and the Pagefind full-text index duplicate public pages.
-    expect(policies[index]).toBe(`User-agent: ${userAgent}\nDisallow: /search-index.json\nDisallow: /es/search-index.json\nDisallow: /pagefind/\nAllow: /`)
+    expect(policies[index]).toBe(
+      `User-agent: ${userAgent}\nDisallow: /search-index.json\nDisallow: /es/search-index.json\nDisallow: /pagefind/\nAllow: /`
+    )
   }
 
   expect(robots).toContain('Sitemap: https://santi020k.com/sitemap.xml')
@@ -204,18 +224,17 @@ test('install manifest keeps identity, launch scope, and generated icon contract
 })
 
 for (const route of ['/portfolio/', '/portfolio/smith-commerce/']) {
-  test(`portfolio artwork keeps AVIF and WebP without PNG fallbacks on ${route}`, async ({ page, request }) => {
+  test(`portfolio artwork keeps responsive WebP without PNG fallbacks on ${route}`, async ({ page, request }) => {
     await page.goto(route)
-    const pictures = page.locator('[data-portfolio-project] picture, [data-project-cover] picture')
+    const artwork = page.locator('[data-portfolio-row-thumb] img, [data-case-cover] img')
 
-    expect(await pictures.count()).toBeGreaterThan(0)
-    for (const picture of await pictures.all()) {
-      await expect(picture.locator('source')).toHaveAttribute('type', 'image/avif')
-      const fallback = picture.locator('img')
+    expect(await artwork.count()).toBeGreaterThan(0)
+    for (const image of await artwork.all()) {
+      await expect(image).toHaveAttribute('sizes', /\S/u)
 
-      await expect(fallback).toHaveAttribute('src', /\.webp$/u)
-      await expect(fallback).toHaveAttribute('srcset', /\.webp \d+w/u)
-      const source = await fallback.getAttribute('src') ?? ''
+      await expect(image).toHaveAttribute('src', /\.webp$/u)
+      await expect(image).toHaveAttribute('srcset', /\.webp \d+w/u)
+      const source = (await image.getAttribute('src')) ?? ''
 
       expect(source).not.toBe('')
       const response = await request.get(source)
@@ -227,8 +246,9 @@ for (const route of ['/portfolio/', '/portfolio/smith-commerce/']) {
 }
 
 test('organization logos provide bounded responsive assets', async ({ page, request }) => {
-  await page.goto('/about/')
-  const logos = page.locator('[data-carousel-logo] img:last-child')
+  // v6 moved the organization logos from the About carousel to the home "Trusted by" row.
+  await page.goto('/')
+  const logos = page.locator('[data-mono-partners] img')
 
   expect(await logos.count()).toBeGreaterThan(0)
   for (const logo of await logos.all()) {
@@ -237,7 +257,7 @@ test('organization logos provide bounded responsive assets', async ({ page, requ
     const width = Number(await logo.getAttribute('width'))
 
     expect(width).toBeLessThanOrEqual(832)
-    const source = await logo.getAttribute('src') ?? ''
+    const source = (await logo.getAttribute('src')) ?? ''
 
     expect(source).not.toBe('')
     const response = await request.get(source)

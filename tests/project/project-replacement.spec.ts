@@ -13,7 +13,7 @@ test('project replacement guidance leads keyboard readers to the maintained pack
   await expect(replacement).toHaveCSS('outline-style', 'solid')
   await replacement.press('Enter')
   await expect(page).toHaveURL(/\/portfolio\/eslint-config-basic\/$/u)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('eslint-config-basic')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('ESLint Config Basic')
 })
 
 test.describe('Project replacement without client JavaScript', () => {

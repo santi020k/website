@@ -1,0 +1,145 @@
+---
+import { getImage } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import YearMark from '@/components/atoms/YearMark.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getPortfolioPath } from '@/utils/links'
+
+interface Chapter {
+  context: string
+  label: string
+  project: CollectionEntry<'project'>
+}
+
+interface Props {
+  chapters: readonly Chapter[]
+}
+
+const { chapters } = Astro.props
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+
+const yearOf = (date: Date) => date.getUTCFullYear()
+
+// Chronological, so the reel reads as a career from the first role to the current one.
+const ordered = [...chapters].sort(
+  (a, b) => a.project.data.startingDate.getTime() - b.project.data.startingDate.getTime()
+)
+const firstYear = ordered[0] ? yearOf(ordered[0].project.data.startingDate) : undefined
+
+// Art direction: the landscape cover fills the large desktop panels; the portrait cover keeps
+// narrow cards tall. Both keep the whole logo in frame.
+const reel = await Promise.all(
+  ordered.map(async chapter => {
+    const cover = chapter.project.data.coverImage
+    const wideSource = cover?.horizontal ?? cover?.src
+    const tallSource = cover?.vertical ?? cover?.background ?? wideSource
+
+    const [wide, tall] = await Promise.all([
+      wideSource ? getImage({ src: wideSource, format: 'webp', widths: [640, 960, 1280, 1600, 1920] }) : undefined,
+      tallSource ? getImage({ src: tallSource, format: 'webp', widths: [360, 540, 720, 1080] }) : undefined
+    ])
+
+    return { ...chapter, fallbackSize: tallSource, tall: tall ?? wide, wide }
+  })
+)
+---
+
+<section id="about-organizations" data-about-chapters data-mono-sheet aria-labelledby="about-organizations-heading">
+  <div data-about-chapters-pin>
+    <div data-about-chapters-rail>
+      <div class="mono-shell" data-about-chapters-heading>
+        <p class="mono-kicker"><span class="mono-label">{t('page.context')}</span></p>
+        <h2 id="about-organizations-heading" class="mono-title">{t('page.thePeopleAndProductsBehindThe')}</h2>
+        <p data-about-chapters-description>{t('page.commerceSaasGamingRealEstateAnd')}</p>
+      </div>
+
+      <div data-about-chapters-viewport>
+        <ol data-about-chapters-track>
+          {reel.map(({ context, fallbackSize, label, project, tall, wide }, index) => {
+            const start = yearOf(project.data.startingDate)
+            const end = project.data.endingDate ? yearOf(project.data.endingDate) : undefined
+            const impact = project.data.impactMetrics[0]
+
+            return (
+              <li
+                data-about-chapter
+                style={`--chapter-surface: ${project.data.brand.surface}; --chapter-accent: ${project.data.brand.primary}`}
+              >
+                <a data-mono-cursor={t('page.viewCaseStudy')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
+                  <div data-about-chapter-frame>
+                    {tall && (
+                      <picture>
+                        {wide && <source media="(min-width: 64rem)" srcset={wide.srcSet.attribute} sizes="(min-width: 64rem) 58vw" />}
+                        <img
+                          alt=""
+                          data-about-chapter-art
+                          src={tall.src}
+                          srcset={tall.srcSet.attribute}
+                          sizes="min(84vw, 26rem)"
+                          width={fallbackSize?.width}
+                          height={fallbackSize?.height}
+                          loading={index < 2 ? 'eager' : 'lazy'}
+                          decoding="async"
+                        />
+                      </picture>
+                    )}
+                    <span data-about-chapter-year aria-hidden="true"><YearMark year={start} /></span>
+                    <span data-about-chapter-index aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div data-about-chapter-copy>
+                    <div data-about-chapter-head>
+                      <span data-about-chapter-span>{start}–{end ?? t('page.present')}</span>
+                      <h3>{label}</h3>
+                      <span data-about-chapter-role>{project.data.role}</span>
+                    </div>
+                    <div data-about-chapter-body>
+                      <p data-about-chapter-context>{context}</p>
+                      {impact && <p data-about-chapter-impact>{impact}</p>}
+                      <span data-about-chapter-action>{t('page.viewCaseStudy')}<ArrowExchange direction="up-right" /></span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </div>
+
+    <div class="mono-shell" data-about-chapters-progress aria-hidden="true">
+      <span data-about-chapters-count><span data-about-chapters-current>01</span> / {String(ordered.length).padStart(2, '0')}</span>
+      <span data-about-chapters-timeline>
+        {firstYear && <span>{firstYear}</span>}
+        <span data-about-chapters-bar><span /></span>
+        <span>{t('page.present')}</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Keyboard focus reveals the whole panel in the native scroller. A link that is only partly
+  // visible already counts as visible, so the browser would leave its panel cut off at the edge.
+  // The pinned desktop rail moves with the page scroll instead, so it is left to the engine.
+  document.addEventListener('focusin', event => {
+    const { target } = event
+
+    if (!(target instanceof Element)) return
+
+    const chapter = target.closest<HTMLElement>('[data-about-chapter]')
+    const viewport = chapter?.closest<HTMLElement>('[data-about-chapters-viewport]')
+
+    if (!chapter || !viewport || viewport.closest('[data-pinned]')) return
+
+    const panel = chapter.getBoundingClientRect()
+    const view = viewport.getBoundingClientRect()
+
+    if (panel.left >= view.left && panel.right <= view.right) return
+
+    chapter.scrollIntoView({ block: 'nearest', inline: 'start' })
+  })
+</script>

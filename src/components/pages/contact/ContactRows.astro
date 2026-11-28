@@ -1,0 +1,78 @@
+---
+/**
+ * Large studio rows for the contact and utility pages: an `(01)` index, a short kicker, a
+ * display label that rolls on hover, and a round arrow that turns violet. Used for the 404
+ * recovery links, the /sent/ channels and next steps, and the legal pages' related links.
+ * A row without `href` renders a button (for script-driven rows such as the site search).
+ * The label comes first in the DOM, so a row's accessible name starts with its destination;
+ * the grid places the kicker before it on wide screens. On hover or focus the shared row fill
+ * (`data-mono-row-fill`, styles/components/mono-page.css) rises from below the row's rule.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
+import type { ArrowDirection } from '@/utils/arrow-sprite'
+
+import '@/styles/pages/contact-rows.css'
+
+export interface ContactRow {
+  label: string
+  kicker?: string | undefined
+  /** A link when set; a button otherwise. */
+  href?: string | undefined
+  newTab?: boolean | undefined
+  arrow?: ArrowDirection | undefined
+  /** Data hooks and states for the row element, such as `data-sent-whatsapp` or `hidden`. */
+  attributes?: Record<string, boolean | string | undefined> | undefined
+  /** Hooks for the list item, such as `hidden` for a row that scripts reveal. */
+  itemAttributes?: Record<string, boolean | string | undefined> | undefined
+}
+
+interface Props {
+  rows: readonly ContactRow[]
+  /** `large` (default) for destinations; `compact` for denser lists such as next steps. */
+  size?: 'compact' | 'large'
+  /** `stacked` keeps the label over its kicker at every width, for rows in a half column. */
+  layout?: 'auto' | 'stacked'
+  class?: string | undefined
+}
+
+const { class: className, layout = 'auto', rows, size = 'large' } = Astro.props
+---
+
+<ol
+  class:list={[className]}
+  data-contact-rows
+  data-layout={layout === 'stacked' ? 'stacked' : undefined}
+  data-motion-stagger
+  data-size={size}
+>
+  {rows.map(({ arrow = 'up-right', attributes = {}, href, itemAttributes = {}, kicker, label, newTab }, index) => (
+    <li {...itemAttributes}>
+      {href === undefined ?
+        (
+          <button data-contact-row data-mono-row-fill type="button" {...attributes}>
+            <span data-contact-row-index data-mono-row-accent aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+            <span data-contact-row-label><RollText>{label}</RollText></span>
+            {kicker && <span data-contact-row-kicker>{kicker}</span>}
+            <span data-contact-row-arrow><ArrowExchange direction={arrow} /></span>
+          </button>
+        ) :
+        (
+          <a
+            data-contact-row
+            data-mono-row-fill
+            href={href}
+            rel={newTab ? 'noopener noreferrer' : undefined}
+            target={newTab ? '_blank' : undefined}
+            {...attributes}
+          >
+            <span data-contact-row-index data-mono-row-accent aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+            <span data-contact-row-label><RollText>{label}</RollText></span>
+            {kicker && <span data-contact-row-kicker>{kicker}</span>}
+            <span data-contact-row-arrow><ArrowExchange direction={arrow} /></span>
+          </a>
+        )}
+    </li>
+  ))}
+</ol>

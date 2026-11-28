@@ -3,15 +3,17 @@ title: "Building Aaronmgz as a family platform"
 description: "How a nautical personal site became a shared family platform for messages, invitations, administration, and a long-lived digital home."
 publishDate: "2026-06-04T15:00:00.000Z"
 coverImage:
-  alt: "A paper boat approaching a warm digital harbor with a lighthouse and connected family spaces"
+  alt: "A folded paper boat heads toward a small pier with three huts and a lighthouse whose warm beam reaches out to it"
   src: "./cover.webp"
-tags: ["astro", "nextjs", "cloudflare", "product-architecture", "personal-projects"]
+tags: ["astro", "nextjs", "cloudflare", "architecture", "product-engineering"]
 postType: "Case Study"
 ---
 
 Some projects begin with a market gap. Aaronmgz began with a person.
 
 I wanted to create a personal space on the web for my son, Aaron: something playful enough to feel like his, useful enough to support family moments now, and flexible enough to keep changing as he grows.
+
+![Aaron's newborn feet peeking out of a green knitted wrap in a twig nest, beside green dinosaur-egg props.](./newborn-nest.webp "Aaron, the person this platform is for.")
 
 That same family chapter later inspired [Between Contractions](/blog/why-i-built-between-contractions/), a separate privacy-first timer built to support the practical side of preparing for his arrival.
 

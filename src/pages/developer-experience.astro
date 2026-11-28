@@ -1,39 +1,33 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 
-import PostsGallery from '@/components/article/PostsGallery.astro'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
-import PrincipleCard from '@/components/molecules/PrincipleCard.astro'
-import SectionHeader from '@/components/molecules/SectionHeader.astro'
-import StatCard from '@/components/molecules/StatCard.astro'
-import PageSection from '@/components/organisms/PageSection.astro'
-import StatsGrid from '@/components/organisms/StatsGrid.astro'
-import ShippedSystemCard from '@/components/project/ShippedSystemCard.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
+import ProfileIndex from '@/components/pages/profile/ProfileIndex.astro'
+import ProfileManifesto from '@/components/pages/profile/ProfileManifesto.astro'
+import ProfilePosts from '@/components/pages/profile/ProfilePosts.astro'
+import ProfileRows from '@/components/pages/profile/ProfileRows.astro'
+import ProfileStats from '@/components/pages/profile/ProfileStats.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedPosts } from '@/utils/content'
 import { getPostPath } from '@/utils/links'
 import { getPostSlug } from '@/utils/posts'
 
-import Card from '@santi020k/lumen-astro/components/Card'
-import Link from '@santi020k/lumen-astro/components/Link'
-import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import '@/styles/pages/profile.css'
 
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
-import {
-  createAuthorSchema,
-  createWebsiteSchemaReference,
-  YEARS_OF_EXPERIENCE
-} from '@/site.config'
+import { createAuthorSchema, createWebsiteSchemaReference, YEARS_OF_EXPERIENCE } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
+const path = (target: string) => localizePath(target, pageLocale)
 
-const description =
-  t('page.aPracticalGuideToDeveloperExperience')
+const description = t('page.aPracticalGuideToDeveloperExperience')
 
 const allPosts = await getCachedPosts()
 
@@ -61,7 +55,7 @@ const featuredSlugs = [
 
 const postsBySlug = new Map(allPosts.map(post => [getPostSlug(post.id), post]))
 
-const getFeaturedPost = (slug: typeof featuredSlugs[number]): CollectionEntry<'post'> => {
+const getFeaturedPost = (slug: (typeof featuredSlugs)[number]): CollectionEntry<'post'> => {
   const post = postsBySlug.get(slug)
 
   if (!post) throw new Error(`Missing developer experience hub post: ${slug}`)
@@ -75,28 +69,25 @@ const shippedSystems = [
   {
     title: 'Astro Doctor',
     category: t('page.diagnostics'),
-    icon: 'scan-line',
     body: t('page.oneRuleSystemExpressedThroughA'),
-    href: localizePath('/portfolio/astro-doctor/', pageLocale),
+    href: path('/portfolio/astro-doctor/'),
     linkLabel: t('page.exploreAstroDoctor')
   },
   {
     title: 'ESLint Config Basic',
     category: t('page.standards'),
-    icon: 'list-checks',
     body: t('page.composableStandardsDesignedToReduceConfiguration'),
-    href: localizePath('/portfolio/eslint-config-basic/', pageLocale),
+    href: path('/portfolio/eslint-config-basic/'),
     linkLabel: t('page.exploreTheEslintToolkit')
   },
   {
     title: 'Lumen UI',
     category: t('page.interfaces'),
-    icon: 'layers',
     body: t('page.sharedAccessibilityInteractionAndTokenContracts'),
-    href: localizePath('/portfolio/lumen-ui/', pageLocale),
+    href: path('/portfolio/lumen-ui/'),
     linkLabel: t('page.exploreLumenUi')
   }
-] as const
+]
 
 const principles = [
   {
@@ -121,7 +112,38 @@ const principles = [
   }
 ]
 
-const canonicalUrl = new URL(localizePath('/developer-experience/', pageLocale), Astro.site).href
+// Only numbers the repository can show: the matching posts, the documented release outcome,
+// and the career span from site.config.
+const stats = [
+  {
+    value: topicPosts.length,
+    label: t('page.fieldNotes'),
+    description: t('page.publishedArticlesConnectedToDeveloperExperience')
+  },
+  {
+    value: 75,
+    prefix: '−',
+    suffix: '%',
+    label: t('page.deliveryOutcome'),
+    description: t('page.releaseLeadTimeReductionAchievedBy')
+  },
+  {
+    value: Number.parseInt(YEARS_OF_EXPERIENCE, 10),
+    suffix: '+',
+    unit: t('page.years'),
+    label: t('shared.experience'),
+    description: t('page.buildingSoftwareProductsDeliverySystemsAnd')
+  }
+]
+
+const sections = [
+  { href: '#working-definition', label: t('page.workingDefinition') },
+  { href: '#operating-model', label: t('page.operatingModel'), count: principles.length },
+  { href: '#field-guides', label: t('page.fieldGuides'), count: featuredPosts.length },
+  { href: '#shipped-systems', label: t('page.shippedSystems'), count: shippedSystems.length }
+]
+
+const canonicalUrl = new URL(path('/developer-experience/'), Astro.site).href
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -144,19 +166,21 @@ const structuredData = {
       '@type': 'ListItem',
       position: index + 1,
       name: post.data.title,
-      url: new URL(localizePath(getPostPath(post.id), pageLocale), Astro.site).href
+      url: new URL(path(getPostPath(post.id)), Astro.site).href
     }))
   }
 }
 
 const breadcrumbs = [
-  { name: t('nav.home'), url: localizePath('/', pageLocale) },
-  { name: t('page.developerExperience'), url: localizePath('/developer-experience/', pageLocale) }
+  { name: t('nav.home'), url: path('/') },
+  { name: t('page.developerExperience'), url: path('/developer-experience/') }
 ]
 ---
 
 <PageLayout
-mainClass="remaining-pages"
+  backdrop="plain"
+  headerVariant="signature"
+  mainClass="mono-page-main"
   meta={{
     breadcrumbs,
     description,
@@ -164,166 +188,76 @@ mainClass="remaining-pages"
     structuredData,
     title: t('page.developerExperienceAndEngineeringQuality')
   }}
+  motion="page"
 >
-  <PageHero
-    description={t('page.developerExperienceIsTheQualityOf')}
-    eyebrow={t('page.developerExperience')}
-    gradientText={t('page.improvesDelivery')}
-    metaItems={[t('page.engineeringQuality'), 'Delivery automation', 'Team systems']}
-    title={t('page.buildASystemThat')}
-  >
-    <ButtonLink href="#field-guides" showArrow>
-      {t('page.readTheFieldGuides')}
-    </ButtonLink>
-    <ButtonLink href={localizePath('/portfolio/astro-doctor/', pageLocale)} showArrow variant="secondary">
-      {t('page.seeTheSystemInPractice')}
-    </ButtonLink>
-  </PageHero>
+  <MonoStage label={t('page.developerExperience')} size="display" subtitle={t('page.improvesDelivery')} title={t('page.buildASystemThat')}>
+    <p>{t('page.developerExperienceIsTheQualityOf')}</p>
+    <Fragment slot="actions">
+      <a class="mono-pill" href="#field-guides"><RollText>{t('page.readTheFieldGuides')}</RollText></a>
+      <a class="mono-text-link" data-text-link href={path('/portfolio/astro-doctor/')}>
+        <span data-text-link-label><RollText>{t('page.seeTheSystemInPractice')}</RollText></span>
+        <ArrowExchange direction="up-right" />
+      </a>
+    </Fragment>
+    <ProfileIndex slot="aside" items={sections} label={t('page.onThisPage')} />
+    <Fragment slot="meta">
+      <span>{t('page.engineeringQuality')}</span>
+      <span>{t('page.deliveryAutomation')}</span>
+      <span>{t('page.teamSystems')}</span>
+    </Fragment>
+  </MonoStage>
 
-  <StatsGrid columns={3}>
-    <StatCard
-      description={t('page.publishedArticlesConnectedToDeveloperExperience')}
-      icon="notebook-pen"
-label={t('page.fieldNotes')}
-      value={topicPosts.length}
-    />
-    <StatCard
-      description={t('page.releaseLeadTimeReductionAchievedBy')}
-      icon="timer"
-label={t('page.deliveryOutcome')}
-      suffix="%"
-      value={-75}
-    />
-    <StatCard
-      description={t('page.buildingSoftwareProductsDeliverySystemsAnd')}
-      icon="briefcase-business"
-label={t('shared.experience')}
-      value={YEARS_OF_EXPERIENCE}
-    />
-  </StatsGrid>
-
-  <PageSection layout="stacked">
-    <SectionHeader
-      description={t('page.theUsefulVersionOfDxConnects')}
-      eyebrow={t('page.workingDefinition')}
-      title={t('page.developerExperienceIsAnOperatingSystem')}
-    />
-
-    <Card
-      as="section"
-      aria-label={t('page.workingDefinition')}
-      data-working-definition
-      variant="unstyled"
-    >
-      <div data-definition-spread>
-        <div data-definition-panel>
-          <p data-definition-label>{t('page.theSystem')}</p>
-          <h3>{t('page.makeThePathClear')}</h3>
-          <p data-definition-copy>
-            {t('page.goodDeveloperExperienceMakesTheCorrect')}
-          </p>
-        </div>
-        <div data-definition-panel>
-          <p data-definition-label>{t('page.theEvidence')}</p>
-          <h3>{t('page.measureWhatChanges')}</h3>
-          <p data-definition-copy>
-            {t('page.thatMeansMeasuringOutcomesInsteadOf')}
-          </p>
-        </div>
+  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
+    <section id="working-definition" class="mono-shell" aria-labelledby="working-definition-heading" data-dx-section>
+      {/* MonoHeading's statement size stays still; this one is the page's lead statement, so it
+          takes the same markup with .mono-statement and scrubs in word by word. */}
+      <div data-has-aside data-mono-head data-size="statement">
+        <p class="mono-kicker"><span class="mono-label">{t('page.workingDefinition')}</span></p>
+        <h2 id="working-definition-heading" class="mono-statement">{t('page.developerExperienceIsAnOperatingSystem')}</h2>
+        <div data-mono-head-aside><p>{t('page.theUsefulVersionOfDxConnects')}</p></div>
       </div>
-      <footer data-definition-footer>
-        <Link data-definition-action href={localizePath('/blog/why-developer-experience-work-should-be-measured-like-product-work/', pageLocale)} variant="inherit">
-          <span>{t('page.readTheMeasurementFramework')}</span>
-          <ArrowExchange class="shrink-0" direction="up-right" size="sm" />
-        </Link>
-      </footer>
-    </Card>
-  </PageSection>
+      <ul data-motion-stagger data-profile-pair>
+        <li>
+          <p class="mono-kicker"><span class="mono-label">{t('page.theSystem')}</span></p>
+          <h3>{t('page.makeThePathClear')}</h3>
+          <p>{t('page.goodDeveloperExperienceMakesTheCorrect')}</p>
+        </li>
+        <li>
+          <p class="mono-kicker"><span class="mono-label">{t('page.theEvidence')}</span></p>
+          <h3>{t('page.measureWhatChanges')}</h3>
+          <p>{t('page.thatMeansMeasuringOutcomesInsteadOf')}</p>
+        </li>
+      </ul>
+    </section>
 
-  <PageSection>
-    <SectionHeader
-      description={t('page.fourPracticesKeepDeveloperExperienceWork')}
-      eyebrow={t('page.operatingModel')}
-      title={t('page.makeTheFeedbackSystemExplicit')}
-    />
+    <section id="operating-model" class="mono-shell" aria-labelledby="operating-model-heading" data-dx-section>
+      <MonoHeading headingId="operating-model-heading" label={t('page.operatingModel')} title={t('page.makeTheFeedbackSystemExplicit')}>
+        <p>{t('page.fourPracticesKeepDeveloperExperienceWork')}</p>
+      </MonoHeading>
+      <ProfileManifesto
+        action={{ href: path('/blog/why-developer-experience-work-should-be-measured-like-product-work/'), label: t('page.readTheMeasurementFramework') }}
+        labelledBy="operating-model-heading"
+        lines={principles}
+      />
+    </section>
 
-    <RevealGroup
-      class="
-        grid grid-cols-1 gap-5
-        sm:card-grid-2
-      "
-      stagger={60}
-      threshold={0}
-    >
-      {principles.map((principle, index) => (
-        <PrincipleCard body={principle.body} index={index} subtitle={principle.subtitle} title={principle.title} />
-      ))}
-    </RevealGroup>
-  </PageSection>
+    <ProfileStats heading={t('about.mono.numbers')} headingId="dx-numbers-heading" id="dx-numbers" stats={stats} />
 
-  <PageSection layout="stacked">
-    <SectionHeader
-      id="field-guides"
-      description={t('page.startWithMeasurementAndStandardsThen')}
-      eyebrow={t('page.fieldGuides')}
-      linkHref="/blog/tags/developer-experience/"
-      linkLabel="Browse every developer experience post"
-      title={t('page.evidenceDecisionsAndImplementationDetails')}
-    />
-    <PostsGallery columns={3} posts={featuredPosts} />
-  </PageSection>
+    <section id="field-guides" class="mono-shell" aria-labelledby="field-guides-heading" data-dx-section>
+      <MonoHeading headingId="field-guides-heading" label={t('page.fieldGuides')} size="statement" title={t('page.evidenceDecisionsAndImplementationDetails')}>
+        <p>{t('page.startWithMeasurementAndStandardsThen')}</p>
+        <a class="mono-pill" data-tone="outline" href={path('/blog/tags/developer-experience/')}><RollText>{t('v6.profile.dx.browseAll')}</RollText></a>
+      </MonoHeading>
+      <ProfilePosts labelledBy="field-guides-heading" posts={featuredPosts} />
+    </section>
 
-  <PageSection layout="stacked">
-    <SectionHeader
-      description={t('page.thePortfolioShowsHowTheseIdeas')}
-      eyebrow={t('page.shippedSystems')}
-      title={t('page.thePracticeBehindTheWriting')}
-    />
+    <section id="shipped-systems" class="mono-shell" aria-labelledby="shipped-systems-heading" data-dx-section>
+      <MonoHeading headingId="shipped-systems-heading" label={t('page.shippedSystems')} title={t('page.thePracticeBehindTheWriting')}>
+        <p>{t('page.thePortfolioShowsHowTheseIdeas')}</p>
+      </MonoHeading>
+      <ProfileRows items={shippedSystems} labelledBy="shipped-systems-heading" rowHook="data-shipped-system" />
+    </section>
+  </div>
 
-    <RevealGroup
-      class="
-        grid grid-cols-1 gap-6
-        sm:card-grid-2
-        lg:card-grid-3
-      "
-      id="shipped-systems"
-      stagger={60}
-      threshold={0}
-    >
-      {shippedSystems.map(system => <ShippedSystemCard {...system} />)}
-    </RevealGroup>
-  </PageSection>
+  <MonoContact />
 </PageLayout>
-
-<style>
-  [data-working-definition][data-slot='card'] {
-    --definition-accent: hsl(var(--brand));
-    container: working-definition / inline-size;
-    min-width: 0;
-    padding: 0;
-    border: 1px solid hsl(var(--line));
-    border-radius: 1.5rem 1.5rem 0.5rem 1.5rem;
-    background: hsl(var(--surface));
-    color: hsl(var(--ink));
-    overflow-wrap: anywhere;
-  }
-  :global([data-theme='santi020k-dark']) [data-working-definition] { --definition-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink))); }
-  [data-definition-spread] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  [data-definition-panel] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.375rem; min-width: 0; padding: 1.75rem; }
-  [data-definition-panel]:first-child { border-right: 1px solid hsl(var(--line)); border-radius: 1.4375rem 0 0 0; background: hsl(var(--brand-soft)); }
-  [data-definition-label] { margin: 0; color: var(--definition-accent); font-size: 0.6875rem; line-height: 1.8; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
-  [data-definition-panel] h3 { margin: 0; color: hsl(var(--ink)); font-size: 1.4375rem; line-height: 1.35; font-weight: 500; letter-spacing: -0.04em; hyphens: none; }
-  [data-definition-copy] { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.95; }
-  [data-definition-footer] { padding: 1.375rem 1.75rem; border-top: 1px solid hsl(var(--line)); }
-  [data-definition-action][data-slot='link'] { display: flex; align-items: center; justify-content: space-between; gap: 1.125rem; min-height: 2.75rem; color: var(--definition-accent); font-size: 0.875rem; line-height: 1.7; font-weight: 500; text-decoration: none; }
-  [data-definition-action]:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 0.25em; }
-  [data-definition-action]:focus-visible { outline: 2px solid var(--definition-accent); outline-offset: 4px; }
-  @container working-definition (width < 35rem) {
-    [data-definition-spread] { grid-template-columns: minmax(0, 1fr); }
-    [data-definition-panel]:first-child { border-right: 0; border-bottom: 1px solid hsl(var(--line)); border-radius: 1.4375rem 1.4375rem 0 0; }
-  }
-  @container working-definition (width < 22.5rem) {
-    [data-definition-panel] { padding: 1.375rem min(1.125rem, 18px); }
-    [data-definition-footer] { padding: 1.125rem min(1.125rem, 18px); }
-  }
-</style>

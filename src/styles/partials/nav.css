@@ -10,20 +10,11 @@
   padding: 1.5rem 1.25rem 1rem;
 }
 
-.site-header:has([data-header-frame]) { padding-bottom: 0; }
-#main[data-page-frame] { padding-top: 0; }
-
-@utility signature-frame {
-  width: 100%;
-  max-width: 72rem;
-  margin-inline: auto;
-  padding: 2rem;
-  border-radius: 0 1.5rem 1.5rem 1.5rem;
-  background: hsl(var(--surface));
+.site-header:has([data-header-frame]) {
+  padding-bottom: 0;
 }
-
-@media (max-width: 47.999rem) {
-  .signature-frame { padding: 1.75rem 1.125rem; }
+#main[data-page-frame] {
+  padding-top: 0;
 }
 
 .site-header :is(a, button):focus-visible {
@@ -105,9 +96,15 @@
 
 /* Without the scroll controller, retain a solid header over page content. */
 @media (scripting: none) {
-  .site-header-shell[data-header-frame][data-scrolled]::before { opacity: 1; }
-  .site-header-shell[data-header-frame][data-scrolled] .site-header-brand { border-radius: 1.5rem; }
-  .site-header-shell[data-header-frame][data-scrolled] .site-header-brand::after { opacity: 0; }
+  .site-header-shell[data-header-frame][data-scrolled]::before {
+    opacity: 1;
+  }
+  .site-header-shell[data-header-frame][data-scrolled] .site-header-brand {
+    border-radius: 1.5rem;
+  }
+  .site-header-shell[data-header-frame][data-scrolled] .site-header-brand::after {
+    opacity: 0;
+  }
 }
 
 @utility site-header-mark {
@@ -118,16 +115,7 @@
 @utility site-header-wordmark {
   font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: -0.055em;
-}
-
-.site-header-wordmark > span {
-  font-weight: 500;
-}
-
-@utility site-header-period {
-  color: hsl(var(--brand));
-  font-weight: 800;
+  letter-spacing: -0.034em;
 }
 
 @utility site-desktop-nav {
@@ -149,7 +137,9 @@
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: color 180ms ease, background-color 180ms ease;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
 }
 
 .site-desktop-nav-link:hover {
@@ -202,7 +192,9 @@
   -webkit-backdrop-filter: none;
   cursor: pointer;
   transform: none;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .site-header-actions :is([data-theme-toggle-btn], [data-site-search-trigger])::before {
@@ -218,9 +210,15 @@
 }
 
 @media (forced-colors: active) {
-  .site-header :is(a, button):focus-visible { outline-color: Highlight; }
-  .site-mobile-nav-current { border: 1px solid Highlight; }
-  .site-desktop-nav-link:is([aria-current="page"], [aria-current="true"])::after { border-bottom: 2px solid Highlight; }
+  .site-header :is(a, button):focus-visible {
+    outline-color: Highlight;
+  }
+  .site-mobile-nav-current {
+    border: 1px solid Highlight;
+  }
+  .site-desktop-nav-link:is([aria-current="page"], [aria-current="true"])::after {
+    border-bottom: 2px solid Highlight;
+  }
 }
 
 @utility site-header-contact {
@@ -241,7 +239,7 @@
   color: hsl(var(--surface));
   font-size: 0.8125rem;
   font-weight: 550;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.009em;
   white-space: nowrap;
 }
 
@@ -308,7 +306,9 @@
   color: hsl(var(--brand));
 }
 
-:root[data-theme="santi020k-dark"] .site-mobile-nav-toggle { color: hsl(var(--accent)); }
+:root[data-theme="santi020k-dark"] .site-mobile-nav-toggle {
+  color: hsl(var(--accent));
+}
 
 @utility site-menu-symbol {
   display: grid;
@@ -363,8 +363,12 @@
   box-shadow: none;
 }
 
-[data-nav-visible] .site-header-shell[data-header-frame]::before { opacity: 1; }
-[data-nav-visible] .site-header-shell[data-header-frame] .site-header-brand::after { opacity: 0; }
+[data-nav-visible] .site-header-shell[data-header-frame]::before {
+  opacity: 1;
+}
+[data-nav-visible] .site-header-shell[data-header-frame] .site-header-brand::after {
+  opacity: 0;
+}
 
 [data-mobile-nav-links] {
   grid-template-columns: minmax(0, 1fr);
@@ -381,7 +385,7 @@
   color: hsl(var(--ink));
   font-size: clamp(1.625rem, 6.5vw, 2rem);
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.034em;
   line-height: 1.2;
   transition: color 180ms ease;
 }
@@ -441,20 +445,33 @@
 
 /* Tablet menus use the available width without changing the reading order. */
 @container site-menu (min-width: 34rem) {
-  [data-mobile-nav-links] { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
-  [data-mobile-nav-actions] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  [data-mobile-nav-links] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+  [data-mobile-nav-actions] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
 }
 
 @container site-menu (width < 18rem) {
-  .site-mobile-nav-current { display: none; }
+  .site-mobile-nav-current {
+    display: none;
+  }
 }
 
 /* Give enlarged menu labels the row's full width before breaking words. */
 @container site-menu (width < 14rem) {
   .site-mobile-nav-index,
   .site-mobile-nav-arrow,
-  [data-mobile-nav-actions] .site-nav-contact-arrow { display: none; }
-  .site-mobile-nav-link > :nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+  [data-mobile-nav-actions] .site-nav-contact-arrow {
+    display: none;
+  }
+  .site-mobile-nav-link > :nth-child(2) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }
 
 [data-mobile-nav-actions] .site-nav-contact-arrow {
@@ -463,13 +480,25 @@
 }
 
 @keyframes mobile-nav-panel-in {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes mobile-nav-panel-out {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-8px); }
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 [data-mobile-nav-panel]:not([hidden]) {
@@ -481,18 +510,32 @@
 }
 
 @keyframes mobile-nav-row-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes nav-backdrop-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes nav-backdrop-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 [data-mobile-nav-panel]:not([hidden], [data-nav-closing]) [data-mobile-nav-link] {
@@ -500,11 +543,17 @@
   animation-delay: calc(40ms + var(--nav-item-index, 0) * 20ms);
 }
 
-[data-mobile-nav-backdrop]:not([hidden]) { animation: nav-backdrop-in 280ms ease both; }
-[data-nav-closing] [data-mobile-nav-backdrop] { animation: nav-backdrop-out 180ms ease both; }
+[data-mobile-nav-backdrop]:not([hidden]) {
+  animation: nav-backdrop-in 280ms ease both;
+}
+[data-nav-closing] [data-mobile-nav-backdrop] {
+  animation: nav-backdrop-out 180ms ease both;
+}
 
 @media (min-width: 640px) {
-  .site-header { padding-inline: 1.5rem; }
+  .site-header {
+    padding-inline: 1.5rem;
+  }
   .site-menu-label {
     position: static;
     width: auto;
@@ -512,20 +561,33 @@
     clip-path: none;
     font-size: 0.8125rem;
   }
-  .site-mobile-nav-toggle { padding-inline: 1rem; }
-  .site-mobile-nav-surface { padding: 0.5rem 1.5rem 1.5rem; }
-  .site-mobile-nav-link { min-height: 4rem; }
+  .site-mobile-nav-toggle {
+    padding-inline: 1rem;
+  }
+  .site-mobile-nav-surface {
+    padding: 0.5rem 1.5rem 1.5rem;
+  }
+  .site-mobile-nav-link {
+    min-height: 4rem;
+  }
 }
 
 @media (min-width: 1024px) {
-  .site-header { padding-inline: 2rem; }
-  .site-desktop-nav { display: flex; }
-  .site-mobile-nav-toggle { display: none; }
-
+  .site-header {
+    padding-inline: 2rem;
+  }
+  .site-desktop-nav {
+    display: flex;
+  }
+  .site-mobile-nav-toggle {
+    display: none;
+  }
 }
 
 @media (min-width: 1200px) {
-  .site-header-contact { display: block; }
+  .site-header-contact {
+    display: block;
+  }
   .site-header-actions {
     padding-left: 0.75rem;
     border-left: 1px solid hsl(var(--line) / 0.65);
@@ -533,21 +595,44 @@
 }
 
 @media (min-width: 1536px) {
-  .site-header { padding-inline: 2.5rem; }
+  .site-header {
+    padding-inline: 2.5rem;
+  }
 }
 
 @media (max-width: 639px) {
-  .site-header-shell { gap: 0.125rem; }
-  .site-header-brand { gap: 0.375rem; padding-inline: 0.75rem 0.25rem; }
-  .site-header-wordmark { font-size: 0.9375rem; }
-  .site-header-mark { width: 1.75rem; height: 1.75rem; }
-  .site-header-actions { gap: 0.5rem; padding-right: 0.5rem; }
-  .site-header-actions [data-mobile-nav-toggle] { width: 2.75rem; padding: 0.625rem; }
+  .site-header-shell {
+    gap: 0.125rem;
+  }
+  .site-header-brand {
+    gap: 0.375rem;
+    padding-inline: 0.75rem 0.25rem;
+  }
+  .site-header-wordmark {
+    font-size: 0.9375rem;
+  }
+  .site-header-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .site-header-actions {
+    gap: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .site-header-actions [data-mobile-nav-toggle] {
+    width: 2.75rem;
+    padding: 0.625rem;
+  }
 }
 
 @media (max-width: 359px) {
-  .site-header-brand { padding-left: 0.625rem; gap: 0.25rem; }
-  .site-header-wordmark { font-size: 0.875rem; }
+  .site-header-brand {
+    padding-left: 0.625rem;
+    gap: 0.25rem;
+  }
+  .site-header-wordmark {
+    font-size: 0.875rem;
+  }
 }
 
 /* Keep the Menu label visible on phones when identity and utilities still fit. */
@@ -560,7 +645,10 @@
       clip-path: none;
       font-size: 0.8125rem;
     }
-    .site-header-actions [data-mobile-nav-toggle] { width: auto; padding-inline: 0.625rem; }
+    .site-header-actions [data-mobile-nav-toggle] {
+      width: auto;
+      padding-inline: 0.625rem;
+    }
   }
 }
 
@@ -568,19 +656,30 @@
 
 /* Keep the full identity until enlarged text makes it collide with utilities. */
 @container site-header (max-width: 15rem) {
-  .site-header-wordmark { display: none; }
+  .site-header-wordmark {
+    display: none;
+  }
 }
 
 /* The contact action and its divider need about 60rem alongside the full nav. */
 @container site-header (width < 60rem) {
-  .site-header-contact { display: none; }
-  .site-header-actions { padding-left: 0; border-left: 0; }
+  .site-header-contact {
+    display: none;
+  }
+  .site-header-actions {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 /* The full desktop nav needs about 50rem; otherwise use the attached menu. */
 @container site-header (width < 50rem) {
-  .site-desktop-nav { display: none; }
-  .site-mobile-nav-toggle { display: inline-flex; }
+  .site-desktop-nav {
+    display: none;
+  }
+  .site-mobile-nav-toggle {
+    display: inline-flex;
+  }
 }
 
 @media (min-width: 640px) {
@@ -592,11 +691,15 @@
       height: 1px;
       clip-path: inset(50%);
     }
-    .site-mobile-nav-toggle { padding-inline: 0.625rem; }
+    .site-mobile-nav-toggle {
+      padding-inline: 0.625rem;
+    }
   }
 
   @container site-header (width < 22rem) {
-    .site-header-wordmark { display: none; }
+    .site-header-wordmark {
+      display: none;
+    }
   }
 }
 
@@ -614,23 +717,52 @@
 
 /* The narrowest bars also compact the identity and outer inset. */
 @container site-header (width < 12rem) {
-  .site-header-brand { min-width: 44px; padding-inline: 0.5rem 0.25rem; }
-  .site-header-actions { gap: 0.25rem; padding-right: 0.25rem; }
+  .site-header-brand {
+    min-width: 44px;
+    padding-inline: 0.5rem 0.25rem;
+  }
+  .site-header-actions {
+    gap: 0.25rem;
+    padding-right: 0.25rem;
+  }
 }
 
 /* Reserve space for navigation in short windows, including enlarged text. */
 @media (max-height: 500px) {
-  .site-header { padding-block: 8px; }
-  .site-header-shell, .site-header-brand { min-height: 56px; }
-  .site-header-mark { width: 32px; height: 32px; }
+  .site-header {
+    padding-block: 8px;
+  }
+  .site-header-shell,
+  .site-header-brand {
+    min-height: 56px;
+  }
+  .site-header-mark {
+    width: 32px;
+    height: 32px;
+  }
   .site-header-actions :is([data-theme-toggle-btn], [data-site-search-trigger]) {
     width: 44px;
     min-width: 44px;
     height: 44px;
     min-height: 44px;
   }
-  .site-header-actions [data-mobile-nav-toggle] { height: 44px; min-height: 44px; padding-block: 0; }
-  .site-mobile-nav-link { min-height: max(44px, 2.75rem); }
+  .site-header-actions [data-mobile-nav-toggle] {
+    height: 44px;
+    min-height: 44px;
+    padding-block: 0;
+  }
+  /* A short landscape window with enlarged text leaves the menu port about one row tall, so rows
+     keep the 44px target without a rem floor and set smaller display type, so at least one whole
+     row fits and the rest scroll in the port. */
+  .site-mobile-nav-surface {
+    gap: 0.75rem;
+    padding-block: 0.25rem 0.75rem;
+  }
+  .site-mobile-nav-link {
+    min-height: 44px;
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -641,28 +773,41 @@
   .site-desktop-nav-link,
   .site-mobile-nav-link,
   .site-mobile-nav-arrow,
-  .site-nav-contact-arrow { transition: none; }
+  .site-nav-contact-arrow {
+    transition: none;
+  }
   [data-mobile-nav-panel]:not([hidden]),
   [data-mobile-nav-panel][data-nav-closing],
   [data-mobile-nav-panel]:not([hidden], [data-nav-closing]) [data-mobile-nav-link],
-  [data-mobile-nav-backdrop]:not([hidden]) { animation: none; }
+  [data-mobile-nav-backdrop]:not([hidden]) {
+    animation: none;
+  }
 }
 
 /* ─── Back to Top Button ─────────────────────────────────────────────────────── */
 
 @utility back-to-top-button {
-  @apply fixed right-4 bottom-4 z-40 flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line/65 bg-surface px-2 py-2 pr-4 text-ink shadow-none sm:right-6 sm:bottom-6;
+  @apply fixed right-4 bottom-4 z-40 flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-line/65 bg-canvas px-2 py-2 pr-4 text-ink shadow-none sm:right-6 sm:bottom-6;
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
-  transition: opacity 180ms ease, background-color 180ms ease, visibility 180ms;
-  &:hover { background: hsl(var(--surface-muted)); }
-  &:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 4px; }
+  transition:
+    opacity 180ms ease,
+    background-color 180ms ease,
+    visibility 180ms;
+  &:hover {
+    background: hsl(var(--surface-muted));
+  }
+  &:focus-visible {
+    outline: 2px solid hsl(var(--ink));
+    outline-offset: 4px;
+  }
   @apply motion-reduce:transition-none;
 }
 
+/* v6: a pill with a round icon, like the header's round utilities. */
 @utility back-to-top-icon {
-  @apply grid size-8 place-items-center rounded-lg bg-surface-muted text-ink;
+  @apply grid size-8 place-items-center rounded-full bg-surface-muted text-ink;
 }
 
 @utility back-to-top-label {
@@ -673,4 +818,425 @@
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
+}
+
+/* An open travel country panel docks at the same corner; its close button and scroll take over
+   until it closes, so the button never covers the panel's controls (WCAG 2.4.11). */
+body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ─── v6 Monochrome shell ─────────────────────────────────────────────────────
+ * A quiet studio bar: the mark at the edge, dot-led links with collection counts,
+ * round utilities, and a black pill for contact. The bar is transparent over each
+ * page's opening and settles onto a blurred canvas once the reader scrolls.
+ * ─────────────────────────────────────────────────────────────────────────── */
+/* The bar's contents sit on the page gutter, so the mark starts on the first column line (with
+   the stage's `_` marks below it) and the last control ends on the last one. The scrolled
+   surface reaches past them by --site-bar-outset instead, so nothing shifts when it appears. */
+.site-header {
+  --site-bar-outset: clamp(0.5rem, calc(var(--mono-gutter) - 0.625rem), 0.75rem);
+  padding-block: 0.75rem;
+  padding-inline: var(--mono-gutter);
+}
+
+/* On the studio pages' ultrawide screens the bar spans the studio measure and its contents
+   scale in steps with the stage (--mono-shell-* in mono.css); elsewhere: 96rem at 1x. */
+.site-header-shell {
+  max-width: calc((var(--mono-shell-measure) - 2 * var(--mono-gutter)) / var(--mono-shell-zoom));
+  min-height: 4rem;
+  border-radius: 999px;
+  zoom: var(--mono-shell-zoom);
+}
+
+.site-header-shell::before {
+  inset: 0 calc(-1 * var(--site-bar-outset));
+  border: 1px solid hsl(var(--line) / 0.7);
+  border-radius: inherit;
+  background: hsl(var(--canvas) / 0.86);
+  backdrop-filter: blur(16px) saturate(1.2);
+  opacity: 0;
+}
+
+.site-header-shell[data-scrolled="true"]::before,
+.site-header-shell[data-header-frame][data-scrolled="true"]::before {
+  opacity: 1;
+}
+
+/* Without the scroll controller the bar stays solid over the page it covers. */
+@media (scripting: none) {
+  .site-header-shell[data-scrolled]::before {
+    opacity: 1;
+  }
+}
+
+/* The open menu hangs from the bar: both share one opaque canvas and a single outline. */
+[data-nav-visible] .site-header-shell::before {
+  border-bottom-color: transparent;
+  background: hsl(var(--canvas));
+  opacity: 1;
+}
+
+.site-header-shell[data-scrolled="true"] {
+  box-shadow: none;
+}
+
+/* The v5 shoulder joined the bar to a framed hero; v6 openings run full bleed. The brand and
+   the utilities keep their inner padding but hang it into the outset, so their contents meet
+   the gutter while hit areas and focus rings keep room. */
+.site-header-brand,
+.site-header-shell[data-header-frame][data-scrolled="false"] .site-header-brand {
+  min-height: 4rem;
+  margin-inline-start: calc(-1 * var(--site-bar-outset));
+  padding-inline: var(--site-bar-outset) 0.5rem;
+  border-radius: 999px;
+}
+
+.site-header-brand::after {
+  display: none;
+}
+
+.site-header-actions {
+  margin-inline-end: calc(-1 * var(--site-bar-outset));
+  padding-right: var(--site-bar-outset);
+}
+
+/* The open menu hangs from the surface, not from the contents, and its rows start under the
+   mark and end under the last control. */
+.site-mobile-nav {
+  left: calc(var(--mobile-nav-left, 1rem) - var(--site-bar-outset));
+  width: calc(var(--mobile-nav-width, calc(100% - 2rem)) + 2 * var(--site-bar-outset));
+}
+
+/* Less the surface's 1px outline. */
+.site-mobile-nav-surface {
+  padding-inline: calc(var(--site-bar-outset) - 1px);
+}
+
+/* ─── Logo ──────────────────────────────────────────────────────────────────
+ * The `>_` mark and the name as one line of type: the name's cap height equals the prompt's
+ * height (0.4 of the tile, so the font size is 0.55 of it), and with both centred the digits top
+ * out with the `>` and the baseline sits on the caret. The name takes a studio title's tones:
+ * ink, soft ink for the number, and the violet stop.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.site-header-brand {
+  --logo-size: 1.875rem;
+  gap: calc(0.3125 * var(--logo-size));
+}
+
+@media (min-width: 640px) {
+  .site-header-brand {
+    --logo-size: 2rem;
+  }
+}
+
+.site-header-mark {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  flex-shrink: 0;
+}
+
+/* The clip keeps each letter inside its line while it rises in or rolls. */
+.site-header-wordmark {
+  font-size: calc(0.55 * var(--logo-size));
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  clip-path: inset(0 -0.25em);
+}
+
+[data-site-logo-letter] {
+  display: inline-block;
+}
+
+[data-site-logo-letter="suffix"] {
+  color: hsl(var(--ink-soft));
+}
+
+[data-site-logo-letter="stop"] {
+  color: hsl(var(--brand-solid));
+}
+
+/* At this size the deep violet sinks into the night canvas; the light brand violet keeps the stop. */
+:root[data-theme="santi020k-dark"] [data-site-logo-letter="stop"] {
+  color: hsl(var(--brand));
+}
+
+/* Entrance, once per document load: the tile rises into its frame, the name follows letter by
+   letter, the prompt draws, and the caret types in and blinks four times (the column marks'
+   and the crosshair's rhythm, under WCAG's five seconds). While the first-visit greeting
+   covers the page (`data-intro`) it waits, so it plays as the panel clears. Client-side
+   navigation keeps the bar still; reduced motion, print, and forced colors show it at rest. */
+@keyframes site-logo-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes site-logo-draw {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+}
+
+@keyframes site-logo-type {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+[data-site-logo-tile],
+[data-site-logo-caret] {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+
+[data-site-logo-prompt] {
+  stroke-dasharray: 1 1.2;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  body:not([data-client-navigation]) .site-header {
+    & [data-site-logo-tile] {
+      animation: site-logo-rise 900ms var(--ease-mono) both;
+    }
+
+    & [data-site-logo-prompt] {
+      animation: site-logo-draw 520ms var(--ease-mono) 380ms both;
+    }
+
+    & [data-site-logo-caret] {
+      animation:
+        site-logo-type 360ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 700ms both,
+        mono-caret-blink 1060ms steps(1, end) 1100ms 4;
+    }
+
+    & [data-site-logo-letter] {
+      animation: site-logo-rise 900ms var(--ease-mono) calc(100ms + var(--letter-index, 0) * 30ms) both;
+    }
+  }
+
+  html[data-intro]
+    .site-header
+    :is([data-site-logo-tile], [data-site-logo-prompt], [data-site-logo-caret], [data-site-logo-letter]) {
+    animation-play-state: paused;
+  }
+}
+
+/* Hover and keyboard focus: the lockup rolls as one. The glyph scrolls up a line inside the
+   tile like a terminal and its twin takes its place, then the letters follow in a wave, each
+   replaced by a text-shadow twin rising from the line below, so the name is read once. Leaving
+   rolls it back the same way. Fine pointers only; elsewhere the lockup stays still. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-site-logo-glyph] {
+    transition: translate 560ms var(--ease-mono);
+  }
+
+  .site-header-wordmark [data-site-logo-letter] {
+    text-shadow: 0 1.2em currentcolor;
+    transition: translate 560ms var(--ease-mono) calc(40ms + var(--letter-index, 0) * 18ms);
+  }
+
+  .site-header-brand:is(:hover, :focus-visible) [data-site-logo-glyph] {
+    translate: 0 -80px;
+  }
+
+  .site-header-brand:is(:hover, :focus-visible) [data-site-logo-letter] {
+    translate: 0 -1.2em;
+  }
+}
+
+.site-desktop-nav {
+  gap: clamp(0.25rem, 1.8vw, 2.25rem);
+}
+
+/* Dots and counts widen each link: keep the attached menu until the full row fits. */
+@container site-header (width < 58rem) {
+  .site-desktop-nav {
+    display: none;
+  }
+  .site-mobile-nav-toggle {
+    display: inline-flex;
+  }
+}
+
+@container site-header (width < 66rem) {
+  .site-header-contact {
+    display: none;
+  }
+}
+
+.site-desktop-nav-link {
+  gap: 0.5rem;
+  padding-inline: 0.25rem;
+  border-radius: 0;
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.site-desktop-nav-link:hover {
+  background: transparent;
+}
+
+/* The studio nav dot: hidden and collapsed at rest, it slides in from the left on hover and
+   pushes the label along. The brand dot stays out for the current section. */
+@utility site-desktop-nav-dot {
+  width: 0;
+  height: 0.4375rem;
+  flex-shrink: 0;
+  margin-right: -0.5rem;
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  opacity: 0;
+  translate: -150% 0;
+  transition:
+    width 460ms var(--ease-mono),
+    margin 460ms var(--ease-mono),
+    translate 460ms var(--ease-mono),
+    opacity 220ms ease,
+    background-color 180ms ease;
+}
+
+.site-desktop-nav-link:is(:hover, :focus-visible, [aria-current="page"], [aria-current="true"]) .site-desktop-nav-dot {
+  width: 0.4375rem;
+  margin-right: 0;
+  opacity: 1;
+  translate: 0 0;
+}
+
+.site-desktop-nav-link:is([aria-current="page"], [aria-current="true"]) .site-desktop-nav-dot {
+  background: hsl(var(--brand));
+}
+
+.site-desktop-nav-link:is([aria-current="page"], [aria-current="true"])::after {
+  display: none;
+}
+
+@utility site-nav-count {
+  margin-left: -0.25rem;
+  color: hsl(var(--brand));
+  font-size: 0.6875em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.site-header-actions {
+  gap: 0.375rem;
+}
+
+.site-header-actions :is([data-theme-toggle-btn], [data-site-search-trigger]) {
+  border-radius: 999px;
+  color: hsl(var(--ink));
+}
+
+.site-header-actions :is([data-theme-toggle-btn], [data-site-search-trigger]):is(:hover, :active) {
+  background: hsl(var(--surface-strong) / 0.7);
+  color: hsl(var(--ink));
+}
+
+.site-nav-contact {
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+
+.site-nav-contact-label {
+  padding-inline: 1rem 0.25rem;
+}
+
+.site-nav-contact-arrow {
+  border-radius: 999px;
+  transition:
+    transform 320ms var(--ease-mono),
+    background-color 180ms ease;
+}
+
+.site-nav-contact:is(:hover, :focus-visible) .site-nav-contact-arrow {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+@media (min-width: 1200px) {
+  .site-header-actions {
+    border-left: 0;
+  }
+}
+
+.site-mobile-nav-toggle,
+.site-mobile-nav-toggle:hover,
+.site-mobile-nav-toggle[aria-expanded="true"] {
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--ink));
+}
+
+:root[data-theme="santi020k-dark"] .site-mobile-nav-toggle {
+  color: hsl(var(--ink));
+}
+
+/* Two parallel rules, as in the reference studio bar; the close icon replaces them. */
+@utility site-menu-lines {
+  display: grid;
+  width: 1.5rem;
+  gap: 0.3125rem;
+}
+
+.site-menu-lines > span {
+  display: block;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentcolor;
+  transition: transform 280ms var(--ease-mono);
+}
+
+.site-mobile-nav-toggle:hover .site-menu-lines > span:last-child {
+  transform: scaleX(0.6);
+  transform-origin: right;
+}
+
+.site-mobile-nav-surface {
+  border: 1px solid hsl(var(--line) / 0.7);
+  border-top: 0;
+  background: hsl(var(--canvas));
+  box-shadow: none;
+}
+
+.site-mobile-nav-link {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.site-mobile-nav-current {
+  border-radius: 999px;
+}
+
+.site-mobile-nav-link .site-nav-count {
+  margin-left: 0.125rem;
+  font-size: 0.42em;
+}
+
+@media (forced-colors: active) {
+  .site-desktop-nav-dot,
+  .site-desktop-nav-link:is([aria-current="page"], [aria-current="true"]) .site-desktop-nav-dot {
+    background: CanvasText;
+  }
+  .site-menu-lines > span {
+    background: ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-desktop-nav-dot,
+  .site-nav-contact-arrow,
+  .site-menu-lines > span {
+    transition: none;
+  }
 }

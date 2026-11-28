@@ -4,9 +4,9 @@ description: "How the v5 editorial redesign shipped while four earlier versions 
 publishDate: "2026-11-24T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "Five rounded page slabs on one shared plinth, the front one solid and lit and the four behind it preserved under glass cases"
   src: "./cover.webp"
-tags: ["astro", "web-design", "architecture", "personal-projects", "developer-experience"]
+tags: ["astro", "frontend", "architecture", "product-engineering", "developer-experience"]
 postType: "Case Study"
 ---
 

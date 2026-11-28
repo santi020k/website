@@ -1,5 +1,3 @@
-import { getTechnologyPath, getTechnologySlug } from '@/utils/links'
-
 import { resumeSkillGroups } from '@/data/resume'
 import type { Locale } from '@/i18n'
 import type { pageTranslator } from '@/i18n/page-copy'
@@ -16,11 +14,14 @@ export const resumeHistoryPaths = [
   'src/site.config.ts'
 ]
 
-/** Skill labels link to their technology archive when a project uses that technology. */
-export const getResumeSkillGroups = (t: PageTranslate, projectTechnologies: readonly string[]) => {
-  const technologySlugs = new Set(projectTechnologies.map(getTechnologySlug))
+/**
+ * Skill labels link to their evidence: the technology archive when one exists, or the one
+ * project that uses it (createTechnologyLinks in src/data/project.ts). Unused skills stay text.
+ */
+type TechnologyHref = (technology: string) => string | undefined
 
-  return resumeSkillGroups.map(group => ({
+export const getResumeSkillGroups = (t: PageTranslate, technologyHref: TechnologyHref) =>
+  resumeSkillGroups.map(group => ({
     title: t(group.title),
     skills: group.skills.map(skill => {
       let label: string
@@ -40,14 +41,12 @@ export const getResumeSkillGroups = (t: PageTranslate, projectTechnologies: read
         technology = skill.technology
       }
 
-      const href = technologySlugs.has(getTechnologySlug(technology)) ? getTechnologyPath(technology) : undefined
-
-      return { label, href }
+      return { label, href: technologyHref(technology) }
     })
   }))
-}
 
-export const getResumeSummary = (locale: Locale, t: PageTranslate, years: number) => (locale === 'es' ?
-  `Líder de ingeniería y arquitecto full-stack con más de ${years} años construyendo productos sólidos, ` :
-  `Engineering leader and full-stack architect with ${years}+ years building resilient products, `) +
+export const getResumeSummary = (locale: Locale, t: PageTranslate, years: number) =>
+  (locale === 'es'
+    ? `Líder de ingeniería y arquitecto full-stack con más de ${years} años construyendo productos sólidos, `
+    : `Engineering leader and full-stack architect with ${years}+ years building resilient products, `) +
   t('page.modernizingFrontendSystemsAndHelpingTeams')

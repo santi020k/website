@@ -1,18 +1,7 @@
 {
   // This matches the value configured on the autoformatter
-  "editor.rulers": [80],
+  "editor.rulers": [120],
 
-  // An array of language ids which should be validated by ESLint
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "markdown",
-    "astro",
-    "md",
-    "mdx"
-  ],
   // When enabled, will trim trailing whitespace when saving a file.
   "files.trimTrailingWhitespace": true,
 
@@ -34,11 +23,13 @@
 
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  // Biome lints and formats through pawl's generated biome.json; fix and sort imports on save.
+  "editor.codeActionsOnSave": {
+    "source.fixAll.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
   },
-  "[scss]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][css]": {
+    "editor.defaultFormatter": "biomejs.biome"
   },
   "files.exclude": {
     "**/.git": true,
@@ -49,8 +40,5 @@
     "**/Thumbs.db": true,
     "**/node_modules": false
   },
-  "[typescript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "json.trace.server": "verbose",
+  "json.trace.server": "verbose"
 }

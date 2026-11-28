@@ -14,18 +14,21 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await page.goto('/work/')
     const section = page.getByRole('region', { name: 'Career at a glance' })
-    const articles = section.getByRole('article')
+    // Home's counter tiles: a (Label), an index, the figure counting up, a caption, and a source.
+    const articles = section.locator('[data-work-stat]')
 
-    await expect(articles).toHaveCount(highlights.length)
+    await expect(section.getByRole('listitem')).toHaveCount(highlights.length)
     for (const highlight of highlights) {
-      const article = section.getByRole('article', { name: highlight.label })
+      const article = articles.filter({ has: page.locator('[data-work-stat-label]', { hasText: highlight.label }) })
 
-      await expect(article.getByRole('heading', { level: 2 })).toHaveText(highlight.label)
-      await expect(article.locator('.work-stat-value')).toHaveText(highlight.value)
-      await expect(article.locator('[data-work-stat-copy] > p')).toHaveText(highlight.description)
+      await expect(article).toHaveCount(1)
+      await expect(article.locator('[data-work-stat-label]')).toHaveText(highlight.label)
+      await expect(article.locator('[data-ui-animated-number-output]')).toHaveText(highlight.value)
+      await expect(article.locator('[data-work-stat-description]')).toHaveText(highlight.description)
     }
-    await expect(section.getByRole('article', { name: 'Professional roles' }).locator('.work-stat-value'))
-      .toHaveText(String(await page.locator('[data-career-timeline] [data-timeline-row]').count()))
+    await expect(
+      articles.filter({ hasText: 'Professional roles' }).locator('[data-ui-animated-number-output]')
+    ).toHaveText(String(await page.locator('[data-work-timeline] [data-work-row-item]').count()))
     for (const width of [320, 390, 768, 1024, 1440]) {
       for (const size of [100, 200]) {
         await page.setViewportSize({ width, height: 1000 })
@@ -33,28 +36,36 @@ for (const theme of ['light', 'dark'] as const) {
           document.documentElement.style.fontSize = `${textSize}%`
           await document.fonts.ready
         }, size)
-        const overflow = await articles.evaluateAll(rows => rows.flatMap(row => {
-          const bounds = row.getBoundingClientRect()
+        const overflow = await articles.evaluateAll(rows =>
+          rows.flatMap(row => {
+            const bounds = row.getBoundingClientRect()
 
-          return [...row.querySelectorAll('h2, p, a')].filter(copy => {
-            const range = document.createRange()
+            return [...row.querySelectorAll('p, a, [data-ui-animated-number-output]')]
+              .filter(copy => {
+                const range = document.createRange()
 
-            range.selectNodeContents(copy)
-            return [...range.getClientRects()].some(rect => rect.width > 0 && (
-              rect.left < Math.max(0, bounds.left) - 1 ||
-              rect.right > Math.min(innerWidth, bounds.right) + 1 ||
-              rect.bottom > bounds.bottom + 1
-            ))
-          }).map(copy => copy.textContent)
-        }))
+                range.selectNodeContents(copy)
+                return [...range.getClientRects()].some(
+                  rect =>
+                    rect.width > 0 &&
+                    (rect.left < Math.max(0, bounds.left) - 1 ||
+                      rect.right > Math.min(innerWidth, bounds.right) + 1 ||
+                      rect.bottom > bounds.bottom + 1)
+                )
+              })
+              .map(copy => copy.textContent)
+          })
+        )
 
         expect(overflow, `Career at a glance at ${width}px and ${size}% must fit`).toEqual([])
-        const overlaps = await articles.evaluateAll(rows => rows.some(row => {
-          const value = row.querySelector('.work-stat-value')?.getBoundingClientRect()
-          const copy = row.querySelector('[data-work-stat-copy]')?.getBoundingClientRect()
+        const overlaps = await articles.evaluateAll(rows =>
+          rows.some(row => {
+            const value = row.querySelector('[data-ui-animated-number-output]')?.getBoundingClientRect()
+            const copy = row.querySelector('[data-work-stat-description]')?.getBoundingClientRect()
 
-          return value && copy && value.right > copy.left + 1 && value.bottom > copy.top + 1
-        }))
+            return value && copy && value.bottom > copy.top + 1
+          })
+        )
 
         expect(overlaps, 'Figures must not overlap their explanations').toBe(false)
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
@@ -67,15 +78,17 @@ for (const theme of ['light', 'dark'] as const) {
 test('career evidence captions reach the relevant sections and preserve keyboard focus', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const sources = [
-    { name: 'Explore the timeline', href: '#experience-heading', heading: 'The work, over time.' },
-    { name: 'Explore the toolkit', href: '#tools-heading', heading: 'The tools behind the work.' },
+    { name: 'Explore the timeline', href: '#experience-heading', heading: 'The work, over time' },
+    { name: 'Explore the toolkit', href: '#tools-heading', heading: 'The tools behind the work' },
     { name: 'Void.GG · What I led', href: '/portfolio/void/#what-i-led', heading: 'What I led' },
     { name: 'Void.GG · Key outcomes', href: '/portfolio/void/#key-outcomes', heading: 'Key outcomes' }
   ]
 
   for (const source of sources) {
     await page.goto('/work/')
-    const link = page.getByRole('region', { name: 'Career at a glance' }).getByRole('link', { name: source.name, exact: true })
+    const link = page
+      .getByRole('region', { name: 'Career at a glance' })
+      .getByRole('link', { name: source.name, exact: true })
 
     await expect(link).toHaveAttribute('href', source.href)
     await link.focus()
@@ -96,26 +109,29 @@ for (const route of ['/work/', '/es/work/']) {
         document.documentElement.style.fontSize = '200%'
         await document.fonts.ready
       })
-      const broken = await page.locator('#work-heading, [data-work-eyebrow-copy]').evaluateAll(elements => elements.flatMap(element => {
-        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-        const words: string[] = []
-        let node = walker.nextNode()
+      const broken = await page.locator('#work-heading, [data-work-eyebrow-copy]').evaluateAll(elements =>
+        elements.flatMap(element => {
+          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+          const words: string[] = []
+          let node = walker.nextNode()
 
-        while (node) {
-          for (const match of (node.textContent ?? '').matchAll(/\p{L}+/gu)) {
-            const range = document.createRange()
+          while (node) {
+            for (const match of (node.textContent ?? '').matchAll(/\p{L}+/gu)) {
+              const range = document.createRange()
 
-            range.setStart(node, match.index)
-            range.setEnd(node, match.index + match[0].length)
-            const lines = new Set([...range.getClientRects()]
-              .filter(rect => rect.width > 0).map(rect => Math.round(rect.y)))
+              range.setStart(node, match.index)
+              range.setEnd(node, match.index + match[0].length)
+              const lines = new Set(
+                [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.y))
+              )
 
-            if (lines.size > 1) words.push(match[0])
+              if (lines.size > 1) words.push(match[0])
+            }
+            node = walker.nextNode()
           }
-          node = walker.nextNode()
-        }
-        return words
-      }))
+          return words
+        })
+      )
 
       expect(broken, `Headline and eyebrow words must stay whole at ${width}px`).toEqual([])
       const actions = page.locator('[data-work-hero-actions] a')

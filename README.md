@@ -34,15 +34,15 @@ This site documents the work and the decisions behind it.
 
 ## Explore the site
 
-| Start here | What you’ll find |
-| --- | --- |
-| [Experience](https://santi020k.com/work/) / [Case studies](https://santi020k.com/portfolio/) | Engineering roles and the systems behind the work. |
-| [Projects](https://santi020k.com/projects/) | Developer tools and personal products, with their technology stacks. |
-| [Writing](https://santi020k.com/blog/) · [RSS](https://santi020k.com/feed.xml) | Articles on engineering, developer tools, and life outside work. |
-| [Speaking](https://santi020k.com/speaking/) | Talks, workshops, and community work. |
-| [Travel](https://santi020k.com/travel/) | An interactive country map and personal travel notebook. |
-| [Résumé](https://santi020k.com/resume/) | A web résumé and concise or full PDF downloads. |
-| [Website history](https://santi020k.com/history/) | Five design eras, with four archives you can explore. |
+| Start here                                                                                   | What you’ll find                                                     |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [Experience](https://santi020k.com/work/) / [Case studies](https://santi020k.com/portfolio/) | Engineering roles and the systems behind the work.                   |
+| [Projects](https://santi020k.com/projects/)                                                  | Developer tools and personal products, with their technology stacks. |
+| [Writing](https://santi020k.com/blog/) · [RSS](https://santi020k.com/feed.xml)               | Articles on engineering, developer tools, and life outside work.     |
+| [Speaking](https://santi020k.com/speaking/)                                                  | Talks, workshops, and community work.                                |
+| [Travel](https://santi020k.com/travel/)                                                      | An interactive country map and personal travel notebook.             |
+| [Résumé](https://santi020k.com/resume/)                                                      | A web résumé and concise or full PDF downloads.                      |
+| [Website history](https://santi020k.com/history/)                                            | Six design eras, with five archives you can explore.                 |
 
 The site is available in English and Spanish, with keyboard search, light and dark themes, and
 reduced motion support. See the [accessibility statement](https://santi020k.com/accessibility/)
@@ -69,34 +69,34 @@ for the scope of testing and how to report a problem.
   </tr>
 </table>
 
-*Project artwork generated from this repository.*
+_Project artwork generated from this repository._
 
 ## How the site works
 
-| Foundation | What it does here |
-| --- | --- |
-| **Astro 7 + TypeScript** | Static pages, typed content collections, Markdown/MDX, and View Transitions. |
-| **Lumen 5 + Tailwind CSS v4** | Accessible Astro primitives, shared semantic tokens, and site-owned editorial composition. |
-| **Native JavaScript** | Search, filtering, sharing, and progressive enhancement without a frontend framework runtime. |
-| **Cloudflare Pages** | Production deployment from reviewed `main`, with versioned redirects, caching, and security headers. |
+| Foundation                    | What it does here                                                                                    |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Astro 7 + TypeScript**      | Static pages, typed content collections, Markdown/MDX, and View Transitions.                         |
+| **Lumen 5 + Tailwind CSS v4** | Accessible Astro primitives, shared semantic tokens, and site-owned editorial composition.           |
+| **Native JavaScript**         | Search, filtering, sharing, and progressive enhancement without a frontend framework runtime.        |
+| **Cloudflare Pages**          | Production deployment from reviewed `main`, with versioned redirects, caching, and security headers. |
 
 Architecture notes, content authoring rules, search, and date handling are collected in the
 [developer guide](docs/development.md).
 
 ### Developer tools used here
 
-| Project | Its boundary here |
-| --- | --- |
-| [Lumen UI](https://github.com/santi020k/lumen) | Astro components, semantic tokens, motion, and public styling hooks. |
-| [Santi020k Theme](https://github.com/santi020k/santi020k-theme) | Shared brand tokens and canonical product URLs. |
-| [OG](https://github.com/santi020k/og) | Generated social artwork, versioned manifests, and metadata audits. |
-| [ESLint Config Basic](https://github.com/santi020k/eslint-config-basic) | Coordinated Astro, TypeScript, browser-test, and tooling rules. |
-| [Quality](https://github.com/santi020k/quality) / [Commitprompt](https://github.com/santi020k/commitprompt) | Repository hooks and validated Conventional Commits. |
-| [Astro Doctor](https://github.com/santi020k/astro-doctor) | Changed-code diagnostics in pull requests. |
+| Project                                                                                                     | Its boundary here                                                                      |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [Lumen UI](https://github.com/santi020k/lumen)                                                              | Astro components, semantic tokens, motion, and public styling hooks.                   |
+| [Santi020k Theme](https://github.com/santi020k/santi020k-theme)                                             | Shared brand tokens and canonical product URLs.                                        |
+| [OG](https://github.com/santi020k/og)                                                                       | Generated social artwork, versioned manifests, and metadata audits.                    |
+| [Pawl](https://github.com/santi020k/pawl)                                                                   | Biome lint and format rules from one standard, with a ratchet that fails new findings. |
+| [Quality](https://github.com/santi020k/quality) / [Commitprompt](https://github.com/santi020k/commitprompt) | Quality v2 hooks, impact shadow plans, and validated Conventional Commits.             |
+| [Astro Doctor](https://github.com/santi020k/astro-doctor)                                                   | Changed-code diagnostics in pull requests.                                             |
 
 ## Run it locally
 
-Use **Node.js 24+** and **pnpm 11.25.0**, as declared in `package.json`.
+Use **Node.js 24+** and **pnpm 11.28.13**, as declared in `package.json`.
 
 ```bash
 git clone https://github.com/santi020k/website.git
@@ -129,27 +129,28 @@ Lighthouse audits; [CONTRIBUTING.md](CONTRIBUTING.md) covers review evidence.
 
 ## Documentation
 
-| Resource | Use it for |
-| --- | --- |
-| [Contributing](CONTRIBUTING.md) | Setup, validation, contribution scope, and review evidence. |
-| [Developer guide](docs/development.md) | Architecture notes, content rules, source map, checks, and generated assets. |
-| [Lumen integration](docs/lumen-integration.md) | Components, stable styling hooks, and v5 upgrade checks. |
-| [Theming](docs/theming.md) / [Brand](docs/brand-guidelines.md) | Theme behavior and visual standards. |
-| [Sitemaps](docs/sitemaps.md) | Canonical routes and cross-site search discovery. |
-| [Deployment](docs/deployment.md) | Release automation, environment setup, smoke checks, and rollback. |
-| [Release checklist](docs/release-checklist.md) | Gates for the release in flight; earlier logs are in [docs/archive](docs/archive/README.md). |
-| [Cache strategy](docs/cache-strategy.md) | Browser and edge cache behavior. |
-| [Security](.github/SECURITY.md) / [Incident response](docs/incident-response.md) | Private vulnerability reports and recovery. |
-| [Observability](docs/observability.md) | Existing diagnostic boundaries and operational evidence. |
-| [Changelog](CHANGELOG.md) | Version history. |
+| Resource                                                                         | Use it for                                                                                   |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [Contributing](CONTRIBUTING.md)                                                  | Setup, validation, contribution scope, and review evidence.                                  |
+| [Developer guide](docs/development.md)                                           | Architecture notes, content rules, source map, checks, and generated assets.                 |
+| [Lumen integration](docs/lumen-integration.md)                                   | Components, stable styling hooks, and v5 upgrade checks.                                     |
+| [Theming](docs/theming.md) / [Brand](docs/brand-guidelines.md)                   | Theme behavior and visual standards.                                                         |
+| [Sitemaps](docs/sitemaps.md)                                                     | Canonical routes and cross-site search discovery.                                            |
+| [Deployment](docs/deployment.md)                                                 | Release automation, environment setup, smoke checks, and rollback.                           |
+| [Release checklist](docs/release-checklist.md)                                   | Gates for the release in flight; earlier logs are in [docs/archive](docs/archive/README.md). |
+| [Cache strategy](docs/cache-strategy.md)                                         | Browser and edge cache behavior.                                                             |
+| [Security](.github/SECURITY.md) / [Incident response](docs/incident-response.md) | Private vulnerability reports and recovery.                                                  |
+| [Observability](docs/observability.md)                                           | Existing diagnostic boundaries and operational evidence.                                     |
+| [Changelog](CHANGELOG.md)                                                        | Version history.                                                                             |
 
 ## Website history
 
-The [History page](https://santi020k.com/history/) presents five design eras. The current Astro app remains at the root;
-`apps/v1`, `apps/v2`, `apps/v3`, and `apps/v4` preserve usable historical websites. pnpm
-workspaces share one maintained dependency catalog and lockfile; Turborepo builds
-one combined static deployment. See [website history](docs/website-history.md)
-for snapshots, SEO, storage isolation, and screenshot capture commands.
+The [History page](https://santi020k.com/history/) presents six design eras. The current Astro app remains at the root;
+`apps/v5` preserves the v5 website, and v1–v4 are frozen builds in
+`packages/website-history/archives/` that the build unpacks under `/v1/`–`/v4/`, so their old
+sources no longer need maintenance. pnpm workspaces share one maintained dependency catalog and
+lockfile; Turborepo builds one combined static deployment. See [website history](docs/website-history.md)
+for freezing an era, snapshots, SEO, storage isolation, and screenshot capture commands.
 
 ### Website history film
 

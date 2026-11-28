@@ -2,8 +2,8 @@
 title: "Coolstead: refrigeración para Mac con la seguridad primero"
 description: "Qué implica diseñar una utilidad nativa de control de ventiladores con solicitudes limitadas, sensores inválidos, comportamiento reversible y macOS como última capa de seguridad."
 coverImage:
-  alt: "Señales de sensores térmicos atraviesan límites de seguridad mediante un ventilador central"
-sourceHash: "b8d42b4d2d8e"
+  alt: "Un ventilador dentro de un marco protector redondeado expulsa una cinta de aire cian, junto a un dial cuya aguja queda contenida entre dos topes"
+sourceHash: "37a50a86ba05"
 ---
 
 La versión más simple de una aplicación de control de ventiladores también es la versión que no quiero construir.

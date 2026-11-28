@@ -40,10 +40,10 @@ const destination = localizePath(`${Astro.url.pathname}${Astro.url.search}`, tar
     justify-content: center;
     gap: .5rem;
     padding: .5rem .75rem;
-    border: 1px solid hsl(var(--line) / .8);
-    border-radius: .625rem;
-    background: hsl(var(--surface) / .6);
-    color: hsl(var(--ink-soft));
+    border: 1px solid hsl(var(--line));
+    border-radius: 999px;
+    background: transparent;
+    color: hsl(var(--ink));
     font-size: .75rem;
     font-weight: 600;
     line-height: 1.4;
@@ -51,8 +51,8 @@ const destination = localizePath(`${Astro.url.pathname}${Astro.url.search}`, tar
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
   [data-language-switch]:hover {
-    border-color: hsl(var(--accent) / .5);
-    background: hsl(var(--brand-soft));
+    border-color: hsl(var(--ink));
+    background: transparent;
     color: hsl(var(--ink));
   }
   [data-language-switch]:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }

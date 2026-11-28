@@ -1,7 +1,6 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
 import Link from '@santi020k/lumen-astro/components/Link'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
 import { getLocale } from '@/i18n'
 import { projectStoryTranslator } from '@/i18n/project-story'
@@ -63,7 +62,7 @@ const { introduction, responsibility, examples } = Astro.props
     color: hsl(var(--consumer-accent));
     text-decoration: none;
   }
-  [data-consumer-link] strong { min-width: 0; color: hsl(var(--ink)); font-size: 1.125rem; font-weight: 500; line-height: 1.5; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  [data-consumer-link] strong { min-width: 0; color: hsl(var(--ink)); font-size: 1.125rem; font-weight: 500; line-height: 1.5; letter-spacing: -0.012em; overflow-wrap: anywhere; }
   [data-consumer-description] { grid-column: 1; min-width: 0; color: hsl(var(--ink-soft)); font-size: 0.875rem; line-height: 1.75; overflow-wrap: anywhere; }
   [data-consumer-description] code { border-radius: 0.25rem; background: hsl(var(--brand-soft) / 0.45); padding: 0.125rem 0.25rem; color: hsl(var(--consumer-accent)); font-size: 0.85em; }
   [data-consumer-arrow] { grid-column: 2; grid-row: 1; align-self: center; }

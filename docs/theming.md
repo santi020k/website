@@ -5,24 +5,28 @@ appearances. The selective `@santi020k/lumen-astro/styles/themes/santi020k.css` 
 loads this palette and its editorial component styling alongside `styles/foundation.css`. Lumen generates the colors from the shared
 `@santi020k/theme/site.css` source; do not import a second color palette over it.
 
-`src/styles/global.css` loads the adapter's `tailwind.css` bridge and
-`@santi020k/theme/typography.css`. The Theme package still owns fonts, brand assets,
-syntax highlighting, and product URLs. Website-only extensions live in
+`src/styles/global.css` loads the adapter's `tailwind.css` bridge. The Theme package still owns
+brand assets, syntax highlighting, and product URLs. The site declares its own font faces in
+`src/styles/partials/base.css`, each limited by `unicode-range` to the characters it ships, and
+its font stacks in `src/styles/partials/tokens.css`. Do not import
+`@santi020k/theme/typography.css`: its Montserrat faces have no `unicode-range`, so any character
+outside the site's faces downloads a 200 KB file (see
+[upstream improvements](upstream-improvements.md)). Website-only extensions live in
 `src/styles/partials/tokens.css`.
 
-## Shared sculpted design
+## Shared Monochrome design
 
-The [sculpted style guide](sculpted-style-guide.md) defines the new homepage typography,
-solid surfaces, spacing, buttons, and responsive compositions. It builds on the same shared
-tokens. Supporting pages, policy pages, archives, and article/project details now use
-`partials/remaining-pages.css`; article prose and resume print rules retain their reading contracts.
-The [remaining-page checklist](remaining-page-designs.md) records coverage and validation.
+The [Monochrome style guide](monochrome-style-guide.md) defines the v6 typography, surfaces,
+spacing, pills, and page shapes. It builds on the same shared tokens. Studio pages share
+`styles/components/mono-page.css`; each route adds its own file in `styles/pages/`. Article
+prose and resume print rules retain their reading contracts.
 
 ## Token Layers
 
 1. **Lumen appearance**: the named root theme supplies semantic colors, contrast preferences,
    and editorial primitive styles. The adapter's Tailwind bridge maps semantic color utilities.
-2. **Typography**: the Theme package supplies the Montserrat stacks; the site loads its fonts.
+2. **Typography**: the Theme package supplies the base stacks; `tokens.css` puts Inter Variable
+   first, with Montserrat as the fallback, and the site loads both fonts.
 3. **Website extensions**: local font mappings, shapes, shadows, and animation shorthands.
    `--theme-bg` aliases Lumen's `--canvas`; `--glow` aliases its `--accent`.
 4. **Base and utilities**: site styles consume those tokens without a duplicate color palette.

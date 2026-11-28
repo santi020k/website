@@ -1,0 +1,68 @@
+---
+/**
+ * Related case studies, after the reference studio's "Related Works": covers side by side, each
+ * with its name and year mark underneath and the role in soft ink. The whole card is one link,
+ * named by its title. Where the motion engine runs, each cover lifts the shared curtain as it
+ * enters, and on fine pointers the crosshair opens into the "View case study" pill.
+ * Styles live in styles/pages/case-study.css.
+ */
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import YearMark from '@/components/atoms/YearMark.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getPortfolioPath } from '@/utils/links'
+import { getProjectCoverForUsage } from '@/utils/project-cover'
+
+interface Props {
+  /** Entries already localized for the page. */
+  projects: CollectionEntry<'project'>[]
+  /** Accessible name of the list, such as the id of the section heading. */
+  labelledBy?: string | undefined
+}
+
+const { labelledBy, projects } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const tp = pageTranslator(locale)
+
+const cards = projects.map(project => ({
+  id: project.id,
+  cover: getProjectCoverForUsage(project.data.coverImage, 'hero'),
+  href: localizePath(getPortfolioPath(project.id), locale),
+  lang: project.data.contentLocale,
+  role: project.data.role ? localizeCollectionSource(locale, project.data.role) : t('collection.engineering'),
+  surface: project.data.brand.surface,
+  title: project.data.title,
+  year: project.data.startingDate.getUTCFullYear()
+}))
+---
+
+{cards.length > 0 && (
+  <ol aria-labelledby={labelledBy} data-case-related-list data-count={cards.length}>
+    {cards.map(card => (
+      <li>
+        <a data-case-related-card data-mono-cursor={tp('page.viewCaseStudy')} href={card.href}>
+          <span aria-hidden="true" class="mono-frame" data-case-related-frame data-mono-mask style={`--card-surface: ${card.surface}`}>
+            {card.cover && (
+              <Image
+                alt=""
+                src={card.cover}
+                widths={[480, 800, 1200, 1600]}
+                sizes="(min-width: 60rem) 46vw, 92vw"
+                loading="lazy"
+              />
+            )}
+          </span>
+          <span data-case-related-meta>
+            <h3 data-case-related-title lang={card.lang}>{card.title}</h3>
+            <YearMark year={card.year} />
+          </span>
+          <span data-case-related-role>{card.role}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+)}

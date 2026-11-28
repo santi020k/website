@@ -52,8 +52,7 @@ startingDate: "1 May 2025"                           # Required, format: "D Mon 
 endingDate: "1 Dec 2025"                             # Optional, omit for "Present"
 liveDemoUrl: "https://example.com"                   # Optional, must be valid URL
 githubUrl: "https://github.com/user/repo"            # Optional, must be valid URL
-typesId: "professional"                              # Optional: "professional", "personal", or "experimental"
-orderInTypes: 1                                      # Optional, controls sort order within type
+kind: "work"                                         # Required: "work", "project", or "community"
 draft: false                                         # Optional, default false
 seoTitle: "Custom SEO Title"                         # Optional
 seoDescription: "Custom meta description for SEO"    # Optional
@@ -81,13 +80,13 @@ Follow the established content patterns from existing entries (e.g., `void/index
 
 ### 5. Available Project Types
 
-| `typesId` | Tab Label | Description |
+| `kind` | Listed on | Description |
 | :--- | :--- | :--- |
-| `professional` | Professional Work | Client and company projects |
-| `personal` | Personal Projects | Passion-driven initiatives |
-| `experimental` | *(if defined)* | Experimental explorations |
+| `work` | `/work/` | Roles, client, and company work |
+| `project` | `/projects/` | Independent builds (also needs a `purpose`) |
+| `community` | `/about/` and the portfolio | Community organizing |
 
-Project categories are defined by the `typesId` enum in `src/content.config.ts`. Update the schema and its consumers together if a category changes.
+Project kinds are defined by the `kind` enum in `src/content.config.ts`. Update the schema and its consumers together if a kind changes.
 
 ### 6. Verify
 

@@ -5,6 +5,9 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 test.describe('Accessibility states', () => {
   test('homepage passes a11y when mobile navigation is open', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
+    // v6 reveals copy, covers and the footer with scroll-scrubbed motion that the shared
+    // animation wait cannot settle, so the audit measures the settled page under reduced motion.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
 
     const menuToggle = page.locator('[data-mobile-nav-toggle]')
@@ -69,23 +72,24 @@ test.describe('Accessibility states', () => {
     const alphabetical = page.getByRole('button', { name: 'A → Z' })
     const topics = page.locator('#tags-list > [data-label]')
 
-    await expect(byCount).toHaveAttribute('aria-pressed', 'true')
-    await expect(alphabetical).toHaveAttribute('aria-pressed', 'false')
-
-    await alphabetical.press('Enter')
-
+    // v6 opens the index alphabetically, like a directory; "By count" restores frequency order.
+    await expect(alphabetical).toHaveAttribute('aria-pressed', 'true')
     await expect(byCount).toHaveAttribute('aria-pressed', 'false')
-    await expect(alphabetical).toHaveAttribute('aria-pressed', 'true')
-    await expect(topics.first()).toHaveAttribute('data-label', 'accessibility')
 
-    await alphabetical.press('Space')
+    await byCount.press('Enter')
 
-    await expect(alphabetical).toHaveAttribute('aria-pressed', 'true')
+    await expect(alphabetical).toHaveAttribute('aria-pressed', 'false')
+    await expect(byCount).toHaveAttribute('aria-pressed', 'true')
+    await expect(topics.first()).toHaveAttribute('data-label', 'developer-experience')
 
-    await byCount.click()
+    await byCount.press('Space')
 
     await expect(byCount).toHaveAttribute('aria-pressed', 'true')
-    await expect(alphabetical).toHaveAttribute('aria-pressed', 'false')
-    await expect(topics.first()).toHaveAttribute('data-label', 'developer-experience')
+
+    await alphabetical.click()
+
+    await expect(alphabetical).toHaveAttribute('aria-pressed', 'true')
+    await expect(byCount).toHaveAttribute('aria-pressed', 'false')
+    await expect(topics.first()).toHaveAttribute('data-label', 'accessibility')
   })
 })

@@ -1,0 +1,280 @@
+@utility maker-hero {
+  --hero-rule: hsl(var(--line) / 0.65);
+  --hero-radius: 0.625rem;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  color: hsl(var(--ink));
+  letter-spacing: -0.025em;
+}
+
+@utility maker-hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  min-height: 32rem;
+  padding-block: 1.75rem 2.5rem;
+}
+
+@utility maker-hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+@utility maker-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 2.125rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+@utility maker-hero-signal {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: hsl(var(--brand));
+  box-shadow: 3px -3px 0 hsl(var(--brand) / 0.22);
+}
+
+.maker-hero h1 {
+  position: relative;
+  width: max-content;
+  max-width: 112%;
+  margin: 0;
+  font-size: clamp(3.125rem, 6.1vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.073em;
+}
+
+.maker-hero h1 > span {
+  display: block;
+}
+
+@utility maker-hero-emphasis {
+  color: hsl(var(--brand));
+}
+
+:root[data-theme="santi020k-dark"] body:has([data-home-hero]) .section-label.text-brand,
+:root[data-theme="santi020k-dark"] .maker-hero-emphasis {
+  color: hsl(var(--accent));
+}
+
+@utility maker-hero-description {
+  max-width: 26rem;
+  margin-top: 1.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+@utility maker-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.625rem;
+  margin-top: 1.875rem;
+}
+
+.maker-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.125rem;
+  max-width: 100%;
+  white-space: normal;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+@utility maker-hero-primary {
+  padding: 0.375rem 0.4375rem 0.375rem 1.125rem;
+  border: 1px solid hsl(var(--ink));
+  border-radius: var(--hero-radius);
+  color: hsl(var(--surface));
+  background: hsl(var(--ink));
+}
+
+.maker-hero-primary:hover {
+  background: hsl(var(--ink-soft));
+}
+
+@utility maker-hero-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.375rem;
+  background: hsl(var(--surface));
+  color: hsl(var(--ink));
+}
+
+@utility maker-hero-secondary {
+  color: hsl(var(--ink));
+  border-radius: 0.5rem;
+}
+
+.maker-hero-secondary:hover {
+  color: hsl(var(--brand));
+}
+
+.maker-hero-actions svg,
+.maker-hero-shelf svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.maker-hero a:focus-visible {
+  outline: 2px solid hsl(var(--brand));
+  outline-offset: 5px;
+}
+
+@utility maker-hero-visual {
+  position: relative;
+  width: min(100%, 22rem);
+  min-width: 0;
+  margin: 0 0 0 auto;
+}
+
+@utility maker-hero-portrait-frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.5rem;
+  background: hsl(var(--surface-muted));
+}
+
+@utility maker-hero-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+@utility maker-hero-caption {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+
+.maker-hero-caption [data-home-portrait-name] {
+  font-weight: 500;
+}
+
+@utility maker-hero-shelf {
+  display: grid;
+  grid-template-columns: 0.65fr 1.4fr 1.5fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  border-top: 1px solid var(--hero-rule);
+  padding-block: 1.25rem;
+  scroll-margin-top: 8rem;
+}
+
+@utility maker-hero-shelf-label {
+  color: hsl(var(--ink-soft));
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+@utility maker-hero-project {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  min-width: 0;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3rem;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 1px solid var(--hero-rule);
+  color: hsl(var(--ink));
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+@utility maker-hero-project-logo {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  object-fit: contain;
+}
+
+@utility maker-hero-project-arrow {
+  margin-left: auto;
+}
+
+@utility maker-hero-index {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding-inline: 0.25rem;
+  color: hsl(var(--ink));
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maker-hero a {
+    transition: none;
+  }
+}
+
+@media (max-width: 63.999rem) {
+  .maker-hero h1 {
+    font-size: clamp(2.625rem, 6.2vw, 4.5rem);
+  }
+  .maker-hero-actions {
+    gap: 0.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .maker-hero-eyebrow {
+    margin-bottom: 1.625rem;
+    font-size: 0.8125rem;
+  }
+
+  .maker-hero h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 8.5vw, 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.065em;
+  }
+
+  .maker-hero-description {
+    max-width: 24rem;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .maker-hero-actions {
+    margin-top: 1.5rem;
+  }
+}

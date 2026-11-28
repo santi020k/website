@@ -2,26 +2,40 @@
 import Button from '@santi020k/lumen-astro/components/Button'
 import Card from '@santi020k/lumen-astro/components/Card'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import Select from '@santi020k/lumen-astro/components/Select'
 import WorldMap from '@santi020k/lumen-astro/components/WorldMap'
 import { lumenWorldMapCountries } from '@santi020k/lumen-core/world-map-data'
 
-import { travelSummary } from '@/data/travel'
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
-import { getLocalizedCountryName, getLocalizedTravelCountries } from '@/i18n/travel'
+import { getLocalizedCountryName, getLocalizedTravelCountries, getTravelControlCopy } from '@/i18n/travel'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const travelCountries = getLocalizedTravelCountries(pageLocale)
+const controlCopy = getTravelControlCopy(pageLocale)
+const pickerOptions = travelCountries.map(country => ({ label: country.name, value: country.code }))
 
-const labels = pageLocale === 'es' ?
-  Object.fromEntries(lumenWorldMapCountries.map(country => [country.id, getLocalizedCountryName(country.id, country.name, pageLocale)])) :
-  Object.fromEntries(travelCountries.map(country => [country.code, country.name]))
+const labels =
+  pageLocale === 'es'
+    ? Object.fromEntries(
+        lumenWorldMapCountries.map(country => [
+          country.id,
+          getLocalizedCountryName(country.id, country.name, pageLocale)
+        ])
+      )
+    : Object.fromEntries(travelCountries.map(country => [country.code, country.name]))
 ---
 
-<section data-travel-explorer aria-labelledby="travel-heading">
+<div data-travel-explorer>
   <div data-travel-atlas>
-    <p data-travel-hint><Icon name="mouse-pointer-2" class="size-4" /><span>{t('page.pickAHighlightedCountry')}<br />{t('page.swipeOrZoomToExplore')}</span></p>
+    <p data-travel-hint>
+      <span data-travel-hint-swatch aria-hidden="true"><Icon name="mouse-pointer-2" /></span>
+      <span data-travel-hint-copy>
+        <span data-travel-hint-lead>{t('page.pickAHighlightedCountry')}</span>
+        <span data-travel-hint-sub>{t('page.swipeOrZoomToExplore')}</span>
+      </span>
+    </p>
     <WorldMap
       animated={false}
       countries={lumenWorldMapCountries}
@@ -32,13 +46,14 @@ const labels = pageLocale === 'es' ?
       variant="dotted"
       zoomLabels={pageLocale === 'es' ? { fit: 'Ajustar países destacados', level: 'Nivel de zoom', reset: 'Restablecer', viewport: 'Vista del mapa', zoomIn: 'Acercar', zoomOut: 'Alejar' } : { reset: 'Reset' }}
     />
-    <template data-travel-controls-template>
-      <Card variant="unstyled" data-travel-controls>
-        <Icon name="globe-2" data-travel-controls-globe />
-        <Icon name="rotate-ccw" data-travel-controls-reset />
-      </Card>
-    </template>
-    <Card as="section" variant="unstyled" data-travel-selection aria-labelledby="travel-selected-country" hidden>
+    <Card variant="unstyled" data-travel-controls data-lenis-prevent hidden>
+      <div data-travel-picker>
+        <p id="travel-picker-label" data-travel-picker-label><span class="mono-label">{t('page.exploreACountry')}</span><Icon name="globe-2" data-travel-controls-globe /></p>
+        <Select aria-labelledby="travel-picker-label" id="travel-country-picker" options={pickerOptions} placeholder={controlCopy.placeholder} />
+      </div>
+      <Icon name="rotate-ccw" data-travel-controls-reset />
+    </Card>
+    <Card as="section" variant="unstyled" data-travel-selection data-lenis-prevent aria-labelledby="travel-selected-country" hidden>
       <div data-travel-cover>
         <div data-travel-selection-header>
           <p data-travel-category>{t('page.aPlaceInMyStory')}</p>
@@ -80,96 +95,98 @@ const labels = pageLocale === 'es' ?
       </div>
     </Card>
   </div>
-  <header data-travel-intro>
-    <div>
-      <p class="maker-hero-eyebrow"><span class="maker-hero-signal" aria-hidden="true"></span>{t('page.travelAndLifeAbroad7')}</p>
-      <h1 id="travel-heading">{t('page.aLifeIn')}<br /><span class="
-        maker-hero-emphasis
-      "
-                                                       >{t('page.moreThanOnePlace')}</span></h1>
-    </div>
-    <div data-travel-context>
-      <p>{t('page.colombianRootsAResidentOfParaguay')}<br />{t('page.aGrowingCollectionOfPlacesAnd')}</p>
-      <dl data-travel-counts aria-label={pageLocale === 'es' ? `${travelSummary.countriesAbroad} países visitados en el extranjero y ${travelSummary.countryVisits} visitas` : `${travelSummary.countriesAbroad} countries visited abroad and ${travelSummary.countryVisits} country visits`}>
-        <div><dt>{t('page.countriesAbroad')}</dt><dd>{travelSummary.countriesAbroad}</dd></div>
-        <div><dt>{t('page.visits')}</dt><dd>{travelSummary.countryVisits}</dd></div>
-      </dl>
-    </div>
-  </header>
   <p aria-live="polite" aria-atomic="true" class="sr-only" data-travel-announcement></p>
-  <noscript><p class="px-6 pb-6 text-sm text-ink-soft">{t('page.exploreAllCountriesAndPlacesIn')}</p></noscript>
-</section>
+  <noscript><p data-travel-noscript>{t('page.exploreAllCountriesAndPlacesIn')}</p></noscript>
+</div>
 
 <style>
+  /* The atlas sits on the travel page's night band (src/styles/pages/travel.css): the map runs
+     edge to edge, and the hint, the controls, and the details card align with the studio
+     measure (--travel-inset). The cards stay light sheets over the night. */
   [data-travel-explorer] {
     --travel-navigation-accent: var(--brand);
     position: relative;
-    left: 50%;
-    width: 100vw;
-    margin-top: -1rem;
-    transform: translateX(-50%);
     isolation: isolate;
-    color: hsl(var(--ink));
+    color: #fff;
   }
 
-  [data-travel-intro] {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 2rem;
-    width: min(calc(100% - 3rem), 72rem);
+  [data-travel-noscript] {
+    width: min(100%, var(--mono-measure));
     margin-inline: auto;
-    margin-top: 2rem;
-    padding-block: 2rem 0;
-    border-top: 1px solid hsl(var(--line) / 0.65);
+    padding: 1rem var(--mono-gutter) 0;
+    color: hsl(0 0% 100% / 0.72);
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
 
-  #travel-heading {
-    margin: 0;
-    font-size: clamp(2.375rem, 4.8vw, 4.625rem);
-    font-weight: 600;
-    line-height: 1.04;
-    letter-spacing: -0.073em;
+  /* The map keeps room for the details card, but on large screens it stops
+     growing once it would push the controls below the first screen. */
+  [data-travel-atlas] {
+    --travel-map-height: max(42rem, min(40vw, 100svh - 18rem));
+    --travel-inset: max(var(--mono-gutter), calc((100cqi - var(--mono-measure)) / 2 + var(--mono-gutter)));
+    position: relative;
+    container: travel-atlas / inline-size;
   }
 
-  [data-travel-context] {
-    max-width: 19rem;
-    padding-bottom: 0.25rem;
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.8;
-    letter-spacing: -0.012em;
-  }
-
-  [data-travel-counts] { margin-top: 1.25rem; padding-left: 1.25rem; border-left: 2px solid hsl(var(--brand)); container: travel-totals / inline-size; }
-  [data-travel-counts] > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; padding-block: .75rem; }
-  [data-travel-counts] > div:first-child { padding-top: 0; border-bottom: 1px solid hsl(var(--line)); }
-  [data-travel-counts] > div:last-child { padding-bottom: 0; }
-  [data-travel-counts] dt { min-width: 0; color: hsl(var(--ink-soft)); font-size: .75rem; line-height: 1.7; }
-  [data-travel-counts] dd { flex-shrink: 0; margin: 0; color: hsl(var(--ink)); font-size: 2.125rem; font-weight: 500; line-height: 1.15; letter-spacing: -.06em; }
-  :global([data-theme='santi020k-dark']) [data-travel-counts] { border-color: hsl(var(--accent)); }
-  @container travel-totals (width < 12rem) {
-    [data-travel-counts] > div { gap: .375rem; }
-  }
-  [data-travel-atlas] { --travel-map-height: max(42rem, 40vw); position: relative; container: travel-atlas / inline-size; }
-
+  /* A small legend on the night: the swatch repeats the map's violet dot highlight under
+     the pointer, so "highlighted" reads at a glance. A frosted sheet keeps it legible
+     where it floats over the map. */
   [data-travel-hint] {
     position: absolute;
     z-index: 2;
-    left: max(1.5rem, calc((100vw - 72rem) / 2));
-    top: calc(var(--travel-map-height) - 4.5rem);
+    left: var(--travel-inset);
+    top: calc(var(--travel-map-height) - 5rem);
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem;
-    color: hsl(var(--ink-soft));
-    background: hsl(var(--theme-bg));
-    font-size: 0.625rem;
-    line-height: 1.7;
+    gap: 0.875rem;
+    width: max-content;
+    max-width: min(19rem, calc(100% - 2 * var(--travel-inset)));
+    padding: 0.5rem 1.125rem 0.5rem 0.5rem;
+    border: 1px solid hsl(0 0% 100% / 0.12);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-mono-night) 72%, transparent);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.06);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #fff;
     pointer-events: none;
   }
+
+  [data-travel-hint-swatch] {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-mono-violet) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-mono-violet) 28%, transparent);
+  }
+
+  /* A small dotted "country", fading at its edges like the highlights on the map. */
+  [data-travel-hint-swatch]::before {
+    position: absolute;
+    inset: 0.25rem;
+    content: "";
+    background: radial-gradient(circle, var(--color-mono-violet) 0.08rem, transparent 0.1rem) 50% 50% / 0.3125rem 0.3125rem;
+    -webkit-mask: radial-gradient(closest-side, #000 45%, transparent);
+    mask: radial-gradient(closest-side, #000 45%, transparent);
+  }
+
+  [data-travel-hint-swatch] :global(svg) {
+    position: relative;
+    width: 1.125rem;
+    height: 1.125rem;
+    translate: 0.1875rem 0.1875rem;
+    color: #fff;
+    fill: var(--color-mono-night);
+    filter: drop-shadow(0 0.0625rem 0.125rem hsl(0 0% 0% / 0.5));
+  }
+
+  [data-travel-hint-copy] { display: grid; gap: 0.125rem; min-width: 0; }
+  [data-travel-hint-lead] { font-size: 0.8125rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+  [data-travel-hint-sub] { color: hsl(0 0% 100% / 0.64); font-size: 0.75rem; line-height: 1.4; }
 
   [data-travel-explorer] :global([data-slot="world-map"]) {
     position: relative;
@@ -177,77 +194,164 @@ const labels = pageLocale === 'es' ?
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
     --ui-world-map-surface: transparent;
-    --ui-world-map-land: hsl(var(--ink-soft) / 0.28);
-    --ui-world-map-highlight: hsl(var(--brand));
+    --ui-world-map-land: hsl(0 0% 100% / 0.2);
+    --ui-world-map-highlight: var(--color-mono-violet);
   }
 
-  :global([data-theme="santi020k-dark"]) [data-travel-explorer] :global([data-slot="world-map"]) {
-    --ui-world-map-highlight: hsl(var(--accent));
-  }
+  [data-travel-explorer] :global([data-ui-world-map-viewport]:focus-visible) { outline-color: var(--color-mono-violet); }
 
   [data-travel-explorer] :global([data-slot="world-map-frame"]) { grid-area: 1 / 1; min-width: 0; border-radius: 0; }
-  [data-travel-explorer] :global([data-ui-world-map-viewport]) { width: 100%; min-width: 0; min-height: 24rem; height: var(--travel-map-height); }
-  [data-travel-explorer] :global(.ui-world-map__plot) { width: calc(max(100%, 48rem) * var(--ui-world-map-zoom, 1)); }
+  /* At 100% the whole world fits and sits centred in the frame. Once zoomed,
+     auto margins collapse to zero, so every edge stays reachable by scroll. */
+  [data-travel-explorer] :global([data-ui-world-map-viewport]) { display: flex; width: 100%; min-width: 0; min-height: 24rem; height: var(--travel-map-height); }
+  [data-travel-explorer] :global(.ui-world-map__plot) {
+    flex: none;
+    width: calc(max(min(100%, var(--travel-map-height) * 2.5), 48rem) * var(--ui-world-map-zoom, 1));
+    height: auto;
+    aspect-ratio: 5 / 2;
+    margin: auto;
+  }
   [data-travel-explorer] :global([data-ui-world-map-country]) { stroke: transparent; }
   [data-travel-explorer] :global(.ui-world-map__selection) { stroke: var(--ui-world-map-highlight); }
   [data-travel-explorer] :global([data-ui-world-map-highlights]),
   [data-travel-explorer] :global([data-ui-world-map-zoom="fit"]) { display: none; }
 
-  [data-travel-explorer] :global([data-ui-world-map-inspection]) { inset: 0.5rem 1.5rem auto auto; }
+  /* One label for the map, placed by the script beside the pointer or the
+     selected country rather than in a corner of the frame. */
+  [data-travel-explorer] :global([data-ui-world-map-inspection]) {
+    z-index: 1;
+    inset: 0 auto auto 0;
+    translate: calc(var(--travel-tip-x, 0px) - 50%) calc(var(--travel-tip-y, 0px) - 100%);
+    padding: .375rem .625rem;
+    border: 1px solid hsl(var(--line));
+    border-radius: var(--radius-mono);
+    background: hsl(var(--surface));
+    box-shadow: var(--shadow-sm);
+    color: hsl(var(--ink));
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  [data-travel-explorer] :global([data-ui-world-map-inspection][data-travel-tip="below"]) { translate: calc(var(--travel-tip-x, 0px) - 50%) var(--travel-tip-y, 0px); }
+  [data-travel-explorer] :global([data-ui-world-map-inspection]:not([data-travel-tip])),
+  [data-travel-explorer] :global([data-ui-world-map-inspection][data-travel-tip="away"]) { visibility: hidden; }
 
   /* Group the existing Lumen controls in one sheet, in their keyboard order. */
   [data-travel-controls] {
     container: travel-controls / inline-size;
     justify-self: end;
-    width: min(calc(100% - 3rem), 42rem);
+    width: min(calc(100% - 2 * var(--travel-inset)), 42rem);
     min-width: 0;
-    margin: 1.5rem max(1.5rem, calc((100vw - 72rem) / 2)) 0;
+    margin: 1.5rem var(--travel-inset) 0;
     padding: 0;
+    color: hsl(var(--ink));
     border: 1px solid hsl(var(--line));
-    border-radius: .375rem 2rem .375rem 2rem;
-    background: hsl(var(--surface));
+    border-radius: 1.5rem;
+    background: hsl(var(--canvas));
     box-shadow: none;
+    overflow: clip;
   }
 
-  [data-travel-explorer] :global(.ui-world-map__select-label) {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+  [data-travel-controls][hidden] { display: none; }
+
+  /* Lumen's own chooser lists every map region; it stays hidden as the
+     selection engine behind the notebook picker. */
+  [data-travel-explorer] :global(.ui-world-map__select-label) { display: none; }
+
+  [data-travel-picker] {
+    display: grid;
     gap: .625rem;
-    width: 100%;
-    max-width: none;
-    margin: 0;
     padding: 1.5rem 1.625rem 1.375rem;
-    color: hsl(var(--travel-navigation-accent));
-    font-size: .75rem;
-    font-weight: 500;
   }
 
-  [data-travel-explorer] :global(.ui-world-map__select-label > span) {
+  [data-travel-picker-label] {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem;
+    color: hsl(var(--ink));
+    font-size: .8125rem;
+    font-weight: 500;
+    line-height: 1.5;
   }
 
   [data-travel-controls-globe] { flex-shrink: 0; width: 1.25rem; height: 1.25rem; }
   [data-travel-controls-reset] { flex-shrink: 0; width: 1.125rem; height: 1.125rem; }
 
-  [data-travel-explorer] :global([data-ui-world-map-select]) {
+  [data-travel-picker] :global(.ui-select-field) { width: 100%; }
+
+  [data-travel-picker] :global([data-ui-select-trigger]) {
     width: 100%;
     min-width: 0;
+    height: auto;
     min-height: 3rem;
     padding: .375rem 1.625rem .75rem 0;
     border: 0;
     border-bottom: 1px solid hsl(var(--line));
     border-radius: 0;
-    background-color: hsl(var(--surface));
+    background-color: transparent;
+    box-shadow: none;
     color: hsl(var(--ink));
     font-size: 1.5625rem;
     font-weight: 500;
-    letter-spacing: -.04em;
+    letter-spacing: -0.025em;
     scroll-margin-block: 7rem 1rem;
+    --_ui-select-chevron: calc(100% - .5rem) 50%, calc(100% - .22rem) 50%;
   }
+  [data-travel-picker] :global([data-ui-select-trigger]:hover) { border-color: hsl(var(--ink) / 0.5); }
+  [data-travel-picker] :global([data-ui-select-trigger]:focus-visible) { outline: 2px solid hsl(var(--travel-navigation-accent)); outline-offset: 4px; }
+  [data-travel-picker] :global([data-ui-select-trigger][aria-expanded="true"]) { border-color: hsl(var(--travel-navigation-accent)); }
+
+  /* The notebook list echoes the country ledger: code, then name. */
+  [data-travel-picker] :global([data-ui-select-list]) {
+    top: calc(100% + .5rem);
+    gap: .125rem;
+    max-height: min(22rem, 55vh);
+    padding: .375rem;
+    border-color: hsl(var(--line));
+    border-radius: 1rem;
+    background: hsl(var(--canvas));
+    /* It can float over the light notebook sheet, so it needs a clear lift. */
+    box-shadow: 0 .375rem 1rem -.25rem hsl(258 41% 8% / 0.18), 0 1.75rem 3.5rem -1rem hsl(258 41% 8% / 0.38);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  [data-travel-picker] :global([data-ui-select-option]) {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: .75rem;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border-radius: var(--radius-mono);
+    color: hsl(var(--ink));
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.012em;
+  }
+  [data-travel-picker] :global([data-ui-select-option]::before) {
+    /* Decorative: the option keeps the country name as its accessible name. */
+    content: attr(data-value) / '';
+    color: hsl(var(--ink-soft));
+    font-size: .6875rem;
+    letter-spacing: .14em;
+  }
+  [data-travel-picker] :global([data-ui-select-option]:is(:hover, :focus-visible)) { background: hsl(var(--surface-muted)); color: hsl(var(--ink)); }
+  [data-travel-picker] :global([data-ui-select-option][aria-selected="true"]) { background: hsl(var(--surface-muted)); color: hsl(var(--travel-navigation-accent)); }
+  [data-travel-picker] :global([data-ui-select-option][aria-selected="true"]::before) { color: hsl(var(--travel-navigation-accent)); }
+  [data-travel-picker] :global([data-ui-select-option]:focus-visible) { outline: 2px solid hsl(var(--travel-navigation-accent)); outline-offset: -2px; }
+
+  /* An open list may overlap the zoom row and the notebook sheet that rises over the
+     band's lower edge. The band steps out of its stacking layer while the list is open
+     (src/styles/pages/travel.css), so the explorer can lift above that sheet without the
+     band's night covering the sheet's arc. That sheet also hangs into the contact panel on
+     its own lower arc, which lifts it to z-index 2, so the explorer goes one above it. */
+  [data-travel-explorer]:has([data-ui-select-list][data-state="open"]) { z-index: 3; }
+  [data-travel-atlas]:has([data-ui-select-list][data-state="open"]) { z-index: 2; }
+  /* The sheet clips its children to its rounded corners; the open list must hang below it. */
+  [data-travel-controls]:has([data-ui-select-list][data-state="open"]) { position: relative; z-index: 4; overflow: visible; }
 
   [data-travel-explorer] :global([data-slot="world-map-zoom-controls"]) {
     display: flex;
@@ -259,8 +363,8 @@ const labels = pageLocale === 'es' ?
     padding: .625rem 1.25rem;
     border: 0;
     border-top: 1px solid hsl(var(--line));
-    border-radius: 0 0 .3125rem 1.9375rem;
-    background: hsl(var(--brand-soft));
+    border-radius: 0;
+    background: transparent;
   }
 
   [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] button) {
@@ -268,8 +372,8 @@ const labels = pageLocale === 'es' ?
     min-width: 44px;
     min-height: 44px;
     border-color: hsl(var(--line));
-    border-radius: .4375rem .875rem .4375rem .875rem;
-    background: hsl(var(--surface));
+    border-radius: 999px;
+    background: hsl(var(--canvas));
     color: hsl(var(--ink));
     font-size: .8125rem;
     font-weight: 500;
@@ -279,15 +383,16 @@ const labels = pageLocale === 'es' ?
   [data-travel-explorer] :global([data-ui-world-map-zoom="in"]),
   [data-travel-explorer] :global([data-ui-world-map-zoom="out"]) { width: 44px; height: 44px; }
   [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] [data-ui-world-map-zoom="reset"]) { gap: .5rem; margin-left: auto; border-color: transparent; background: transparent; white-space: normal; }
-  [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] [data-ui-world-map-zoom="reset"]:hover:not(:disabled)) { background: hsl(var(--surface)); }
+  [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] [data-ui-world-map-zoom="reset"]:hover:not(:disabled)) { background: hsl(var(--surface-muted)); }
 
+  /* Beside the controls sheet, level with its top edge. */
   @container travel-atlas (width >= 64rem) {
-    [data-travel-hint] { top: calc(var(--travel-map-height) + 3rem); }
+    [data-travel-hint] { top: calc(var(--travel-map-height) + 2.25rem); }
   }
 
   @container travel-controls (width < 18rem) {
-    [data-travel-explorer] :global(.ui-world-map__select-label) { padding: 1.125rem 1rem; }
-    [data-travel-explorer] :global([data-ui-world-map-select]) { font-size: 1.375rem; }
+    [data-travel-picker] { padding: 1.125rem 1rem; }
+    [data-travel-picker] :global([data-ui-select-trigger]) { font-size: 1.375rem; }
     [data-travel-explorer] :global([data-slot="world-map-zoom-controls"]) { gap: .25rem; padding: .625rem .75rem; }
     [data-travel-explorer] :global([data-slot="world-map-zoom-controls"] [data-ui-world-map-zoom="reset"]) { width: 100%; margin: .25rem 0 0; padding-top: .75rem; border-top-color: hsl(var(--line)); border-radius: 0; }
   }
@@ -295,37 +400,41 @@ const labels = pageLocale === 'es' ?
   [data-travel-selection] {
     position: absolute;
     z-index: 3;
-    right: max(1.5rem, calc((100vw - 72rem) / 2));
+    right: var(--travel-inset);
     top: 1.5rem;
-    width: min(24rem, calc(100% - 3rem));
+    width: min(24rem, calc(100% - 2 * var(--travel-inset)));
     max-height: calc(var(--travel-map-height) - 7.25rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0;
     border: 1px solid hsl(var(--line) / 0.65);
-    border-radius: 1.75rem 1.75rem 0.5rem 1.75rem;
-    background: hsl(var(--surface));
-    box-shadow: var(--shadow-nav);
+    border-radius: 1.5rem;
+    background: hsl(var(--canvas));
+    box-shadow: 0 2rem 4rem -1.5rem hsl(0 0% 0% / 0.6);
+    color: hsl(var(--ink));
     scroll-margin-block: 7rem 5rem;
   }
 
-  [data-travel-selection]:where([data-placement="left"]) { left: max(1.5rem, calc((100vw - 72rem) / 2)); right: auto; }
+  [data-travel-selection]:where([data-placement="left"]) { left: var(--travel-inset); right: auto; }
 
-  [data-travel-cover] { padding: 1.5rem 1.5rem 1.75rem; border-radius: 1.6875rem 1.6875rem 0 0; background: hsl(var(--brand-soft)); }
+  [data-travel-cover] { padding: 1.5rem 1.5rem 1.75rem; border-radius: calc(1.5rem - 1px) calc(1.5rem - 1px) 0 0; background: hsl(var(--surface)); }
   [data-travel-selection-body] { padding: 0 1.5rem 0.5rem; }
   [data-travel-selection-header] { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-  [data-travel-category] { color: hsl(var(--ink-soft)); font-size: 0.625rem; font-weight: 500; line-height: 1.6; letter-spacing: 0.1em; text-transform: uppercase; }
+  /* Labels read as the studio's (Labels): sentence case between violet parentheses. */
+  [data-travel-category] { color: hsl(var(--ink)); font-size: 0.8125rem; font-weight: 500; line-height: 1.6; letter-spacing: -0.005em; }
+  :is([data-travel-category], [data-travel-places-heading])::before { content: "(" / ""; color: hsl(var(--brand-solid)); }
+  :is([data-travel-category], [data-travel-places-heading])::after { content: ")" / ""; color: hsl(var(--brand-solid)); }
   [data-travel-destination] { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-top: 0.75rem; }
   [data-travel-destination] > div { min-width: 0; }
   [data-travel-code] { display: inline-block; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid hsl(var(--line)); color: hsl(var(--travel-navigation-accent)); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; }
-  [data-travel-country] { margin: 0; font-size: 2rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.055em; overflow-wrap: break-word; }
+  [data-travel-country] { margin: 0; font-size: 2.25rem; font-weight: 600; line-height: 1; letter-spacing: -0.05em; overflow-wrap: break-word; }
   [data-travel-silhouette] { flex-shrink: 0; width: 5.5rem; height: 5.5rem; fill: hsl(var(--surface)); stroke: hsl(var(--travel-navigation-accent)); stroke-width: 1; }
   [data-travel-silhouette] path { vector-effect: non-scaling-stroke; }
   [data-travel-ledger] { padding-block: 1.375rem; border-bottom: 1px solid hsl(var(--line)); }
   [data-travel-visits] { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; color: hsl(var(--ink)); font-size: 0.8125rem; line-height: 1.7; }
-  [data-travel-visit-total] { color: hsl(var(--travel-navigation-accent)); font-size: 3rem; line-height: 1; font-weight: 500; letter-spacing: -0.04em; }
+  [data-travel-visit-total] { color: hsl(var(--travel-navigation-accent)); font-size: 3rem; line-height: 1; font-weight: 500; letter-spacing: -0.025em; }
   [data-travel-places-section] { padding-block: 1.25rem; }
-  [data-travel-places-heading] { margin-bottom: 0.75rem; color: hsl(var(--ink-soft)); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+  [data-travel-places-heading] { margin-bottom: 0.75rem; color: hsl(var(--ink)); font-size: 0.8125rem; font-weight: 500; letter-spacing: -0.005em; }
   [data-travel-places] { padding: 0; list-style: none; }
   [data-travel-places] :global(li) { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.625rem; border-bottom: 1px solid hsl(var(--line)); color: hsl(var(--ink)); font-size: 0.875rem; line-height: 1.6; overflow-wrap: break-word; }
   [data-travel-places] :global(li:last-child) { padding-bottom: 0; border-bottom: 0; }
@@ -334,14 +443,14 @@ const labels = pageLocale === 'es' ?
   [data-travel-empty], [data-travel-note] { color: hsl(var(--ink-soft)); font-size: 0.75rem; line-height: 1.8; }
   [data-travel-note] { margin-top: 0.875rem; }
   [data-travel-selection-footer] { display: flex; align-items: center; gap: 0.75rem; border-top: 1px solid hsl(var(--line) / 0.65); }
-  [data-travel-explorer] :global([data-travel-close]) { flex-shrink: 0; width: 2.75rem; min-width: 2.75rem; height: 2.75rem; border-radius: 0.875rem; background: hsl(var(--surface)); }
-  [data-travel-explorer] :global([data-travel-next]) { position: relative; display: flex; justify-content: start; gap: 1rem; min-width: 0; width: 100%; max-width: 100%; min-height: 4.5rem; padding: 0.75rem 3.25rem 0.75rem 0.5rem; border-radius: 0.875rem; background: transparent; transform: none; scroll-margin-block: 1rem; color: hsl(var(--ink)); font-size: 0.75rem; font-weight: 500; text-align: left; white-space: normal; }
-  [data-travel-explorer] :global([data-travel-previous]) { flex-shrink: 0; width: 2.75rem; height: 2.75rem; border: 1px solid hsl(var(--line) / 0.65); border-radius: 0.875rem; color: hsl(var(--ink)); scroll-margin-block: 1rem; }
+  [data-travel-explorer] :global([data-travel-close]) { flex-shrink: 0; width: 2.75rem; min-width: 2.75rem; height: 2.75rem; border-radius: 50%; background: hsl(var(--surface-muted)); }
+  [data-travel-explorer] :global([data-travel-next]) { position: relative; display: flex; justify-content: start; gap: 1rem; min-width: 0; width: 100%; max-width: 100%; min-height: 4.5rem; padding: 0.75rem 3.25rem 0.75rem 0.5rem; border-radius: var(--radius-mono); background: transparent; transform: none; scroll-margin-block: 1rem; color: hsl(var(--ink)); font-size: 0.75rem; font-weight: 500; text-align: left; white-space: normal; }
+  [data-travel-explorer] :global([data-travel-previous]) { flex-shrink: 0; width: 2.75rem; height: 2.75rem; border: 1px solid hsl(var(--line) / 0.65); border-radius: 50%; color: hsl(var(--ink)); scroll-margin-block: 1rem; }
   [data-travel-previous-label] { display: none; }
   [data-travel-next-copy] { display: grid; gap: 0.25rem; }
   [data-travel-next-copy] > :first-child { color: hsl(var(--ink-soft)); font-size: 0.625rem; font-weight: 400; }
   [data-travel-next-country] { font-size: 0.875rem; }
-  [data-travel-next-arrow] { position: absolute; top: 50%; right: 0.5rem; transform: translateY(-50%); display: grid; flex-shrink: 0; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; color: hsl(var(--travel-navigation-accent)); background: hsl(var(--brand-soft)); transition: background-color 160ms ease, color 160ms ease; }
+  [data-travel-next-arrow] { position: absolute; top: 50%; right: 0.5rem; transform: translateY(-50%); display: grid; flex-shrink: 0; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: hsl(var(--ink)); background: hsl(var(--surface-muted)); transition: background-color 160ms ease, color 160ms ease; }
   [data-travel-explorer] :global([data-travel-next]:is(:hover, :focus-visible)) { color: hsl(var(--travel-navigation-accent)); }
   [data-travel-explorer] :global([data-travel-next]:is(:hover, :focus-visible)) [data-travel-next-country] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
   [data-travel-explorer] :global([data-travel-next]:is(:hover, :focus-visible)) [data-travel-next-arrow] { color: hsl(var(--on-brand)); background: hsl(var(--brand-solid)); }
@@ -352,37 +461,26 @@ const labels = pageLocale === 'es' ?
     [data-travel-explorer] :global([data-travel-next]), [data-travel-next-arrow] { transition: none; }
   }
 
-  @media (max-width: 63.999rem) {
-    [data-travel-intro] { align-items: start; flex-direction: column; gap: 1.5rem; }
-    [data-travel-context] { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 1.5rem; width: 100%; max-width: none; }
-    [data-travel-counts] { flex-shrink: 0; width: min(100%, 19rem); margin-top: 0; }
-  }
-
   @media (max-width: 47.999rem) {
-    [data-travel-explorer] { margin-top: -1.5rem; }
-    [data-travel-intro] { width: calc(100% - 2.5rem); padding-block: 1.75rem 0; }
-    #travel-heading { font-size: clamp(2.375rem, 9.6vw, 4.5rem); line-height: 1.06; letter-spacing: -0.065em; }
-    [data-travel-context] { display: block; font-size: 0.8125rem; }
-    [data-travel-counts] { margin-top: 1rem; }
     [data-travel-atlas] { --travel-map-height: clamp(32rem, 68svh, 42rem); }
     [data-travel-explorer] :global([data-ui-world-map-viewport]) { aspect-ratio: auto; height: var(--travel-map-height); }
     [data-travel-explorer] :global(.ui-world-map__plot) { width: calc(max(100%, var(--travel-map-height) * 2.5) * var(--ui-world-map-zoom, 1)); }
-    [data-travel-hint] { top: 0.75rem; bottom: auto; left: 0.75rem; }
-    [data-travel-controls] { width: calc(100% - 2.5rem); margin: 1rem 1.25rem 0; }
-    [data-travel-selection] { position: relative; inset: auto; width: auto; max-height: none; margin: 1rem 1.25rem 0; overflow: visible; box-shadow: var(--shadow-sm); }
+    [data-travel-hint] { top: 0.75rem; bottom: auto; left: var(--travel-inset); }
+    [data-travel-controls] { width: calc(100% - 2 * var(--travel-inset)); margin: 1rem var(--travel-inset) 0; }
+    [data-travel-selection] { position: relative; inset: auto; width: auto; max-height: none; margin: 1rem var(--travel-inset) 0; overflow: visible; box-shadow: var(--shadow-sm); }
   }
 
   /* Keep the map visible beside its details, including when text is enlarged. */
   @container travel-atlas (width < 30rem) {
-    [data-travel-hint] { top: 0.75rem; bottom: auto; left: 0.75rem; }
-    [data-travel-controls] { width: calc(100% - 2.5rem); margin: 1rem 1.25rem 0; }
-    [data-travel-selection] { position: relative; inset: auto; width: auto; max-height: none; margin: 1rem 1.25rem 0; overflow: visible; box-shadow: var(--shadow-sm); }
+    [data-travel-hint] { top: 0.75rem; bottom: auto; left: var(--travel-inset); }
+    [data-travel-controls] { width: calc(100% - 2 * var(--travel-inset)); margin: 1rem var(--travel-inset) 0; }
+    [data-travel-selection] { position: relative; inset: auto; width: auto; max-height: none; margin: 1rem var(--travel-inset) 0; overflow: visible; box-shadow: var(--shadow-sm); }
   }
 
   /* At enlarged text sizes the hint precedes the map, while the controls and
      details stay in flow beneath it. Preserve room for names and place lists. */
   @container travel-atlas (width < 20rem) {
-    [data-travel-hint] { position: static; margin: 0 1.25rem 0.75rem; padding: 0; background: none; }
+    [data-travel-hint] { position: static; margin: 0 1.25rem 0.75rem; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; }
     [data-travel-controls] { width: calc(100% - 1rem); margin-inline: .5rem; }
     [data-travel-selection] { position: relative; inset: auto; width: auto; max-height: none; margin: 1rem 0.5rem 0; overflow: visible; box-shadow: none; }
     [data-travel-explorer] :global([data-slot="world-map-frame"]) { grid-area: auto; }
@@ -427,7 +525,9 @@ const labels = pageLocale === 'es' ?
     const code = explorer.querySelector<HTMLElement>('[data-travel-code]')
     const silhouette = explorer.querySelector<SVGSVGElement>('[data-travel-silhouette]')
     const announcement = explorer.querySelector<HTMLElement>('[data-travel-announcement]')
-    const chooser = explorer.querySelector<HTMLSelectElement>('select')
+    const chooser = explorer.querySelector<HTMLSelectElement>('[data-ui-world-map-select]')
+    const pickerRoot = explorer.querySelector<HTMLElement>('[data-travel-picker]')
+    const picker = pickerRoot?.querySelector<HTMLSelectElement>('[data-ui-select-native]')
     const viewport = explorer.querySelector<HTMLElement>('[data-ui-world-map-viewport]')
     const previousButton = explorer.querySelector<HTMLButtonElement>('[data-travel-previous]')
     const nextButton = explorer.querySelector<HTMLButtonElement>('[data-travel-next]')
@@ -437,68 +537,159 @@ const labels = pageLocale === 'es' ?
 
     if (!visitTotal || !visitLabel || !visitContext) return
 
-    if (!code || !silhouette || !announcement || !chooser || !viewport) return
+    if (!code || !silhouette || !announcement || !chooser || !viewport || !pickerRoot || !picker) return
 
     if (!previousButton || !nextButton || !nextCountry) return
 
-    // Move the original controls together inside their Lumen root. Their native
-    // state, listeners and announcements survive; no second controller is added.
+    // Gather the notebook picker and Lumen's zoom controls in one sheet inside
+    // the map root. The zoom controls keep their native state and listeners.
     const map = explorer.querySelector<HTMLElement>('[data-ui-world-map]')
-    const controlsTemplate = explorer.querySelector<HTMLTemplateElement>('[data-travel-controls-template]')
-    const picker = chooser.closest('label')
+    const controls = explorer.querySelector<HTMLElement>('[data-travel-controls]')
     const zoomControls = explorer.querySelector<HTMLElement>('[data-slot="world-map-zoom-controls"]')
-    const controls = controlsTemplate?.content.firstElementChild?.cloneNode(true)
 
-    if (map && picker && zoomControls && controls instanceof HTMLElement) {
-      const globe = controls.querySelector('[data-travel-controls-globe]')
+    if (map && controls && zoomControls) {
       const resetIcon = controls.querySelector('[data-travel-controls-reset]')
-
-      if (globe) picker.querySelector('span')?.append(globe)
 
       if (resetIcon) zoomControls.querySelector('[data-ui-world-map-zoom="reset"]')?.prepend(resetIcon)
 
-      controls.append(picker, zoomControls)
+      controls.append(zoomControls)
 
       map.append(controls)
 
-      const placeholder = chooser.querySelector('option[value=""]')
-
-      if (placeholder) placeholder.textContent = copy.placeholder
+      controls.hidden = false
     }
-
-    // Keep Lumen's native selector and events, prioritizing the actual notebook.
-    const notebook = document.createElement('optgroup')
-    const remaining = document.createElement('optgroup')
-    const options = [...chooser.options]
-
-    notebook.label = copy.notebook
-
-    remaining.label = copy.remaining
-
-    for (const country of travelCountries) {
-      const option = options.find(entry => entry.value === country.code)
-
-      if (option) notebook.append(option)
-    }
-
-    for (const option of options) {
-      if (option.value && option.parentElement !== notebook) remaining.append(option)
-    }
-
-    chooser.append(notebook, remaining)
 
     explorer.dataset.bound = 'true'
 
     let selectedCode = ''
     let pickerPointerSelection = false
+  const notebookCodes = new Set(travelCountries.map(country => country.code))
 
-    chooser.addEventListener('pointerdown', () => {
+    // The picker lists only notebook countries. Lumen's hidden chooser remains
+    // the selection engine, so map clicks and picker choices share one path.
+    const followPicker = () => {
+      if (!picker.value || chooser.disabled || chooser.value === picker.value) return
+
+      chooser.value = picker.value
+
+      chooser.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+
+    // Lumen's Select refreshes its trigger and options after a change event.
+    const showInPicker = (countryId: string) => {
+      const value = notebookCodes.has(countryId) ? countryId : ''
+
+      if (picker.value === value) return
+
+      picker.value = value
+
+      picker.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+
+    picker.addEventListener('change', followPicker)
+
+    pickerRoot.addEventListener('pointerdown', () => {
       pickerPointerSelection = true
     })
 
-    chooser.addEventListener('keydown', () => {
+    pickerRoot.addEventListener('keydown', () => {
       pickerPointerSelection = false
     })
+
+    // Open the list at the current country rather than at the top.
+    pickerRoot.querySelector('[data-ui-select-trigger]')?.addEventListener('click', () => {
+      requestAnimationFrame(() => {
+        const list = pickerRoot.querySelector<HTMLElement>('[data-ui-select-list]')
+        const current = list?.querySelector<HTMLElement>('[aria-selected="true"]')
+
+        if (!list || !current || list.hidden) return
+
+        list.scrollTop = current.offsetTop - (list.clientHeight - current.offsetHeight) / 2
+      })
+    })
+
+    // One map label. SVG titles would add a second, browser-drawn tooltip, so
+    // Lumen's label follows the pointer over a country and otherwise rests
+    // beside the selected country instead of in a corner of the frame.
+    for (const title of explorer.querySelectorAll('[data-ui-world-map-country] > title')) title.remove()
+
+    const frame = explorer.querySelector<HTMLElement>('[data-slot="world-map-frame"]')
+    const tip = explorer.querySelector<HTMLElement>('[data-ui-world-map-inspection]')
+    const plot = explorer.querySelector<SVGSVGElement>('.ui-world-map__plot')
+    let pointerOverCountry = false
+
+    const placeTip = (clientX: number, clientY: number) => {
+      if (!frame || !tip) return
+
+      const bounds = frame.getBoundingClientRect()
+      const x = clientX - bounds.left
+      const y = clientY - bounds.top
+
+      if (x < 0 || y < 0 || x > bounds.width || y > bounds.height) {
+        tip.dataset.travelTip = 'away'
+
+        return
+      }
+
+      const gap = 14
+      const edge = 8
+      const half = tip.offsetWidth / 2
+      const above = y - gap - tip.offsetHeight >= edge
+
+      tip.style.setProperty('--travel-tip-x', `${Math.min(Math.max(x, half + edge), bounds.width - half - edge)}px`)
+
+      tip.style.setProperty('--travel-tip-y', `${above ? y - gap : y + gap}px`)
+
+      tip.dataset.travelTip = above ? 'above' : 'below'
+    }
+
+    const anchorTipToSelection = () => {
+      const selected = explorer.querySelector<SVGPathElement>('.ui-world-map__country--selected')
+
+      if (!tip || !plot || !selected) {
+        if (tip) delete tip.dataset.travelTip
+
+        return
+      }
+
+      const { width, height } = plot.viewBox.baseVal
+      const bounds = plot.getBoundingClientRect()
+      const box = selected.getBBox()
+      const labelX = Number(selected.dataset.labelX ?? box.x + box.width / 2)
+      const labelY = Number(selected.dataset.labelY ?? box.y + box.height / 2)
+
+      placeTip(bounds.left + labelX * bounds.width / width, bounds.top + labelY * bounds.height / height)
+    }
+
+    viewport.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return
+
+      pointerOverCountry = event.target instanceof Element && event.target.closest('[data-ui-world-map-country]') !== null
+
+      if (pointerOverCountry) placeTip(event.clientX, event.clientY)
+      else anchorTipToSelection()
+    })
+
+    viewport.addEventListener('pointerleave', () => {
+      pointerOverCountry = false
+
+      anchorTipToSelection()
+    })
+
+    viewport.addEventListener('scroll', () => {
+      if (!pointerOverCountry) anchorTipToSelection()
+    }, { passive: true })
+
+    const tipResize = new ResizeObserver(() => {
+      if (!pointerOverCountry) anchorTipToSelection()
+    })
+
+    // The viewport resizes with the window; the plot resizes when zooming.
+    tipResize.observe(viewport)
+
+    if (plot) tipResize.observe(plot)
+
+    document.addEventListener('astro:before-swap', () => tipResize.disconnect(), { once: true })
 
     const revealCountry = (countryId: string, behavior: ScrollBehavior) => {
       const path = [...explorer.querySelectorAll<SVGPathElement>('[data-ui-world-map-country]')]
@@ -531,6 +722,8 @@ const labels = pageLocale === 'es' ?
 
         centerHome()
 
+        followPicker()
+
         observer.disconnect()
       })
 
@@ -550,6 +743,10 @@ const labels = pageLocale === 'es' ?
 
       chooser.dispatchEvent(new Event('change', { bubbles: true }))
 
+      showInPicker('')
+
+      anchorTipToSelection()
+
       announcement.textContent = copy.closed
 
       if (restoreFocus) {
@@ -568,7 +765,8 @@ const labels = pageLocale === 'es' ?
     explorer.querySelector('[data-travel-close]')?.addEventListener('click', () => closeDetails(true))
 
     explorer.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !panel.hidden) closeDetails()
+      // An open picker list consumes its own Escape first.
+      if (event.key === 'Escape' && !event.defaultPrevented && !panel.hidden) closeDetails()
     })
 
     const adjacentCountry = (offset: number) => {
@@ -603,6 +801,8 @@ const labels = pageLocale === 'es' ?
       const country = travelCountries.find(entry => entry.code === detail.countryId)
 
       selectedCode = detail.countryId
+
+      showInPicker(selectedCode)
 
       const previous = adjacentCountry(-1)
       const next = adjacentCountry(1)
@@ -672,6 +872,9 @@ const labels = pageLocale === 'es' ?
 
       silhouette.style.display = path ? '' : 'none'
 
+      // A smooth reveal moves the country; the scroll listener follows it.
+      if (!pointerOverCountry) anchorTipToSelection()
+
       if (path) {
         const countryBounds = path.getBoundingClientRect()
         const mapBounds = viewport.getBoundingClientRect()
@@ -687,9 +890,11 @@ const labels = pageLocale === 'es' ?
       }
 
       // Touch choices reveal the in-flow note. Keyboard choices retain their
-      // position in the selector; the zoom controls and note follow in order.
+      // position in the picker; the zoom controls and note follow in order.
+      const pickerHasFocus = pickerRoot.contains(document.activeElement)
+
       if (getComputedStyle(panel).position === 'relative' &&
-        (document.activeElement !== chooser || pickerPointerSelection) && !panel.contains(document.activeElement)) {
+        (!pickerHasFocus || pickerPointerSelection) && !panel.contains(document.activeElement)) {
         panel.scrollIntoView({ block: 'nearest', behavior })
       }
 

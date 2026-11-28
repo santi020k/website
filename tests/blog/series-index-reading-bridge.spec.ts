@@ -9,7 +9,10 @@ for (const locale of ['en', 'es'] as const) {
   const destinations = [`${prefix}/blog/`, `${prefix}/blog/tags/`] as const
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`Series index reading bridge keeps both routes readable and usable: ${locale}, ${theme}`, async ({ page, browserName }) => {
+    test(`Series index reading bridge keeps both routes readable and usable: ${locale}, ${theme}`, async ({
+      page,
+      browserName
+    }) => {
       await page.addInitScript(value => {
         localStorage.setItem('theme', value)
       }, theme)
@@ -18,20 +21,30 @@ for (const locale of ['en', 'es'] as const) {
       const bridge = page.locator('[data-series-index-bridge]')
       const links = bridge.getByRole('link')
 
-      await expect(bridge.getByRole('heading', { level: 2 })).toHaveText(locale === 'es' ?
-        'Encuentra tu próxima lectura.' :
-        'Find your next read.')
-      await expect(bridge.getByRole('navigation', { name: locale === 'es' ? 'Más lecturas' : 'More writing' })).toBeVisible()
+      await expect(bridge.getByRole('heading', { level: 2 })).toHaveText(
+        locale === 'es' ? 'Encuentra tu próxima lectura.' : 'Find your next read.'
+      )
+      await expect(
+        bridge.getByRole('navigation', { name: locale === 'es' ? 'Más lecturas' : 'More writing' })
+      ).toBeVisible()
       expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual(destinations)
-      await expect(links.nth(0)).toContainText(locale === 'es' ?
-        'Guías, tutoriales y notas de campo' :
-        'Guides, tutorials, and field notes')
-      await expect(links.nth(1)).toContainText(locale === 'es' ? 'Explora algo que te interese' : 'Follow a particular interest')
+      await expect(links.nth(0)).toContainText(
+        locale === 'es' ? 'Guías, tutoriales y notas de campo' : 'Guides, tutorials, and field notes'
+      )
+      await expect(links.nth(1)).toContainText(
+        locale === 'es' ? 'Explora algo que te interese' : 'Follow a particular interest'
+      )
       await expect(bridge.locator('a a')).toHaveCount(0)
 
-      const layouts = [[1440, 100, false], [768, 100, false], [390, 100, true], [320, 200, true]] as const
+      // v6 explore rows are one full-width row per destination, so they stack at every width.
+      const layouts = [
+        [1440, 100],
+        [768, 100],
+        [390, 100],
+        [320, 200]
+      ] as const
 
-      for (const [width, size, stacked] of layouts) {
+      for (const [width, size] of layouts) {
         await page.setViewportSize({ width, height: 1100 })
         await page.evaluate(async value => {
           document.documentElement.style.fontSize = `${value}%`
@@ -39,27 +52,30 @@ for (const locale of ['en', 'es'] as const) {
         }, size)
         const bounds = requireValue(await bridge.boundingBox())
         const lastCard = requireValue(await page.locator('[data-series-card]').last().boundingBox())
-        const footer = requireValue(await page.locator('#footer-heading').boundingBox())
+        const footer = requireValue(await page.locator('[data-site-footer]').boundingBox())
         const first = requireValue(await links.nth(0).boundingBox())
         const second = requireValue(await links.nth(1).boundingBox())
 
         expect(bounds.y).toBeGreaterThan(lastCard.y + lastCard.height)
         expect(footer.y).toBeGreaterThan(bounds.y + bounds.height)
-        expect(second.y >= first.y + first.height - 1).toBe(stacked)
+        expect(second.y, `${width}px / ${size}%`).toBeGreaterThanOrEqual(first.y + first.height - 1)
+        expect(Math.abs(second.x - first.x), `${width}px / ${size}%`).toBeLessThanOrEqual(1)
         expect(first.height).toBeGreaterThanOrEqual(44)
         expect(second.height).toBeGreaterThanOrEqual(44)
-        expect(await bridge.evaluate(element => {
-          const bounds = element.getBoundingClientRect()
+        expect(
+          await bridge.evaluate(element => {
+            const bounds = element.getBoundingClientRect()
 
-          return [...element.querySelectorAll('h2,p,a')].every(copy => {
-            const range = document.createRange()
+            return [...element.querySelectorAll('h2,p,a')].every(copy => {
+              const range = document.createRange()
 
-            range.selectNodeContents(copy)
-            return [...range.getClientRects()].every(rect => (
-              rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1
-            ))
+              range.selectNodeContents(copy)
+              return [...range.getClientRects()].every(
+                rect => rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1
+              )
+            })
           })
-        })).toBe(true)
+        ).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }
       await expectNoUnexpectedAccessibilityViolations(page)

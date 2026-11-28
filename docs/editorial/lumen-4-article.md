@@ -13,8 +13,12 @@ and the v3 to v4 migration guide.
   `https://santi020k.com/blog/lumen-4-from-primitives-to-product-workflows/` after the website post
   is published. Do not mark it as previously published elsewhere while that URL is unavailable.
 
-Before publication, refresh the release-status paragraph in both copies if Lumen 4 has shipped.
-The article intentionally describes the October 6 candidate and does not promise a release date.
+Refreshed on November 25, 2026: Lumen 4.0.0 was tagged on October 7, 2026 and Lumen 5.0.0 on
+November 7, 2026. Both website copies now state that the described features shipped, point the audit
+link at the `v4.0.0` tag, and link the v3 to v4 migration guide. The Medium copy was not rechecked;
+align its status wording when the website post is published and its canonical URL is set.
+Lumen 2's website draft was retired in the same pass because Lumen 5 superseded it and it had no
+external counterpart.
 
 Website validation: `pnpm run verify:fast` passed with Node 24.21.0 and pnpm 11.25.0,
 including zero-warning lint, zero type diagnostics, Markdown/content checks, 329 tests, and build.

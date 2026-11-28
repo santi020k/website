@@ -43,33 +43,45 @@ for (const width of [320, 390, 1024, 1440]) {
           await expect(cards.getByRole('heading', { level: 3 })).toHaveText(systems.map(system => system.title))
           for (const system of systems) {
             await expect(links.getByText(system.label, { exact: true })).toBeVisible()
-            await expect(cards.getByRole('link', { name: system.label, exact: true })).toHaveAttribute('href', system.href)
+            await expect(cards.getByRole('link', { name: system.label, exact: true })).toHaveAttribute(
+              'href',
+              system.href
+            )
           }
 
-          const failures = await cards.evaluateAll(elements => elements.flatMap(element => {
-            const bounds = element.getBoundingClientRect()
-            const issues: string[] = []
-            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-            let node = walker.nextNode()
+          const failures = await cards.evaluateAll(elements =>
+            elements.flatMap(element => {
+              const bounds = element.getBoundingClientRect()
+              const issues: string[] = []
+              const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+              let node = walker.nextNode()
 
-            while (node) {
-              if (node.parentElement?.checkVisibility()) {
-                for (const match of (node.textContent ?? '').matchAll(/[A-Za-z0-9]+/gu)) {
-                  const range = document.createRange()
-                  range.setStart(node, match.index)
-                  range.setEnd(node, match.index + match[0].length)
-                  const boxes = [...range.getClientRects()].filter(rect => rect.width > 0)
-                  const lines = new Set(boxes.map(rect => Math.round(rect.y)))
-                  if (lines.size > 1 || boxes.some(rect => (
-                    rect.left < Math.max(bounds.left, 0) - 1 || rect.right > Math.min(bounds.right, innerWidth) + 1 ||
-                    rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1
-                  ))) issues.push(match[0])
+              while (node) {
+                if (node.parentElement?.checkVisibility()) {
+                  for (const match of (node.textContent ?? '').matchAll(/[A-Za-z0-9]+/gu)) {
+                    const range = document.createRange()
+                    range.setStart(node, match.index)
+                    range.setEnd(node, match.index + match[0].length)
+                    const boxes = [...range.getClientRects()].filter(rect => rect.width > 0)
+                    const lines = new Set(boxes.map(rect => Math.round(rect.y)))
+                    if (
+                      lines.size > 1 ||
+                      boxes.some(
+                        rect =>
+                          rect.left < Math.max(bounds.left, 0) - 1 ||
+                          rect.right > Math.min(bounds.right, innerWidth) + 1 ||
+                          rect.top < bounds.top - 1 ||
+                          rect.bottom > bounds.bottom + 1
+                      )
+                    )
+                      issues.push(match[0])
+                  }
                 }
+                node = walker.nextNode()
               }
-              node = walker.nextNode()
-            }
-            return issues
-          }))
+              return issues
+            })
+          )
           expect(failures, 'Words must remain complete and inside their cards').toEqual([])
 
           await links.nth(0).focus()
@@ -91,14 +103,20 @@ for (const width of [320, 390, 1024, 1440]) {
   }
 }
 
-test('aligns neighboring card headers and action dividers on desktop', async ({ page }) => {
+// v6 sets the systems as numbered rows (data-profile-row) on one shared grid: each row's
+// heading and copy start on the same columns as its neighbors'.
+test('aligns neighboring row headings and copy columns on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await openWithTextSize(page, 100)
   const cards = page.locator('[data-shipped-system]')
-  const headerBottoms = await cards.locator('[data-system-heading]').evaluateAll(elements => elements.map(element => Math.round(element.getBoundingClientRect().bottom)))
-  const footerTops = await cards.locator('[data-system-footer]').evaluateAll(elements => elements.map(element => Math.round(element.getBoundingClientRect().top)))
-  expect(new Set(headerBottoms).size, 'Neighboring headers share a baseline').toBe(1)
-  expect(new Set(footerTops).size, 'Neighboring action dividers share a baseline').toBe(1)
+  const headingStarts = await cards
+    .locator('[data-profile-row-head]')
+    .evaluateAll(elements => elements.map(element => Math.round(element.getBoundingClientRect().left)))
+  const copyStarts = await cards
+    .locator('[data-profile-row-copy]')
+    .evaluateAll(elements => elements.map(element => Math.round(element.getBoundingClientRect().left)))
+  expect(new Set(headingStarts).size, 'Neighboring headings share a column').toBe(1)
+  expect(new Set(copyStarts).size, 'Neighboring copy shares a column').toBe(1)
 })
 
 for (const theme of ['light', 'dark'] as const) {

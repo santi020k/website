@@ -1,11 +1,8 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
-import type { getPublicationImprint } from '@/utils/article-publication'
-
 import Link from '@santi020k/lumen-astro/components/Link'
-
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import { getLocale, sharedTranslator } from '@/i18n'
+import type { getPublicationImprint } from '@/utils/article-publication'
 
 interface Props {
   imprint: NonNullable<ReturnType<typeof getPublicationImprint>['imprint']>
@@ -82,7 +79,7 @@ const t = sharedTranslator(locale)
     font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.019em;
     text-decoration: underline;
     text-decoration-color: hsl(var(--line));
     text-decoration-thickness: 1px;

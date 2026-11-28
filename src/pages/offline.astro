@@ -1,10 +1,16 @@
 ---
-import Button from '@/components/atoms/Button.astro'
-import ButtonLink from '@/components/atoms/ButtonLink.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
+/**
+ * The offline fallback the service worker serves (public/sw.js, scripts/js/generate-offline-worker.mjs).
+ * It stays self-contained: no images or remote requests, only the cached code, fonts, and inline
+ * icons, and no motion engine, so it renders complete from the install-time cache.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
 import PageLayout from '@/layouts/Base.astro'
 
-import Card from '@santi020k/lumen-astro/components/Card'
+import '@/styles/pages/utility.css'
+
 import Icon from '@santi020k/lumen-astro/components/Icon'
 
 import { getLocale, localizePath } from '@/i18n'
@@ -12,6 +18,7 @@ import { pageTranslator } from '@/i18n/page-copy'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
+const notes = [t('page.cachedPages'), t('page.staticFirst'), t('page.tryAgainAnytime')]
 
 const meta = {
   description: t('page.offlineFallbackPageForTheSanti020k'),
@@ -20,51 +27,60 @@ const meta = {
 }
 ---
 
-<PageLayout mainClass="remaining-pages" footerVariant="compact" meta={meta}>
-  <div class="section-container-wide" data-offline-layout>
-    <PageHero
-      description={t('page.yourConnectionOrTheSiteMay')}
-      eyebrow={t('page.offline')}
-      gradientText={t('page.butCachedPagesAreWithinReach')}
-      metaItems={[t('page.cachedPages'), t('page.staticFirst'), t('page.tryAgainAnytime')]}
-      title={t('page.pageUnavailable')}
-    >
-      <ButtonLink href={localizePath('/', pageLocale)} variant="secondary">
-        {t('page.goHome')}
-      </ButtonLink>
-      <ButtonLink href={localizePath('/portfolio/', pageLocale)} variant="ghost">
-        {t('page.browseProjects')}
-      </ButtonLink>
-      <Button data-retry-connection>
-        {t('shared.tryAgain')}
-      </Button>
-    </PageHero>
+<PageLayout
+  backdrop="plain"
+  headerVariant="signature"
+  mainClass="mono-page-main"
+  meta={meta}
+>
+  <MonoStage headingId="offline-heading" label={t('v6.utility.offlineLabel')} title={`${t('page.offline')}.`}>
+    <p>{t('page.yourConnectionOrTheSiteMay')}</p>
 
-    <div data-offline-support>
-      <Card as="section" variant="unstyled" data-offline-folio aria-labelledby="offline-cache-heading">
-        <header data-offline-header>
-          <h2 id="offline-cache-heading">{t('page.whatSCached')}</h2>
-          <Icon name="cloud-download" class="size-5.5 shrink-0" />
-        </header>
-        <p data-offline-copy>
-          {t('page.previouslyVisitedPagesMayStillBe')}
-        </p>
-        <footer data-offline-footer>
+    <Fragment slot="actions">
+      <button class="mono-pill" data-retry-connection type="button"><RollText>{t('shared.tryAgain')}</RollText></button>
+      <a class="mono-text-link" data-text-link href={localizePath('/', pageLocale)}>
+        <span data-text-link-label><RollText>{t('page.goHome')}</RollText></span>
+        <ArrowExchange direction="right" />
+      </a>
+      <a class="mono-text-link" data-text-link href={localizePath('/portfolio/', pageLocale)}>
+        <span data-text-link-label><RollText>{t('page.browseProjects')}</RollText></span>
+        <ArrowExchange direction="right" />
+      </a>
+    </Fragment>
+
+    <ul slot="meta" data-offline-notes>
+      {notes.map((note, index) => (
+        <li><span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>{note}</li>
+      ))}
+    </ul>
+  </MonoStage>
+
+  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet>
+    <section class="mono-shell" aria-labelledby="offline-cache-heading" data-offline-folio>
+      <div data-utility-heading>
+        <p class="mono-kicker"><span class="mono-label">{t('page.cachedPages')}</span></p>
+        <h2 id="offline-cache-heading" class="mono-title">{t('page.whatSCached')}</h2>
+      </div>
+      <div data-offline-body>
+        <p data-offline-copy>{t('page.previouslyVisitedPagesMayStillBe')}</p>
+        <div
+          data-offline-status
+          data-offline-message={t('page.yourBrowserReportsNoConnection')}
+          data-online-message={t('page.yourBrowserReportsAConnectionTry')}
+        >
           <span data-connection-indicator>
-            <span data-connection-offline><Icon name="wifi-off" class="size-4" /></span>
-            <span data-connection-online hidden><Icon name="wifi" class="size-4" /></span>
+            <span data-connection-offline><Icon name="wifi-off" class="size-5" /></span>
+            <span data-connection-online hidden><Icon name="wifi" class="size-5" /></span>
           </span>
-          <p aria-live="polite" aria-atomic="true" data-connection-status>
+          <p aria-atomic="true" aria-live="polite" data-connection-status>
             {t('page.tryAgainOrOpenAPreviously')}
           </p>
-        </footer>
-      </Card>
-    </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
-    import { getLocale } from '@/i18n'
-
     let offlineControls: AbortController | undefined
 
     const setupOfflineControls = () => {
@@ -73,11 +89,12 @@ const meta = {
       offlineControls = undefined
 
       const retry = document.querySelector<HTMLButtonElement>('[data-retry-connection]')
+      const panel = document.querySelector<HTMLElement>('[data-offline-status]')
       const status = document.querySelector<HTMLElement>('[data-connection-status]')
       const offlineIcon = document.querySelector<HTMLElement>('[data-connection-offline]')
       const onlineIcon = document.querySelector<HTMLElement>('[data-connection-online]')
 
-      if (!retry || !status || !offlineIcon || !onlineIcon) return
+      if (!retry || !panel || !status || !offlineIcon || !onlineIcon) return
 
       offlineControls = new AbortController()
 
@@ -90,15 +107,9 @@ const meta = {
 
         // navigator.onLine only reflects the browser's network link; it cannot
         // tell whether this site is reachable or merely slow.
-        const spanish = getLocale(window.location.pathname) === 'es'
+        status.textContent = (navigator.onLine ? panel.dataset.onlineMessage : panel.dataset.offlineMessage) ?? ''
 
-        const onlineMessage = spanish ?
-          'Tu navegador indica que hay conexión. Inténtalo de nuevo para cargar la página actualizada.' :
-          'Your browser reports a connection. Try again to load the latest page.'
-
-        const offlineMessage = spanish ? 'Tu navegador indica que no hay conexión.' : 'Your browser reports no connection.'
-
-        status.textContent = navigator.onLine ? onlineMessage : offlineMessage
+        panel.dataset.online = String(navigator.onLine)
       }
 
       retry.addEventListener('click', () => window.location.reload(), { signal })
@@ -121,97 +132,3 @@ const meta = {
     })
   </script>
 </PageLayout>
-
-<style>
-  [data-offline-layout] { container: offline-layout / inline-size; display: grid; gap: 3rem; }
-  [data-offline-support] { min-width: 0; }
-  @container offline-layout (width >= 56rem) {
-    [data-offline-layout] > :global(.editorial-page-hero) { grid-column: 1; grid-row: 1; padding-top: 0; }
-    [data-offline-support] { grid-column: 2; grid-row: 1; align-self: center; }
-    [data-offline-layout] :global(.editorial-page-title) { font-size: 3.5rem; }
-  }
-  @media (width >= 64rem) {
-    [data-offline-layout] { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  }
-  /* Text enlargement stacks the columns even on a wide viewport. */
-  @container offline-layout (width < 56rem) {
-    [data-offline-layout] > :global(.editorial-page-hero), [data-offline-support] { grid-column: 1 / -1; }
-  }
-
-  [data-offline-folio][data-slot='card'] {
-    container: offline-folio / inline-size;
-    max-width: 36rem;
-    padding: 0;
-    border: 1px solid hsl(var(--line));
-    border-radius: 1.75rem 1.75rem 0.5rem 1.75rem;
-    background: hsl(var(--surface));
-  }
-
-  [data-offline-header] {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    padding: 1.5rem 1.625rem;
-    border-radius: 1.6875rem 1.6875rem 0 0;
-    background: hsl(var(--brand-soft));
-    color: hsl(var(--brand));
-  }
-
-  [data-offline-folio] h2 {
-    margin: 0;
-    color: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: -0.02em;
-  }
-
-  [data-offline-copy] {
-    margin: 1.5rem 1.625rem;
-    color: hsl(var(--ink));
-    font-size: 1.0625rem;
-    line-height: 1.8;
-    letter-spacing: -0.025em;
-  }
-
-  [data-offline-footer] {
-    display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    align-items: center;
-    gap: 0.75rem;
-    margin-inline: 1.625rem;
-    padding-block: 1.25rem 1.5rem;
-    border-top: 1px solid hsl(var(--line));
-  }
-
-  [data-connection-indicator] {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: hsl(var(--brand));
-  }
-
-  [data-connection-status] {
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.8;
-    letter-spacing: 0;
-  }
-
-  :global([data-theme='santi020k-dark']) [data-offline-header] { color: color-mix(in srgb, hsl(var(--accent)) 85%, hsl(var(--ink))); }
-  :global([data-theme='santi020k-dark']) [data-connection-indicator] { color: hsl(var(--accent)); }
-
-  @container offline-folio (width < 20rem) {
-    [data-offline-header] { padding: 1.375rem; }
-    [data-offline-copy] { margin: 1.375rem; font-size: 1rem; }
-    [data-offline-footer] { margin-inline: 1.375rem; }
-  }
-
-  @container offline-folio (width < 14rem) {
-    [data-offline-header] { gap: 0.5rem; padding: 1rem 0.75rem; }
-    [data-offline-copy] { margin-inline: 0.75rem; }
-    [data-offline-footer] { grid-template-columns: minmax(0, 1fr); margin-inline: 0.75rem; }
-    [data-connection-indicator] { justify-content: start; }
-  }
-</style>

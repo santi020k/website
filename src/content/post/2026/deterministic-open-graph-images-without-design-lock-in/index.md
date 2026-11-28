@@ -3,9 +3,9 @@ title: "Deterministic Open Graph images without design lock-in"
 description: "Why I separated social-image generation mechanics from project-owned visuals, then built caching, safe cleanup, worker concurrency, and CI checks around that boundary."
 publishDate: "2026-08-22T15:00:00.000Z"
 coverImage:
-  alt: "A deterministic generation engine producing several project-owned social-card templates"
+  alt: "A press with a green light sits between a tray of three card molds and three finished cards that match them in layout and tint"
   src: "./cover.webp"
-tags: ["open-graph", "typescript", "nodejs", "developer-experience", "build-tools"]
+tags: ["seo", "typescript", "javascript", "developer-experience", "developer-tools"]
 postType: "Deep Dive"
 ---
 

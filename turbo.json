@@ -3,38 +3,34 @@
   "agentGuidance": false,
   "globalDependencies": [
     "pnpm-workspace.yaml",
-    "packages/website-history/**"
+    "packages/website-history/**",
+    ".nvmrc",
+    "scripts/js/archive-cache-context.mjs",
+    "scripts/js/build-sites.mjs"
   ],
   "tasks": {
     "build:site": {
-      "outputs": [
-        "dist/**"
-      ],
+      "outputs": ["dist/**"],
       "cache": true
     },
     "website#build:site": {
-      "outputs": [
-        "dist/**"
-      ],
+      "outputs": ["dist/**"],
       "cache": false
     },
-    "lint": {
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/eslint.shared.js"
-      ],
+    "check": {
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": [],
       "cache": true
     },
-    "check": {
-      "inputs": [
-        "$TURBO_DEFAULT$"
-      ],
-      "outputs": [],
-      "cache": true
+    "//#lint": {
+      "cache": false
+    },
+    "//#lint:fix": {
+      "cache": false
     }
   },
   "globalEnv": [
+    "QUALITY_TASK_RUNTIME",
     "BASE_URL",
     "CI",
     "CLOUDFLARE_WEB_ANALYTICS_TOKEN",
@@ -57,7 +53,9 @@
     "WEBMENTION_API_KEY",
     "WEBMENTION_PINGBACK",
     "WEBMENTION_URL",
-    "npm_lifecycle_event"
+    "npm_lifecycle_event",
+    "WEBSITE_ARCHIVE_BUILD_DATE",
+    "WEBSITE_ARCHIVE_CACHE_IDENTITY"
   ],
   "globalPassThroughEnv": [
     "CI_BASE_SHA",
@@ -65,6 +63,7 @@
     "GITHUB_EVENT_NAME",
     "GITHUB_HEAD_REF",
     "GITHUB_OUTPUT",
-    "PATH"
+    "PATH",
+    "PW_WORKERS"
   ]
 }

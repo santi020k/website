@@ -15,8 +15,10 @@ html[data-astro-transition] .site-header {
   pointer-events: none;
 }
 
+/* Shared elements (covers, the header's section dot) travel on the same settle as the
+   arriving page, so the parts that carry over and the page around them land together. */
 ::view-transition-group(*) {
-  animation-duration: 240ms;
+  animation-duration: 560ms;
   animation-timing-function: var(--ui-ease-emphasized);
 }
 
@@ -41,17 +43,23 @@ html[data-astro-transition] .site-header {
   z-index: 2;
 }
 
-::view-transition-group(site-progress) {
+::view-transition-group(site-progress),
+::view-transition-group(site-nav-current) {
   z-index: 3;
+}
+
+/* The brand dot beside the current section travels to the newly chosen link instead of
+   blinking out and back in with the header. Named only while Astro's marker is present, as
+   the header is; only the visible desktop row is captured. */
+html[data-astro-transition]
+  .site-desktop-nav-link:is([aria-current="page"], [aria-current="true"])
+  .site-desktop-nav-dot {
+  view-transition-name: site-nav-current;
 }
 
 /* A card crops its cover and the detail page shows it whole. Cropping both
    snapshots to the moving frame keeps the image from stretching in between. */
-[data-post-gallery-cover],
-[data-portfolio-visual],
-[data-related-artwork],
-.projects-editorial-image > [data-astro-transition-scope],
-:is([data-post-cover], [data-project-cover]) [data-astro-transition-scope] {
+:is([data-post-cover]) [data-astro-transition-scope] {
   view-transition-class: cover-art;
 }
 
@@ -61,45 +69,198 @@ html[data-astro-transition] .site-header {
   object-fit: cover;
 }
 
-/* The root snapshots keep their viewport size and their original scroll crop.
-   Clear the old headline quickly before bringing in the destination. */
+/* Route motion. Pages sit on one map, and Base marks each change with the way it moves
+   (`data-route-motion`, from src/utils/route-motion.ts):
+     next / prev   along the header's sections in menu order, or through numbered archive
+                   pages: the page pans the way the row reads.
+     deeper        into something opened from the page: it rises over the page it left.
+     up            back to an enclosing page or a section: the page drops away and the one
+                   beneath comes forward.
+     fade          the same page in another language.
+   A history step back replays the forward move in reverse. The root snapshots keep their
+   viewport size and scroll crop; only their position and opacity move. The outgoing page
+   clears within about 150ms as it gathers speed, so two headlines barely overlap, and the
+   destination follows 90–100ms behind it and settles slowly. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
-::view-transition-old(root) {
-  animation: page-content-out 90ms ease-out both;
+:root {
+  --route-pan: clamp(2.5rem, 6vw, 5.5rem);
+  --route-rise: clamp(2rem, 7vh, 4.5rem);
+  --route-recede: calc(var(--route-rise) * -0.35);
+  --route-leave-ease: cubic-bezier(0.4, 0, 1, 1);
 }
 
-::view-transition-new(root) {
-  animation: page-content-in 180ms var(--ui-ease-emphasized) 60ms both;
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: route-leave 140ms ease-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: route-arrive 300ms var(--ui-ease-emphasized) 60ms both;
+  }
+
+  html[data-route-motion="next"]::view-transition-old(root) {
+    animation:
+      route-leave 150ms ease-out both,
+      route-leave-start 260ms var(--route-leave-ease) both;
+  }
+
+  html[data-route-motion="next"]::view-transition-new(root) {
+    animation:
+      route-arrive 280ms ease-out 100ms both,
+      route-arrive-end 640ms var(--ui-ease-emphasized) 100ms both;
+  }
+
+  html[data-route-motion="prev"]::view-transition-old(root) {
+    animation:
+      route-leave 150ms ease-out both,
+      route-leave-end 260ms var(--route-leave-ease) both;
+  }
+
+  html[data-route-motion="prev"]::view-transition-new(root) {
+    animation:
+      route-arrive 280ms ease-out 100ms both,
+      route-arrive-start 640ms var(--ui-ease-emphasized) 100ms both;
+  }
+
+  html[data-route-motion="deeper"]::view-transition-old(root) {
+    animation:
+      route-leave 160ms ease-out both,
+      route-recede 300ms var(--route-leave-ease) both;
+  }
+
+  html[data-route-motion="deeper"]::view-transition-new(root) {
+    animation:
+      route-arrive 280ms ease-out 90ms both,
+      route-rise 620ms var(--ui-ease-emphasized) 90ms both;
+  }
+
+  html[data-route-motion="up"]::view-transition-old(root) {
+    animation:
+      route-leave 160ms ease-out both,
+      route-drop 300ms var(--route-leave-ease) both;
+  }
+
+  html[data-route-motion="up"]::view-transition-new(root) {
+    animation:
+      route-arrive 280ms ease-out 90ms both,
+      route-surface 620ms var(--ui-ease-emphasized) 90ms both;
+  }
+
+  /* The dot slides on an even curve and stretches into a short pill halfway, like a drop
+     pulled along the row. It only appears or leaves where one page has no current section. */
+  ::view-transition-group(site-nav-current) {
+    animation-duration: 560ms;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  html[data-route-glide]::view-transition-image-pair(site-nav-current) {
+    animation: route-dot-stretch 560ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+
+  ::view-transition-new(site-nav-current):only-child {
+    animation: route-dot-in 420ms var(--ui-ease-emphasized) 120ms both;
+  }
+
+  ::view-transition-old(site-nav-current):only-child {
+    animation: route-dot-out 200ms var(--route-leave-ease) both;
+  }
 }
 
-@keyframes page-content-out {
-  to { opacity: 0; }
+@keyframes route-leave {
+  to {
+    opacity: 0;
+  }
 }
 
-@keyframes page-content-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes route-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes route-leave-start {
+  to {
+    transform: translateX(calc(var(--route-pan) * -1));
+  }
+}
+
+@keyframes route-leave-end {
+  to {
+    transform: translateX(var(--route-pan));
+  }
+}
+
+@keyframes route-arrive-end {
+  from {
+    transform: translateX(var(--route-pan));
+  }
+}
+
+@keyframes route-arrive-start {
+  from {
+    transform: translateX(calc(var(--route-pan) * -1));
+  }
+}
+
+@keyframes route-recede {
+  to {
+    transform: translateY(var(--route-recede)) scale(0.985);
+  }
+}
+
+@keyframes route-rise {
+  from {
+    transform: translateY(var(--route-rise));
+  }
+}
+
+@keyframes route-drop {
+  to {
+    transform: translateY(var(--route-rise));
+  }
+}
+
+@keyframes route-surface {
+  from {
+    transform: translateY(var(--route-recede)) scale(0.985);
+  }
+}
+
+@keyframes route-dot-stretch {
+  50% {
+    transform: scaleX(2.4);
+  }
+}
+
+@keyframes route-dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes route-dot-out {
+  to {
+    opacity: 0;
+    transform: scale(0);
+  }
 }
 
 /* Leave first-load entrances intact. This marker lasts for the destination
    document, so finishing a transition cannot restart its entrance animations. */
-[data-client-navigation] :is(.animate-slide-up, .animate-spring-up, .animate-reveal-lcp) {
+[data-client-navigation] :is(.animate-reveal-lcp) {
   animation: none;
 }
 
-[data-client-navigation] .site-header :is([data-ui-logo-pop], [data-ui-logo-draw], [data-ui-logo-reveal]) {
-  animation: none;
-  transform: none;
-  opacity: 1;
-  stroke-dashoffset: 0;
-}
+/* The header logo's entrance is keyed to first loads in nav.css ("Logo"). */
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
+  ::view-transition-image-pair(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none;

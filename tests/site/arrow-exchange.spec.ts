@@ -1,43 +1,78 @@
-import { expect, type Locator, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 
-const arrowPosition = (arrow: Locator) => arrow.evaluate(element => {
-  const bounds = element.getBoundingClientRect()
-  const glyphs = [...element.querySelectorAll('[data-arrow-glyph]')].map(glyph => {
-    const rect = glyph.getBoundingClientRect()
+// The v6 stage openings (mono-motion.ts) raise their actions from `autoAlpha: 0, y: 18`, so an
+// action is neither focusable nor still until its opening ends. Wait for the engine and for the
+// element to be fully shown and stationary across two frames before measuring or focusing it.
+const settle = async (page: Page, target: Locator) => {
+  await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'pending')
+  await expect
+    .poll(() =>
+      target.evaluate(async element => {
+        const read = () => JSON.stringify(element.getBoundingClientRect())
+        const before = read()
 
-    return { x: rect.x - bounds.x, y: rect.y - bounds.y }
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+
+        return (
+          element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) &&
+          getComputedStyle(element).opacity === '1' &&
+          before === read()
+        )
+      })
+    )
+    .toBe(true)
+}
+
+// v6 discs (work cards, the header contact pill) rotate their arrow 45° on hover, which grows the
+// arrow's bounding box without changing its layout. So the footprint is the layout box, and each
+// glyph is measured from the arrow's centre, which that rotation leaves in place.
+const arrowPosition = (arrow: Locator) =>
+  arrow.evaluate(element => {
+    const bounds = element.getBoundingClientRect()
+    const centre = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }
+    const size = element instanceof HTMLElement ? { width: element.offsetWidth, height: element.offsetHeight } : null
+    const glyphs = [...element.querySelectorAll('[data-arrow-glyph]')].map(glyph => {
+      const rect = glyph.getBoundingClientRect()
+
+      return { x: rect.x + rect.width / 2 - centre.x, y: rect.y + rect.height / 2 - centre.y }
+    })
+
+    return { bounds: { x: centre.x, y: centre.y, width: size?.width, height: size?.height }, glyphs }
   })
-
-  return { bounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }, glyphs }
-})
 
 test.describe('Pointer arrow exchange', () => {
   test.use({ isMobile: false, hasTouch: false })
 
-  test('homepage cards and footer links exchange their arrows without changing their footprint', async ({ page }) => {
+  test('homepage cards, contact panel, and footer links exchange their arrows without changing their footprint', async ({
+    page
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('/')
 
     for (const selector of [
-      '.maker-hero-project',
-      '[data-work-action]',
-      '[data-supporting-arrow]',
-      '[data-reading-slip-footer]',
-      '[data-community-arrow]',
-      '.maker-footer-action-arrow',
-      '.maker-footer-email-arrow',
+      '[data-mono-hero-link]',
+      '[data-mono-hero-scroll]',
+      '[data-mono-work-card]',
+      '[data-mono-service]',
+      '[data-mono-writing-row]',
+      '.mono-text-link',
+      '[data-mono-contact-link][href^="https:"]',
+      '[data-mono-contact-link][href^="mailto:"]',
       '.maker-footer-resume',
       '.maker-footer-social a',
       '.maker-footer-version'
     ]) {
-      const arrow = page.locator(selector).first().locator('[data-arrow-exchange]').or(
-        page.locator(`${selector}[data-arrow-exchange]`).first()
-      )
+      const arrow = page
+        .locator(selector)
+        .first()
+        .locator('[data-arrow-exchange]')
+        .or(page.locator(`${selector}[data-arrow-exchange]`).first())
       await expect(arrow).toHaveCount(1)
       const action = arrow.locator('xpath=ancestor::a[1]')
       await action.scrollIntoViewIfNeeded()
       await page.mouse.move(0, 0)
+      await settle(page, action)
       const resting = await arrowPosition(arrow)
       const track = arrow.locator('[data-arrow-track]')
 
@@ -46,37 +81,77 @@ test.describe('Pointer arrow exchange', () => {
       await expect.poll(() => track.evaluate(element => element.getAnimations()[0]?.playState)).toBe('finished')
       const settled = await arrowPosition(arrow)
 
-      expect(settled.glyphs[1]?.x).toBeCloseTo(resting.glyphs[0]?.x ?? NaN, 2)
-      expect(settled.glyphs[1]?.y).toBeCloseTo(resting.glyphs[0]?.y ?? NaN, 2)
-      expect(settled.bounds.width).toEqual(resting.bounds.width)
-      expect(settled.bounds.height).toEqual(resting.bounds.height)
+      expect(settled.glyphs[1]?.x, selector).toBeCloseTo(resting.glyphs[0]?.x ?? Number.NaN, 2)
+      expect(settled.glyphs[1]?.y, selector).toBeCloseTo(resting.glyphs[0]?.y ?? Number.NaN, 2)
+      expect(settled.bounds.width, selector).toEqual(resting.bounds.width)
+      expect(settled.bounds.height, selector).toEqual(resting.bounds.height)
       await expect(arrow).toHaveAttribute('aria-hidden', 'true')
       await page.mouse.move(0, 0)
       await expect(track).toHaveCSS('transform', 'none')
     }
-
-    // A comparison between two scores is content, not a navigation affordance.
-    await expect(page.locator('[data-work-score] [data-arrow-exchange]')).toHaveCount(0)
-    await expect(page.locator('[data-work-score] .lucide-arrow-right')).toHaveCount(1)
   })
 
-  for (const path of ['/', '/about/', '/work/', '/projects/', '/portfolio/', '/blog/', '/speaking/', '/technologies/', '/history/', '/travel/', '/resume/', '/portfolio/lumen-ui/', '/blog/migrate-eslint-8-or-less-to-eslint-9/']) {
+  for (const path of [
+    '/',
+    '/about/',
+    '/work/',
+    '/projects/',
+    '/portfolio/',
+    '/blog/',
+    '/speaking/',
+    '/technologies/',
+    '/history/',
+    '/travel/',
+    '/resume/',
+    '/portfolio/lumen-ui/',
+    '/blog/migrate-eslint-8-or-less-to-eslint-9/'
+  ]) {
     test(`navigation arrows are connected on ${path}`, async ({ page }) => {
       await page.goto(path)
-      const missing = await page.locator('a svg[class*="lucide-arrow-"]').evaluateAll(arrows => arrows.filter(arrow => (
-        !arrow.closest('[data-arrow-exchange], [data-work-score]')
-      )).map(arrow => arrow.closest('a')?.getAttribute('href')))
+      const missing = await page
+        .locator('a svg[class*="lucide-arrow-"]')
+        .evaluateAll(arrows =>
+          arrows
+            .filter(arrow => !arrow.closest('[data-arrow-exchange]'))
+            .map(arrow => arrow.closest('a')?.getAttribute('href'))
+        )
 
       expect(missing).toEqual([])
-      const unowned = await page.locator('main [data-arrow-exchange]').evaluateAll(arrows => arrows.filter(arrow => (
-        !arrow.closest('a, button, [data-arrow-owner]')
-      )).map(arrow => arrow.outerHTML))
+      // An arrow belongs to an interactive element, or it is a decorative indicator (hidden from
+      // assistive technology) inside a card whose link drives it, or a disabled pager placeholder.
+      const unowned = await page.locator('main [data-arrow-exchange]').evaluateAll(arrows =>
+        arrows
+          .filter(arrow => {
+            if (arrow.closest('a, button, summary, [data-arrow-owner], [data-pagination-placeholder]')) return false
+            const indicator = arrow.parentElement?.closest('[aria-hidden="true"]')
+
+            return !indicator?.closest('li, article')?.querySelector('a[href]')
+          })
+          .map(arrow => arrow.outerHTML)
+      )
 
       expect(unowned).toEqual([])
       await page.emulateMedia({ reducedMotion: 'no-preference' })
 
-      const action = page.locator('main a:has([data-arrow-exchange]:visible)').first()
+      // The home scroll cue stays `visibility: hidden` until the opening reveals it, so a lazy
+      // `:visible` `.first()` can focus one link and then assert on another. Pin the first focusable
+      // arrow link by its index and use that one element for the whole check. Scroll reveals only
+      // fade (opacity), which leaves a link focusable, so opacity is not part of the choice.
+      await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'pending')
+      const findIndex = () =>
+        page
+          .locator('main a')
+          .evaluateAll(links =>
+            links.findIndex(link =>
+              [...link.querySelectorAll('[data-arrow-exchange]')].some(arrow =>
+                arrow.checkVisibility({ checkVisibilityCSS: true })
+              )
+            )
+          )
+      await expect.poll(findIndex, path).toBeGreaterThanOrEqual(0)
+      const action = page.locator('main a').nth(await findIndex())
       await action.focus()
+      await expect(action).toBeFocused()
       await expect(action.locator('[data-arrow-track]').first()).toHaveCSS('animation-duration', '0.48s')
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await expect(action.locator('[data-arrow-track]').first()).toHaveCSS('animation-name', 'none')
@@ -100,23 +175,36 @@ test.describe('Pointer arrow exchange', () => {
       const settled = await arrowPosition(arrow)
 
       expect(settled.bounds).toEqual(resting.bounds)
-      expect(settled.glyphs[1]?.x).toBeCloseTo(resting.glyphs[0]?.x ?? NaN, 2)
-      expect(settled.glyphs[1]?.y).toBeCloseTo(resting.glyphs[0]?.y ?? NaN, 2)
+      expect(settled.glyphs[1]?.x).toBeCloseTo(resting.glyphs[0]?.x ?? Number.NaN, 2)
+      expect(settled.glyphs[1]?.y).toBeCloseTo(resting.glyphs[0]?.y ?? Number.NaN, 2)
       await page.mouse.move(0, 0)
       await expect(track).toHaveCSS('transform', 'none')
     }
   })
 
-  test('project overlay links animate the visible arrow on keyboard focus', async ({ page }) => {
-    for (const path of ['/portfolio/', '/portfolio/lumen-ui/']) {
-      await page.emulateMedia({ reducedMotion: 'no-preference' })
-      await page.goto(path)
-      const card = page.locator('[data-arrow-owner]').first()
-      await card.locator('a').focus()
-      await expect(card.locator('[data-arrow-track]')).toHaveCSS('animation-duration', '0.48s')
-      await page.emulateMedia({ reducedMotion: 'reduce' })
-      await expect(card.locator('[data-arrow-track]')).toHaveCSS('animation-name', 'none')
-    }
+  test('card links animate their arrow on keyboard focus', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/portfolio/')
+    const row = page.locator('[data-portfolio-row]').first()
+    await row.focus()
+    await expect(row.locator('[data-arrow-track]')).toHaveCSS('animation-duration', '0.48s')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(row.locator('[data-arrow-track]')).toHaveCSS('animation-name', 'none')
+  })
+
+  test('stretched card links turn their decorative arrow on keyboard focus', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/blog/')
+    const card = page.locator('[data-blog-series-row]').first()
+    const indicator = card.locator('[data-blog-series-arrow]')
+    await expect(indicator).toHaveAttribute('aria-hidden', 'true')
+    await expect(indicator).toHaveCSS('rotate', 'none')
+    await card.locator('[data-blog-series-link]').focus()
+    await expect(indicator).toHaveCSS('rotate', '45deg')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect
+      .poll(() => indicator.evaluate(element => Number.parseFloat(getComputedStyle(element).transitionDuration)))
+      .toBeLessThanOrEqual(0.001)
   })
 
   for (const theme of ['light', 'dark'] as const) {
@@ -128,10 +216,11 @@ test.describe('Pointer arrow exchange', () => {
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       await page.goto('/')
 
-      for (const selector of ['.maker-hero-primary', '.maker-hero-secondary', '.site-header-contact a']) {
+      for (const selector of ['[data-mono-hero-link]', '.site-nav-contact']) {
         const action = page.locator(selector).first()
         const arrow = action.locator('[data-arrow-exchange]')
         const track = arrow.locator('[data-arrow-track]')
+        await settle(page, action)
         const resting = await arrowPosition(arrow)
         const buttonBounds = await action.boundingBox()
 
@@ -140,16 +229,16 @@ test.describe('Pointer arrow exchange', () => {
         await expect.poll(() => track.evaluate(element => element.getAnimations()[0]?.playState)).toBe('finished')
         const settled = await arrowPosition(arrow)
 
-        expect(settled.glyphs[1]?.x).toBeCloseTo(resting.glyphs[0]?.x ?? NaN, 2)
-        expect(settled.glyphs[1]?.y).toBeCloseTo(resting.glyphs[0]?.y ?? NaN, 2)
-        expect(settled.bounds).toEqual(resting.bounds)
-        expect(await action.boundingBox()).toEqual(buttonBounds)
+        expect(settled.glyphs[1]?.x).toBeCloseTo(resting.glyphs[0]?.x ?? Number.NaN, 2)
+        expect(settled.glyphs[1]?.y).toBeCloseTo(resting.glyphs[0]?.y ?? Number.NaN, 2)
+        expect(settled.bounds, selector).toEqual(resting.bounds)
+        expect(await action.boundingBox(), selector).toEqual(buttonBounds)
         await expect(arrow).toHaveAttribute('aria-hidden', 'true')
 
         // Leaving and quickly returning must restart cleanly with one centered arrow.
         await page.mouse.move(0, 0)
         await expect(track).toHaveCSS('transform', 'none')
-        expect(await arrowPosition(arrow)).toEqual(resting)
+        await expect.poll(() => arrowPosition(arrow), selector).toEqual(resting)
         await action.hover()
         await page.mouse.move(0, 0)
         await expect(track).toHaveCSS('transform', 'none')
@@ -161,24 +250,26 @@ test.describe('Pointer arrow exchange', () => {
 test('keyboard focus exchanges the arrow and keeps native link navigation', async ({ page, browserName }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/')
-  const primary = page.locator('[data-home-hero] .maker-hero-primary')
-  const secondary = page.locator('[data-home-hero] .maker-hero-secondary')
+  const primary = page.locator('[data-home-hero] [data-mono-hero-actions] .mono-pill')
+  const secondary = page.locator('[data-home-hero] [data-mono-hero-link]')
 
+  await settle(page, secondary)
   await primary.focus()
   await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
   await expect(secondary).toBeFocused()
-  await expect(secondary).toHaveAccessibleName('Let’s talk')
+  await expect(primary).toHaveAccessibleName('Let’s talk')
+  await expect(secondary).toHaveAccessibleName('See selected work')
   await expect(secondary).toHaveCSS('outline-style', 'solid')
   await expect(secondary.locator('[data-arrow-track]')).toHaveCSS('animation-duration', '0.48s')
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL('/work-with-me/')
+  await expect(page).toHaveURL('/portfolio/')
 })
 
 test('downward and shared button arrows preserve their direction and reduced-motion behavior', async ({ page }) => {
   for (const { path, selector, direction } of [
-    { path: '/work/', selector: '[data-work-hero-actions] .maker-hero-primary', direction: 'down' },
-    { path: '/blog/', selector: '[data-blog-primary-path] a', direction: 'right' },
-    { path: '/speaking/', selector: '[data-invitation-action] a', direction: 'up-right' }
+    { path: '/work/', selector: 'main a.mono-pill:has([data-arrow-exchange="down"])', direction: 'down' },
+    { path: '/blog/', selector: '[data-pager-next]', direction: 'right' },
+    { path: '/speaking/', selector: '[data-speaking-brief] a.mono-pill', direction: 'up-right' }
   ]) {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(path)
@@ -186,7 +277,9 @@ test('downward and shared button arrows preserve their direction and reduced-mot
     const arrow = action.locator('[data-arrow-exchange]')
     const track = arrow.locator('[data-arrow-track]')
 
-    await expect(arrow).toHaveAttribute('data-arrow-exchange', direction)
+    await expect(arrow, path).toHaveAttribute('data-arrow-exchange', direction)
+    await action.scrollIntoViewIfNeeded()
+    await settle(page, action)
     await action.focus()
     await expect(track).toHaveCSS('animation-duration', '0.48s')
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -203,14 +296,15 @@ test('touch input leaves arrows still and buttons remain usable at mobile widths
 
   try {
     await page.goto('/')
-    const action = page.locator('[data-home-hero] .maker-hero-secondary')
+    const action = page.locator('[data-home-hero] [data-mono-hero-link]')
     const track = action.locator('[data-arrow-track]')
+    await settle(page, action)
 
     await action.hover()
     await expect(track).toHaveCSS('animation-name', 'none')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await action.tap()
-    await expect(page).toHaveURL('/work-with-me/')
+    await expect(page).toHaveURL('/portfolio/')
   } finally {
     await context.close()
   }

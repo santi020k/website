@@ -32,18 +32,25 @@ Data a page needs is loaded and shaped in `src/loaders/`, not in the page's fron
 
 | Need | Existing component |
 | --- | --- |
-| Homepage portrait and introduction | `pages/home/HomeHero.astro` |
-| Homepage project selection | `pages/home/HomeProjectShowcase.astro` |
-| Homepage writing rows | `pages/home/HomeWriting.astro` |
-| Homepage community links | `pages/home/HomeCommunity.astro` |
-| Shared section introduction | `molecules/SectionHeader.astro` |
+| Homepage stage: name, statement, portrait | `pages/home/MonoHero.astro` |
+| Homepage client work beside a sticky index | `pages/home/MonoWork.astro` |
+| Homepage independent builds grid and showreel | `pages/home/MonoBuilds.astro` |
+| Homepage numbered services | `pages/home/MonoServices.astro` |
+| Homepage writing index | `pages/home/MonoWriting.astro` |
+| Night contact panel closing a studio page (home, About) | `pages/home/MonoContact.astro` (styles in `styles/components/mono-contact.css`) |
+| About stage, career chapters band, and sheet sections | `pages/about/About*.astro` |
+| Monochrome labels, counts, pills, sheets, frames | `src/styles/partials/mono.css` utilities |
+| Pointer crosshair and label pill on landing pages | `layout/SiteGuides.astro` (`guides` prop on `Base`; label from `data-mono-cursor`) |
+| Hover text roll for link and pill labels | `atoms/RollText.astro` |
+| Section heading inside a sheet | `molecules/MonoHeading.astro` |
 | Article and project contents | `article/ReadingContents.astro` |
 | Mobile reading contents wrapper | `article/ReadingChapterOpener.astro` |
-| Supporting page introduction | `molecules/PageHero.astro` |
-| Article listings | `article/PostsGallery.astro` |
-| Project listings | `project/ProjectsGallery.astro` |
+| Supporting page opening (stage) | `molecules/MonoStage.astro` |
+| Article listings | `pages/blog/BlogPostIndex.astro` (newest post: `pages/blog/BlogLatest.astro`) |
+| Case study index | `pages/portfolio/PortfolioRows.astro` |
+| Independent project covers | `pages/projects/ProjectStack.astro` |
 | Recommendations | `molecules/TestimonialCard.astro` |
-| Personal principles | `molecules/PrincipleCard.astro` |
+| Personal principles | `pages/about/AboutPrinciples.astro` |
 | Page shell | `layouts/Base.astro` |
 
 Keep content selection in the existing collection utilities. Prefer Lumen primitives

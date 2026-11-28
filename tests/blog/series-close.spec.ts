@@ -7,6 +7,7 @@ const LATEST = '/blog/playwright-accessibility-checks-that-teams-keep-running/'
 const PREVIOUS = '/blog/authentication-and-authorization-in-next-js-applications-with-supabase/'
 const FIRST = '/blog/atomic-module-component-structure-for-react/'
 const SERIES = '/blog/series/building-a-production-nextjs-app/'
+const SERIES_TITLE = 'Building a Production Next.js App'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://giscus.app/**', route => route.abort())
@@ -19,46 +20,48 @@ test.describe('Series close without JavaScript', () => {
   test('the latest published chapter offers an earlier chapter and the full series', async ({ page, browserName }) => {
     await page.goto(LATEST)
     const section = page.locator('#series-navigation')
-    const previous = section.getByRole('link', { name: /Previous in series/u })
-    const summary = section.locator('summary')
+    const chapters = section.getByRole('navigation', { name: `Chapters in ${SERIES_TITLE}` })
+    const previous = chapters.locator('a[rel="prev"]')
+    const current = chapters.locator('[aria-current="page"]')
 
-    await expect(section.getByRole('heading', { level: 2 })).toHaveText('At the latest chapter.')
-    await expect(section).toContainText('Latest published chapter')
-    await expect(section).toContainText('Post 8 of 8')
-    await expect(section.getByRole('link', { name: /Next in series/u })).toHaveCount(0)
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText(SERIES_TITLE)
+    await expect(section.locator('[data-series-context]')).toContainText('From the series')
+    await expect(section.locator('[data-series-position]')).toHaveText('Post 8 of 8')
+    await expect(chapters.locator('a[rel="next"]')).toHaveCount(0)
     await expect(previous).toHaveAttribute('href', PREVIOUS)
-    await expect(previous).toHaveAttribute('rel', 'prev')
-    await expect(previous).toContainText('Part 07')
+    await expect(previous).toContainText('(07)')
     await expect(section.locator('[data-series-navigator-title]')).toHaveAttribute('href', SERIES)
     await expect(section.getByRole('link', { name: 'Explore the series' })).toHaveAttribute('href', SERIES)
-    await expect(section.locator('details')).not.toHaveAttribute('open')
+    await expect(chapters.getByRole('link')).toHaveCount(8)
+    await expect(current).toHaveAttribute('href', LATEST)
+    await expect(current).toContainText('Reading now')
 
     await previous.focus()
     await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
-    await expect(summary).toBeFocused()
-    await expect(summary).toHaveCSS('outline-style', 'solid')
-    await summary.press('Enter')
-    const chapters = section.getByRole('navigation', { name: 'Chapters in Building a Production Next.js App' })
-
-    await expect(chapters.getByRole('link')).toHaveCount(8)
-    await expect(chapters.locator('[aria-current="step"]')).toHaveAttribute('href', LATEST)
-    await summary.press('Enter')
-    await expect(chapters).toBeHidden()
+    await expect(current).toBeFocused()
+    await expect(current).toHaveCSS('outline-style', 'solid')
     await previous.press('Enter')
     await expect(page).toHaveURL(PREVIOUS)
-    await expect(page.locator('#series-navigation').getByRole('link', { name: /Next in series/u })).toHaveAttribute('href', LATEST)
+    const next = page.locator('#series-navigation a[rel="next"]')
+
+    await expect(next).toHaveAttribute('href', LATEST)
+    await expect(next).toContainText('Next in series')
   })
 
   test('first and middle chapters retain their continuation heading and destinations', async ({ page }) => {
-    for (const path of [FIRST, PREVIOUS]) {
+    for (const [path, position] of [
+      [FIRST, 1],
+      [PREVIOUS, 7]
+    ] as const) {
       await page.goto(path)
       const section = page.locator('#series-navigation')
 
-      await expect(section.getByRole('heading', { level: 2 })).toHaveText('Building a Production Next.js App')
-      await expect(section).toContainText('Continue the series')
-      await expect(section).not.toContainText('Latest published chapter')
-      await expect(section.getByRole('link', { name: /Next in series/u })).toHaveCount(1)
-      await expect(section.getByRole('link', { name: /Previous in series/u })).toHaveCount(path === FIRST ? 0 : 1)
+      await expect(section.getByRole('heading', { level: 2 })).toHaveText(SERIES_TITLE)
+      await expect(section.locator('[data-series-position]')).toHaveText(`Post ${position} of 8`)
+      await expect(section.locator('[aria-current="page"]')).toHaveAttribute('href', path)
+      await expect(section.locator('[aria-current="page"]')).toContainText('Reading now')
+      await expect(section.locator('a[rel="next"]')).toHaveCount(1)
+      await expect(section.locator('a[rel="prev"]')).toHaveCount(path === FIRST ? 0 : 1)
     }
   })
 })
@@ -70,7 +73,7 @@ for (const theme of ['light', 'dark']) {
     }, theme)
     await page.goto(LATEST)
     const section = page.locator('#series-navigation')
-    const previous = section.getByRole('link', { name: /Previous in series/u })
+    const previous = section.locator('a[rel="prev"]')
 
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 })
@@ -81,7 +84,9 @@ for (const theme of ['light', 'dark']) {
         }, textSize)
         await previous.focus()
         await expect(previous).toHaveCSS('outline-style', 'solid')
-        for (const element of await section.locator('h2, h3, [data-series-navigator-title], [data-series-close-meta]').all()) {
+        for (const element of await section
+          .locator('h2, [data-post-series-title], [data-series-navigator-title], [data-series-context]')
+          .all()) {
           expect(await element.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true)
         }
         const bounds = requireValue(await previous.boundingBox())
@@ -92,16 +97,18 @@ for (const theme of ['light', 'dark']) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       }
     }
-    await expect(previous.locator('h3')).toHaveCSS('transition-property', 'none')
-    const focusedColor = await previous.locator('h3').evaluate(node => getComputedStyle(node).color)
+    const title = previous.locator('[data-post-series-title]')
+
+    await expect(title).toHaveCSS('transition-property', 'none')
+    const focusedColor = await title.evaluate(node => getComputedStyle(node).color)
 
     await previous.evaluate(node => {
       node.blur()
     })
     await previous.hover()
-    await expect(previous.locator('h3')).toHaveCSS('color', focusedColor)
+    await expect(title).toHaveCSS('color', focusedColor)
     expect((await new AxeBuilder({ page }).include('#series-navigation').analyze()).violations).toEqual([])
-    await section.locator('summary').click()
+    await page.setViewportSize({ width: 320, height: 900 })
     expect((await new AxeBuilder({ page }).include('#series-navigation').analyze()).violations).toEqual([])
   })
 }

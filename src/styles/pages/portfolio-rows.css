@@ -1,0 +1,456 @@
+@reference "../global.css";
+
+/* ─── Case study index rows (components/pages/portfolio/PortfolioRows.astro) ──
+ * A text-first list after the reference studio's work index: large titles in table-like rows
+ * with labelled columns and the year mark. Fine pointers get the cover as a hover reveal that
+ * trails the pointer; touch screens and narrow containers keep it as a thumbnail. Used by
+ * /portfolio/ and the related work on each case study.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+[data-portfolio-rows-wrap] {
+  --u: var(--mono-rem);
+  /* Touch and the default: the thumbnail owns a column. */
+  --rows-columns: calc(3.5 * var(--u)) calc(7 * var(--u)) minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 1.15fr)
+    calc(4.5 * var(--u)) calc(3 * var(--u));
+  --rows-areas: "index thumb title role outcome year arrow";
+  position: relative;
+  container: portfolio-rows / inline-size;
+}
+
+[data-portfolio-rows-wrap]:not([data-outcome]) {
+  --rows-columns: calc(3.5 * var(--u)) calc(7 * var(--u)) minmax(0, 1.6fr) minmax(0, 1fr) calc(4.5 * var(--u))
+    calc(3 * var(--u));
+  --rows-areas: "index thumb title role year arrow";
+}
+
+/* Column labels: a visual header only; each row's link names itself. */
+[data-portfolio-rows-head] {
+  position: relative;
+  display: grid;
+  grid-template-areas: var(--rows-areas);
+  grid-template-columns: var(--rows-columns);
+  align-items: end;
+  gap: 0 var(--mono-gutter);
+  padding-bottom: 0.875rem;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-portfolio-rows-head] > [data-col="index"] {
+  grid-area: index;
+}
+[data-portfolio-rows-head] > [data-col="title"] {
+  grid-area: title;
+}
+[data-portfolio-rows-head] > [data-col="role"] {
+  grid-area: role;
+}
+[data-portfolio-rows-head] > [data-col="outcome"] {
+  grid-area: outcome;
+}
+[data-portfolio-rows-head] > [data-col="year"] {
+  grid-area: year;
+  justify-self: end;
+}
+
+/* The header's rule is its own element, so it can draw in from the left (data-motion-rule). */
+[data-portfolio-rows-rule] {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: hsl(var(--ink));
+}
+
+[data-portfolio-rows] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rows rise in with a transform, which makes each a stacking context: lift the one being
+   read so its cover passes over the rows below. */
+[data-portfolio-rows] > li {
+  position: relative;
+}
+
+[data-portfolio-rows] > li:has([data-portfolio-row]:is(:hover, :focus-visible)) {
+  z-index: 2;
+}
+
+[data-variant="related"] [data-portfolio-rows] {
+  border-top: 1px solid hsl(var(--ink));
+}
+
+[data-portfolio-row] {
+  position: relative;
+  display: grid;
+  grid-template-areas: var(--rows-areas);
+  grid-template-columns: var(--rows-columns);
+  align-items: center;
+  gap: 0.5rem var(--mono-gutter);
+  min-height: 2.75rem;
+  padding-block: clamp(1.25rem, 2.2vw, calc(2 * var(--u)));
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-portfolio-row-index] {
+  grid-area: index;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-portfolio-row-thumb] {
+  display: block;
+  grid-area: thumb;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+[data-portfolio-row-title] {
+  grid-area: title;
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.5rem, 2.9vw, calc(2.875 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  transition:
+    color 280ms ease,
+    translate 520ms var(--ease-mono);
+}
+
+[data-portfolio-row-role] {
+  grid-area: role;
+  min-width: 0;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-portfolio-row-outcome] {
+  display: -webkit-box;
+  grid-area: outcome;
+  min-width: 0;
+  overflow: hidden;
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.875 * var(--u));
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+[data-portfolio-row-year] {
+  grid-area: year;
+  justify-self: end;
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-portfolio-row-arrow] {
+  display: grid;
+  grid-area: arrow;
+  justify-self: end;
+  place-items: center;
+  width: calc(2.5 * var(--u));
+  height: calc(2.5 * var(--u));
+  border-radius: 50%;
+  background: hsl(var(--surface));
+  color: hsl(var(--ink));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    rotate 520ms var(--ease-mono);
+}
+
+[data-portfolio-row-arrow] svg {
+  width: calc(1 * var(--u));
+  height: calc(1 * var(--u));
+}
+
+[data-variant="related"] [data-portfolio-row-arrow] svg {
+  width: calc(1.25 * var(--u));
+  height: calc(1.25 * var(--u));
+}
+
+[data-portfolio-row]:is(:hover, :focus-visible) [data-portfolio-row-title] {
+  color: hsl(var(--brand));
+}
+
+[data-portfolio-row]:is(:hover, :focus-visible) [data-portfolio-row-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  rotate: 45deg;
+}
+
+/* Other rows step back while one is read; --ink-muted still passes AA. */
+[data-portfolio-rows]:has([data-portfolio-row]:hover) [data-portfolio-row]:not(:hover) [data-portfolio-row-title] {
+  color: hsl(var(--ink-muted));
+}
+
+[data-portfolio-row]:focus-visible {
+  z-index: 4;
+  border-radius: var(--radius-mono);
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+/* Related work: two large rows, after the reference's "Related Works". */
+[data-variant="related"] [data-portfolio-row] {
+  padding-block: clamp(1.5rem, 3vw, calc(2.75 * var(--u)));
+}
+
+[data-variant="related"] [data-portfolio-row-title] {
+  font-size: clamp(2rem, 5vw, calc(5 * var(--u)));
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+[data-variant="related"] [data-portfolio-row-arrow] {
+  width: clamp(3rem, 4vw, calc(4 * var(--u)));
+  height: clamp(3rem, 4vw, calc(4 * var(--u)));
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+}
+
+/* Fine pointers on a wide list: the cover leaves the grid and rises out of the row. */
+@media (hover: hover) and (pointer: fine) {
+  @container portfolio-rows (width >= 52rem) {
+    [data-portfolio-rows-wrap] {
+      --rows-columns: calc(3.5 * var(--u)) minmax(0, 1.5fr) minmax(0, 0.85fr) minmax(0, 1.15fr) calc(4.5 * var(--u))
+        calc(3 * var(--u));
+      --rows-areas: "index title role outcome year arrow";
+    }
+
+    [data-portfolio-rows-wrap]:not([data-outcome]) {
+      --rows-columns: calc(3.5 * var(--u)) minmax(0, 1.8fr) minmax(0, 1fr) calc(4.5 * var(--u)) calc(4 * var(--u));
+      --rows-areas: "index title role year arrow";
+    }
+
+    /* The cover floats just outside the row (PortfolioRows.astro picks above or below), so it
+       never covers the row being read. */
+    [data-portfolio-row-thumb] {
+      --thumb-clip: inset(100% 0 0 0 round var(--radius-mono));
+      position: absolute;
+      z-index: 3;
+      bottom: calc(100% + 0.75rem);
+      left: var(--row-x, 48%);
+      width: clamp(13rem, 22cqi, calc(22 * var(--u)));
+      opacity: 0;
+      pointer-events: none;
+      clip-path: var(--thumb-clip);
+      box-shadow: 0 2rem 3rem -1.5rem hsl(0 0% 0% / 0.45);
+      scale: 0.92;
+      rotate: -2deg;
+      transform-origin: 50% 100%;
+      transition:
+        left var(--cover-glide, 420ms) var(--ease-mono),
+        opacity 240ms ease,
+        clip-path 640ms var(--ease-mono),
+        scale 640ms var(--ease-mono),
+        rotate 640ms var(--ease-mono);
+    }
+
+    [data-portfolio-row][data-cover-side="below"] [data-portfolio-row-thumb] {
+      --thumb-clip: inset(0 0 100% 0 round var(--radius-mono));
+      top: calc(100% + 0.75rem);
+      bottom: auto;
+      transform-origin: 50% 0;
+    }
+
+    [data-portfolio-row]:is(:hover, :focus-visible) [data-portfolio-row-thumb] {
+      opacity: 1;
+      clip-path: inset(0 0 0 0 round var(--radius-mono));
+      scale: 1;
+      rotate: 0deg;
+    }
+
+    [data-portfolio-row]:is(:hover, :focus-visible) [data-portfolio-row-title] {
+      translate: calc(0.75 * var(--u)) 0;
+    }
+  }
+}
+
+/* Mid widths: the outcome drops under the title. */
+@container portfolio-rows (width < 64rem) {
+  [data-portfolio-rows-wrap][data-outcome] [data-portfolio-row] {
+    grid-template-areas:
+      "index thumb title role year arrow"
+      "index thumb outcome outcome year arrow";
+    grid-template-columns: calc(3 * var(--u)) calc(7 * var(--u)) minmax(0, 1.4fr) minmax(0, 0.9fr) calc(4 * var(--u)) calc(
+        3 *
+        var(--u)
+      );
+    align-items: start;
+  }
+
+  [data-portfolio-rows-wrap][data-outcome] [data-portfolio-rows-head] {
+    grid-template-areas: "index thumb title role year arrow";
+    grid-template-columns: calc(3 * var(--u)) calc(7 * var(--u)) minmax(0, 1.4fr) minmax(0, 0.9fr) calc(4 * var(--u)) calc(
+        3 *
+        var(--u)
+      );
+  }
+
+  [data-portfolio-rows-head] > [data-col="outcome"] {
+    display: none;
+  }
+
+  [data-portfolio-rows-wrap][data-outcome]
+    :is([data-portfolio-row-index], [data-portfolio-row-year], [data-portfolio-row-role]) {
+    padding-top: 0.35em;
+  }
+
+  [data-portfolio-rows-wrap][data-outcome] [data-portfolio-row-arrow] {
+    align-self: center;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @container portfolio-rows (width >= 52rem) and (width < 64rem) {
+    [data-portfolio-rows-wrap][data-outcome] [data-portfolio-row] {
+      grid-template-areas:
+        "index title role year arrow"
+        "index outcome outcome year arrow";
+      grid-template-columns: calc(3 * var(--u)) minmax(0, 1.5fr) minmax(0, 0.9fr) calc(4 * var(--u)) calc(3 * var(--u));
+    }
+
+    [data-portfolio-rows-wrap][data-outcome] [data-portfolio-rows-head] {
+      grid-template-areas: "index title role year arrow";
+      grid-template-columns: calc(3 * var(--u)) minmax(0, 1.5fr) minmax(0, 0.9fr) calc(4 * var(--u)) calc(3 * var(--u));
+    }
+  }
+}
+
+/* Narrow: thumbnail, title and stamp, then the role and the outcome. */
+@container portfolio-rows (width < 52rem) {
+  [data-portfolio-rows-head] {
+    display: none;
+  }
+
+  [data-portfolio-rows] {
+    border-top: 1px solid hsl(var(--ink));
+  }
+
+  [data-portfolio-rows-wrap] [data-portfolio-row],
+  [data-portfolio-rows-wrap][data-outcome] [data-portfolio-row] {
+    grid-template-areas:
+      "thumb title year"
+      "thumb role role"
+      "thumb outcome outcome";
+    grid-template-columns: clamp(4.5rem, 24cqi, 7.5rem) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 0.375rem 1rem;
+  }
+
+  [data-portfolio-row-index],
+  [data-portfolio-row-arrow] {
+    display: none;
+  }
+
+  [data-portfolio-row-thumb] {
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+
+  [data-portfolio-row-title],
+  [data-variant="related"] [data-portfolio-row-title] {
+    font-size: clamp(1.25rem, 6.5cqi, 2rem);
+    line-height: 1.05;
+  }
+
+  [data-portfolio-row-role],
+  [data-portfolio-row-outcome] {
+    font-size: 0.8125rem;
+  }
+
+  [data-portfolio-row-year] {
+    padding-top: 0.2em;
+    font-size: 0.8125rem;
+  }
+
+  [data-portfolio-rows-wrap][data-outcome]
+    :is([data-portfolio-row-index], [data-portfolio-row-year], [data-portfolio-row-role]) {
+    padding-top: 0;
+  }
+}
+
+@container portfolio-rows (width < 20rem) {
+  [data-portfolio-rows-wrap] [data-portfolio-row],
+  [data-portfolio-rows-wrap][data-outcome] [data-portfolio-row] {
+    grid-template-areas: "title" "role" "outcome" "year";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-portfolio-row-thumb] {
+    display: none;
+  }
+
+  [data-portfolio-row-year] {
+    justify-self: start;
+  }
+}
+
+:root[data-theme="santi020k-dark"] [data-portfolio-row-arrow] {
+  background: hsl(var(--surface-strong));
+}
+
+:root[data-theme="santi020k-dark"] [data-variant="related"] [data-portfolio-row-arrow] {
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-portfolio-row-title],
+  [data-portfolio-row-arrow],
+  [data-portfolio-row-thumb] {
+    transition: opacity 200ms ease;
+  }
+
+  [data-portfolio-row]:is(:hover, :focus-visible) [data-portfolio-row-title] {
+    translate: none;
+  }
+
+  [data-portfolio-row-thumb],
+  [data-portfolio-row]:is(:hover, :focus-visible) [data-portfolio-row-thumb] {
+    clip-path: none;
+    scale: 1;
+    rotate: 0deg;
+  }
+
+  [data-portfolio-row]:is(:hover, :focus-visible) [data-portfolio-row-arrow] {
+    rotate: 0deg;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-portfolio-rows-rule] {
+    background: CanvasText;
+  }
+  [data-portfolio-row-arrow] {
+    border: 1px solid CanvasText;
+  }
+  [data-portfolio-row-thumb] {
+    display: none;
+  }
+}
+
+@media print {
+  [data-portfolio-row-thumb],
+  [data-portfolio-row-arrow] {
+    display: none;
+  }
+}

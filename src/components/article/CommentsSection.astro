@@ -1,6 +1,4 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
 /**
  * Giscus (GitHub Discussions) comments. Renders nothing until
  * `siteConfig.giscus` is filled in from https://giscus.app.
@@ -19,13 +17,13 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
  */
 import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
 import { getDiscussionTerm, getLocale, sharedTranslator } from '@/i18n'
 import { siteConfig } from '@/site.config'
 
 const { giscus } = siteConfig
 const t = sharedTranslator(getLocale(Astro.url.pathname))
-
 ---
 
 {giscus && (
@@ -132,7 +130,7 @@ const t = sharedTranslator(getLocale(Astro.url.pathname))
     margin-bottom: 0.625rem;
     color: hsl(var(--ink));
     font: 500 1.4375rem/1.45 var(--font-sans);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.022em;
   }
 
   [data-discussion-body] footer {

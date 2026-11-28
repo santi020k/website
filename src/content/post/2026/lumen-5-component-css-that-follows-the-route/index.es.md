@@ -2,8 +2,8 @@
 title: "Lumen 5: CSS de componentes que sigue a la ruta"
 description: "Qué cambió cuando este sitio pasó a Lumen 5: estilos por componente, un runtime asíncrono, puntos de estilo públicos y las comprobaciones que hice antes de quitar la hoja de estilos completa."
 coverImage:
-  alt: "Portada provisional: un panel grafito con una sola franja violeta, a la espera de la ilustración final"
-sourceHash: "3cef5f13ecbc"
+  alt: "Una pista curva pasa por tres plataformas redondas que sostienen solo unas pocas piezas pequeñas cada una, con un bloque grande apartado al inicio"
+sourceHash: "7014bb0eefa2"
 ---
 
 Una biblioteca de componentes suele distribuir una sola hoja de estilos. La importas una vez y cada página recibe los estilos de todos los componentes, incluidos los que nunca muestra.
@@ -84,11 +84,11 @@ Las revelaciones necesitaron una revisión propia. Lumen 5 respeta la proporció
 
 La hoja de estilos compartida de este sitio pasó de unos 62 KB comprimidos tras mi propia limpieza a unos 30 KB después de adoptar el CSS por componente.
 
-La salvedad es que ahora una página carga varias hojas de estilos más pequeñas. La página de inicio enlaza siete, y un artículo largo con código enlaza doce. El total que alguien descarga en una página bajó menos que el archivo compartido. Lo que más mejoró es que una ruta ya no paga por componentes que no muestra.
+La salvedad es que ahora una página carga varias hojas de estilos más pequeñas. Cuando medí el diseño v5, la página de inicio enlazaba siete, y un artículo largo con código enlazaba doce. El total que alguien descarga en una página bajó menos que el archivo compartido. Lo que más mejoró es que una ruta ya no paga por componentes que no muestra.
 
 ## Los archivos se quedaron donde estaban
 
-Las cuatro versiones archivadas de este sitio siguen usando Lumen 4 con su paleta original. Lumen 5 renovó las paletas predeterminadas, y un archivo no debería cambiar de color porque el sitio actual se actualizó.
+Los sitios archivados v3 y v4 siguen usando Lumen 4 con su paleta original; v1 y v2 son anteriores a Lumen. Lumen 5 renovó las paletas predeterminadas, y un archivo no debería cambiar de color porque el sitio actual se actualizó.
 
 El workspace fija ambas versiones una junto a la otra, de modo que el sitio actual y los archivos resuelven versiones mayores distintas de los mismos paquetes.
 

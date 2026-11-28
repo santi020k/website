@@ -1,0 +1,103 @@
+---
+/**
+ * The v6 legal pages (/privacy/, /terms/, /accessibility/) as one readable sheet: the shared
+ * MonoStage with a "(Legal 2026)" label, the title and its soft second line, and the review
+ * dates in the meta row; then a sticky numbered index beside the sections as numbered rows,
+ * the contact note set as the sheet's closing block, and the related pages as large rows.
+ * The section, contact, and note hooks keep the names the policy specs use. Styles live in
+ * styles/pages/legal.css, which also sets the printed page. Motion stays quiet: each section
+ * rises in as it enters, the contact line scrubs in word by word, and the related pages take
+ * the shared row fill (ContactRows).
+ */
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import type { ContactRow } from '@/components/pages/contact/ContactRows.astro'
+import ContactRows from '@/components/pages/contact/ContactRows.astro'
+
+import '@/styles/pages/legal.css'
+
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+interface Props {
+  /** The parenthetical label, such as "Legal"; the review year is added. */
+  label: string
+  /** The year of the latest review, shown in full beside the label. */
+  year: number
+  title: string
+  /** The second title line in soft ink. */
+  subtitle: string
+  description: string
+  meta: readonly string[]
+  sections: readonly { label: string; body: string }[]
+  contactLabel: string
+  contactTitle: string
+  related: readonly ContactRow[]
+}
+
+const { contactLabel, contactTitle, description, label, meta, related, sections, subtitle, title, year } = Astro.props
+const t = pageTranslator(getLocale(Astro.url.pathname))
+const sectionId = (index: number) => `policy-${index + 1}`
+const pad = (index: number) => String(index + 1).padStart(2, '0')
+// MonoStage sets the subtitle right after the title; the trailing space keeps the heading's
+// accessible name readable ("Privacy without the maze.", not the two lines run together).
+const stageTitle = `${title} `
+---
+
+<MonoStage
+  headingId="policy-heading"
+  label={`${label} ${year}`}
+  size="display"
+  subtitle={subtitle}
+  title={stageTitle}
+>
+  <p>{description}</p>
+
+  <ul slot="meta" data-legal-meta>
+    {meta.map(item => <li>{item}</li>)}
+  </ul>
+</MonoStage>
+
+<div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-legal-sheet>
+  <article class="mono-shell" aria-labelledby="policy-heading" data-legal>
+    <nav aria-labelledby="legal-index-label" data-legal-index>
+      <p id="legal-index-label" class="mono-kicker"><span class="mono-label">{t('page.onThisPage')}</span></p>
+      <ol>
+        {sections.map(({ label: sectionLabel }, index) => (
+          <li>
+            <a href={`#${sectionId(index)}`}><span aria-hidden="true">{pad(index)}</span>{sectionLabel}</a>
+          </li>
+        ))}
+        <li>
+          <a href="#policy-contact"><span aria-hidden="true">{pad(sections.length)}</span>{contactLabel}</a>
+        </li>
+      </ol>
+    </nav>
+
+    <div data-legal-body>
+      <div data-policy-card>
+        {sections.map(({ body, label: sectionLabel }, index) => (
+          <section id={sectionId(index)} aria-labelledby={`${sectionId(index)}-heading`} data-policy-row>
+            <span data-policy-number aria-hidden="true">({pad(index)})</span>
+            <h2 id={`${sectionId(index)}-heading`}>{sectionLabel}</h2>
+            <p data-policy-copy>{body}</p>
+          </section>
+        ))}
+      </div>
+
+      <section id="policy-contact" aria-labelledby="policy-contact-heading" data-policy-contact>
+        <header data-policy-contact-label>
+          <span aria-hidden="true">({pad(sections.length)})</span>
+          <p class="mono-kicker"><span class="mono-label">{contactLabel}</span></p>
+        </header>
+        <h2 id="policy-contact-heading" class="mono-statement">{contactTitle}</h2>
+        <div data-policy-contact-copy><slot /></div>
+        <div data-policy-contact-note><slot name="note" /></div>
+      </section>
+    </div>
+  </article>
+
+  <nav class="mono-shell" aria-labelledby="legal-related-label" data-legal-related>
+    <p id="legal-related-label" class="mono-kicker"><span class="mono-label">{t('page.keepExploring')}</span></p>
+    <ContactRows rows={related} size="compact" />
+  </nav>
+</div>

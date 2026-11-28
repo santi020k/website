@@ -1,8 +1,7 @@
+import { getLocale } from '@/i18n'
 import type { SearchIndexEntry } from '@/types/search'
 import { createFullTextSearch } from '@/utils/full-text-search'
 import { isSearchableQuery, rankSearchEntries, stepResultIndex } from '@/utils/search'
-
-import { getLocale } from '@/i18n'
 
 import { t } from './copy'
 import {
@@ -30,6 +29,7 @@ import {
   renderRecoveryCard,
   syncResultSelection
 } from './results-view'
+import { createRowEntrances } from './row-entrances'
 
 /**
  * Search dialog controller: open/close, URL sync, keyboard handling and result
@@ -52,6 +52,7 @@ const syncSelection = () => {
 }
 
 const index = createIndexLoader()
+const rowEntrances = createRowEntrances()
 
 const appendBodyMatches = async (query: string, shown: SearchIndexEntry[], results: HTMLElement, revision: number) => {
   if (shown.length >= 8 || !getDialog()?.open) return
@@ -111,9 +112,11 @@ const appendBodyMatches = async (query: string, shown: SearchIndexEntry[], resul
     if (!navigatedSinceRender) {
       const count = shown.length + hits.length
 
-      setStatusMessage(t(count === 1 ?
-        'shared.countResultAvailableUseArrowKeys' :
-        'shared.countResultsAvailableUseArrowKeys', { count }))
+      setStatusMessage(
+        t(count === 1 ? 'shared.countResultAvailableUseArrowKeys' : 'shared.countResultsAvailableUseArrowKeys', {
+          count
+        })
+      )
     }
   }
 
@@ -128,9 +131,11 @@ const appendBodyMatches = async (query: string, shown: SearchIndexEntry[], resul
 
     if (!navigatedSinceRender) setStatusMessage(note.textContent)
   }
+
+  rowEntrances.mark(results)
 }
 
-const render = (query: string) => {
+const draw = (query: string) => {
   const results = getResults()
 
   if (!results) return
@@ -194,12 +199,25 @@ const render = (query: string) => {
   syncSelection()
 
   setStatusMessage(
-    t(matches.length === 1 ?
-      'shared.countResultAvailableUseArrowKeys' :
-      'shared.countResultsAvailableUseArrowKeys', { count: matches.length })
+    t(matches.length === 1 ? 'shared.countResultAvailableUseArrowKeys' : 'shared.countResultsAvailableUseArrowKeys', {
+      count: matches.length
+    })
   )
 
   void appendBodyMatches(trimmed, matches, results, renderRevision)
+}
+
+// Rows that were already showing are drawn in place; only new ones rise in (row-entrances.ts).
+const render = (query: string) => {
+  const results = getResults()
+
+  if (!results) return
+
+  rowEntrances.remember(results)
+
+  draw(query)
+
+  rowEntrances.mark(results)
 }
 
 index.onChange(() => {
@@ -247,6 +265,9 @@ const openSearch = () => {
   if (!(dialog instanceof HTMLDialogElement) || !(input instanceof HTMLInputElement)) return
 
   syncQueryInURL(input.value)
+
+  // A closed or closing dialog replays its opening, so its rows rise in again with it.
+  if (!dialog.open || dialog.getAttribute('data-site-search-anim') === 'closing') rowEntrances.open()
 
   cancelPendingClose()
 
@@ -352,9 +373,13 @@ const bindUi = () => {
   const dialog = getDialog()
   const scrim = dialog?.querySelector('[data-site-search-scrim]')
 
-  if (!(trigger instanceof HTMLButtonElement) || !(closeBtn instanceof HTMLButtonElement) ||
-    !(input instanceof HTMLInputElement) || !(results instanceof HTMLElement) ||
-    !(dialog instanceof HTMLDialogElement)) {
+  if (
+    !(trigger instanceof HTMLButtonElement) ||
+    !(closeBtn instanceof HTMLButtonElement) ||
+    !(input instanceof HTMLInputElement) ||
+    !(results instanceof HTMLElement) ||
+    !(dialog instanceof HTMLDialogElement)
+  ) {
     return
   }
 
@@ -510,8 +535,7 @@ const bindUi = () => {
   })
 
   results.addEventListener('click', event => {
-    const retryButton =
-      event.target instanceof Element ? event.target.closest('[data-site-search-retry]') : null
+    const retryButton = event.target instanceof Element ? event.target.closest('[data-site-search-retry]') : null
 
     if (retryButton instanceof HTMLButtonElement) {
       event.preventDefault()
@@ -523,10 +547,7 @@ const bindUi = () => {
       return
     }
 
-    const suggestion =
-      event.target instanceof Element ?
-        event.target.closest('[data-site-search-suggestion]') :
-        null
+    const suggestion = event.target instanceof Element ? event.target.closest('[data-site-search-suggestion]') : null
 
     if (suggestion instanceof HTMLButtonElement) {
       event.preventDefault()
@@ -544,10 +565,7 @@ const bindUi = () => {
       return
     }
 
-    const clearButton =
-      event.target instanceof Element ?
-        event.target.closest('[data-site-search-clear]') :
-        null
+    const clearButton = event.target instanceof Element ? event.target.closest('[data-site-search-clear]') : null
 
     if (clearButton instanceof HTMLButtonElement) {
       event.preventDefault()
@@ -565,8 +583,15 @@ const bindUi = () => {
 
     if (!anchor) return
 
-    if (event.defaultPrevented || event.button !== 0 ||
-      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return
 
     rememberRecentSearch(input.value)
 
@@ -659,7 +684,8 @@ const onPopState = () => {
 
   destinationParams.delete('q')
 
-  const onlyFragmentChanged = destination.origin === source.origin &&
+  const onlyFragmentChanged =
+    destination.origin === source.origin &&
     destination.pathname === source.pathname &&
     destinationParams.toString() === sourceParams.toString() &&
     destination.hash !== source.hash

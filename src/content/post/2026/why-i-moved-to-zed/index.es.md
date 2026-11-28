@@ -2,8 +2,8 @@
 title: "Por qué pasé de editores basados en VS Code a Zed"
 description: "Por qué Zed se convirtió en mi editor preferido: agilidad al trabajar en varios proyectos, integraciones flexibles de IA y Dep Beacon disponible como extensión."
 coverImage:
-  alt: "Tres paneles flotantes en blanco cálido y lila conectados mediante caminos cian a un núcleo central morado"
-sourceHash: "c15cd6ed8c0c"
+  alt: "Tres losas de proyecto a lo largo de un riel curvo con una pequeña esfera que se desliza entre ellas, junto a un bloque con un conector puesto y otro en espera"
+sourceHash: "74ad132327ff"
 ---
 
 Pasé de editores basados en VS Code a Zed por dos razones: cómo se siente al tener varios proyectos abiertos y lo bien que integra distintas herramientas de IA.

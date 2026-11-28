@@ -9,16 +9,20 @@ const stubClipboard = async (page: Page, outcome: 'success' | 'failure' | 'missi
   await page.addInitScript(result => {
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
-      value: result === 'missing' ?
-        undefined :
-        {
-          writeText: (text: string) => {
-            if (result === 'failure') return Promise.reject(new DOMException('Denied for test', 'NotAllowedError'))
-            localStorage.setItem('newsletter-copied-feed', text)
-            localStorage.setItem('newsletter-copy-count', String(Number(localStorage.getItem('newsletter-copy-count') ?? 0) + 1))
-            return Promise.resolve()
-          }
-        }
+      value:
+        result === 'missing'
+          ? undefined
+          : {
+              writeText: (text: string) => {
+                if (result === 'failure') return Promise.reject(new DOMException('Denied for test', 'NotAllowedError'))
+                localStorage.setItem('newsletter-copied-feed', text)
+                localStorage.setItem(
+                  'newsletter-copy-count',
+                  String(Number(localStorage.getItem('newsletter-copy-count') ?? 0) + 1)
+                )
+                return Promise.resolve()
+              }
+            }
     })
   }, outcome)
 }
@@ -41,7 +45,8 @@ for (const locale of ['en', 'es']) {
       const button = page.locator(copy)
       const status = page.locator('[data-newsletter-footer] [role="status"]')
       await expect(button).toHaveAccessibleName(idle)
-      await expect(page.getByRole('link', { name: rss, exact: true })).toHaveAttribute('href', feedPath)
+      const feedLink = page.locator('[data-newsletter]').getByRole('link', { name: rss, exact: true })
+      await expect(feedLink).toHaveAttribute('href', feedPath)
       await button.scrollIntoViewIfNeeded()
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
       await button.focus()
@@ -61,7 +66,10 @@ for (const locale of ['en', 'es']) {
   }
 
   for (const outcome of ['failure', 'missing'] as const) {
-    test(`${locale} ${outcome} clipboard keeps the feed selectable and permits retry`, async ({ page, browserName }) => {
+    test(`${locale} ${outcome} clipboard keeps the feed selectable and permits retry`, async ({
+      page,
+      browserName
+    }) => {
       await stubClipboard(page, outcome)
       await page.goto(`${prefix}${article}`)
       await page.setViewportSize({ width: 320, height: 900 })
@@ -76,22 +84,32 @@ for (const locale of ['en', 'es']) {
       await expect(button).toHaveAccessibleName(locale === 'es' ? 'Intentar de nuevo' : 'Try again')
       await expect(recovery).toBeVisible()
       await expect(recovery.locator('textarea')).toHaveValue(canonicalFeed)
-      await expect(recovery.locator('label')).toHaveText(locale === 'es' ? 'Selecciona y copia la dirección del feed.' : 'Select and copy the feed address.')
+      await expect(recovery.locator('label')).toHaveText(
+        locale === 'es' ? 'Selecciona y copia la dirección del feed.' : 'Select and copy the feed address.'
+      )
       await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
       await expect(recovery.locator('textarea')).toBeFocused()
-      await expect.poll(() => recovery.locator('textarea').evaluate(field => {
-        if (!(field instanceof HTMLTextAreaElement)) throw new Error('Expected the feed address textarea')
-        return field.selectionEnd - field.selectionStart
-      })).toBe(canonicalFeed.length)
+      const selectedLength = () =>
+        recovery.locator('textarea').evaluate(field => {
+          if (!(field instanceof HTMLTextAreaElement)) throw new Error('Expected the feed address textarea')
+          return field.selectionEnd - field.selectionStart
+        })
+      await expect.poll(selectedLength).toBe(canonicalFeed.length)
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       await page.evaluate(() => {
-        Object.defineProperty(navigator, 'clipboard', { configurable: true,
-          value: { writeText: (text: string) => {
-            localStorage.setItem('newsletter-copied-feed', text)
-            return Promise.resolve()
-          } } })
+        Object.defineProperty(navigator, 'clipboard', {
+          configurable: true,
+          value: {
+            writeText: (text: string) => {
+              localStorage.setItem('newsletter-copied-feed', text)
+              return Promise.resolve()
+            }
+          }
+        })
       })
-      await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab')
+      await page.keyboard.press(
+        browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab'
+      )
       await expect(button).toBeFocused()
       await button.press('Space')
       await expect(button).toHaveAccessibleName(success)

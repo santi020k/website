@@ -1,0 +1,193 @@
+@reference "../global.css";
+
+/* Styles used only by the 404 page and the offline fallback (and their /es/ twins). The pages
+ * import this file, so these rules stay out of the shared bundle.
+ *
+ * Both open on the shared MonoStage at poster scale ("404 / Page not found." and "Offline.")
+ * and continue on a white sheet: large recovery rows (ContactRows, styles/pages/contact-rows.css)
+ * on the 404 page, and the cache note with a live connection line on the offline page. */
+
+[data-utility-heading] {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+[data-utility-heading] .mono-title {
+  margin: 0;
+  font-size: clamp(2.75rem, 5.5vw, calc(5.5 * var(--u)));
+}
+
+/* ─── 404 ──────────────────────────────────────────────────────────────────── */
+[data-not-found-path] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+}
+
+[data-not-found-path][hidden] {
+  display: none;
+}
+
+[data-not-found-path] .mono-label {
+  color: hsl(var(--ink-soft));
+  font-weight: 400;
+}
+
+[data-not-found-path-value] {
+  min-width: 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: hsl(var(--canvas));
+  color: hsl(var(--ink));
+  font-family: var(--font-code);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+[data-not-found-code] {
+  margin-left: auto;
+  color: hsl(var(--ink-soft));
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Offline ──────────────────────────────────────────────────────────────── */
+[data-offline-notes] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--mono-gutter);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-offline-notes] li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+[data-offline-notes] li > span {
+  color: hsl(var(--brand));
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-offline-body] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem var(--mono-gutter);
+}
+
+[data-offline-copy] {
+  max-width: calc(48 * var(--u));
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 2.8vw, calc(2.75 * var(--u)));
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+[data-offline-status] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid hsl(var(--ink));
+}
+
+[data-connection-indicator] {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: hsl(var(--ink));
+  color: hsl(var(--canvas));
+}
+
+[data-offline-status][data-online="true"] [data-connection-indicator] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+}
+
+/* This page runs without the motion engine, so its one effect is CSS: the indicator sends two
+   slow rings outwards when the page opens and again whenever the connection changes (each
+   state has its own keyframes, so a change restarts them). Under five seconds (WCAG 2.2.2). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-connection-indicator] {
+    animation: offline-ping 2.2s ease-out 2;
+  }
+
+  [data-offline-status][data-online="true"] [data-connection-indicator] {
+    animation-name: online-ping;
+  }
+}
+
+@keyframes offline-ping {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--ink) / 0.4);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.875rem hsl(var(--ink) / 0);
+  }
+}
+
+@keyframes online-ping {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.5);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.875rem hsl(var(--brand-solid) / 0);
+  }
+}
+
+[data-connection-status] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+@container mono-page (width < 48rem) {
+  [data-offline-body] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Enlarged text on a phone leaves too little width beside the indicator for whole words, so
+   the status message moves below it. */
+@container mono-page (width < 30rem) {
+  [data-offline-status] {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+/* ─── Themes, contrast, and print ──────────────────────────────────────────── */
+:root[data-theme="santi020k-dark"] [data-offline-status] {
+  border-top-color: hsl(var(--line));
+}
+
+:root[data-theme="santi020k-dark"] [data-not-found-path-value] {
+  background: hsl(var(--surface));
+}
+
+@media (forced-colors: active) {
+  [data-connection-indicator] {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Phones hyphenate headings (partials/base.css); poster titles are sized to fit their longest word. */
+[data-mono-stage-title] {
+  hyphens: manual;
+}

@@ -3,9 +3,9 @@ title: "Why I Moved My ESLint Library to @santi020k/eslint-config-basic"
 description: "Why I deprecated @santi020k/eslint-config-santi020k in favor of a composable monorepo with clearer packages, better docs, and stronger DX."
 publishDate: "2026-04-01T18:30:00.000Z"
 coverImage:
-  alt: "An aging monolithic configuration decomposing into a modular package system with documentation"
+  alt: "A large slab splits into five slices, and five smaller pieces stand on separate bases beside a closed book, joined to the slab by an amber line"
   src: "./cover.webp"
-tags: ["eslint", "flat-config", "developer-experience", "open-source", "typescript"]
+tags: ["eslint", "developer-experience", "open-source", "typescript"]
 postType: "Case Study"
 seriesId: "eslint-in-practice"
 seriesOrder: 3

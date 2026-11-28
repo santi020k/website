@@ -74,52 +74,169 @@ class HomeProductFilm extends HTMLElement {
 
     enable()
 
-    opener.addEventListener('click', () => {
-      const portrait = window.matchMedia('(max-width: 639px)').matches
-      const source = portrait ? video.dataset.portraitSrc : video.dataset.src
-      const poster = portrait ? video.dataset.portraitPoster : video.dataset.poster
-      const fileLink = this.querySelector<HTMLAnchorElement>('[data-film-file]')
+    opener.addEventListener(
+      'click',
+      () => {
+        const portrait = window.matchMedia('(max-width: 639px)').matches
+        const source = portrait ? video.dataset.portraitSrc : video.dataset.src
+        const poster = portrait ? video.dataset.portraitPoster : video.dataset.poster
+        const fileLink = this.querySelector<HTMLAnchorElement>('[data-film-file]')
 
-      if (!source) return
+        if (!source) return
 
-      video.dataset.format = portrait ? 'portrait' : 'landscape'
+        video.dataset.format = portrait ? 'portrait' : 'landscape'
 
-      if (poster) video.poster = poster
+        if (poster) video.poster = poster
 
-      if (video.getAttribute('src') !== source || video.error) load(source)
+        if (video.getAttribute('src') !== source || video.error) load(source)
 
-      if (fileLink) fileLink.href = source
+        if (fileLink) fileLink.href = source
 
-      if (video.ended) video.currentTime = 0
+        if (video.ended) video.currentTime = 0
 
-      play()
-    }, { capture: true, signal })
+        play()
+      },
+      { capture: true, signal }
+    )
 
-    retry.addEventListener('click', () => {
-      const source = video.getAttribute('src')
+    retry.addEventListener(
+      'click',
+      () => {
+        const source = video.getAttribute('src')
 
-      if (!source) return
+        if (!source) return
 
-      load(source)
+        load(source)
 
-      video.focus({ preventScroll: true })
+        video.focus({ preventScroll: true })
 
-      play()
-    }, { signal })
+        play()
+      },
+      { signal }
+    )
 
-    video.addEventListener('loadedmetadata', () => {
-      error.textContent = ''
+    video.addEventListener(
+      'loadedmetadata',
+      () => {
+        error.textContent = ''
 
-      retry.hidden = true
-    }, { signal })
+        retry.hidden = true
+      },
+      { signal }
+    )
 
     video.addEventListener('error', showError, { signal })
+
+    // Chapters jump to where each part of the film starts, and the part playing is marked.
+    const chapters = [...this.querySelectorAll<HTMLButtonElement>('[data-film-seek]')]
+
+    for (const chapter of chapters) {
+      chapter.addEventListener(
+        'click',
+        () => {
+          const at = Number(chapter.dataset.filmSeek)
+
+          if (!Number.isFinite(at)) return
+
+          video.currentTime = at
+
+          play()
+        },
+        { signal }
+      )
+    }
+
+    if (chapters.length > 0) {
+      video.addEventListener(
+        'timeupdate',
+        () => {
+          const reached = chapters.filter(chapter => video.currentTime + 0.25 >= Number(chapter.dataset.filmSeek))
+          const current = reached.at(-1)
+
+          for (const chapter of chapters) chapter.toggleAttribute('data-active', chapter === current)
+        },
+        { signal }
+      )
+    }
 
     dialog.addEventListener('close', pause, { signal })
 
     document.addEventListener('astro:before-swap', pause, { signal })
 
     window.addEventListener('pagehide', pause, { signal })
+
+    const loop = this.querySelector<HTMLVideoElement>('[data-film-loop]')
+
+    if (loop) {
+      opener.addEventListener(
+        'click',
+        () => {
+          loop.pause()
+        },
+        { signal }
+      )
+      this.#watchLoop(loop, dialog, signal)
+    }
+  }
+
+  // The showreel's silent loop loads the first time the frame is in view on a wide screen with
+  // motion allowed and no data saver, then plays only while it is on screen, the tab is visible,
+  // and the full film is closed. Everywhere else the poster under it stays still.
+  #watchLoop(loop: HTMLVideoElement, dialog: HTMLDialogElement, signal: AbortSignal) {
+    const allowed = window.matchMedia('(min-width: 48rem) and (prefers-reduced-motion: no-preference)')
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+    let visible = false
+
+    const sync = () => {
+      if (
+        !visible ||
+        !allowed.matches ||
+        connection?.saveData ||
+        dialog.open ||
+        document.visibilityState !== 'visible'
+      ) {
+        loop.pause()
+
+        return
+      }
+
+      if (!loop.getAttribute('src') && loop.dataset.src) loop.src = loop.dataset.src
+
+      void loop.play().catch(() => {
+        // Autoplay can be refused (low-power mode, browser policy); the poster stays in place.
+      })
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry?.isIntersecting ?? false
+
+        sync()
+      },
+      { threshold: 0.15 }
+    )
+
+    observer.observe(loop)
+
+    loop.addEventListener(
+      'playing',
+      () => {
+        loop.dataset.playing = ''
+      },
+      { signal }
+    )
+
+    allowed.addEventListener('change', sync, { signal })
+
+    dialog.addEventListener('close', sync, { signal })
+
+    document.addEventListener('visibilitychange', sync, { signal })
+
+    signal.addEventListener('abort', () => {
+      observer.disconnect()
+
+      loop.pause()
+    })
   }
 
   disconnectedCallback() {

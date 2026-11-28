@@ -33,7 +33,8 @@ for (const theme of ['light', 'dark'] as const) {
     })
     await expect(cue).toBeVisible()
 
-    await page.setViewportSize({ width: 1440, height: 1000 })
+    // The v6 prose column is narrower beside the desktop rail; this example fits from 1920px.
+    await page.setViewportSize({ width: 1920, height: 1000 })
     await expect(cue).toBeHidden()
     await expect(pre).not.toHaveAttribute('aria-describedby')
 
@@ -44,13 +45,15 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(cue).toBeVisible()
     await expect(pre).toHaveAccessibleDescription(cueText)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    expect(await cue.evaluate(element => {
-      const frame = element.getBoundingClientRect()
-      return Array.from(element.children).every(child => {
-        const bounds = child.getBoundingClientRect()
-        return bounds.left >= frame.left && bounds.right <= frame.right
+    expect(
+      await cue.evaluate(element => {
+        const frame = element.getBoundingClientRect()
+        return Array.from(element.children).every(child => {
+          const bounds = child.getBoundingClientRect()
+          return bounds.left >= frame.left && bounds.right <= frame.right
+        })
       })
-    })).toBe(true)
+    ).toBe(true)
     await expect(pre).toHaveText(originalCode)
   })
 }
@@ -61,14 +64,18 @@ test('reconnects after client navigation without duplicating cues or description
   const cue = page.locator('[data-scroll-cue-message]').first()
   await expect(cue).toBeVisible()
   const count = await page.locator('[data-scroll-cue-message]').count()
-  await page.getByRole('navigation', { name: 'Page-end navigation', exact: true })
-    .getByRole('link', { name: 'Back to Blog', exact: true }).click()
+  await page
+    .getByRole('navigation', { name: 'Page-end navigation', exact: true })
+    .getByRole('link', { name: 'Back to blog' })
+    .click()
   await expect(page).toHaveURL(/\/blog\/$/u)
   await page.goBack()
   await expect(cue).toBeVisible()
   await expect(page.locator('[data-scroll-cue-message]')).toHaveCount(count)
-  await expect(page.locator('[data-article-code-folio] pre').first())
-    .toHaveAttribute('aria-describedby', 'article-code-scroll-cue-1')
+  await expect(page.locator('[data-article-code-folio] pre').first()).toHaveAttribute(
+    'aria-describedby',
+    'article-code-scroll-cue-1'
+  )
 })
 
 test.describe('without JavaScript', () => {

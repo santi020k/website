@@ -1,25 +1,23 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
-import { localizePost } from '@/utils/content-translations'
-import { getPostPath } from '@/utils/links'
-
 import Link from '@santi020k/lumen-astro/components/Link'
-
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
+import { localizePost } from '@/utils/content-translations'
+import { getPostPath } from '@/utils/links'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 
 interface Props {
-  stories: { label: string, post: CollectionEntry<'post'> }[]
+  stories: { label: string; post: CollectionEntry<'post'> }[]
 }
 
 const { stories: originalStories } = Astro.props
-const stories = await Promise.all(originalStories.map(async story => ({ ...story, post: await localizePost(story.post, locale) })))
+const stories = await Promise.all(
+  originalStories.map(async story => ({ ...story, post: await localizePost(story.post, locale) }))
+)
 ---
 
 {stories.length > 0 && (
@@ -45,26 +43,32 @@ const stories = await Promise.all(originalStories.map(async story => ({ ...story
 )}
 
 <style>
-  [data-project-story-pair] { --writing-accent: hsl(var(--brand)); container: story-pair / inline-size; margin-bottom: 1rem; color: hsl(var(--ink)); }
-  :global([data-theme='santi020k-dark']) [data-project-story-pair] { --writing-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink))); }
-  [data-writing-eyebrow], [data-writing-label] { margin: 0; color: var(--writing-accent); font-size: 0.75rem; font-weight: 500; line-height: 1.7; }
-  h2 { margin: 0.75rem 0 1.5rem; font-size: 1.75rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.035em; }
-  [data-writing-grid] { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.125rem 1.5rem; }
-  [data-writing-story] { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 4; min-width: 0; padding: 1.625rem; }
-  [data-writing-story][data-featured='true'] { border-radius: 0.25rem 1.875rem 1.875rem 1.875rem; background: hsl(var(--brand-soft)); }
-  [data-writing-story][data-featured='false']::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: hsl(var(--line)); }
-  h3 { margin: 0; font-size: 1.3125rem; line-height: 1.45; font-weight: 500; letter-spacing: -0.025em; overflow-wrap: anywhere; }
-  [data-writing-description] { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.875rem; line-height: 1.8; overflow-wrap: anywhere; }
-  [data-writing-link][data-slot='link'] { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; border-top: 1px solid hsl(var(--line)); padding-top: 1rem; color: var(--writing-accent); font-size: 0.8125rem; font-weight: 500; line-height: 1.7; text-decoration: none; }
-  [data-writing-link] span { min-width: 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3rem; }
-  [data-writing-link] :global(svg) { flex-shrink: 0; }
-  [data-writing-link]:is(:hover, :focus-visible) span { text-decoration-color: currentColor; }
-  [data-writing-link]:focus-visible { outline: 2px solid var(--writing-accent); outline-offset: 4px; }
+  /* v6: the writing behind the project as ruled entries under an ink rule: the label in
+     parentheses, the title at reading-display size, the summary, and a text link. */
+  [data-project-story-pair] { container: story-pair / inline-size; color: hsl(var(--ink)); }
+  [data-writing-eyebrow], [data-writing-label] { margin: 0; color: hsl(var(--ink)); font-size: 0.8125rem; font-weight: 500; line-height: 1.5; }
+  [data-writing-eyebrow]::before, [data-writing-label]::before { color: hsl(var(--brand)); content: "(" / ""; }
+  [data-writing-eyebrow]::after, [data-writing-label]::after { color: hsl(var(--brand)); content: ")" / ""; }
+  h2 { margin: 0.75rem 0 1.5rem; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.02; font-weight: 600; letter-spacing: -0.05em; }
+  [data-writing-grid] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; border-top: 1px solid hsl(var(--ink)); padding-top: 1.25rem; }
+  [data-writing-story] { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0.75rem; min-width: 0; }
+  h3 { margin: 0; font-size: 1.3125rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.035em; text-wrap: pretty; overflow-wrap: anywhere; }
+  [data-writing-description] { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.6; overflow-wrap: anywhere; }
+  [data-writing-link][data-slot='link'] { display: inline-flex; align-items: center; justify-content: flex-start; gap: 0.5rem; min-height: 2.75rem; color: hsl(var(--ink)); font-size: 0.875rem; font-weight: 500; line-height: 1.5; text-decoration: none; }
+  [data-writing-link] span { min-width: 0; }
+  [data-writing-link] :global(svg) { flex-shrink: 0; transition: translate 420ms var(--ease-mono); }
+  [data-writing-link]:is(:hover, :focus-visible) { color: hsl(var(--brand)); }
+  [data-writing-link]:is(:hover, :focus-visible) :global(svg) { translate: 0.25rem 0; }
+  [data-writing-link]:focus-visible { outline: 2px solid hsl(var(--ink)); outline-offset: 4px; }
   [data-single-story='true'] { grid-template-columns: minmax(0, 1fr); }
+  :global(:root[data-theme='santi020k-dark']) [data-writing-grid] { border-top-color: hsl(var(--line)); }
 
-  @container story-pair (width < 40rem) {
-    [data-writing-grid] { grid-template-columns: minmax(0, 1fr); row-gap: 1.125rem; }
-    [data-writing-story] { padding: 1.5rem; }
-    [data-writing-story] + [data-writing-story] { margin-top: 0.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-writing-link] :global(svg) { transition: none; }
+    [data-writing-link]:is(:hover, :focus-visible) :global(svg) { translate: none; }
+  }
+
+  @container story-pair (width < 32rem) {
+    [data-writing-grid] { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
   }
 </style>

@@ -19,7 +19,10 @@ for (const theme of ['light', 'dark']) {
       const figures = comparison.locator('[data-comparison-version]')
 
       await expect(figures).toHaveCount(2)
-      await expect(comparison.locator('[data-comparison-version] > figcaption')).toHaveText(['BeforeLegacy monolith', 'AfterHeadless storefront'])
+      await expect(comparison.locator('[data-comparison-version] > figcaption')).toHaveText([
+        'BeforeLegacy monolith',
+        'AfterHeadless storefront'
+      ])
       for (const textSize of [100, 200]) {
         await page.evaluate(size => {
           document.documentElement.style.fontSize = `${size}%`
@@ -53,15 +56,21 @@ for (const theme of ['light', 'dark']) {
           await expect(image).toHaveAttribute('loading', 'lazy')
           await expect(image).toHaveAttribute('alt', /Marcone/u)
           await expect(image).toHaveCSS('object-fit', 'contain')
-          expect(await image.evaluate(element => (
-            element instanceof HTMLImageElement &&
-            Math.abs(element.clientWidth / element.clientHeight - element.naturalWidth / element.naturalHeight) < 0.02
-          ))).toBe(true)
+          expect(
+            await image.evaluate(
+              element =>
+                element instanceof HTMLImageElement &&
+                Math.abs(element.clientWidth / element.clientHeight - element.naturalWidth / element.naturalHeight) <
+                  0.02
+            )
+          ).toBe(true)
           await expect(figure.getByRole('button', { name: /^View larger:/u })).toBeVisible()
         }
-        expect(await comparison.locator('[data-comparison-version] > figcaption, [data-comparison-topline]').evaluateAll(elements => (
-          elements.some(element => element.scrollWidth > element.clientWidth + 1)
-        ))).toBe(false)
+        expect(
+          await comparison
+            .locator('[data-comparison-version] > figcaption, [data-comparison-topline]')
+            .evaluateAll(elements => elements.some(element => element.scrollWidth > element.clientWidth + 1))
+        ).toBe(false)
         expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false)
         await expectNoUnexpectedAccessibilityViolations(page)
       }
@@ -90,7 +99,10 @@ for (const width of [390, 1440]) {
       await expect(dialog).toBeVisible()
       await expect(dialog.locator('[data-gallery-status]')).toHaveText('Complete image')
       await expect(dialog.locator('[data-gallery-caption]')).toHaveText(caption)
-      await expect(dialog.getByRole('img')).toHaveAttribute('alt', await figure.locator('[data-comparison-image]').getAttribute('alt') ?? '')
+      await expect(dialog.getByRole('img')).toHaveAttribute(
+        'alt',
+        (await figure.locator('[data-comparison-image]').getAttribute('alt')) ?? ''
+      )
       await dialog.getByRole('button', { name: 'Zoom in', exact: true }).click()
       const viewport = dialog.locator('[data-gallery-viewport]')
 
@@ -116,22 +128,34 @@ test('the comparison stays in the Marcone chapter without extra navigation headi
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(route)
-  const chapter = page.locator('[data-project-desktop-toc] [data-reading-contents] details').filter({ has: page.locator('a[href="#before-and-after"]') })
+  const contents = page.locator('[data-case-contents-list]')
+  // The index is flat: the comparison's section sits between the Marcone chapter and the next client.
+  const labels = await contents.getByRole('link').allTextContents()
+  const position = labels.indexOf('Before and after')
 
-  await expect(chapter.locator('summary')).toHaveText('Marcone: rebuilding for a headless future')
-  await expect(chapter.locator('a[href="#before-and-after"]')).toHaveAttribute('aria-current', 'location')
-  await expect(page.locator('[data-project-desktop-toc] [data-reading-contents]').getByRole('link', { name: /Legacy monolith|Headless storefront/u })).toHaveCount(0)
-  expect(await page.locator('#marcone-comparison').evaluate(element => {
-    let sibling = element.previousElementSibling
+  expect(position).toBeGreaterThan(labels.indexOf('Marcone: rebuilding for a headless future'))
+  expect(position).toBeLessThan(labels.indexOf('F.W. Webb: building the purchasing experience'))
+  await expect(contents.locator('a[href="#before-and-after"]')).toHaveAttribute('aria-current', 'location')
+  await expect(
+    page.locator('[data-case-contents-list]').getByRole('link', { name: /Legacy monolith|Headless storefront/u })
+  ).toHaveCount(0)
+  expect(
+    await page.locator('#marcone-comparison').evaluate(element => {
+      let sibling = element.previousElementSibling
 
-    while (sibling && !sibling.matches('h3, [data-project-section-heading]')) sibling = sibling.previousElementSibling
+      while (sibling && !sibling.matches('h3, [data-project-section-heading]')) sibling = sibling.previousElementSibling
 
-    return sibling?.matches('h3') ? sibling.id : sibling?.querySelector('h3')?.id
-  })).toBe('before-and-after')
+      return sibling?.matches('h3') ? sibling.id : sibling?.querySelector('h3')?.id
+    })
+  ).toBe('before-and-after')
 })
 
 test('comparison images and original-image links work without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 900 } })
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    reducedMotion: 'reduce',
+    viewport: { width: 390, height: 900 }
+  })
   const page = await context.newPage()
 
   try {
@@ -142,7 +166,9 @@ test('comparison images and original-image links work without JavaScript', async
     await expect(comparison.getByRole('img')).toHaveCount(2)
     await expect(comparison.getByRole('button', { name: /^View larger:/u })).toHaveCount(0)
     for (const link of await comparison.getByRole('link', { name: /^View larger:/u }).all()) {
-      expect((await link.getAttribute('rel'))?.split(/\s+/u)).toEqual(expect.arrayContaining(['noopener', 'noreferrer']))
+      expect((await link.getAttribute('rel'))?.split(/\s+/u)).toEqual(
+        expect.arrayContaining(['noopener', 'noreferrer'])
+      )
       const [popup] = await Promise.all([context.waitForEvent('page'), link.click()])
 
       await expect(popup.getByRole('img')).toBeVisible()

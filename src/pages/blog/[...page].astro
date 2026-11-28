@@ -1,38 +1,38 @@
 ---
+import type { CollectionEntry } from 'astro:content'
 import type { GetStaticPaths, Page } from 'astro'
 
-import { getImage, Picture } from 'astro:assets'
-import type { CollectionEntry } from 'astro:content'
-
-import PostsGallery from '@/components/article/PostsGallery.astro'
-import SeriesCard from '@/components/article/SeriesCard.astro'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
 import NewsletterSignup from '@/components/molecules/NewsletterSignup.astro'
-import Pagination from '@/components/molecules/Pagination.astro'
-import SectionHeader from '@/components/molecules/SectionHeader.astro'
-import TagFilter from '@/components/molecules/TagFilter.astro'
-import PageSection from '@/components/organisms/PageSection.astro'
-import BlogArchiveHero from '@/components/pages/blog/BlogArchiveHero.astro'
-import BlogHero from '@/components/pages/blog/BlogHero.astro'
+import BlogLatest from '@/components/pages/blog/BlogLatest.astro'
+import BlogPager from '@/components/pages/blog/BlogPager.astro'
+import BlogPostIndex from '@/components/pages/blog/BlogPostIndex.astro'
+import BlogSeriesRows from '@/components/pages/blog/BlogSeriesRows.astro'
+import BlogTopicChips from '@/components/pages/blog/BlogTopicChips.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedPosts } from '@/utils/content'
 import { localizePost } from '@/utils/content-translations'
 import { getPostPath } from '@/utils/links'
 import { BLOG_ARCHIVE_PAGE_SIZE } from '@/utils/pagination'
-import { getResponsiveImageDimensions } from '@/utils/responsive-image'
 import { getAllTags, getBlogBrowseTags } from '@/utils/tags'
 
-import Link from '@santi020k/lumen-astro/components/Link'
-import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import '@/styles/pages/blog-indexes.css'
 
 import { getSeriesSummaries } from '@/data/series'
-import { getLocale, localizePath } from '@/i18n'
+import { getFeedPath, getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
 import { createAuthorSchema, siteConfig } from '@/site.config'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
+const p = pageTranslator(locale)
+const s = sharedTranslator(locale)
 
 export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
   const posts = await getCachedPosts()
@@ -52,21 +52,27 @@ interface Props {
 const { allTagsData, page } = Astro.props
 const posts = await Promise.all(page.data.map(post => localizePost(post, locale)))
 const isFirstPage = page.currentPage === 1
-const activeSeries = (await getSeriesSummaries(locale)).filter(s => s.postCount > 0 && s.series.data.status === 'active')
+const activeSeries = (await getSeriesSummaries(locale)).filter(
+  s => s.postCount > 0 && s.series.data.status === 'active'
+)
 const topTags = getBlogBrowseTags(allTagsData)
-const latestPost = isFirstPage ? posts[0] ?? null : null
-const coverSource = latestPost?.data.coverImage?.src
+const latestPost = isFirstPage ? (posts[0] ?? null) : null
+// The first page leads with the newest post, so its archive rows start at the second.
+const indexPosts = latestPost ? posts.slice(1) : posts
+const indexStart = latestPost ? 1 : page.start
+const archiveDescription = t('collection.notesOnSoftwareReadingGamingAndEveryday')
+// "(Blog 2024–2026)": the year of the oldest post to this year, as on the /work/ stage.
+const allPosts = await getCachedPosts()
+const oldestYear = Math.min(...allPosts.map(post => post.data.publishDate.getFullYear()), new Date().getFullYear())
+const currentYear = new Date().getFullYear()
+const stageLabel = `${p('v6.blog.label')} ${oldestYear === currentYear ? currentYear : `${oldestYear}–${currentYear}`}`
 
-const cover = coverSource ?
-{
-  ...getResponsiveImageDimensions(coverSource, 960, [320, 480, 640, 800]),
-  sizes: '(min-width: 1280px) 480px, (min-width: 1024px) 40vw, (min-width: 640px) 90vw, 100vw',
-  src: coverSource
-} :
-undefined
-
-const coverPreload = cover ? await getImage({ ...cover, format: 'avif' }) : undefined
-const archiveDescription = t('collection.notesOnSoftwareReadingGamingAnd')
+const stageIndex = [
+  ...(latestPost ? [{ href: '#blog-latest', label: t('collection.latestPost') }] : []),
+  { href: '#posts', label: t('collection.archive') },
+  ...(activeSeries.length ? [{ href: '#blog-series', label: t('collection.series') }] : []),
+  ...(siteConfig.newsletter?.formAction ? [{ href: '#blog-newsletter', label: p('v6.blog.newsletter') }] : [])
+]
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
@@ -93,23 +99,16 @@ const blogListSchema = {
 ---
 
 <PageLayout
-  headerVariant={isFirstPage ? 'signature' : 'dock'}
-  mainClass="remaining-pages"
+  backdrop="plain"
+  guides
+  headerVariant="signature"
+  mainClass="mono-page-main"
+  motion="page"
   meta={{
     breadcrumbs,
     description: isFirstPage ?
       archiveDescription :
       t('pagination.description', { description: archiveDescription, page: page.currentPage, total: page.lastPage }),
-    ...(cover && coverPreload ?
-{
-      preloadImage: {
-        href: coverPreload.src,
-        imagesizes: cover.sizes,
-        imagesrcset: coverPreload.srcSet.attribute,
-        type: 'image/avif'
-      }
-    } :
-{}),
     structuredData: blogListSchema,
     title: isFirstPage ?
       t('collection.personalBlogSantiagoMolina') :
@@ -117,208 +116,102 @@ const blogListSchema = {
   }}
 >
   {isFirstPage ?
-(
-    <BlogHero latestPost={latestPost} postCount={page.total} topicCount={allTagsData.length}>
-      <Fragment slot="cover">
-        {cover ?
-          (
-            <Picture
-              alt=""
-              class="size-full object-cover"
-              fallbackFormat="webp"
-              fetchpriority="high"
-              formats={['avif']}
-              loading="eager"
-              {...cover}
-            />
-          ) :
-          <div aria-hidden="true" class="absolute inset-0 grid-fade" />}
-      </Fragment>
-    </BlogHero>
-  ) :
-(
-    <BlogArchiveHero currentPage={page.currentPage} lastPage={page.lastPage} postCount={page.data.length} />
-  )}
-
-  <section
-    id="posts"
-    aria-label={isFirstPage ? t('collection.latestBlogPosts') : t('blog.pageLabel', { page: page.currentPage })}
-    class="section-container-wide scroll-mt-28 page-section-space"
-  >
-    {isFirstPage ?
-(
-      <SectionHeader
-        description={t('collection.softwareReadingGamingAndEverythingIn')}
-        eyebrow={t('collection.latest')}
-        title={t('collection.recentNotesAndDiscoveries')}
-      />
+    (
+      <MonoStage count={page.total} label={stageLabel} title={`${t('collection.thingsIBuild')} ${t('collection.enjoyAndLearn')}`}>
+        <p>{archiveDescription}</p>
+        <Fragment slot="actions">
+          <a class="mono-pill" href="#posts"><RollText>{t('collection.exploreTheWriting')}</RollText> <ArrowExchange direction="down" /></a>
+          <a class="mono-text-link" data-text-link href={localizePath('/blog/tags/', locale)}><span data-text-link-label><RollText>{t('collection.browseTopics')}</RollText></span> <ArrowExchange direction="right" /></a>
+          <a class="mono-text-link" data-text-link href={localizePath('/blog/series/', locale)}><span data-text-link-label><RollText>{t('collection.followASeries')}</RollText></span> <ArrowExchange direction="right" /></a>
+        </Fragment>
+        <nav slot="aside" aria-label={p('page.onThisPage')} data-blog-stage-index>
+          <ol>
+            {stageIndex.map(({ href, label }, index) => (
+              <li><a href={href}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> <RollText>{label}</RollText></a></li>
+            ))}
+          </ol>
+        </nav>
+        <Fragment slot="meta">
+          <span>{page.total} {t('collection.posts7')} · {t('collection.latestFirst')}</span>
+          <span>{allTagsData.length} {t('collection.topics7')} · {activeSeries.length} {t('collection.series').toLocaleLowerCase(locale)}</span>
+          <a class="mono-text-link" data-blog-stage-feed href={getFeedPath(locale)}><RollText>{s('newsletter.rssFeed')}</RollText> <ArrowExchange direction="up-right" /></a>
+        </Fragment>
+      </MonoStage>
     ) :
-(
-      <header id="blog-archive-introduction" data-blog-archive-caption data-section-header>
-        <p>{t(page.data.length === 1 ? 'blog.articlePosition' : 'blog.articleRange', {
-          start: page.start + 1,
-          end: page.end + 1,
-          total: page.total
-        })}</p>
-        <h2>{t('collection.fromTheArchive')}</h2>
-      </header>
+    (
+      <MonoStage
+        headingId="blog-archive-title"
+        label={t('collection.blogArchive')}
+        subtitle={t('pagination.pageHeading', { page: page.currentPage })}
+        title={t('collection.writingArchive')}
+      >
+        <p>{t('blog.pageDescription', { page: page.currentPage, total: page.lastPage })}</p>
+        <p>{t(page.data.length === 1 ? 'blog.articlePosition' : 'blog.articleRange', { start: page.start + 1, end: page.end + 1, total: page.total })}</p>
+        <Fragment slot="actions">
+          <a class="mono-pill" href={localizePath('/blog/', locale)}><RollText>{t('collection.backToLatestPosts')}</RollText> <ArrowExchange direction="left" /></a>
+          <a class="mono-text-link" data-text-link href={localizePath('/blog/tags/', locale)}><span data-text-link-label><RollText>{t('collection.browseTopics')}</RollText></span> <ArrowExchange direction="right" /></a>
+        </Fragment>
+      </MonoStage>
     )}
 
-    <div
-      class:list={['space-y-8', isFirstPage ?
-`
-  mt-10
-  sm:mt-12
-` :
-'mt-5']}
+  <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
+    {latestPost && <BlogLatest post={latestPost} />}
+
+    <section
+      id="posts"
+      aria-labelledby={isFirstPage ? 'blog-archive-heading' : 'blog-archive-introduction'}
+      class="mono-shell"
+      data-blog-archive
       data-blog-archive-feed={isFirstPage ? undefined : ''}
     >
-      <TagFilter tags={topTags} totalTopics={allTagsData.length} />
+      {isFirstPage ?
+        (
+          <MonoHeading count={page.total} headingId="blog-archive-heading" label={t('collection.archive')} title={t('collection.recentNotesAndDiscoveries')}>
+            <p>{t('collection.softwareReadingGamingAndEverythingIn')}</p>
+          </MonoHeading>
+        ) :
+        (
+          <MonoHeading count={page.total} headingId="blog-archive-introduction" label={t('collection.archive')} title={t('collection.fromTheArchive')}>
+            <p data-blog-archive-caption>{t(page.data.length === 1 ? 'blog.articlePosition' : 'blog.articleRange', { start: page.start + 1, end: page.end + 1, total: page.total })}</p>
+          </MonoHeading>
+        )}
 
-      <PostsGallery posts={posts} />
+      <BlogTopicChips tags={topTags} totalTopics={allTagsData.length} />
 
-      <div class="pt-2">
-        <Pagination page={page} />
-      </div>
-    </div>
-  </section>
+      <BlogPostIndex labelledBy={isFirstPage ? 'blog-archive-heading' : 'blog-archive-introduction'} posts={indexPosts} start={indexStart} />
 
-  {isFirstPage && !!activeSeries.length && (
-    <PageSection layout="stacked">
-      <header id="blog-series" class="scroll-mt-28" data-blog-series-caption>
-        <div>
-          <h2>{t('series.shelfHeading')}</h2>
-          <p>{t('series.shelfDescription')}</p>
-        </div>
-        <Link data-blog-series-browse data-text-link href={localizePath('/blog/series/', locale)} variant="inherit">
-          <span data-text-link-label>{t('collection.browseAllSeries')}</span>
-          <ArrowExchange direction="right" />
-        </Link>
-      </header>
+      <BlogPager page={page} />
+    </section>
 
-      <RevealGroup
-class="
-  grid grid-cols-1 gap-6
-  sm:card-grid-2
-  lg:card-grid-3
-"
-stagger={60}
-threshold={0}
+    {isFirstPage && !!activeSeries.length && (
+      <section
+id="blog-series"
+aria-labelledby="blog-series-heading"
+class="mono-shell"
+data-blog-series
       >
-        {activeSeries.map(item => (
-          <SeriesCard firstPost={item.posts[0]} postCount={item.postCount} readingMinutes={item.readingMinutes} series={item.series} />
-        ))}
-      </RevealGroup>
-    </PageSection>
-  )}
+        <MonoHeading count={activeSeries.length} headingId="blog-series-heading" label={t('collection.series')} title={t('series.shelfHeading')}>
+          <p>{t('series.shelfDescription')}</p>
+          <a class="mono-text-link" data-blog-series-browse data-text-link href={localizePath('/blog/series/', locale)}>
+            <span data-text-link-label><RollText>{t('collection.browseAllSeries')}</RollText></span>
+            <ArrowExchange direction="right" />
+          </a>
+        </MonoHeading>
+        <BlogSeriesRows items={activeSeries} labelledBy="blog-series-heading" />
+      </section>
+    )}
 
-  {isFirstPage && siteConfig.newsletter?.formAction && (
-    <PageSection layout="stacked">
-      <NewsletterSignup formAction={siteConfig.newsletter.formAction} />
-    </PageSection>
-  )}
-
+    {isFirstPage && siteConfig.newsletter?.formAction && (
+      <section
+id="blog-newsletter"
+aria-labelledby="newsletter-heading-compact"
+class="mono-shell"
+data-blog-newsletter
+data-mono-reveal
+      >
+        <NewsletterSignup formAction={siteConfig.newsletter.formAction} />
+      </section>
+    )}
+  </div>
+  <MonoContact />
 </PageLayout>
-
-<style>
-  [data-blog-archive-caption] {
-    position: relative;
-    padding-bottom: 1.75rem;
-    border-bottom: 1px solid hsl(var(--line) / 0.65);
-    scroll-margin-top: 7rem;
-  }
-
-  [data-blog-archive-caption]::after {
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 3rem;
-    height: 3px;
-    background: hsl(var(--brand));
-    content: '';
-  }
-
-  [data-blog-archive-caption] p {
-    margin-bottom: 1.25rem;
-    color: hsl(var(--brand));
-    font-size: 0.8125rem;
-    line-height: 1.8;
-  }
-
-  [data-blog-archive-caption] h2 {
-    max-width: 56rem;
-    color: hsl(var(--ink));
-    font-size: clamp(1.875rem, 7cqi, 2.8rem);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.065em;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-
-  :global([data-theme='santi020k-dark']) [data-blog-archive-caption] p { color: hsl(var(--accent)); }
-  :global([data-theme='santi020k-dark']) [data-blog-archive-caption]::after { background: hsl(var(--accent)); }
-
-  [data-blog-archive-feed] :global([data-topic-guide-heading]) {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  @container section-header (width < 18rem) {
-    [data-blog-archive-caption] h2 { font-size: min(2rem, 16cqi); }
-  }
-
-  [data-blog-series-caption] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 1.75rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid hsl(var(--line));
-  }
-
-  [data-blog-series-caption] h2 {
-    color: hsl(var(--ink));
-    font-size: 1.75rem;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.045em;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-
-  [data-blog-series-caption] p {
-    margin-top: 0.75rem;
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.8;
-  }
-
-  [data-blog-series-caption] :global([data-blog-series-browse]) {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    color: hsl(var(--brand));
-    cursor: pointer;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.7;
-  }
-
-  :global([data-theme='santi020k-dark']) [data-blog-series-caption] :global([data-blog-series-browse]) {
-    color: hsl(var(--accent));
-  }
-
-  @container page-section (width < 34rem) {
-    [data-blog-series-caption] {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
-    }
-
-    [data-blog-series-caption] :global([data-blog-series-browse]) {
-      justify-self: start;
-    }
-  }
-</style>

@@ -37,7 +37,7 @@ export const getProjectTranslation = async (id: string) => (await projects()).ge
 
 /** Preserve publication state and identity while replacing only authored copy. */
 export const mergePostTranslation = (post: Post, translation: PostTranslation): Post => {
-  const { coverImage, startHere, ...copy } = translation.data
+  const { coverImage, ...copy } = translation.data
 
   return {
     ...post,
@@ -46,8 +46,7 @@ export const mergePostTranslation = (post: Post, translation: PostTranslation): 
       ...post.data,
       ...copy,
       contentLocale: 'es',
-      ...(post.data.coverImage && coverImage ? { coverImage: { ...post.data.coverImage, ...coverImage } } : {}),
-      ...(post.data.startHere && startHere ? { startHere: { ...post.data.startHere, ...startHere } } : {})
+      ...(post.data.coverImage && coverImage ? { coverImage: { ...post.data.coverImage, ...coverImage } } : {})
     }
   }
 }
@@ -80,25 +79,40 @@ export const mergeProjectTranslation = (project: Project, translation: ProjectTr
       ...copy,
       contentLocale: 'es',
       ...(project.data.coverImage && coverImage ? { coverImage: { ...project.data.coverImage, ...coverImage } } : {}),
-      ...(closingLinkLabels ?
-        {
-          closingLinks: translatedItems(project.data.closingLinks ?? [], closingLinkLabels, (link, label) => ({ ...link, label }), `${project.id} closingLinks`)
-        } :
-        {}),
-      ...(relatedWritingLabels ?
-        {
-          relatedWriting: translatedItems(project.data.relatedWriting ?? [], relatedWritingLabels, (selection, label) => ({ ...selection, label }), `${project.id} relatedWriting`)
-        } :
-        {}),
-      ...(project.data.previews && previews ?
-        {
-          previews: {
-            ...project.data.previews,
-            ...previews,
-            images: translatedItems(project.data.previews.images, previews.images, (image, copy) => ({ ...image, ...copy }), `${project.id} previews`)
+      ...(closingLinkLabels
+        ? {
+            closingLinks: translatedItems(
+              project.data.closingLinks ?? [],
+              closingLinkLabels,
+              (link, label) => ({ ...link, label }),
+              `${project.id} closingLinks`
+            )
           }
-        } :
-        {})
+        : {}),
+      ...(relatedWritingLabels
+        ? {
+            relatedWriting: translatedItems(
+              project.data.relatedWriting ?? [],
+              relatedWritingLabels,
+              (selection, label) => ({ ...selection, label }),
+              `${project.id} relatedWriting`
+            )
+          }
+        : {}),
+      ...(project.data.previews && previews
+        ? {
+            previews: {
+              ...project.data.previews,
+              ...previews,
+              images: translatedItems(
+                project.data.previews.images,
+                previews.images,
+                (image, copy) => ({ ...image, ...copy }),
+                `${project.id} previews`
+              )
+            }
+          }
+        : {})
     }
   }
 }

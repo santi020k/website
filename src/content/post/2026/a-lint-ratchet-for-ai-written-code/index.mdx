@@ -1,0 +1,125 @@
+---
+title: "A Lint Ratchet for AI-Written Code"
+description: "Why I built pawl: one lint standard compiled for Biome, Oxlint, or ESLint, and a baseline that records existing findings once, then fails new ones, new disable comments, and weaker tests."
+publishDate: "2026-12-01T15:00:00.000Z"
+draft: true
+coverImage:
+  alt: "A violet ratchet wheel with a curved pawl seated against one tooth, its tip lit lime, inside faint circles on a dark purple field"
+  src: "./cover.webp"
+tags: ["ai", "code-quality", "developer-tools", "eslint", "open-source"]
+postType: "Article"
+---
+
+{/* cspell:words Oxlint */}
+
+A coding agent wants the check to pass. Most of the time it gets there by fixing the code. Sometimes it finds a shorter path.
+
+It adds a comment that switches the rule off. It skips the test that failed. It replaces `toEqual({ id: 7, status: 'settled' })` with `toBeTruthy()`, which passes for almost any value. Each change is small and easy to miss in a long diff. A strict lint configuration does not stop them, because the configuration is one more file the agent can change.
+
+I built [`pawl`](https://pawl.santi020k.com/) for that situation. A pawl is the part of a ratchet that stops it slipping backward. The tool does the same for a repository: it records the findings the code already has, once, and from then on quality can only move forward.
+
+## One standard, compiled for your linter
+
+Teams already have a linter they trust. Switching engines should not be the price of a standard.
+
+`pawl` names each rule once, using ESLint's names, and compiles the standard for the engine a repository picks: Biome, Oxlint, or ESLint, with Biome or Prettier as the formatter. Biome is the default when the choice is left to `pawl`. The engines stay visible: `biome check` and `eslint .` keep working on their own, and every finding shows the engine's own rule name.
+
+A repository's configuration stays small. This is the whole `pawl.config.ts` on this site:
+
+```ts
+import { definePolicy } from '@santi020k/pawl'
+
+export default definePolicy({
+  extends: '@santi020k/pawl-policy',
+  rules: {
+    // Biome cannot see Astro's virtual modules (astro:content, astro:assets) or the default export
+    // of a .astro component. `astro check` and `tsc -p scripts` already resolve every import.
+    'import/no-unresolved': 'off'
+  },
+  biomeOptions: {
+    // Vitest and Playwright tests here call `test`, inside `describe` blocks too.
+    'vitest/consistent-test-it': { function: 'test', withinDescribe: 'test' },
+    // Astro's tsconfig turns on verbatimModuleSyntax, so `import { type Root } from 'hast'` keeps a
+    // runtime import of a types-only package. Keep `import type` when every specifier is a type.
+    '@typescript-eslint/consistent-type-imports': { style: 'auto' }
+  }
+})
+```
+
+Each exception carries its reason. `pawl sync` turns that policy into the `biome.json` the engine reads, so nobody edits the generated file by hand.
+
+## Why a ratchet beats fixing everything first
+
+The usual way to adopt a stricter standard is a cleanup: turn the rules on, fix every finding, then enforce. On an established repository, that cleanup becomes a project of its own. It competes with real work, produces a diff too large to review well, and until it lands, nothing is enforced.
+
+A ratchet inverts the order. `pawl init` writes `.pawl/baseline.json`, which counts how many findings of each rule each file has today. Findings within those counts are allowed. Anything beyond them fails. When the code improves, `pawl check` says so, and `pawl baseline` lowers the counts so the repository cannot slip back past the improvement.
+
+Three things in the baseline matter most when an agent writes the code:
+
+- **New findings fail.** The counts are per file and rule, not per line, so moving code around does not break the baseline.
+- **New disable comments fail.** A file that gains `biome-ignore`, `eslint-disable`, `oxlint-disable`, `@ts-ignore`, `@ts-expect-error`, or `@ts-nocheck` fails with `pawl/no-new-disable`. Existing comments are part of the baseline; new ones are not.
+- **Weaker tests fail.** For each test file, the baseline counts assertions that pin a value and skipped tests. A file that loses assertions, or gains a skip, fails with `pawl/no-weaker-tests`. A check such as `toBeTruthy()` does not count as an assertion, so swapping one in lowers the count.
+
+The standard protects the repository from the first run, and the cleanup happens at whatever pace the work allows.
+
+## Adopting it on this site
+
+This website moved from ESLint to `pawl` with Biome in a single commit. The ESLint configurations went away, and so did two patches I had been carrying for ESLint plugins.
+
+The first baseline recorded 3,502 findings across 1,836 files. That looked alarming until I read it.
+
+Almost half, 1,614, were `pawl/format`: files that Biome's formatter would lay out differently from the old ESLint style. And 1,427, formatting included, lived in the frozen archives under `apps/`, the preserved earlier versions of this site. Those archives are history. Reformatting or refactoring them to satisfy a new linter would change code whose whole purpose is to stay as it was.
+
+A cleanup-first approach would have forced me to choose between rewriting the archives and excluding them from the check. The baseline let them stay exactly as they are while any new finding in them still fails.
+
+The entries are plain JSON. Here is one source file and one browser test:
+
+```json
+{
+  "findings": {
+    "src/utils/webmentions-fetch.ts": {
+      "no-await-in-loop": 1,
+      "no-void": 1,
+      "pawl/format": 1,
+      "pawl/organize-imports": 1
+    }
+  },
+  "tests": {
+    "tests/site/card-focus.spec.ts": { "assertions": 21, "skipped": 0 }
+  }
+}
+```
+
+If a change adds a second `no-void` to that file, the check fails. If a change leaves that test with 20 assertions, the check fails too.
+
+Adoption also surfaced two rough edges, both now written down in the repository. Biome cannot resolve Astro's virtual modules, so `import/no-unresolved` is off and `astro check` keeps that job. And Biome 2.6 rewrote YAML front matter in Markdown into invalid lists, so the pre-commit hook runs `pawl check` on Markdown but not `pawl fix`.
+
+## Sending the agent back to finish
+
+Feedback only helps if the agent reads it. `pawl check --changed --format agent` prints one JSON line per finding, each with a `fix` where `pawl` knows one, and nothing at all when there is nothing to do. `pawl` also recognizes common coding agents from the environment variables they set, so a plain `pawl check` run by an agent gets that format without asking.
+
+`pawl init --agents` goes further, with hooks for Claude Code, Codex, Copilot, and Cursor. After each edit, a hook runs `pawl fix --hook` on the files the agent just touched and hands back what is left. When the agent tries to stop, a second hook checks every file it edited in the session and sends it back while new errors remain. It does that at most three times in a row, and not again when a round changed nothing, so an agent that cannot fix a problem does not loop forever.
+
+This repository does not install those hooks. Its `AGENTS.md` keeps agent configuration tool-neutral, so the same rules reach every agent as plain instructions instead: run `pnpm run lint`, fix the code rather than adding a suppression, and use `pnpm exec pawl baseline` only to lock in an improvement. The ratchet enforces the parts of that an agent might skip.
+
+## What pawl does not do
+
+`pawl` is a guardrail, not a reviewer. It does not know whether the code is correct, only whether it got worse by the measures the standard defines. This site still runs `astro check`, unit tests, and browser tests alongside it.
+
+The baseline has trade-offs of its own:
+
+- Because counts are per file and rule, a file that goes over its count shows every finding of that rule, since `pawl` cannot tell which one is new.
+- Assertion counts come from a line scan, so an assertion inside a string counts too. A new test file has no floor until the next `pawl baseline`.
+- `pawl baseline` records whatever the code has at that moment. Accepting findings on purpose is allowed, and it shows up in review as a change to `.pawl/baseline.json`. On the version this site uses, review is what catches a baseline that grew. Later releases add a check that fails a branch whose baseline allows more, unless a person accepts it in a commit.
+
+Not every engine enforces every rule. Oxlint covers most of the catalog rather than all of it, and `pawl doctor` lists what an engine cannot enforce instead of installing a second one silently. For Rust, Swift, and Kotlin, `pawl` runs each language's own tools under the same baseline, without a standard of its own.
+
+It is also pre-1.0. Until then, a minor release may change the API or the standard, so read the notes before upgrading.
+
+## The checks are the reviewer that never gets tired
+
+When an agent writes most of a change, the checks carry more of the review than they used to. They are only useful if they are hard to talk past.
+
+A ratchet turns each way of talking past them into its own failure: a new finding, a new suppression, a weaker test. It also lets a team start today, with the codebase it actually has.
+
+Read [the documentation](https://pawl.santi020k.com/), browse [the source on GitHub](https://github.com/santi020k/pawl), or see the [pawl case study](/portfolio/pawl/).

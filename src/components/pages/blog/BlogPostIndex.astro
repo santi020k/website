@@ -1,0 +1,139 @@
+---
+/**
+ * The v6 writing archive: text-first dated rows (index, date and type, title and excerpt,
+ * topics and reading time) instead of a card grid. On a fine pointer each row's cover rises
+ * just outside the hovered row (above it, or below when the header leaves no room) and trails
+ * the cursor along it, so it never covers the post being read; everywhere else the rows stay
+ * text only. The top rule draws in, the rows rise in turn, and each row's "+" grows into a
+ * "Read more" pill on hover (BlogReadPill). Styles live in styles/pages/blog-indexes.css. Posts
+ * must already be localized.
+ */
+import { Picture } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import BlogReadPill from '@/components/pages/blog/BlogReadPill.astro'
+import { getLocale, localeLanguage, localizePath } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { getFormattedDate } from '@/utils/date'
+import { getPostPath } from '@/utils/links'
+import { getPostSlug } from '@/utils/posts'
+import { getReadingTime } from '@/utils/reading-time'
+import { getResponsiveImageDimensions } from '@/utils/responsive-image'
+import { getBlogTopicLabel } from '@/utils/tags'
+
+interface Props {
+  posts: CollectionEntry<'post'>[]
+  /** Position of the first row in the whole archive, zero-based, for the (001) index. */
+  start?: number
+  /** The heading that names the list. */
+  labelledBy?: string | undefined
+  /** Row titles use h3 under a section h2. */
+  headingLevel?: 'h2' | 'h3'
+}
+
+const { headingLevel: Title = 'h3', labelledBy, posts, start = 0 } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+
+const rows = posts.map((post, index) => {
+  const slug = getPostSlug(post.id)
+  const cover = post.data.coverImage?.src
+
+  return {
+    cover: cover ? { ...getResponsiveImageDimensions(cover, 480, [320, 480]), src: cover } : undefined,
+    date: getFormattedDate(post.data.publishDate, {}, localeLanguage(locale)),
+    datetime: post.data.publishDate.toISOString(),
+    description: post.data.cardDescription ?? post.data.description,
+    draft: post.data.draft,
+    href: localizePath(getPostPath(post.id), locale),
+    id: `blog-row-${slug}`,
+    lang: post.data.contentLocale,
+    number: String(start + index + 1).padStart(3, '0'),
+    readingTime: t('reading.duration', { minutes: getReadingTime(post.body) }),
+    title: post.data.title,
+    topics: post.data.tags.slice(0, 2).map(tag => getBlogTopicLabel(tag)),
+    type: localizeCollectionSource(locale, post.data.postType)
+  }
+})
+---
+
+{rows.length > 0 && <span aria-hidden="true" data-blog-index-rule data-motion-rule />}
+{rows.length > 0 && (
+  <ol aria-labelledby={labelledBy} data-blog-index data-motion-stagger>
+    {rows.map(row => (
+      <li data-blog-index-item>
+        <a data-blog-row href={row.href}>
+          <span aria-hidden="true" data-blog-row-index>({row.number})</span>
+          <span id={`${row.id}-meta`} data-blog-row-meta>
+            <time datetime={row.datetime}>{row.date}</time>
+            <span>{row.type}{row.draft && <> · <strong>{t('collection.draft')}</strong></>}</span>
+          </span>
+          <span data-blog-row-main>
+            <Title id={`${row.id}-title`} data-blog-row-title lang={row.lang}>{row.title}</Title>
+            <span data-blog-row-excerpt lang={row.lang}>{row.description}</span>
+          </span>
+          <span data-blog-row-aside>
+            {row.topics.length > 0 && <span data-blog-row-topics lang="en">{row.topics.join(' · ')}</span>}
+            <span data-blog-row-time>{row.readingTime}</span>
+          </span>
+          <span data-blog-row-arrow><BlogReadPill compact /></span>
+          {row.cover && (
+            <span aria-hidden="true" data-blog-row-thumb>
+              <Picture {...row.cover} alt="" fallbackFormat="webp" formats={['avif']} loading="lazy" sizes="17rem" />
+            </span>
+          )}
+        </a>
+      </li>
+    ))}
+  </ol>
+)}
+
+<script>
+  import { pickCoverSide, placeWithoutGlide } from '@/components/motion/row-cover'
+
+  // The hover cover floats just outside its row and trails the cursor along it, kept within the
+  // row's width. Its side (above or below) is picked once per row, as the pointer enters it.
+  let activeRow: HTMLElement | null = null
+
+  const follow = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+
+    const row = event.target.closest<HTMLElement>('[data-blog-row]')
+    const thumb = row?.querySelector<HTMLElement>('[data-blog-row-thumb]')
+
+    if (!row || !thumb) return
+
+    const box = row.getBoundingClientRect()
+    const width = thumb.offsetWidth
+    const x = Math.min(Math.max(event.clientX - box.left - width / 2, 0), Math.max(0, box.width - width))
+    const place = () => row.style.setProperty('--thumb-x', `${Math.round(x)}px`)
+
+    if (row === activeRow) {
+      place()
+
+      return
+    }
+
+    activeRow = row
+
+    row.dataset.thumbSide = pickCoverSide(row, thumb)
+
+    placeWithoutGlide(thumb, place)
+  }
+
+  const setup = () => {
+    for (const list of document.querySelectorAll<HTMLElement>('[data-blog-index]')) {
+      if (list.dataset.thumbReady === 'true') continue
+
+      list.dataset.thumbReady = 'true'
+
+      list.addEventListener('pointermove', follow, { passive: true })
+
+      list.addEventListener('pointerleave', () => {
+        activeRow = null
+      })
+    }
+  }
+
+  document.addEventListener('astro:page-load', setup)
+</script>

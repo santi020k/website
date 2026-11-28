@@ -6,15 +6,32 @@ import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
 import DialogTitle from '@santi020k/lumen-astro/components/DialogTitle'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 
+interface Props {
+  /** `reel`: a centered play control on a dark film frame (the home showreel). */
+  variant?: 'reel'
+}
+
+const { variant } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = pageTranslator(locale)
 const videoUrl = '/media/products/santi020k-products.mp4'
+const year = new Date().getFullYear()
+// Where each part of the film starts (both cuts share the timing of captions-*.vtt).
+const chapters = [
+  { at: 3, label: 'Lumen UI' },
+  { at: 13, label: 'PostLens' },
+  { at: 21, label: t('home.film.tools') }
+]
+const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
 ---
 
-<home-product-film data-loading-label={t('home.film.loading')} data-error-label={t('home.film.error')}>
+<home-product-film data-loading-label={t('home.film.loading')} data-error-label={t('home.film.error')} data-variant={variant}>
   <div data-film-stage>
     <div data-film-artwork><slot /></div>
     <ButtonLink data-film-fallback data-film-trigger href={videoUrl} variant="unstyled">
@@ -44,10 +61,13 @@ const videoUrl = '/media/products/santi020k-products.mp4'
   <Dialog id="home-product-film" data-film-dialog aria-labelledby="home-product-film-title">
     <div data-film-heading>
       <div data-film-heading-copy>
-        <p data-film-kicker><Icon name="film" class="size-3.5" /> {t('home.film.duration')}</p>
-        <DialogTitle id="home-product-film-title">{t('home.film.title')}</DialogTitle>
+        <p class="mono-kicker" data-film-kicker>
+          <span class="mono-label">{t('home.mono.showreel.label')} {year}</span>
+          <span data-film-kicker-time>{t('home.film.duration')}</span>
+        </p>
+        <DialogTitle id="home-product-film-title">{t('home.film.title')}<span aria-hidden="true" data-film-period>.</span></DialogTitle>
       </div>
-      <DialogClose autofocus variant="outline" aria-label={t('home.film.close')}>
+      <DialogClose autofocus variant="ghost" aria-label={t('home.film.close')}>
         <Icon name="x" class="size-5" />
       </DialogClose>
     </div>
@@ -56,17 +76,28 @@ const videoUrl = '/media/products/santi020k-products.mp4'
     </div>
     <div data-film-feedback>
       <p data-film-error role="status" aria-atomic="true"></p>
-      <Button data-film-retry hidden variant="outline">{t('home.film.retry')}</Button>
+      <button class="mono-pill" data-film-retry data-tone="paper" hidden type="button"><RollText>{t('home.film.retry')}</RollText></button>
     </div>
     <div data-film-footer>
+      <ol aria-label={t('home.film.chapters')} data-film-chapters>
+        {chapters.map((chapter, index) => (
+          <li>
+            <button data-film-seek={chapter.at} type="button">
+              <span aria-hidden="true" data-film-chapter-index>({String(index + 1).padStart(2, '0')})</span>
+              <span>{chapter.label}</span>
+              <span data-film-chapter-time>{clock(chapter.at)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <a data-film-file href={videoUrl}>
+        <RollText>{t('home.film.openFile')}</RollText>
+        <ArrowExchange direction="up-right" />
+      </a>
       <details>
         <summary>{t('home.film.transcriptLabel')}</summary>
         <p>{t('home.film.transcript')}</p>
       </details>
-      <a data-film-file href={videoUrl}>
-        <Icon name="external-link" class="size-4" />
-        {t('home.film.openFile')}
-      </a>
     </div>
   </Dialog>
 </home-product-film>
@@ -114,29 +145,83 @@ const videoUrl = '/media/products/santi020k-products.mp4'
   }
   [data-film-play] { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: hsl(var(--brand-solid)); color: var(--color-portrait-ink); }
   [data-film-play] :global(svg) { fill: currentColor; }
-  [data-film-label] { display: grid; min-width: 0; font: 600 0.875rem/1.35 var(--font-sans); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  [data-film-label] { display: grid; min-width: 0; font: 600 0.875rem/1.35 var(--font-sans); letter-spacing: -0.012em; overflow-wrap: anywhere; }
   [data-film-duration] { color: hsl(var(--ink-soft)); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0; }
   [data-film-trigger]:is(:hover, :focus-visible) [data-film-control] { border-color: hsl(var(--brand)); }
 
+  /* The showreel: a glass control centered on the film, which fills with the brand on hover. */
+  home-product-film[data-variant='reel'] [data-film-stage] > [data-film-trigger] { place-items: center; padding: 1rem; border-radius: var(--radius-mono); }
+  home-product-film[data-variant='reel'] [data-film-control] {
+    gap: 0.25rem 0.875rem;
+    padding: 0.5rem 1.375rem 0.5rem 0.5rem;
+    border-color: hsl(0 0% 100% / 0.18);
+    border-radius: 999px;
+    background: hsl(258 41% 8% / 0.5);
+    color: #fff;
+    box-shadow: 0 1.5rem 3rem -1.5rem hsl(258 41% 4% / 0.8);
+    backdrop-filter: blur(14px) saturate(1.2);
+    transition: background-color 320ms ease, border-color 320ms ease, scale 520ms var(--ease-mono);
+  }
+  home-product-film[data-variant='reel'] [data-film-play] { width: 3.25rem; height: 3.25rem; transition: background-color 320ms ease, color 320ms ease; }
+  home-product-film[data-variant='reel'] [data-film-label] { font-size: 1rem; }
+  home-product-film[data-variant='reel'] [data-film-duration] { color: hsl(0 0% 100% / 0.68); font-size: 0.75rem; }
+  home-product-film[data-variant='reel'] [data-film-trigger]:is(:hover, :focus-visible) [data-film-control] { border-color: transparent; background: hsl(var(--brand-solid)); scale: 1.05; }
+  home-product-film[data-variant='reel'] [data-film-trigger]:is(:hover, :focus-visible) [data-film-play] { background: #fff; color: hsl(var(--brand-solid)); }
+  home-product-film[data-variant='reel'] [data-film-stage] > [data-film-trigger]:focus-visible { outline-color: #fff; outline-offset: -0.5rem; }
+  @media (width < 40rem) {
+    home-product-film[data-variant='reel'] [data-film-control] { padding: 0.3125rem 1rem 0.3125rem 0.3125rem; }
+    home-product-film[data-variant='reel'] [data-film-play] { width: 2.5rem; height: 2.5rem; }
+    home-product-film[data-variant='reel'] [data-film-label] { font-size: 0.875rem; }
+    home-product-film[data-variant='reel'] [data-film-duration] { font-size: 0.6875rem; }
+  }
+
+  /* The film opens on a night panel, like the contact panel and the film itself: the
+     (Showreel) label, the title at display size with the violet period, a glass close button,
+     the film, then its chapters, the file, and the transcript. */
   [data-film-dialog] {
+    --film-soft: hsl(0 0% 100% / 0.7);
+    --film-line: hsl(0 0% 100% / 0.14);
+    --film-gutter: clamp(0.75rem, 2.2vw, 1.75rem);
+    --film-glow: radial-gradient(52rem 24rem at 8% -8rem, hsl(262 83% 58% / 0.3), transparent 70%);
     inset: 0;
     translate: none;
     transform: none;
-    width: min(68rem, calc(100% - 2rem));
+    width: min(76rem, calc(100% - 2rem));
     max-width: none;
     max-height: calc(100dvh - 2rem);
     margin: auto;
-    padding: 0;
+    padding: 0 var(--film-gutter) clamp(0.5rem, 1.6vw, 1.25rem);
     overflow: auto;
     overscroll-behavior: contain;
-    border: 1px solid hsl(var(--line));
-    border-radius: var(--radius-sheet);
-    background: hsl(var(--surface));
-    color: hsl(var(--ink));
+    border: 1px solid var(--film-line);
+    border-radius: var(--radius-mono);
+    background:
+      var(--film-glow),
+      radial-gradient(44rem 26rem at 104% 112%, hsl(286 70% 46% / 0.2), transparent 70%),
+      var(--color-mono-night);
+    color: #fff;
+    box-shadow: 0 3rem 6rem -2rem hsl(258 60% 3% / 0.75);
+    color-scheme: dark;
+    transition:
+      opacity 320ms ease,
+      translate 720ms var(--ease-mono),
+      overlay 720ms ease allow-discrete,
+      display 720ms ease allow-discrete;
   }
-  [data-film-dialog]::backdrop { background: color-mix(in srgb, var(--color-portrait-scrim) 82%, transparent); }
+  [data-film-dialog]:not([open]) { opacity: 0; translate: 0 1.5rem; }
+  @starting-style {
+    [data-film-dialog][open] { opacity: 0; translate: 0 1.5rem; }
+  }
+  [data-film-dialog]::backdrop {
+    background: color-mix(in srgb, var(--color-mono-night) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.15);
+  }
   [data-film-dialog][open] { display: block; }
   [data-film-dialog]:has([data-film-video][data-format='portrait']) { width: min(30rem, calc(100% - 1rem)); }
+
+  /* The heading stays at the top of the panel while the chapters, file, and transcript scroll
+     under it, so the close button is always within reach. It repeats the panel's top glow,
+     which sits at the same place in both boxes, so the seam never shows. */
   [data-film-heading] {
     position: sticky;
     z-index: 1;
@@ -144,41 +229,165 @@ const videoUrl = '/media/products/santi020k-products.mp4'
     display: flex;
     align-items: start;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: clamp(0.75rem, 2.5vw, 1.375rem);
-    background: hsl(var(--surface));
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--film-gutter));
+    padding: clamp(1rem, 2vw, 1.5rem) var(--film-gutter) clamp(0.875rem, 1.6vw, 1.25rem);
+    background: var(--film-glow), var(--color-mono-night);
   }
   [data-film-heading-copy] { min-width: 0; }
-  [data-film-kicker] { display: flex; align-items: center; gap: 0.375rem; margin: 0 0 0.25rem; color: hsl(var(--ink-soft)); font: 600 0.6875rem/1.5 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
-  [data-film-heading] :global([data-slot='dialog-title']) { margin: 0; padding: 0; border: 0; color: hsl(var(--ink)); font: 600 clamp(1.125rem, 2.6vw, 1.625rem)/1.2 var(--font-sans); letter-spacing: -0.04em; overflow-wrap: anywhere; }
-  [data-film-heading] :global([data-slot='dialog-title'])::after { content: none; }
-  [data-film-heading] :global(button) { flex: none; width: 2.75rem; min-height: 2.75rem; padding: 0; border-radius: 50%; }
-  [data-film-screen] { display: grid; justify-items: center; background: var(--color-portrait-scrim); }
-  [data-film-video] { display: block; width: min(100%, 115dvh); height: auto; aspect-ratio: 16 / 9; background: var(--color-portrait-scrim); }
-  [data-film-video][data-format='portrait'] { width: min(100%, 52dvh); aspect-ratio: 4 / 5; }
-  [data-film-footer] {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    padding: 0.375rem clamp(0.75rem, 2.5vw, 1.375rem);
-    color: hsl(var(--ink-soft));
-    font: 500 0.8125rem/1.6 var(--font-sans);
+  [data-film-kicker] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; margin: 0 0 0.5rem; color: hsl(0 0% 100% / 0.82); }
+  [data-film-kicker] .mono-label::before,
+  [data-film-kicker] .mono-label::after { color: var(--color-mono-violet); }
+  [data-film-kicker-time] { color: var(--film-soft); font-variant-numeric: tabular-nums; }
+  [data-film-heading] :global([data-slot='dialog-title']) {
+    margin: 0 0 0 -0.03em;
+    padding: 0;
+    border: 0;
+    color: #fff;
+    font: 600 clamp(1.75rem, 3.4vw, 3.25rem)/0.95 var(--font-sans);
+    letter-spacing: -0.05em;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
-  [data-film-footer] details { flex: 1 1 15rem; min-width: 0; }
-  [data-film-footer] summary { cursor: pointer; min-height: 2.75rem; padding-block: 0.6875rem; }
-  [data-film-footer] p { max-width: 65ch; margin: 0 0 0.75rem; }
-  [data-film-footer] a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: hsl(var(--ink)); text-decoration: underline; text-underline-offset: 0.2em; }
-  [data-film-footer] a :global(svg) { flex: none; }
-  [data-film-feedback] { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; padding: 0.75rem clamp(0.75rem, 2.5vw, 1.375rem) 0; }
+  [data-film-heading] :global([data-slot='dialog-title'])::after { content: none; }
+  [data-film-period] { color: var(--color-mono-violet); }
+  [data-film-heading] :global(button) {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    min-height: 3rem;
+    padding: 0;
+    border: 1px solid hsl(0 0% 100% / 0.2);
+    border-radius: 50%;
+    background: hsl(0 0% 100% / 0.06);
+    color: #fff;
+    box-shadow: none;
+    transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease;
+  }
+  [data-film-heading] :global(button:is(:hover, :focus-visible)) { border-color: #fff; background: #fff; color: var(--color-mono-night); }
+  [data-film-heading] :global(button:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+  [data-film-heading] :global(button svg) { transition: rotate 560ms var(--ease-mono); }
+  [data-film-heading] :global(button:is(:hover, :focus-visible) svg) { rotate: 90deg; }
+
+  [data-film-screen] {
+    display: grid;
+    justify-items: center;
+    overflow: clip;
+    border-radius: calc(var(--radius-mono) - 0.375rem);
+    background: hsl(250 38% 5%);
+    box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.08);
+  }
+  /* Sized by the viewport's height too, so the heading, the film, and its chapters fit one screen. */
+  [data-film-video] { display: block; width: min(100%, calc((100dvh - 20rem) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; background: hsl(250 38% 5%); }
+  [data-film-video][data-format='portrait'] { width: min(100%, 52dvh); aspect-ratio: 4 / 5; }
+
+  [data-film-feedback] { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; padding-top: 0.875rem; }
   [data-film-feedback]:has([data-film-error]:empty) { display: none; }
-  [data-film-error] { flex: 1 1 15rem; margin: 0; font-size: 0.8125rem; }
-  [data-film-retry] { min-height: 2.75rem; max-width: 100%; white-space: normal; }
-  @media (height < 32rem) { [data-film-heading] { position: relative; } }
-  @media (prefers-reduced-motion: reduce) { [data-film-control] { transition: none; } }
+  [data-film-error] { flex: 1 1 15rem; margin: 0; color: var(--film-soft); font-size: 0.875rem; }
+  [data-film-retry] { max-width: 100%; }
+  [data-film-retry][hidden] { display: none; }
+
+  [data-film-footer] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding-top: 0.75rem;
+    color: var(--film-soft);
+    font: 500 0.875rem/1.5 var(--font-sans);
+  }
+  [data-film-chapters] { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 0 -0.875rem; padding: 0; list-style: none; }
+  [data-film-chapters] button {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--film-soft);
+    font: inherit;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease;
+  }
+  [data-film-chapters] button:hover { color: #fff; border-color: var(--film-line); }
+  [data-film-chapters] button[data-active] { border-color: var(--film-line); background: hsl(0 0% 100% / 0.08); color: #fff; }
+  [data-film-chapters] button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  [data-film-chapter-index] { color: var(--color-mono-violet); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  [data-film-chapter-time] { color: hsl(0 0% 100% / 0.5); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+  /* The studio link rule: a faint line under the label, and a full one that draws across it. */
+  [data-film-file] { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: #fff; text-decoration: none; }
+  [data-film-file] :global([data-roll]) {
+    padding-bottom: 0.2em;
+    background:
+      linear-gradient(#fff, #fff) 0 100% / 0% 1px no-repeat,
+      linear-gradient(hsl(0 0% 100% / 0.3), hsl(0 0% 100% / 0.3)) 0 100% / 100% 1px no-repeat;
+    transition: background-size 600ms var(--ease-mono);
+  }
+  [data-film-file]:is(:hover, :focus-visible) :global([data-roll]) { background-size: 100% 1px, 100% 1px; }
+  [data-film-file] :global(svg) { width: 0.875rem; height: 0.875rem; flex: none; }
+  [data-film-file]:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  [data-film-footer] details { grid-column: 1 / -1; min-width: 0; margin-top: 0.375rem; border-top: 1px solid var(--film-line); }
+  [data-film-footer] summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding-block: 0.75rem;
+    color: #fff;
+    cursor: pointer;
+    list-style: none;
+  }
+  [data-film-footer] summary::-webkit-details-marker { display: none; }
+  /* A plus drawn in CSS that turns into a cross while the transcript is open. */
+  [data-film-footer] summary::before {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    background:
+      linear-gradient(var(--color-mono-violet), var(--color-mono-violet)) center / 100% 1.5px no-repeat,
+      linear-gradient(var(--color-mono-violet), var(--color-mono-violet)) center / 1.5px 100% no-repeat;
+    content: "";
+    transition: rotate 420ms var(--ease-mono);
+  }
+  [data-film-footer] details[open] summary::before { rotate: 45deg; }
+  [data-film-footer] summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  [data-film-footer] details p { max-width: 70ch; margin: 0 0 0.75rem; color: var(--film-soft); }
+
+  /* Narrow screens keep the chapters on one row that scrolls sideways, so the film still fits. */
+  @media (width < 40rem) {
+    [data-film-footer] { grid-template-columns: minmax(0, 1fr); }
+    [data-film-chapters] { flex-wrap: nowrap; margin-left: 0; overflow-x: auto; scrollbar-width: none; }
+    [data-film-chapters] li { flex: none; }
+    [data-film-chapters] button { padding-inline: 0.75rem; white-space: nowrap; }
+    [data-film-chapters] li:first-child button { padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-film-control],
+    home-product-film[data-variant='reel'] [data-film-control],
+    home-product-film[data-variant='reel'] [data-film-play],
+    [data-film-heading] :global(button),
+    [data-film-heading] :global(button svg),
+    [data-film-chapters] button,
+    [data-film-file] :global([data-roll]),
+    [data-film-footer] summary::before { transition: none; }
+    [data-film-dialog] { transition: opacity 200ms ease, overlay 200ms ease allow-discrete, display 200ms ease allow-discrete; }
+    [data-film-dialog]:not([open]) { translate: none; }
+    @starting-style {
+      [data-film-dialog][open] { translate: none; }
+    }
+  }
   @media (forced-colors: active) {
     [data-film-control] { border-color: ButtonText; }
     [data-film-play] { border: 1px solid ButtonText; }
+    [data-film-dialog] { border-color: CanvasText; }
+    [data-film-chapters] button[data-active] { border-color: Highlight; }
+    [data-film-footer] summary::before { background: none; outline: 1px solid CanvasText; }
   }
 </style>

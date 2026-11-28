@@ -14,9 +14,7 @@ test.describe('About page', () => {
   })
 
   test('should identify Santiago Molina as the profile page main entity', async ({ page }) => {
-    const structuredData = await page
-      .locator('script[type="application/ld+json"]')
-      .allTextContents()
+    const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents()
     const profileSchema = structuredData.find(schema => schema.includes('"@type":"ProfilePage"'))
 
     expect(profileSchema).toBeDefined()
@@ -26,11 +24,13 @@ test.describe('About page', () => {
   })
 
   test('should contain key sections', async ({ page }) => {
-    await expect(page.locator('#main').getByText('Engineering leader · full-stack architect', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('#main').getByText('Engineering leader · full-stack architect', { exact: true })
+    ).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: /What I believe about engineering/i })).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: /What collaborators say about the work/i })).toBeVisible()
-    await expect(page.getByRole('region', { name: 'Profile highlights' }).getByRole('article')).toHaveCount(3)
-    await expect(page.locator('[data-principle]')).toHaveCount(6)
+    await expect(page.getByRole('region', { name: 'In numbers' }).locator('[data-about-number]')).toHaveCount(3)
+    await expect(page.locator('[data-about-principle]')).toHaveCount(6)
   })
 
   test('should have working call-to-action links', async ({ page }) => {
@@ -48,9 +48,17 @@ test.describe('About page', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
 
     const guide = page.getByRole('navigation', { name: 'Explore this profile' })
-    await expect(guide.getByRole('link')).toHaveCount(5)
+    await expect(guide.getByRole('link')).toHaveCount(7)
 
-    for (const name of ['Collaboration', 'Context', 'Principles', 'Outside work', 'Recommendations']) {
+    for (const name of [
+      'Context',
+      'The shape of the work',
+      'Collaboration',
+      'Principles',
+      'Speaking',
+      'Outside work',
+      'Recommendations'
+    ]) {
       const link = guide.getByRole('link', { name, exact: true })
       await expect(link).not.toHaveAttribute('target', '_blank')
       const destination = await link.evaluate((anchor: HTMLAnchorElement) => anchor.hash)
@@ -65,7 +73,7 @@ test.describe('About page', () => {
   })
 
   test('principle captions lead to published writing', async ({ page, request }) => {
-    const links = page.locator('#about-principles [data-principle-source]').getByRole('link')
+    const links = page.locator('#about-principles [data-about-principle]').getByRole('link')
 
     await expect(links).toHaveCount(6)
     for (const link of await links.all()) {
@@ -86,60 +94,55 @@ test.describe('About page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   })
 
-  test('should select organizations by name without hiding focused links', async ({ page }) => {
+  // v6 replaces the organization carousel with the chapters band: a native horizontal scroller
+  // with snap points below the pinned desktop rail. Keyboard focus must keep each chapter in view.
+  test('should bring focused organization chapters into view without hiding them', async ({ page }) => {
     await page.setViewportSize({ height: 900, width: 800 })
 
-    const carousel = page.locator('[data-organization-carousel]')
-    const items = carousel.locator('[data-carousel-item]')
+    const band = page.locator('#about-organizations')
+    const items = band.locator('[data-about-chapter]')
     await expect(items).toHaveCount(9)
     await items.first().getByRole('link').focus()
-    await carousel.getByRole('button', { name: '09 ReactJS Colombia', exact: true }).click()
+    await expect(items.first().getByRole('link')).toBeInViewport()
 
-    await expect(items.nth(6)).toBeHidden()
-    await expect(items.nth(7)).toBeVisible()
-    await expect(items.nth(8)).toBeVisible()
-
-    await carousel.getByRole('button', { name: '07 Justbit', exact: true }).click()
-
-    await expect(items.nth(6)).toBeVisible()
-    await expect(items.nth(7)).toBeVisible()
-    await expect(items.nth(8)).toBeHidden()
-
-    const focusedLink = items.nth(6).getByRole('link')
+    const focusedLink = items.nth(7).getByRole('link')
 
     await focusedLink.focus()
+    await expect(focusedLink).toBeInViewport({ ratio: 0.9 })
+    await expect(items.first()).not.toBeInViewport()
+    await expect(items.nth(7).getByRole('heading', { level: 3 })).toHaveText('X Games')
+    await expect(focusedLink).toHaveAttribute('href', '/portfolio/xgames/')
+
+    await items.nth(6).getByRole('link').focus()
+    await expect(items.nth(6)).toBeInViewport({ ratio: 0.9 })
+
     await page.keyboard.press('ArrowRight')
 
-    await expect(focusedLink).toBeFocused()
-    await expect(items.nth(6)).toBeVisible()
-    await expect(items.nth(8)).toBeHidden()
+    await expect(items.nth(6).getByRole('link')).toBeFocused()
+    await expect(items.nth(6)).toBeInViewport()
+    await expect(items.nth(8)).not.toBeInViewport({ ratio: 0.9 })
   })
 
   test('keeps the focused organization visible when responsive page sizes change', async ({ page }) => {
     await page.setViewportSize({ height: 900, width: 800 })
 
-    const carousel = page.locator('[data-organization-carousel]')
-    await carousel.getByRole('button', { name: '08 Nebular Technologies', exact: true }).click()
-
-    const focusedLink = carousel.locator('[data-carousel-item]').nth(7).locator('a')
+    const band = page.locator('#about-organizations')
+    const focusedLink = band.locator('[data-about-chapter]').nth(7).locator('a')
 
     await focusedLink.focus()
 
-    for (const { width, status } of [
-      { width: 390, status: 'Showing 8 of 9' },
-      { width: 1440, status: 'Showing 7–9 of 9' },
-      { width: 800, status: 'Showing 8–9 of 9' }
-    ]) {
+    for (const width of [390, 1440, 800]) {
       await page.setViewportSize({ height: 900, width })
-      await expect(carousel.locator('[data-carousel-status]')).toHaveText(status)
+      await focusedLink.focus()
       await expect(focusedLink).toBeVisible()
       await expect(focusedLink).toBeFocused()
       await expect(focusedLink).toBeInViewport()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
   })
 
-  test('should dispose carousel resize work across page transitions', async ({ page }) => {
-    const detachedStatus = await page.locator('[data-carousel-status]').evaluateHandle(status => status)
+  test('should dispose chapter progress work across page transitions', async ({ page }) => {
+    const detachedStatus = await page.locator('[data-about-chapters-current]').evaluateHandle(status => status)
 
     await page.locator('a[href="/"]').first().click()
     await expect(page).toHaveURL('/')
@@ -149,11 +152,16 @@ test.describe('About page', () => {
     })
 
     await page.setViewportSize({ height: 900, width: 800 })
+    await page.mouse.wheel(0, 2400)
 
     expect(await detachedStatus.evaluate(status => status.textContent)).toBe('detached-sentinel')
   })
 
   test('should pass accessibility audit', async ({ page }) => {
+    // v6 reveals copy, covers and the chapters band with scroll-scrubbed motion that the shared
+    // animation wait cannot settle, so the audit measures the settled page under reduced motion.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.reload()
     await expect(page.locator('body')).toBeVisible()
     await expectNoUnexpectedAccessibilityViolations(page)
   })
@@ -169,14 +177,14 @@ test.describe('About page', () => {
         await page.reload()
         await expect(page.locator('html')).toHaveAttribute('data-theme', `santi020k-${theme}`)
 
-        const portrait = page.getByRole('img', { name: 'Santiago Molina outdoors with his brown-and-white dog.' })
+        const portrait = page.getByRole('img', { name: 'Santiago Molina smiling and holding his baby son.' })
         await expect(portrait).toBeVisible()
-        const portraitLoaded = await portrait.evaluate(image => {
-          if (!(image instanceof HTMLImageElement)) return false
+        // The family portrait is lazy and sits below the fold on wide screens, so bring it near.
+        await portrait.scrollIntoViewIfNeeded()
+        const portraitLoaded = () =>
+          portrait.evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
 
-          return image.complete && image.naturalWidth > 0
-        })
-        expect(portraitLoaded).toBe(true)
+        await expect.poll(portraitLoaded).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
         await expect(page.locator('[data-testimonial]')).toHaveCount(4)
         await expectNoUnexpectedAccessibilityViolations(page)
@@ -193,6 +201,9 @@ test.describe('About page', () => {
 
   if (shouldRunVisualSnapshots) {
     test('should match visual snapshot', async ({ page }) => {
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.reload()
       await expect(page).toHaveScreenshot('about-page.png')
     })
   }

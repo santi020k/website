@@ -1,15 +1,15 @@
 # Santi020k — Brand Guidelines
 
-**Version:** 3.0 · **Last updated:** August 2026 · **Owner:** Santiago Molina (@santi020k)
+**Version:** 3.6 · **Last updated:** November 2026 · **Owner:** Santiago Molina (@santi020k)
 
 > Single source of truth for the visual identity, voice, and implementation standards of the personal website and all related materials. Keep this document up to date whenever design tokens, components, or brand direction change.
 
-The About redesign uses the same quiet canvas and compact split-arrow actions as the sculpted
-navigation and homepage hero. Its implementation lives in `src/styles/partials/about.css`:
-Montserrat headings at weights 500–600, numbered section labels, thin rules, solid recommendation
-cards, and the plum soft-smile portrait. It keeps the existing palette and semantic Lumen
-components. The earlier glass and gradient patterns below remain applicable to surfaces awaiting
-redesign; the complete site style guide will be finalized after design approval.
+v6 (Monochrome) sets every route in Inter on white and whitesmoke, with ink type, fine
+rules, parenthetical labels, and the purple logo as the only color in the shell. The
+[Monochrome style guide](monochrome-style-guide.md) is the authority for v6 layouts, type
+sizes, primitives, and motion; this document keeps the brand identity, voice, palette roles,
+and implementation standards. The v5 sculpted guide is archived in
+[`archive/v5-sculpted-style-guide.md`](archive/v5-sculpted-style-guide.md).
 
 ---
 
@@ -115,7 +115,7 @@ The logo is a custom WebP wordmark with a stylised "S2K" letterform representing
 
 The palette follows Lumen 5's `santi020k-light` and `santi020k-dark` appearances on
 `<html>`, generated from the shared Theme website palette. The selective Astro foundation and santi020k theme styles own
-colors; `@santi020k/theme/typography.css` supplies fonts. Site-only shapes, shadows, and
+colors; `src/styles/partials/base.css` declares the font faces. Site-only shapes, shadows, and
 animation tokens live in `src/styles/partials/tokens.css`. See [theming](theming.md).
 
 **Rule:** Always use semantic CSS custom property tokens in components — never hardcode hex or raw HSL values.
@@ -192,16 +192,22 @@ as a fallback for legacy fixtures.
 
 Generate project artwork with `pnpm run generate:project-images` (optionally followed by project
 slugs). It reads Markdown and MDX entries and preserves each source logo. Horizontal and portrait
-covers center the visible logo horizontally and vertically on a solid brand surface, with restrained
-folds at the edges. Keep that alignment in the central square crop used by compact project cards.
-Light-surface logos retain a light canvas. Scale the visible artwork, excluding transparent canvas
-padding, and rasterize SVG sources at cover resolution. Square marks occupy 58% of the short edge,
-wide word marks up to 92%, and tall marks up to 66%. For marks with visually small symbols inside
-their icon surfaces, `coverImage.logoScale` can optically adjust horizontal and portrait covers
-from 0.75 to 1.5; the generator caps the final bounds to preserve the central square crop.
-Review the complete set together rather than forcing every shape to the same width. Avoid decorative
-interface panels, padded logo tiles, blur, and baked-in bottom overlays. Thumbnails retain project
-metadata for their standalone and social-image uses, with the same geometric background.
+covers (v6, "Halo") set the mark on a dark field in the declared brand surface, lit like a studio
+set: the brand color glows from behind the mark, one thin ring (the site's single curve) circles
+it, the corners fall off to shadow, and the mark casts a soft shadow of its own shape. A fixed-seed
+grain keeps the dark gradients from banding, so regenerated covers stay byte-identical. Everything
+is centred, so 16:10 frames, 3:4 chapter cards, square cards and the scrims, chips and stacked cards
+laid over a cover's edges all keep the same picture. Covers are always dark; thumbnails light the
+logo on their right instead of the middle. Every mark gets the same box area (27% of the central square) so app tiles, badges and
+symbols carry equal weight; sparse marks grow slightly (up to 15%), and the bounds stay within 84% by
+66% of that square. Scale the visible artwork, excluding transparent canvas padding, and rasterize
+SVG sources at cover resolution. `coverImage.mark` names cover-only artwork: Datagran, Justbit,
+Nebular, PADS, Smith Commerce, TEDx Medellín, Void, Optic Power and X Games use square app-icon tiles
+built from their own symbol (or wordmark), traced to vector, so every cover shows a tile. `logo` and
+`logoSurface` keep serving the logo rows. A light-surface logo without a `mark` sits on a whitesmoke
+plate. `coverImage.logoScale` (0.75 to 1.5) remains an optical correction for marks the area rule
+misjudges. Thumbnails retain project metadata for their standalone and social-image uses, over the
+same scene.
 The editorial Projects gallery uses the text-free horizontal artwork for every card; project
 titles, descriptions, and technologies remain in the accessible HTML below each image.
 On project detail pages, omit the duplicate cover caption and its supporting gradient below
@@ -229,70 +235,39 @@ buttons, or the Santi020k logo to match the current project.
 
 ## 4. Typography
 
-A single variable font is used across the entire brand for consistency and performance.
-
-### Typeface: Montserrat
+### Typeface: Inter, with Montserrat as the fallback
 
 | Property | Value |
 | :------- | :---- |
-| **Family** | Montserrat (variable) |
-| **Source** | Self-hosted — `public/fonts/` |
+| **Primary family** | Inter Variable (`opsz` and weight axes), SIL OFL 1.1 (`src/assets/fonts/Inter-OFL.txt`) |
+| **Fallback family** | Montserrat (variable), for characters outside Inter's Latin subset |
+| **Source** | Self-hosted: Inter and the Montserrat Latin subsets in `src/assets/fonts/`; the full Montserrat fonts in `public/fonts/` |
 | **Weight range** | 100–900 (continuous variable axis) |
 | **Styles** | Normal + Italic (separate variable font files) |
-| **Format** | WOFF2 for web delivery; TrueType variable sources (`.ttf`) |
-| **Loading strategy** | `font-display: swap` |
-| **Tailwind roles** | `--font-sans`, `--font-serif`, `--font-mono`, `--font-display` |
+| **Loading strategy** | `font-display: swap`; the Latin subsets are preloaded |
+| **Stack** | `--santi020k-font-sans` in `src/styles/partials/tokens.css`: Inter Variable, Inter, Montserrat, then system fonts |
 
-Montserrat is mapped to all four Tailwind font roles to ensure visual consistency regardless of which utility is used.
+Display sizes draw Inter's tighter optical forms through `opsz`. Montserrat stays loaded so
+other scripts and symbols keep a consistent fallback. Social images use static Inter
+instances with Montserrat as their fallback (`scripts/js/render-og-card.mjs`), and the
+résumé PDFs render from the built site, so they follow the same stack. Historical site
+versions keep their original fonts.
 
-The current site preloads a Latin WOFF2 subset and requests italic text separately.
-Both subsets retain weights 100–900, shaping features, and combining accents.
-The complete normal and italic fonts remain available for characters outside the
-subset; historical site versions and generated social cards retain their original
-fonts. `pnpm run generate:fonts` builds all WOFF2 files from the checked-in TTF
-sources using the build-only `subset-font` dependency and the existing WOFF2 compressor. The generator
-reads coverage from the `unicode-range` declarations in
-`src/styles/partials/base.css`. Browser tests verify download selection,
-fallback to other scripts, and glyph metrics against the complete fonts.
-Subsets are generated in `src/assets/fonts/`, where Astro gives them content-hashed
-URLs for immutable caching. The stylesheet and preload import the same asset.
+`pnpm run generate:fonts` builds the Montserrat WOFF2 files from the checked-in TTF sources
+using the build-only `subset-font` dependency and the existing WOFF2 compressor. The generator
+reads coverage from the `unicode-range` declarations in `src/styles/partials/base.css`.
+Browser tests verify download selection, fallback to other scripts, and glyph metrics.
+Subsets in `src/assets/fonts/` get content-hashed URLs for immutable caching; the stylesheet
+and preload import the same asset.
 
 ### Type Scale
 
-| Level | Font Family | Size (Desktop) | Weight | Line Height |
-| :------- | :------------ | :------------- | :----- | :---------- |
-| **Display** | Montserrat | 64px / 4rem | 800 | 1.1 |
-| **H1** | Montserrat | 48px / 3rem | 700 | 1.2 |
-| **H2** | Montserrat | 32px / 2rem | 600 | 1.2 |
-| **H3** | Montserrat | 24px / 1.5rem | 600 | 1.3 |
-| **Body (L)** | Montserrat | 18px / 1.125rem | 400 | 1.6 |
-| **Body (M)** | Montserrat | 16px / 1rem | 400 | 1.6 |
-| **Caption** | Montserrat | 14px / 0.875rem | 400 | 1.5 |
-| **Code** | Montserrat (or system mono) | 14px / 0.875rem | 400 | 1.5 |
-
-|Role|HTML element|Tailwind class|Usage|
-|:-|:-|:-|:-|
-|Display / H1|`<h1>`|`text-2xl` (base) → `text-3xl sm:text-4xl lg:text-5xl`|Page titles|
-|H2|`<h2>`|`text-xl`|Section headings|
-|H3|`<h3>`|`text-lg`|Sub-section headings|
-|H4|`<h4>`|`text-base font-semibold`|Minor headings|
-|Body|`<p>`|`text-base`|Paragraph text|
-|Small / Caption|—|`text-sm`|Metadata, dates, UI labels|
-|Micro|—|`text-xs`|Tags, footnotes, badge text|
-
-### Custom Typography Utilities
-
-Defined as `@utility` blocks in `src/styles/global.css`:
-
-|Utility|Applies|Use for|
-|:-|:-|:-|
-|`.title`|`font-semibold`|Any heading-like element needing weight emphasis|
-|`.santi-link`|No underline by default; `underline underline-offset-2` on hover|All inline text links|
-|`.prose` / `.prose-santi`|`max-w-none` + custom blockquote styles|Long-form markdown content|
+The v6 scale (home name, display titles, statements, labels, and body) is defined in the
+[Monochrome style guide](monochrome-style-guide.md#typography). Display sizes use container
+units so enlarged text and narrow screens never clip a word.
 
 ### Typographic Rules
 
-- Global letter spacing: `0.025em` (set on `html`)
 - Sentence case for all headings — not Title Case Every Word
 - One `<h1>` per page — never skip heading levels
 - Heading levels communicate document outline, not visual size: set size via Tailwind on the correct semantic element
@@ -355,44 +330,46 @@ Custom `--container-*` values in `@theme` override Tailwind defaults for tighter
 | Asset | Source path | Usage |
 | :----------- | :---------- | :---- |
 | Logo | `@santi020k/theme/assets/logos/logo-santi020k.webp` | Site identity |
-| Author photo | `src/assets/photos/about-me.webp` | Hero and author attribution |
+| Portraits and personal photos | `src/assets/photos/home/` | Home and About; sources and treatment in its `README.md` |
 | Default OG image | `public/default.webp` | Social share fallback |
 | Favicon | `public/favicon.svg` | Browser icon generated from the square mark |
-| Fonts | `public/fonts/` | Self-hosted Montserrat variable fonts |
+| Fonts | `src/assets/fonts/`, `public/fonts/` | Inter Variable (primary) and Montserrat (fallback) |
 
 ### Open Graph Images
 
 Generated before the Astro build with `@santi020k/og` from
-`scripts/js/generate-og-images.js`. Every indexable page must have one.
+`scripts/js/generate-og-images.js` and drawn by `scripts/js/render-og-card.mjs`. Every
+indexable page must have one. Since v6 the cards follow the studio stage
+([`monochrome-style-guide.md`](monochrome-style-guide.md#social-cards)): they show what the page
+opens with, not what it says about itself.
 
 | Property | Requirement |
 | :------- | :---------- |
 | Size | 1200 × 630 px |
-| Format | Optimized WebP (Sharp output) |
-| Content | Page title, description, route context, site branding, and optional cover art |
-| Contrast | Body text clearly legible at thumbnail size |
-| Typography | Montserrat variable, measured before wrapping |
+| Format | Optimized WebP (Satori, Resvg, and Sharp) |
+| Content | The `>_` mark and wordmark, a parenthetical label, and a poster title; no description text |
+| Media | Blog, series, and project covers in a frame; stacked covers on blog indexes; travel photos on /travel/; the home portrait on Home, About, and Work with me |
+| Contrast | Ink on the lavender stage, or white on night, legible at thumbnail size |
+| Typography | Inter at `opsz` 32 / 600 for titles and 14 / 500 for labels, drawn as paths |
 | Validation | `pnpm run check:og`, deterministic comparison, and post-build SEO audit |
 
-Real editorial media is the only right-side visual: blog posts use their cover artwork and
-portfolio projects use their project cover. Pages, archives, series, technologies, and any content
-entry without a cover use the wide typographic composition with no placeholder illustration. A
-low-opacity blurred purple atmosphere may add depth to image-free cards, but it must remain diffuse,
-non-semantic, and subordinate to the copy.
+Each card's `display` names its layout (`stage`, `cover`, `home`, `portrait`, or `night`), label,
+title, optional soft second line, and optional count. Page metadata (title, description, alt text)
+stays in the route manifest and is unaffected by the shorter card copy.
 
 ### Blog Cover Art
 
-Blog covers use a shared technical-editorial system that is separate from Open Graph cards.
+Blog covers use a shared lilac matte studio system that is separate from Open Graph cards.
 The post title and metadata are rendered by the page, so the artwork never repeats them.
 
 | Property | Requirement |
 | :------- | :---------- |
 | Size | 1600 × 900 px (16:9) |
 | Format | Optimized WebP at `./cover.webp` beside the post |
-| Style | Dimensional technical editorial illustration with matte and restrained glass surfaces |
-| Base palette | Graphite, off-white, deep brand purple, and lilac |
+| Style | Soft 3D studio scene in a three-quarter view: matte, rounded forms with restrained frosted glass |
+| Base palette | Off-white, lilac, brand violet, and deep aubergine |
 | Variation | One restrained topic accent, chosen for meaning rather than decoration |
-| Portfolio integration | Aubergine/navy upper field, brand-purple atmosphere, subtle circular geometry, and a soft violet lower sweep; related articles inherit their project's accent |
+| Signature | Deep aubergine upper field falling into a lilac floor on one gentle wave, with one thin circular line behind the subject; articles about a named project may take its accent |
 | Composition | One focal concept inside the central 80%; readable at card size |
 | Content | Visual metaphor only; no embedded title, readable code, product logo, or watermark |
 | Accessibility | Concrete descriptive alt text; never “Editorial cover for…” or a copy of the title |
@@ -411,7 +388,7 @@ Always use `<Image>` from `astro:assets` — never a raw `<img>` tag.
 ```html
 ---
 import { Image } from 'astro:assets'
-import heroImg from '@/assets/photos/about-me.webp'
+import heroImg from '@/assets/photos/home/santiago-smiling.webp'
 ---
 
 <Image
@@ -463,65 +440,18 @@ Always add `aria-hidden="true"` on decorative icons. For standalone icon buttons
 
 ### Badges
 
-`Pill.astro` wraps Lumen `Pill` for project status labels. Its props are
-`label` (required) and `tone` (`brand`, `neutral`, or `outline`, defaulting to `neutral`).
-It does not truncate text or render links. Use `SculptedTag` for linked topics and
-technology counts; it preserves the current-page state through Lumen `Link`.
+Use the `mono-pill` utility (`src/styles/partials/mono.css`) for calls to action and labels,
+and `ToolChip` (`src/components/atoms/ToolChip.astro`) for linked technology counts: an outline
+pill with a parenthetical count that fills violet on hover or focus, or when `aria-current`
+is set.
 
 ### Cards
 
-Use `transition-all duration-300` for hover lift. Always include `motion-reduce:` variants. Cards are single-surface components: never place `panel-card`, `card-interactive`, `mini-note`, `talk-card`, `glass-pro`, `section-shell`, `section-shell-subtle`, or equivalent rounded/bordered/background/shadow blocks inside another card-like surface. Build internal hierarchy with spacing, dividers, plain rows, media, and inline metadata instead.
-
-**Standard Card (`panel-card`):**
-```html
-<article class="
-  panel-card overflow-hidden
-  transition-all duration-300
-  group-hover:-translate-y-1
-">
-  <!-- Card content -->
-</article>
-```
-
-**Image Card with Overlays:**
-```html
-<div class="relative aspect-[16/10] overflow-hidden">
-  <Image src={cover} class="h-full w-full object-cover" />
-  <!-- Gradient overlay for text readability -->
-  <div class="absolute inset-0 bg-gradient-to-t from-canvas/60 via-transparent to-transparent"></div>
-</div>
-```
-
-**Compact Card (`mini-note`):**
-```html
-<div class="mini-note p-6 space-y-4">
-  <div class="flex items-center gap-3">
-    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
-      <Icon name="icon-name" />
-    </div>
-    <div>
-      <p class="font-medium text-ink">Title</p>
-      <p class="text-xs text-ink-muted">Subtitle</p>
-    </div>
-  </div>
-  <p class="text-sm text-ink-soft">Description</p>
-</div>
-```
-
-**Accent Border Mini-Notes:**
-```html
-<!-- Left accent -->
-<div class="mini-note border-l-4 border-l-brand/40">
-  <p class="section-label">Label</p>
-  <p class="mt-2 text-sm/6 text-ink">Content</p>
-</div>
-
-<!-- Right accent (alternate) -->
-<div class="mini-note border-r-4 border-r-accent/40">
-  <p class="section-label">Label</p>
-  <p class="mt-2 text-2xl font-bold">Value</p>
-</div>
-```
+Cards are single-surface components: never place a framed, bordered, or shadowed block inside
+another card-like surface. Build internal hierarchy with spacing, dividers, plain rows,
+media, and inline metadata instead. In v6, prefer one `mono-frame` per item with a
+`mono-chip` caption, and text-first rows for indexes (`BlogPostIndex`, `PortfolioRows`,
+`ProfileRows`). See the [Monochrome style guide](monochrome-style-guide.md#primitives).
 
 ### Navigation Links
 
@@ -539,11 +469,13 @@ All nav links use hover underline with `underline-offset-2`. Active state is ind
 
 ### Header
 
-The header is `fixed` on mobile with `backdrop-blur-xl` and `bg-white/20` (dark: `bg-black/20`). On `md` and above it becomes `relative` with no blur. It uses `transition:name="header"` for Astro View Transitions.
+The header is transparent over each opening and becomes a blurred canvas bar after
+scrolling; without JavaScript it stays opaque. See the
+[Monochrome style guide](monochrome-style-guide.md#shell) for the logo, links, and menu.
 
 ### Footer
 
-The footer displays `© {author} {year}` with the package version number, plus icon links to all social platforms. It uses `transition:name="footer"` for View Transitions.
+One footer on every route (`src/components/layout/SiteFooter.astro`): the v6 night sheet with the wordmark, tagline, location, and résumé link; the "Explore" and "Elsewhere" link columns; and a colophon with `© {year} {author}`, the Lumen credit, the site-information links, and the version. The invitation to talk is not part of it: content routes close on the shared contact panel (`MonoContact`) just above the footer. The [Monochrome style guide](monochrome-style-guide.md) covers the arc, the rise, and which routes close on the panel.
 
 ---
 
@@ -592,46 +524,19 @@ The mobile nav uses a slide-in drawer with `translate-y` transition on the drawe
 
 ### Page Transitions
 
-Astro View Transitions are enabled globally (`<ViewTransitions />` in the root layout). Named transitions (`transition:name`) are set on: `header`, `footer`, `logo-link`. The built-in transitions automatically respect `prefers-reduced-motion`.
+Astro view transitions run between routes. Each swap marks its direction on the destination
+root so the page pans, rises, or settles back, and reduced motion is respected. See
+[Route transitions](lumen-integration.md#route-transitions).
 
-### Hero-Specific Animations
+### Studio Motion
 
-**Gradient Text:**
-```text
-bg-linear-to-r from-brand via-accent to-brand bg-clip-text text-transparent
-```
-
-**Spinning Rings (around portrait):**
-```text
-motion-safe:animate-[spin_24s_linear_infinite]
-border-image: linear-gradient(135deg, hsl(var(--brand)/0.3), hsl(var(--accent)/0.15), transparent) 1
-```
-
-**Ambient Glow:**
-```text
-bg-radial from-brand/18 via-accent/8 to-transparent blur-3xl
-motion-safe:animate-pulse
-```
-
-**Floating Cards:**
-```text
-motion-safe:animate-float-y
-```
-
-**Staggered Content Reveal:**
-```text
-animate-slide-up [animation-delay:90ms]
-animate-slide-up [animation-delay:180ms]
-```
+The v6 studio pages use one motion engine (`src/components/motion/mono-motion.ts`): the pinned
+home stage, letter-by-letter name, scrubbed statements, the velocity marquee, and row and
+cover reveals. The [Monochrome style guide](monochrome-style-guide.md) specifies each one.
+The v5 hero effects (gradient text, spinning portrait rings, floating cards, gradient
+dividers) are retired.
 
 ### Decorative Patterns
-
-**Gradient Dividers:**
-```html
-<div aria-hidden="true" class="pointer-events-none flex justify-center">
-  <div class="h-px w-full max-w-5xl bg-linear-to-r from-transparent via-brand/40 to-transparent"></div>
-</div>
-```
 
 **Date Format Pattern:**
 
@@ -675,7 +580,7 @@ Before shipping any interactive element, verify:
 | Error pages (404) | Light and friendly, not robotic |
 | Commit messages | Imperative, Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`) |
 
-### Real Example — Homepage Hero (current)
+### Real Example — v5 Homepage Hero
 
 > **Calm systems. Clear delivery.**
 >
@@ -733,117 +638,11 @@ Before adding ARIA, ask: *is there a native element for this?*
 
 ## 11. Marketing & Content Strategy
 
-### Homepage Hero Structure
+### Homepage Structure
 
-The hero uses an **asymmetric 2-column layout** with content on the left and a portrait on the right.
-
-**Layout Pattern:**
-```text
-grid-cols-[minmax(0,1fr)_22rem] lg:items-center
-```
-
-**Left Column (Content):**
-
-- **Eyebrow**: `section-label text-brand` — "Santiago Molina"
-- **Headline**: Large display text with gradient accent
-  - `text-4xl/[0.98] sm:text-6xl/[0.95] lg:text-[5.2rem]/[0.92]`
-  - Tight tracking: `tracking-[-0.06em]`
-  - **Gradient text**: `bg-linear-to-r from-brand via-accent to-brand bg-clip-text text-transparent`
-- **Description**: `max-w-xl text-base/7 text-ink-soft` — one concise value proposition
-- **Availability card**: `panel-card` with `section-label` and CTA button
-- **Action buttons**: Primary + secondary in `section-actions`
-- **Meta footer**: Location · Experience · Community
-
-**Right Column (Portrait):**
-
-- **Aspect ratio**: 4:5 (`aspect-4/5`)
-- **Wrapper**: `panel-card` with large radius (`rounded-[2.25rem]`)
-- **Image**: Rounded corners (`rounded-[1.7rem]`), object-top positioning
-- **Decorative rings**: Two spinning gradient rings (`motion-safe:animate-[spin_*s_linear_infinite]`) around the portrait
-- **Ambient glow**: Radial gradient blur (`bg-radial from-brand/18 via-accent/8 to-transparent blur-3xl`)
-- **Floating mini-notes**: Positioned absolute left/right with `animate-float-y`:
-  - Left card: Location (border-l-4 border-l-brand/40)
-  - Right card: Years of experience (border-r-4 border-r-accent/40)
-
-**Voice for Hero:**
-
-- Headline: Two short punchy phrases — one plain, one gradient
-- Example: "Calm systems." + gradient "Clear delivery."
-
-### Content Section Layout
-
-Home page sections follow a consistent **asymmetric 2-column pattern**:
-
-**Layout Pattern:**
-```text
-grid gap-8 pt-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-10
-```
-
-**Left Column (Header):**
-
-- `section-label text-brand` — eyebrow/category label
-- `text-2xl font-semibold tracking-tight sm:text-3xl` — section title
-- `max-w-xl text-sm text-ink-soft` — optional description
-
-**Right Column (Content):**
-
-- **Grid layouts**: `grid gap-5 md:grid-cols-2` for 2×2 card arrangements
-- **List layouts**: `space-y-0` with `border-b border-line/20` separators
-
-**Dividers:**
-
-- Use `<GradientDivider class="pt-10" />` between sections
-- Consistent `pt-10` spacing on sections and dividers
-
----
-
-### Card Design System
-
-#### Project Cards (Work & Side Projects)
-
-**Structure:**
-
-1. **Image header** (`aspect-[16/10]`) with overlay badges
-2. **Content body** (`p-5 space-y-3`)
-
-**Image Overlay Pattern:**
-```text
-absolute inset-0 bg-gradient-to-t from-canvas/60 via-transparent to-transparent
-bottom badges:
-- Status: "Active" (brand/accent bg) or "Completed" (surface bg)
-- Date range: "Jan 2022 – Present"
-```
-
-**Content Hierarchy:**
-
-- Title: `text-xl font-semibold`
-- Role: `text-sm text-brand/accent font-medium mt-1`
-- Description: `text-sm text-ink-soft line-clamp-2`
-- Tech tags: `flex flex-wrap gap-1.5` with `bg-surface/60 px-1.5 py-0.5 rounded`
-
-#### List Items (Writing Section)
-
-**Structure:**
-```text
-flex items-start justify-between gap-4 py-5 border-b border-line/20
-```
-
-- Left: Title (`font-medium`) + Description (`text-sm text-ink-soft line-clamp-1`)
-- Right: Date (`text-xs text-ink-muted shrink-0`)
-
-#### Mini-Note Cards (Speaking Section)
-
-**Structure:**
-```text
-mini-note p-6 space-y-4
-```
-
-- Icon wrapper: `flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand`
-- Title: `font-medium text-ink`
-- Subtitle: `text-xs text-ink-muted`
-- Description: `text-sm text-ink-soft`
-
----
+The v6 home page composition (greeting, pinned stage over the project mosaic, the white
+sheet with client work, builds, services, writing, and recommendations, then the night
+contact panel) is specified in the [Monochrome style guide](monochrome-style-guide.md#home).
 
 ### Project Description Template
 
@@ -908,7 +707,7 @@ Publishing cadence: one quality post per month is better than four rushed ones. 
 - All design tokens live in `src/styles/global.css` under `@theme`
 - Custom utilities go in `@utility` blocks — never ad hoc inline styles
 - Never hardcode hex, HSL, or OKLCH values in components — use semantic tokens
-- Class order follows the Tailwind Prettier plugin (ESLint enforces this)
+- Class order follows the Tailwind Prettier plugin (kept by hand: Biome does not read `.astro` templates)
 - Dark mode variant: `@custom-variant dark ([data-theme="santi020k-dark"] &)`
 
 ### Quality Gates
@@ -916,7 +715,7 @@ Publishing cadence: one quality post per month is better than four rushed ones. 
 All code must pass before being considered complete:
 
 ```bash
-pnpm run lint    # ESLint — zero errors
+pnpm run lint    # pawl check (Biome) — no new findings
 pnpm run check   # Astro type-check — zero errors
 ```
 
@@ -940,7 +739,7 @@ pnpm run check   # Astro type-check — zero errors
 | Deployment | Static `dist/`; CDN/host config (`docs/deployment.md`) |
 | Analytics | None by default; Lighthouse CI for lab Web Vitals |
 | Testing | Vitest (unit) + Playwright (E2E) |
-| Linting | ESLint with `@santi020k/eslint-config-*` |
+| Linting | pawl with Biome, on `@santi020k/pawl-policy` |
 | Commits | Conventional Commits — Commitprompt + quality hooks + lint-staged |
 
 ---
@@ -989,7 +788,7 @@ All internal links use trailing slashes.
 
 | ✅ Do | ❌ Don't |
 | :------- | :------- |
-| Use the `.title` utility for heading emphasis | Apply `font-bold` ad hoc outside established patterns |
+| Use the Monochrome type roles (`mono-title`, `mono-statement`, `mono-kicker`) | Apply `font-bold` ad hoc outside established patterns |
 | Use sentence case for headings | Use Title Case Every Word |
 | Follow the heading hierarchy (`h1` → `h2` → `h3`) | Skip heading levels for visual sizing |
 
@@ -1022,30 +821,29 @@ All internal links use trailing slashes.
 | Asset | Path | Notes |
 | :--------------- | :-------------------------------- | :------------------------------ |
 | Shared logos | `@santi020k/theme/assets/logos/` | Source for generated icons, social images, and shared brand surfaces |
-| Author photo | `src/assets/photos/about-me.webp` | Hero and about sections |
+| Personal photos | `src/assets/photos/home/` | Home and About portraits |
 | Default OG image | `public/default.webp` | Served statically |
 | Favicon | `public/favicon.svg` | Square wrapper generated from the current mark |
-| Fonts | `public/fonts/` | Montserrat variable font files |
+| Fonts | `src/assets/fonts/`, `public/fonts/` | Inter Variable (primary), Montserrat (fallback) |
 
 ### Key Source Files
 
 | File | Purpose |
 | :----------------------------------- | :---------- |
 | `@santi020k/lumen-astro/styles/themes/santi020k.css` | Shared colors and named santi020k appearance |
-| `@santi020k/theme/typography.css` | Shared font stacks |
+| `src/styles/partials/base.css` | Font faces, each limited to the characters it ships |
 | `src/styles/partials/tokens.css` | Site-only status colors and animation shorthands |
 | `src/styles/global.css` | Entry stylesheet: imports shared tokens, partials, utilities, and plugins |
 | `src/site.config.ts` | Site-wide metadata — title, description, author, nav links |
 | `src/content.config.ts` | Content collection schemas (Zod) |
 | `src/utils/project-brand.ts` | Scoped project palette variables and contrast-safe derived colors |
 | `src/types.ts` | Shared TypeScript types including `Badge` variants |
-| `src/components/atoms/Pill.astro` | Project status label |
 | `src/components/atoms/ThemeToggle.astro` | Dark mode toggle |
 | `src/components/layout/SiteHeader.astro` | Responsive header with mobile navigation |
 | `src/components/layout/SiteFooter.astro` | Footer with social links and version |
-| `scripts/js/generate-og-images.js` | Open Graph catalog, metadata routes, and preset configuration |
+| `scripts/js/generate-og-images.js` | Open Graph catalog, metadata routes, and each card's display copy |
 | `scripts/js/generate-project-images.mjs` | Project-palette cover generation and logo staging |
-| `scripts/js/render-og-atmosphere.mjs` | Diffuse brand-light treatment for image-free Open Graph cards |
+| `scripts/js/render-og-card.mjs` | Studio-style Open Graph cards: layouts, Inter instances, and title fitting |
 | `src/layouts/` | Page layout wrappers |
 
 ---
@@ -1054,6 +852,9 @@ All internal links use trailing slashes.
 
 | Version | Date | Changes |
 | :------ | :--------- | :------ |
+| 3.6 | November 2026 | Moved blog cover art to the lilac matte studio direction: matte rounded forms on a lilac floor under an aubergine field, one thin circle, and one small accent. The post archive was regenerated in this style. |
+| 3.5 | November 2026 | Aligned the guide with v6: Inter as the primary typeface with Montserrat as the fallback, Monochrome references for type scale, cards, header, motion, and the home page, and removal of retired v5 components and hero effects. |
+| 3.4 | November 2026 | Rebuilt Open Graph cards in the v6 studio style: Inter poster titles with the brand stop, parenthetical labels, column marks, framed covers and portraits, and no description text. |
 | 3.3 | August 2026 | Aligned the documented stack with Astro 7, Lumen UI, and native JavaScript interactivity. |
 | 3.2 | August 2026 | Added restrained ambient blur to image-free Open Graph cards while preserving the no-placeholder rule and real cover artwork for blog posts and projects. |
 | 3.1 | August 2026 | Limited Open Graph media to meaningful blog and project cover artwork; image-free routes now use an intentionally typographic composition without generic placeholder decoration. |

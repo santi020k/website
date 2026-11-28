@@ -2,7 +2,26 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
-const translatedPages = ['/', '/about/', '/work/', '/resume/', '/speaking/', '/privacy/', '/terms/', '/accessibility/', '/travel/', '/history/', '/developer-experience/', '/projects/', '/portfolio/', '/technologies/', '/blog/', '/blog/tags/', '/blog/series/', '/work-with-me/']
+const translatedPages = [
+  '/',
+  '/about/',
+  '/work/',
+  '/resume/',
+  '/speaking/',
+  '/privacy/',
+  '/terms/',
+  '/accessibility/',
+  '/travel/',
+  '/history/',
+  '/developer-experience/',
+  '/projects/',
+  '/portfolio/',
+  '/technologies/',
+  '/blog/',
+  '/blog/tags/',
+  '/blog/series/',
+  '/work-with-me/'
+]
 
 test.describe('English default language', () => {
   test.use({ locale: 'es-CO' })
@@ -11,7 +30,7 @@ test.describe('English default language', () => {
     await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
     await expect(page).toHaveURL(/\/$/u)
-    await expect(page.locator('[data-home-hero-heading]')).toContainText('I build products.')
+    await expect(page.locator('[data-mono-hero-statement]')).toContainText('I build products.')
     await page.goto('/es/')
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-419')
     await page.goto('/')
@@ -28,8 +47,14 @@ for (const path of translatedPages) {
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-419')
     await expect(page.locator('h1')).toBeVisible()
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://santi020k.com/es${path}`)
-    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', `https://santi020k.com${path}`)
-    await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute('href', `https://santi020k.com/es${path}`)
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
+      'href',
+      `https://santi020k.com${path}`
+    )
+    await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute(
+      'href',
+      `https://santi020k.com/es${path}`
+    )
   })
 }
 
@@ -38,9 +63,11 @@ test('language switching and keyboard navigation retain the current page', async
   await page.goto('/about/')
   await page.locator('[data-language-switch="header"]').click()
   await expect(page).toHaveURL(/\/es\/about\/$/u)
-  await expect(page.getByRole('navigation', { name: 'Menú principal' }).first().getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/es/')
+  await expect(
+    page.getByRole('navigation', { name: 'Menú principal' }).first().getByRole('link', { name: 'Inicio' })
+  ).toHaveAttribute('href', '/es/')
   await expect(page.locator('[data-language-switch="header"]')).toHaveAttribute('href', '/about/')
-  await expect(page.locator('[data-site-footer] .maker-footer-action')).toHaveAttribute('href', '/es/work-with-me/#start')
+  await expect(page.locator('[data-mono-contact] .mono-pill')).toHaveAttribute('href', '/es/work-with-me/#start')
   await expectNoUnexpectedAccessibilityViolations(page)
 })
 
@@ -89,7 +116,9 @@ test('Spanish articles and case studies publish translated, indexable content', 
 })
 
 test('Spanish article discussions preserve the existing English thread identity', async ({ page }) => {
-  await page.route('https://giscus.app/client.js', route => route.fulfill({ contentType: 'application/javascript', body: '' }))
+  await page.route('https://giscus.app/client.js', route =>
+    route.fulfill({ contentType: 'application/javascript', body: '' })
+  )
   await page.goto('/es/blog/playwright-accessibility-checks-that-teams-keep-running/')
   await page.locator('[data-discussion-summary]').click()
   const script = page.locator('script[src="https://giscus.app/client.js"]')
@@ -108,7 +137,10 @@ test('Spanish contact receipt keeps noindex with localized recovery navigation',
 
 test('Spanish translations of syndicated articles have local canonicals and retain attribution', async ({ page }) => {
   await page.goto('/es/blog/atomic-module-component-structure-for-react/')
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://santi020k.com/es/blog/atomic-module-component-structure-for-react/')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://santi020k.com/es/blog/atomic-module-component-structure-for-react/'
+  )
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /^index, follow/u)
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0)
   const response = await page.request.get('/sitemap.xml')
@@ -118,7 +150,9 @@ test('Spanish translations of syndicated articles have local canonicals and reta
   expect(sitemap).not.toContain('<loc>https://santi020k.com/blog/atomic-module-component-structure-for-react/</loc>')
 })
 
-test('language switching preserves the live query and fragment before the client router reads the link', async ({ page }) => {
+test('language switching preserves the live query and fragment before the client router reads the link', async ({
+  page
+}) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/about/?campaign=example#career')
   await page.locator('[data-language-switch="header"]').click()

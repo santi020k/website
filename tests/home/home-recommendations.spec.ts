@@ -3,7 +3,6 @@ import { expect, type Locator, test } from '@playwright/test'
 import { getTestimonials } from '../../src/data/profile'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
-const motionGroups = '[data-home-life-photos], [data-home-testimonial-grid]'
 const prefixes = { en: '', es: '/es' } as const
 const layouts = [
   { width: 1440, textSize: 100, sideBySide: true },
@@ -15,27 +14,27 @@ const layouts = [
   { width: 1440, textSize: 200, sideBySide: false }
 ] as const
 
-const expectPainted = async (group: Locator) => {
-  await expect.poll(() => group.evaluate(element => [...element.children].every(child => (
-    getComputedStyle(child).opacity === '1'
-  )))).toBe(true)
-}
+const recommendationLayout = (articles: Locator) =>
+  articles.evaluateAll(elements => {
+    const rectangles = elements.map(element => element.getBoundingClientRect())
+    const [first, second, third] = rectangles
 
-const recommendationLayout = (articles: Locator) => articles.evaluateAll(elements => {
-  const rectangles = elements.map(element => element.getBoundingClientRect())
-  const [first, second, third] = rectangles
-
-  if (!first || !second || !third) throw new Error('All recommendations must be rendered')
-  return {
-    sideBySide: second.left > first.right,
-    supportingAligned: Math.abs(second.left - third.left) < 1,
-    supportingSeparated: third.top > second.bottom,
-    leadingFirst: first.top <= second.top,
-    overlapping: rectangles.some((rect, index) => rectangles.slice(index + 1).some(other => (
-      rect.left < other.right && rect.right > other.left && rect.top < other.bottom && rect.bottom > other.top
-    )))
-  }
-})
+    if (!first || !second || !third) throw new Error('All recommendations must be rendered')
+    return {
+      sideBySide: second.left > first.right,
+      supportingAligned: Math.abs(second.left - third.left) < 1,
+      supportingSeparated: third.top > second.bottom,
+      leadingFirst: first.top <= second.top,
+      overlapping: rectangles.some((rect, index) =>
+        rectangles
+          .slice(index + 1)
+          .some(
+            other =>
+              rect.left < other.right && rect.right > other.left && rect.top < other.bottom && rect.bottom > other.top
+          )
+      )
+    }
+  })
 
 for (const locale of ['en', 'es'] as const) {
   const prefix = prefixes[locale]
@@ -72,9 +71,11 @@ for (const locale of ['en', 'es'] as const) {
               const range = document.createRange()
 
               range.selectNodeContents(paragraph)
-              return [...range.getClientRects()].some(rect => rect.width > 0 && (
-                rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1
-              ))
+              return [...range.getClientRects()].some(
+                rect =>
+                  rect.width > 0 &&
+                  (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1)
+              )
             })
           })
 
@@ -104,53 +105,15 @@ for (const locale of ['en', 'es'] as const) {
   }
 }
 
-for (const [width, textSize] of [[1440, 100], [390, 200]] as const) {
-  test(`home entrances paint all content on viewport entry at ${width}px and ${textSize}%`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await page.setViewportSize({ width, height: 844 })
-    await page.goto('/')
-    await page.evaluate(async size => {
-      document.documentElement.style.fontSize = `${size}%`
-      await document.fonts.ready
-    }, textSize)
-
-    const groups = page.locator(motionGroups)
-
-    await expect(groups).toHaveCount(2)
-    for (const group of await groups.all()) {
-      await expect(group).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
-      await expect(group).toHaveAttribute('data-ui-reveal-threshold', '0')
-      await expect(group.locator(':scope > *').first()).toHaveCSS('opacity', '0')
-      await group.locator(':scope > *').last().scrollIntoViewIfNeeded()
-      await expect(group).toHaveClass(/\bis-revealed\b/u)
-      await expectPainted(group)
-    }
-  })
-}
-
-test('reduced motion paints photos and recommendations before they enter the viewport', async ({ page }) => {
+test('reduced motion paints the recommendations before they enter the viewport', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  for (const group of await page.locator(motionGroups).all()) {
-    await expectPainted(group)
-    await expect(group.locator(':scope > *').first()).toHaveCSS('transform', 'none')
-    const durations = await group.locator(':scope > *').evaluateAll(elements => elements.flatMap(element => (
-      getComputedStyle(element).transitionDuration.split(',').map(duration => Number.parseFloat(duration))
-    )))
 
-    // The shared reduced-motion safety net uses an imperceptible 1ms transition.
-    expect(Math.max(...durations)).toBeLessThanOrEqual(0.001)
-  }
-})
+  const heading = page.locator('[data-home-testimonials] [data-mono-reveal]')
 
-test('turning on reduced motion reveals pending homepage content', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
-  const groups = page.locator(motionGroups)
-
-  await expect(groups.first().locator(':scope > *').first()).toHaveCSS('opacity', '0')
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const group of await groups.all()) await expectPainted(group)
+  await expect(heading).toHaveCSS('opacity', '1')
+  await expect(heading).toHaveCSS('animation-name', 'none')
+  await expect(page.locator('[data-home-testimonials] [data-testimonial]').first()).toHaveCSS('opacity', '1')
 })
 
 test.describe('homepage recommendations without JavaScript', () => {
@@ -159,12 +122,15 @@ test.describe('homepage recommendations without JavaScript', () => {
   for (const locale of ['en', 'es'] as const) {
     const prefix = prefixes[locale]
 
-    test(`all recommendations and personal photos are visible in ${locale}`, async ({ page }) => {
+    test(`all recommendations are visible in ${locale}`, async ({ page }) => {
       await page.goto(`${prefix}/`)
-      for (const group of await page.locator(motionGroups).all()) await expectPainted(group)
       const quotes = page.locator('[data-home-testimonials] blockquote')
 
-      await expect(quotes).toHaveText(getTestimonials(locale).slice(0, 3).map(({ quote }) => `“${quote}”`))
+      await expect(quotes).toHaveText(
+        getTestimonials(locale)
+          .slice(0, 3)
+          .map(({ quote }) => `“${quote}”`)
+      )
       await page.locator('[data-home-testimonials]').getByRole('link').click()
       await expect(page).toHaveURL(`${prefix}/about/#about-recommendations`)
     })

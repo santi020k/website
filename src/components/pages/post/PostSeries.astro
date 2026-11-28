@@ -1,0 +1,95 @@
+---
+/**
+ * The series an article belongs to, as numbered rows: "(01)" … "(05)", each with its title and
+ * reading time. The current article is marked "Reading now" (aria-current), the next one says so,
+ * and the adjacent rows carry rel="prev" / rel="next". The series title links to its overview.
+ * Rows rise in turn and fill with ink from below on hover (data-mono-row-fill).
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import { getLocale, localizePath } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
+import { localizePost } from '@/utils/content-translations'
+import { getPostPath, getSeriesPath } from '@/utils/links'
+import { getReadingTime } from '@/utils/reading-time'
+
+interface Props {
+  currentPostId: string
+  position: number
+  posts: CollectionEntry<'post'>[]
+  series: CollectionEntry<'series'>
+  total: number
+}
+
+const { currentPostId, position, posts: originalPosts, series, total } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = collectionTranslator(locale)
+const posts = await Promise.all(originalPosts.map(post => localizePost(post, locale)))
+const seriesHref = localizePath(getSeriesPath(series.id), locale)
+const currentIndex = posts.findIndex(post => post.id === currentPostId)
+
+const relation = (index: number): 'prev' | 'next' | undefined => {
+  if (index === currentIndex - 1) return 'prev'
+
+  return index === currentIndex + 1 ? 'next' : undefined
+}
+
+const stateLabel = (isCurrent: boolean, rel: ReturnType<typeof relation>, body: string | undefined) => {
+  if (isCurrent) return t('collection.readingNow')
+
+  if (rel === 'next') return t('collection.nextInSeries')
+
+  return t('reading.duration', { minutes: getReadingTime(body) })
+}
+---
+
+<section id="series-navigation" class="not-prose" aria-labelledby="series-navigation-heading" data-series-content data-post-series>
+  <div data-mono-reveal data-post-series-head>
+    <p class="mono-kicker" data-series-context>
+      <span class="mono-label">{t('series.from')}</span>
+      <span data-series-position>{t('series.position', { position, total })}</span>
+    </p>
+    <h2 id="series-navigation-heading" data-series-heading>
+      <a data-series-navigator-title href={seriesHref} lang="en">{series.data.title}</a>
+    </h2>
+    <p data-series-description lang="en">{series.data.description}</p>
+  </div>
+
+  <nav aria-label={t('series.chapters', { title: series.data.title })} data-series-index>
+    <ol data-motion-stagger={posts.length <= 12 ? '' : undefined} data-post-series-list>
+      {posts.map((seriesPost, index) => {
+        const isCurrent = seriesPost.id === currentPostId
+        const rel = relation(index)
+
+        return (
+          <li>
+            <a
+              aria-current={isCurrent ? 'page' : undefined}
+              data-mono-row-fill
+              data-post-series-row
+              data-series-step
+              href={localizePath(getPostPath(seriesPost.id), locale)}
+              rel={rel}
+            >
+              <span aria-hidden="true" data-mono-row-accent data-post-series-index>({String(index + 1).padStart(2, '0')})</span>
+              <span data-post-series-title lang={seriesPost.data.contentLocale}>{seriesPost.data.title}</span>
+              <span data-post-series-state>
+                {stateLabel(isCurrent, rel, seriesPost.body)}
+              </span>
+              <span aria-hidden="true" data-post-series-arrow>
+                <ArrowExchange direction={rel === 'prev' ? 'left' : 'right'} />
+              </span>
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  </nav>
+
+  <a class="mono-text-link" data-post-series-overview href={seriesHref}>
+    <RollText>{t('collection.exploreTheSeries')}</RollText>
+    <ArrowExchange direction="right" />
+  </a>
+</section>

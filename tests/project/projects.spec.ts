@@ -2,6 +2,14 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
+// /projects/ stacks every independent project as one full-width cover card (ProjectStack.astro),
+// grouped into purpose chapters that the stage's aside links to.
+const categories = [
+  { id: 'developer-tools', title: 'Developer tools', kicker: 'For builders' },
+  { id: 'apps', title: 'Apps', kicker: 'For everyday life' },
+  { id: 'experiments', title: 'Experiments', kicker: 'Ideas in public' }
+] as const
+
 for (const width of [320, 375, 768, 1440]) {
   for (const theme of ['light', 'dark'] as const) {
     test(`projects remain usable at ${width}px in ${theme} mode`, async ({ page: screen }) => {
@@ -9,25 +17,30 @@ for (const width of [320, 375, 768, 1440]) {
       await screen.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await screen.goto('/projects/')
 
-      await expect(screen.getByRole('heading', { level: 1 })).toHaveText('Built for the love of it.')
+      await expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('Built for the love of it.')
       await expect(screen.locator('html')).toHaveAttribute('data-theme', `santi020k-${theme}`)
-      const projects = screen.locator('[data-project-gallery-card]')
+      const projects = screen.locator('[data-project-stack-item]')
       expect(await projects.count()).toBeGreaterThan(1)
 
-      const explore = screen.locator('[data-projects-page]').getByRole('navigation', { name: 'Browse projects by purpose' }).getByRole('link', { name: /Developer tools/u })
+      const explore = screen
+        .locator('[data-mono-stage]')
+        .getByRole('navigation', { name: 'Browse projects by purpose' })
+        .getByRole('link', { name: /Developer tools/u })
       await explore.focus()
       await expect(explore).toBeFocused()
       await screen.keyboard.press('Enter')
       await expect(screen).toHaveURL(/\/projects\/#developer-tools$/)
 
-      const project = projects.first().getByRole('link', { name: 'Read the case study: Lumen UI', exact: true })
+      const project = projects.first().getByRole('link', { name: /^Lumen UI 2026 /u })
       await project.focus()
       await expect(project).toBeFocused()
       await expect(project).toHaveAttribute('href', /\/portfolio\/.+\/$/)
       const image = projects.first().locator('img')
-      await expect.poll(() => image.evaluate(element => (
-        element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0
-      ))).toBe(true)
+      await expect
+        .poll(() =>
+          image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
+        )
+        .toBe(true)
 
       expect(await screen.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       await expectNoUnexpectedAccessibilityViolations(screen)
@@ -50,25 +63,22 @@ for (const javaScriptEnabled of [true, false]) {
         document.documentElement.style.fontSize = '200%'
       })
 
-      const categories = [
-        { id: 'developer-tools', title: 'Developer tools' },
-        { id: 'apps', title: 'Apps' },
-        { id: 'experiments', title: 'Experiments' }
-      ]
+      const navigation = page.getByRole('navigation', { name: 'Browse projects by purpose' })
+      await expect(navigation.getByRole('link')).toHaveCount(categories.length)
       for (const category of categories) {
-        const navigation = page.getByRole('navigation', { name: `Explore beyond ${category.title}` })
-        await expect(navigation.getByRole('link')).toHaveCount(categories.length - 1)
-        for (const destination of categories.filter(item => item.id !== category.id)) {
-          const count = await page.locator(`#${destination.id} [data-project-gallery-card]`).count()
-          const link = navigation.getByRole('link', { name: `${destination.title} ${count} ${count === 1 ? 'project' : 'projects'}`, exact: true })
-          await expect(link).toHaveAttribute('href', `#${destination.id}`)
-          await expect(link).not.toHaveAttribute('target', '_blank')
-          expect(await link.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
-        }
+        const count = await page.locator(`#${category.id} [data-project-card]`).count()
+        const link = navigation.getByRole('link', {
+          name: `${category.title} ${count} ${count === 1 ? 'project' : 'projects'}, ${category.kicker}`,
+          exact: true
+        })
+        await expect(link).toHaveAttribute('href', `#${category.id}`)
+        await expect(link).not.toHaveAttribute('target', '_blank')
+        expect(await link.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
+        await expect(page.locator(`#${category.id} h2 .mono-count`)).toHaveText(`(${count})`)
       }
 
-      for (const [from, to] of [['Developer tools', 'apps'], ['Apps', 'experiments'], ['Experiments', 'developer-tools']] as const) {
-        const link = page.getByRole('navigation', { name: `Explore beyond ${from}` }).locator(`a[href="#${to}"]`)
+      for (const to of ['apps', 'experiments', 'developer-tools'] as const) {
+        const link = navigation.locator(`a[href="#${to}"]`)
         await link.focus()
         await expect(link).toBeFocused()
         await expect(link).toHaveCSS('outline-style', 'solid')
@@ -81,32 +91,39 @@ for (const javaScriptEnabled of [true, false]) {
   })
 }
 
-test('product-first cards keep concise copy and distinguish the website from the case study', async ({ page: screen }) => {
+test('product-first cards keep concise copy and lead to the case study', async ({ page: screen }) => {
   await screen.goto('/projects/')
-  const postlens = screen.locator('[data-project-gallery-card]').filter({
+  const postlens = screen.locator('[data-project-stack-item]').filter({
     has: screen.getByRole('heading', { name: 'PostLens', exact: true })
   })
-  const project = postlens.getByRole('link', { name: 'Read the case study: PostLens', exact: true })
-  await expect(postlens.getByRole('link')).toHaveCount(2)
-  await expect(postlens.getByRole('link', { name: 'Visit PostLens', exact: true })).toHaveAttribute('href', 'https://postlens.santi020k.com/')
+  const project = postlens.getByRole('link')
+  await expect(project).toHaveCount(1)
+  await expect(project).toHaveAccessibleName(
+    'PostLens 2026 A private photo studio for iPhone and iPad. Choose your best shots, refine them, and compose layouts ready to share.'
+  )
   await expect(project).toHaveAttribute('href', '/portfolio/postlens/')
-  await expect(postlens.locator('p')).toHaveText(
+  await expect(project).toHaveAttribute('data-mono-cursor', 'View case study')
+  await expect(postlens.locator('[data-project-card-description]')).toHaveText(
     'A private photo studio for iPhone and iPad. Choose your best shots, refine them, and compose layouts ready to share.'
   )
-  await expect(postlens.getByRole('list', { name: 'Core technologies' }).getByRole('listitem')).toHaveText([
-    'Swift', 'SwiftUI', 'iOS'
-  ])
-  await expect(postlens.locator('[data-site-pill]')).toHaveText('Active')
-  // Keep titles and technology labels in accessible HTML, outside the artwork.
+  await expect(postlens.locator('[data-project-card-chip] h3')).toHaveAttribute('lang', 'en')
+  await expect(postlens.locator('[data-project-card-index]')).toHaveAttribute('aria-hidden', 'true')
+  await expect(postlens.locator('[data-project-card-frame]')).toHaveAttribute('style', /--card-surface: #/u)
+  // Keep titles and descriptions in accessible HTML, outside the artwork.
   await expect(postlens.locator('img')).toHaveAttribute('src', /cover-horizontal/u)
   await expect(postlens.locator('img')).toHaveAttribute('alt', '')
 
-  // Keep the complete case-study description independent of its short gallery copy.
+  // Keep the complete case-study description independent of its short card copy.
   await project.click()
-  await expect(screen.locator('meta[name="description"]')).toHaveAttribute('content', /Built a private visual content studio for iPhone and iPad/)
+  await expect(screen.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /Built a private visual content studio for iPhone and iPad/
+  )
 })
 
-test('editorial project cards retain their full text and link at enlarged mobile text sizes', async ({ page: screen }) => {
+test('editorial project cards retain their full text and link at enlarged mobile text sizes', async ({
+  page: screen
+}) => {
   await screen.setViewportSize({ width: 390, height: 844 })
   await screen.emulateMedia({ reducedMotion: 'reduce' })
   await screen.goto('/projects/')
@@ -114,10 +131,10 @@ test('editorial project cards retain their full text and link at enlarged mobile
     document.documentElement.style.fontSize = '200%'
   })
 
-  const card = screen.locator('[data-project-gallery-card]').filter({
+  const card = screen.locator('[data-project-stack-item]').filter({
     has: screen.getByRole('heading', { name: 'Between Contractions', exact: true })
   })
-  const project = card.getByRole('link', { name: 'Read the case study: Between Contractions', exact: true })
+  const project = card.getByRole('link', { name: /^Between Contractions \d{4} /u })
   await project.focus()
   await expect(project).toBeFocused()
   await expect(card.getByRole('heading')).toHaveText('Between Contractions')
@@ -144,40 +161,45 @@ test('editorial project cards retain their full text and link at enlarged mobile
   await expect(screen).toHaveURL(/\/portfolio\/between-contractions\/$/)
 })
 
-test('product-first destinations open a protected new tab and missing destinations retain a case study', async ({ page, context }) => {
+test('cards stay single internal links and the GitHub destination opens a protected new tab', async ({
+  page,
+  context
+}) => {
   await page.goto('/projects/')
-  const destinations = page.locator('[data-project-visit]')
-  await expect(destinations).toHaveCount(13)
-  for (const destination of await destinations.all()) {
-    await expect(destination).toHaveAttribute('target', '_blank')
+  // v6 cards carry no per-project destination links: each card is one link to its case study.
+  const cards = page.locator('[data-project-card]')
+  await expect(cards).toHaveCount(15)
+  for (const card of await cards.all()) {
+    await expect(card).not.toHaveAttribute('target', '_blank')
+    await expect(card).toHaveAttribute('href', /^\/portfolio\/[\da-z-]+\/$/u)
+  }
+  // The page's own external destination is the stage's GitHub link (the closing contact panel
+  // is shared with every route).
+  const external = page.locator('[data-mono-stage] a[target="_blank"], [data-projects-page] a[target="_blank"]')
+  await expect(external).toHaveCount(1)
+  for (const destination of await external.all()) {
     const rel = (await destination.getAttribute('rel'))?.split(/\s+/u) ?? []
     expect(rel).toEqual(expect.arrayContaining(['noopener', 'noreferrer']))
   }
-  const caseStudies = page.locator('[data-project-case-study]')
-  await expect(caseStudies).toHaveCount(14)
-  for (const caseStudy of await caseStudies.all()) {
-    await expect(caseStudy).not.toHaveAttribute('target', '_blank')
-  }
-  await expect(page.locator('[data-project-gallery-card] a a')).toHaveCount(0)
-  const coolstead = page.locator('[data-project-gallery-card]').filter({
+  await expect(page.locator('[data-project-card] a')).toHaveCount(0)
+  const coolstead = page.locator('[data-project-stack-item]').filter({
     has: page.getByRole('heading', { name: 'Coolstead', exact: true })
   })
   await expect(coolstead.getByRole('link')).toHaveCount(1)
   await expect(coolstead.getByRole('link')).toHaveAttribute('href', '/portfolio/coolstead/')
 
-  await context.route('https://lumen.santi020k.com/', route => route.fulfill({
-    contentType: 'text/html',
-    body: '<title>Lumen destination test</title>'
-  }))
-  const visit = page.getByRole('link', { name: 'Visit Lumen UI', exact: true })
+  await context.route('https://github.com/santi020k', route =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<title>GitHub destination test</title>'
+    })
+  )
+  const visit = page.getByRole('link', { name: 'View GitHub', exact: true })
   await visit.focus()
   await expect(visit).toHaveCSS('outline-style', 'solid')
-  const [popup] = await Promise.all([
-    page.waitForEvent('popup'),
-    page.keyboard.press('Enter')
-  ])
+  const [popup] = await Promise.all([page.waitForEvent('popup'), page.keyboard.press('Enter')])
   await popup.waitForLoadState('domcontentloaded')
-  await expect(popup).toHaveURL('https://lumen.santi020k.com/')
+  await expect(popup).toHaveURL('https://github.com/santi020k')
   expect(await popup.evaluate(() => window.opener === null)).toBe(true)
   await popup.close()
   await expect(page).toHaveURL(/\/projects\/$/u)

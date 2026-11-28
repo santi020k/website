@@ -1,19 +1,21 @@
 ---
-import HomeCommunity from '@/components/pages/home/HomeCommunity.astro'
-import HomeHero from '@/components/pages/home/HomeHero.astro'
-import HomeLife from '@/components/pages/home/HomeLife.astro'
-import HomeLogoStrip from '@/components/pages/home/HomeLogoStrip.astro'
-import HomeProjectShowcase from '@/components/pages/home/HomeProjectShowcase.astro'
-import HomeProof from '@/components/pages/home/HomeProof.astro'
-import HomeStats from '@/components/pages/home/HomeStats.astro'
-import HomeWriting from '@/components/pages/home/HomeWriting.astro'
+import Particles from '@santi020k/lumen-astro/components/Particles'
+import MonoAbout from '@/components/pages/home/MonoAbout.astro'
+import MonoBuilds from '@/components/pages/home/MonoBuilds.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
+import MonoHero from '@/components/pages/home/MonoHero.astro'
+import MonoMarquee from '@/components/pages/home/MonoMarquee.astro'
+import MonoPartners from '@/components/pages/home/MonoPartners.astro'
+import MonoServices from '@/components/pages/home/MonoServices.astro'
+import MonoVoices from '@/components/pages/home/MonoVoices.astro'
+import MonoWork from '@/components/pages/home/MonoWork.astro'
+import MonoWriting from '@/components/pages/home/MonoWriting.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { localizePost, localizeProject } from '@/utils/content-translations'
 import { collectionRelevanceSortProjects } from '@/utils/date'
 import { getPortfolioPath, getPostPath } from '@/utils/links'
-import { getStartHerePosts } from '@/utils/start-here'
 
 import '@/styles/pages/home.css'
 
@@ -21,43 +23,39 @@ import { createFaqSchema } from '@/data/work-with-me'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { getLocalizedWorkWithMe } from '@/i18n/work-with-me'
-import {
-  createSchemaEntityId,
-  createWebsiteSchemaReference,
-  siteConfig,
-  YEARS_OF_EXPERIENCE
-} from '@/site.config'
+import { createSchemaEntityId, createWebsiteSchemaReference, siteConfig, YEARS_OF_EXPERIENCE } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const { workWithMeFaq } = getLocalizedWorkWithMe(pageLocale)
 const [allProjects, allPosts] = await Promise.all([getCachedProjects(), getCachedPosts()])
+const professionalProjects = allProjects.filter(project => project.data.kind === 'work')
+const independentProjects = allProjects.filter(project => project.data.kind === 'project')
 
-const workProjects = await Promise.all(allProjects
-  .filter(project => project.data.typesId === 'professional')
-  .sort(collectionRelevanceSortProjects)
-  .slice(0, 4)
-  .map(project => localizeProject(project, pageLocale)))
+const workProjects = await Promise.all(
+  [...professionalProjects]
+    .sort(collectionRelevanceSortProjects)
+    .slice(0, 4)
+    .map(project => localizeProject(project, pageLocale))
+)
 
-const personalProjects = await Promise.all(allProjects
-  .filter(project => project.data.typesId === 'personal')
-  .sort(collectionRelevanceSortProjects)
-  .slice(0, 4)
-  .map(project => localizeProject(project, pageLocale)))
+const personalProjects = await Promise.all(
+  [...independentProjects]
+    .sort(collectionRelevanceSortProjects)
+    .slice(0, 4)
+    .map(project => localizeProject(project, pageLocale))
+)
 
-const startHerePosts = getStartHerePosts(allPosts)
-const startHerePostIds = new Set(startHerePosts.map(post => post.id))
-
-const latestPosts = await Promise.all(allPosts
-  .filter(post => !startHerePostIds.has(post.id))
-  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
-  .slice(0, 4)
-  .map(post => localizePost(post, pageLocale)))
+const latestPosts = await Promise.all(
+  [...allPosts]
+    .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+    .slice(0, 5)
+    .map(post => localizePost(post, pageLocale))
+)
 
 const yearsOfExperience = YEARS_OF_EXPERIENCE
 
-const homeDescription =
-  t('page.santiagoMolinaKnownOnlineAsSanti020k')
+const homeDescription = t('page.santiagoMolinaKnownOnlineAsSanti020k')
 
 const homeUrl = new URL(localizePath('/', pageLocale), Astro.site).href
 const homeFaq = workWithMeFaq.slice(0, 5)
@@ -120,16 +118,18 @@ const meta = {
 }
 ---
 
-<PageLayout backdrop="particles" headerVariant="signature" mainClass="home-page" meta={meta}>
-  <HomeHero />
-  <div class="studio-home" data-home-content>
-    <HomeLogoStrip />
-    <HomeStats yearsOfExperience={yearsOfExperience} />
-    <HomeProjectShowcase kind="work" projects={workProjects} />
-    <HomeProjectShowcase kind="projects" projects={personalProjects} />
-    <HomeWriting posts={latestPosts} startHerePosts={startHerePosts} />
-    <HomeLife />
-    <HomeCommunity />
-    <HomeProof faq={homeFaq} />
+<PageLayout backdrop="plain" guides headerVariant="signature" mainClass="home-page" meta={meta} motion="home">
+  <MonoHero />
+  <div class="mono-sheet" data-mono-home data-home-content data-mono-sheet data-mono-sheet-end>
+    <MonoPartners />
+    <MonoWork projects={workProjects} total={professionalProjects.length} />
+    <MonoAbout yearsOfExperience={yearsOfExperience} />
+    <MonoMarquee />
+    <MonoBuilds projects={personalProjects} total={independentProjects.length} />
+    <MonoServices />
+    <MonoWriting posts={latestPosts} />
+    <MonoVoices faq={homeFaq} />
+    <Particles data-mono-bubbles data-particles-bg density="high" />
   </div>
+  <MonoContact />
 </PageLayout>

@@ -5,12 +5,14 @@ const articles = [
   {
     name: 'series',
     path: '/blog/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library/',
-    destination: 'https://towardsdev.com/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library-3a4cbc1993a7'
+    destination:
+      'https://towardsdev.com/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library-3a4cbc1993a7'
   },
   {
     name: 'standalone',
     path: '/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/',
-    destination: 'https://towardsdev.com/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set-482623476dcf'
+    destination:
+      'https://towardsdev.com/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set-482623476dcf'
   }
 ] as const
 const tabKey = {
@@ -32,7 +34,10 @@ for (const article of articles) {
     const path = `${layout.locale === 'es' ? '/es' : ''}${article.path}`
     const mediumName = layout.locale === 'es' ? 'Leer en Medium' : 'Read on Medium'
 
-    test(`${article.name} publication sharing fits ${layout.width}px at ${layout.size}% in ${layout.theme}/${layout.locale}`, async ({ page, browserName }) => {
+    test(`${article.name} publication sharing fits ${layout.width}px at ${layout.size}% in ${layout.theme}/${layout.locale}`, async ({
+      page,
+      browserName
+    }) => {
       await page.setViewportSize({ width: layout.width, height: 1000 })
       await page.addInitScript(theme => {
         localStorage.setItem('theme', theme)
@@ -50,17 +55,25 @@ for (const article of articles) {
       await expect(medium).toHaveAttribute('rel', 'noopener noreferrer')
       await expect(page.locator('#article-copy-link')).toHaveCount(0)
       await expect(page.locator('#article-copy-link-recovery')).toHaveCount(0)
-      expect(await utilities.evaluate(element => {
-        const controls = [...element.querySelectorAll('a, button')]
-        const bounds = element.getBoundingClientRect()
+      expect(
+        await utilities.evaluate(element => {
+          const controls = [...element.querySelectorAll('a, button')]
+          const bounds = element.getBoundingClientRect()
 
-        return document.documentElement.scrollWidth <= innerWidth &&
-          controls.every(control => {
-            const rect = control.getBoundingClientRect()
-            return rect.left >= bounds.left && rect.right <= bounds.right + 1 &&
-              rect.height >= 44 && control.scrollWidth <= control.clientWidth + 1
-          })
-      })).toBe(true)
+          return (
+            document.documentElement.scrollWidth <= innerWidth &&
+            controls.every(control => {
+              const rect = control.getBoundingClientRect()
+              return (
+                rect.left >= bounds.left &&
+                rect.right <= bounds.right + 1 &&
+                rect.height >= 44 &&
+                control.scrollWidth <= control.clientWidth + 1
+              )
+            })
+          )
+        })
+      ).toBe(true)
       await page.keyboard.press(tabKey[browserName])
       await medium.focus()
       await expect(medium).toBeFocused()
@@ -87,10 +100,11 @@ test.describe('Publication sharing pointer feedback', () => {
       await utilities.scrollIntoViewIfNeeded()
       for (const control of [medium]) {
         const before = await control.boundingBox()
-        const background = await control.evaluate(element => getComputedStyle(element).backgroundColor)
+        const label = control.locator('[data-roll] > span')
 
         await control.hover()
-        await expect(control).not.toHaveCSS('background-color', background)
+        // v6 links answer hover with the label roll, which reduced motion keeps still.
+        await expect(label).toHaveCSS('translate', 'none')
         expect(await control.boundingBox()).toEqual(before)
         await expect(control).toHaveCSS('transition-property', 'none')
         expect((await new AxeBuilder({ page }).include('[data-article-utilities]').analyze()).violations).toEqual([])
@@ -99,6 +113,7 @@ test.describe('Publication sharing pointer feedback', () => {
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       await page.mouse.move(0, 0)
       await medium.hover()
+      await expect(medium.locator('[data-roll] > span')).not.toHaveCSS('translate', 'none')
       await expect(medium.locator('[data-arrow-track]')).toHaveCSS('animation-name', 'arrow-exchange')
       await expect(medium.locator('[data-arrow-track]')).toHaveCSS('animation-duration', '0.48s')
     })

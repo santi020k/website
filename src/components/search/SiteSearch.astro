@@ -1,8 +1,7 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
 import Button from '@santi020k/lumen-astro/components/Button'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
 import { getLocale, sharedTranslator } from '@/i18n'
 
@@ -11,7 +10,6 @@ import SearchRecoveryState from './SearchRecoveryState.astro'
 
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
-
 ---
 
 <div class="relative flex shrink-0 items-center" data-site-search>
@@ -90,13 +88,147 @@ const t = sharedTranslator(locale)
     animation: site-search-panel-out 180ms ease both;
   }
 
+  /* v6 opening, replayed on every open, at the studio stages' pace but shorter: the label and
+     copy fade up, the title rises letter by letter in its masks (SearchDialog.astro), the close
+     button turns in, and the field opens from its start like a typed line. Typing works at
+     once. A close drops these at once while the panel fades out; reduced motion and forced
+     colours show the dialog at rest. */
+  @keyframes site-search-rise {
+    from { opacity: 0; transform: translateY(0.625rem); }
+  }
+
+  @keyframes site-search-letter-rise {
+    from { opacity: 0; transform: translateY(115%); }
+  }
+
+  @keyframes site-search-field-open {
+    from { clip-path: inset(0 100% 0 0 round 999px); }
+    to { clip-path: inset(0 0 0 0 round 999px); }
+  }
+
+  @keyframes site-search-turn-in {
+    from { opacity: 0; transform: scale(0.6) rotate(-90deg); }
+  }
+
+  @keyframes site-search-fade-in {
+    from { opacity: 0; }
+  }
+
+  /* Rows rise in turn (row-entrances.ts sets the attribute and the delay). */
+  @keyframes site-search-row-in {
+    from { opacity: 0; transform: translateY(0.875rem); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    #site-search-dialog[open]:not([data-site-search-anim="closing"]) [data-site-search-label] {
+      animation: site-search-rise 640ms var(--ease-mono) 60ms backwards;
+    }
+
+    #site-search-dialog[open]:not([data-site-search-anim="closing"]) [data-site-search-title-char] > span {
+      animation: site-search-letter-rise 680ms var(--ease-mono) calc(90ms + var(--search-letter, 0) * 45ms) backwards;
+    }
+
+    #site-search-dialog[open]:not([data-site-search-anim="closing"]) [data-site-search-description] {
+      animation: site-search-rise 640ms var(--ease-mono) 200ms backwards;
+    }
+
+    #site-search-dialog[open]:not([data-site-search-anim="closing"]) [data-site-search-close] {
+      animation: site-search-turn-in 620ms var(--ease-mono) 160ms backwards;
+    }
+
+    #site-search-dialog[open]:not([data-site-search-anim="closing"]) [data-site-search-field] {
+      animation: site-search-field-open 820ms var(--ease-mono) 110ms backwards;
+    }
+
+    #site-search-dialog[open]:not([data-site-search-anim="closing"]) [data-site-search-footer] {
+      animation: site-search-fade-in 520ms ease 320ms backwards;
+    }
+
+    #site-search-results [data-site-search-enter] {
+      animation: site-search-row-in 620ms var(--ease-mono) var(--search-enter-delay, 0ms) backwards;
+    }
+  }
+
+  #site-search-title [data-site-search-title-char]:nth-child(2) { --search-letter: 1; }
+  #site-search-title [data-site-search-title-char]:nth-child(3) { --search-letter: 2; }
+  #site-search-title [data-site-search-title-char]:nth-child(4) { --search-letter: 3; }
+  #site-search-title [data-site-search-title-char]:nth-child(5) { --search-letter: 4; }
+  #site-search-title [data-site-search-title-char]:nth-child(6) { --search-letter: 5; }
+  #site-search-title [data-site-search-title-char]:nth-child(7) { --search-letter: 6; }
+  #site-search-title [data-site-search-title-char]:nth-child(n + 8) { --search-letter: 7; }
+
+  /* The studio row fill (after `data-mono-row-fill` in styles/components/mono-page.css, which
+     only the studio pages load): violet rises from below the highlighted result, whether the
+     pointer or the keyboard moved the highlight, and drops away when it moves on. Suggestions
+     fill on hover. Reduced motion cross-fades; forced colours use an outline instead. */
+  #site-search-results :is([data-site-search-result], [data-site-search-suggestion]) {
+    --search-fill: hsl(var(--brand-solid));
+    --search-fill-ink: #fff;
+    position: relative;
+    isolation: isolate;
+    overflow-y: clip;
+    transition: color 420ms var(--ease-mono);
+  }
+
+  #site-search-results :is([data-site-search-result], [data-site-search-suggestion])::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: var(--radius-mono);
+    background: var(--search-fill);
+    content: "";
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(103%);
+    transition:
+      transform 520ms cubic-bezier(0.64, 0, 0.78, 0),
+      opacity 0s linear 520ms;
+  }
+
+  #site-search-results [data-site-search-active="true"]::before {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 1000ms var(--ease-mono),
+      opacity 0s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #site-search-results [data-site-search-suggestion]:is(:hover, :focus-visible)::before {
+      opacity: 1;
+      transform: none;
+      transition:
+        transform 1000ms var(--ease-mono),
+        opacity 0s;
+    }
+
+    #site-search-results [data-site-search-suggestion]:is(:hover, :focus-visible) {
+      color: var(--search-fill-ink);
+    }
+
+    #site-search-results [data-site-search-suggestion]:is(:hover, :focus-visible) > [aria-hidden] {
+      color: inherit;
+      opacity: 0.72;
+    }
+  }
+
+  /* Group titles read as the studio's (Labels): sentence case in parentheses. */
   #site-search-results [data-site-search-group-title] {
     margin-bottom: 0.75rem;
-    color: hsl(var(--ink-soft));
-    font-size: 0.625rem;
-    font-weight: 550;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    color: hsl(var(--ink));
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  #site-search-results [data-site-search-group-title]::before {
+    content: "(" / "";
+    color: hsl(var(--brand-solid));
+  }
+
+  #site-search-results [data-site-search-group-title]::after {
+    content: ")" / "";
+    color: hsl(var(--brand-solid));
   }
 
   #site-search-results [data-site-search-topics] {
@@ -117,18 +249,22 @@ const t = sharedTranslator(locale)
     font-size: 0.8125rem;
     text-align: left;
     overflow-wrap: anywhere;
-    transition: background-color 160ms ease;
   }
 
   #site-search-results [data-site-search-suggestion] > [aria-hidden] {
     flex-shrink: 0;
-    color: hsl(var(--ink-soft));
-    font-size: 0.5625rem;
+    color: hsl(var(--brand));
+    font-size: 0.6875rem;
     font-variant-numeric: tabular-nums;
   }
 
-  #site-search-results [data-site-search-suggestion]:hover {
-    background: hsl(var(--surface-muted));
+  #site-search-results [data-site-search-suggestion] > [aria-hidden]::before { content: "("; }
+  #site-search-results [data-site-search-suggestion] > [aria-hidden]::after { content: ")"; }
+
+  /* The hairline sits on the row, so the link can share the fill's rounded corners (and its
+     focus outline follows them) without bending the rule. */
+  #site-search-results [data-site-search-result-row] {
+    border-bottom: 1px solid hsl(var(--line) / 0.6);
   }
 
   #site-search-results [data-site-search-result] {
@@ -137,49 +273,163 @@ const t = sharedTranslator(locale)
     gap: 1.375rem;
     min-height: 2.75rem;
     padding: 1.375rem 1rem;
-    border-bottom: 1px solid hsl(var(--line) / 0.6);
-    border-radius: 0;
+    border-radius: var(--radius-mono);
     overflow-wrap: anywhere;
-    transition: background-color 160ms ease;
   }
 
-  #site-search-results [data-site-search-active="true"],
-  #site-search-results [data-site-search-result]:hover {
-    background: hsl(var(--brand-soft));
+  /* Keep the complete focus outline inside a result when the scroll area is short. Focus always
+     carries the highlight, so the outline is drawn in the fill's paper colour. */
+  #site-search-results [data-site-search-result]:focus-visible {
+    outline-color: var(--search-fill-ink);
+    outline-offset: -4px;
   }
 
-  /* Keep the complete focus outline inside a result when the scroll area is short. */
-  #site-search-results [data-site-search-result]:focus-visible { outline-offset: -2px; }
+  #site-search-results [data-site-search-active="true"] {
+    color: var(--search-fill-ink);
+  }
+
+  #site-search-results [data-site-search-active="true"] :is(
+    [data-site-search-result-type],
+    [data-site-search-result-title],
+    [data-site-search-result-description]
+  ) {
+    color: inherit;
+  }
+
+  #site-search-results [data-site-search-active="true"] [data-site-search-result-description] {
+    opacity: 0.86;
+  }
+
+  #site-search-results [data-site-search-active="true"] [data-site-search-result-type]::before,
+  #site-search-results [data-site-search-active="true"] [data-site-search-result-type]::after {
+    color: inherit;
+    opacity: 0.72;
+  }
 
   #site-search-results [data-site-search-result-body] { display: flex; flex: 1; flex-direction: column; gap: 0.5rem; min-width: 0; padding-block: 0.25rem; }
 
   #site-search-results [data-site-search-result-type] {
-    color: hsl(var(--accent));
-    font-size: 0.6875rem;
+    color: hsl(var(--ink-soft));
+    font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.6;
+    transition: color 420ms var(--ease-mono);
   }
-  :root[data-theme='santi020k-dark'] #site-search-results [data-site-search-result-type] {
-    color: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
-  }
+  #site-search-results [data-site-search-result-type]::before { content: "(" / ""; color: hsl(var(--brand-solid)); }
+  #site-search-results [data-site-search-result-type]::after { content: ")" / ""; color: hsl(var(--brand-solid)); }
 
   #site-search-results [data-site-search-result-title] {
     color: hsl(var(--ink));
     font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.35;
-    letter-spacing: -0.04em;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    transition: color 420ms var(--ease-mono);
   }
 
-  #site-search-results :is([data-site-search-active="true"], [data-site-search-result]:hover, [data-site-search-result]:focus-visible) [data-site-search-result-title] {
-    text-decoration: underline;
-    text-decoration-color: hsl(var(--accent));
-    text-underline-offset: 0.2em;
+  #site-search-results [data-site-search-result-description] {
+    color: hsl(var(--ink-soft));
+    font-size: 0.75rem;
+    line-height: 1.7;
+    transition: color 420ms var(--ease-mono), opacity 420ms var(--ease-mono);
   }
-
-  #site-search-results [data-site-search-result-description] { color: hsl(var(--ink-soft)); font-size: 0.75rem; line-height: 1.7; }
   /* The row owns the inset, so the arrow stays clear of every hover/focus edge. */
-  #site-search-results [data-site-search-result-arrow] { display: flex; align-self: flex-end; flex-shrink: 0; color: hsl(var(--accent)); }
+  #site-search-results [data-site-search-result-arrow] {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: hsl(var(--surface-muted));
+    color: hsl(var(--ink));
+  }
+
+  /* On the fill the disc turns to paper with an ink arrow, as on the studio pages' rows. */
+  #site-search-results [data-site-search-active="true"] [data-site-search-result-arrow] {
+    background: hsl(var(--canvas));
+    box-shadow: none;
+    color: hsl(var(--ink));
+  }
+
+  /* The "+" that turns into the arrow (after BlogReadPill): fine pointers see a ringed "+" at
+     rest and the arrow on the highlighted result; touch keeps the arrow. Drawn in CSS so it
+     turns crisply into nothing. */
+  #site-search-results [data-site-search-result-plus] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  #site-search-results [data-site-search-result-plus]::before,
+  #site-search-results [data-site-search-result-plus]::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.75rem;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentcolor;
+    content: "";
+    translate: -50% -50%;
+  }
+
+  #site-search-results [data-site-search-result-plus]::after {
+    rotate: 90deg;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #site-search-results [data-site-search-result-arrow] {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px hsl(var(--line));
+    }
+
+    #site-search-results [data-site-search-result-plus] {
+      opacity: 1;
+    }
+
+    #site-search-results [data-site-search-result-arrow] > [data-arrow-exchange] {
+      opacity: 0;
+      scale: 0.4;
+    }
+
+    #site-search-results [data-site-search-active="true"] [data-site-search-result-arrow] {
+      background: hsl(var(--canvas));
+      box-shadow: none;
+    }
+
+    #site-search-results [data-site-search-active="true"] [data-site-search-result-plus] {
+      opacity: 0;
+      rotate: 90deg;
+      scale: 0.3;
+    }
+
+    #site-search-results [data-site-search-active="true"] [data-site-search-result-arrow] > [data-arrow-exchange] {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #site-search-results [data-site-search-result-arrow] {
+      transition: background-color 360ms ease, box-shadow 360ms ease, color 360ms ease;
+    }
+
+    #site-search-results [data-site-search-result-plus] {
+      transition:
+        opacity 320ms ease,
+        rotate 600ms cubic-bezier(0.16, 1, 0.3, 1),
+        scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #site-search-results [data-site-search-result-arrow] > [data-arrow-exchange] {
+      transition:
+        opacity 320ms ease,
+        scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
 
   #site-search-results [data-site-search-thumb-frame] {
     position: relative;
@@ -188,8 +438,8 @@ const t = sharedTranslator(locale)
     width: 7.5rem;
     aspect-ratio: 1;
     overflow: hidden;
-    border-radius: 0.25rem 1.125rem 1.125rem 0.25rem;
-    background: hsl(var(--brand-soft));
+    border-radius: var(--radius-mono);
+    background: hsl(var(--surface-muted));
   }
 
   #site-search-results [data-site-search-thumb] {
@@ -202,7 +452,39 @@ const t = sharedTranslator(locale)
     opacity: 0;
     object-fit: contain;
     object-position: center;
-    transition: opacity 160ms ease;
+    transition: opacity 160ms ease, scale 900ms var(--ease-mono);
+  }
+
+  /* The highlighted result's cover leans in. */
+  #site-search-results [data-site-search-active="true"] [data-site-search-thumb] {
+    scale: 1.06;
+  }
+
+  /* Rows that rise in reveal their cover as the work frames do (mono-motion.ts): a curtain in
+     the tile's colour lifts once the cover settles (loads or fails), and the cover settles from
+     1.15. Rows already showing keep their cover as it was. */
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    #site-search-results [data-site-search-enter] [data-site-search-thumb-frame]:has([data-site-search-thumb])::after {
+      position: absolute;
+      z-index: 1;
+      inset: -1px;
+      background: hsl(var(--surface-muted));
+      content: "";
+      pointer-events: none;
+      transition: transform 1000ms cubic-bezier(0.85, 0, 0.15, 1);
+    }
+
+    #site-search-results [data-site-search-enter] [data-site-search-thumb-frame][data-site-search-thumb-settled]::after {
+      transform: translateY(-102%);
+    }
+
+    #site-search-results [data-site-search-enter] [data-site-search-thumb-frame]:not([data-site-search-thumb-settled]) [data-site-search-thumb] {
+      scale: 1.15;
+    }
+
+    #site-search-results [data-site-search-enter] [data-site-search-thumb-frame][data-site-search-thumb-settled] [data-site-search-thumb] {
+      transition: opacity 160ms ease, scale 1400ms var(--ease-mono);
+    }
   }
 
   #site-search-results [data-site-search-thumb-state="loaded"] { opacity: 1; }
@@ -212,7 +494,7 @@ const t = sharedTranslator(locale)
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: hsl(var(--brand-soft));
+    background: hsl(var(--surface-muted));
   }
 
   #site-search-results [data-site-search-thumb-loaded="true"] [data-site-search-thumb-placeholder] {
@@ -249,11 +531,26 @@ const t = sharedTranslator(locale)
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #site-search-dialog[open] :is([data-site-search-panel], [data-site-search-scrim]) {
+    /* As specific as the opening rules above, which would otherwise keep the fades running. */
+    #site-search-dialog[open]:not([data-site-search-anim="closing"]) :is([data-site-search-panel], [data-site-search-scrim]) {
       animation: none;
     }
     #site-search-results :is([data-site-search-suggestion], [data-site-search-result], [data-site-search-thumb]) {
       transition: none;
+    }
+    #site-search-results :is([data-site-search-result], [data-site-search-suggestion])::before {
+      transform: none;
+      transition: opacity 200ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    #site-search-results :is([data-site-search-result], [data-site-search-suggestion])::before {
+      display: none;
+    }
+    #site-search-results [data-site-search-active="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -4px;
     }
   }
 </style>

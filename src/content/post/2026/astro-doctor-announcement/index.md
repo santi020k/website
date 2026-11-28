@@ -3,7 +3,7 @@ title: "Astro Doctor: A Health Check for Astro Codebases"
 description: "Why I built Astro Doctor: a CLI, ESLint plugin, editor extension, GitHub Action, and agent skill system for catching Astro anti-patterns early."
 publishDate: "2026-06-22T00:00:00.000Z"
 coverImage:
-  alt: "A diagnostic lens scanning connected code modules and reporting performance, accessibility, and workflow health"
+  alt: "A stethoscope rests its chest piece on the middle block of a page slab, where a small amber spot glows"
   src: "./cover.webp"
 tags: ["astro", "developer-experience", "performance", "accessibility", "open-source"]
 postType: "Case Study"

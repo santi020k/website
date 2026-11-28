@@ -1,0 +1,25 @@
+---
+/**
+ * A technology as a v6 chip: an outline pill with the number of projects in parentheses, which
+ * fills violet on hover or keyboard focus, like the topic chips on articles. Used by the toolkit
+ * lanes on /work/ and /projects/. Styles live in styles/components/tool-chip.css.
+ */
+import type { HTMLAttributes } from 'astro/types'
+
+import '@/styles/components/tool-chip.css'
+
+interface Props {
+  'aria-current'?: HTMLAttributes<'a'>['aria-current']
+  /** Projects that use the technology; read once as "(7)" and hidden when undefined. */
+  count?: number | undefined
+  href: string
+  label: string
+}
+
+const { 'aria-current': ariaCurrent, count, href, label } = Astro.props
+---
+
+<a aria-current={ariaCurrent} data-tool-chip href={href}>
+  <span data-tool-chip-label>{label}</span>
+  {count !== undefined && <span data-tool-chip-count>{count}</span>}
+</a>

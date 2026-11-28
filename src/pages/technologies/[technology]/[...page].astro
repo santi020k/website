@@ -1,43 +1,54 @@
 ---
+import type { CollectionEntry } from 'astro:content'
 import type { GetStaticPaths, Page } from 'astro'
 
-import type { CollectionEntry } from 'astro:content'
-
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-import PageHero from '@/components/molecules/PageHero.astro'
-import ProjectsGallery from '@/components/project/ProjectsGallery.astro'
-import TechnologyArchiveChapter from '@/components/technology/TechnologyArchiveChapter.astro'
-import TechnologyStackConnections from '@/components/technology/TechnologyStackConnections.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import TechnologyProjectRows from '@/components/pages/blog/TechnologyProjectRows.astro'
+import { createTechnologyWriting, getTechnologyFirstYears } from '@/components/pages/blog/technology-writing'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { isIndexedArchive } from '@/utils/archive-indexing'
-import { getCachedProjects } from '@/utils/content'
+import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { collectionDateSortProjects } from '@/utils/date'
-import { getTechnologyPath, getTechnologySlug } from '@/utils/links'
+import { getTagPath, getTechnologyPath, getTechnologySlug } from '@/utils/links'
 import { getSocialImageURL } from '@/utils/social-image'
+import { getBlogTopicLabel } from '@/utils/tags'
 
-import Link from '@santi020k/lumen-astro/components/Link'
+import '@/styles/pages/blog-indexes.css'
+import '@/styles/pages/technology-rows.css'
 
 import { ogManifest } from '@/data/og-manifest'
-import { createProjectCollectionSchema, getUniqueTechnologies } from '@/data/project'
+import {
+  createProjectCollectionSchema,
+  createTechnologyLinks,
+  getTechnologyConnections,
+  getUniqueTechnologies
+} from '@/data/project'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
+const p = pageTranslator(locale)
 
 export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
   const allProjects = await getCachedProjects()
   const sortedProjects = allProjects.sort(collectionDateSortProjects)
-  const uniqueTechnologies = getUniqueTechnologies(sortedProjects)
+  const technologyLinks = createTechnologyLinks(sortedProjects)
+  const uniqueTechnologies = getUniqueTechnologies(sortedProjects).filter(technologyLinks.hasPage)
 
   return uniqueTechnologies.flatMap(technology => {
     const technologySlug = getTechnologySlug(technology)
 
-    const filteredProjects = sortedProjects.filter(project => project.data.technologies.some(
-      projectTechnology => getTechnologySlug(projectTechnology) === technologySlug
-    ))
+    const filteredProjects = sortedProjects.filter(project =>
+      project.data.technologies.some(projectTechnology => getTechnologySlug(projectTechnology) === technologySlug)
+    )
 
     return paginate(filteredProjects, {
       pageSize: 50,
@@ -55,26 +66,82 @@ interface Props {
 const { page, technology } = Astro.props
 const projects = await Promise.all(page.data.map(project => localizeProject(project, locale)))
 
-const projectMatches = projects.filter(
-  project => project.data.typesId === 'personal' || project.data.typesId === 'experimental'
-)
+const projectMatches = projects.filter(project => project.data.kind === 'project')
 
-const communityMatches = projects.filter(project => project.data.typesId === 'community')
-const workExperienceMatches = projects.filter(project => project.data.typesId === 'professional')
+const communityMatches = projects.filter(project => project.data.kind === 'community')
+const workExperienceMatches = projects.filter(project => project.data.kind === 'work')
 
 const evidenceGroups = [
-  { count: workExperienceMatches.length, label: t('collection.workExperience'), context: t('technology.professionalContext'), href: '#technology-work-heading' },
-  { count: projectMatches.length, label: t('nav.projects'), context: t('technology.independentContext'), href: '#technology-projects-heading' },
-  { count: communityMatches.length, label: t('shared.community'), context: t('technology.communityContext'), href: '#technology-community-heading' }
+  {
+    count: workExperienceMatches.length,
+    label: t('collection.workExperience'),
+    context: t('technology.professionalContext'),
+    href: '#technology-work-heading'
+  },
+  {
+    count: projectMatches.length,
+    label: t('nav.projects'),
+    context: t('technology.independentContext'),
+    href: '#technology-projects-heading'
+  },
+  {
+    count: communityMatches.length,
+    label: t('shared.community'),
+    context: t('technology.communityContext'),
+    href: '#technology-community-heading'
+  }
 ].filter(group => group.count > 0)
 
-const evidenceContext = new Intl.ListFormat(locale, { type: 'conjunction' }).format(evidenceGroups.map(group => group.context))
+const evidenceContext = new Intl.ListFormat(locale, { type: 'conjunction' }).format(
+  evidenceGroups.map(group => group.context)
+)
 const pageContext = page.lastPage > 1 ? t('collection.onThisPage7') : ''
 const preposition = t(evidenceGroups.length > 1 ? 'technology.across' : 'technology.in')
 
-const openingDescription = `${page.data.length} ${page.data.length === 1 ? t('collection.entry') : t('collection.entries')}` +
+const openingDescription =
+  `${page.data.length} ${page.data.length === 1 ? t('collection.entry') : t('collection.entries')}` +
   `${pageContext} ${preposition} ${evidenceContext}. ` +
   t('technology.evidence', { technology: technology })
+
+// Real joins only: the first portfolio year, and the blog topic with the same name if one exists.
+const firstYear = getTechnologyFirstYears(await getCachedProjects()).get(getTechnologySlug(technology))
+const writing = createTechnologyWriting(await getCachedPosts())(technology)
+const technologyLinks = createTechnologyLinks(await getCachedProjects())
+// Connections lead to other archives, so a technology from one project is left out.
+const connections = getTechnologyConnections(projects, technology)
+  .filter(([label]) => technologyLinks.hasPage(label))
+  .slice(0, 6)
+const entryContext =
+  projects.length === 1
+    ? t('technology.singleEntryContext')
+    : t('technology.multipleEntryContext', { count: projects.length })
+
+const chapters = [
+  {
+    count: projectMatches.length,
+    countLabel: `${projectMatches.length} ${projectMatches.length === 1 ? t('collection.project') : t('collection.projects')}`,
+    description: t('collection.independentBuildsOpenSourceToolsAnd'),
+    headingId: 'technology-projects-heading',
+    projects: projectMatches,
+    title: t('nav.projects')
+  },
+  {
+    count: communityMatches.length,
+    countLabel: `${communityMatches.length} ${communityMatches.length === 1 ? t('collection.initiative') : t('collection.initiatives')}`,
+    description: t('collection.meetupsWorkshopsAndMentorshipThatHelp'),
+    headingId: 'technology-community-heading',
+    projects: communityMatches,
+    title: t('shared.community')
+  },
+  {
+    count: workExperienceMatches.length,
+    countLabel: `${workExperienceMatches.length} ${workExperienceMatches.length === 1 ? t('collection.role7') : t('collection.roles')}`,
+    description: t('collection.clientAndProductWorkAcrossArchitecture'),
+    headingId: 'technology-work-heading',
+    projects: workExperienceMatches,
+    title: t('collection.workExperience')
+  }
+].filter(chapter => chapter.count > 0)
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
@@ -83,7 +150,11 @@ const breadcrumbs = [
 ]
 
 const technologyListSchema = createProjectCollectionSchema(
-  t('technology.title', { technology: technology }), Astro.url.pathname, projects, Astro.site, locale
+  t('technology.title', { technology: technology }),
+  Astro.url.pathname,
+  projects,
+  Astro.site,
+  locale
 )
 
 const meta = {
@@ -100,144 +171,78 @@ const meta = {
   structuredData: technologyListSchema,
   title: t('technology.title', { technology: technology })
 }
-
 ---
 
-<PageLayout mainClass="remaining-pages" meta={meta}>
-  <PageHero
-    description={openingDescription}
-    eyebrow={t('collection.technologyEvidence')}
-    gradientText={t('collection.inPractice')}
+<PageLayout backdrop="plain" guides headerVariant="signature" mainClass="mono-page-main" motion="page" meta={meta}>
+  <MonoStage
+    headingId="technology-heading"
+    label={t('collection.technologyEvidence')}
+    size={technology.length > 14 ? 'display' : 'poster'}
+    subtitle={t('collection.inPractice')}
     title={technology}
   >
-    <nav aria-label={t('collection.technologyEvidence')} data-technology-evidence-index slot="after-description">
+    <p>{openingDescription}</p>
+    <Fragment slot="actions">
+      <a class="mono-pill" href={localizePath('/technologies/', locale)}><ArrowExchange direction="left" /> <RollText>{t('collection.allTechnologies')}</RollText></a>
+      <a class="mono-text-link" data-text-link href={localizePath('/portfolio/', locale)}><span data-text-link-label><RollText>{t('collection.portfolio')}</RollText></span> <ArrowExchange direction="right" /></a>
+    </Fragment>
+    <nav slot="aside" aria-label={t('collection.technologyEvidence')} data-technology-evidence-index>
       {evidenceGroups.map(group => (
-        <Link data-technology-evidence-link href={localizePath(group.href, locale)} variant="inherit">
+        <a data-technology-evidence-link href={group.href}>
           <span data-technology-evidence-count>{group.count}</span>{' '}
           <span data-technology-evidence-label>{group.label}</span>
           <ArrowExchange data-technology-evidence-arrow direction="down" />
-        </Link>
+        </a>
       ))}
     </nav>
-    <div data-technology-archive-escape>
-      <Link href={localizePath('/technologies/', locale)} variant="inherit">{t('collection.allTechnologies')}<ArrowExchange direction="right" /></Link>
-      <Link href={localizePath('/portfolio/', locale)} variant="inherit">{t('collection.portfolio')}<ArrowExchange direction="right" /></Link>
-    </div>
-  </PageHero>
+    <Fragment slot="meta">
+      <span>{firstYear && p('v6.blog.since', { year: firstYear })}</span>
+      {writing ?
+        (
+          <a class="mono-text-link" data-technology-writing href={localizePath(getTagPath(writing.tag), locale)}>
+            <RollText>{p(writing.count === 1 ? 'v6.blog.tagPostsOne' : 'v6.blog.tagPostsMany', { count: writing.count, topic: getBlogTopicLabel(writing.tag) })}</RollText>
+            <ArrowExchange direction="right" />
+          </a>
+        ) :
+        <span>{page.total} {page.total === 1 ? t('collection.entry') : t('collection.entries')}</span>}
+    </Fragment>
+  </MonoStage>
 
-  {projectMatches.length > 0 && (
-    <section
-      aria-labelledby="technology-projects-heading"
-      class="section-container-wide space-y-8 page-section-space"
-    >
-      <TechnologyArchiveChapter
-        countLabel={`${projectMatches.length} independent ${projectMatches.length === 1 ? t('collection.project') : t('collection.projects')}`}
-        description={t('collection.independentBuildsOpenSourceToolsAnd')}
-        headingId="technology-projects-heading"
-        technology={technology}
-        title={t('nav.projects')}
-      />
+  <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
+    {chapters.map(chapter => (
+      <section aria-labelledby={chapter.headingId} class="mono-shell" data-technology-chapter>
+        <MonoHeading count={chapter.count} headingId={chapter.headingId} label={technology} title={`${chapter.title}.`}>
+          <p data-technology-chapter-count>{chapter.countLabel}</p>
+          <p>{chapter.description}</p>
+        </MonoHeading>
+        <TechnologyProjectRows labelledBy={chapter.headingId} projects={chapter.projects} technology={technology} />
+      </section>
+    ))}
 
-      <ProjectsGallery matchedTechnology={technology} projects={projectMatches} />
-    </section>
-  )}
-
-  {communityMatches.length > 0 && (
-    <section
-      aria-labelledby="technology-community-heading"
-      class="section-container-wide space-y-8 page-section-space"
-    >
-      <TechnologyArchiveChapter
-        countLabel={`${communityMatches.length} community ${communityMatches.length === 1 ? t('collection.initiative') : t('collection.initiatives')}`}
-        description={t('collection.meetupsWorkshopsAndMentorshipThatHelp')}
-        headingId="technology-community-heading"
-        technology={technology}
-        title={t('shared.community')}
-      />
-
-      <ProjectsGallery matchedTechnology={technology} projects={communityMatches} />
-    </section>
-  )}
-
-  {workExperienceMatches.length > 0 && (
-    <section
-      aria-labelledby="technology-work-heading"
-      class="section-container-wide space-y-8 page-section-space"
-    >
-      <TechnologyArchiveChapter
-        countLabel={`${workExperienceMatches.length} professional ${workExperienceMatches.length === 1 ? t('collection.role7') : 'roles'}`}
-        description={t('collection.clientAndProductWorkAcrossArchitecture')}
-        headingId="technology-work-heading"
-        technology={technology}
-        title={t('collection.workExperience')}
-      />
-
-      <ProjectsGallery matchedTechnology={technology} projects={workExperienceMatches} />
-    </section>
-  )}
-
-  <TechnologyStackConnections paginated={page.lastPage > 1} projects={projects} technology={technology} />
+    {connections.length > 0 && (
+      <section aria-labelledby="stack-connections-heading" class="mono-shell" data-stack-connections>
+        <MonoHeading headingId="stack-connections-heading" label={t('collection.connectedTechnologies')} size="statement" title={t('technology.usedAlongside', { technology })}>
+          <p data-stack-connections-description>
+            {t(page.lastPage > 1 ? 'technology.connectedPageDescription' : 'technology.connectedDescription', { entries: entryContext })}
+          </p>
+        </MonoHeading>
+        <ul aria-label={t('technology.sharedWith', { technology })} data-motion-stagger data-stack-connections-list>
+          {connections.map(([label, count]) => (
+            <li>
+              <a data-mono-row-fill href={localizePath(getTechnologyPath(label), locale)}>
+                <span data-stack-connection-label>{label}</span>
+                <span data-stack-connection-count>{t(count === 1 ? 'technology.sharedEntry' : 'technology.sharedEntries', { count })}</span>
+                <ArrowExchange direction="up-right" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <nav aria-label={t('collection.exploreMoreWork')} data-stack-connections-return>
+          <a class="mono-pill" data-tone="outline" href={localizePath('/technologies/', locale)}><RollText>{t('collection.allTechnologies')}</RollText> <ArrowExchange direction="right" /></a>
+          <a class="mono-pill" data-tone="outline" href={localizePath('/portfolio/', locale)}><RollText>{t('collection.browsePortfolio')}</RollText> <ArrowExchange direction="right" /></a>
+        </nav>
+      </section>
+    )}
+  </div>
+  <MonoContact />
 </PageLayout>
-
-<style>
-  [data-technology-evidence-index] {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    gap: 1.75rem;
-    margin-top: 2.5rem;
-    border-block: 1px solid hsl(var(--line));
-  }
-  [data-technology-evidence-index] :global([data-technology-evidence-link]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem 0.75rem;
-    min-width: 0;
-    padding-block: 1.75rem;
-    color: hsl(var(--ink));
-    text-decoration: none;
-  }
-  [data-technology-evidence-count] {
-    grid-column: 1 / -1;
-    font-size: 2.75rem;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.04em;
-  }
-  [data-technology-evidence-label] { font-size: 0.9375rem; line-height: 1.8; }
-  [data-technology-evidence-index] :global([data-technology-evidence-arrow]) { color: hsl(var(--accent)); }
-  [data-technology-evidence-index] :global(a:is(:hover, :focus-visible)) { color: hsl(var(--accent)); }
-  [data-technology-evidence-index] :global(a:is(:hover, :focus-visible)) [data-technology-evidence-label] {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-  [data-technology-archive-escape] { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
-  [data-technology-archive-escape] :global(a) {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 2.75rem;
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.8;
-    text-decoration: none;
-  }
-  [data-technology-archive-escape] :global(a:is(:hover, :focus-visible)) {
-    color: hsl(var(--accent));
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-  :is([data-technology-evidence-index], [data-technology-archive-escape]) :global(a:focus-visible) {
-    outline: 2px solid hsl(var(--accent));
-    outline-offset: 4px;
-  }
-  @container editorial-hero (width < 32rem) {
-    [data-technology-evidence-index] { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    [data-technology-evidence-index] :global([data-technology-evidence-link]) {
-      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
-      padding-block: 1.25rem;
-    }
-    [data-technology-evidence-index] :global(a + a) { border-top: 1px solid hsl(var(--line)); }
-    [data-technology-evidence-count] { grid-column: auto; font-size: 2rem; }
-  }
-</style>

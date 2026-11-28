@@ -1,0 +1,47 @@
+---
+/**
+ * The numbered index that sits under a profile page's stage label (MonoStage `aside` slot):
+ * (01) Section, with an optional superscript count and a short detail. Like the /about/
+ * stage index.
+ */
+import RollText from '@/components/atoms/RollText.astro'
+
+import '@/styles/pages/profile.css'
+
+interface IndexItem {
+  href: string
+  label: string
+  count?: number | undefined
+  /** Extra text after the label, such as an era's date. */
+  detail?: string | undefined
+  /** Marks the entry that describes the present, such as the live site. */
+  current?: boolean | undefined
+}
+
+interface Props {
+  items: readonly IndexItem[]
+  /** The navigation landmark's name. */
+  label: string
+}
+
+const { items, label } = Astro.props
+---
+
+<nav aria-label={label} data-profile-index>
+  <ol>
+    {items.map(({ count, current, detail, href, label: itemLabel }, index) => (
+      <li>
+        <a href={href} data-current={current ? '' : undefined}>
+          <span data-profile-index-number aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <span data-profile-index-label><RollText>{itemLabel}</RollText>{count !== undefined && (
+<sup
+class="mono-count"
+aria-hidden="true"
+>({count})</sup>
+)}</span>
+          {detail && <span data-profile-index-detail>{detail}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

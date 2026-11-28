@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "Off-white interface tiles and violet service blocks connected through a shared translucent template"
   src: "./cover.webp"
-tags: ["frontend", "architecture", "developer-experience", "openapi", "headless-commerce"]
+tags: ["frontend", "architecture", "developer-experience"]
 postType: "Guide"
 ---
 

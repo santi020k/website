@@ -1,0 +1,49 @@
+---
+import Anchor from '@santi020k/lumen-astro/components/Anchor'
+/**
+ * The case study's section index: numbered links to its chapters. Beside the prose it is a
+ * sticky list that marks the section being read (Lumen's Anchor); on narrow pages it folds
+ * into a disclosure above the prose. The numbers are CSS counters, so they are not read. Styles live in styles/pages/case-study.css.
+ */
+import type { MarkdownHeading } from 'astro'
+
+import { getLocale } from '@/i18n'
+import { collectionTranslator } from '@/i18n/collection-copy'
+
+interface Props {
+  headings: MarkdownHeading[]
+  contentLocale?: 'en' | 'es'
+}
+
+const { contentLocale, headings } = Astro.props
+const t = collectionTranslator(getLocale(Astro.url.pathname))
+
+const items = headings
+  .filter(heading => heading.depth >= 2 && heading.depth <= 3)
+  .map(heading => ({ href: `#${heading.slug}`, label: heading.text }))
+---
+
+{items.length > 1 && (
+  <div data-case-contents>
+    <div data-case-contents-rail>
+      <p class="mono-kicker" id="case-contents-label"><span class="mono-label">{t('collection.onThisPage')}</span><sup
+class="mono-count"
+aria-hidden="true"
+                                                                                                                  >({items.length})</sup></p>
+      <Anchor activationOffset={140} aria-label={t('collection.tableOfContents')} data-case-contents-list items={items} lang={contentLocale} />
+    </div>
+    <details data-case-contents-compact>
+      <summary><span class="mono-label">{t('collection.onThisPage')}</span><sup
+class="mono-count"
+aria-hidden="true"
+                                                                           >({items.length})</sup></summary>
+      <nav aria-label={t('collection.tableOfContents')} lang={contentLocale}>
+        <ol>
+          {items.map(item => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  </div>
+)}

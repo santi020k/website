@@ -3,72 +3,105 @@ import { expect, type Page, test } from '@playwright/test'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { waitForFonts } from '../helpers/rendering'
 
+// v6 replaced the grouped chapter rail with one flat, numbered index beside the story
+// (components/pages/portfolio/CaseContents.astro): Lumen's Anchor marks the section in view.
 const route = '/portfolio/smith-commerce/'
+const rail = '[data-case-contents-list]'
 
-const waitForPageLoad = (page: Page, pathname: string) => page.evaluate(destination => new Promise<void>(resolve => {
-  const loaded = () => {
-    if (location.pathname !== destination) return
-    document.removeEventListener('astro:page-load', loaded)
-    resolve()
-  }
+const smithSections = [
+  'Two commerce projects at Smith',
+  'Marcone: rebuilding for a headless future',
+  'Outcomes',
+  'Core challenge',
+  'What I owned',
+  'Technical highlights',
+  'Before and after',
+  'F.W. Webb: building the purchasing experience',
+  'Inside the product',
+  'The purchasing challenge',
+  'What I contributed',
+  'Webb technical highlights',
+  'My approach',
+  'Why this experience matters'
+]
 
-  document.addEventListener('astro:page-load', loaded)
-}), pathname)
+const waitForPageLoad = (page: Page, pathname: string) =>
+  page.evaluate(
+    destination =>
+      new Promise<void>(resolve => {
+        const loaded = () => {
+          if (location.pathname !== destination) return
+          document.removeEventListener('astro:page-load', loaded)
+          resolve()
+        }
+
+        document.addEventListener('astro:page-load', loaded)
+      }),
+    pathname
+  )
+
+const scrollToSection = (page: Page, id: string) =>
+  page.locator(`#${id}`).evaluate(element => {
+    element.scrollIntoView()
+  })
 
 for (const theme of ['light', 'dark']) {
-  test(`desktop chapter groups follow reading and preserve manual choices in ${theme}`, async ({ page }) => {
+  test(`desktop section index follows reading and marks one section at a time in ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.addInitScript(value => {
       localStorage.setItem('theme', value)
     }, theme)
     await page.goto(`${route}#core-challenge`)
-    const rail = page.locator('[data-project-desktop-toc] [data-reading-contents]')
-    const marcone = rail.locator('details').nth(0)
-    const webb = rail.locator('details').nth(1)
+    const contents = page.locator(rail)
+    const links = contents.getByRole('link')
+    const current = contents.locator('a[aria-current="location"]')
+    const label = page.locator('[data-case-contents-rail] #case-contents-label')
 
-    await expect(rail.locator('a')).toHaveCount(14)
-    await expect(marcone.locator('summary')).toHaveText('Marcone: rebuilding for a headless future')
-    await expect(marcone.locator('[data-chapter-name]')).toHaveText('Marcone:')
-    await expect(marcone.locator('[data-chapter-caption]')).toHaveText('rebuilding for a headless future')
-    await expect(webb.locator('[data-chapter-name]')).toHaveText('F.W. Webb:')
-    await expect(webb.locator('[data-chapter-caption]')).toHaveText('building the purchasing experience')
-    await expect(marcone.getByRole('link', { name: 'Marcone overview', exact: true })).toHaveAttribute('href', '#marcone-rebuilding-for-a-headless-future')
-    await expect(marcone).toHaveAttribute('open', '')
-    await expect(webb).not.toHaveAttribute('open')
-    await page.locator('#inside-the-product').evaluate(element => {
-      element.scrollIntoView()
-    })
-    await expect(rail.locator('a[href="#inside-the-product"]')).toHaveAttribute('aria-current', 'location')
-    await expect(webb).toHaveAttribute('open', '')
-    await expect(webb.getByRole('link', { name: 'F.W. Webb overview', exact: true })).toHaveAttribute('href', '#fw-webb-building-the-purchasing-experience')
-    await expect(marcone).not.toHaveAttribute('open')
+    await expect(links).toHaveCount(14)
+    await expect(links).toHaveText(smithSections)
+    await expect(label).toHaveText('On this page(14)')
+    await expect(label.locator('.mono-count')).toHaveAttribute('aria-hidden', 'true')
+    // The (nn) numbers are CSS counters, so each link is named by its chapter alone.
+    await expect(
+      contents.getByRole('link', { name: 'Marcone: rebuilding for a headless future', exact: true })
+    ).toHaveAttribute('href', '#marcone-rebuilding-for-a-headless-future')
+    await expect(
+      contents.getByRole('link', { name: 'F.W. Webb: building the purchasing experience', exact: true })
+    ).toHaveAttribute('href', '#fw-webb-building-the-purchasing-experience')
+    await expect(contents.locator('a[href="#core-challenge"]')).toHaveAttribute('aria-current', 'location')
+    await expect(contents.locator('a[href="#core-challenge"]')).toHaveAttribute('data-active', 'true')
+    await expect(current).toHaveCount(1)
+    const restingColor = await contents
+      .locator('a[href="#outcomes"]')
+      .evaluate(element => getComputedStyle(element).color)
 
-    await webb.locator('summary').focus()
-    await page.keyboard.press('Enter')
-    await expect(webb).not.toHaveAttribute('open')
-    await page.evaluate(() => {
-      scrollBy(0, 1)
-    })
-    await expect(webb).not.toHaveAttribute('open')
-    await page.locator('#the-purchasing-challenge').evaluate(element => {
-      element.scrollIntoView()
-    })
-    await expect(rail.locator('a[href="#the-purchasing-challenge"]')).toHaveAttribute('aria-current', 'location')
-    await expect(webb).toHaveAttribute('open', '')
+    await expect(contents.locator('a[href="#core-challenge"]')).not.toHaveCSS('color', restingColor)
 
-    await marcone.locator('summary').click()
-    await page.locator('#why-this-experience-matters').evaluate(element => {
-      element.scrollIntoView()
-    })
-    await expect(rail.locator('a[href="#why-this-experience-matters"]')).toHaveAttribute('aria-current', 'location')
-    await expect(marcone).toHaveAttribute('open', '')
-    await expect(webb).toHaveAttribute('open', '')
+    await scrollToSection(page, 'inside-the-product')
+    await expect(contents.locator('a[href="#inside-the-product"]')).toHaveAttribute('aria-current', 'location')
+    await expect(contents.locator('a[href="#core-challenge"]')).not.toHaveAttribute('aria-current', 'location')
+    await expect(current).toHaveCount(1)
+
+    await scrollToSection(page, 'the-purchasing-challenge')
+    await expect(contents.locator('a[href="#the-purchasing-challenge"]')).toHaveAttribute('aria-current', 'location')
+    await expect(contents.locator('a[href="#inside-the-product"]')).not.toHaveAttribute('aria-current', 'location')
+
+    await scrollToSection(page, 'why-this-experience-matters')
+    await expect(contents.locator('a[href="#why-this-experience-matters"]')).toHaveAttribute('aria-current', 'location')
+    await expect(current).toHaveCount(1)
+
+    const marcone = contents.locator('a[href="#marcone-rebuilding-for-a-headless-future"]')
+
+    await marcone.focus()
+    await page.keyboard.press('Shift')
+    await expect(marcone).toBeFocused()
+    await expect(marcone).toHaveCSS('outline-style', 'solid')
     await expectNoUnexpectedAccessibilityViolations(page)
   })
 
   for (const textSize of [100, 200]) {
-    test(`desktop chapters fit enlarged text and short rails at ${textSize}% in ${theme}`, async ({ page }) => {
+    test(`desktop section index fits enlarged text and short rails at ${textSize}% in ${theme}`, async ({ page }) => {
       await page.setViewportSize({ width: textSize === 200 ? 2560 : 1440, height: 700 })
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.addInitScript(value => {
@@ -92,59 +125,76 @@ for (const theme of ['light', 'dark']) {
       }, textSize)
       await page.goto(`${route}#inside-the-product`)
       await page.evaluate(() => document.fonts.ready)
-      const navigation = page.locator('[data-project-desktop-toc] [data-reading-contents]')
+      const navigation = page.locator('[data-case-contents-rail], [data-case-contents-compact]').locator('visible=true')
 
       await expect(navigation).toBeVisible()
-      const summary = navigation.locator('summary').first()
+      const last = navigation.getByRole('link').last()
+      const opener = navigation.locator(':scope > summary')
 
-      await summary.focus()
-      await page.keyboard.press('Space')
-      await expect(summary).toBeFocused()
-      // Native scrolling rounds to device pixels; retain the entire summary and
-      // its inset focus outline within one CSS pixel of the visible rail.
-      await expect.poll(() => summary.evaluate(element => {
-        const bounds = element.getBoundingClientRect()
-        const rail = element.closest('aside')?.getBoundingClientRect()
+      // Enlarged text may fold the index into its disclosure; open it first when it does.
+      if (await opener.count()) await opener.press('Enter')
+      await last.focus()
+      await expect(last).toBeFocused()
+      // Native scrolling rounds to device pixels; keep the whole focused link and its outline
+      // within one CSS pixel of the visible, independently scrolling rail.
+      const linkInView = () =>
+        last.evaluate(element => {
+          const bounds = element.getBoundingClientRect()
+          const box = element.closest('[data-case-rail]')?.getBoundingClientRect()
 
-        return rail !== undefined && bounds.top >= Math.max(0, rail.top) - 1 &&
-          bounds.bottom <= Math.min(innerHeight, rail.bottom) + 1
-      })).toBe(true)
-      await expect(summary).not.toHaveCSS('outline-style', 'none')
-      expect(await navigation.locator('a, summary').evaluateAll(elements => elements.some(element => element.scrollWidth > element.clientWidth + 1))).toBe(false)
+          return (
+            box !== undefined &&
+            bounds.top >= Math.max(0, box.top) - 1 &&
+            bounds.bottom <= Math.min(innerHeight, box.bottom) + 1
+          )
+        })
+
+      await expect.poll(linkInView).toBe(true)
+      await expect(last).not.toHaveCSS('outline-style', 'none')
+      expect(
+        await navigation
+          .locator('a, summary')
+          .evaluateAll(elements => elements.some(element => element.scrollWidth > element.clientWidth + 1))
+      ).toBe(false)
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false)
     })
   }
 }
 
-test('a single chapter begins expanded and its overview remains a native destination', async ({ page }) => {
+test('a single-chapter index starts at its opening and keeps it a native destination', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/portfolio/lumen-ui/')
-  const chapter = page.locator('[data-project-desktop-toc] [data-reading-contents] details')
+  const links = page.locator(rail).getByRole('link')
+  const opening = links.first()
 
-  await expect(chapter).toHaveCount(1)
-  await expect(chapter).toHaveAttribute('open', '')
-  await chapter.getByRole('link', { name: /^Chapter overview:/u }).click()
+  await expect(links).toHaveCount(8)
+  await expect(opening).toHaveAttribute('aria-current', 'location')
+  await page.locator(rail).getByRole('link', { name: 'Outcomes', exact: true }).click()
+  await expect(page).toHaveURL(/#outcomes$/u)
+  await opening.click()
   await expect(page).toHaveURL(/#a-shared-language-for-web-and-native-interfaces$/u)
-  await expect(chapter.getByRole('link', { name: /^Chapter overview:/u })).toHaveAttribute('aria-current', 'location')
+  await expect(opening).toHaveAttribute('aria-current', 'location')
 })
 
-test('desktop chapters and their section destinations work without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } })
+test('desktop index destinations work without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    reducedMotion: 'reduce',
+    viewport: { width: 1440, height: 900 }
+  })
   const page = await context.newPage()
 
   try {
     await page.goto(route)
     await waitForFonts(page)
-    const chapter = page.locator('[data-project-desktop-toc] [data-reading-contents] details').first()
+    const contents = page.locator(rail)
 
-    await chapter.locator('summary').focus()
-    await page.keyboard.press('Enter')
-    await expect(chapter).toHaveAttribute('open', '')
-    await chapter.getByRole('link', { name: 'Technical highlights', exact: true }).focus()
+    await expect(contents).toBeVisible()
+    await contents.getByRole('link', { name: 'Technical highlights', exact: true }).focus()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/#technical-highlights$/u)
     await expect(page.locator('#technical-highlights')).toBeInViewport()
-    await chapter.getByRole('link', { name: 'Marcone overview', exact: true }).focus()
+    await contents.getByRole('link', { name: 'Marcone: rebuilding for a headless future', exact: true }).focus()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/#marcone-rebuilding-for-a-headless-future$/u)
     await expect(page.locator('#marcone-rebuilding-for-a-headless-future')).toBeInViewport()
@@ -153,44 +203,47 @@ test('desktop chapters and their section destinations work without JavaScript', 
   }
 })
 
-test('chapter groups reinitialize after client navigation and fragment history', async ({ page }) => {
+test('the section index reinitializes after client navigation and fragment history', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(`${route}#inside-the-product`)
   const lifecycleToken = crypto.randomUUID()
 
-  await page.evaluate(value => Object.defineProperty(window, 'chapterLifecycle', { value, configurable: true }), lifecycleToken)
+  await page.evaluate(
+    value => Object.defineProperty(window, 'chapterLifecycle', { value, configurable: true }),
+    lifecycleToken
+  )
   await Promise.all([
     waitForPageLoad(page, '/portfolio/void/'),
-    page.getByRole('link', { name: 'Read case study: Void.GG', exact: true }).click()
+    page.locator('[data-case-related-card]').getByRole('heading', { name: 'Void.GG', exact: true }).click()
   ])
   await expect(page).toHaveURL('/portfolio/void/')
   await Promise.all([waitForPageLoad(page, route), page.goBack()])
   await expect(page).toHaveURL(`${route}#inside-the-product`)
-  expect(await page.evaluate(() => {
-    const value: unknown = Reflect.get(window, 'chapterLifecycle')
+  expect(
+    await page.evaluate(() => {
+      const value: unknown = Reflect.get(window, 'chapterLifecycle')
 
-    return typeof value === 'string' ? value : null
-  })).toBe(lifecycleToken)
-  const group = page.locator('[data-project-desktop-toc] [data-reading-contents] details').nth(1)
+      return typeof value === 'string' ? value : null
+    })
+  ).toBe(lifecycleToken)
+  const contents = page.locator(rail)
+  const current = contents.locator('a[aria-current="location"]')
 
   // Back restores the position where the related card was opened. Follow native
   // links on the restored page so Astro records each entry's scroll position.
-  await expect(page.locator('[data-project-desktop-toc] [data-reading-contents] a[href="#why-this-experience-matters"]'))
-    .toHaveAttribute('aria-current', 'location')
-  await page.locator('#inside-the-product').evaluate(element => {
-    element.scrollIntoView()
-  })
-  await expect(group.locator('a[href="#inside-the-product"]')).toHaveAttribute('aria-current', 'location')
-  await expect(group).toHaveAttribute('open', '')
-  await group.getByRole('link', { name: 'The purchasing challenge', exact: true }).click()
-  await expect(group.locator('a[href="#the-purchasing-challenge"]')).toHaveAttribute('aria-current', 'location')
-  await expect(group).toHaveAttribute('open', '')
-  await group.getByRole('link', { name: 'My approach', exact: true }).click()
+  await expect(contents.locator('a[href="#why-this-experience-matters"]')).toHaveAttribute('aria-current', 'location')
+  await scrollToSection(page, 'inside-the-product')
+  await expect(contents.locator('a[href="#inside-the-product"]')).toHaveAttribute('aria-current', 'location')
+  await expect(current).toHaveCount(1)
+  await contents.getByRole('link', { name: 'The purchasing challenge', exact: true }).click()
+  await expect(contents.locator('a[href="#the-purchasing-challenge"]')).toHaveAttribute('aria-current', 'location')
+  await expect(current).toHaveCount(1)
+  await contents.getByRole('link', { name: 'My approach', exact: true }).click()
   await expect(page).toHaveURL(/#my-approach$/u)
-  await expect(group.locator('a[href="#my-approach"]')).toHaveAttribute('aria-current', 'location')
+  await expect(contents.locator('a[href="#my-approach"]')).toHaveAttribute('aria-current', 'location')
   await page.goBack()
   await expect(page).toHaveURL(/#the-purchasing-challenge$/u)
-  await expect(group).toHaveAttribute('open', '')
-  await expect(group.locator('a[href="#the-purchasing-challenge"]')).toHaveAttribute('aria-current', 'location')
+  await expect(current).toHaveCount(1)
+  await expect(contents.locator('a[href="#the-purchasing-challenge"]')).toHaveAttribute('aria-current', 'location')
 })

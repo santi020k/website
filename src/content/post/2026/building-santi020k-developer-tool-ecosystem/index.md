@@ -3,14 +3,10 @@ title: "How I Built the santi020k Developer Tool Ecosystem"
 description: "How Lumen, ESLint Config Basic, Quality, Astro Doctor, Commitprompt, Dep Beacon, OG, Theme, and Auth form one practical system for my projects."
 publishDate: "2026-09-24T22:45:00.000Z"
 coverImage:
-  alt: "A violet geometric core connecting interface modules, verification gates, and a delivery path"
+  alt: "A tray of nine separate tiles in a three-by-three grid, each carrying a different simple form, with cyan light running along the channels between them"
   src: "./cover.webp"
-tags: ["developer-experience", "developer-tools", "open-source", "automation", "design-systems"]
+tags: ["developer-experience", "developer-tools", "open-source", "ci-cd", "design-systems"]
 postType: "Deep Dive"
-startHere:
-  order: 1
-  label: "How I build"
-  reason: "The shared tools and boundaries that connect my projects without turning them into one system."
 seriesId: "the-santi020k-way"
 seriesOrder: 14
 ---

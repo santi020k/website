@@ -1,0 +1,43 @@
+---
+/**
+ * The home showreel: the product film as a wide frame that plays a silent loop of itself, with
+ * one control to watch it in full. The loop is a 1280px cut without sound (about 340 KB). It
+ * loads the first time the frame is in view on wide screens with motion allowed and no data
+ * saver, and plays only while it is on screen and the full film is closed; everywhere else the
+ * poster stays still. Pressing anywhere on the frame opens the film with sound and captions
+ * (HomeProductFilm). Styles: styles/pages/home.css (frame) and HomeProductFilm (control).
+ */
+import { Image } from 'astro:assets'
+
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+import HomeProductFilm from './HomeProductFilm.astro'
+
+const t = pageTranslator(getLocale(Astro.url.pathname))
+const year = new Date().getFullYear()
+---
+
+<div data-mono-reel>
+  <div data-mono-reel-head data-mono-reveal>
+    <p class="mono-kicker"><span class="mono-label">{t('home.mono.showreel.label')} {year}</span></p>
+    <p data-mono-reel-caption>{t('home.mono.showreel.caption')}</p>
+  </div>
+  <HomeProductFilm variant="reel">
+    <div class="mono-frame" data-mono-mask data-mono-reel-frame>
+      <Image alt="" decoding="async" height={720} loading="lazy" src="/media/products/poster.webp" width={1280} />
+      <video
+        aria-hidden="true"
+        data-film-loop
+        data-src="/media/products/santi020k-products-loop.mp4"
+        height="720"
+        loop
+        muted
+        playsinline
+        preload="none"
+        tabindex="-1"
+        width="1280"
+      />
+    </div>
+  </HomeProductFilm>
+</div>

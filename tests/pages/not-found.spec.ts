@@ -15,7 +15,8 @@ test.describe('404 page', () => {
 
   test('should show the 404 heading', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('orbit')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('404 Page not found.')
+    await expect(page.locator('[data-mono-stage-copy]')).toContainText('This page drifted out of orbit.')
   })
 
   test('should expose the error section through its heading', async ({ page }) => {
@@ -40,22 +41,32 @@ test.describe('404 page', () => {
   test('content stays still without a reduced-motion preference', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.reload()
-    const illustration = page.locator('main svg[viewBox="0 0 220 220"]')
+    const recovery = page.getByRole('navigation', { name: 'Try these instead', exact: true })
 
-    await expect(illustration).toBeVisible()
-    const loops = await page.locator('main').evaluate(element => element.getAnimations({ subtree: true })
-      .filter(animation => animation.effect?.getTiming().iterations === Infinity).length)
+    await expect(recovery).toBeVisible()
+    const loops = await page
+      .locator('main')
+      .evaluate(
+        element =>
+          element
+            .getAnimations({ subtree: true })
+            .filter(animation => animation.effect?.getTiming().iterations === Number.POSITIVE_INFINITY).length
+      )
 
     expect(loops).toBe(0)
   })
 
   test('recovery descriptions activate their named destination links', async ({ page }) => {
-    for (const [title, path] of [['Portfolio', '/portfolio/'], ['Blog', '/blog/'], ['About', '/about/']] as const) {
+    for (const [title, path] of [
+      ['Portfolio', '/portfolio/'],
+      ['Blog', '/blog/'],
+      ['About', '/about/']
+    ] as const) {
       await page.goto('/this-page-does-not-exist/')
       const suggestions = page.getByRole('navigation', { name: 'Try these instead', exact: true })
       const link = suggestions.getByRole('link', { name: new RegExp(`^${title} `, 'u') })
       await expect(link).toHaveAttribute('href', path)
-      await link.locator('p').click()
+      await link.locator('[data-contact-row-kicker]').click()
       await expect(page).toHaveURL(path)
     }
   })
@@ -87,12 +98,18 @@ test.describe('404 page', () => {
   })
 
   test('should pass accessibility audit', async ({ page }) => {
+    // The footer rises and settles as it is scrolled to; reduced motion audits it at rest.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.reload()
     await expect(page.locator('body')).toBeVisible()
     await expectNoUnexpectedAccessibilityViolations(page)
   })
 
   if (shouldRunVisualSnapshots) {
     test('should match visual snapshot', async ({ page }) => {
+      // The entrance motion renders at rest, so the capture never lands mid-rise.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.reload()
       await expect(page).toHaveScreenshot('not-found-page.png')
     })
   }
@@ -105,7 +122,8 @@ for (const route of ['/es/404/', '/es/404.html']) {
     await page.goto(route)
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-419')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página se salió de órbita.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('404 Página no encontrada.')
+    await expect(page.locator('[data-mono-stage-copy]')).toContainText('Esta página se salió de órbita.')
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/u)
     await expect(page.getByRole('link', { name: 'Volver al inicio', exact: true })).toHaveAttribute('href', '/es/')
 

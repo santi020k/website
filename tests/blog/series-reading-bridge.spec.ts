@@ -10,23 +10,39 @@ for (const locale of ['en', 'es'] as const) {
 
   for (const slug of slugs) {
     for (const theme of ['light', 'dark'] as const) {
-      test(`${locale} ${slug} closes with localized reading destinations in ${theme}`, async ({ browserName, page }) => {
+      test(`${locale} ${slug} closes with localized reading destinations in ${theme}`, async ({
+        browserName,
+        page
+      }) => {
         await page.addInitScript(value => {
           localStorage.setItem('theme', value)
         }, theme)
         await page.emulateMedia({ reducedMotion: 'reduce' })
         await page.goto(`${prefix}/blog/series/${slug}/`)
-        const bridge = page.locator('[data-series-reading-bridge]')
+        const bridge = page.locator('#series-reading-bridge')
         const links = bridge.getByRole('link')
 
-        await expect(bridge.getByRole('heading', { level: 2 })).toHaveText(locale === 'es' ? 'Encuentra tu próxima lectura.' : 'Find your next read.')
-        await expect(bridge.getByRole('navigation', { name: locale === 'es' ? 'Más lecturas' : 'More writing' })).toBeVisible()
+        await expect(bridge.getByRole('heading', { level: 2 })).toHaveText(
+          locale === 'es' ? 'Encuentra tu próxima lectura.' : 'Find your next read.'
+        )
+        await expect(
+          bridge.getByRole('navigation', { name: locale === 'es' ? 'Más lecturas' : 'More writing' })
+        ).toBeVisible()
         await expect(links).toHaveCount(2)
-        expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual([`${prefix}/blog/series/`, `${prefix}/blog/`])
+        expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual([
+          `${prefix}/blog/series/`,
+          `${prefix}/blog/`
+        ])
         await expect(links.nth(0)).toContainText(locale === 'es' ? 'Explora todas las series' : 'Explore all series')
         await expect(links.nth(1)).toContainText(locale === 'es' ? 'Explora el Blog' : 'Browse the Blog')
 
-        const layouts = [[1440, 100, false], [768, 100, false], [390, 100, true], [320, 200, true]] as const
+        // v6 closes on full-width explore rows, so the destinations stack at every width.
+        const layouts = [
+          [1440, 100, true],
+          [768, 100, true],
+          [390, 100, true],
+          [320, 200, true]
+        ] as const
 
         for (const [width, textSize, stacked] of layouts) {
           await page.setViewportSize({ width, height: 1100 })
@@ -47,14 +63,16 @@ for (const locale of ['en', 'es'] as const) {
           const clipped = await bridge.evaluate(element => {
             const bounds = element.getBoundingClientRect()
 
-            return [...element.querySelectorAll('h2, p, a')].filter(copy => {
-              const range = document.createRange()
+            return [...element.querySelectorAll('h2, p, a')]
+              .filter(copy => {
+                const range = document.createRange()
 
-              range.selectNodeContents(copy)
-              return [...range.getClientRects()].some(rect => rect.width > 0 && (
-                rect.left < bounds.left - 1 || rect.right > bounds.right + 1
-              ))
-            }).map(copy => copy.textContent)
+                range.selectNodeContents(copy)
+                return [...range.getClientRects()].some(
+                  rect => rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
+                )
+              })
+              .map(copy => copy.textContent)
           })
 
           expect(clipped, `${width}px at ${textSize}%`).toEqual([])
@@ -89,7 +107,7 @@ for (const locale of ['en', 'es'] as const) {
     test('opens both localized reading destinations', async ({ page }) => {
       for (const [index, destination] of [`${prefix}/blog/series/`, `${prefix}/blog/`].entries()) {
         await page.goto(`${prefix}/blog/series/building-a-production-nextjs-app/`)
-        await page.locator('[data-series-reading-bridge]').getByRole('link').nth(index).click()
+        await page.locator('#series-reading-bridge').getByRole('link').nth(index).click()
         await expect(page).toHaveURL(destination)
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       }

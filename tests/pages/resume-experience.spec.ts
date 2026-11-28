@@ -38,7 +38,10 @@ for (const theme of ['light', 'dark'] as const) {
     const readableRows = entries.or(skills)
 
     await expect(skills.getByRole('heading', { level: 3 })).toHaveText([
-      'Languages', 'Front-End', 'Back-End', 'DevOps & Architecture'
+      'Languages',
+      'Front-End',
+      'Back-End',
+      'DevOps & Architecture'
     ])
     for (const skill of await skills.all()) await expect(skill.locator('p')).not.toBeEmpty()
     await expectNoUnexpectedAccessibilityViolations(page)
@@ -49,28 +52,51 @@ for (const theme of ['light', 'dark'] as const) {
           document.documentElement.style.fontSize = `${textSize}%`
           await document.fonts.ready
         }, size)
-        const overflow = await readableRows.evaluateAll(rows => rows.flatMap(row => {
-          const bounds = row.getBoundingClientRect()
+        const overflow = await readableRows.evaluateAll(rows =>
+          rows.flatMap(row => {
+            const bounds = row.getBoundingClientRect()
 
-          return [...row.querySelectorAll('h3, [data-resume-date], p, h4, li, [data-resume-stack] > span, a')].filter(copy => {
-            const range = document.createRange()
+            return [...row.querySelectorAll('h3, [data-resume-date], p, h4, li, [data-resume-stack] > span, a')]
+              .filter(copy => {
+                // Year marks read their year once as text; their odometer reels are decorative,
+                // hidden from assistive technology, and clipped to one digit by design.
+                const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT)
+                const readable: Text[] = []
 
-            range.selectNodeContents(copy)
-            return [...range.getClientRects()].some(rect => rect.width > 0 && (
-              rect.left < Math.max(0, bounds.left) - 1 ||
-              rect.right > Math.min(innerWidth, bounds.right) + 1 ||
-              rect.bottom > bounds.bottom + 1
-            ))
-          }).map(copy => copy.textContent)
-        }))
+                while (walker.nextNode()) {
+                  const node = walker.currentNode
+
+                  if (node instanceof Text && !node.parentElement?.closest('[aria-hidden="true"]')) readable.push(node)
+                }
+
+                return readable
+                  .flatMap(node => {
+                    const range = document.createRange()
+
+                    range.selectNodeContents(node)
+                    return [...range.getClientRects()]
+                  })
+                  .some(
+                    rect =>
+                      rect.width > 0 &&
+                      (rect.left < Math.max(0, bounds.left) - 1 ||
+                        rect.right > Math.min(innerWidth, bounds.right) + 1 ||
+                        rect.bottom > bounds.bottom + 1)
+                  )
+              })
+              .map(copy => copy.textContent)
+          })
+        )
 
         expect(overflow, `Resume copy at ${width}px and ${size}% must fit`).toEqual([])
-        const overlap = await entries.evaluateAll(rows => rows.some(row => {
-          const date = row.querySelector('[data-resume-date]')?.getBoundingClientRect()
-          const heading = row.querySelector('h3')?.getBoundingClientRect()
+        const overlap = await entries.evaluateAll(rows =>
+          rows.some(row => {
+            const date = row.querySelector('[data-resume-date]')?.getBoundingClientRect()
+            const heading = row.querySelector('h3')?.getBoundingClientRect()
 
-          return date && heading && date.right > heading.left + 1 && date.bottom > heading.top + 1
-        }))
+            return date && heading && date.right > heading.left + 1 && date.bottom > heading.top + 1
+          })
+        )
 
         expect(overlap, 'Dates must not overlap their role headings').toBe(false)
         for (const link of await entries.locator('[data-resume-evidence-note] a').all()) {
@@ -142,8 +168,8 @@ test('Resume evidence links open the matching case studies without JavaScript', 
     { title: 'Optic Power', slug: 'optic-power' },
     { title: 'PADS', slug: 'pads' },
     { title: 'Datagran', slug: 'datagran' },
-    { title: 'Justbit.site', slug: 'justbit' },
-    { title: 'Nebular Technologies', slug: 'nebular' },
+    { title: 'Justbit', slug: 'justbit' },
+    { title: 'Nebular', slug: 'nebular' },
     { title: 'ReactJS Colombia', slug: 'react-js-colombia' }
   ]) {
     await page.goto('/resume/')

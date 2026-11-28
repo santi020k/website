@@ -1,17 +1,14 @@
 ---
+import { render } from 'astro:content'
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
 
-import { render } from 'astro:content'
-
 import Prose from '@/components/atoms/Prose.astro'
+import { getLocale } from '@/i18n'
 import ProjectLayout from '@/layouts/Projects.astro'
-
 import { getCachedProjects, getRelatedProjects } from '@/utils/content'
 import { getProjectTranslation, localizeProject } from '@/utils/content-translations'
 import { collectionDateSortProjects } from '@/utils/date'
 import { translatedHeadings } from '@/utils/translated-headings'
-
-import { getLocale } from '@/i18n'
 
 // If you're using an adaptor in SSR mode, getStaticPaths wont work -> https://docs.astro.build/en/guides/routing/#modifying-the-slug-example-for-ssr
 export const getStaticPaths = (async () => {
@@ -34,13 +31,14 @@ const rendered = locale === 'es' && translation ? await render(translation) : so
 const { Content } = rendered
 const { headings, ids: headingIds } = translatedHeadings(source.headings, rendered.headings)
 
-const relatedProjects = (await getRelatedProjects({
-  currentProjectId: project.id,
-  limit: 2,
-  technologies: project.data.technologies,
-  ...(project.data.typesId ? { typesId: project.data.typesId } : {})
-}))
-  .sort(collectionDateSortProjects)
+const relatedProjects = (
+  await getRelatedProjects({
+    currentProjectId: project.id,
+    limit: 2,
+    technologies: project.data.technologies,
+    kind: project.data.kind
+  })
+).sort(collectionDateSortProjects)
 ---
 
 <ProjectLayout translated={Boolean(translation)} headingIds={headingIds} project={project} headings={headings} relatedProjects={relatedProjects}>

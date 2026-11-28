@@ -1,0 +1,170 @@
+---
+/**
+ * The travel notebook as a studio index: one large row per country with its places, visits,
+ * and personal score, in data order (not a travel timeline). On a fine pointer the country's
+ * silhouette rises beside the cursor, like the work index reveals its covers. As each row
+ * enters, its rule draws in from the left and the row rises as one piece (the whole-row link's
+ * hit area is positioned against the row, so the row's own columns never move on their own).
+ * The rows keep the `#country-xx` ids that links and tests use.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+
+import { getCountryNotebooks } from '@/data/country'
+import { getLocale, localizePath } from '@/i18n'
+import { countryTranslator } from '@/i18n/country-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import { getLocalizedTravelCountries, getLocalizedVisitLabel } from '@/i18n/travel'
+
+import CountryShape from './CountryShape.astro'
+
+const pageLocale = getLocale(Astro.url.pathname)
+const t = pageTranslator(pageLocale)
+const countryCopy = countryTranslator(pageLocale)
+const countries = getLocalizedTravelCountries(pageLocale)
+const notebookByCode = new Map((await getCountryNotebooks()).map(({ country, entry }) => [country.code, entry]))
+const numberFormat = new Intl.NumberFormat(pageLocale)
+
+const rows = countries.map(country => {
+  const notebook = notebookByCode.get(country.code)
+
+  if (!notebook) throw new Error(`Missing notebook for ${country.code}`)
+
+  const score =
+    notebook.data.score === null
+      ? countryCopy('notRated')
+      : countryCopy('scoreValue', { score: numberFormat.format(notebook.data.score) })
+
+  return { country, href: localizePath(`/travel/${notebook.id}/`, pageLocale), id: country.code.toLowerCase(), score }
+})
+---
+
+<section id="travel-countries" class="mono-shell" data-travel-index aria-labelledby="country-list-heading">
+  <MonoHeading count={rows.length} headingId="country-list-heading" label={t('page.theNotebook')} title={`${t('page.placesIVeKept')} ${t('page.alongTheWay')}`}>
+    <p>{t('page.theCountriesCitiesAndRegionsI')}</p>
+  </MonoHeading>
+
+  <div data-travel-index-columns aria-hidden="true" data-mono-reveal>
+    <span class="mono-label">{t('v6.profile.travel.country')}</span>
+    <span class="mono-label">{t('v6.profile.travel.placesColumn')}</span>
+    <span class="mono-label">{t('v6.profile.travel.visitsColumn')}</span>
+  </div>
+
+  <ol data-travel-country-list role="list">
+    {rows.map(({ country, href, id, score }) => (
+      <li data-mono-reveal>
+        <article id={`country-${id}`} aria-labelledby={`country-name-${id}`} data-travel-row>
+          <span data-travel-row-rule data-motion-rule aria-hidden="true" />
+          <span data-travel-notebook-code aria-hidden="true">({country.code})</span>
+          <h3 id={`country-name-${id}`} data-travel-row-name>
+            <a data-travel-country-link href={href}><RollText>{country.name}</RollText><ArrowExchange direction="up-right" /></a>
+          </h3>
+          <div data-travel-row-places>
+            {country.places.length > 0 ?
+              <ul data-travel-place-list role="list">{country.places.map(place => <li>{place}</li>)}</ul> :
+              <p data-travel-home-copy>{t('page.iMFromColombiaThisIs')}</p>}
+            {country.note && <p data-travel-country-note>{country.note}</p>}
+          </div>
+          <div data-travel-row-visits>
+            <p data-travel-visit-label>{getLocalizedVisitLabel(country, pageLocale)}</p>
+            <p data-travel-experience>{countryCopy('experience')} <span aria-hidden="true">·</span> {score}</p>
+          </div>
+          <span data-travel-row-reveal aria-hidden="true"><CountryShape code={country.code} /></span>
+        </article>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  import { placeWithoutGlide } from '@/components/motion/row-cover'
+
+  // The silhouette rises in the free lane between the country name and the Places column, sized to stay inside the
+  // row's lines, and drifts along that lane as the pointer crosses the row. CSS shows it only for fine pointers
+  // without reduced motion, and only on rows this script found room in (data-travel-reveal-fits).
+  interface Lane {
+    end: number
+    fits: boolean
+    reveal: HTMLElement
+    rowLeft: number
+    rowWidth: number
+    size: number
+    start: number
+  }
+
+  const measureLane = (row: HTMLElement): Lane | null => {
+    const reveal = row.querySelector<HTMLElement>('[data-travel-row-reveal]')
+    const name = row.querySelector<HTMLElement>('[data-travel-country-link]')
+    const places = row.querySelector<HTMLElement>('[data-travel-row-places]')
+
+    if (!reveal || !name || !places) return null
+
+    const rowBounds = row.getBoundingClientRect()
+    const rowStyle = getComputedStyle(row)
+    const revealStyle = getComputedStyle(reveal)
+    const gap = Number.parseFloat(rowStyle.columnGap) || 0
+    const start = name.getBoundingClientRect().right - rowBounds.left + gap
+    const end = places.getBoundingClientRect().left - rowBounds.left - gap
+    const room = rowBounds.height - Number.parseFloat(rowStyle.paddingTop)
+    const size = Math.min(Number.parseFloat(revealStyle.maxWidth), end - start, room)
+    const fits = size >= Number.parseFloat(revealStyle.minWidth)
+
+    return { end, fits, reveal, rowLeft: rowBounds.left, rowWidth: rowBounds.width, size, start }
+  }
+
+  const followRows = () => {
+    for (const list of document.querySelectorAll<HTMLElement>('[data-travel-country-list]')) {
+      if (list.dataset.travelRevealBound === 'true') continue
+
+      list.dataset.travelRevealBound = 'true'
+
+      let activeRow: HTMLElement | null = null
+      let lane: Lane | null = null
+
+      list.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') return
+
+        const row = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-travel-row]') : null
+
+        if (!row) return
+
+        const entered = row !== activeRow
+
+        if (entered) {
+          activeRow = row
+
+          lane = measureLane(row)
+
+          row.toggleAttribute('data-travel-reveal-fits', lane?.fits ?? false)
+        }
+
+        if (!lane?.fits) return
+
+        const progress = Math.min(1, Math.max(0, (event.clientX - lane.rowLeft) / lane.rowWidth))
+        const left = lane.start + progress * (lane.end - lane.start - lane.size)
+        const { reveal, size } = lane
+
+        if (entered) {
+          placeWithoutGlide(reveal, () => {
+            reveal.style.setProperty('--reveal-size', `${size}px`)
+
+            reveal.style.setProperty('--reveal-left', `${left}px`)
+          })
+
+          return
+        }
+
+        reveal.style.setProperty('--reveal-left', `${left}px`)
+      })
+
+      list.addEventListener('pointerleave', () => {
+        activeRow = null
+
+        lane = null
+      })
+    }
+  }
+
+  document.addEventListener('astro:page-load', followRows)
+</script>

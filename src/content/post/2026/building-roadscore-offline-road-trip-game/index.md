@@ -2,12 +2,12 @@
 title: "Building RoadScore: An Offline Road-Trip Game for One Shared Phone"
 description: "How I designed RoadScore around a co-pilot, an offline catalog, flexible trip sessions, and privacy boundaries that keep game data on the device."
 publishDate: "4 Sep 2026"
-tags: ["roadscore", "expo", "react-native", "offline-first", "game-development", "accessibility"]
+tags: ["product-engineering", "mobile", "architecture", "gaming", "accessibility"]
 draft: false
 postType: "Case Study"
 coverImage:
   src: "./cover.webp"
-  alt: "An abstract phone and three connected game cards arranged around an orange route through a purple landscape"
+  alt: "A phone-like slab and a fan of blank cards beside a curving road, with three pawns gathered around the cards and a fourth alone on the road ahead"
 ---
 
 Road trips have a peculiar kind of empty time. Everyone is together, but the usual phone experience pulls each person into a separate screen. I wanted to build something that moved in the opposite direction: one phone, one shared game, and more reasons to look out the window or talk to the people in the car.
