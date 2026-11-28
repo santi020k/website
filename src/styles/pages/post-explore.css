@@ -26,6 +26,9 @@
 }
 
 [data-post-explore-head] h2 {
+  /* Stay inside the column where the browser cannot hyphenate a long word (Chromium on Linux). */
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   color: hsl(var(--ink));
   font-size: clamp(2.25rem, 4.2vw, calc(4.25 * var(--u)));
