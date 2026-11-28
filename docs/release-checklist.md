@@ -19,9 +19,9 @@ version bump and changelog after integration into `main`.
   contract in [website history](website-history.md), and assemble it under `/v5/`.
 - [x] Add the v6 chapter and the v5 archive to `/history/` with desktop and mobile captures
   (`pnpm run history:screenshots`), and update the history copy that names v5 as current.
-- [ ] Recapture the v6 history images (`pnpm run history:screenshots`) once the home page is final,
+- [x] Recapture the v6 history images (`pnpm run history:screenshots`) once the home page is final,
   and update `tests/archive/website-history.spec.ts` for the monochrome `/history/` markup.
-- [ ] Regenerate the macOS visual baselines that the new palette, type, and home change:
+- [x] Regenerate the macOS visual baselines that the new palette, type, and home change:
   `pnpm exec playwright test --update-snapshots` for the home, about, blog, portfolio,
   speaking, technologies, not-found, and Spanish visual specs.
 - [ ] Update the specs that still expect the removed footer invitation (every route now has
@@ -35,7 +35,7 @@ version bump and changelog after integration into `main`.
 - [x] Freeze v1–v4 as built archives in `packages/website-history/archives/`
   (`pnpm run history:freeze vN <dist>`), checked against `archives.json` during assembly, and
   remove `apps/v1`–`apps/v4`. v5 still builds from `apps/v5`.
-- [ ] v5.4.0 never deployed on its own: its CI changes ship inside v6.0.0, and its changelog entry
+- [x] v5.4.0 never deployed on its own: its CI changes ship inside v6.0.0, and its changelog entry
   stays. Tag `v5.4.0` on the `release/v5.4.0` head (`6eb57b14`) so the entry has a tag; do not
   create a GitHub Release or deployment for it.
 
@@ -46,9 +46,9 @@ version bump and changelog after integration into `main`.
   coverage, the assembled production build, Lighthouse budgets and stable Chromium.
 - [ ] `pnpm run audit` passes at moderate severity and above.
 - [ ] Firefox, WebKit and the mobile Playwright projects pass against the same build.
-- [ ] Changed social cards were regenerated with `pnpm run generate:og` on macOS, and the refreshed
+- [x] Changed social cards were regenerated with `pnpm run generate:og` on macOS, and the refreshed
   `.og-cache.json` is committed.
-- [ ] Résumé PDFs are current (`pnpm run check:cv`); run `pnpm run generate:cv` after UI changes.
+- [x] Résumé PDFs are current (`pnpm run check:cv`); run `pnpm run generate:cv` after UI changes.
 - [ ] A fresh independent reviewer has inspected the complete diff against `main`
   and the findings have been addressed before the first push.
 
