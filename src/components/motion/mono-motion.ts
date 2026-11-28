@@ -323,7 +323,7 @@ const aboutOpening = () => {
   const timeline = gsap.timeline({ paused: true, defaults: { ease: ease.out } })
 
   gsap.set(letters, { yPercent: 115 })
-  gsap.set([...index, ...details], { autoAlpha: 0, y: 18 })
+  gsap.set([...index, ...details], { opacity: 0, y: 18 })
   gsap.set(marks, { scaleX: 0 })
 
   timeline.to(letters, { yPercent: 0, duration: 0.9, stagger: 0.015 })
@@ -335,10 +335,10 @@ const aboutOpening = () => {
   }
 
   timeline
-    .to(index, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.18)
+    .to(index, { opacity: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.18)
     .to(marks, { scaleX: 1, duration: 0.45, stagger: 0.06, ease: ease.soft }, 0.25)
     .call(blinkCaret, [marks], '>')
-    .to(details, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.3)
+    .to(details, { opacity: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.3)
 
   return timeline
 }
@@ -375,12 +375,12 @@ const workOpening = () => {
   openingStep(timeline, letters, { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.022 }, 0)
   openingStep(timeline, lines, { yPercent: 105 }, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.12)
   // Where CSS opens the heading whole, its count rises with it.
-  openingStep(timeline, headingCounts(heading), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.45)
+  openingStep(timeline, headingCounts(heading), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.45)
   openingStep(
     timeline,
     all('.mono-kicker, [data-work-stage-actions] > *', stage),
-    { autoAlpha: 0, y: 16 },
-    { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05 },
+    { opacity: 0, y: 16 },
+    { opacity: 1, y: 0, duration: 0.7, stagger: 0.05 },
     0.2
   )
 
@@ -416,11 +416,11 @@ const pageOpening = () => {
   step(letters, { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: letterStagger }, 0)
 
   // Where CSS opens the title whole, its count rises with it.
-  step(headingCounts(splitTitle), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.45)
+  step(headingCounts(splitTitle), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.45)
 
   step(lines, { yPercent: 105 }, { yPercent: 0, duration: 0.9, stagger: 0.05 }, 0.1)
 
-  step(details, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.18)
+  step(details, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.18)
 
   const typed = step(marks, { scaleX: 0 }, { scaleX: 1, duration: 0.45, stagger: 0.06, ease: ease.soft }, 0.25)
 
@@ -679,7 +679,7 @@ const revealTitles = () => {
 
         gsap.from(chars, { yPercent: 115, duration: 1, ease: ease.out, stagger: 0.022, scrollTrigger })
 
-        if (counts.length > 0) gsap.from(counts, { autoAlpha: 0, duration: 0.6, delay: 0.45, scrollTrigger })
+        if (counts.length > 0) gsap.from(counts, { opacity: 0, duration: 0.6, delay: 0.45, scrollTrigger })
       }
     })
   }
@@ -901,7 +901,7 @@ const revealYears = () => {
       return () =>
         gsap.from(words, {
           yPercent: 100,
-          autoAlpha: 0,
+          opacity: 0,
           duration: 0.9,
           ease: ease.out,
           stagger: 0.012,
