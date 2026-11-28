@@ -5,11 +5,12 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 test('project hero shows the core stack and reveals every remaining technology', async ({ page }) => {
   await page.goto('/portfolio/smith-commerce/')
 
-  const stack = page.locator('[data-project-stack]')
+  // v6 lists the stack as a fact row (CaseFacts) beside the focus areas.
+  const stack = page.locator('[data-case-fact="stack"]')
   await expect(stack).toHaveCount(1)
   await expect(page.getByRole('heading', { name: 'Core stack', exact: true })).toHaveCount(0)
-  await expect(page.locator('[data-project-sidebar] [data-project-focus]')).toHaveCount(1)
-  await expect(page.locator('[data-project-sidebar] [data-project-outcomes]')).toHaveCount(0)
+  await expect(page.locator('[data-case-facts] [data-case-fact="focus"]')).toHaveCount(1)
+  await expect(page.locator('[data-case-facts] [data-project-outcomes]')).toHaveCount(0)
   await expect(page.locator('.prose-project [data-project-outcomes]')).toHaveCount(1)
   const disclosure = stack.locator('details')
   const trigger = stack.locator('summary')
@@ -33,17 +34,25 @@ test('project hero shows the core stack and reveals every remaining technology',
 test('project hero is the only stack and reveals technologies with keyboard and pointer', async ({ page }) => {
   await page.goto('/portfolio/lumen-ui/')
 
-  const stack = page.locator('[data-project-stack]')
+  // v6 lists the stack as a fact row (CaseFacts) beside the focus areas.
+  const stack = page.locator('[data-case-fact="stack"]')
   await expect(stack).toHaveCount(1)
   await expect(page.getByRole('heading', { name: 'Core stack', exact: true })).toHaveCount(0)
-  await expect(page.locator('[data-project-sidebar] [data-project-focus]')).toHaveCount(1)
-  await expect(page.locator('[data-project-sidebar] [data-project-outcomes]')).toHaveCount(0)
+  await expect(page.locator('[data-case-facts] [data-case-fact="focus"]')).toHaveCount(1)
+  await expect(page.locator('[data-case-facts] [data-project-outcomes]')).toHaveCount(0)
   await expect(page.locator('.prose-project [data-project-outcomes]')).toHaveCount(1)
   const disclosure = stack.locator('details')
   const trigger = stack.locator('summary')
   const extraTechnology = stack.getByRole('listitem').filter({ hasText: /^Accessibility$/ })
 
-  await expect(stack.locator('[data-project-stack-preview] li')).toHaveText(['Astro', 'React.js', 'Web Components', 'TypeScript', 'CSS', 'Tailwind CSS'])
+  await expect(stack.getByRole('list', { name: 'Core technologies' }).getByRole('listitem')).toHaveText([
+    'Astro',
+    'React.js',
+    'Web Components',
+    'TypeScript',
+    'CSS',
+    'Tailwind CSS'
+  ])
   await expect(stack.locator('li:visible')).toHaveCount(6)
   await expect(trigger).toHaveText('More technologies (12)')
   await expect(extraTechnology).toBeHidden()
@@ -60,12 +69,17 @@ test('project hero is the only stack and reveals technologies with keyboard and 
 })
 
 test('hero stack retains legacy fragments and its disclosure without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } })
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    reducedMotion: 'reduce',
+    viewport: { width: 390, height: 844 }
+  })
   const page = await context.newPage()
-  await page.goto('/portfolio/lumen-ui/#sidebar-stack')
+  // v6 dropped the v5 #sidebar-stack anchor (4ba572b9); the stack row keeps #technologies.
+  await page.goto('/portfolio/lumen-ui/#technologies')
 
-  const hero = page.locator('[data-project-stack]')
-  await expect(hero.getByRole('heading', { name: 'Stack', exact: true })).toBeInViewport()
+  const hero = page.locator('[data-case-fact="stack"]')
+  await expect(hero.getByRole('term')).toBeInViewport()
   const heroTrigger = hero.locator('summary')
   await expect(hero.getByRole('link')).toHaveCount(6)
   await heroTrigger.scrollIntoViewIfNeeded()
@@ -75,7 +89,7 @@ test('hero stack retains legacy fragments and its disclosure without JavaScript'
   await expect(hero.getByRole('link')).toHaveCount(18)
 
   await expect(hero.getByRole('link', { name: 'AI-assisted Development', exact: true })).toBeVisible()
-  await expect(page.locator('[data-project-sidebar] [data-project-stack]')).toHaveCount(0)
+  await expect(page.locator('[data-case-stack-more]')).toHaveCount(1)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   await context.close()
 })

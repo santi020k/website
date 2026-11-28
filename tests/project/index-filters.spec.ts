@@ -8,11 +8,11 @@ test.describe('Index filters', () => {
   test('filters blog topics and announces the result count', async ({ page }) => {
     await page.goto('/blog/tags/')
 
-    const opening = page.locator('[data-topic-opening]')
+    const opening = page.locator('[data-mono-stage]')
     const totalTopics = await page.locator('#tags-list > [data-label]').count()
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Browse by topic.')
-    await expect(opening.locator('[data-topic-total]')).toHaveText(`${totalTopics} topics`)
+    await expect(opening.locator('[data-topic-total]')).toHaveText(String(totalTopics))
     await expect(opening.getByRole('link', { name: 'Back to blog' })).toHaveAttribute('href', '/blog/')
     await expect(opening.getByRole('link', { name: 'Prefer a connected reading path?' })).toHaveAttribute(
       'href',
@@ -20,7 +20,7 @@ test.describe('Index filters', () => {
     )
 
     await page.getByRole('searchbox', { name: 'Find a topic' }).fill('accessibility')
-    await expect(opening.locator('[data-topic-total]')).toHaveText(`${totalTopics} topics`)
+    await expect(opening.locator('[data-topic-total]')).toHaveText(String(totalTopics))
 
     await expect(page.locator('#tag-filter-status')).toHaveText('1 topic found.')
     await expect(page.locator('#tags-list > [data-label]:visible')).toHaveCount(1)
@@ -39,7 +39,7 @@ test.describe('Index filters', () => {
     await expect(page.locator('#tags-list > [data-label]:visible')).toHaveCount(await topics.count())
   })
 
-  test('named topics match readable labels and legacy slugs, then restore count order', async ({ page }) => {
+  test('named topics match readable labels and legacy slugs, then restore alphabetical order', async ({ page }) => {
     await page.goto('/blog/tags/')
     const entries = page.locator('#tags-list > [data-label]')
     const initialOrder = await entries.evaluateAll(items => items.map(item => item.getAttribute('data-label')))
@@ -62,13 +62,17 @@ test.describe('Index filters', () => {
       await expect(page.locator('#tag-filter-status')).toHaveText('1 topic found.')
     }
     await search.fill('')
+    // The directory opens alphabetically; "By count" orders by frequency and "A → Z" restores it.
+    await page.getByRole('button', { name: 'By count' }).press('Enter')
+    const counts = await entries.evaluateAll(items => items.map(item => Number(item.getAttribute('data-count'))))
+
+    expect(counts).toEqual([...counts].sort((a, b) => b - a))
     await page.getByRole('button', { name: 'A → Z' }).press('Enter')
     const names = await entries
       .locator('[data-topic-name]')
       .evaluateAll(elements => elements.map(element => element.textContent))
 
-    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
-    await page.getByRole('button', { name: 'By count' }).press('Enter')
+    expect(names).toEqual([...names].sort((a, b) => (a ?? '').localeCompare(b ?? '')))
     expect(await entries.evaluateAll(items => items.map(item => item.getAttribute('data-label')))).toEqual(initialOrder)
   })
 
@@ -91,11 +95,13 @@ test.describe('Index filters', () => {
         await expect(link).toHaveAccessibleName('Developer experience 16 posts')
         await link.scrollIntoViewIfNeeded()
         const resting = await link.boundingBox()
-        const background = await link.evaluate(element => getComputedStyle(element).backgroundColor)
+        const color = await link.evaluate(element => getComputedStyle(element).color)
+        const fillOpacity = () => link.evaluate(element => getComputedStyle(element, '::before').opacity)
 
         await link.hover()
-        await expect(link).not.toHaveCSS('background-color', background)
-        await expect(link.locator('[data-topic-name]')).toHaveCSS('text-decoration-line', 'underline')
+        // The row fills with ink from below (data-mono-row-fill) and its copy turns to paper.
+        await expect(link).not.toHaveCSS('color', color)
+        await expect.poll(fillOpacity).toBe('1')
         await expect(link.locator('[data-arrow-track]')).toHaveCSS('animation-name', 'arrow-exchange')
         expect(await link.boundingBox()).toEqual(resting)
         await page.mouse.move(0, 0)
@@ -103,7 +109,7 @@ test.describe('Index filters', () => {
         await expect(link).toHaveCSS('outline-style', 'solid')
         await expect(link.locator('[data-topic-arrow]')).toHaveAttribute('aria-hidden', 'true')
         await page.emulateMedia({ reducedMotion: 'reduce' })
-        await expect(link).toHaveCSS('transition-property', 'none')
+        await expect(link.locator('[data-topic-name]')).toHaveCSS('transition-property', 'none')
         await expect(link.locator('[data-arrow-track]')).toHaveCSS('animation-name', 'none')
         await page.keyboard.press('Enter')
         await expect(page).toHaveURL('/blog/tags/developer-experience/')
@@ -120,7 +126,9 @@ test.describe('Index filters', () => {
 
     await expect(page.locator('#technology-filter-status')).toHaveText('1 technology found.')
     await expect(page.locator('[data-technology-item]:visible')).toHaveCount(1)
-    await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName('TypeScript Core 21 entries')
+    await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName(
+      'TypeScript Core 21 projects 13 posts Since 2014'
+    )
     await expect(page.locator('[data-technology-groups]')).toBeHidden()
 
     await search.fill('not-a-real-technology')

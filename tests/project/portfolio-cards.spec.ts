@@ -1,10 +1,16 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+// /portfolio/ lists every case study as a text-first index row (PortfolioRows.astro): the
+// index, a cover thumbnail, the title, the role, the first outcome, the year mark, and an arrow.
+const caseStudyCount = 24
+
+const startsWith = (text: string) => new RegExp(`^${text.replaceAll(/[$()*+.?[\\\]^{|}]/gu, '\\$&')} `, 'u')
+
 for (const theme of ['light', 'dark']) {
   for (const width of [320, 390, 768, 1440]) {
     for (const textSize of [100, 200]) {
-      test(`layered portfolio cards preserve content at ${width}px, ${textSize}% in ${theme}`, async ({ page }) => {
+      test(`portfolio index rows preserve content at ${width}px, ${textSize}% in ${theme}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 1000 })
         await page.emulateMedia({ reducedMotion: 'reduce' })
         await page.addInitScript(value => {
@@ -15,99 +21,115 @@ for (const theme of ['light', 'dark']) {
           document.documentElement.style.fontSize = `${size}%`
         }, textSize)
         await page.evaluate(() => document.fonts.ready)
-        const cards = page.locator('[data-portfolio-project]')
+        const rows = page.locator('[data-portfolio-row]')
 
-        await expect(cards).toHaveCount(7)
-        await expect(cards.first().locator('[data-portfolio-value]')).toHaveText(['35 → 98', '75% less'])
-        for (const card of await cards.all()) {
-          const link = card.locator('a')
+        await expect(rows).toHaveCount(caseStudyCount)
+        await expect(rows.first().locator('[data-portfolio-row-outcome]')).toHaveText(
+          'Marcone: Lighthouse score improved from 35 to 98'
+        )
+        for (const row of await rows.all()) {
+          await expect(row).toHaveAttribute('href', /^\/portfolio\/.+\/$/u)
+          await expect(row.getByRole('heading', { level: 3 })).toHaveCount(1)
+          const title = await row.locator('h3').innerText()
 
-          await expect(link).toHaveCount(1)
-          await expect(link).toHaveAttribute('href', /^\/portfolio\/.+\/$/u)
-          const title = await card.locator('h3').innerText()
+          await expect(row).toHaveAccessibleName(startsWith(title))
+          const geometry = await row.evaluate(element => {
+            const bounds = element.getBoundingClientRect()
+            const heading = element.querySelector('[data-portfolio-row-title]')
+            const thumb = element.querySelector('[data-portfolio-row-thumb]')
 
-          await expect(link).toHaveAccessibleName(`Read case study: ${title}`)
-          const geometry = await card.evaluate(element => {
-            const body = element.querySelector('[data-portfolio-project-body]')
-            const visual = element.querySelector('[data-portfolio-visual]')
-            const status = element.querySelector('[data-project-status]')
-
-            if (!body || !visual || !status) throw new Error('Incomplete portfolio card')
-            const bounds = body.getBoundingClientRect()
-            const cover = visual.getBoundingClientRect()
-            const badge = status.getBoundingClientRect()
-            const clipped = [...body.querySelectorAll('[data-portfolio-title], [data-portfolio-role], [data-portfolio-description], [data-portfolio-date], [data-portfolio-label], [data-portfolio-value], [data-portfolio-action], [data-portfolio-technologies]')].some(child => {
+            if (!heading || !thumb) throw new Error('Incomplete portfolio row')
+            const titleBounds = heading.getBoundingClientRect()
+            const cover = thumb.getBoundingClientRect()
+            const clipped = [
+              ...element.querySelectorAll(
+                '[data-portfolio-row-title], [data-portfolio-row-role], [data-portfolio-row-outcome], [data-portfolio-row-year], [data-portfolio-row-arrow]'
+              )
+            ].some(child => {
               const rect = child.getBoundingClientRect()
-              const style = getComputedStyle(child)
 
-              return rect.left < bounds.left || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1 ||
-                child.scrollWidth > child.clientWidth + 1 || style.webkitLineClamp !== 'none'
+              // Narrow rows hide the decorative arrow (display: none), which leaves no box to check.
+              return (
+                rect.width > 0 &&
+                (rect.left < bounds.left - 1 ||
+                  rect.right > bounds.right + 1 ||
+                  rect.bottom > bounds.bottom + 1 ||
+                  child.scrollWidth > child.clientWidth + 1)
+              )
             })
+            // Only the outcome may clamp; the title and role are always read in full.
+            const clamped = [...element.querySelectorAll('[data-portfolio-row-title], [data-portfolio-row-role]')].some(
+              child => getComputedStyle(child).webkitLineClamp !== 'none'
+            )
+            const thumbVisible = getComputedStyle(thumb).opacity !== '0' && cover.width > 0
 
             return {
+              clamped,
               clipped,
-              overlap: Math.min(cover.right, bounds.right) > Math.max(cover.left, bounds.left) &&
-                Math.min(cover.bottom, bounds.bottom) > Math.max(cover.top, bounds.top),
-              statusCovered: badge.right > bounds.left && badge.left < bounds.right &&
-                badge.bottom > bounds.top && badge.top < bounds.bottom
+              titleCovered:
+                thumbVisible &&
+                cover.right > titleBounds.left &&
+                cover.left < titleBounds.right &&
+                cover.bottom > titleBounds.top &&
+                cover.top < titleBounds.bottom
             }
           })
 
           expect(geometry.clipped).toBe(false)
-          expect(geometry.overlap).toBe(true)
-          expect(geometry.statusCovered).toBe(false)
+          expect(geometry.clamped).toBe(false)
+          expect(geometry.titleCovered).toBe(false)
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       })
     }
   }
 
-  test(`layered portfolio hover preserves geometry and readable project colors in ${theme}`, async ({ page }) => {
+  test(`portfolio index hover preserves geometry and readable colors in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.addInitScript(value => {
       localStorage.setItem('theme', value)
     }, theme)
     await page.goto('/portfolio/')
     await page.evaluate(() => document.fonts.ready)
-    for (const card of await page.locator('[data-portfolio-project]').all()) {
-      const link = card.locator('a')
-      const title = card.locator('h3')
+    for (const row of await page.locator('[data-portfolio-row]').all()) {
+      const title = row.locator('h3')
 
-      await card.scrollIntoViewIfNeeded()
+      await row.scrollIntoViewIfNeeded()
       await page.mouse.move(0, 0)
-      const restingBounds = await card.boundingBox()
+      const restingBounds = await row.boundingBox()
       const restingColor = await title.evaluate(element => getComputedStyle(element).color)
 
-      await link.hover()
-      await card.evaluate(async element => {
+      await row.hover()
+      await row.evaluate(async element => {
         await Promise.all(element.getAnimations({ subtree: true }).map(animation => animation.finished))
       })
-      expect(await card.boundingBox()).toEqual(restingBounds)
+      expect(await row.boundingBox()).toEqual(restingBounds)
       await expect(title).not.toHaveCSS('color', restingColor)
       const hoverColor = await title.evaluate(element => getComputedStyle(element).color)
 
-      const audit = await new AxeBuilder({ page }).include('[data-portfolio-project]:hover').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+      const audit = await new AxeBuilder({ page })
+        .include('[data-portfolio-row]:hover')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze()
 
       expect(audit.violations).toEqual([])
       await page.mouse.move(0, 0)
       await page.keyboard.press('Tab')
-      await link.focus()
+      await row.focus()
       await expect(title).toHaveCSS('color', hoverColor)
-      await link.evaluate(element => {
-        element.blur()
-      })
+      await row.blur()
     }
   })
 }
 
-test('layered portfolio actions navigate to the same case study as keyboard activation', async ({ page }) => {
+test('portfolio index rows navigate to the same case study as keyboard activation', async ({ page }) => {
   await page.goto('/portfolio/')
-  const card = page.locator('[data-portfolio-project]').first()
+  const row = page.locator('[data-portfolio-row]').first()
 
-  await card.locator('a').click({ position: { x: 30, y: 30 } })
+  await row.click({ position: { x: 30, y: 30 } })
   await expect(page).toHaveURL('/portfolio/smith-commerce/')
   await page.goto('/portfolio/')
-  await card.locator('a').focus()
+  await row.focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL('/portfolio/smith-commerce/')
 })

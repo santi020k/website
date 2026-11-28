@@ -44,6 +44,9 @@
   display: grid;
   gap: 0.25rem;
   min-width: 0;
+  /* At 200% text on a phone the copy column is narrower than a long word ("Experiments",
+     "Independent"): let words break instead of spilling past the row. */
+  overflow-wrap: anywhere;
 }
 
 [data-portfolio-path-title] {
@@ -134,6 +137,31 @@
 
 :root[data-theme="santi020k-dark"] [data-portfolio-path-arrow] {
   background: hsl(var(--surface-strong));
+}
+
+/* Large text on a phone (200% at 320–390px): the index and arrow columns would squeeze the
+   copy to a few characters, so they share a row above the copy, which takes the full width. */
+@container mono-stage (width < 16rem) {
+  [data-portfolio-paths] a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  [data-portfolio-path-index] {
+    grid-row: 1;
+    padding-top: 0;
+  }
+  [data-portfolio-path-arrow] {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  [data-portfolio-path-copy] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  /* The title follows the stage's width, so "independientes" stays whole. */
+  [data-portfolio-path-title] {
+    font-size: min(calc(1.25 * var(--u)), 11cqi);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -26,14 +26,20 @@ for (const theme of ['light', 'dark']) {
         await expect(links).toHaveCount(chapter.count)
         await expect(folio.locator('h4')).toHaveCount(3)
         await expect(folio.locator('h3')).toHaveAttribute('id', chapter.id)
-        await expect(links.filter({ has: page.locator('[data-technical-name]', { hasText: /^React$/u }) })).toHaveAttribute('href', '/technologies/react-js/')
+        await expect(
+          links.filter({ has: page.locator('[data-technical-name]', { hasText: /^React$/u }) })
+        ).toHaveAttribute('href', '/technologies/react-js/')
         await expect(folio.getByRole('link', { name: 'All technologies' })).toHaveAttribute('href', '/technologies/')
         for (const textSize of [100, 200]) {
           await page.evaluate(size => {
             document.documentElement.style.fontSize = `${size}%`
           }, textSize)
           await folio.scrollIntoViewIfNeeded()
-          expect(await folio.locator('a, h3, h4, p').evaluateAll(elements => elements.some(element => element.scrollWidth > element.clientWidth + 1))).toBe(false)
+          expect(
+            await folio
+              .locator('a, h3, h4, p')
+              .evaluateAll(elements => elements.some(element => element.scrollWidth > element.clientWidth + 1))
+          ).toBe(false)
           const heights = await links.evaluateAll(els => els.map(el => el.getBoundingClientRect().height))
 
           expect(Math.min(...heights)).toBeGreaterThanOrEqual(44)
@@ -48,21 +54,29 @@ for (const theme of ['light', 'dark']) {
         await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
         await expect(links.nth(1)).toBeFocused()
       }
-      const results = await new AxeBuilder({ page }).include('[data-technical-highlights]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+      const results = await new AxeBuilder({ page })
+        .include('[data-technical-highlights]')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze()
 
       expect(results.violations).toEqual([])
     })
   }
 }
 
-test('technology connections match real destination counts and preserve chapter navigation', async ({ page, request }) => {
+test('technology connections match real destination counts and preserve chapter navigation', async ({
+  page,
+  request
+}) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(route)
-  const connections = await page.locator('[data-technical-link]').evaluateAll(elements => elements.map(element => ({
-    href: element.getAttribute('href'),
-    count: Number.parseInt(element.querySelector('[data-technical-count]')?.textContent ?? '', 10)
-  })))
+  const connections = await page.locator('[data-technical-link]').evaluateAll(elements =>
+    elements.map(element => ({
+      href: element.getAttribute('href'),
+      count: Number.parseInt(element.querySelector('[data-technical-count]')?.textContent ?? '', 10)
+    }))
+  )
   const uniqueConnections = new Map(connections.map(connection => [connection.href, connection]))
 
   for (const connection of uniqueConnections.values()) {
@@ -75,14 +89,21 @@ test('technology connections match real destination counts and preserve chapter 
   }
   for (const chapter of chapters) {
     await page.goto(`${route}#${chapter.id}`)
-    await expect(page.locator(`[data-project-desktop-toc] [data-reading-contents] a[href="#${chapter.id}"]`)).toHaveAttribute('aria-current', 'location')
+    await expect(page.locator(`[data-case-contents-list] a[href="#${chapter.id}"]`)).toHaveAttribute(
+      'aria-current',
+      'location'
+    )
     await expect(page.locator(`#${chapter.id}`)).toBeInViewport()
   }
-  await expect(page.locator('[data-project-desktop-toc] [data-reading-contents] a[href*="-group-"]')).toHaveCount(0)
+  await expect(page.locator('[data-case-contents-list] a[href*="-group-"]')).toHaveCount(0)
 })
 
 test('technology connections work without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 900 } })
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    reducedMotion: 'reduce',
+    viewport: { width: 390, height: 900 }
+  })
   const page = await context.newPage()
 
   try {
