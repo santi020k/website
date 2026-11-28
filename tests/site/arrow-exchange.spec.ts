@@ -133,7 +133,7 @@ test.describe('Pointer arrow exchange', () => {
       expect(unowned).toEqual([])
       await page.emulateMedia({ reducedMotion: 'no-preference' })
 
-      // A stage opening hides its actions with `visibility: hidden` until it reveals them, so a lazy
+      // The home scroll cue stays `visibility: hidden` until the opening reveals it, so a lazy
       // `:visible` `.first()` can focus one link and then assert on another. Pin the first focusable
       // arrow link by its index and use that one element for the whole check. Scroll reveals only
       // fade (opacity), which leaves a link focusable, so opacity is not part of the choice.
