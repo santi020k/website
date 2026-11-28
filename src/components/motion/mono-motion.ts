@@ -1008,7 +1008,9 @@ const rollYearMarks = () => {
 // position, so they are left alone.
 const finishEntrancesOnFocus = (opening: gsap.core.Timeline | undefined) => {
   const onFocus = (event: FocusEvent) => {
-    if (!(event.target instanceof Element)) return
+    // Keyboard focus only: finishing an entrance under a pointer press would move the target
+    // between mousedown and mouseup, and the click would miss it.
+    if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return
 
     if (opening && opening.progress() < 1) opening.progress(1)
 
