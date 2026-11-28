@@ -87,6 +87,9 @@ const caseStudy = project.data.caseStudy
 const hasProductPreviews =
   Boolean(project.data.previews) && headings.some(heading => heading.slug === 'inside-the-product')
 const destination = getProjectPrimaryDestination(project.data)
+// The stage's destinations nav is a landmark, so it renders only when it has a link to offer.
+const hasStageDestinations =
+  Boolean(destination) || hasProductPreviews || Boolean(project.data.liveDemoUrl && project.data.githubUrl)
 const cover = getProjectCoverForUsage(project.data.coverImage, 'hero')
 const hasCover = Boolean(cover && project.data.coverImage)
 // The stage label carries the type and the span in full years, like "(Career 2014–2026)".
@@ -188,6 +191,7 @@ const breadcrumbs = [
           <div data-mono-stage-copy>
             <p lang={project.data.contentLocale}>{project.data.description}</p>
           </div>
+          {hasStageDestinations && (
           <nav aria-label={t('collection.projectDestinations')} data-case-actions data-mono-stage-actions id="project-destinations">
             {destination && (
               <a class="mono-pill" href={destination.href} rel="noopener noreferrer" target="_blank"><RollText>{localizeCollectionSource(locale, destination.action)}</RollText> <ArrowExchange direction="up-right" /></a>
@@ -199,6 +203,7 @@ const breadcrumbs = [
               <a class="mono-text-link" href={project.data.githubUrl} rel="noopener noreferrer" target="_blank"><RollText>{t('collection.openRepository')}</RollText> <ArrowExchange direction="up-right" /></a>
             )}
           </nav>
+          )}
         </div>
       </div>
     </section>
