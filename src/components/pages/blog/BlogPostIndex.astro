@@ -62,7 +62,7 @@ const rows = posts.map((post, index) => {
   <ol aria-labelledby={labelledBy} data-blog-index data-motion-stagger>
     {rows.map(row => (
       <li data-blog-index-item>
-        <a aria-describedby={`${row.id}-meta`} aria-labelledby={`${row.id}-title`} data-blog-row href={row.href}>
+        <a data-blog-row href={row.href}>
           <span aria-hidden="true" data-blog-row-index>({row.number})</span>
           <span id={`${row.id}-meta`} data-blog-row-meta>
             <time datetime={row.datetime}>{row.date}</time>

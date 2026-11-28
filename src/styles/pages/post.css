@@ -1215,6 +1215,15 @@ main:has([data-article-skip]:focus) {
     background: var(--color-mono-night);
   }
 
+  /* The horizontal-scroll hint sits on the night frame too, so it takes the soft white. */
+  [data-post-page]
+    [data-article-prose]
+    [data-package-manager-code-tabs][data-slot="code-tabs"]
+    [data-scroll-cue-message]:not([hidden]) {
+    border-top-color: hsl(0 0% 100% / 0.12);
+    color: hsl(0 0% 100% / 0.68);
+  }
+
   [data-post-page] [data-article-prose] [data-package-manager-code-tabs][data-slot="code-tabs"] :is(code, code span) {
     color: var(--shiki-dark, var(--shiki-light, #fff));
     font-style: var(--shiki-dark-font-style, var(--shiki-light-font-style, normal));
