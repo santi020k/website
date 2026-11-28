@@ -163,6 +163,15 @@
   }
 }
 
+/* Enlarged text on a phone leaves too little width beside the indicator for whole words, so
+   the status message moves below it. */
+@container mono-page (width < 30rem) {
+  [data-offline-status] {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
 /* ─── Themes, contrast, and print ──────────────────────────────────────────── */
 :root[data-theme="santi020k-dark"] [data-offline-status] {
   border-top-color: hsl(var(--line));
