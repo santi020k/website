@@ -3,6 +3,7 @@ import { defineCollection, reference } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { postTranslationSchema, projectTranslationSchema } from './content-translations'
+import { blogTopicIds } from './data/blog-topics'
 import { projectPurposeIds } from './data/project-purposes'
 import { travelNotesSchema } from './data/travel-notes-schema'
 import { parseContentDate } from './utils/content-date'
@@ -169,17 +170,15 @@ const project = defineCollection({
           })
           .optional(),
         relevanceWeight: z.number().int().min(0).max(100).default(0),
-        // type
-        typesId: z.enum(['professional', 'personal', 'experimental', 'community']).optional(),
-        purpose: z.enum(projectPurposeIds).optional(),
-        orderInTypes: z.number().optional()
-        // End
+        // Where the entry lives: /work/ (roles and client work), /projects/ (independent builds), or community.
+        kind: z.enum(['work', 'project', 'community']),
+        purpose: z.enum(projectPurposeIds).optional()
       })
       .superRefine((project, context) => {
-        if (project.typesId === 'personal' && !project.purpose) {
+        if (project.kind === 'project' && !project.purpose) {
           context.addIssue({
             code: 'custom',
-            message: 'Personal projects must declare a browsing purpose.',
+            message: 'Independent projects must declare a browsing purpose.',
             path: ['purpose']
           })
         }
@@ -226,7 +225,8 @@ const post = defineCollection({
             src: image()
           })
           .optional(),
-        tags: z.array(z.string()).default([]).transform(removeDuplicates),
+        // Topics come from a fixed vocabulary (src/data/blog-topics.json), so no tag page holds a single post.
+        tags: z.array(z.enum(blogTopicIds)).default([]).transform(removeDuplicates),
         draft: z.boolean().default(false),
         canonicalUrl: z.url().optional(),
         originalPublication: z

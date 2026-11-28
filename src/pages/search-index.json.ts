@@ -146,7 +146,7 @@ export const createSearchIndex = async (locale: Locale) => {
         path: localizePath(getPortfolioPath(project.id), locale),
         tags: project.data.technologies,
         title: project.data.title,
-        type: project.data.typesId === 'community' ? 'community' : 'project',
+        type: project.data.kind === 'community' ? 'community' : 'project',
         ...(await searchThumb(thumbnail))
       }
     })

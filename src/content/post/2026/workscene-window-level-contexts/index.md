@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A loose pile of window tiles in three tints beside three trays, each holding one tile of every tint, with a cyan outline around the nearest tray"
   src: "./cover.webp"
-tags: ["macos", "swiftui", "productivity", "privacy", "native-apps"]
+tags: ["macos", "developer-tools", "security"]
 postType: "Deep Dive"
 ---
 

@@ -6,7 +6,7 @@ updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
   alt: "Small, medium and large slabs carry the same circle, bar and square, stacked on the first, in two columns on the second and in a row on the third"
   src: "./cover.webp"
-tags: ["responsive-design", "frontend", "design-systems", "ui-engineering"]
+tags: ["frontend", "design-systems"]
 postType: "Deep Dive"
 seriesId: "the-santi020k-way"
 seriesOrder: 6

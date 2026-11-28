@@ -8,7 +8,7 @@ draft: false
 coverImage:
   alt: "A plus-shaped game token rides a track from a platform of square blocks through a frosted glass adapter toward a platform of rounded forms"
   src: "./cover.webp"
-tags: ["macos", "apple-silicon", "gaming", "wine", "dxmt"]
+tags: ["macos", "gaming"]
 postType: "Guide"
 ---
 

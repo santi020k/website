@@ -320,7 +320,7 @@
     color 240ms ease;
 }
 
-[data-case-stack-link]:is(:hover, :focus-visible) {
+a[data-case-stack-link]:is(:hover, :focus-visible) {
   background: hsl(var(--brand-solid));
   color: #fff;
 }

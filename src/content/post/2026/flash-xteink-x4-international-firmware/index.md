@@ -8,7 +8,7 @@ draft: false
 coverImage:
   alt: "A blank memory card slides along a rail under three low arches, the last with a green light, into the side slot of a compact reader with a blank screen"
   src: "./cover.webp"
-tags: ["reading", "xteink", "e-reader", "firmware", "hardware", "troubleshooting"]
+tags: ["hardware"]
 postType: "Guide"
 ---
 

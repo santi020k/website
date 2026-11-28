@@ -49,6 +49,7 @@ const project: CollectionEntry<'project'> = {
     description: 'Description',
     brand: { primary: '#000000', secondary: '#111111', surface: '#ffffff' },
     draft: false,
+    kind: 'work',
     technologies: ['Astro'],
     startingDate: new Date('2026-01-01'),
     endingDate: undefined,

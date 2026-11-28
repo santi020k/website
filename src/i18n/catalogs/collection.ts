@@ -132,7 +132,6 @@ export const collectionMessages = {
   'collection.builtForThe': { en: 'Built for the', es: 'Hecho por' },
   'collection.builtToHoldUp': { en: 'Built to hold up.', es: 'Hecho para durar.' },
   'collection.byCount': { en: 'By count', es: 'Por cantidad' },
-  'collection.cadence': { en: 'Cadence', es: 'Ritmo' },
   'collection.capabilitiesAndTechnologies': { en: 'Capabilities & Technologies', es: 'Capacidades y tecnologías' },
   'collection.capabilitiesIndex': { en: 'Capabilities index', es: 'Índice de capacidades' },
   'collection.caseStudies': { en: 'case studies', es: 'casos de estudio' },
@@ -271,7 +270,6 @@ export const collectionMessages = {
   'collection.initiatives': { en: 'initiatives', es: 'iniciativas' },
   'collection.inPractice': { en: 'In practice.', es: 'En la práctica.' },
   'collection.inRotation': { en: 'In rotation', es: 'En uso' },
-  'collection.inSeries': { en: 'in series', es: 'en la serie' },
   'collection.insideTheWork': { en: 'Inside the work.', es: 'Dentro del trabajo.' },
   'collection.keepExploring': { en: 'Keep exploring', es: 'Sigue explorando' },
   'collection.keepReadingInTheSameThread': {

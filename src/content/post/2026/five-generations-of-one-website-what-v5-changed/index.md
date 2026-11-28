@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "Five rounded page slabs on one shared plinth, the front one solid and lit and the four behind it preserved under glass cases"
   src: "./cover.webp"
-tags: ["astro", "web-design", "architecture", "personal-projects", "developer-experience"]
+tags: ["astro", "frontend", "architecture", "product-engineering", "developer-experience"]
 postType: "Case Study"
 ---
 

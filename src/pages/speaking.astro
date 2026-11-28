@@ -35,7 +35,7 @@ const t = pageTranslator(pageLocale)
 const { speakingFormats, speakingTopics, testimonials } = getLocalizedProfile(pageLocale)
 const talks = await getSpeakingTalks(pageLocale)
 const postCount = (await getCachedPosts()).length
-const communityWork = (await getCachedProjects()).find(project => project.data.typesId === 'community')
+const communityWork = (await getCachedProjects()).find(project => project.data.kind === 'community')
 // Every number on the page is counted from the talk collection.
 const years = talks.map(({ year }) => year)
 const firstYear = Math.min(...years)

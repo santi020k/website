@@ -5,7 +5,7 @@ publishDate: "2026-08-14T15:00:00.000Z"
 coverImage:
   alt: "A wide off-white page slab of plain raised blocks where only a toggle, a button and a slider stand out in glowing violet"
   src: "./cover.webp"
-tags: ["astro", "alpine", "performance", "frontend", "javascript"]
+tags: ["astro", "javascript", "performance", "frontend"]
 postType: "Guide"
 ---
 

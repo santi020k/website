@@ -27,7 +27,7 @@ const t = collectionTranslator(locale)
 const tp = pageTranslator(locale)
 const allProjects = (await getCachedProjects()).sort(collectionDateSortProjects)
 const sideProjects = await Promise.all(
-  allProjects.filter(p => p.data.typesId === 'personal').map(project => localizeProject(project, locale))
+  allProjects.filter(p => p.data.kind === 'project').map(project => localizeProject(project, locale))
 )
 const rankedProjects = [...sideProjects].sort(collectionRelevanceSortProjects)
 

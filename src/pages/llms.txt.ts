@@ -51,12 +51,8 @@ export const GET = async ({ site }: APIContext) => {
     getSeriesSummaries()
   ])
 
-  const caseStudies = projects
-    .filter(project => project.data.typesId === 'professional')
-    .sort(collectionDateSortProjects)
-  const ownProjects = projects
-    .filter(project => project.data.typesId !== 'professional')
-    .sort(collectionRelevanceSortProjects)
+  const caseStudies = projects.filter(project => project.data.kind === 'work').sort(collectionDateSortProjects)
+  const ownProjects = projects.filter(project => project.data.kind !== 'work').sort(collectionRelevanceSortProjects)
 
   const projectLink = (project: CollectionEntry<'project'>) =>
     formatLlmsLink(

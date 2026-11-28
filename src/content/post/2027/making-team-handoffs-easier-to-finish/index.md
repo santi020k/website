@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "Three violet work lanes meet at an off-white gateway and continue toward a small green tile"
   src: "./cover.webp"
-tags: ["technical-leadership", "team-process", "delivery", "software-architecture"]
+tags: ["engineering-culture", "ci-cd", "architecture"]
 postType: "Guide"
 ---
 

@@ -6,7 +6,7 @@ updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
   alt: "Loose frayed scraps of thread lie beside a rack of four neat spools, with one taut cyan thread running out from a spool"
   src: "./cover.webp"
-tags: ["typescript", "javascript", "code-quality", "refactoring"]
+tags: ["typescript", "javascript", "code-quality"]
 postType: "Guide"
 seriesId: "the-santi020k-way"
 seriesOrder: 3

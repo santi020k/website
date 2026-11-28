@@ -20,7 +20,7 @@ import Icon from '@santi020k/lumen-astro/components/Icon'
 import Input from '@santi020k/lumen-astro/components/Input'
 import MotionGroup from '@santi020k/lumen-astro/components/MotionGroup'
 
-import { getTechnologyEntryCounts } from '@/data/project'
+import { createTechnologyLinks, getTechnologyEntryCounts } from '@/data/project'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -35,9 +35,12 @@ const firstYears = getTechnologyFirstYears(allProjects)
 const coreTechnologies = sortTechnologyCountsByInterest(technologies.filter(([, count]) => count >= 4))
 const regularTechnologies = sortTechnologyCountsByInterest(technologies.filter(([, count]) => count >= 2 && count < 4))
 const selectiveTechnologies = sortTechnologyCountsByInterest(technologies.filter(([, count]) => count === 1))
+const technologyLinks = createTechnologyLinks(allProjects)
 
 const toRow = ([technology, count]: [string, number]) => ({
   count,
+  // A technology from one project opens that case study; it has no archive page of its own.
+  href: technologyLinks.href(technology) ?? getTechnologyPath(technology),
   posts: writingFor(technology)?.count ?? 0,
   since: firstYears.get(getTechnologySlug(technology)),
   technology
@@ -206,9 +209,9 @@ aria-hidden="true"
               <div data-mono-reveal data-technology-table>
                 <div aria-hidden="true" data-technology-head>{[0, 1].map(() => <div data-technology-columns>{columns.map(column => <span>{column}</span>)}</div>)}</div>
                 <MotionGroup aria-label={t('technology.collection', { name: localizeCollectionSource(locale, group.title) })} data-technology-links enterExit={false} role="list">
-                  {group.items.map(({ count, posts, since, technology }) => (
+                  {group.items.map(({ count, href, posts, since, technology }) => (
                     <span data-label={technology} data-technology-item data-ui-motion-key={technology} role="listitem">
-                      <a data-mono-row-fill href={localizePath(getTechnologyPath(technology), locale)}>
+                      <a data-mono-row-fill href={localizePath(href, locale)}>
                         <span data-technology-label>{technology}</span>{' '}
                         <span data-technology-match-group>{localizeCollectionSource(locale, group.title)}</span>{' '}
                         <span data-technology-project-count>{count}<span

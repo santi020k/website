@@ -6,7 +6,7 @@ publishDate: "2026-09-25T13:00:00.000Z"
 coverImage:
   alt: "Three identical arch gateways on separate bases, each with its own closed box, linked by green lines to one glass arch template above them"
   src: "./cover.webp"
-tags: ["authentication", "cloudflare-workers", "passkeys", "security", "open-source"]
+tags: ["security", "cloudflare", "open-source"]
 postType: "Deep Dive"
 ---
 

@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A large cube feeds a tray of six identical blocks, which leads to a single arch gate topped by a green light"
   src: "./cover.webp"
-tags: ["testing", "e2e", "ci-cd", "playwright", "developer-experience"]
+tags: ["testing", "ci-cd", "developer-experience"]
 postType: "Deep Dive"
 ---
 

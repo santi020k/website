@@ -15,7 +15,7 @@ import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Link from '@santi020k/lumen-astro/components/Link'
 
-import { getUniqueTechnologies } from '@/data/project'
+import { createTechnologyLinks } from '@/data/project'
 import { resumeProjectIds } from '@/data/resume'
 import { getLocale, localizePath } from '@/i18n'
 import { localizePageSource, pageTranslator } from '@/i18n/page-copy'
@@ -37,7 +37,7 @@ const resumeSections = [
   { id: 'resume-skills', label: t('page.skillsAndExpertise7') }
 ]
 
-const resumeSkillGroups = getResumeSkillGroups(t, getUniqueTechnologies(allProjects))
+const resumeSkillGroups = getResumeSkillGroups(t, createTechnologyLinks(allProjects).href)
 const resumeTechnologyLimit = 8
 const dateFormatter = new Intl.DateTimeFormat(pageLocale === 'es' ? 'es-419' : 'en-US', {
   month: 'short',

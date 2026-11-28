@@ -5,7 +5,7 @@ publishDate: "2026-06-04T15:00:00.000Z"
 coverImage:
   alt: "A folded paper boat heads toward a small pier with three huts and a lighthouse whose warm beam reaches out to it"
   src: "./cover.webp"
-tags: ["astro", "nextjs", "cloudflare", "product-architecture", "personal-projects"]
+tags: ["astro", "nextjs", "cloudflare", "architecture", "product-engineering"]
 postType: "Case Study"
 ---
 

@@ -45,7 +45,7 @@ const strings = (value: unknown): string[] => {
 }
 
 const collectSources = async () => {
-  const sources: { source: string, where: string }[] = []
+  const sources: { source: string; where: string }[] = []
   const add = (where: string, value: unknown) => {
     for (const source of strings(value)) sources.push({ source, where })
   }
@@ -60,9 +60,11 @@ const collectSources = async () => {
     }
   }
 
-  const projects = new Map((await readContent({ directory: 'src/content/project', exclude: ['AGENTS.md'] }))
-    .filter(entry => !isTranslation(entry))
-    .map(entry => [entryId(entry), entry]))
+  const projects = new Map(
+    (await readContent({ directory: 'src/content/project', exclude: ['AGENTS.md'] }))
+      .filter(entry => !isTranslation(entry))
+      .map(entry => [entryId(entry), entry])
+  )
   const project = (id: string) => {
     const entry = projects.get(id)
 
@@ -72,11 +74,12 @@ const collectSources = async () => {
   }
 
   for (const id of Object.values(resumeProjectIds).flat()) {
-    for (const field of ['role', 'description', 'impactMetrics']) add(`résumé ${id} ${field}`, project(id).frontmatter[field])
+    for (const field of ['role', 'description', 'impactMetrics'])
+      add(`résumé ${id} ${field}`, project(id).frontmatter[field])
   }
 
   for (const entry of projects.values()) {
-    if (entry.frontmatter.typesId !== 'community' || entry.frontmatter.draft === true) continue
+    if (entry.frontmatter.kind !== 'community' || entry.frontmatter.draft === true) continue
 
     for (const field of ['role', 'impactMetrics']) add(`speaking ${entryId(entry)} ${field}`, entry.frontmatter[field])
   }

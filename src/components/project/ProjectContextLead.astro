@@ -16,8 +16,8 @@ if (project?.data.notesLayout !== 'context-lead') {
   throw new Error(`Project ${projectId} must declare notesLayout: context-lead before rendering its authored opening.`)
 }
 
-const label = getProjectNotesLabel(project.data.typesId)
-const stage = getProjectStageLabel(project.data.typesId, project.data.endingDate, project.data.draft)
+const label = getProjectNotesLabel(project.data.kind)
+const stage = getProjectStageLabel(project.data.kind, project.data.endingDate, project.data.draft)
 ---
 
 <section aria-labelledby={headingId} class="not-prose" data-project-context-lead>

@@ -5,7 +5,7 @@ publishDate: "2026-04-29T15:00:00.000Z"
 coverImage:
   alt: "A bulky tangle of paper ribbons narrows through a funnel into three short parallel rails, each carrying one small cyan cube"
   src: "./cover.webp"
-tags: ["ai", "automation", "developer-experience", "testing", "ci-cd"]
+tags: ["ai", "ci-cd", "developer-experience", "testing"]
 postType: "Guide"
 seriesId: "the-santi020k-way"
 seriesOrder: 11

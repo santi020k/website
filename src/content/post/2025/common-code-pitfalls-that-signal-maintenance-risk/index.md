@@ -6,7 +6,7 @@ updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
   alt: "A low wall of stacked blocks with two cracks glowing coral, a chipped corner and a small wedge propping up a leaning section"
   src: "./cover.webp"
-tags: ["code-quality", "maintainability", "refactoring", "software-design"]
+tags: ["code-quality", "architecture"]
 postType: "Guide"
 seriesId: "the-santi020k-way"
 seriesOrder: 2

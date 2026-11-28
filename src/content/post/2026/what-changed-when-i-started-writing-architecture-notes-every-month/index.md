@@ -5,7 +5,7 @@ publishDate: "2026-09-11T15:00:00.000Z"
 coverImage:
   alt: "A tower of four blocks with one slid out of line, ringed by small blank note cards; the card nearest the shifted block glows amber and points to it"
   src: "./cover.webp"
-tags: ["architecture", "documentation", "software-design", "engineering-culture"]
+tags: ["architecture", "engineering-culture"]
 postType: "Case Study"
 seriesId: "the-santi020k-way"
 seriesOrder: 13

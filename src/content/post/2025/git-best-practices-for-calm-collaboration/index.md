@@ -6,7 +6,7 @@ updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
   alt: "A cord of small even beads ending in a green clasp lies in front of a second cord that carries a single oversized lumpy bead"
   src: "./cover.webp"
-tags: ["git", "pull-requests", "collaboration", "developer-experience"]
+tags: ["git", "engineering-culture", "developer-experience"]
 postType: "Guide"
 seriesId: "the-santi020k-way"
 seriesOrder: 5

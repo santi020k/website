@@ -45,13 +45,16 @@ const canonicalContentURL = (value: string): string => {
 
 const { lastmodMap: contentLastmodMap, nonCanonicalPageUrls } = await buildContentSitemapMetadata({ siteOrigin })
 
+/** Chrome/Edge 117, Firefox 129, and Safari 17.5 (iOS 17.5), released by August 2024. */
+const browserTargets = ['chrome117', 'edge117', 'firefox129', 'safari17.5']
+
 // Keep only redirects that must work in Astro's local preview. The larger set
 // of legacy technology URLs is emitted as real HTTP 301 rules for production
 // by generate-cloudflare-redirects.mjs. Adding those routes here would also
 // create hundreds of static redirect documents that crawlers can rediscover.
 const legacyRedirects: Record<string, string> = {
   '/blog/content-calendar/': '/blog/',
-  '/blog/tags/hombrew/': '/blog/tags/homebrew/'
+  '/blog/tags/hombrew/': '/blog/tags/developer-tools/'
 }
 
 // https://astro.build/config
@@ -132,9 +135,13 @@ export default defineConfig({
   site: siteOrigin,
   vite: {
     build: {
-      // Drop the Vite modulepreload polyfill — all browsers we target (Chrome 66+,
-      // Firefox 115+, Safari 17.5+) support <link rel="modulepreload"> natively.
-      // Removing it cuts one level from the critical JS chain.
+      // The v6 browser floor (docs/browser-support.md): every engine that ships
+      // @starting-style, @property, :has(), and container queries. Scripts and CSS
+      // are compiled for these engines, so no syntax is lowered for older ones.
+      cssTarget: browserTargets,
+      target: browserTargets,
+      // Every engine in the floor supports <link rel="modulepreload"> natively, so the
+      // polyfill would only add a level to the critical JS chain.
       modulePreload: { polyfill: false },
       sourcemap: process.env.NODE_ENV !== 'production' || enableProductionSourceMaps,
       rollupOptions: {

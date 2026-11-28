@@ -5,7 +5,7 @@ publishDate: "2026-08-21T07:00:00.000Z"
 coverImage:
   alt: "A phone, a tablet and a watch each carry their own small timer, joined on the floor by a light dashed coral loop"
   src: "./cover.webp"
-tags: ["distributed-systems", "cloudflare", "websockets", "swiftui", "android", "local-first"]
+tags: ["architecture", "cloudflare", "mobile"]
 postType: "Deep Dive"
 ---
 

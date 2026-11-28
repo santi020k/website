@@ -1,13 +1,27 @@
 import { describe, expect, test } from 'vitest'
 
+import { blogTopicIds, retiredBlogTopics } from '@/data/blog-topics'
+
 import { topicNoteMessages } from '../catalogs/topic-notes'
 import { getBlogTopicNote } from '../topic-copy'
 
 describe('Topic notes', () => {
   test('keeps English primary and resolves Spanish from the same archive identifier', () => {
-    expect(getBlogTopicNote('wine')).toBe('Running Windows games on Apple silicon with Wine, Silo, and DXMT.')
-    expect(getBlogTopicNote('wine', 'en')).toBe(getBlogTopicNote('wine'))
-    expect(getBlogTopicNote('wine', 'es')).toBe('Cómo ejecutar juegos de Windows en Apple silicon con Wine, Silo y DXMT.')
+    expect(getBlogTopicNote('hardware')).toBe(
+      'Hands-on work with e-reader firmware and the safety boundaries of Mac fan control.'
+    )
+    expect(getBlogTopicNote('hardware', 'en')).toBe(getBlogTopicNote('hardware'))
+    expect(getBlogTopicNote('hardware', 'es')).toBe(
+      'Experiencias con firmware de lectores electrónicos y los límites de seguridad del control de ventiladores en Mac.'
+    )
+  })
+
+  test('covers exactly the topic vocabulary', () => {
+    expect(Object.keys(topicNoteMessages).sort()).toEqual([...blogTopicIds].sort())
+  })
+
+  test.each(Object.keys(retiredBlogTopics))('has no note for the retired %s tag', tag => {
+    expect(getBlogTopicNote(tag)).toBeUndefined()
   })
 
   test.each(['future-topic', '', 'constructor', '__proto__', 'toString'])('leaves %s to the page fallback', tag => {

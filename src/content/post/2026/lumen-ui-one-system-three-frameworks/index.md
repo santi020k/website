@@ -5,7 +5,7 @@ publishDate: "2026-07-04T15:00:00.000Z"
 coverImage:
   alt: "The same pill-shaped piece in off-white, violet and frosted glass stands on three pedestals, each linked by an amber line to one mold in front"
   src: "./cover.webp"
-tags: ["design-systems", "astro", "react", "web-components", "accessibility"]
+tags: ["design-systems", "astro", "react", "javascript", "accessibility"]
 postType: "Deep Dive"
 ---
 

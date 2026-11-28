@@ -23,8 +23,8 @@ const allProjects = (await getCachedProjects()).sort(collectionRelevanceSortProj
 const localize = (projects: typeof allProjects) =>
   Promise.all(projects.map(project => localizeProject(project, locale)))
 // Every case study, strongest first: client work, then independent builds.
-const selectedWork = await localize(allProjects.filter(project => project.data.typesId === 'professional'))
-const selectedProjects = await localize(allProjects.filter(project => project.data.typesId === 'personal'))
+const selectedWork = await localize(allProjects.filter(project => project.data.kind === 'work'))
+const selectedProjects = await localize(allProjects.filter(project => project.data.kind === 'project'))
 const caseStudyCount = selectedWork.length + selectedProjects.length
 const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
 

@@ -2,7 +2,7 @@
 title: "Atomic Module Component Structure for React"
 description: "Structure React projects using Atomic Module Components — covering file layout, naming conventions, and scalability patterns for growing TypeScript codebases."
 publishDate: "2024-03-07T22:05:53.000Z"
-tags: ["development", "react", "nextjs", "typescript"]
+tags: ["react", "nextjs", "typescript"]
 coverImage:
   alt: "Three platforms in a row hold loose spheres, then small clusters of spheres, then one larger structure built from them, linked by a cyan line"
   src: "./cover.webp"

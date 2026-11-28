@@ -1,11 +1,10 @@
 import type { CollectionEntry } from 'astro:content'
-
-import { getTechnologySlug } from '@/utils/links'
-
 import { describe, expect, test } from 'vitest'
+import { getTechnologySlug } from '@/utils/links'
 
 import {
   createProjectCollectionSchema,
+  createTechnologyLinks,
   getAllTechnologies,
   getTechnologyConnections,
   getTechnologyEntryCounts,
@@ -36,7 +35,7 @@ const makeProject = (
       startingDate: new Date('2022-01-01'),
       technologies: [],
       title: 'Project',
-      typesId: 'professional',
+      kind: 'work',
       updatedDate: undefined,
       ...data
     }
@@ -55,34 +54,44 @@ const ciCdInputs: TechnologyInput[] = [
   { name: 'only CI-CD', technologies: [['CI-CD'], ['CI-CD']] }
 ]
 
-const makeProjects = (technologies: string[][]) => technologies.map((projectTechnologies, index) => makeProject({
-  id: `project-${index + 1}`,
-  technologies: projectTechnologies
-}))
+const makeProjects = (technologies: string[][]) =>
+  technologies.map((projectTechnologies, index) =>
+    makeProject({
+      id: `project-${index + 1}`,
+      technologies: projectTechnologies
+    })
+  )
 
 describe('createProjectCollectionSchema', () => {
   for (const locale of ['en', 'es'] as const) {
-    test.each(['/projects/', '/work/', '/technologies/typescript/2/'])('uses the %s collection path in ' + locale, path => {
-      const prefix = locale === 'es' ? '/es' : ''
-      const project = makeProject({ id: 'project-example', title: 'Project example' })
+    test.each(['/projects/', '/work/', '/technologies/typescript/2/'])(
+      'uses the %s collection path in ' + locale,
+      path => {
+        const prefix = locale === 'es' ? '/es' : ''
+        const project = makeProject({ id: 'project-example', title: 'Project example' })
 
-      expect(createProjectCollectionSchema('Projects', path, [project], new URL('https://santi020k.com'), locale)).toEqual({
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: 'Projects',
-        url: `https://santi020k.com${prefix}${path}`,
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: 1,
-          itemListElement: [{
-            '@type': 'ListItem',
-            name: 'Project example',
-            position: 1,
-            url: `https://santi020k.com${prefix}/portfolio/project-example/`
-          }]
-        }
-      })
-    })
+        expect(
+          createProjectCollectionSchema('Projects', path, [project], new URL('https://santi020k.com'), locale)
+        ).toEqual({
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Projects',
+          url: `https://santi020k.com${prefix}${path}`,
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: 1,
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                name: 'Project example',
+                position: 1,
+                url: `https://santi020k.com${prefix}/portfolio/project-example/`
+              }
+            ]
+          }
+        })
+      }
+    )
   }
 
   test('preserves localized and fallback titles while localizing every item destination', () => {
@@ -92,7 +101,15 @@ describe('createProjectCollectionSchema', () => {
     ]
     const original = structuredClone(projects)
 
-    expect(createProjectCollectionSchema('Proyectos', '/es/technologies/typescript/2/', projects, new URL('https://santi020k.com'), 'es')).toMatchObject({
+    expect(
+      createProjectCollectionSchema(
+        'Proyectos',
+        '/es/technologies/typescript/2/',
+        projects,
+        new URL('https://santi020k.com'),
+        'es'
+      )
+    ).toMatchObject({
       url: 'https://santi020k.com/es/technologies/typescript/2/',
       mainEntity: {
         numberOfItems: 2,
@@ -106,7 +123,9 @@ describe('createProjectCollectionSchema', () => {
   })
 
   test('represents an empty collection without inventing items', () => {
-    expect(createProjectCollectionSchema('Projects', '/projects/', [], new URL('https://santi020k.com'), 'en')).toMatchObject({
+    expect(
+      createProjectCollectionSchema('Projects', '/projects/', [], new URL('https://santi020k.com'), 'en')
+    ).toMatchObject({
       mainEntity: { numberOfItems: 0, itemListElement: [] }
     })
   })
@@ -123,10 +142,16 @@ describe('getTechnologyConnections', () => {
     const original = structuredClone(projects)
 
     expect(getTechnologyConnections(projects, 'react-js')).toEqual([
-      ['TypeScript', 2], ['CI/CD', 1], ['ESLint', 1], ['Next.js', 1]
+      ['TypeScript', 2],
+      ['CI/CD', 1],
+      ['ESLint', 1],
+      ['Next.js', 1]
     ])
     expect(projects).toEqual(original)
-    expect(getTechnologyConnections(projects, 'CI/CD')).toEqual([['React.js', 1], ['TypeScript', 1]])
+    expect(getTechnologyConnections(projects, 'CI/CD')).toEqual([
+      ['React.js', 1],
+      ['TypeScript', 1]
+    ])
   })
 
   test('does not include drafts or technologies outside the supplied entries', () => {
@@ -147,14 +172,14 @@ describe('getTechnologyConnections', () => {
 
 describe('getTechnologyEntryCounts', () => {
   test('counts each canonical technology once per entry and sorts ties deterministically', () => {
-    const projects = makeProjects([
-      ['CI-CD', 'CI/CD', 'TypeScript', 'TypeScript'],
-      ['TypeScript', 'Astro'],
-      ['Astro']
-    ])
+    const projects = makeProjects([['CI-CD', 'CI/CD', 'TypeScript', 'TypeScript'], ['TypeScript', 'Astro'], ['Astro']])
     const original = structuredClone(projects)
 
-    expect(getTechnologyEntryCounts(projects)).toEqual([['Astro', 2], ['TypeScript', 2], ['CI/CD', 1]])
+    expect(getTechnologyEntryCounts(projects)).toEqual([
+      ['Astro', 2],
+      ['TypeScript', 2],
+      ['CI/CD', 1]
+    ])
     expect(projects).toEqual(original)
   })
 
@@ -245,14 +270,50 @@ describe('getUniqueTechnologiesWithCount', () => {
   })
 
   test('labels the ci-cd group CI/CD alongside other technologies', () => {
-    const result = getUniqueTechnologiesWithCount(makeProjects([['CI-CD', 'TypeScript'], ['CI/CD', 'TypeScript'], ['TypeScript']]))
+    const result = getUniqueTechnologiesWithCount(
+      makeProjects([['CI-CD', 'TypeScript'], ['CI/CD', 'TypeScript'], ['TypeScript']])
+    )
 
-    expect(result).toEqual([['TypeScript', 3], ['CI/CD', 2]])
+    expect(result).toEqual([
+      ['TypeScript', 3],
+      ['CI/CD', 2]
+    ])
   })
 
   test('prefers the NPM label for the npm slug', () => {
     const result = getUniqueTechnologiesWithCount(makeProjects([['npm'], ['NPM']]))
 
     expect(result).toEqual([['NPM', 2]])
+  })
+})
+
+describe('createTechnologyLinks', () => {
+  const projects = [
+    makeProject({ id: 'astro-doctor', technologies: ['Astro', 'Hono'] }),
+    makeProject({ id: 'lumen-ui', technologies: ['astro', 'Model Context Protocol'] })
+  ]
+
+  const links = createTechnologyLinks(projects)
+
+  test('gives a technology its own page once two projects use it, whatever the label', () => {
+    expect(links.hasPage('Astro')).toBe(true)
+    expect(links.href('ASTRO')).toBe('/technologies/astro/')
+  })
+
+  test('points a single-project technology at that case study', () => {
+    expect(links.hasPage('Hono')).toBe(false)
+    expect(links.href('Hono')).toBe('/portfolio/astro-doctor/')
+    expect(links.href('Model Context Protocol')).toBe('/portfolio/lumen-ui/')
+  })
+
+  test('counts a project once even when it repeats a technology under two labels', () => {
+    expect(createTechnologyLinks([makeProject({ id: 'one', technologies: ['React', 'react'] })]).hasPage('React')).toBe(
+      false
+    )
+  })
+
+  test('has no destination for a technology no project uses', () => {
+    expect(links.hasPage('Unused')).toBe(false)
+    expect(links.href('Unused')).toBeUndefined()
   })
 })

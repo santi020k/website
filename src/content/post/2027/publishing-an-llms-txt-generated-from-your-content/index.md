@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A signpost with four blank arrow plaques stands among four pedestals of stacked pages, joined to each by a cyan line"
   src: "./cover.webp"
-tags: ["ai", "astro", "seo", "content", "developer-experience"]
+tags: ["ai", "astro", "seo", "developer-experience"]
 postType: "Guide"
 ---
 

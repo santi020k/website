@@ -10,9 +10,11 @@ import type { CollectionEntry } from 'astro:content'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
+import { createTechnologyLinks } from '@/data/project'
 import { getLocale, localeLanguage, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import { getCachedProjects } from '@/utils/content'
 import { getFormattedDate } from '@/utils/date'
 import { getTechnologyPath } from '@/utils/links'
 import { getProjectPrimaryDestination } from '@/utils/project-destinations'
@@ -36,17 +38,19 @@ const {
   endingDate,
   focusAreas,
   githubUrl,
+  kind,
   liveDemoName,
   liveDemoUrl,
   previews,
   startingDate,
   technologies,
-  title,
-  typesId
+  title
 } = project.data
-const isClientWork = typesId === 'professional' || typesId === undefined
+const isClientWork = kind === 'work'
 const clients = clientNames ?? [liveDemoName ?? title]
 const destination = getProjectPrimaryDestination(project.data)
+// Only technologies with their own archive link out; the rest belong to this project alone.
+const technologyLinks = createTechnologyLinks(await getCachedProjects())
 const status = localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate))
 // Month and year in the page language; the span in whole years and months.
 const monthOptions: Intl.DateTimeFormatOptions = { day: undefined, month: 'short', year: 'numeric' }
@@ -66,8 +70,8 @@ const totalMonths = Math.max(
 )
 const years = Math.floor(totalMonths / 12)
 const months = totalMonths % 12
-const unit = (value: number, kind: 'month' | 'year') =>
-  new Intl.NumberFormat(language, { style: 'unit', unit: kind, unitDisplay: 'long' }).format(value)
+const unit = (value: number, unitName: 'month' | 'year') =>
+  new Intl.NumberFormat(language, { style: 'unit', unit: unitName, unitDisplay: 'long' }).format(value)
 const duration = [years > 0 ? unit(years, 'year') : '', months > 0 ? unit(months, 'month') : '']
   .filter(Boolean)
   .join(' ')
@@ -100,7 +104,7 @@ aria-hidden="true"
       <dt class="mono-kicker"><span class="mono-label">{isClientWork ? tp(clients.length > 1 ? 'page.clients' : 'page.client') : tp('v6.portfolio.type')}</span></dt>
       <dd lang={isClientWork ? contentLocale : undefined}>
         {!isClientWork
-          ? localizeCollectionSource(locale, getProjectTypeLabel(typesId))
+          ? localizeCollectionSource(locale, getProjectTypeLabel(kind))
           : clients.length > 1
             ? <ul data-case-clients>{clients.map(client => <li>{client}</li>)}</ul>
             : clients[0]}
@@ -129,7 +133,7 @@ aria-hidden="true"
       <dd>
         <ul aria-label={t('collection.coreTechnologies')} data-case-stack>
           {coreTechnologies.map(technology => (
-            <li><a data-case-stack-link href={localizePath(getTechnologyPath(technology), locale)}>{technology}</a></li>
+            <li>{technologyLinks.hasPage(technology) ? <a data-case-stack-link href={localizePath(getTechnologyPath(technology), locale)}>{technology}</a> : <span data-case-stack-link>{technology}</span>}</li>
           ))}
         </ul>
         {extraTechnologies.length > 0 && (
@@ -137,7 +141,7 @@ aria-hidden="true"
             <summary><span>{t('collection.moreTechnologies')} ({extraTechnologies.length})</span><ArrowExchange direction="down" /></summary>
             <ul aria-label={t('collection.moreTechnologies')} data-case-stack>
               {extraTechnologies.map(technology => (
-                <li><a data-case-stack-link href={localizePath(getTechnologyPath(technology), locale)}>{technology}</a></li>
+                <li>{technologyLinks.hasPage(technology) ? <a data-case-stack-link href={localizePath(getTechnologyPath(technology), locale)}>{technology}</a> : <span data-case-stack-link>{technology}</span>}</li>
               ))}
             </ul>
           </details>

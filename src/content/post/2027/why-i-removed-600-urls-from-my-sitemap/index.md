@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "Five solid blocks sit on a raised, softly lit tray beside a wide field of thin translucent tiles that stay linked to it by faint lines"
   src: "./cover.webp"
-tags: ["seo", "astro", "content", "i18n", "build-tools"]
+tags: ["seo", "astro", "frontend", "developer-tools"]
 postType: "Guide"
 ---
 

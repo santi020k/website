@@ -5,7 +5,7 @@ publishDate: "2026-09-07"
 coverImage:
   alt: "Three project slabs stand along one curved rail with a small sphere gliding between them, beside a socket block holding one plug while another waits"
   src: "./cover.webp"
-tags: ["zed", "developer-experience", "productivity", "ai", "developer-tools"]
+tags: ["developer-tools", "developer-experience", "ai"]
 postType: "Opinion"
 ---
 

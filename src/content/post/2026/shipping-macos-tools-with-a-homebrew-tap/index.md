@@ -6,7 +6,7 @@ publishDate: "2026-07-12T15:00:00.000Z"
 coverImage:
   alt: "A small cask on a stand drops cubes from its tap into an open box, beside two closed boxes that each carry an amber seal"
   src: "./cover.webp"
-tags: ["homebrew", "macos", "release-engineering", "developer-experience", "open-source"]
+tags: ["developer-tools", "macos", "ci-cd", "developer-experience", "open-source"]
 postType: "Case Study"
 ---
 

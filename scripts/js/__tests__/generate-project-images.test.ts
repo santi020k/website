@@ -56,7 +56,7 @@ brand:
   secondary: "#22d3ee"
   surface: "#082f49"
 role: Creator
-typesId: personal
+kind: project
 technologies:
   - Astro
 coverImage:

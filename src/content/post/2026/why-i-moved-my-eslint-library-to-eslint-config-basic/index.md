@@ -5,7 +5,7 @@ publishDate: "2026-04-01T18:30:00.000Z"
 coverImage:
   alt: "A large slab splits into five slices, and five smaller pieces stand on separate bases beside a closed book, joined to the slab by an amber line"
   src: "./cover.webp"
-tags: ["eslint", "flat-config", "developer-experience", "open-source", "typescript"]
+tags: ["eslint", "developer-experience", "open-source", "typescript"]
 postType: "Case Study"
 seriesId: "eslint-in-practice"
 seriesOrder: 3

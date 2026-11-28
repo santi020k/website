@@ -5,7 +5,7 @@ publishDate: "2026-04-15T15:30:00.000Z"
 coverImage:
   alt: "Three irregular lumps tumble toward a row of four identical gates, beyond which one regular cube rests on a plate with a green light"
   src: "./cover.webp"
-tags: ["ai", "eslint", "testing", "e2e", "developer-experience"]
+tags: ["ai", "eslint", "testing", "developer-experience"]
 postType: "Opinion"
 seriesId: "the-santi020k-way"
 seriesOrder: 10

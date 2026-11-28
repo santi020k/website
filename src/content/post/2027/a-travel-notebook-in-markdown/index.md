@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "An open notebook with filled blocks on one page and three empty outlines on the other, in front of a plain globe holding three amber pins"
   src: "./cover.webp"
-tags: ["travel", "astro", "content", "typescript", "personal-projects"]
+tags: ["travel", "astro", "typescript", "product-engineering"]
 postType: "Case Study"
 ---
 

@@ -5,39 +5,43 @@ import { collections } from '../../content.config'
 
 vi.mock('astro:content', () => ({
   defineCollection: <T>(collection: T): T => collection,
-  reference: (collection: string) => z.union([
-    z.string().transform(id => ({ collection, id })),
-    z.object({ collection: z.literal(collection), id: z.string() })
-  ])
+  reference: (collection: string) =>
+    z.union([
+      z.string().transform(id => ({ collection, id })),
+      z.object({ collection: z.literal(collection), id: z.string() })
+    ])
 }))
 
 // Mirrors the shape of Astro's `image()` helper; these fixtures omit artwork.
-const image = () => z.object({
-  src: z.string(),
-  width: z.number(),
-  height: z.number(),
-  format: z.union<[
-    z.ZodLiteral<'png'>,
-    z.ZodLiteral<'jpg'>,
-    z.ZodLiteral<'jpeg'>,
-    z.ZodLiteral<'tiff'>,
-    z.ZodLiteral<'webp'>,
-    z.ZodLiteral<'gif'>,
-    z.ZodLiteral<'svg'>,
-    z.ZodLiteral<'avif'>,
-    z.ZodLiteral<'apng'>
-  ]>([
-    z.literal('png'),
-    z.literal('jpg'),
-    z.literal('jpeg'),
-    z.literal('tiff'),
-    z.literal('webp'),
-    z.literal('gif'),
-    z.literal('svg'),
-    z.literal('avif'),
-    z.literal('apng')
-  ])
-})
+const image = () =>
+  z.object({
+    src: z.string(),
+    width: z.number(),
+    height: z.number(),
+    format: z.union<
+      [
+        z.ZodLiteral<'png'>,
+        z.ZodLiteral<'jpg'>,
+        z.ZodLiteral<'jpeg'>,
+        z.ZodLiteral<'tiff'>,
+        z.ZodLiteral<'webp'>,
+        z.ZodLiteral<'gif'>,
+        z.ZodLiteral<'svg'>,
+        z.ZodLiteral<'avif'>,
+        z.ZodLiteral<'apng'>
+      ]
+    >([
+      z.literal('png'),
+      z.literal('jpg'),
+      z.literal('jpeg'),
+      z.literal('tiff'),
+      z.literal('webp'),
+      z.literal('gif'),
+      z.literal('svg'),
+      z.literal('avif'),
+      z.literal('apng')
+    ])
+  })
 
 const getTalkSchema = () => {
   const schema = collections.talk.schema
@@ -88,6 +92,7 @@ const project = (startingDate: unknown, endingDate?: unknown, updatedDate?: unkn
     { label: 'Architecture', description: 'Shared platform foundations' },
     { label: 'Delivery', description: 'Product implementation and release work' }
   ],
+  kind: 'work',
   startingDate,
   ...(endingDate === undefined ? {} : { endingDate }),
   ...(updatedDate === undefined ? {} : { updatedDate })
@@ -103,15 +108,25 @@ test('parses a legacy D Mon YYYY publish date as a UTC calendar date', () => {
 test('parses legacy D Mon YYYY project start and end dates as UTC calendar dates', () => {
   const parsed: unknown = getProjectSchema().parse(project('1 Jan 2020', '1 Jan 2021'))
 
-  expect(parsed).toEqual(expect.objectContaining({
-    startingDate: utcDate('2020-01-01'),
-    endingDate: utcDate('2021-01-01')
-  }))
+  expect(parsed).toEqual(
+    expect.objectContaining({
+      startingDate: utcDate('2020-01-01'),
+      endingDate: utcDate('2021-01-01')
+    })
+  )
 })
 
 test.each([
-  { name: 'post updatedDate', parse: () => getPostSchema().parse(post('2026-01-15', '20 Oct 2026')), field: 'updatedDate' },
-  { name: 'project updatedDate', parse: () => getProjectSchema().parse(project('1 Jan 2020', undefined, '20 Oct 2026')), field: 'updatedDate' },
+  {
+    name: 'post updatedDate',
+    parse: () => getPostSchema().parse(post('2026-01-15', '20 Oct 2026')),
+    field: 'updatedDate'
+  },
+  {
+    name: 'project updatedDate',
+    parse: () => getProjectSchema().parse(project('1 Jan 2020', undefined, '20 Oct 2026')),
+    field: 'updatedDate'
+  },
   { name: 'talk date', parse: () => getTalkSchema().parse(talk('20 Oct 2026')), field: 'date' }
 ])('parses a legacy D Mon YYYY optional $name as a UTC calendar date', ({ parse, field }) => {
   const parsed: unknown = parse()
@@ -158,15 +173,25 @@ test.each([
   expect(parsed).toEqual(expect.objectContaining({ publishDate: expected, updatedDate: expected }))
 })
 
-test.each(['not a date', '2026-13-45', '2026-02-30T25:00:00Z', '2026-02-29', '29 Feb 1900', '31 Apr 2026', '2026-04-31T12:00:00Z'])(
-  'rejects the invalid date string %s at field validation', input => {
-    const required = getPostSchema().safeParse(post(input))
-    const optional = getPostSchema().safeParse(post('2026-01-15', input))
-    const talkDate = getTalkSchema().safeParse(talk(input))
+test.each([
+  'not a date',
+  '2026-13-45',
+  '2026-02-30T25:00:00Z',
+  '2026-02-29',
+  '29 Feb 1900',
+  '31 Apr 2026',
+  '2026-04-31T12:00:00Z'
+])('rejects the invalid date string %s at field validation', input => {
+  const required = getPostSchema().safeParse(post(input))
+  const optional = getPostSchema().safeParse(post('2026-01-15', input))
+  const talkDate = getTalkSchema().safeParse(talk(input))
 
-    for (const [result, field] of [[required, 'publishDate'], [optional, 'updatedDate'], [talkDate, 'date']] as const) {
-      expect(result.success).toBe(false)
-      expect(result.error?.issues.map(issue => issue.path.join('.'))).toEqual([field])
-    }
+  for (const [result, field] of [
+    [required, 'publishDate'],
+    [optional, 'updatedDate'],
+    [talkDate, 'date']
+  ] as const) {
+    expect(result.success).toBe(false)
+    expect(result.error?.issues.map(issue => issue.path.join('.'))).toEqual([field])
   }
-)
+})

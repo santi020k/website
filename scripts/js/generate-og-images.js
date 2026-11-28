@@ -83,6 +83,9 @@ const projectAssetPath = filePath => path.relative(ROOT, filePath).split(path.se
 /** @param {string} pathname */
 const getSocialImageFileName = pathname => pathnameOutput(pathname)
 
+// Matches MIN_TECHNOLOGY_PAGE_PROJECTS in src/data/project.ts.
+const MIN_TECHNOLOGY_PAGE_PROJECTS = 2
+
 /** @param {string} technology */
 const getTechnologySlug = technology =>
   technology
@@ -668,9 +671,8 @@ const projectAccent = entry => {
 
 const PROJECT_TYPE_LABELS = {
   community: 'Community work',
-  experimental: 'Experimental work',
-  personal: 'Personal project',
-  professional: 'Professional work'
+  project: 'Personal project',
+  work: 'Professional work'
 }
 
 /**
@@ -766,7 +768,7 @@ const collectDisplayContext = async () => {
   )
 
   const listed = projects.filter(entry => includeDrafts || entry.frontmatter.draft !== true)
-  const ofType = (/** @type {string} */ type) => listed.filter(entry => entry.frontmatter.typesId === type)
+  const ofType = (/** @type {string} */ type) => listed.filter(entry => entry.frontmatter.kind === type)
   const seriesWithPosts = new Set(published.map(entry => entry.frontmatter.seriesId).filter(Boolean))
   /**
    * @param {ContentEntry[]} entries
@@ -776,8 +778,8 @@ const collectDisplayContext = async () => {
 
   return {
     firstPostYear: Math.min(...years(published, 'publishDate'), CURRENT_YEAR),
-    firstSideProjectYear: Math.min(...years(ofType('personal'), 'startingDate'), CURRENT_YEAR),
-    portfolioCount: ofType('professional').length + ofType('personal').length,
+    firstSideProjectYear: Math.min(...years(ofType('project'), 'startingDate'), CURRENT_YEAR),
+    portfolioCount: ofType('work').length + ofType('project').length,
     postCount: published.length,
     // Aligned with the blog's order, so a page's slice is that page's posts.
     postCovers: published.map(coverOf),
@@ -785,7 +787,7 @@ const collectDisplayContext = async () => {
     seriesCount: series.filter(entry => entry.frontmatter.status === 'active' && seriesWithPosts.has(entry.slug))
       .length,
     travelCount: getLocalizedTravelCountries('en').length,
-    workCount: ofType('professional').length
+    workCount: ofType('work').length
   }
 }
 
@@ -1032,7 +1034,7 @@ export const collectCards = async () => {
       const startYear = yearOf(entry, 'startingDate') ?? CURRENT_YEAR
       const endYear = yearOf(entry, 'endingDate') ?? CURRENT_YEAR
       const title = metadataText(entry, 'title') ?? entry.slug
-      const typesId = /** @type {keyof typeof PROJECT_TYPE_LABELS} */ (entry.frontmatter.typesId ?? 'professional')
+      const kind = /** @type {keyof typeof PROJECT_TYPE_LABELS} */ (entry.frontmatter.kind ?? 'work')
       const accent = projectAccent(entry)
 
       /** @type {(locale: Locale, translation?: ContentEntry) => OgCardDisplay} */
@@ -1043,7 +1045,7 @@ export const collectCards = async () => {
             ...(coverImagePath ? { image: coverImagePath } : {}),
             span: yearSpan(startYear, endYear),
             title: (translation && metadataText(translation, 'title')) ?? title,
-            typeLabel: PROJECT_TYPE_LABELS[typesId] ?? PROJECT_TYPE_LABELS.professional
+            typeLabel: PROJECT_TYPE_LABELS[kind] ?? PROJECT_TYPE_LABELS.work
           },
           locale
         )
@@ -1051,7 +1053,7 @@ export const collectCards = async () => {
       displayBuilders.set(`portfolio/${entry.slug}-logo.webp`, display)
 
       return {
-        badge: entry.frontmatter.typesId === 'community' ? 'Community work' : 'Project',
+        badge: entry.frontmatter.kind === 'community' ? 'Community work' : 'Project',
         ...(coverImagePath ? { coverImagePath } : {}),
         description: metadataText(entry, 'seoDescription') ?? metadataText(entry, 'description') ?? '',
         display: display('en'),
@@ -1102,32 +1104,35 @@ export const collectCards = async () => {
     root: ROOT
   })
 
-  const technologyCards = [...technologies].map(([slug, technology]) => {
-    const pathname = `/technologies/${slug}/`
-    const count = technologyProjects.get(slug)?.size ?? 0
-    const output = `pages/technologies--${encodeURIComponent(technology).replaceAll('%', '~')}.webp`
-    /** @param {Locale} locale */
-    const display = locale => archiveDisplay({ count, label: 'Technology', name: technology }, locale)
+  // Only technologies used by two or more projects have a page (src/data/project.ts); the rest redirect.
+  const technologyCards = [...technologies]
+    .filter(([slug]) => (technologyProjects.get(slug)?.size ?? 0) >= MIN_TECHNOLOGY_PAGE_PROJECTS)
+    .map(([slug, technology]) => {
+      const pathname = `/technologies/${slug}/`
+      const count = technologyProjects.get(slug)?.size ?? 0
+      const output = `pages/technologies--${encodeURIComponent(technology).replaceAll('%', '~')}.webp`
+      /** @param {Locale} locale */
+      const display = locale => archiveDisplay({ count, label: 'Technology', name: technology }, locale)
 
-    if (!isIndexedArchive(count)) thinArchivePathnames.add(pathname)
+      if (!isIndexedArchive(count)) thinArchivePathnames.add(pathname)
 
-    displayBuilders.set(output, display)
+      displayBuilders.set(output, display)
 
-    const card = archiveCard(
-      `/technologies/${encodeURIComponent(technology)}/`,
-      `${technology} · Technology`,
-      `Projects and case studies where ${technology} shaped the architecture, delivery workflow, or product experience.`,
-      'Technology',
-      display('en')
-    )
+      const card = archiveCard(
+        `/technologies/${encodeURIComponent(technology)}/`,
+        `${technology} · Technology`,
+        `Projects and case studies where ${technology} shaped the architecture, delivery workflow, or product experience.`,
+        'Technology',
+        display('en')
+      )
 
-    return {
-      ...card,
-      data: { ...card.data, domain: pathname },
-      output,
-      route: { ...card.route, pathname }
-    }
-  })
+      return {
+        ...card,
+        data: { ...card.data, domain: pathname },
+        output,
+        route: { ...card.route, pathname }
+      }
+    })
 
   const englishCards = [...staticCards, ...postCards, ...portfolioCards, ...seriesCards, ...technologyCards]
     .filter(card => !card.route || !thinArchivePathnames.has(card.route.pathname))

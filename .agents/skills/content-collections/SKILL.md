@@ -17,7 +17,8 @@ Available collections:
 - `project`: Portfolio projects (`src/content/project/`)
 - `note`: Short-form notes (`src/content/note/`)
 - `series`: Post series categorizations (`src/content/series/`)
-- Project categories use the `project.typesId` enum in `src/content.config.ts`.
+- Project kinds use the `project.kind` enum (`work`, `project`, `community`) in `src/content.config.ts`.
+- Post tags come from the topic vocabulary in `src/data/blog-topics.json`; add a topic only when at least two posts will use it.
 
 ## Modifying a Schema
 

@@ -77,12 +77,12 @@ const socialImage = getSocialImageURL(
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const sameAs = [project.data.githubUrl, project.data.liveDemoUrl].filter(Boolean)
-const hasLiveDemo = Boolean(project.data.liveDemoUrl) && project.data.typesId !== 'community'
-const projectTypeLabel = getProjectTypeLabel(project.data.typesId)
-const projectStageLabel = getProjectStageLabel(project.data.typesId, project.data.endingDate, project.data.draft)
-const projectNotesLabel = getProjectNotesLabel(project.data.typesId)
-const projectNotesDescription = getProjectNotesDescription(project.data.typesId)
-const projectRelatedHeading = getProjectRelatedHeading(project.data.typesId)
+const hasLiveDemo = Boolean(project.data.liveDemoUrl) && project.data.kind !== 'community'
+const projectTypeLabel = getProjectTypeLabel(project.data.kind)
+const projectStageLabel = getProjectStageLabel(project.data.kind, project.data.endingDate, project.data.draft)
+const projectNotesLabel = getProjectNotesLabel(project.data.kind)
+const projectNotesDescription = getProjectNotesDescription(project.data.kind)
+const projectRelatedHeading = getProjectRelatedHeading(project.data.kind)
 const caseStudy = project.data.caseStudy
 const hasProductPreviews =
   Boolean(project.data.previews) && headings.some(heading => heading.slug === 'inside-the-product')
@@ -124,11 +124,11 @@ const projectSchema: Record<string, unknown> = {
 }
 
 const parentPage = (() => {
-  if (project.data.typesId === 'community') {
+  if (project.data.kind === 'community') {
     return { name: t('collection.speakingAndCommunity'), url: localizePath('/speaking/', locale) }
   }
 
-  if (project.data.typesId === 'personal') {
+  if (project.data.kind === 'project') {
     return { name: t('nav.projects'), url: localizePath('/projects/', locale) }
   }
 

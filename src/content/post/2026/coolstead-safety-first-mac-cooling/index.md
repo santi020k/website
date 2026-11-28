@@ -6,7 +6,7 @@ draft: false
 coverImage:
   alt: "A fan inside a rounded guard frame sends out a cyan ribbon of air, beside a dial whose hand is held between two stop pegs"
   src: "./cover.webp"
-tags: ["macos", "swift", "hardware", "safety-engineering", "native-apps"]
+tags: ["macos", "hardware"]
 postType: "Deep Dive"
 ---
 

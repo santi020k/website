@@ -32,7 +32,7 @@ const t = pageTranslator(pageLocale)
 const tc = collectionTranslator(pageLocale)
 const allProjects = (await getCachedProjects()).sort(collectionDateSortProjects)
 const workProjects = await Promise.all(
-  allProjects.filter(p => p.data.typesId === 'professional').map(project => localizeProject(project, pageLocale))
+  allProjects.filter(p => p.data.kind === 'work').map(project => localizeProject(project, pageLocale))
 )
 const allTechnologies = getUniqueTechnologiesWithCount(workProjects)
 const technologies = sortTechnologyCountsByInterest(allTechnologies).slice(0, 18)

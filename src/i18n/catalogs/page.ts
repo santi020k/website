@@ -1683,7 +1683,6 @@ export const pageMessages = {
   'page.speakerProfile': { en: 'Speaker profile', es: 'Perfil del ponente' },
   'page.speakingAndAmpCommunity': { en: 'Speaking &amp; Community', es: 'Charlas y comunidad' },
   'page.speakingAndCommunity': { en: 'Speaking & Community', es: 'Charlas y comunidad' },
-  'page.speakingAndCommunity7': { en: 'Speaking & community', es: 'Charlas y comunidad' },
   'page.speakingFormats': { en: 'Speaking formats', es: 'Formatos de charlas' },
   'page.speakingHistory': { en: 'Speaking history', es: 'Historial de charlas' },
   'page.speakingTimeline': { en: 'Speaking timeline', es: 'Cronología de charlas' },

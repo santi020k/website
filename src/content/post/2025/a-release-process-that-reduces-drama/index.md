@@ -6,7 +6,7 @@ updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
   alt: "A parcel rests partway down a broad staircase with five small posts along its edge, leading to a landing pad with a green light"
   src: "./cover.webp"
-tags: ["release-management", "git", "qa", "delivery"]
+tags: ["ci-cd", "git", "testing"]
 postType: "Guide"
 seriesId: "the-santi020k-way"
 seriesOrder: 8

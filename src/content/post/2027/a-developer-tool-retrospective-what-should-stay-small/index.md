@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A compact lilac core branches into three differently shaped off-white frames with matching violet insets"
   src: "./cover.webp"
-tags: ["developer-tools", "retrospective", "design-systems", "open-source", "maintenance"]
+tags: ["developer-tools", "design-systems", "open-source", "code-quality"]
 postType: "Case Study"
 ---
 

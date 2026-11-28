@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A luminous modular core connecting a desktop chart, a mobile frame, and a translucent media tile"
   src: "./cover.webp"
-tags: ["design-systems", "cross-platform", "data-visualization", "accessibility", "developer-experience"]
+tags: ["design-systems", "accessibility", "developer-experience"]
 postType: "Deep Dive"
 ---
 

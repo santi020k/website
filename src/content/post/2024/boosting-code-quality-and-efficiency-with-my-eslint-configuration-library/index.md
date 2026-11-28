@@ -2,7 +2,7 @@
 title: "Boosting Code Quality and Efficiency with My ESLint Configuration Library"
 description: "Reusable ESLint library for React, Next.js, and TypeScript projects. Enforces code quality with flat config support and simplifies the move from ESLint 8 to 9."
 publishDate: "2024-11-23T19:27:02.000Z"
-tags: ["react-native", "react", "eslint", "typescript", "eslint-config"]
+tags: ["react", "eslint", "typescript"]
 coverImage:
   alt: "One large key edged in green light lies in front of three lock blocks of different shapes that share the same keyhole"
   src: "./cover.webp"

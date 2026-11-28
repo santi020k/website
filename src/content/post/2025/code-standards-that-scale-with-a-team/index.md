@@ -6,7 +6,7 @@ updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
   alt: "Five different blocks sit flush against one long guide rail edged in cyan light, while two loose blocks lie crooked beside it"
   src: "./cover.webp"
-tags: ["engineering-standards", "typescript", "frontend", "team-process"]
+tags: ["code-quality", "typescript", "frontend", "engineering-culture"]
 postType: "Deep Dive"
 seriesId: "the-santi020k-way"
 seriesOrder: 7

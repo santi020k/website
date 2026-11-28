@@ -2,7 +2,7 @@
 title: "Building RoadScore: An Offline Road-Trip Game for One Shared Phone"
 description: "How I designed RoadScore around a co-pilot, an offline catalog, flexible trip sessions, and privacy boundaries that keep game data on the device."
 publishDate: "4 Sep 2026"
-tags: ["roadscore", "expo", "react-native", "offline-first", "game-development", "accessibility"]
+tags: ["product-engineering", "mobile", "architecture", "gaming", "accessibility"]
 draft: false
 postType: "Case Study"
 coverImage:

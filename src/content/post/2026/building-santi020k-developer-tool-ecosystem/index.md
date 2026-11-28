@@ -5,7 +5,7 @@ publishDate: "2026-09-24T22:45:00.000Z"
 coverImage:
   alt: "A tray of nine separate tiles in a three-by-three grid, each carrying a different simple form, with cyan light running along the channels between them"
   src: "./cover.webp"
-tags: ["developer-experience", "developer-tools", "open-source", "automation", "design-systems"]
+tags: ["developer-experience", "developer-tools", "open-source", "ci-cd", "design-systems"]
 postType: "Deep Dive"
 seriesId: "the-santi020k-way"
 seriesOrder: 14

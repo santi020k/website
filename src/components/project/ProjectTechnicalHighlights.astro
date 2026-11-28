@@ -4,6 +4,7 @@ import Icon from '@santi020k/lumen-astro/components/Icon'
 import Link from '@santi020k/lumen-astro/components/Link'
 import type { LumenIconName } from '@santi020k/lumen-core'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import { createTechnologyLinks } from '@/data/project'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { projectStoryTranslator } from '@/i18n/project-story'
@@ -26,6 +27,7 @@ interface Props {
 
 const { client, groups, headingId } = Astro.props
 const projects = await getCachedProjects()
+const technologyLinks = createTechnologyLinks(projects)
 
 const connectedGroups = groups.map(group => ({
   ...group,
@@ -40,7 +42,10 @@ const connectedGroups = groups.map(group => ({
 
     if (count === 0) throw new Error(`Technical highlight "${technology}" has no project technology destination.`)
 
-    return { label, count, href: localizePath(getTechnologyPath(technology), locale) }
+    // A technology this project alone uses has no archive, so it is listed without a link.
+    const href = technologyLinks.hasPage(technology) ? localizePath(getTechnologyPath(technology), locale) : undefined
+
+    return { label, count, href }
   })
 }))
 ---
@@ -58,11 +63,18 @@ const connectedGroups = groups.map(group => ({
         <ul aria-labelledby={`${headingId}-group-${index + 1}`}>
           {group.technologies.map(technology => (
             <li>
-              <Link data-technical-link href={technology.href} variant="inherit">
-                <span data-technical-name>{technology.label}</span>
-                <span data-technical-count>{technology.count} {collection(technology.count === 1 ? 'collection.project' : 'collection.projects')}</span>
-                <ArrowExchange direction="up-right" size="sm" />
-              </Link>
+              {technology.href ? (
+                <Link data-technical-link href={technology.href} variant="inherit">
+                  <span data-technical-name>{technology.label}</span>
+                  <span data-technical-count>{technology.count} {collection(technology.count === 1 ? 'collection.project' : 'collection.projects')}</span>
+                  <ArrowExchange direction="up-right" size="sm" />
+                </Link>
+              ) : (
+                <span data-technical-link data-technical-static>
+                  <span data-technical-name>{technology.label}</span>
+                  <span data-technical-count>{technology.count} {collection(technology.count === 1 ? 'collection.project' : 'collection.projects')}</span>
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -100,8 +112,9 @@ const connectedGroups = groups.map(group => ({
   [data-technical-group] h4 :global(.ui-icon) { flex-shrink: 0; color: hsl(var(--technical-accent)); }
   [data-technical-group] ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.125rem 1.25rem; padding: 0; list-style: none; }
   [data-technical-group] li { min-width: 0; }
-  [data-technical-link][data-slot='link'] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.5rem; align-content: start; min-height: 4.375rem; height: 100%; border-top: 1px solid hsl(var(--line)); padding-block: 0.75rem; color: hsl(var(--ink)); text-decoration: none; }
+  [data-technical-link]:is([data-slot='link'], [data-technical-static]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.5rem; align-content: start; min-height: 4.375rem; height: 100%; border-top: 1px solid hsl(var(--line)); padding-block: 0.75rem; color: hsl(var(--ink)); text-decoration: none; }
   [data-technical-name] { grid-column: 1 / -1; overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.65; font-weight: 500; text-decoration: underline; text-decoration-color: hsl(var(--line)); text-underline-offset: 0.3125rem; }
+  [data-technical-static] [data-technical-name] { text-decoration: none; }
   [data-technical-count] { color: hsl(var(--ink-soft)); font-size: 0.6875rem; line-height: 1.6; }
   [data-technical-link] :global(.ui-icon) { align-self: center; color: hsl(var(--technical-accent)); }
   [data-technical-footer] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; border-top: 1px solid hsl(var(--line)); padding: 1.125rem 1.75rem; color: hsl(var(--ink-soft)); font-size: 0.6875rem; line-height: 1.6; }

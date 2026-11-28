@@ -5,7 +5,7 @@ publishDate: "2027-01-12T15:00:00.000Z"
 coverImage:
   alt: "A main rail with three thinner rails that branch off and rejoin it, and one short coral loop near the station at its end"
   src: "./cover.webp"
-tags: ["git", "workflow", "ci-cd", "engineering-management"]
+tags: ["git", "ci-cd", "engineering-culture"]
 postType: "Guide"
 draft: true
 ---

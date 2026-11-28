@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "Loose lilac puzzle pieces form a simple bridge with a cyan joint between two off-white supports"
   src: "./cover.webp"
-tags: ["react", "interviews", "career", "community", "testing"]
+tags: ["react", "engineering-culture", "testing"]
 postType: "Guide"
 ---
 

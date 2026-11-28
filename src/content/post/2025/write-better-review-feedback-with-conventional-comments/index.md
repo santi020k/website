@@ -6,7 +6,7 @@ updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
   alt: "Four blank speech bubbles, each tagged with a different small shape, link to blocks on a page slab; the square tag glows coral"
   src: "./cover.webp"
-tags: ["code-review", "engineering-culture", "communication", "git"]
+tags: ["engineering-culture", "git"]
 postType: "Guide"
 seriesId: "the-santi020k-way"
 seriesOrder: 4

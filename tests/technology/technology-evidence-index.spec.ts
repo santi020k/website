@@ -53,8 +53,9 @@ for (const theme of ['light', 'dark'] as const) {
       .analyze()
 
     expect(audit.violations).toEqual([])
-    await page.goto('/technologies/model-context-protocol/')
-    await expect(page.locator('[data-technology-chapter-count]')).toHaveText('1 project')
+    // Single-project technologies have no page since v6; the smallest archive has two entries.
+    await page.goto('/technologies/design-systems/')
+    await expect(page.locator('[data-technology-chapter-count]')).toHaveText('2 projects')
     await page.setViewportSize({ width: 320, height: 1000 })
     await page.evaluate(() => {
       document.documentElement.style.fontSize = '200%'
@@ -121,7 +122,7 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test('Technology counts match rendered groups and omit unavailable destinations', async ({ page }) => {
-  for (const slug of ['react-js', 'node-js', 'swiftui', '3rd-party-apis', 'model-context-protocol']) {
+  for (const slug of ['react-js', 'node-js', 'swiftui', '3rd-party-apis', 'design-systems']) {
     await page.goto(`/technologies/${slug}/`)
     const index = page.getByRole('navigation', { name: 'Technology evidence' })
     const sections = page.locator('section[data-technology-chapter]')

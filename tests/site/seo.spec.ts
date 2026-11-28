@@ -104,12 +104,13 @@ test.describe('SEO — meta tags', () => {
   test('thin taxonomy archives stay reachable but out of the index and sitemap', async ({ page }) => {
     const manifestResponse = await page.request.get('/og/manifest.json')
     const manifest = routeManifestSchema.parse(await manifestResponse.json())
-    // Fewer than three entries: reachable from navigation, out of search indexes, sharing the index card.
+    // Two entries: reachable from navigation, out of search indexes, sharing the index card.
+    // A single entry no longer gets a page (src/data/blog-topics.json, src/data/project.ts).
     const thinArchives = [
-      ['/blog/tags/alpine/', '/blog/tags/'],
-      ['/technologies/actionlint/', '/technologies/'],
-      ['/es/blog/tags/alpine/', '/es/blog/tags/'],
-      ['/es/technologies/actionlint/', '/es/technologies/']
+      ['/blog/tags/gaming/', '/blog/tags/'],
+      ['/technologies/3rd-party-apis/', '/technologies/'],
+      ['/es/blog/tags/gaming/', '/es/blog/tags/'],
+      ['/es/technologies/3rd-party-apis/', '/es/technologies/']
     ] as const
 
     for (const [path, indexPath] of thinArchives) {

@@ -1,7 +1,33 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const labels = ['React.js', 'Next.js', 'React Native', 'Astro', 'TypeScript', 'Tailwind CSS', 'Redux', 'TanStack Query', 'Radix UI', 'Node.js', 'Express.js', 'NestJS', 'REST', 'GraphQL', 'PostgreSQL', 'MongoDB', 'PHP', 'Ruby on Rails', 'AWS', 'Docker', 'CI/CD', 'GitHub Actions', 'System Design', 'Microservices', 'Turborepo']
+const labels = [
+  'React.js',
+  'Next.js',
+  'React Native',
+  'Astro',
+  'TypeScript',
+  'Tailwind CSS',
+  'Redux',
+  'TanStack Query',
+  'Radix UI',
+  'Node.js',
+  'Express.js',
+  'NestJS',
+  'REST',
+  'GraphQL',
+  'PostgreSQL',
+  'MongoDB',
+  'PHP',
+  'Ruby on Rails',
+  'AWS',
+  'Docker',
+  'CI/CD',
+  'GitHub Actions',
+  'System Design',
+  'Microservices',
+  'Turborepo'
+]
 
 for (const theme of ['light', 'dark'] as const) {
   test(`Linked skills preserve the capability ledger in ${theme}`, async ({ page, browserName }) => {
@@ -13,7 +39,8 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(links).toHaveText(labels)
     await expect(skills.getByRole('list')).toHaveCount(3)
     await expect(skills.getByText('Spanish (native), English (C1).')).toBeVisible()
-    await expect(skills.getByRole('link', { name: 'REST', exact: true })).toHaveAttribute('href', '/technologies/rest-apis/')
+    // A technology from one project links to that case study (src/data/project.ts).
+    await expect(skills.getByRole('link', { name: 'REST', exact: true })).toHaveAttribute('href', '/portfolio/xgames/')
     await links.first().focus()
     for (const link of await links.all()) {
       await expect(link).toBeFocused()
@@ -30,14 +57,18 @@ for (const theme of ['light', 'dark'] as const) {
         const overflowing = await skills.evaluate(element => {
           const bounds = element.getBoundingClientRect()
 
-          return [...element.querySelectorAll('h3, p, a')].filter(copy => {
-            const range = document.createRange()
+          return [...element.querySelectorAll('h3, p, a')]
+            .filter(copy => {
+              const range = document.createRange()
 
-            range.selectNodeContents(copy)
-            return [...range.getClientRects()].some(rect => rect.width > 0 && (
-              rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1
-            ))
-          }).map(copy => copy.textContent)
+              range.selectNodeContents(copy)
+              return [...range.getClientRects()].some(
+                rect =>
+                  rect.width > 0 &&
+                  (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1)
+              )
+            })
+            .map(copy => copy.textContent)
         })
 
         expect(overflowing, `Skills must fit at ${width}px and ${size}%`).toEqual([])
@@ -47,7 +78,10 @@ for (const theme of ['light', 'dark'] as const) {
         }
       }
     }
-    const audit = await new AxeBuilder({ page }).include('#resume-skills').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    const audit = await new AxeBuilder({ page })
+      .include('#resume-skills')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
 
     expect(audit.violations).toEqual([])
   })

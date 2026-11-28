@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A thick disc with one quarter cut out, and the removed quarter split into three wedges resting on separate pedestals linked by cyan lines"
   src: "./cover.webp"
-tags: ["performance", "css", "astro", "tailwind", "web-design"]
+tags: ["performance", "frontend", "astro"]
 postType: "Deep Dive"
 ---
 

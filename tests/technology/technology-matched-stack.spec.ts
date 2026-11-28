@@ -10,7 +10,8 @@ const stackOf = (text: string) =>
     .filter(Boolean)
 
 test('Archive rows put the selected technology first without duplicate aliases', async ({ page }) => {
-  for (const slug of ['typescript', 'react-js', 'ci-cd', 'model-context-protocol']) {
+  // Single-project technologies have no page since v6; design-systems is one of the smallest archives.
+  for (const slug of ['typescript', 'react-js', 'ci-cd', 'design-systems']) {
     await page.goto(`/technologies/${slug}/`)
     const technology = ((await page.getByRole('heading', { level: 1 }).textContent()) ?? '')
       .replace(/\s*In practice\.\s*$/u, '')
@@ -38,7 +39,7 @@ test('Archive rows put the selected technology first without duplicate aliases',
 for (const theme of ['light', 'dark'] as const) {
   test(`Matched stack remains readable and keyboard usable in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
-    await page.goto('/technologies/model-context-protocol/')
+    await page.goto('/technologies/design-systems/')
     const card = page.locator('[data-technology-projects] > li').first()
 
     for (const width of [320, 390, 768, 1440]) {

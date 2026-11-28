@@ -14,16 +14,12 @@ import {
 // ─── getProjectTypeLabel ──────────────────────────────────────────────────────
 
 describe('getProjectTypeLabel', () => {
-  test('returns "Personal project" for personal type', () => {
-    expect(getProjectTypeLabel('personal')).toBe('Personal project')
+  test('returns "Personal project" for independent projects', () => {
+    expect(getProjectTypeLabel('project')).toBe('Personal project')
   })
 
-  test('returns "Experimental work" for experimental type', () => {
-    expect(getProjectTypeLabel('experimental')).toBe('Experimental work')
-  })
-
-  test('returns "Professional work" for professional type', () => {
-    expect(getProjectTypeLabel('professional')).toBe('Professional work')
+  test('returns "Professional work" for work', () => {
+    expect(getProjectTypeLabel('work')).toBe('Professional work')
   })
 
   test('returns "Community work" for community type', () => {
@@ -39,32 +35,23 @@ describe('getProjectTypeLabel', () => {
 
 describe('getProjectStageLabel', () => {
   test('returns a draft label before active or completed state', () => {
-    expect(getProjectStageLabel('personal', undefined, true)).toBe('Draft personal project')
-    expect(getProjectStageLabel('experimental', new Date(), true)).toBe('Draft experimental work')
+    expect(getProjectStageLabel('project', undefined, true)).toBe('Draft personal project')
   })
 
-  test('returns "Completed project" for personal with end date', () => {
-    expect(getProjectStageLabel('personal', new Date())).toBe('Completed project')
+  test('returns "Completed project" for a project with end date', () => {
+    expect(getProjectStageLabel('project', new Date())).toBe('Completed project')
   })
 
-  test('returns "Active project" for personal without end date', () => {
-    expect(getProjectStageLabel('personal')).toBe('Active project')
+  test('returns "Active project" for a project without end date', () => {
+    expect(getProjectStageLabel('project')).toBe('Active project')
   })
 
-  test('returns "Completed experiment" for experimental with end date', () => {
-    expect(getProjectStageLabel('experimental', new Date())).toBe('Completed experiment')
+  test('returns "Completed work" for work with end date', () => {
+    expect(getProjectStageLabel('work', new Date())).toBe('Completed work')
   })
 
-  test('returns "Active experiment" for experimental without end date', () => {
-    expect(getProjectStageLabel('experimental')).toBe('Active experiment')
-  })
-
-  test('returns "Completed work" for professional with end date', () => {
-    expect(getProjectStageLabel('professional', new Date())).toBe('Completed work')
-  })
-
-  test('returns "Active work" for professional without end date', () => {
-    expect(getProjectStageLabel('professional')).toBe('Active work')
+  test('returns "Active work" for work without end date', () => {
+    expect(getProjectStageLabel('work')).toBe('Active work')
   })
 
   test('returns "Active community" for ongoing community work', () => {
@@ -92,15 +79,11 @@ describe('getProjectStatusLabel', () => {
 
 describe('getProjectNotesLabel', () => {
   test('returns "Project notes" for personal', () => {
-    expect(getProjectNotesLabel('personal')).toBe('Project notes')
-  })
-
-  test('returns "Experiment notes" for experimental', () => {
-    expect(getProjectNotesLabel('experimental')).toBe('Experiment notes')
+    expect(getProjectNotesLabel('project')).toBe('Project notes')
   })
 
   test('returns "Work notes" for professional', () => {
-    expect(getProjectNotesLabel('professional')).toBe('Work notes')
+    expect(getProjectNotesLabel('work')).toBe('Work notes')
   })
 
   test('returns "Work notes" for undefined', () => {
@@ -112,15 +95,11 @@ describe('getProjectNotesLabel', () => {
 
 describe('getProjectRelatedHeading', () => {
   test('returns personal heading for personal', () => {
-    expect(getProjectRelatedHeading('personal')).toBe('More projects in a similar lane.')
-  })
-
-  test('returns experiment heading for experimental', () => {
-    expect(getProjectRelatedHeading('experimental')).toBe('More experiments in a similar lane.')
+    expect(getProjectRelatedHeading('project')).toBe('More projects in a similar lane.')
   })
 
   test('returns work heading for professional', () => {
-    expect(getProjectRelatedHeading('professional')).toBe('More work in a similar lane.')
+    expect(getProjectRelatedHeading('work')).toBe('More work in a similar lane.')
   })
 
   test('returns work heading for undefined', () => {

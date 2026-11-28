@@ -35,8 +35,8 @@ const getAriaCurrent = (path: string) => getNavigationCurrent(stripLocale(Astro.
 const [projects, posts] = await Promise.all([getCachedProjects(), getCachedPosts()])
 
 const navigationCounts = new Map<string, number>([
-  ['/work/', projects.filter(project => project.data.typesId === 'professional').length],
-  ['/projects/', projects.filter(project => project.data.typesId === 'personal').length],
+  ['/work/', projects.filter(project => project.data.kind === 'work').length],
+  ['/projects/', projects.filter(project => project.data.kind === 'project').length],
   ['/blog/', posts.length]
 ])
 

@@ -5,7 +5,7 @@ publishDate: "2026-08-20T15:00:00.000Z"
 coverImage:
   alt: "A row of soft mounds with shrinking gaps between them leads to a single round button glowing warm coral"
   src: "./cover.webp"
-tags: ["product-engineering", "swiftui", "android", "astro", "privacy", "personal-projects"]
+tags: ["product-engineering", "mobile", "astro", "security"]
 postType: "Case Study"
 ---
 

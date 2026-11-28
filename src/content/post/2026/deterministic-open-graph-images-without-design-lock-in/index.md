@@ -5,7 +5,7 @@ publishDate: "2026-08-22T15:00:00.000Z"
 coverImage:
   alt: "A press with a green light sits between a tray of three card molds and three finished cards that match them in layout and tint"
   src: "./cover.webp"
-tags: ["open-graph", "typescript", "nodejs", "developer-experience", "build-tools"]
+tags: ["seo", "typescript", "javascript", "developer-experience", "developer-tools"]
 postType: "Deep Dive"
 ---
 

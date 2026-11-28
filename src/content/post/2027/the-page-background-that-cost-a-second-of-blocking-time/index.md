@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A large paint roller covers a long page strip that runs into the distance, next to a small amber dial with a single hand"
   src: "./cover.webp"
-tags: ["performance", "css", "lighthouse", "troubleshooting", "web-design"]
+tags: ["performance", "frontend"]
 postType: "Article"
 ---
 

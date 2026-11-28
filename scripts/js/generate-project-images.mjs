@@ -417,7 +417,7 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
         slug,
         technologies: getStringArray(frontmatter, 'technologies').slice(0, 3),
         title,
-        type: getString(frontmatter, 'typesId') ?? 'personal'
+        type: getString(frontmatter, 'kind') ?? 'project'
       }
     })
   )
@@ -454,11 +454,9 @@ export const splitTitle = (title, portrait) => {
 
 /** @param {string} type */
 const getTypeLabel = type => {
-  if (type === 'professional') return 'Selected work'
+  if (type === 'work') return 'Selected work'
 
   if (type === 'community') return 'Community work'
-
-  if (type === 'experimental') return 'Experiment'
 
   return 'Independent project'
 }

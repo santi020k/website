@@ -6,7 +6,7 @@ updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
   alt: "Four pawns in different tints stand around a round table whose center dish holds one token from each, lit coral from below"
   src: "./cover.webp"
-tags: ["engineering-culture", "leadership", "product-thinking", "software-teams"]
+tags: ["engineering-culture", "product-engineering"]
 postType: "Opinion"
 seriesId: "the-santi020k-way"
 seriesOrder: 1

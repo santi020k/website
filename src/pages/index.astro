@@ -29,8 +29,8 @@ const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const { workWithMeFaq } = getLocalizedWorkWithMe(pageLocale)
 const [allProjects, allPosts] = await Promise.all([getCachedProjects(), getCachedPosts()])
-const professionalProjects = allProjects.filter(project => project.data.typesId === 'professional')
-const independentProjects = allProjects.filter(project => project.data.typesId === 'personal')
+const professionalProjects = allProjects.filter(project => project.data.kind === 'work')
+const independentProjects = allProjects.filter(project => project.data.kind === 'project')
 
 const workProjects = await Promise.all(
   [...professionalProjects]

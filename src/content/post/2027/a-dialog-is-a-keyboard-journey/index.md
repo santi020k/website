@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A cyan focus ring highlights one stone inside a glass frame connected to a separate trigger stone"
   src: "./cover.webp"
-tags: ["accessibility", "design-systems", "keyboard-navigation", "lumen"]
+tags: ["accessibility", "design-systems"]
 postType: "Guide"
 ---
 

@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A cube, a sphere and a cone each connect by a cyan line to one upright instruction slab, with two faded slabs set aside behind it"
   src: "./cover.webp"
-tags: ["ai", "developer-experience", "workflow", "documentation", "engineering-culture"]
+tags: ["ai", "developer-experience", "engineering-culture"]
 postType: "Guide"
 ---
 

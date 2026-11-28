@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "Three identical page slabs stand in round, square and arched glass frames; the first is flawless and the other two show small amber flaws"
   src: "./cover.webp"
-tags: ["testing", "e2e", "playwright", "accessibility", "javascript"]
+tags: ["testing", "accessibility", "javascript"]
 postType: "Article"
 ---
 

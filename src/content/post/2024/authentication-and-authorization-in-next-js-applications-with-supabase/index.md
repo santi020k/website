@@ -4,7 +4,7 @@ description: "Build maintainable Next.js authentication with Supabase SSR, prote
 publishDate: "2024-04-25T18:20:00.000Z"
 updatedDate: "2026-08-20T00:00:00.000Z"
 seoTitle: "Next.js Supabase Auth: SSR & Route Protection"
-tags: ["supabase", "authentication", "authorization", "nextjs", "typescript"]
+tags: ["security", "nextjs", "typescript"]
 coverImage:
   alt: "A badge token lies beyond a turnstile, facing three doors of different heights; only the middle door is open, lit green from within"
   src: "./cover.webp"

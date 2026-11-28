@@ -6,7 +6,7 @@ draft: true
 coverImage:
   alt: "A shape-sorter board holds a circle, a square and a hexagon in matching openings, while a coral star that fits none of them lies outside"
   src: "./cover.webp"
-tags: ["security", "astro", "cloudflare", "build-tools", "javascript"]
+tags: ["security", "astro", "cloudflare", "developer-tools", "javascript"]
 postType: "Deep Dive"
 ---
 
