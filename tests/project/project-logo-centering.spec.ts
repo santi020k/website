@@ -44,9 +44,10 @@ for (const width of [375, 1440]) {
       await page.evaluate(() => document.fonts.ready)
 
       const card = page
-        .locator('[data-related-project]')
+        .locator('[data-case-related-card]')
         .filter({ has: page.getByRole('heading', { name: 'Santi020k OG', exact: true }) })
-      const artwork = card.locator('[data-related-artwork]')
+      // CaseRelated crops the 16:9 cover to a 4:3 frame around its centre.
+      const artwork = card.locator('[data-case-related-frame]')
 
       await artwork.scrollIntoViewIfNeeded()
       const image = card.locator('img')
