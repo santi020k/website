@@ -21,7 +21,7 @@ Every post cover is regenerated in one lilac matte style. Social cards follow th
 the `>_` lockup, the page's label, and its poster title in Inter, with covers and portraits
 framed beside them.
 
-Blog topics come from a fixed vocabulary of 30, so no topic page holds a single post; retired
+Blog topics come from a fixed vocabulary of 30, and retired
 tag pages redirect permanently to the topic that absorbed them. Technology pages are built for
 technologies used by two or more projects; the others redirect to the project that uses them.
 The v5 design is preserved under `/v5/` and added to `/history/` beside the new v6 chapter,
