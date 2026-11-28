@@ -27,7 +27,7 @@ for (const theme of ['light', 'dark']) {
           // The story's own ledgers have their own terms; the facts occur once.
           await expect(page.locator('dt').filter({ hasText: /^(?:Role|Timeline|Status)$/u })).toHaveCount(3)
           await expect(card.locator('dt')).toHaveText([
-            slug === 'smith-commerce' ? 'Client' : 'Type',
+            slug === 'smith-commerce' ? 'Clients' : 'Type',
             'Role',
             'Timeline',
             'Status',
@@ -37,6 +37,13 @@ for (const theme of ['light', 'dark']) {
           await expect(card.locator('[data-case-fact="role"] dd')).toHaveText(
             slug === 'smith-commerce' ? 'Senior Front End Developer' : 'Creator'
           )
+          // Work for more than one client lists each client on its own line.
+          if (slug === 'smith-commerce') {
+            await expect(card.locator('[data-case-fact="client"] [data-case-clients] li')).toHaveText([
+              'Marcone',
+              'F.W. Webb'
+            ])
+          }
           await expect(page.locator('[data-case-stage] [data-mono-stage-kicker]')).toHaveText(
             new RegExp(`^${slug === 'smith-commerce' ? 'Professional work' : 'Personal project'} \\d{4}`, 'u')
           )

@@ -14,7 +14,9 @@ test('project hero shows the core stack and reveals every remaining technology',
   await expect(page.locator('.prose-project [data-project-outcomes]')).toHaveCount(1)
   const disclosure = stack.locator('details')
   const trigger = stack.locator('summary')
-  const extraTechnology = stack.getByRole('link', { name: 'Contentstack', exact: true })
+  // Technologies only this project uses have no archive, so they are listed without a link.
+  const extraTechnology = stack.getByRole('link', { name: 'Storybook', exact: true })
+  const singleProjectTechnology = stack.locator('span[data-case-stack-link]', { hasText: 'Contentstack' })
   const coreTechnologies = ['Next.js', 'React.js', 'TypeScript', 'Turborepo', 'Tailwind CSS', 'Radix UI']
 
   await expect(stack.getByRole('link')).toHaveText(coreTechnologies)
@@ -23,8 +25,10 @@ test('project hero shows the core stack and reveals every remaining technology',
   await trigger.focus()
   await page.keyboard.press('Enter')
   await expect(disclosure).toHaveAttribute('open', '')
-  await expect(stack.getByRole('link')).toHaveCount(35)
-  await expect(extraTechnology).toHaveAttribute('href', '/technologies/contentstack/')
+  await expect(stack.locator('[data-case-stack-link]:visible')).toHaveCount(35)
+  await expect(stack.getByRole('link')).toHaveCount(26)
+  await expect(extraTechnology).toHaveAttribute('href', '/technologies/storybook/')
+  await expect(singleProjectTechnology).toBeVisible()
   await expectNoUnexpectedAccessibilityViolations(page)
   await trigger.click()
   await expect(disclosure).not.toHaveAttribute('open', '')
@@ -81,12 +85,15 @@ test('hero stack retains legacy fragments and its disclosure without JavaScript'
   const hero = page.locator('[data-case-fact="stack"]')
   await expect(hero.getByRole('term')).toBeInViewport()
   const heroTrigger = hero.locator('summary')
-  await expect(hero.getByRole('link')).toHaveCount(6)
+  // Web Components and CSS belong to this project alone, so they are listed without a link.
+  await expect(hero.locator('[data-case-stack-link]:visible')).toHaveCount(6)
+  await expect(hero.getByRole('link')).toHaveCount(4)
   await heroTrigger.scrollIntoViewIfNeeded()
   await expect(heroTrigger).toBeInViewport({ ratio: 1 })
   await heroTrigger.click()
   await expect(hero.getByRole('link', { name: 'Accessibility', exact: true })).toBeVisible()
-  await expect(hero.getByRole('link')).toHaveCount(18)
+  await expect(hero.locator('[data-case-stack-link]:visible')).toHaveCount(18)
+  await expect(hero.getByRole('link')).toHaveCount(15)
 
   await expect(hero.getByRole('link', { name: 'AI-assisted Development', exact: true })).toBeVisible()
   await expect(page.locator('[data-case-stack-more]')).toHaveCount(1)
