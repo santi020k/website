@@ -4,7 +4,7 @@ description: "Two instruction files for two coding agents drifted apart in my re
 publishDate: "2027-06-29T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "A cube, a sphere and a cone each connect by a cyan line to one upright instruction slab, with two faded slabs set aside behind it"
   src: "./cover.webp"
 tags: ["ai", "developer-experience", "workflow", "documentation", "engineering-culture"]
 postType: "Guide"

@@ -4,7 +4,7 @@ seoTitle: "Shipping macOS Tools with a Homebrew Tap"
 description: "How I separated product code from distribution metadata and turned signed terminal releases into familiar Homebrew install and upgrade commands."
 publishDate: "2026-07-12T15:00:00.000Z"
 coverImage:
-  alt: "A signed release moving through distribution metadata and verification into an installable tool package"
+  alt: "A small cask on a stand drops cubes from its tap into an open box, beside two closed boxes that each carry an amber seal"
   src: "./cover.webp"
 tags: ["homebrew", "macos", "release-engineering", "developer-experience", "open-source"]
 postType: "Case Study"

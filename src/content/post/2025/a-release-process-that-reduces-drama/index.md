@@ -4,7 +4,7 @@ description: "A release process should lower stress, tighten feedback loops, and
 publishDate: "2025-10-05T18:44:00.000Z"
 updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
-  alt: "Unstable release fragments passing through controlled gates into a calm protected artifact"
+  alt: "A parcel rests partway down a broad staircase with five small posts along its edge, leading to a landing pad with a green light"
   src: "./cover.webp"
 tags: ["release-management", "git", "qa", "delivery"]
 postType: "Guide"

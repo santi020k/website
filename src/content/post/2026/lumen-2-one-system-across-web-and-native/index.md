@@ -4,7 +4,7 @@ description: "How Lumen 2.0.0 extends one accessible design language across Astr
 publishDate: "2026-08-28T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "A luminous shared token core connecting four distinct platform-shaped structures"
+  alt: "A faceted core connects by amber lines to three wide slabs on one side and three tall slabs on the other, all carrying the same three shapes"
   src: "./cover.webp"
 tags: ["design-systems", "cross-platform", "react-native", "swiftui", "jetpack-compose", "accessibility"]
 postType: "Article"

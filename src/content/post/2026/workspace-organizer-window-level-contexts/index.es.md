@@ -2,8 +2,8 @@
 title: "Workspace Organizer: cambiar de contexto a nivel de ventana"
 description: "Por qué construí un gestor nativo de espacios de trabajo para macOS basado en ventanas individuales, API públicas, diseños adaptables y automatización que respeta la privacidad."
 coverImage:
-  alt: "Ventanas de aplicaciones dispersas atraviesan un motor de distribución y forman tres espacios de trabajo organizados"
-sourceHash: "7915285d5a07"
+  alt: "Un montón desordenado de mosaicos con forma de ventana en tres tonos junto a tres bandejas, cada una con un mosaico de cada tono, y un contorno cian alrededor de la bandeja más cercana"
+sourceHash: "47bc0cb26a8b"
 ---
 
 La mayor parte de mi trabajo ocurre dentro de un pequeño conjunto de aplicaciones.

@@ -251,6 +251,20 @@
   letter-spacing: -0.006em;
 }
 
+/* Several clients stack at the row's end, one per line, like the timeline's value and note. */
+[data-case-clients] {
+  display: grid;
+  justify-items: inherit;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-case-clients] > li {
+  color: inherit;
+}
+
 [data-case-status] {
   display: inline-flex;
   align-items: center;

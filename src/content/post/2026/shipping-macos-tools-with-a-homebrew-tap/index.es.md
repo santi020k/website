@@ -3,8 +3,8 @@ title: "Distribuir herramientas para macOS con un tap personal de Homebrew"
 seoTitle: "Distribuir herramientas para macOS con un tap de Homebrew"
 description: "Cómo separé el código del producto de los metadatos de distribución y convertí versiones firmadas de la terminal en comandos conocidos de instalación y actualización con Homebrew."
 coverImage:
-  alt: "Una versión firmada atraviesa los metadatos de distribución y la verificación hasta convertirse en un paquete instalable"
-sourceHash: "f0c2307f2d15"
+  alt: "Un pequeño barril sobre un soporte deja caer cubos desde su grifo en una caja abierta, junto a dos cajas cerradas que llevan cada una un sello ámbar"
+sourceHash: "613cfff554cc"
 ---
 
 Construir una herramienta de línea de comandos y hacer que instalarla sea agradable son dos trabajos distintos.

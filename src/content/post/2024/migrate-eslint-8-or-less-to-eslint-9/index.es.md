@@ -3,8 +3,8 @@ title: "Migrar de ESLint 8 o anterior a ESLint 9"
 description: "Guía práctica para pasar de ESLint 8 a flat config en ESLint 9, con una configuración más clara para proyectos React, Next.js y TypeScript."
 seoTitle: "Migración de ESLint 8 a 9: guía de flat config"
 coverImage:
-  alt: "Capas de configuración enredadas atraviesan controles de migración y se convierten en una configuración plana y ordenada"
-sourceHash: "eff282b32832"
+  alt: "Una pila alta e inclinada de platos desiguales, un rodillo de cocina y un solo plato plano con tres bloques ordenados, unidos por una línea ámbar"
+sourceHash: "a4848eecadb7"
 ---
 
 Para migrar de ESLint 8 a 9, traslada los ajustes de `.eslintrc` a una configuración plana en `eslint.config.js`.

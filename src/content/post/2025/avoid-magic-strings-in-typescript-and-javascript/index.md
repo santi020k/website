@@ -4,7 +4,7 @@ description: "Replace ad-hoc string literals with clearer domain language, stron
 publishDate: "2025-03-29T14:22:00.000Z"
 updatedDate: "2026-04-08T18:00:00.000Z"
 coverImage:
-  alt: "Loose string fragments becoming typed domain tokens connected across a structured system"
+  alt: "Loose frayed scraps of thread lie beside a rack of four neat spools, with one taut cyan thread running out from a spool"
   src: "./cover.webp"
 tags: ["typescript", "javascript", "code-quality", "refactoring"]
 postType: "Guide"

@@ -3,7 +3,7 @@ title: "What Changed When I Started Writing Architecture Notes Every Month"
 description: "A year of monthly architecture notes changed how I review systems, how I catch drift, and how I explain decisions to the people who inherit them."
 publishDate: "2026-09-11T15:00:00.000Z"
 coverImage:
-  alt: "Recurring architecture notes orbiting and feeding changes into an evolving system diagram"
+  alt: "A tower of four blocks with one slid out of line, ringed by small blank note cards; the card nearest the shifted block glows amber and points to it"
   src: "./cover.webp"
 tags: ["architecture", "documentation", "software-design", "engineering-culture"]
 postType: "Case Study"

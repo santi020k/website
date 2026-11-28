@@ -758,6 +758,7 @@ export const pageMessages = {
     es: 'Explicaciones claras y conocimiento compartido con generosidad, en palabras de quienes han trabajado conmigo.'
   },
   'page.client': { en: 'Client', es: 'Cliente' },
+  'page.clients': { en: 'Clients', es: 'Clientes' },
   'page.clientAndProductWorkWhereArchitecture': {
     en: 'Client and product work where architecture, team habits, and release quality had to improve together.',
     es: 'Trabajo con clientes y productos donde la arquitectura, las prácticas del equipo y la calidad de las entregas debían mejorar juntas.'

@@ -3,7 +3,7 @@ title: "Astro and Alpine Patterns for Fast Content-Heavy Sites"
 description: "The Astro and Alpine.js patterns that keep content-heavy sites fast without giving up the interactive details that make them feel polished."
 publishDate: "2026-08-14T15:00:00.000Z"
 coverImage:
-  alt: "A static content plane connected to lightweight media, controls, and performance islands"
+  alt: "A wide off-white page slab of plain raised blocks where only a toggle, a button and a slider stand out in glowing violet"
   src: "./cover.webp"
 tags: ["astro", "alpine", "performance", "frontend", "javascript"]
 postType: "Guide"

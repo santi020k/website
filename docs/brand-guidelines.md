@@ -1,6 +1,6 @@
 # Santi020k — Brand Guidelines
 
-**Version:** 3.5 · **Last updated:** November 2026 · **Owner:** Santiago Molina (@santi020k)
+**Version:** 3.6 · **Last updated:** November 2026 · **Owner:** Santiago Molina (@santi020k)
 
 > Single source of truth for the visual identity, voice, and implementation standards of the personal website and all related materials. Keep this document up to date whenever design tokens, components, or brand direction change.
 
@@ -359,17 +359,17 @@ stays in the route manifest and is unaffected by the shorter card copy.
 
 ### Blog Cover Art
 
-Blog covers use a shared technical-editorial system that is separate from Open Graph cards.
+Blog covers use a shared lilac matte studio system that is separate from Open Graph cards.
 The post title and metadata are rendered by the page, so the artwork never repeats them.
 
 | Property | Requirement |
 | :------- | :---------- |
 | Size | 1600 × 900 px (16:9) |
 | Format | Optimized WebP at `./cover.webp` beside the post |
-| Style | Dimensional technical editorial illustration with matte and restrained glass surfaces |
-| Base palette | Graphite, off-white, deep brand purple, and lilac |
+| Style | Soft 3D studio scene in a three-quarter view: matte, rounded forms with restrained frosted glass |
+| Base palette | Off-white, lilac, brand violet, and deep aubergine |
 | Variation | One restrained topic accent, chosen for meaning rather than decoration |
-| Portfolio integration | Aubergine/navy upper field, brand-purple atmosphere, subtle circular geometry, and a soft violet lower sweep; related articles inherit their project's accent |
+| Signature | Deep aubergine upper field falling into a lilac floor on one gentle wave, with one thin circular line behind the subject; articles about a named project may take its accent |
 | Composition | One focal concept inside the central 80%; readable at card size |
 | Content | Visual metaphor only; no embedded title, readable code, product logo, or watermark |
 | Accessibility | Concrete descriptive alt text; never “Editorial cover for…” or a copy of the title |
@@ -852,6 +852,7 @@ All internal links use trailing slashes.
 
 | Version | Date | Changes |
 | :------ | :--------- | :------ |
+| 3.6 | November 2026 | Moved blog cover art to the lilac matte studio direction: matte rounded forms on a lilac floor under an aubergine field, one thin circle, and one small accent. The post archive was regenerated in this style. |
 | 3.5 | November 2026 | Aligned the guide with v6: Inter as the primary typeface with Montserrat as the fallback, Monochrome references for type scale, cards, header, motion, and the home page, and removal of retired v5 components and hero effects. |
 | 3.4 | November 2026 | Rebuilt Open Graph cards in the v6 studio style: Inter poster titles with the brand stop, parenthetical labels, column marks, framed covers and portraits, and no description text. |
 | 3.3 | August 2026 | Aligned the documented stack with Astro 7, Lumen UI, and native JavaScript interactivity. |

@@ -3,8 +3,8 @@ title: "Cómo instalé el firmware internacional en un Xteink X4"
 seoTitle: "Xteink X4: instalar el firmware en inglés por microSD"
 description: "Guía probada para reemplazar el firmware chino del Xteink X4 por la versión internacional mediante microSD cuando la instalación por USB no está disponible."
 coverImage:
-  alt: "Una tarjeta microSD atraviesa tres controles de verificación hacia un lector compacto de tinta electrónica"
-sourceHash: "02149cf9a4a6"
+  alt: "Una tarjeta de memoria en blanco se desliza por un riel bajo tres arcos bajos, el último con una luz verde, hacia la ranura lateral de un lector compacto con la pantalla en blanco"
+sourceHash: "054530d1151e"
 ---
 
 <!-- cspell:words diskutil unbootable unlocker Xteink -->

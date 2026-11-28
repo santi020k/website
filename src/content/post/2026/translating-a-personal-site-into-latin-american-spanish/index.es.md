@@ -2,8 +2,8 @@
 title: "Cómo traduje un sitio personal al español latinoamericano"
 description: "Cómo agregué español a un sitio estático en Astro: archivos de traducción adyacentes, un solo dueño del estado de publicación y un respaldo seguro para las páginas que aún no están traducidas."
 coverImage:
-  alt: "Portada provisional: un panel grafito con una sola franja violeta, a la espera de la ilustración final"
-sourceHash: "515ec359b685"
+  alt: "Una página blanco hueso y su gemela de vidrio esmerilado, lado a lado bajo globos de diálogo de formas distintas, unidas por una línea cian a un solo dial"
+sourceHash: "061a02a9736f"
 ---
 
 Escribo en inglés y vivo en Medellín. Durante años este sitio solo habló uno de esos idiomas.

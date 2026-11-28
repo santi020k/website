@@ -3,7 +3,7 @@ title: "Why I Built Between Contractions"
 description: "How waiting for Aarón became a calm, private contraction timer across the web, iOS, Android, watches, widgets, and partner devices."
 publishDate: "2026-08-20T15:00:00.000Z"
 coverImage:
-  alt: "Two rhythmic timing pulses synchronizing across private devices around a warm central light"
+  alt: "A row of soft mounds with shrinking gaps between them leads to a single round button glowing warm coral"
   src: "./cover.webp"
 tags: ["product-engineering", "swiftui", "android", "astro", "privacy", "personal-projects"]
 postType: "Case Study"

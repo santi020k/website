@@ -3,8 +3,8 @@ title: "MongoDB con Homebrew en macOS: convertir una instancia independiente en 
 seoTitle: "Conjunto de réplicas MongoDB en macOS con Homebrew"
 description: "Convierte MongoDB en un conjunto de réplicas local en macOS con Homebrew: cambios en mongod.conf, configuración de replicación y verificación."
 coverImage:
-  alt: "Un nodo de base de datos independiente se convierte en tres nodos sincronizados en un anillo de replicación"
-sourceHash: "79585865e6a7"
+  alt: "Un cilindro de base de datos sobre su propia base conduce a tres cilindros idénticos sobre una base compartida, unidos por un anillo verde"
+sourceHash: "4a7edf2bc85c"
 ---
 
 Configurar un conjunto de réplicas de MongoDB en tu entorno local puede ser esencial para las pruebas y el desarrollo, especialmente cuando necesitas reproducir una configuración similar a producción. En esta guía recorreremos los pasos para configurarlo en tu equipo.

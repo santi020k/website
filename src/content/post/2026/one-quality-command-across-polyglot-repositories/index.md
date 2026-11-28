@@ -3,7 +3,7 @@ title: "One quality command across polyglot repositories"
 description: "How I built a native CLI that coordinates existing analyzers across Rust, Swift, Android, Kotlin, JavaScript, and Astro without flattening their ecosystem-specific strengths."
 publishDate: "2026-08-21T15:00:00.000Z"
 coverImage:
-  alt: "Distinct language ecosystems running specialized checks through one orchestration core"
+  alt: "One large push button connects by cyan lines to six pedestals, each holding a different tool form"
   src: "./cover.webp"
 tags: ["rust", "code-quality", "developer-experience", "ci-cd", "tooling"]
 postType: "Deep Dive"

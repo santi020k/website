@@ -4,7 +4,7 @@ description: "What changed when this site moved to Lumen 5: per-component styles
 publishDate: "2026-12-22T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "A curved track passes three round platforms that each hold only a few small component pieces, with one large block set aside at its start"
   src: "./cover.webp"
 tags: ["design-systems", "astro", "performance", "open-source", "accessibility"]
 postType: "Deep Dive"

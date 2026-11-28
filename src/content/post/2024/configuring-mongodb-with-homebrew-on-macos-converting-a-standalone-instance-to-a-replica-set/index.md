@@ -5,7 +5,7 @@ description: "Convert a standalone MongoDB instance to a replica set on macOS us
 publishDate: "2024-04-05T18:33:37.000Z"
 tags: ["mongo", "configuration", "homebrew", "mac"]
 coverImage:
-  alt: "A standalone database node becoming three synchronized nodes in a replication ring"
+  alt: "One database cylinder on its own base leads to three identical cylinders on a shared base, linked by a green ring"
   src: "./cover.webp"
 canonicalUrl: "https://towardsdev.com/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set-482623476dcf"
 originalPublication:

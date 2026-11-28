@@ -4,7 +4,7 @@ description: "How I added Spanish to a static Astro site: adjacent translation f
 publishDate: "2026-12-08T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Placeholder cover: a graphite panel with a single violet band, pending final artwork"
+  alt: "An off-white page and its frosted glass twin stand side by side under differently shaped speech bubbles, linked by a cyan line to a single dial"
   src: "./cover.webp"
 tags: ["astro", "i18n", "seo", "content", "accessibility"]
 postType: "Deep Dive"

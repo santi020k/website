@@ -4,7 +4,7 @@ description: "Why I built a native macOS workspace manager around individual win
 publishDate: "2026-11-13T15:00:00.000Z"
 draft: true
 coverImage:
-  alt: "Scattered application windows passing through a layout engine into three organized workspaces"
+  alt: "A loose pile of window tiles in three tints beside three trays, each holding one tile of every tint, with a cyan outline around the nearest tray"
   src: "./cover.webp"
 tags: ["macos", "swiftui", "productivity", "privacy", "native-apps"]
 postType: "Deep Dive"

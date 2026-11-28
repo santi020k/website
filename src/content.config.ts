@@ -110,6 +110,8 @@ const project = defineCollection({
         githubUrl: z.url().optional(),
         liveDemoUrl: z.url().optional(),
         liveDemoName: z.string().trim().min(1).max(100).optional(),
+        // Client work for more than one client: the case facts list each one instead of the link name.
+        clients: z.array(z.string().trim().min(1).max(60)).min(2).max(4).optional(),
         closingLinks: z
           .array(
             z.object({

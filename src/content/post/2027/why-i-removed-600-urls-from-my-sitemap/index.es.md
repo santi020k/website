@@ -2,8 +2,8 @@
 title: "Por qué quité 600 URL de mi sitemap"
 description: "Un sitemap debería incluir páginas que tengan algo propio que decir. Cómo encontré archivos escasos y copias sin traducir, los marqué con noindex y los mantuve disponibles para quienes leen."
 coverImage:
-  alt: "Portada provisional: un panel grafito con una sola franja violeta, a la espera de la ilustración final"
-sourceHash: "be8e36a2145e"
+  alt: "Cinco bloques sólidos sobre una bandeja elevada e iluminada, junto a un amplio campo de baldosas delgadas y translúcidas que siguen unidas a ella por líneas tenues"
+sourceHash: "d2cd9114b59c"
 ---
 
 El sitemap de este sitio incluía 886 URL. Después de un cambio incluía 285.
