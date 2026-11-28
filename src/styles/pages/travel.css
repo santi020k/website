@@ -228,7 +228,8 @@
   min-width: 0;
 }
 
-[data-travel-place-list] li + li::before {
+/* The separator trails its place, so a wrapped line never opens with a dot. */
+[data-travel-place-list] li:not(:last-child)::after {
   width: 0.25rem;
   height: 0.25rem;
   flex-shrink: 0;
@@ -595,7 +596,7 @@
   [data-travel-band] {
     border-top: 1px solid CanvasText;
   }
-  [data-travel-place-list] li + li::before {
+  [data-travel-place-list] li:not(:last-child)::after {
     background: CanvasText;
   }
   [data-travel-stories-arrow] {

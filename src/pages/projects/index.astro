@@ -175,7 +175,7 @@ const projectsListSchema = createProjectCollectionSchema(
 
     {toolkitLanes.length > 0 && (
       <section aria-labelledby="technology-snapshot-heading" class="mono-shell" data-projects-toolkit id="technology-snapshot">
-        <MonoHeading count={allTechnologies.length} headingId="technology-snapshot-heading" label={t('collection.behindTheProjects')} title={withoutStop(t('collection.followTheStack'))}>
+        <MonoHeading count={technologies.length} headingId="technology-snapshot-heading" label={t('collection.behindTheProjects')} title={withoutStop(t('collection.followTheStack'))}>
           <p>{t(snapshotKey, { count: technologies.length, projects: sideProjects.length })}</p>
           <a class="mono-text-link" href={localizePath('/technologies/', locale)}><RollText>{t('collection.allTechnologies')}</RollText> <ArrowExchange direction="right" /></a>
         </MonoHeading>

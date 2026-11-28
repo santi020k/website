@@ -873,14 +873,14 @@
     },
     "portfolio/tedx-medellin-logo.webp": {
       "baseDirectory": "public/og",
-      "digest": "50a8a7744c7bceddf7c6078f3a92a7e7080c490efaff524c52b8486ecb821da7",
-      "fingerprint": "8818549ae27334d8efcb2e78d72a16517f1198e1b28aeab0d490269db7e6ac13",
+      "digest": "a9410849b5dca47b5121d3638a6234e7aec1c9970bbab1ec65ecf8c429cd3320",
+      "fingerprint": "b595f77321d0a19c6d3570cc5dcbfe8a4dd74f6dcc11b44bbb07d2d2301a2361",
       "output": "portfolio/tedx-medellin-logo.webp"
     },
     "portfolio/tedx-medellin.webp": {
       "baseDirectory": "public/og",
-      "digest": "50a8a7744c7bceddf7c6078f3a92a7e7080c490efaff524c52b8486ecb821da7",
-      "fingerprint": "8818549ae27334d8efcb2e78d72a16517f1198e1b28aeab0d490269db7e6ac13",
+      "digest": "a9410849b5dca47b5121d3638a6234e7aec1c9970bbab1ec65ecf8c429cd3320",
+      "fingerprint": "b595f77321d0a19c6d3570cc5dcbfe8a4dd74f6dcc11b44bbb07d2d2301a2361",
       "output": "portfolio/tedx-medellin.webp"
     },
     "portfolio/void-logo.webp": {
@@ -2019,8 +2019,8 @@
     },
     "pages/es--portfolio--tedx-medellin.webp": {
       "baseDirectory": "public/og",
-      "digest": "08925b656556cb556f4ae35b379ea10ecf65b406e497b2d9cc1527bb82939585",
-      "fingerprint": "4c86edd84d9ef712dff3edaf21f403563937af2ba3a3d3d90f0a19de58fb1105",
+      "digest": "dae0892e6d29aa35f7c69c10353023d55b8e60402b326f3ff950e935ae14892c",
+      "fingerprint": "3968bcb40be9fdfa12a85354df0c0a87a7e6f9f630f45be5d436a023915ffddb",
       "output": "pages/es--portfolio--tedx-medellin.webp"
     },
     "pages/es--portfolio--void.webp": {

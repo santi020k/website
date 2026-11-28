@@ -39,6 +39,26 @@ const withoutJoiningMark = (nodes: ElementContent[]): ElementContent[] => {
   return [...nodes.slice(0, index), ...(value ? [{ ...first, value }] : []), ...nodes.slice(index + 1)]
 }
 
+// Some project leads carry the joining comma or colon inside the bold run ("**Lead,** explanation").
+// Article checklists keep their lead punctuation as authored.
+const trailingMark = /\s*[,:;]\s*$/u
+
+const withoutTrailingMark = (lead: Element): Element => {
+  const index = lead.children.length - 1 - [...lead.children].reverse().findIndex(hasContent)
+  const last = lead.children[index]
+
+  if (last?.type !== 'text' || !trailingMark.test(last.value)) return lead
+
+  return {
+    ...lead,
+    children: [
+      ...lead.children.slice(0, index),
+      { ...last, value: last.value.replace(trailingMark, '') },
+      ...lead.children.slice(index + 1)
+    ]
+  }
+}
+
 /** Shared editorial composition; article checklists require a label and explanation in every row. */
 export const applyLedger = (list: Element, kind: 'Project' | 'Checklist'): void => {
   const prefix = `data${kind}Ledger`
@@ -72,9 +92,16 @@ export const applyLedger = (list: Element, kind: 'Project' | 'Checklist'): void 
     const row = wrapper(`${prefix}Row`, [])
 
     if (lead?.type === 'element' && lead.tagName === 'strong') {
-      row.children.push(wrapper(`${prefix}Lead`, content.slice(0, leadIndex + 1)))
+      const split = tail.some(hasContent) || remainder.some(hasContent)
 
-      if (tail.some(hasContent) || remainder.some(hasContent)) {
+      row.children.push(
+        wrapper(`${prefix}Lead`, [
+          ...content.slice(0, leadIndex),
+          split && kind === 'Project' ? withoutTrailingMark(lead) : lead
+        ])
+      )
+
+      if (split) {
         row.properties[`${prefix}Split`] = ''
 
         const detail = withoutJoiningMark(tail)
