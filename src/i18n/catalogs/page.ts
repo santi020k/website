@@ -986,7 +986,7 @@ export const pageMessages = {
   'page.exploreSpeaking': { en: 'Explore speaking', es: 'Explorar charlas' },
   'page.exploreTheCurrentWebsite': { en: 'Explore the current website', es: 'Explorar el sitio actual' },
   'page.exploreTheEslintToolkit': { en: 'Explore the ESLint toolkit', es: 'Explorar las herramientas de ESLint' },
-  'page.exploreTheFullToolkit': { en: 'Explore the full toolkit', es: 'Explorar todas las herramientas' },
+  'page.exploreTheFullToolkit': { en: 'Explore the full toolkit', es: 'Explorar herramientas' },
   'page.exploreThePlacesIHaveVisited': {
     en: 'Explore the places I have visited across the Americas, Europe, and Asia, from my roots in Colombia to life abroad as a resident of Paraguay.',
     es: 'Explora los lugares que he visitado en América, Europa y Asia, desde mis raíces en Colombia hasta mi vida en el extranjero como residente de Paraguay.'
