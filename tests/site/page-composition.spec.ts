@@ -12,43 +12,74 @@ const sectionRoutes = [
   '/technologies/react-js/',
   '/technologies/3rd-party-apis/',
   '/blog/',
-  '/blog/2/',
+  // Later archive pages hold one section in their sheet, so the series index stands in for them.
+  '/blog/series/',
   '/blog/tags/developer-experience/',
   '/blog/tags/developer-experience/2/',
-  // The series index places its chooser directly after the opening instead of in page sections.
   '/blog/series/building-a-production-nextjs-app/'
 ]
 
+// v6 numbers: /work/ sets each figure in a counter tile (label, index, figure, caption, source);
+// /about/ sets one row per counter with the figure beside its copy on wide screens. On phones and
+// with enlarged text both stack the copy beneath the figure across the full measure.
+const profileStats = [
+  {
+    route: '/work/',
+    stat: '#career-at-a-glance [data-work-stat]',
+    figure: '[data-work-stat-value]',
+    copy: '[data-work-stat-description]',
+    count: 4
+  },
+  {
+    route: '/about/',
+    stat: '#about-profile-highlights [data-about-number]',
+    figure: ':scope > p',
+    copy: ':scope > div',
+    count: 3
+  }
+]
+
 for (const theme of ['light', 'dark'] as const) {
-  test(`mobile profile statistics keep the figure beside readable copy in ${theme}`, async ({ page }) => {
+  test(`profile statistics keep the figure with readable copy in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
-    for (const route of ['/work/', '/about/']) {
-      await page.setViewportSize({ width: 390, height: 1000 })
+    for (const { route, stat: statSelector, figure: figureSelector, copy: copySelector, count } of profileStats) {
+      await page.setViewportSize({ width: 1440, height: 1000 })
       await page.goto(route)
       await page.evaluate(() => document.fonts.ready)
-      const stats = page.locator('#career-at-a-glance, #about-profile-highlights')
+      const stats = page.locator(statSelector)
 
-      await expect(stats.locator('article')).toHaveCount(route === '/work/' ? 4 : 3)
-      for (const stat of await stats.locator('article').all()) {
-        const figure = requireValue(await stat.locator(':scope > p').boundingBox())
-        const copy = requireValue(await stat.locator(':scope > div').boundingBox())
+      await expect(stats).toHaveCount(count)
+      for (const stat of await stats.all()) {
+        const figure = requireValue(await stat.locator(figureSelector).boundingBox())
+        const copy = requireValue(await stat.locator(copySelector).boundingBox())
 
-        expect(copy.x).toBeGreaterThan(figure.x + figure.width)
-        expect(copy.y).toBeCloseTo(figure.y, 0)
+        if (route === '/about/') {
+          expect(copy.x).toBeGreaterThan(figure.x + figure.width)
+          expect(copy.y).toBeCloseTo(figure.y, 0)
+        } else {
+          expect(copy.y).toBeGreaterThan(figure.y + figure.height)
+          expect(copy.x).toBeCloseTo(figure.x, 0)
+        }
       }
-      for (const { width, size } of [{ width: 320, size: 100 }, { width: 390, size: 200 }]) {
+      for (const { width, size } of [
+        { width: 390, size: 100 },
+        { width: 320, size: 100 },
+        { width: 390, size: 200 }
+      ]) {
         await page.setViewportSize({ width, height: 1000 })
         await page.evaluate(async textSize => {
           document.documentElement.style.fontSize = `${textSize}%`
           await document.fonts.ready
         }, size)
-        for (const stat of await stats.locator('article').all()) {
+        for (const stat of await stats.all()) {
           const row = requireValue(await stat.boundingBox())
-          const figure = requireValue(await stat.locator(':scope > p').boundingBox())
-          const copy = requireValue(await stat.locator(':scope > div').boundingBox())
+          const figure = requireValue(await stat.locator(figureSelector).boundingBox())
+          const copy = requireValue(await stat.locator(copySelector).boundingBox())
 
           expect(copy.y).toBeGreaterThan(figure.y + figure.height)
-          expect(copy.width).toBeCloseTo(row.width, 0)
+          // The copy starts on the figure's edge and stays inside its column (/work/ caps its measure).
+          expect(copy.x).toBeCloseTo(figure.x, 0)
+          expect(copy.x + copy.width).toBeLessThanOrEqual(figure.x + figure.width + 0.5)
           expect(copy.y + copy.height).toBeLessThanOrEqual(row.y + row.height + 0.5)
           expect(await stat.evaluate(element => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1)
         }
@@ -60,7 +91,10 @@ for (const theme of ['light', 'dark'] as const) {
 
 test('reading introductions use one responsive interval after the hero', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const route of ['/portfolio/smith-commerce/', '/blog/why-developer-experience-work-should-be-measured-like-product-work/']) {
+  for (const route of [
+    '/portfolio/smith-commerce/',
+    '/blog/why-developer-experience-work-should-be-measured-like-product-work/'
+  ]) {
     await page.goto(route)
     for (const width of [320, 390, 768, 1440]) {
       for (const size of [100, 200]) {
@@ -69,24 +103,32 @@ test('reading introductions use one responsive interval after the hero', async (
           document.documentElement.style.fontSize = `${textSize}%`
           await document.fonts.ready
         }, size)
-        const opening = requireValue(await page.locator('[data-project-opening], [data-article-opening]').boundingBox())
-        // The body starts with the mobile contents opener or the current reading
-        // introduction; articles and context-led projects no longer use notes headers.
-        const firstContent = page.locator('[data-reading-body] > div:first-child > :visible').first()
-        const content = requireValue(await firstContent.boundingBox())
-        const interval = (content.y - opening.y - opening.height) / (size / 100 * 16)
-        // Below 40rem of article width the opening connects to the story with 1.75rem;
-        // wider articles and every project keep one 3–5rem interval.
-        const [minimum, maximum] = await page.locator('[data-reading-layout]').evaluate(layout => {
+        // v6 detail pages hang the stage into a cover band, and the white sheet rises over the
+        // cover's foot. The sheet's opening padding is the one interval before the first content.
+        const { interval, padding } = await page.locator('[data-mono-cover-sheet]').evaluate(sheet => {
           const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
-          const connected = layout.querySelector('[data-article-opening]') !== null && layout.clientWidth < 40 * rem
+          let first = [...sheet.children].find(child => child.checkVisibility())
 
-          return connected ? [1.75, 1.75] : [3, 5]
+          // Descend through wrappers that start on the same line as their first child.
+          while (
+            first?.firstElementChild &&
+            getComputedStyle(first).paddingTop === '0px' &&
+            first.getBoundingClientRect().top === first.firstElementChild.getBoundingClientRect().top
+          )
+            first = first.firstElementChild
+
+          if (!first) throw new Error('The reading sheet has no visible content')
+
+          return {
+            interval: (first.getBoundingClientRect().top - sheet.getBoundingClientRect().top) / rem,
+            padding: Number.parseFloat(getComputedStyle(sheet).paddingTop) / rem
+          }
         })
 
+        expect(padding, `${route}, ${width}px, ${size}%`).toBeGreaterThanOrEqual(3)
         // Parent gaps or extra prose insets must not accumulate.
-        expect(interval, `${route}, ${width}px, ${size}%`).toBeGreaterThanOrEqual(minimum - 0.01)
-        expect(interval, `${route}, ${width}px, ${size}%`).toBeLessThanOrEqual(maximum + 0.01)
+        expect(interval, `${route}, ${width}px, ${size}%`).toBeGreaterThanOrEqual(padding - 0.01)
+        expect(interval, `${route}, ${width}px, ${size}%`).toBeLessThanOrEqual(padding + 0.01)
       }
     }
   }
@@ -99,16 +141,21 @@ for (const width of [390, 768, 1440]) {
     for (const route of sectionRoutes) {
       await page.goto(route)
       await page.evaluate(() => document.fonts.ready)
-      const spacing = await page.locator('main > .page-section-space').evaluateAll(sections => sections.flatMap(section => {
-        const previous = section.previousElementSibling
-        const content = section.firstElementChild
+      // v6 studio pages stack their sections in white sheets, one shared interval apart:
+      // clamp(5rem, 10vw, 9 × --mono-rem), with --mono-rem equal to 1rem up to 1920px.
+      const spacing = await page.locator('[data-mono-page-sheet]').evaluateAll(sheets =>
+        sheets.flatMap(sheet => {
+          const sections = [...sheet.children].filter(child => child.checkVisibility())
+          const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
+          const expected = Math.min(Math.max(5 * rem, innerWidth / 10), 9 * rem)
 
-        if (!previous || !content) return []
-        const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
-        const expected = Number.parseFloat(getComputedStyle(section).getPropertyValue('--section-space')) * rem
-
-        return [{ actual: content.getBoundingClientRect().top - previous.getBoundingClientRect().bottom, expected }]
-      }))
+          return sections.slice(1).map((section, index) => ({
+            actual:
+              section.getBoundingClientRect().top - (sections[index]?.getBoundingClientRect().bottom ?? Number.NaN),
+            expected
+          }))
+        })
+      )
 
       expect(spacing.length, route).toBeGreaterThan(0)
       for (const interval of spacing) expect(interval.actual, route).toBeCloseTo(interval.expected, 0)
@@ -116,26 +163,32 @@ for (const width of [390, 768, 1440]) {
   })
 }
 
-test('field guides keep the title and description wide and their fragment clears the navbar', async ({ page }) => {
+test('field guides keep the title wide beside their description and their fragment clears the navbar', async ({
+  page
+}) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/developer-experience/')
   await page.getByRole('link', { name: 'Read the field guides', exact: true }).click()
-  const heading = page.locator('#field-guides')
+  const section = page.locator('#field-guides')
+  // v6 MonoHeading: a statement title across most of the measure, the description and action in its aside.
+  const heading = section.locator('[data-mono-head]')
 
+  await expect(section).toBeInViewport()
   await expect(heading).toBeInViewport({ ratio: 1 })
+  const sectionBounds = requireValue(await section.boundingBox())
   const bounds = requireValue(await heading.boundingBox())
   const title = requireValue(await heading.getByRole('heading').boundingBox())
-  const description = requireValue(await heading.locator('.section-copy').boundingBox())
+  const description = requireValue(await heading.locator('[data-mono-head-aside] p').boundingBox())
   const action = requireValue(await heading.getByRole('link').boundingBox())
   const nav = requireValue(await page.locator('header').first().boundingBox())
 
   expect(title.width).toBeGreaterThan(bounds.width * 0.45)
-  expect(description.width).toBeGreaterThan(bounds.width * 0.45)
+  expect(description.x).toBeGreaterThanOrEqual(title.x + title.width)
   expect(action.y).toBeGreaterThanOrEqual(description.y + description.height)
   expect(action.x).toBeCloseTo(description.x, 0)
   // Native fragment scrolling rounds the offset to a physical pixel.
-  expect(bounds.y).toBeGreaterThanOrEqual(nav.y + nav.height - 0.5)
+  expect(sectionBounds.y).toBeGreaterThanOrEqual(nav.y + nav.height - 0.5)
 })
 
 for (const theme of ['light', 'dark'] as const) {
@@ -151,15 +204,20 @@ for (const theme of ['light', 'dark'] as const) {
             await document.fonts.ready
           }, size)
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-          const card = page.locator('[data-recovery-card], [data-offline-folio]')
+          const card = page.locator('[data-recovery], [data-offline-folio]')
 
           await expect(card).toBeVisible()
-          const illustrationFits = await page.locator('[data-recovery-orbit]').evaluateAll(illustrations => illustrations.every(illustration => {
-            const status = illustration.parentElement
-            const bounds = illustration.getBoundingClientRect()
+          // v6 replaced the orbit illustration with the error code and the connection indicator.
+          const illustrationFits = await page
+            .locator('[data-not-found-code], [data-connection-indicator]')
+            .evaluateAll(illustrations =>
+              illustrations.every(illustration => {
+                const status = illustration.parentElement
+                const bounds = illustration.getBoundingClientRect()
 
-            return status !== null && bounds.right <= status.getBoundingClientRect().right + 0.5
-          }))
+                return status !== null && bounds.right <= status.getBoundingClientRect().right + 0.5
+              })
+            )
 
           expect(illustrationFits, `${route} at ${width}px and ${size}% text`).toBe(true)
           for (const link of await page.locator('main a, main button').all()) {
@@ -187,8 +245,9 @@ test('offline support shares the desktop introduction and stacks beneath it on m
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/offline/')
   await page.setViewportSize({ width: 1440, height: 1000 })
-  const intro = page.locator('[data-offline-layout] .editorial-page-hero')
-  const support = page.locator('[data-offline-support]')
+  // The MonoStage lead opens the page; its introduction column carries the retry action.
+  const intro = page.locator('[data-mono-stage-lead]')
+  const support = page.locator('[data-mono-stage-intro]')
   const desktopIntro = requireValue(await intro.boundingBox())
   const desktopSupport = requireValue(await support.boundingBox())
 

@@ -50,7 +50,7 @@ const expectTextOnScreen = async (locator: Locator) => {
       let node = walker.nextNode()
 
       while (node) {
-        if (node.textContent?.trim() && !node.parentElement?.closest('.sr-only')) {
+        if (node.textContent?.trim() && !node.parentElement?.closest('.sr-only, .ui-sr-only')) {
           const range = document.createRange()
 
           range.selectNodeContents(node)
@@ -111,18 +111,21 @@ for (const theme of ['light', 'dark'] as const) {
         await openPage(page, '/about/')
         await expectTextOnScreen(
           page.locator(
-            '.about-page h1, .about-page h2, .about-page h3, .about-page p, .about-link, .about-portrait figcaption, .about-page [data-testimonial-author]'
+            // The chapter band is a sideways scroller; its later panels sit off screen by design.
+            'main :is(h1, h2, h3, p, figcaption, [data-testimonial-author], [data-about-explore-link]):not([data-about-chapters] *)'
           )
         )
         await expectWordsUnbroken(page.locator('[data-about-hero-heading]'))
 
-        const layouts = await page.locator('.about-stats, .about-lanes, .about-principles').evaluateAll(groups =>
-          groups.map(group => {
-            const children = [...group.children].map(child => child.getBoundingClientRect())
+        const layouts = await page
+          .locator('[data-about-numbers], [data-about-lanes-list], [data-about-principles-list]')
+          .evaluateAll(groups =>
+            groups.map(group => {
+              const children = [...group.children].map(child => child.getBoundingClientRect())
 
-            return children.every(rect => rect.width >= Math.min(260, group.clientWidth) - 1)
-          })
-        )
+              return children.every(rect => rect.width >= Math.min(260, group.clientWidth) - 1)
+            })
+          )
 
         expect(layouts.every(Boolean)).toBe(true)
         await page.getByRole('link', { name: 'See all LinkedIn recommendations', exact: true }).focus()
@@ -138,10 +141,10 @@ for (const theme of ['light', 'dark'] as const) {
           await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
           await expectTextOnScreen(
             page.locator(
-              'main h1, main h2, main h3, .projects-intro-paths, .projects-intro-footer, .projects-editorial-copy, [data-portfolio-project]'
+              'main h1, main h2, main h3, [data-projects-paths], [data-portfolio-paths], [data-project-card-foot], [data-portfolio-row]'
             )
           )
-          await expectWordsUnbroken(page.locator('.projects-editorial-copy h3'))
+          await expectWordsUnbroken(page.locator('[data-project-card-chip] h3, [data-portfolio-row-title]'))
         })
       }
 
@@ -273,14 +276,14 @@ for (const theme of ['light', 'dark'] as const) {
         await page.getByRole('navigation', { name: 'Jump to a design era' }).locator('a[href="#v1"]').click()
         await expect
           .poll(async () =>
-            page
-              .locator('#v1')
-              .evaluate(element =>
-                Math.abs(
-                  element.getBoundingClientRect().top -
-                    Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
-                )
+            page.locator('#v1').evaluate(element =>
+              // v6 eras add their own scroll margin to the shared header clearance.
+              Math.abs(
+                element.getBoundingClientRect().top -
+                  Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) -
+                  Number.parseFloat(getComputedStyle(element).scrollMarginTop)
               )
+            )
           )
           .toBeLessThanOrEqual(1)
       })
@@ -336,53 +339,69 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
-test('organization selection keeps keyboard focus operable at either end', async ({ page }) => {
-  await page.setViewportSize({ width: 800, height: 900 })
-  await page.goto('/about/')
-  const index = page.getByRole('navigation', { name: 'Choose an organization' })
-  const first = index.getByRole('button', { name: '01 Void', exact: true })
-  const last = index.getByRole('button', { name: '09 ReactJS Colombia', exact: true })
+// v6 /about/ sets the organizations as chapter panels. With reduced motion (and below desktop) the
+// band is a native horizontal scroller with snap points, so focus must bring each chapter into view.
+const chapterLinks = (page: Page) => page.locator('[data-about-chapters] [data-about-chapter] > a')
+const chapterScroll = (page: Page) =>
+  page.locator('[data-about-chapters-viewport]').evaluate(element => element.scrollLeft)
+// Snap points re-align the scroller after a resize, so the focused chapter stays across the screen.
+const chapterSnapsIntoView = (page: Page, href: string) => () =>
+  page.locator(`[data-about-chapter] a[href="${href}"]`).evaluate(element => {
+    const bounds = element.getBoundingClientRect()
 
+    return bounds.left >= 0 && bounds.right <= innerWidth
+  })
+
+test('organization chapters keep keyboard focus operable at either end', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/about/')
+  const links = chapterLinks(page)
+  const first = links.first()
+  const last = links.last()
+
+  await expect(links).toHaveCount(9)
   await last.focus()
-  await page.keyboard.press('Enter')
-  await expect(last).toBeEnabled()
   await expect(last).toBeFocused()
-  await expect(last).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('[data-carousel-status]')).toHaveText('Showing 8–9 of 9')
+  await expect(last).toBeInViewport()
+  await expect.poll(() => chapterScroll(page)).toBeGreaterThan(0)
   await first.focus()
-  await page.keyboard.press('Enter')
-  await expect(first).toBeEnabled()
   await expect(first).toBeFocused()
-  await expect(first).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('[data-carousel-status]')).toHaveText('Showing 1–2 of 9')
-  await index.getByRole('button', { name: '03 Datagran', exact: true }).press('Space')
-  await expect(page.locator('[data-carousel-status]')).toHaveText('Showing 3–4 of 9')
+  await expect(first).toBeInViewport()
+  await expect.poll(() => chapterScroll(page)).toBe(0)
+  const datagran = links.filter({ has: page.getByRole('heading', { name: 'Datagran', exact: true }) })
+
+  await datagran.focus()
+  await expect(datagran).toBeInViewport()
+  await datagran.press('Enter')
+  await expect(page).toHaveURL('/portfolio/datagran/')
 })
 
-test('organization selection follows available card width and preserves focused content', async ({ page }) => {
+test('organization chapters follow the available width and preserve focused content', async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await openPage(page, '/about/')
-  const items = page.locator('[data-carousel-item]:visible')
-
-  await expect(items).toHaveCount(1)
-  await page.getByRole('button', { name: '02 Optic Power', exact: true }).click()
-  const link = items.first().getByRole('link')
+  const links = chapterLinks(page)
+  const link = links.filter({ has: page.getByRole('heading', { name: 'Optic Power', exact: true }) })
   const href = requireValue(await link.getAttribute('href'))
 
   await link.focus()
+  await expect(link).toBeInViewport()
+  const snapsIntoView = chapterSnapsIntoView(page, href)
+
   await page.setViewportSize({ width: 1440, height: 900 })
-  await expect(items).toHaveCount(2)
-  await expect(page.locator(`[data-carousel-item] a[href="${href}"]`)).toBeFocused()
-  await expect(page.locator(`[data-carousel-item] a[href="${href}"]`)).toBeInViewport()
+  await expect(page.locator(`[data-about-chapter] a[href="${href}"]`)).toBeFocused()
+  await expect.poll(snapsIntoView).toBe(true)
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '100%'
   })
-  await expect(items).toHaveCount(3)
-  await expect(page.locator(`[data-carousel-item] a[href="${href}"]`)).toBeFocused()
+  await expect(page.locator(`[data-about-chapter] a[href="${href}"]`)).toBeFocused()
+  await expect.poll(snapsIntoView).toBe(true)
 })
 
-test('About carousel rebinds once after client navigation', async ({ page }) => {
+test('About chapters keep working after client navigation', async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await openPage(page, '/about/', '100%')
   const initialDocument = await page.evaluateHandle(() => document)
 
@@ -392,34 +411,46 @@ test('About carousel rebinds once after client navigation', async ({ page }) => 
   await expect(page).toHaveURL('/about/')
   expect(await initialDocument.evaluate(node => node === document)).toBe(true)
   await initialDocument.dispose()
-  await page.getByRole('button', { name: '03 Datagran', exact: true }).click()
-  await expect(page.locator('[data-carousel-status]')).toHaveText('Showing 3–4 of 9')
+  const links = chapterLinks(page)
+
+  await links.nth(3).focus()
+  await expect(links.nth(3)).toBeInViewport()
+  await expect.poll(() => chapterScroll(page)).toBeGreaterThan(0)
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '200%'
   })
-  await expect(page.locator('[data-carousel-item]:visible')).toHaveCount(1)
-  await expect(page.locator('[data-carousel-status]')).toHaveText('Showing 3 of 9')
+  // Enlarged text keeps each chapter within one screen of the scroller.
+  const widest = await links.evaluateAll(elements =>
+    Math.max(...elements.map(element => element.getBoundingClientRect().width))
+  )
+
+  expect(widest).toBeLessThanOrEqual(800)
+  await expect(links.nth(3)).toBeFocused()
 })
 
 test('enlarged Projects content stacks before its columns become cramped', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 900 })
   await openPage(page, '/projects/')
   const stacked = await page.evaluate(() => {
-    const first = document.querySelector('.projects-editorial-card')
+    const first = document.querySelector('[data-project-stack-item]')
     const second = first?.nextElementSibling
     const third = second?.nextElementSibling
-    const image = first?.querySelector('.projects-editorial-image')?.getBoundingClientRect()
-    const copy = first?.querySelector('.projects-editorial-copy')?.getBoundingClientRect()
+    const image = first?.querySelector('[data-project-card-media] img')
+    const imageBox = image?.getBoundingClientRect()
+    const copy = first?.querySelector('[data-project-card-chip]')?.getBoundingClientRect()
     const secondBox = second?.getBoundingClientRect()
     const thirdBox = third?.getBoundingClientRect()
-    const paths = [...document.querySelectorAll('.projects-intro-paths a')].map(element =>
+    const paths = [...document.querySelectorAll('[data-projects-paths] a')].map(element =>
       element.getBoundingClientRect()
     )
+    // Narrow cards fade the cover out over its lower part (the mask's last 28%); the chip sits
+    // below the opaque cover, clear of the mark.
+    const opaqueBottom = imageBox ? imageBox.top + imageBox.height * 0.72 : Number.POSITIVE_INFINITY
 
     return {
       cards:
         !!secondBox && !!thirdBox && secondBox.bottom <= thirdBox.top && Math.abs(secondBox.left - thirdBox.left) < 1,
-      featured: !!image && !!copy && image.bottom <= copy.top + 1,
+      featured: !!image && !!copy && opaqueBottom <= copy.top + 1 && getComputedStyle(image).maskImage !== 'none',
       paths:
         paths.length === 3 &&
         paths.every((item, index) => index === 0 || (paths[index - 1]?.bottom ?? Number.POSITIVE_INFINITY) <= item.top)
