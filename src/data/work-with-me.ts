@@ -15,7 +15,7 @@ export interface WorkWithMeService {
   examples: string[]
   icon: LumenIconName
   id: Exclude<WorkTopicId, 'other'>
-  proof: { href: string, label: string }
+  proof: { href: string; label: string }
   title: string
 }
 
@@ -40,7 +40,11 @@ export const getWorkWithMeServices = (locale: Locale = defaultLocale): WorkWithM
   return [
     {
       description: t('page.talksAndHandsOnWorkshopsFor'),
-      examples: [t('page.conferenceAndMeetupTalks'), t('page.teamWorkshopsAndLiveBuilds'), t('page.panelsQAndAAndFireside')],
+      examples: [
+        t('page.conferenceAndMeetupTalks'),
+        t('page.teamWorkshopsAndLiveBuilds'),
+        t('page.panelsQAndAAndFireside')
+      ],
       icon: 'presentation',
       id: 'talk',
       proof: { href: localizePath('/speaking/', locale), label: t('page.topicsAndPastTalks') },
@@ -48,7 +52,11 @@ export const getWorkWithMeServices = (locale: Locale = defaultLocale): WorkWithM
     },
     {
       description: t('page.techLeadStaffLevelFullStack'),
-      examples: [t('page.techLeadAndStaffEngineerRoles'), t('page.engineeringManagerAndHeadOfEngineering'), t('page.remoteTeamsInTheAmericas')],
+      examples: [
+        t('page.techLeadAndStaffEngineerRoles'),
+        t('page.engineeringManagerAndHeadOfEngineering'),
+        t('page.remoteTeamsInTheAmericas')
+      ],
       icon: 'briefcase-business',
       id: 'role',
       proof: { href: localizePath(siteConfig.contact.resume, locale), label: t('page.resumeAndCareerTimeline') },
@@ -56,23 +64,38 @@ export const getWorkWithMeServices = (locale: Locale = defaultLocale): WorkWithM
     },
     {
       description: t('page.handsOnLeadershipForCompaniesThat'),
-      examples: [t('page.technicalDirectionAndArchitecture'), t('page.hiringOnboardingAndMentoring'), t('page.deliveryRhythmForGrowingTeams')],
+      examples: [
+        t('page.technicalDirectionAndArchitecture'),
+        t('page.hiringOnboardingAndMentoring'),
+        t('page.deliveryRhythmForGrowingTeams')
+      ],
       icon: 'users',
       id: 'team',
-      proof: { href: localizePath('/portfolio/void/#what-i-led', locale), label: t('page.leadingATeamOf14At') },
+      proof: { href: localizePath('/portfolio/void/#what-i-led', locale), label: t('page.leadingATeamOfNearly16At') },
       title: t('page.growingTeamsAndCompanies')
     },
     {
       description: t('page.putAiCodingToolsToWork'),
-      examples: [t('page.aiAssistedWorkflowsWithGuardrails'), t('page.agentReadyRepositoriesAndDocs'), t('page.fasterCheaperAutomation')],
+      examples: [
+        t('page.aiAssistedWorkflowsWithGuardrails'),
+        t('page.agentReadyRepositoriesAndDocs'),
+        t('page.fasterCheaperAutomation')
+      ],
       icon: 'sparkles',
       id: 'ai',
-      proof: { href: localizePath('/blog/ai-coding-is-probabilistic-your-delivery-process-should-not-be/', locale), label: t('page.whyAiNeedsAReliableProcess') },
+      proof: {
+        href: localizePath('/blog/ai-coding-is-probabilistic-your-delivery-process-should-not-be/', locale),
+        label: t('page.whyAiNeedsAReliableProcess')
+      },
       title: t('page.aiInEverydayEngineering')
     },
     {
       description: t('page.lintingTestingCiCdAndShared'),
-      examples: [t('page.codeStandardsTeamsActuallyAdopt'), t('page.testingAndAccessibilityChecks'), t('page.ciCdAndReleaseAutomation')],
+      examples: [
+        t('page.codeStandardsTeamsActuallyAdopt'),
+        t('page.testingAndAccessibilityChecks'),
+        t('page.ciCdAndReleaseAutomation')
+      ],
       icon: 'shield-check',
       id: 'quality',
       proof: { href: localizePath('/developer-experience/', locale), label: t('page.developerExperienceGuide') },

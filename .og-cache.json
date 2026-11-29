@@ -682,13 +682,13 @@
     "portfolio/datagran-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "3aa02ebde7d15d4c2326df385a3c61cd5ff6002579dc62f2bc5e1a472d483b8d",
-      "fingerprint": "b353cc512315c86903163ee476d7f3b210f3bd0dfe32535e18f690ce95bc25c8",
+      "fingerprint": "98ce94c212a7368d0c51b61c7348c35584dbe47c5cec390bd88d1eccb760f798",
       "output": "portfolio/datagran-logo.webp"
     },
     "portfolio/datagran.webp": {
       "baseDirectory": "public/og",
       "digest": "3aa02ebde7d15d4c2326df385a3c61cd5ff6002579dc62f2bc5e1a472d483b8d",
-      "fingerprint": "b353cc512315c86903163ee476d7f3b210f3bd0dfe32535e18f690ce95bc25c8",
+      "fingerprint": "98ce94c212a7368d0c51b61c7348c35584dbe47c5cec390bd88d1eccb760f798",
       "output": "portfolio/datagran.webp"
     },
     "portfolio/dep-beacon-logo.webp": {
@@ -730,13 +730,13 @@
     "portfolio/justbit-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "3960cad7ef25baa2531e2bf033854a93df72d6f1524a8a7726572fc0dffd2372",
-      "fingerprint": "43551cdc2275e1be05590245864c7305727b770b64c93e4f29ffe0c1813f4463",
+      "fingerprint": "6ce3b83d436a6c9c1c2ab86bf1f24f5e39f06c60f48c96b8cc6db72147d7a9fc",
       "output": "portfolio/justbit-logo.webp"
     },
     "portfolio/justbit.webp": {
       "baseDirectory": "public/og",
       "digest": "3960cad7ef25baa2531e2bf033854a93df72d6f1524a8a7726572fc0dffd2372",
-      "fingerprint": "43551cdc2275e1be05590245864c7305727b770b64c93e4f29ffe0c1813f4463",
+      "fingerprint": "6ce3b83d436a6c9c1c2ab86bf1f24f5e39f06c60f48c96b8cc6db72147d7a9fc",
       "output": "portfolio/justbit.webp"
     },
     "portfolio/lumen-ui-logo.webp": {
@@ -754,13 +754,13 @@
     "portfolio/nebular-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "b906eb2f45dfad233ccabca192372872ae236bd9f7eb2933bd21a2a5b9133b98",
-      "fingerprint": "2bac1beb13de5d0f038216f18a2f464a665d0ace6d0a723135f699e180dcddb1",
+      "fingerprint": "b5232914ae20ad7d16e1688b5c76ef89694005e02addc50642804b6b9a825d21",
       "output": "portfolio/nebular-logo.webp"
     },
     "portfolio/nebular.webp": {
       "baseDirectory": "public/og",
       "digest": "b906eb2f45dfad233ccabca192372872ae236bd9f7eb2933bd21a2a5b9133b98",
-      "fingerprint": "2bac1beb13de5d0f038216f18a2f464a665d0ace6d0a723135f699e180dcddb1",
+      "fingerprint": "b5232914ae20ad7d16e1688b5c76ef89694005e02addc50642804b6b9a825d21",
       "output": "portfolio/nebular.webp"
     },
     "portfolio/og-logo.webp": {
@@ -778,25 +778,25 @@
     "portfolio/optic-power-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "8a86c3edf55089dde79bb4290b4ce25850d82e2ec0c3a1410b321396615fb0a5",
-      "fingerprint": "94e6e218c30af3170d67e62379b5b1ad4d325ce432b01e6970b3303484b8c357",
+      "fingerprint": "11a50623b528c95e8b6e5df4b11a516aa47e9f2f24acb07f4cfcef7b822e0d28",
       "output": "portfolio/optic-power-logo.webp"
     },
     "portfolio/optic-power.webp": {
       "baseDirectory": "public/og",
       "digest": "8a86c3edf55089dde79bb4290b4ce25850d82e2ec0c3a1410b321396615fb0a5",
-      "fingerprint": "94e6e218c30af3170d67e62379b5b1ad4d325ce432b01e6970b3303484b8c357",
+      "fingerprint": "11a50623b528c95e8b6e5df4b11a516aa47e9f2f24acb07f4cfcef7b822e0d28",
       "output": "portfolio/optic-power.webp"
     },
     "portfolio/pads-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "467a7b521726f0ca2109c0cd8689108839e055ae1cc0326b0132589ecb45cea9",
-      "fingerprint": "4f9513e9114e7ac2c12d317511ae31ea6ae261de7761afe6dc081e445d58ff49",
+      "fingerprint": "62192e00905d79ff7e55679119d20e96f164efd30d6ff74efdd4aa05f4b116a4",
       "output": "portfolio/pads-logo.webp"
     },
     "portfolio/pads.webp": {
       "baseDirectory": "public/og",
       "digest": "467a7b521726f0ca2109c0cd8689108839e055ae1cc0326b0132589ecb45cea9",
-      "fingerprint": "4f9513e9114e7ac2c12d317511ae31ea6ae261de7761afe6dc081e445d58ff49",
+      "fingerprint": "62192e00905d79ff7e55679119d20e96f164efd30d6ff74efdd4aa05f4b116a4",
       "output": "portfolio/pads.webp"
     },
     "portfolio/pawl-logo.webp": {
@@ -898,25 +898,25 @@
     "portfolio/void-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "707065e8e2fd7d7d1d4335e7bdc17ca64e390a8aeec6fd805a8b63b5da662a23",
-      "fingerprint": "53dc73619052876e9d3982bd125b3333e4606431149c15655f86a7ec76cf489c",
+      "fingerprint": "750f127c57bbca3657a9fb64b3ec01209ffdf09b4aa9bb886401ec1520662654",
       "output": "portfolio/void-logo.webp"
     },
     "portfolio/void.webp": {
       "baseDirectory": "public/og",
       "digest": "707065e8e2fd7d7d1d4335e7bdc17ca64e390a8aeec6fd805a8b63b5da662a23",
-      "fingerprint": "53dc73619052876e9d3982bd125b3333e4606431149c15655f86a7ec76cf489c",
+      "fingerprint": "750f127c57bbca3657a9fb64b3ec01209ffdf09b4aa9bb886401ec1520662654",
       "output": "portfolio/void.webp"
     },
     "portfolio/xgames-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "ec75df33cc50cf9d2a9f13d93864f53834e380569f4ddba6008e2ad67afca0e0",
-      "fingerprint": "5667c2e4633320a13a94d70cc1316870608a1d8144419fcc1e0c71de1201f50b",
+      "fingerprint": "18f529e87a8cfb06e8826496e8f9baf112c080f7f03a251f7beeb57e4fd3d1ed",
       "output": "portfolio/xgames-logo.webp"
     },
     "portfolio/xgames.webp": {
       "baseDirectory": "public/og",
       "digest": "ec75df33cc50cf9d2a9f13d93864f53834e380569f4ddba6008e2ad67afca0e0",
-      "fingerprint": "5667c2e4633320a13a94d70cc1316870608a1d8144419fcc1e0c71de1201f50b",
+      "fingerprint": "18f529e87a8cfb06e8826496e8f9baf112c080f7f03a251f7beeb57e4fd3d1ed",
       "output": "portfolio/xgames.webp"
     },
     "pages/blog--series--building-a-production-nextjs-app.webp": {
@@ -1942,7 +1942,7 @@
     "pages/es--portfolio--datagran.webp": {
       "baseDirectory": "public/og",
       "digest": "0c4b25519f99462dc16660f53ddd614a9d211e0a0de430e742ddd9e37e445c68",
-      "fingerprint": "399524ae6c2cf8effde59cc29183ee32de0023e6dda1a0ec0186cadbb3f55b5b",
+      "fingerprint": "deda61010d1ba04192e33abd4cde6a0c23e07ea52c9e9d36587885e9d5571468",
       "output": "pages/es--portfolio--datagran.webp"
     },
     "pages/es--portfolio--dep-beacon.webp": {
@@ -1966,7 +1966,7 @@
     "pages/es--portfolio--justbit.webp": {
       "baseDirectory": "public/og",
       "digest": "6bfcc3ef98663ceefbd854d8b602bfa428fe2a5cb498acdbd880e1282ebbf13a",
-      "fingerprint": "b868da321fc4c3975c57c8c05444185755421e2a80bacf44f7fb0c406d036d19",
+      "fingerprint": "ac0142ce8e644c796cdbcf1c7dfb70264aad8e217f2ec87c9fc8b180a871fb5b",
       "output": "pages/es--portfolio--justbit.webp"
     },
     "pages/es--portfolio--lumen-ui.webp": {
@@ -1978,7 +1978,7 @@
     "pages/es--portfolio--nebular.webp": {
       "baseDirectory": "public/og",
       "digest": "8be15d814d4dae4564e35fc6ad5a8987363b6b5a9b05a6f1698dd54b94bb3625",
-      "fingerprint": "4a3b9857b94183082de378a68ebb4a1a6230c24a001a2e71e435d40ea35adda4",
+      "fingerprint": "6ab550978a5cb7b52e7481bd5e17671e84693f42f54aa5351a10c30bae4936e6",
       "output": "pages/es--portfolio--nebular.webp"
     },
     "pages/es--portfolio--og.webp": {
@@ -1990,13 +1990,13 @@
     "pages/es--portfolio--optic-power.webp": {
       "baseDirectory": "public/og",
       "digest": "b6afdf4056b63b5b15f6541ced1c04f2120718b50c073e8f0c83c5b3f4f80dee",
-      "fingerprint": "1d8c01f39c4b222d6850a947c5c646e19992977d8b164b40b02b1f6ade473cca",
+      "fingerprint": "51ef8a20fe5835e4f20e7cbdc190e49cb2a43233078f387a89069a59323b8e4e",
       "output": "pages/es--portfolio--optic-power.webp"
     },
     "pages/es--portfolio--pads.webp": {
       "baseDirectory": "public/og",
       "digest": "b584cfd3161a60bbc37c80f61627f7e25c8bd2b68220c717e6d5464c576ff6f1",
-      "fingerprint": "c89a777d786bdf6ff30002a956278825c5253f6df8538fcdbe3338ecb720cfaa",
+      "fingerprint": "b1967151b7857fcf71f72bf62ce0080fb7ab97fd092beb47ca60f53d7cdc3c5d",
       "output": "pages/es--portfolio--pads.webp"
     },
     "pages/es--portfolio--pawl.webp": {
@@ -2050,13 +2050,13 @@
     "pages/es--portfolio--void.webp": {
       "baseDirectory": "public/og",
       "digest": "99298387615356986df2fc24b991897698e0dd4854787fe75b891d1a63c6f0fc",
-      "fingerprint": "b120f1286c5b1b7ccbd7de916c158034c1b71db7f98bb52606b944b842562c1a",
+      "fingerprint": "835dc02ca3c7546ee7d14322831837c3a7065ca84dcf42d68a49371ea661b5d2",
       "output": "pages/es--portfolio--void.webp"
     },
     "pages/es--portfolio--xgames.webp": {
       "baseDirectory": "public/og",
       "digest": "787965d1e76a56e4cbd2c2af89974d6f9fe6b418f17c7a77d9d926b033eb7440",
-      "fingerprint": "bc329e88d0286021fdea5695e7a9aa46997879c4abdc46fc0560cef7249a7cbd",
+      "fingerprint": "de6595e5d5be842afad064226e988252be32e6ae64a81696ea672bf03617174f",
       "output": "pages/es--portfolio--xgames.webp"
     },
     "pages/es--blog--series--building-a-production-nextjs-app.webp": {

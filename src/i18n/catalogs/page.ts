@@ -258,8 +258,8 @@ export const pageMessages = {
     es: 'En 2012 entré a estudiar Ingeniería de Sistemas y luego me retiré para emprender. Ese negocio no sobrevivió, pero me enseñó pronto lo que cuesta poner un producto frente a personas reales.'
   },
   'about.story.career': {
-    en: 'In 2014 I joined Nebular as a full-stack developer, my first professional job. Since then I’ve built products for commerce, SaaS, gaming, real estate, and media, and led teams of up to 14 people.',
-    es: 'En 2014 empecé mi primer trabajo profesional como desarrollador full-stack en Nebular. Desde entonces he creado productos de comercio, SaaS, videojuegos, bienes raíces y medios, y he liderado equipos de hasta 14 personas.'
+    en: 'In 2014 I joined Nebular as a full-stack developer, my first professional job. Since then I’ve built products for commerce, SaaS, gaming, real estate, and media, and led teams of up to 16 people.',
+    es: 'En 2014 empecé mi primer trabajo profesional como desarrollador full-stack en Nebular. Desde entonces he creado productos de comercio, SaaS, videojuegos, bienes raíces y medios, y he liderado equipos de hasta 16 personas.'
   },
   'about.life.eyebrow': { en: 'Outside work', es: 'Fuera del trabajo' },
   'about.life.title': { en: 'Life beyond the screen.', es: 'La vida fuera de la pantalla.' },
@@ -469,6 +469,10 @@ export const pageMessages = {
     en: 'A boutique software studio behind 10+ client launches and measurable organic growth.',
     es: 'Un estudio de software boutique con más de 10 lanzamientos para clientes y crecimiento orgánico medible.'
   },
+  'page.aSixPersonITTeamAt': {
+    en: 'A six-person IT team at its peak serving hundreds of brokers',
+    es: 'Un equipo de TI de hasta seis personas al servicio de cientos de agentes'
+  },
   'page.aboutSantiagoMolinaEngineeringLeader': {
     en: 'About Santiago Molina — Engineering Leader',
     es: 'Sobre Santiago Molina — Líder de ingeniería'
@@ -503,6 +507,50 @@ export const pageMessages = {
     es: 'En la web, móvil y los sistemas que los hacen posibles.'
   },
   'page.actualPagesRealEvolution': { en: 'Actual pages. Real evolution.', es: 'Páginas reales. Evolución real.' },
+  'page.builtForUSClientsAndDistributed': {
+    en: 'Built for US clients and distributed teams across gaming, SaaS, and martech, improving API performance by 40% and shipping work for Team Liquid, NurtureBoss, and Stardust.gg.',
+    es: 'Trabajé con clientes de EE. UU. y equipos distribuidos en videojuegos, SaaS y marketing, mejorando el rendimiento de las API un 40% y entregando trabajo para Team Liquid, NurtureBoss y Stardust.gg.'
+  },
+  'page.coFoundedAThreePersonStudio': {
+    en: 'Co-founded a three-person studio that shipped 10+ client launches in its first year with WordPress and React, and helped selected clients grow organic traffic by up to 70%.',
+    es: 'Cofundé un estudio de tres personas que realizó más de 10 lanzamientos para clientes en su primer año con WordPress y React, y ayudó a algunos de ellos a aumentar el tráfico orgánico hasta un 70%.'
+  },
+  'page.guided23MidAndJunior': {
+    en: 'Guided 2–3 mid and junior developers in parallel',
+    es: 'Guié a 2–3 desarrolladores semi-senior y junior en paralelo'
+  },
+  'page.helpedLaunchAStalledEsportsPlatform': {
+    en: 'Helped launch a stalled esports platform within six months, then grew into leading its engineering team of nearly 16 across web, mobile, and backend.',
+    es: 'Ayudé a lanzar en seis meses una plataforma de esports estancada y luego pasé a liderar su equipo de ingeniería de casi 16 personas en web, móvil y backend.'
+  },
+  'page.launchedWithin6Months': {
+    en: 'Launched within 6 months',
+    es: 'Lanzamiento en 6 meses'
+  },
+  'page.ledAFivePersonFrontEnd': {
+    en: 'Led a five-person front-end team in a 20-developer company',
+    es: 'Lideré un equipo frontend de cinco personas en una empresa de 20 desarrolladores'
+  },
+  'page.ledAThreePersonTeamFor': {
+    en: 'Led a three-person team for about 20 months',
+    es: 'Lideré un equipo de tres personas durante unos 20 meses'
+  },
+  'page.ledTheFrontEndOfA': {
+    en: 'Led the front end of a Y Combinator-backed AI martech platform, cutting bugs by 30% while moving the product from jQuery to React and TypeScript.',
+    es: 'Lideré el frontend de una plataforma de tecnología de marketing con IA respaldada por Y Combinator, reduciendo los errores un 30% al pasar el producto de jQuery a React y TypeScript.'
+  },
+  'page.myFirstJobOnATeam': {
+    en: 'My first job, on a team of four: I built the Cosmovisión Noticias site from scratch, an ultralight vanilla JS screen system for El Dorado airport, and hybrid and native mobile apps.',
+    es: 'Mi primer trabajo, en un equipo de cuatro: construí desde cero el sitio de Cosmovisión Noticias, un sistema ultraligero en JavaScript puro para pantallas del aeropuerto El Dorado y apps móviles híbridas y nativas.'
+  },
+  'page.partOfAFourPersonTeam': {
+    en: 'Part of a four-person team alongside strong senior engineers',
+    es: 'Formé parte de un equipo de cuatro personas junto a ingenieros sénior muy sólidos'
+  },
+  'page.rebuiltAndLaunchedTheWebBack': {
+    en: 'Rebuilt and launched the web, back-office, and mobile platform for a luxury real estate business, growing monthly active users by 50% and improving broker workflows.',
+    es: 'Reconstruí y lancé la plataforma web, administrativa y móvil de un negocio inmobiliario de lujo, aumentando los usuarios activos mensuales un 50% y mejorando los flujos de los agentes.'
+  },
   'page.shippingSinceYearAcross': {
     en: 'Shipping since {year} across product engineering, architecture, and leadership roles.',
     es: 'Entregando productos desde {year} en roles de ingeniería, arquitectura y liderazgo.'
@@ -717,10 +765,6 @@ export const pageMessages = {
     en: 'Building web, mobile, backend, automation, and developer experience systems.',
     es: 'Construyendo sistemas web, móviles, de backend, automatización y experiencia de desarrollo.'
   },
-  'page.builtAndScaledTheOfficialX': {
-    en: 'Built and scaled the official X Games digital platform — a high-traffic sports media site serving millions of fans — with real-time live streaming, geo-based access control, and a programmatic ad infrastructure powered by Google Ad Manager.',
-    es: 'Construí y escalé la plataforma digital oficial de X Games, un sitio deportivo de alto tráfico para millones de fans, con transmisiones en vivo, control de acceso geográfico e infraestructura de publicidad programática con Google Ad Manager.'
-  },
   'page.builtCommerceExperiencesForTwoSmith': {
     en: "Built commerce experiences for two Smith clients: Marcone's headless storefront and F.W. Webb's purchasing, account, and product discovery workflows.",
     es: 'Construí experiencias de comercio para dos clientes de Smith: la tienda headless de Marcone y los flujos de compras, cuenta y búsqueda de productos de F.W. Webb.'
@@ -784,10 +828,6 @@ export const pageMessages = {
   'page.codeStandardsTeamsActuallyAdopt': {
     en: 'Code standards teams actually adopt',
     es: 'Estándares de código que los equipos adoptan'
-  },
-  'page.coFoundedABoutiqueSoftwareStudio': {
-    en: 'Co-founded a boutique software studio that shipped 10+ client launches in its first year and helped selected clients grow organic traffic by up to 70%.',
-    es: 'Cofundé un estudio de software boutique con más de 10 lanzamientos en su primer año y ayudé a algunos clientes a aumentar su tráfico orgánico hasta un 70%.'
   },
   'page.collaboration': { en: 'Collaboration', es: 'Colaboración' },
   'page.colleagueSameTeam': { en: 'Colleague, same team', es: 'Colega del mismo equipo' },
@@ -1234,26 +1274,14 @@ export const pageMessages = {
     en: 'Leadership means fewer decisions under pressure',
     es: 'Liderar es reducir las decisiones bajo presión'
   },
-  'page.leadingATeamOf14At': {
-    en: 'Leading a team of 14 at Void',
-    es: 'Liderazgo de un equipo de 14 personas en Void'
+  'page.leadingATeamOfNearly16At': {
+    en: 'Leading a team of nearly 16 at Void',
+    es: 'Liderazgo de un equipo de casi 16 personas en Void'
   },
   'page.leadProductDesigner': { en: 'Lead Product Designer', es: 'Diseñadora principal de producto' },
   'page.learnedTestingReviewsAndReleaseDiscipline': {
     en: 'Learned testing, reviews, and release discipline under real deadlines',
     es: 'Pruebas, revisiones y disciplina de entregas con plazos reales'
-  },
-  'page.ledArchitectureAndDeliveryForA': {
-    en: 'Led architecture and delivery for a fast-moving esports platform across web, mobile, and backend systems, improving performance, release speed, and team velocity.',
-    es: 'Lideré la arquitectura y las entregas de una plataforma de esports en web, móvil y backend, mejorando el rendimiento, los tiempos de lanzamiento y la velocidad del equipo.'
-  },
-  'page.ledTheFrontEndModernizationOf': {
-    en: 'Led the front-end modernization of an AI martech platform, cutting bugs by 30% while moving the product from jQuery to a scalable React and TypeScript architecture.',
-    es: 'Lideré la modernización del frontend de una plataforma martech con IA, reduciendo los errores en un 30% al pasar de jQuery a una arquitectura escalable con React y TypeScript.'
-  },
-  'page.ledTheWebBackOfficeAnd': {
-    en: 'Led the web, back-office, and mobile experience for a luxury real estate platform, growing monthly active users by 50% and improving broker workflows.',
-    es: 'Lideré la experiencia web, administrativa y móvil de una plataforma inmobiliaria de lujo, con un crecimiento del 50% en usuarios activos mensuales y mejores flujos para los agentes.'
   },
   'page.legal': { en: 'Legal', es: 'Legal' },
   'page.letSTalk': { en: 'Let’s talk.', es: 'Conversemos.' },
@@ -1359,6 +1387,10 @@ export const pageMessages = {
     es: 'Un sistema de reglas expresado mediante CLI, ESLint, diagnósticos del editor, retroalimentación de CI y guía para agentes.'
   },
   'page.online': { en: 'Online', es: 'En línea' },
+  'page.onContractMaintainedAndExtendedThe': {
+    en: 'On contract, maintained and extended the official X Games platform for millions of fans while the new site launched, shipping geo-based live stream access and a Google Ad Manager integration.',
+    es: 'Por contrato, mantuve y amplié la plataforma oficial de X Games para millones de fans mientras se lanzaba el sitio nuevo, con acceso a transmisiones por ubicación e integración con Google Ad Manager.'
+  },
   'page.onThisPage': { en: 'On this page', es: 'En esta página' },
   'page.openDeck': { en: 'Open deck', es: 'Abrir presentación' },
   'page.openResume': { en: 'Open resume', es: 'Abrir currículum' },
@@ -1638,14 +1670,6 @@ export const pageMessages = {
   'page.shippedAcrossBackendFrontendMobileAnd': {
     en: 'Shipped across backend, frontend, mobile, and CMS work in one studio',
     es: 'Trabajo entregado en backend, frontend, móvil y CMS dentro de un mismo estudio'
-  },
-  'page.shippedAcrossGamingSaasAndMartech': {
-    en: 'Shipped across gaming, SaaS, and martech products in parallel, improving API performance by 40% while supporting launches for Team Liquid, NurtureBoss, and Stardust.gg.',
-    es: 'Entregué productos de videojuegos, SaaS y martech en paralelo, mejorando el rendimiento de las APIs en un 40% y apoyando lanzamientos para Team Liquid, NurtureBoss y Stardust.gg.'
-  },
-  'page.shippedClientWebAndroidAndCommerce': {
-    en: 'Shipped client web, Android, and commerce products across Rails, AngularJS, Java, and WordPress, building the release discipline and full-stack range I still rely on today as a senior engineer.',
-    es: 'Entregué productos web, Android y de comercio para clientes con Rails, AngularJS, Java y WordPress, formando la disciplina de entregas y la amplitud full-stack que aún aplico como desarrollador sénior.'
   },
   'page.shippedProductWorkForTeamLiquid': {
     en: 'Shipped product work for Team Liquid, NurtureBoss, and Stardust.gg',
