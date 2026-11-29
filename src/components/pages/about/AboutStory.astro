@@ -8,14 +8,14 @@ import { CAREER_START_YEAR, CODING_START_YEAR } from '@/site.config'
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 
-// The year the firstCompany beat names: university, then a company of his own.
+// The year the university beat names.
 const STUDIES_START_YEAR = 2012
 
 // The story by year, after the reference studio's year panels: the first websites at school,
-// university and the first company, the first professional role, and how he works now.
+// university, the first professional role and Justbit, and how he works now.
 const years = [
   { year: CODING_START_YEAR, text: t('about.story.origin') },
-  { year: STUDIES_START_YEAR, text: t('about.story.firstCompany') },
+  { year: STUDIES_START_YEAR, text: t('about.story.university') },
   { year: CAREER_START_YEAR, text: t('about.story.career') },
   { year: new Date().getFullYear(), text: t('page.iLikeBeingCloseToThe') }
 ]

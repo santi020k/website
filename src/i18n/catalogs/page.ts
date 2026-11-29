@@ -253,13 +253,13 @@ export const pageMessages = {
     en: 'I started programming at 13, building websites at school, and I never really stopped.',
     es: 'Empecé a programar a los 13 años, haciendo páginas web en el colegio, y nunca paré.'
   },
-  'about.story.firstCompany': {
-    en: 'In 2012 I started Systems Engineering at university, then left to build a company of my own. It didn’t make it, but it taught me early what it takes to put a product in front of real people.',
-    es: 'En 2012 entré a estudiar Ingeniería de Sistemas y luego me retiré para emprender. Ese negocio no sobrevivió, pero me enseñó pronto lo que cuesta poner un producto frente a personas reales.'
+  'about.story.university': {
+    en: 'In 2012 I started Systems Engineering at university, the formal side of something I had already been doing on my own.',
+    es: 'En 2012 empecé a estudiar Ingeniería de Sistemas en la universidad, el lado formal de algo que ya venía haciendo por mi cuenta.'
   },
   'about.story.career': {
-    en: 'In 2014 I joined Nebular as a full-stack developer, my first professional job. Since then I’ve built products for commerce, SaaS, gaming, real estate, and media, and led teams of up to 16 people.',
-    es: 'En 2014 empecé mi primer trabajo profesional como desarrollador full-stack en Nebular. Desde entonces he creado productos de comercio, SaaS, videojuegos, bienes raíces y medios, y he liderado equipos de hasta 16 personas.'
+    en: 'In 2014 I joined Nebular as a full-stack developer, my first professional job. In 2017 I co-founded Justbit, my own studio. It didn’t make it, but it taught me what it takes to put a product in front of real people. Since then I’ve built products for commerce, SaaS, gaming, real estate, and media, and led teams of up to 16 people.',
+    es: 'En 2014 empecé mi primer trabajo profesional como desarrollador full-stack en Nebular. En 2017 cofundé Justbit, mi propio estudio. No sobrevivió, pero me enseñó lo que cuesta poner un producto frente a personas reales. Desde entonces he creado productos de comercio, SaaS, videojuegos, bienes raíces y medios, y he liderado equipos de hasta 16 personas.'
   },
   'about.life.eyebrow': { en: 'Outside work', es: 'Fuera del trabajo' },
   'about.life.title': { en: 'Life beyond the screen.', es: 'La vida fuera de la pantalla.' },
@@ -1514,7 +1514,7 @@ export const pageMessages = {
   },
   'page.productionTechnologies': { en: 'Production technologies', es: 'Tecnologías en producción' },
   'page.productWorkSupportingBrandsSuchAs': {
-    en: 'Product work supporting brands such as Rappi, Subway, and Telefonica',
+    en: 'Product work supporting brands such as Rappi, Subway, and Telefónica',
     es: 'Trabajo de producto para marcas como Rappi, Subway y Telefónica'
   },
   'page.professionalRoles': { en: 'Professional roles', es: 'Roles profesionales' },
