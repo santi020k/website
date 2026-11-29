@@ -12,12 +12,14 @@ import { getSeriesFocusAreas } from '@/utils/series'
 
 interface Props {
   areas: string[]
+  /** Set when the areas are written in a language other than the page's. */
+  lang?: string | undefined
 }
 
-const { areas } = Astro.props
+const { areas, lang } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
-const focusAreas = getSeriesFocusAreas(areas, await getCachedPosts())
+const focusAreas = getSeriesFocusAreas(areas, await getCachedPosts(), new Date(), locale)
 const hasTopicLinks = focusAreas.some(area => area.tag)
 ---
 
@@ -31,14 +33,14 @@ const hasTopicLinks = focusAreas.some(area => area.tag)
           (
             <a data-focus-row data-mono-row-fill href={localizePath(getTagPath(tag), locale)}>
               <span aria-hidden="true" data-focus-number data-mono-row-accent>({String(index + 1).padStart(2, '0')})</span>
-              <span data-focus-name lang="en">{label}</span>
+              <span data-focus-name lang={lang}>{label}</span>
               <ArrowExchange direction="up-right" />
             </a>
           ) :
           (
             <span data-focus-row>
               <span aria-hidden="true" data-focus-number>({String(index + 1).padStart(2, '0')})</span>
-              <span data-focus-name lang="en">{label}</span>
+              <span data-focus-name lang={lang}>{label}</span>
             </span>
           )}
       </li>

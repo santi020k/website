@@ -19,7 +19,8 @@ for (const locale of ['en', 'es'] as const) {
       const note = intro.locator('[data-series-reader-note]')
       const label = note.locator('[data-series-reader-note-label]')
 
-      await expect(intro).toHaveAttribute('lang', 'en')
+      // Every series has a Spanish translation, so the preface is in the page language.
+      await expect(intro).not.toHaveAttribute('lang')
       await expect(intro.getByRole('heading', { level: 2 })).toHaveCount(1)
       await expect(label).toHaveText(locale === 'es' ? spanish : english)
       await expect(label).toHaveAttribute('lang', locale)
@@ -77,7 +78,9 @@ for (const locale of ['en', 'es'] as const) {
 
     test('keeps the note and native focus destinations', async ({ page }) => {
       await page.goto(`${prefix}/blog/series/building-a-production-nextjs-app/#series-preface`)
-      await expect(page.locator('[data-series-reader-note]')).toContainText('If you are building or rescuing a Next.js codebase')
+      await expect(page.locator('[data-series-reader-note]')).toContainText(
+        locale === 'es' ? 'Si estás creando o rescatando un proyecto de Next.js' : 'If you are building or rescuing a Next.js codebase'
+      )
       const link = page.locator('[data-series-focus]').getByRole('link').first()
       const destination = requireValue(await link.getAttribute('href'))
 

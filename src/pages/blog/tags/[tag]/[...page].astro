@@ -60,7 +60,7 @@ const posts = await Promise.all(page.data.map(post => localizePost(post, locale)
 const relatedTags = getRelatedBlogTags(allPosts, tag)
 const postCount = page.total
 const isFirstPage = page.currentPage === 1
-const topicLabel = getBlogTopicLabel(tag)
+const topicLabel = getBlogTopicLabel(tag, locale)
 const archiveDescription = getBlogTopicNote(tag, locale) ?? t('topic.description', { topic: topicLabel })
 let postRange = `0 ${t('collection.posts7')}`
 

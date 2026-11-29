@@ -4,17 +4,21 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 import { requireValue } from '../helpers/assertions'
 
 const samples = [
-  { plain: [], slug: 'building-a-production-nextjs-app', topics: ['nextjs', 'testing', 'ci-cd', 'architecture'] },
-  { plain: [], slug: 'eslint-in-practice', topics: ['eslint', 'developer-experience', 'typescript'] },
+  {
+    plain: { en: [], es: [] },
+    slug: 'building-a-production-nextjs-app',
+    topics: ['nextjs', 'testing', 'ci-cd', 'architecture']
+  },
+  { plain: { en: [], es: [] }, slug: 'eslint-in-practice', topics: ['eslint', 'developer-experience', 'typescript'] },
   {
     // code-review is a retired tag (folded into code-quality), so that focus area stays plain text.
-    plain: ['Code Review', 'Delivery Systems'],
+    plain: { en: ['Code Review', 'Delivery Systems'], es: ['Revisión de código', 'Sistemas de entrega'] },
     slug: 'the-santi020k-way',
     topics: ['engineering-culture', 'code-quality']
   }
 ]
 
-for (const locale of ['en', 'es']) {
+for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
 
   for (const theme of ['light', 'dark'] as const) {
@@ -39,7 +43,7 @@ for (const locale of ['en', 'es']) {
         for (const path of paths) expect((await request.get(path)).status()).toBe(200)
         const unmatched = focus.locator('span[data-focus-row]')
 
-        await expect(unmatched.locator('[data-focus-name]')).toHaveText(plain)
+        await expect(unmatched.locator('[data-focus-name]')).toHaveText(plain[locale])
         await expect(unmatched.getByRole('link')).toHaveCount(0)
         await expect(unmatched.locator('[data-arrow-exchange]')).toHaveCount(0)
         for (const [width, textSize] of [

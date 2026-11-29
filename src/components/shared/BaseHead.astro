@@ -55,10 +55,8 @@ const alternates =
 
 const resolvedOgImageAlt = ogImageAlt ?? `${title} — ${siteConfig.title}`
 const socialTitle = title
-const siteTitle = createSeoTitle(
-  locale === 'es' ? `${seoTitle ?? title} · Español` : (seoTitle ?? title),
-  siteConfig.title
-)
+// The page's lang and hreflang already mark the Spanish edition, so its titles carry no language suffix.
+const siteTitle = createSeoTitle(seoTitle ?? title, siteConfig.title)
 const metaDescription = createSeoDescription(description)
 
 const canonicalURL = new URL(canonicalUrl ?? Astro.url.pathname, Astro.site ?? 'https://santi020k.com/').href

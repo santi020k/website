@@ -1,3 +1,5 @@
+import type { Locale } from '@/i18n'
+
 import { getAllTags, getBlogTopicLabel } from './tags'
 
 interface SeriesPostLike {
@@ -12,13 +14,14 @@ interface SeriesPostLike {
 export const getSeriesFocusAreas = (
   areas: readonly string[],
   posts: { data: { draft?: boolean, publishDate: Date, tags: string[] } }[],
-  now = new Date()
+  now = new Date(),
+  locale: Locale = 'en'
 ) => {
   const normalize = (label: string) => label.normalize('NFKC').toLowerCase().replace(/[\s./_-]/gu, '')
   const topics = getAllTags(posts.filter(post => !post.data.draft && post.data.publishDate <= now))
 
   return areas.map(label => {
-    const matches = topics.filter(([tag]) => normalize(getBlogTopicLabel(tag)) === normalize(label))
+    const matches = topics.filter(([tag]) => normalize(getBlogTopicLabel(tag, locale)) === normalize(label))
 
     return { label, tag: matches.length === 1 ? matches[0]?.[0] : undefined }
   })
