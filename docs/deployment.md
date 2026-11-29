@@ -336,9 +336,11 @@ mix another run's results.
 If a production regression is detected:
 
 1. Promote the previous healthy Cloudflare Pages production deployment. For a
-   regression in v6.0.0 (production deployment `5b839716-09e2-4267-8b11-4354df77bbbb`),
-   use the v5.3.0 deployment `fbff52c6-6eae-4888-b15f-177c294ccda2` from commit
-   `a068e927`. Its immutable URL is <https://fbff52c6.private-website-5zr.pages.dev>.
+   regression in v6.1.0, use the v6.0.0 deployment `4352e3bf-c1d7-4e86-939d-38f0ac73aadf`
+   from commit `f028a36f`. Its immutable URL is <https://4352e3bf.private-website-5zr.pages.dev>.
+   If v6.0.0 is also affected, use the v5.3.0 deployment
+   `fbff52c6-6eae-4888-b15f-177c294ccda2` from commit `a068e927`
+   (<https://fbff52c6.private-website-5zr.pages.dev>).
    Select the deployment by ID; published version tags are never moved.
 2. Re-run the release smoke checks against the restored deployment.
 3. Prepare a revert or fix through a reviewed pull request and validate the
