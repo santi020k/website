@@ -13,7 +13,7 @@ Soy de Colombia y Paraguay se convirtió en mi segundo hogar. Es un gran lugar, 
 
 Cada etapa significó un viaje a Paraguay organizado alrededor del trámite, así que desde el principio trabajé con Carmen Gimenez, una abogada de Encarnación. Le escribí por primera vez en octubre de 2022 y me acompañó durante todo el proceso para que no hubiera complicaciones y cada viaje valiera la pena. Me permitió compartir sus datos de contacto, así que los encuentras al final de este artículo.
 
-Las reglas cambian seguido. La ley de migraciones vigente en Paraguay entró en vigor en octubre de 2022, el mismo mes en que le escribí a Carmen por primera vez, y en 2026 Migraciones cambió la forma de verificar los ingresos para la residencia permanente. Así que este artículo no es solo lo que recuerdo: revisé cada paso con las páginas oficiales en noviembre de 2026. Tómalo como un mapa, no como asesoría legal, y confirma los detalles con Migraciones o con un abogado antes de reservar cualquier cosa.
+Las reglas cambian con frecuencia. La ley de migraciones vigente en Paraguay entró en vigor en octubre de 2022, el mismo mes en que le escribí a Carmen por primera vez, y en 2026 Migraciones cambió la forma de verificar los ingresos para la residencia permanente. Así que este artículo no es solo lo que recuerdo: revisé cada paso con las páginas oficiales en noviembre de 2026. Tómalo como un mapa, no como asesoría legal, y confirma los detalles con Migraciones o con un abogado antes de reservar cualquier cosa.
 
 ## La versión corta
 
@@ -73,7 +73,7 @@ En Paraguay también necesitas el Certificado de Antecedentes para Extranjeros, 
 
 ## Paso 4: presenta la solicitud en Migraciones
 
-La sede central está en Caballero 201 esquina Eligio Ayala, en Asunción. Atiende de lunes a viernes, de 7:00 a 14:30, por orden de llegada. Migraciones también tiene [nueve oficinas de admisión](https://prensamercosur.org/2026/01/27/residencias-en-paraguay-2025-cierra-con-cifras-historicas-y-2026-arranca-con-fuerte-crecimiento/) en el interior del país, entre ellas Encarnación y Ciudad del Este. Yo hice mis dos etapas en Encarnación.
+La sede central está en Caballero 201 esquina Eligio Ayala, en Asunción. Atiende de lunes a viernes, de 7:00 a 14:30, por orden de llegada. Migraciones también tiene [nueve oficinas de admisión](https://prensamercosur.org/2026/01/27/residencias-en-paraguay-2025-cierra-con-cifras-historicas-y-2026-arranca-con-fuerte-crecimiento/) en distintas partes del país, entre ellas Encarnación y Ciudad del Este. Yo hice mis dos etapas en Encarnación.
 
 Algunos detalles prácticos:
 
