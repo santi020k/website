@@ -58,7 +58,7 @@ for (const locale of ['en', 'es'] as const) {
         await related.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))
       ).toEqual(['developer-tools', 'open-source', 'ci-cd', 'eslint'].map(slug => `${prefix}/blog/tags/${slug}/`))
       const catalog = page.locator('[data-topic-guide-catalog]')
-      await expect(catalog).toHaveText(locale === 'es' ? 'Los 29 temas' : 'All 29 topics')
+      await expect(catalog).toHaveText(locale === 'es' ? 'Los 30 temas' : 'All 30 topics')
       await expect(catalog).toHaveAttribute('href', `${prefix}/blog/tags/`)
     }
 
