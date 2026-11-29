@@ -52,7 +52,7 @@ const bridgeRows = [
   motion="page"
   meta={{
     breadcrumbs,
-    description: 'Grouped reading tracks for Santiago Molina\'s writing on architecture, tooling, testing, and delivery systems.',
+    description: t('series.indexMetaDescription'),
     title: t('collection.blogSeriesSantiagoMolina')
   }}
 >
@@ -79,7 +79,7 @@ const bridgeRows = [
     </dl>
     <Fragment slot="meta">
       {activeSeries.map(item => (
-        <a class="mono-text-link" href={localizePath(getSeriesPath(item.series.id), locale)} lang="en"><RollText>{item.series.data.title}</RollText> <ArrowExchange direction="up-right" /></a>
+        <a class="mono-text-link" href={localizePath(getSeriesPath(item.series.id), locale)} lang={item.series.data.contentLocale === locale ? undefined : item.series.data.contentLocale}><RollText>{item.series.data.title}</RollText> <ArrowExchange direction="up-right" /></a>
       ))}
     </Fragment>
   </MonoStage>

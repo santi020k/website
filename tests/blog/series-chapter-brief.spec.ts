@@ -38,7 +38,8 @@ for (const locale of ['en', 'es'] as const) {
         )
         await expect(first).toHaveText(locale === 'es' ? 'Empieza por el artículo 1' : 'Start with article 1')
         await expect(page.locator('[data-series-summary]')).toHaveCount(0)
-        await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('lang', 'en')
+        // Every series has a Spanish translation, so its title is in the page language.
+        await expect(page.getByRole('heading', { level: 1 })).not.toHaveAttribute('lang')
         await expect(page.locator('[data-series-entry-return]')).toHaveAttribute('href', `${prefix}/blog/series/`)
         const chapterCaption = page.locator('#series-chapters [data-mono-head]')
 

@@ -42,3 +42,14 @@ export const projectTranslationSchema = z.strictObject({
     })
     .optional()
 })
+
+export const seriesTranslationSchema = z.strictObject({
+  title: text.max(100),
+  description: text,
+  cadence: text,
+  focusAreas: z.array(text),
+  readingNote: z.strictObject({ text }).optional(),
+  seoTitle: text.optional(),
+  seoDescription: text.optional(),
+  sourceHash: copy.sourceHash
+})

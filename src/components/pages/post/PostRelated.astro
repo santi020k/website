@@ -74,7 +74,7 @@ const hubLabel = belongsToDeveloperExperienceHub
           <nav aria-label={t('collection.topicsSharedWithTheseRecommendations')}>
             <ul data-related-topic-list>
               {relatedTopics.map(topic => (
-                <li><a href={localizePath(getTagPath(topic), locale)}>{getBlogTopicLabel(topic)}</a></li>
+                <li><a href={localizePath(getTagPath(topic), locale)}>{getBlogTopicLabel(topic, locale)}</a></li>
               ))}
             </ul>
           </nav>

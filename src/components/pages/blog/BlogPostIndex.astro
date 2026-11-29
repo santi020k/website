@@ -51,7 +51,7 @@ const rows = posts.map((post, index) => {
     number: String(start + index + 1).padStart(3, '0'),
     readingTime: t('reading.duration', { minutes: getReadingTime(post.body) }),
     title: post.data.title,
-    topics: post.data.tags.slice(0, 2).map(tag => getBlogTopicLabel(tag)),
+    topics: post.data.tags.slice(0, 2).map(tag => getBlogTopicLabel(tag, locale)),
     type: localizeCollectionSource(locale, post.data.postType)
   }
 })
@@ -73,7 +73,7 @@ const rows = posts.map((post, index) => {
             <span data-blog-row-excerpt lang={row.lang}>{row.description}</span>
           </span>
           <span data-blog-row-aside>
-            {row.topics.length > 0 && <span data-blog-row-topics lang="en">{row.topics.join(' · ')}</span>}
+            {row.topics.length > 0 && <span data-blog-row-topics>{row.topics.join(' · ')}</span>}
             <span data-blog-row-time>{row.readingTime}</span>
           </span>
           <span data-blog-row-arrow><BlogReadPill compact /></span>

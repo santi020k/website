@@ -10,7 +10,7 @@ import SeriesChapters from '@/components/pages/post/SeriesChapters.astro'
 import SeriesFocus from '@/components/pages/post/SeriesFocus.astro'
 import PageLayout from '@/layouts/Base.astro'
 
-import { localizePost } from '@/utils/content-translations'
+import { getSeriesTranslation, localizePost, localizeSeries } from '@/utils/content-translations'
 import { getPostPath } from '@/utils/links'
 import { getReadingTime } from '@/utils/reading-time'
 
@@ -45,9 +45,13 @@ export interface Props {
   series: CollectionEntry<'series'>
 }
 
-const { postCount, posts: originalPosts, series } = Astro.props
+const { postCount, posts: originalPosts, series: original } = Astro.props
 const posts = await Promise.all(originalPosts.map(post => localizePost(post, locale)))
-const { Content } = await render(series)
+const series = await localizeSeries(original, locale)
+const translation = locale === 'es' ? await getSeriesTranslation(original.id) : undefined
+const { Content } = await render(translation ?? original)
+// Untranslated series keep their English copy, marked as such on the Spanish route.
+const seriesLang = series.data.contentLocale === locale ? undefined : series.data.contentLocale
 const metaTitle = series.data.seoTitle ?? series.data.title
 const metaDescription = series.data.seoDescription ?? series.data.description
 const heroTitle = series.data.title.trimEnd()
@@ -100,8 +104,8 @@ const bridge = [
   }}
   motion="page"
 >
-  <!-- The MonoStage composition (molecules/MonoStage.astro), written out so the English series
-       title keeps its language on the Spanish route. -->
+  <!-- The MonoStage composition (molecules/MonoStage.astro), written out so an untranslated
+       series title keeps its English language on the Spanish route. -->
   <section aria-labelledby="series-entry-heading" data-layout="split" data-mono-stage data-series-entry data-size="poster">
     <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
       <div data-mono-stage-lead>
@@ -116,8 +120,8 @@ const bridge = [
 
       <div data-mono-stage-intro>
         <div data-mono-stage-copy>
-          <p lang="en">{series.data.description}</p>
-          <p lang="en" data-series-entry-cadence>{series.data.cadence}</p>
+          <p lang={seriesLang}>{series.data.description}</p>
+          <p lang={seriesLang} data-series-entry-cadence>{series.data.cadence}</p>
         </div>
         {firstPost && (
           <div data-mono-stage-actions>
@@ -140,7 +144,7 @@ const bridge = [
         <span>{t('series.readingEstimate', { minutes: readingMinutes })}</span>
       </div>
 
-      <h1 id="series-entry-heading" class="mono-title" data-mono-stage-title lang="en">
+      <h1 id="series-entry-heading" class="mono-title" data-mono-stage-title lang={seriesLang}>
         {titleBody}{titleStop && <span data-mono-stop>.</span>}{(
           <sup class="mono-count" aria-hidden="true">({postCount})</sup>
         )}
@@ -153,7 +157,7 @@ const bridge = [
       <p id="series-preface-label" class="mono-kicker" data-series-preface-label>
         <span class="mono-label">{page('v6.post.series.preface')}</span>
       </p>
-      <div data-series-introduction lang="en">
+      <div data-series-introduction lang={seriesLang}>
         <div data-series-preface-body><Content /></div>
         {series.data.readingNote && (
           <p data-series-reader-note>
@@ -164,7 +168,7 @@ const bridge = [
           </p>
         )}
       </div>
-      {series.data.focusAreas.length > 0 && <SeriesFocus areas={series.data.focusAreas} />}
+      {series.data.focusAreas.length > 0 && <SeriesFocus areas={series.data.focusAreas} lang={seriesLang} />}
     </section>
 
     <section id="series-chapters" class="mono-shell" aria-labelledby="series-chapters-heading" data-series-chapters>

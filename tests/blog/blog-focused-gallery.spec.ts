@@ -22,8 +22,11 @@ for (const locale of ['en', 'es'] as const) {
       await expect(index).toHaveAttribute('aria-labelledby', 'topic-posts-heading')
       await expect(index.locator('[data-blog-row]')).toHaveCount(2)
       await expect(link).toHaveCount(1)
-      await expect(link.locator('[data-blog-row-topics]')).toHaveText('macOS · Gaming')
-      await expect(link.locator('[data-blog-row-topics]')).toHaveAttribute('lang', 'en')
+      await expect(link.locator('[data-blog-row-topics]')).toHaveText(
+        locale === 'es' ? 'macOS · Videojuegos' : 'macOS · Gaming'
+      )
+      // Topic names follow the page language, so the caption needs no lang of its own.
+      await expect(link.locator('[data-blog-row-topics]')).not.toHaveAttribute('lang')
 
       for (const [width, size, spread] of [
         [1440, '100%', true],
@@ -117,15 +120,26 @@ for (const locale of ['en', 'es'] as const) {
   })
 
   const captionExamples = [
-    { route: '/blog/', post: 'postlens-2-is-live', labels: 'Mobile · AI' },
+    { route: '/blog/', post: 'postlens-2-is-live', labels: locale === 'es' ? 'Móvil · IA' : 'Mobile · AI' },
     {
       route: '/blog/tags/developer-tools/',
       post: 'building-santi020k-developer-tool-ecosystem',
-      labels: 'Developer experience · Developer tools'
+      labels:
+        locale === 'es'
+          ? 'Experiencia de desarrollo · Herramientas de desarrollo'
+          : 'Developer experience · Developer tools'
     },
-    { route: '/blog/tags/mobile/', post: 'postlens-private-on-device-content-studio', labels: 'Mobile · AI' },
+    {
+      route: '/blog/tags/mobile/',
+      post: 'postlens-private-on-device-content-studio',
+      labels: locale === 'es' ? 'Móvil · IA' : 'Mobile · AI'
+    },
     { route: '/blog/tags/macos/', post: 'coolstead-safety-first-mac-cooling', labels: 'macOS · Hardware' },
-    { route: '/blog/tags/gaming/', post: 'run-repo-on-mac-with-silo-dxmt', labels: 'macOS · Gaming' }
+    {
+      route: '/blog/tags/gaming/',
+      post: 'run-repo-on-mac-with-silo-dxmt',
+      labels: locale === 'es' ? 'macOS · Videojuegos' : 'macOS · Gaming'
+    }
   ]
 
   test(`${locale} archive rows caption their topics without nested links`, async ({ page }) => {
@@ -136,7 +150,7 @@ for (const locale of ['en', 'es'] as const) {
       await expect(topics).toHaveText(example.labels)
       await expect(topics.getByRole('link')).toHaveCount(0)
       await expect(item.getByRole('link')).toHaveCount(1)
-      await expect(topics).toHaveAttribute('lang', 'en')
+      await expect(topics).not.toHaveAttribute('lang')
       const title = ((await item.locator('h3').textContent()) ?? '').trim().replaceAll(/[$()*+.?[\\\]^{|}]/gu, '\\$&')
       await expect(item.getByRole('link')).toHaveAccessibleName(new RegExp(title, 'u'))
       for (const [width, size] of [
@@ -169,7 +183,9 @@ for (const locale of ['en', 'es'] as const) {
     test('the complete article row remains a native reading destination', async ({ page }) => {
       await page.goto(`${prefix}/blog/tags/gaming/`)
       const link = page.locator(`[data-blog-index-item] > a[href="${prefix}/blog/run-repo-on-mac-with-silo-dxmt/"]`)
-      await expect(link.locator('[data-blog-row-topics]')).toHaveText('macOS · Gaming')
+      await expect(link.locator('[data-blog-row-topics]')).toHaveText(
+        locale === 'es' ? 'macOS · Videojuegos' : 'macOS · Gaming'
+      )
       await expect(link).not.toHaveAttribute('target', '_blank')
       await link.press('Enter')
       await expect(page).toHaveURL(`${prefix}/blog/run-repo-on-mac-with-silo-dxmt/`)

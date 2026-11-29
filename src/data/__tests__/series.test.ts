@@ -2,18 +2,19 @@ import type { CollectionEntry } from 'astro:content'
 
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
-const { posts, postTranslations, series } = vi.hoisted(() => ({
+const { posts, postTranslations, series, seriesTranslations } = vi.hoisted(() => ({
   posts: [] as CollectionEntry<'post'>[],
   postTranslations: [] as CollectionEntry<'postTranslation'>[],
-  series: [] as CollectionEntry<'series'>[]
+  series: [] as CollectionEntry<'series'>[],
+  seriesTranslations: [] as CollectionEntry<'seriesTranslation'>[]
 }))
 
 vi.mock('astro:content', () => ({
   getCollection: (
-    collection: 'post' | 'postTranslation' | 'series',
-    filter?: (entry: CollectionEntry<'post' | 'postTranslation' | 'series'>) => unknown
+    collection: 'post' | 'postTranslation' | 'series' | 'seriesTranslation',
+    filter?: (entry: CollectionEntry<'post' | 'postTranslation' | 'series' | 'seriesTranslation'>) => unknown
   ) => {
-    const entries = { post: posts, postTranslation: postTranslations, series }[collection]
+    const entries = { post: posts, postTranslation: postTranslations, series, seriesTranslation: seriesTranslations }[collection]
 
     return Promise.resolve(entries.filter(entry => !filter || filter(entry)))
   }
@@ -26,6 +27,7 @@ const makeSeries = (id: string, draft = false): CollectionEntry<'series'> => ({
     title: id,
     description: 'A reading track.',
     cadence: 'Monthly',
+    contentLocale: 'en',
     focusAreas: [],
     order: 0,
     status: 'active',
@@ -59,6 +61,7 @@ describe('series publication and navigation', () => {
     posts.length = 0
     postTranslations.length = 0
     series.length = 0
+    seriesTranslations.length = 0
   })
 
   afterEach(() => {
@@ -164,5 +167,40 @@ describe('series publication and navigation', () => {
 
     expect(await getSeriesSummaries()).toMatchObject([{ posts: [first, second], readingMinutes: 3 }])
     expect(await getSeriesSummaries('es')).toMatchObject([{ posts: [first, second], readingMinutes: 5 }])
+  })
+
+  test('replaces the series copy with its Spanish translation and keeps the reading note kind', async () => {
+    series.push({
+      ...makeSeries('public'),
+      data: { ...makeSeries('public').data, readingNote: { kind: 'audience', text: 'For teams.' } }
+    })
+    posts.push(makePost('first', 'public'))
+    seriesTranslations.push({
+      collection: 'seriesTranslation',
+      id: 'public',
+      body: 'Una ruta de lectura.',
+      data: {
+        title: 'Serie pública',
+        description: 'Una ruta de lectura.',
+        cadence: 'Mensual',
+        focusAreas: ['Pruebas'],
+        readingNote: { text: 'Para equipos.' },
+        sourceHash: '0123456789ab'
+      }
+    })
+
+    const { getSeriesSummaries } = await import('../series')
+    const [english] = await getSeriesSummaries()
+    const [spanish] = await getSeriesSummaries('es')
+
+    expect(english?.series.data).toMatchObject({ contentLocale: 'en', title: 'public' })
+    expect(spanish?.series.data).toMatchObject({
+      cadence: 'Mensual',
+      contentLocale: 'es',
+      focusAreas: ['Pruebas'],
+      readingNote: { kind: 'audience', text: 'Para equipos.' },
+      title: 'Serie pública'
+    })
+    expect(spanish?.series.body).toBe('Una ruta de lectura.')
   })
 })

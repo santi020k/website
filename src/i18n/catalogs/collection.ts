@@ -522,10 +522,10 @@ export const collectionMessages = {
     es: '{description} Página {page} de {total}.'
   },
   'project.personalCount': { en: '{count} personal projects', es: '{count} proyectos personales' },
-  'topic.postsTitle': { en: '{topic} posts', es: 'Artículos sobre {topic}' },
+  'topic.postsTitle': { en: '{topic} articles by Santiago Molina', es: '{topic}: artículos de Santiago Molina' },
   'topic.pageTitle': {
-    en: '{topic} posts · Page {page} of {total}',
-    es: 'Artículos sobre {topic} · Página {page} de {total}'
+    en: '{topic} articles · Page {page} of {total}',
+    es: '{topic}: artículos · Página {page} de {total}'
   },
   'project.storyCount': { en: '{count} project stories', es: '{count} historias de proyectos' },
   'technology.collection': { en: '{name} technologies', es: 'Tecnologías de {name}' },
@@ -643,6 +643,10 @@ export const collectionMessages = {
   'series.indexDescription': {
     en: 'Connected articles on building applications, improving tooling, and working well as an engineering team.',
     es: 'Artículos conectados sobre cómo crear aplicaciones, mejorar las herramientas y trabajar bien en equipo.'
+  },
+  'series.indexMetaDescription': {
+    en: "Grouped reading tracks for Santiago Molina's writing on architecture, tooling, testing, and delivery systems.",
+    es: 'Rutas de lectura que agrupan los artículos de Santiago Molina sobre arquitectura, herramientas, pruebas y entrega de software.'
   },
   'series.activeSingular': { en: 'Active reading track', es: 'Serie activa' },
   'series.articleToExplore': { en: 'Article to explore', es: 'Artículo para explorar' },
