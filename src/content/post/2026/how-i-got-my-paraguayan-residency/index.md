@@ -153,9 +153,13 @@ A few things make a local lawyer worth it in this process, especially if you tra
 
 Carmen Gimenez is a lawyer in Encarnación, Paraguay. If you want help with your residency, you can reach her here:
 
+<!--/email_off-->
+
 - **Email:** [carmengimenez24@hotmail.com](mailto:carmengimenez24@hotmail.com)
 - **Email:** [cg4199981@gmail.com](mailto:cg4199981@gmail.com)
 - **WhatsApp:** [+595 985 166680](https://wa.me/595985166680)
+
+<!--email_off-->
 
 Paraguay is one of the countries on my [travel page](/travel/), and the one that became my second home. If this saves you a trip or a rejected document, it did its job.
 

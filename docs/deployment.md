@@ -13,7 +13,15 @@ Redirects, cache headers, and security headers are versioned in the repo:
   The build combines these with current technology labels in `dist/_redirects`.
 - [`public/_headers`](../public/_headers) handles cache and security headers.
 
-Cloudflare Pages picks both files up at the edge automatically. The header defaults include:
+Cloudflare Pages picks both files up at the edge automatically.
+
+Cloudflare's Email Address Obfuscation stays on for the zone, but `src/layouts/Base.astro` wraps
+every page body in `<!--email_off-->` markers, so the site's own `mailto:` links reach crawlers
+intact. Content that lists someone else's address closes the region around it
+(`<!--/email_off-->` before, `<!--email_off-->` after), as the Paraguayan residency guide does for
+its lawyer's contact list, so Cloudflare keeps obfuscating that address.
+
+The header defaults include:
 
 - **Content-Security-Policy**: allows the configured Giscus, Webmention, Buttondown, and optional Cloudflare Web Analytics integrations. The analytics beacon is emitted only in production with `CLOUDFLARE_WEB_ANALYTICS_TOKEN` set at build time.
   [`public/_headers`](../public/_headers) lists `'unsafe-inline'` for scripts only as the source

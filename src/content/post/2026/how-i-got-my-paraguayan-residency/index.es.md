@@ -4,7 +4,7 @@ title: "Cómo obtuve mi residencia en Paraguay, de temporal a permanente"
 seoTitle: "Residencia en Paraguay en 2026: de temporal a permanente, paso a paso"
 description: "Paraguay es mi segundo hogar. Obtuve allí la residencia temporal en 2023 y la permanente en 2025. Estos son los pasos, los documentos y los aranceles oficiales con las reglas actuales, revisados en noviembre de 2026."
 coverImage: { alt: "Una pila de tres tarjetas en blanco con un sello redondo encima inicia un camino sinuoso que pasa bajo un arco lila bajo, cruza dos discos y termina en un arco violeta más alto con una luz verde" }
-sourceHash: "685cb0a54542"
+sourceHash: "1ba7ceda874b"
 ---
 
 <!-- cspell:words apostilled carmengimenez Eligio escribanía Gimenez -->
@@ -150,9 +150,13 @@ Hay varias razones por las que vale la pena tener una abogada o un abogado local
 
 Carmen Gimenez es abogada en Encarnación, Paraguay. Si quieres ayuda con tu residencia, puedes escribirle aquí:
 
+<!--/email_off-->
+
 - **Correo:** [carmengimenez24@hotmail.com](mailto:carmengimenez24@hotmail.com)
 - **Correo:** [cg4199981@gmail.com](mailto:cg4199981@gmail.com)
 - **WhatsApp:** [+595 985 166680](https://wa.me/595985166680)
+
+<!--email_off-->
 
 Paraguay es uno de los países de mi [página de viajes](/es/travel/) y el que se convirtió en mi segundo hogar. Si esto te ahorra un viaje o un documento rechazado, cumplió su propósito.
 
