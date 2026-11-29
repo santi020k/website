@@ -3,10 +3,14 @@
 
 /* v6 keeps the santi020k palette and pairs it with the studio structure: lavender stages,
  * near-white sheets, purple accents, and brand-night closing sections. Light ink is deepened
- * to a purple-black so poster-scale type holds its contrast against the stages. */
+ * to a purple-black so poster-scale type holds its contrast against the stages. Lumen's light
+ * success (41%) and warning (41%) read 2.9:1 and 3.2:1 on the canvas; they are deepened until
+ * they pass 4.5:1 as text on canvas, surface, and surface-muted (see upstream-improvements.md). */
 @layer lumen.tokens {
   :root[data-theme="santi020k-light"] {
     --ink: 258 28% 10%;
+    --success: 134 61% 29%;
+    --warning: 36 85% 31%;
   }
 }
 

@@ -7,30 +7,38 @@ the [studio page](#studio-pages) and detail page shapes. The v5 guide is archive
 
 ## Character
 
-A quiet studio index. Ink on white and whitesmoke, white on near-black, type set
-large and tight, and generous, even spacing. The work and the name carry the page;
-decoration is limited to fine rules, parenthetical labels, and one curve.
+A quiet studio index. Purple-black ink on a pale lavender stage and near-white sheets,
+light text on brand night, type set large and tight, and generous, even spacing. The work and
+the name carry the page; decoration is limited to fine rules, parenthetical labels, and one curve.
 
 - Color is reserved for content: project covers, photographs, and the purple logo mark.
-  The logo is the only colored element in the shell.
-- Use whitesmoke stages for openings, white sheets for content, and the night surface
+  In the shell, violet appears only as small signals: the title's period, the brand dot, and
+  the fill that rises in pills and highlighted rows.
+- Use lavender stages for openings, near-white sheets for content, and the night surface
   for the closing photograph and the footer.
 - Prefer one frame per item. Captions sit beside or on top of frames, never in nested cards.
 - Keep copy direct. Projects, posts, and recommendations come from collections.
 
 ## Tokens
 
-`src/styles/partials/tokens.css` re-maps Lumen's semantic roles, so every route follows:
+The palette is Lumen's `santi020k` theme (`@santi020k/lumen-core`), with the site's overrides in
+`src/styles/partials/tokens.css`. Values are HSL channels, used as `hsl(var(--token))`:
 
-| Role | Light | Dark |
+| Role | Light (`santi020k-light`) | Dark (`santi020k-dark`) |
 | --- | --- | --- |
-| `--canvas` | white | `#0a0a0a` |
-| `--surface` (stage) | whitesmoke, 96% | 8% |
-| `--line` | 89% | 20% |
-| `--ink` / `--brand` / `--accent` | `#0a0a0a` | white |
-| `--brand-solid` | santi020k purple (logo only) | santi020k purple |
+| `--canvas` (sheet) | `257 64% 98%` | `258 41% 8%` |
+| `--surface` (stage) | `255 50% 95%` | `262 31% 12%` |
+| `--surface-strong` (frame placeholder) | `254 36% 91%` | `260 20% 21%` |
+| `--line` | `254 33% 85%` | `261 15% 30%` |
+| `--ink` | `258 28% 10%` (site override) | `260 10% 88%` |
+| `--ink-soft` / `--ink-muted` | `260 18% 27%` | `262 8% 72%` / `261 6% 56%` |
+| `--brand` | `267 77% 42%` | `262 87% 76%` |
+| `--brand-solid` (rising fills) | `267 80% 38%` | `262 87% 46%` (fills only) |
+| `--success` / `--warning` | `134 61% 29%` / `36 85% 31%` (site overrides, AA) | `167 23% 59%` / `40 77% 60%` |
 
-The footer always uses the night tokens, whatever the page theme.
+The `@theme` block adds the fixed studio colors: `--color-mono-night` (`258 41% 8%`), the light
+violet stop `--color-mono-violet` (`262 87% 76%`), and paper chips `--color-mono-paper` (white).
+The footer always uses the night tokens, whatever the page theme. The logo tile is `#5a0fdb`.
 
 ## Typography
 
@@ -427,4 +435,5 @@ same display from the Spanish catalogs.
   `cqi` on phones, and a row's open read pill gives up its reserved width. Under 18rem the
   technology table drops its header and each row reads as a sentence ("12 projects", "9 posts",
   "Since 2017"), using the words screen readers already hear.
-- Contrast: `--ink-muted` (36% lightness) passes AA on white and whitesmoke.
+- Contrast: `--ink-muted` passes AA on the canvas and the stage in both themes (5.1:1 or more),
+  and so do the state colors. Dark `--brand-solid` is a fill under white text, never text.

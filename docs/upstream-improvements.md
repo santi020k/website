@@ -69,6 +69,15 @@ issue in the package's repository.
   site already shares one arrow symbol through `<use>` (`src/utils/arrow-sprite.ts`), which could
   be a library feature: one `<symbol>` per icon name per page, referenced by every instance.
 
+## `@santi020k/lumen-core`
+
+- Bring the `santi020k-light` state colors to AA. `--success: 134 61% 41%` reads 2.9:1 and
+  `--warning: 36 85% 41%` 3.2:1 on the theme's own canvas (`257 64% 98%`), so any small success or
+  warning text fails WCAG 1.4.3. This site overrides them in `src/styles/partials/tokens.css` with
+  `134 61% 29%` and `36 85% 31%`, the lightest values that pass 4.5:1 on canvas, surface, and
+  surface-muted. Adopting those (or equivalent) upstream would let the override go. The dark
+  theme's state colors already pass.
+
 ## `@santi020k/theme`
 
 - Limit the `typography.css` Montserrat faces with `unicode-range`. Both faces cover every
