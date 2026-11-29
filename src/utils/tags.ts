@@ -1,4 +1,6 @@
 import { blogTopicLabels } from '@/data/blog-topics'
+import type { Locale } from '@/i18n'
+import { spanishTopicLabels } from '@/i18n/catalogs/topic-labels'
 
 /**
  * Counts tag occurrences across a list of posts and returns all tags
@@ -37,5 +39,7 @@ export const getRelatedBlogTags = (posts: { data: { tags: string[] } }[], active
 }
 
 /** Presentation labels only: the original tag remains the archive identifier. */
-export const getBlogTopicLabel = (tag: string): string =>
-  blogTopicLabels[tag] ?? tag.replaceAll('-', ' ').replace(/^\p{L}/u, letter => letter.toUpperCase())
+export const getBlogTopicLabel = (tag: string, locale: Locale = 'en'): string =>
+  (locale === 'es' ? spanishTopicLabels[tag] : undefined) ??
+  blogTopicLabels[tag] ??
+  tag.replaceAll('-', ' ').replace(/^\p{L}/u, letter => letter.toUpperCase())

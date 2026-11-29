@@ -18,6 +18,7 @@ import { isFrontmatter, parseFrontmatter } from './utils/frontmatter.mjs'
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url))
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---[\t ]*(?:\r?\n|$)/u
 const TRANSLATION = /\.es(\.mdx?)$/u
+const SERIES_TRANSLATIONS = /(^|[\\/])series-translations([\\/][^\\/]+$)/u
 
 /** @param {string} raw */
 export const splitFrontmatter = raw => {
@@ -36,8 +37,13 @@ export const splitFrontmatter = raw => {
   }
 }
 
-/** @param {string} translationPath */
-export const sourcePathFor = translationPath => translationPath.replace(TRANSLATION, '$1')
+/**
+ * Post and project translations sit beside their English entry (`index.es.md` → `index.md`).
+ * Series translations live in `src/content/series-translations/<id>.es.md`, for `src/content/series/<id>.md`.
+ * @param {string} translationPath
+ */
+export const sourcePathFor = translationPath =>
+  translationPath.replace(SERIES_TRANSLATIONS, '$1series$2').replace(TRANSLATION, '$1')
 
 /** @param {unknown} value @param {string[]} fields */
 const copyFields = (value, fields) =>
@@ -143,7 +149,11 @@ export const stampTranslation = async translationPath => {
  * @returns {Promise<string[]>}
  */
 export const findTranslations = async (root = projectRoot) => {
-  const files = await Array.fromAsync(glob('src/content/{post,project}/**/index.es.{md,mdx}', { cwd: root }))
+  const files = await Array.fromAsync(
+    glob(['src/content/{post,project}/**/index.es.{md,mdx}', 'src/content/series-translations/*.es.{md,mdx}'], {
+      cwd: root
+    })
+  )
 
   return files.map(file => join(root, file)).sort()
 }

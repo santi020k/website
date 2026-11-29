@@ -42,7 +42,7 @@ const shared = sharedTranslator(locale)
 const page = pageTranslator(locale)
 const { canonicalUrl, contentLocale, description, postType, publishDate, tags, title, updatedDate } = post.data
 const { minutes, words } = getReadingStats(post.body)
-const seriesContext = await getSeriesContext(post)
+const seriesContext = await getSeriesContext(post, locale)
 const typeLabel = localizeCollectionSource(locale, postType)
 const article = t('collection.article')
 
@@ -149,7 +149,7 @@ const hasCover = Boolean(post.data.coverImage)
             <ul>
               {tags.map(tag => (
                 <li>
-                  <a data-topic-link href={localizePath(getTagPath(tag), locale)}>{getBlogTopicLabel(tag)}</a>
+                  <a data-topic-link href={localizePath(getTagPath(tag), locale)}>{getBlogTopicLabel(tag, locale)}</a>
                 </li>
               ))}
             </ul>
@@ -163,7 +163,7 @@ const hasCover = Boolean(post.data.coverImage)
             {t('series.from')} · {t('series.position', { position: seriesContext.position, total: seriesContext.total })}
           </p>
           <a data-hero-series-link href={localizePath(getSeriesPath(seriesContext.series.id), locale)}>
-            <span lang="en">{seriesContext.series.data.title}</span>
+            <span lang={seriesContext.series.data.contentLocale === locale ? undefined : seriesContext.series.data.contentLocale}>{seriesContext.series.data.title}</span>
             <ArrowExchange direction="right" data-hero-series-arrow />
           </a>
         </div>

@@ -129,7 +129,7 @@ export const createSearchIndex = async (locale: Locale) => {
         // topics never show a slug; the slugs stay searchable as keywords.
         keywords: post.data.tags,
         path: localizePath(getPostPath(post.id), locale),
-        tags: post.data.tags.map(tag => getBlogTopicLabel(tag)),
+        tags: post.data.tags.map(tag => getBlogTopicLabel(tag, locale)),
         title: post.data.title,
         type: 'post',
         ...(await searchThumb(post.data.coverImage?.src))

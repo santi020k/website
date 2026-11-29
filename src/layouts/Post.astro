@@ -83,7 +83,7 @@ const ogImage = getSocialImageURL(
 const { words: wordCount } = getReadingStats(post.body)
 const localURL = new URL(Astro.url.pathname, Astro.site)
 const canonicalURL = canonicalUrl && post.data.contentLocale === 'en' ? new URL(canonicalUrl) : localURL
-const seriesContext = await getSeriesContext(post)
+const seriesContext = await getSeriesContext(post, locale)
 const hasContents = headings.some(heading => heading.depth <= 3)
 const pageTargetUrl = new URL(stripLocale(Astro.url.pathname), Astro.site ?? 'https://santi020k.com').href
 

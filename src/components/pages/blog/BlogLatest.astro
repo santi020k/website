@@ -57,7 +57,7 @@ const cover = coverSource
       </p>
       <h2 id="blog-latest-heading" data-blog-latest-title lang={data.contentLocale}>{data.title}</h2>
       <p data-blog-latest-description lang={data.contentLocale}>{data.description}</p>
-      {data.tags.length > 0 && <p data-blog-latest-topics lang="en">{data.tags.slice(0, 3).map(tag => getBlogTopicLabel(tag)).join(' · ')}</p>}
+      {data.tags.length > 0 && <p data-blog-latest-topics>{data.tags.slice(0, 3).map(tag => getBlogTopicLabel(tag, locale)).join(' · ')}</p>}
       <span class="mono-pill" data-blog-latest-pill><RollText>{t('collection.readPost')}</RollText> <ArrowExchange direction="up-right" /></span>
     </div>
   </a>

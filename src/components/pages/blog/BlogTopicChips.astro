@@ -37,7 +37,7 @@ const chips = [
   ...tags.map(([tag, count]) => ({
     count,
     href: getTagPath(tag),
-    label: getBlogTopicLabel(tag),
+    label: getBlogTopicLabel(tag, locale),
     selected: activeTag === tag
   }))
 ]

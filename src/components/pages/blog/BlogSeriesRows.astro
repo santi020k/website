@@ -47,6 +47,8 @@ const rows = await Promise.all(
       focusAreas: series.data.focusAreas,
       href: localizePath(getSeriesPath(series.id), locale),
       id: `blog-series-${series.id}`,
+      // Untranslated series keep their English copy, marked as such on the Spanish route.
+      lang: series.data.contentLocale === locale ? undefined : series.data.contentLocale,
       number: String(index + 1).padStart(2, '0'),
       title: series.data.title
     }
@@ -60,14 +62,14 @@ const rows = await Promise.all(
       <li data-blog-series-row data-series-card>
         <span aria-hidden="true" data-blog-series-index>({row.number})</span>
         <div data-blog-series-main>
-          <h3 id={`${row.id}-title`} lang="en"><a data-blog-series-link data-series-card-link href={row.href}>{row.title}</a></h3>
-          <p lang="en">{row.description}</p>
+          <h3 id={`${row.id}-title`} lang={row.lang}><a data-blog-series-link data-series-card-link href={row.href}>{row.title}</a></h3>
+          <p lang={row.lang}>{row.description}</p>
         </div>
         <div data-blog-series-facts>
           <p data-blog-series-count>{row.count}{row.estimate && <span>{row.estimate}</span>}</p>
           {row.focusAreas.length > 0 && (
             <ul aria-label={t('collection.focusAreas')} data-blog-series-focus>
-              {row.focusAreas.map(area => <li lang="en">{area}</li>)}
+              {row.focusAreas.map(area => <li lang={row.lang}>{area}</li>)}
             </ul>
           )}
           {row.firstPost && (
