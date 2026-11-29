@@ -4,12 +4,17 @@ One page for the release in flight. The [deployment runbook](deployment.md) expl
 evidence from earlier releases lives in [`docs/archive/`](archive/README.md). Record new evidence in the
 pull request rather than growing a log here.
 
-## Current release: none
+## Current release: v6.1.0
 
-v6.0.0 was published on November 28, 2026 (`v6.0.0` on `f028a36f`); its record is
-[v6.0.0 release](archive/v6-release-readiness.md). No release branch is open. New work starts
-from `main` until the next `release/v<semver>` branch opens. When it does, name it here with its
-base commit and scope, and use the gates below.
+`release/v6.1.0` opens from published v6.0.0 (`f028a36f`); the v6.0.0 record is
+[v6.0.0 release](archive/v6-release-readiness.md). It publishes the English and Spanish guide
+"How I Got My Paraguayan Residency, From Temporary to Permanent" with its cover and social cards,
+and sharpens search signals after the v6 launch: Spanish topic, series and Speaking names, titles
+without the "· Español" suffix, descriptive topic titles, `CreativeWork`-only case-study data,
+pages opted out of Cloudflare email obfuscation, and AA contrast on the home showreel control.
+It also carries the v6.0.0 release close-out and the workflow-actions update (Quality setup-pnpm
+2.1.0, CodeQL 4.39.5). The minor Changeset requests v6.1.0; the Release workflow generates the
+version bump and changelog after integration into `main`.
 
 ### Carried forward
 

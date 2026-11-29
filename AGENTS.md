@@ -7,8 +7,8 @@ Personal portfolio and blog for Santiago Molina (@santi020k).
 v6.0.0 was published on November 28, 2026 (tag `v6.0.0` on `f028a36f`). It opened the v6
 Monochrome design era: a new home page, a Selected work stage and gallery on `/work/`, and a
 shell (palette, Inter typography, header, footer, and fixed guides) that every route inherits.
-There is no active release branch: new work starts from `main` until the next
-`release/v<semver>` branch opens and is named here. Follow
+The active release branch is `release/v6.1.0` (from `f028a36f`): the Paraguayan residency guide
+and the post-launch search fixes. Follow
 [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
 The v5 design is frozen into `apps/v5` and `/history/` lists v6 as the current chapter. Preserve
 the v5 design in `apps/v5`; v1–v4 are frozen builds in `packages/website-history/archives/`
