@@ -244,6 +244,10 @@ const cloudflareBeacon =
     </noscript>
   </head>
   <body class="min-h-screen" data-backdrop={backdrop} data-studio={guides ? '' : undefined}>
+    {/* Cloudflare's Email Address Obfuscation rewrites mailto links to /cdn-cgi/l/email-protection,
+        a 404 for crawlers, and shows "[email protected]" without JavaScript. The address is public
+        in the JSON-LD and security.txt anyway, so the page opts out until the closing marker. */}
+    <!--email_off-->
     <ThemeProvider />
     <SkipLink href="#main">{t('shared.skipToContent')}</SkipLink>
     <MonoPreloader />
@@ -533,5 +537,6 @@ const cloudflareBeacon =
       })
     </script>
 
+    <!--/email_off-->
   </body>
 </html>

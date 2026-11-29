@@ -30,6 +30,9 @@ describe('translation source hashes', () => {
 
     expect(translations.length).toBeGreaterThan(80)
     expect(sourcePathFor('/a/index.es.mdx')).toBe('/a/index.mdx')
+    expect(sourcePathFor('/a/src/content/series-translations/eslint-in-practice.es.md')).toBe(
+      '/a/src/content/series/eslint-in-practice.md'
+    )
 
     const results = await Promise.all(translations.map(checkTranslationSource))
 

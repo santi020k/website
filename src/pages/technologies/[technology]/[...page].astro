@@ -200,7 +200,7 @@ const meta = {
       {writing ?
         (
           <a class="mono-text-link" data-technology-writing href={localizePath(getTagPath(writing.tag), locale)}>
-            <RollText>{p(writing.count === 1 ? 'v6.blog.tagPostsOne' : 'v6.blog.tagPostsMany', { count: writing.count, topic: getBlogTopicLabel(writing.tag) })}</RollText>
+            <RollText>{p(writing.count === 1 ? 'v6.blog.tagPostsOne' : 'v6.blog.tagPostsMany', { count: writing.count, topic: getBlogTopicLabel(writing.tag, locale) })}</RollText>
             <ArrowExchange direction="right" />
           </a>
         ) :

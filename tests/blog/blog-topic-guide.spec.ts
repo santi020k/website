@@ -85,12 +85,12 @@ for (const theme of ['light', 'dark']) {
       'All posts',
       'Gaming',
       'Hardware',
+      'Travel',
       'Developer experience',
       'TypeScript',
       'Developer tools',
       'React',
-      'Next.js',
-      'Open source'
+      'Next.js'
     ])
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 })

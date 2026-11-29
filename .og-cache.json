@@ -27,8 +27,8 @@
     },
     "pages/blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "db0c82e3ddf4ac17e034c08d76d3e21631f11e7240a4684eab17f23dcb45c806",
-      "fingerprint": "2c8be0941f9709e4f6094a075b0f44dc86409f5c9e5878048dfa6e4b9fcee5ae",
+      "digest": "303240bf5e5948c70cd20d68544d1ab09daf2b3050d800d1348c0ecf666228fb",
+      "fingerprint": "96e05f0cc91a758140f29ca3dd88dbebc0a4e10c79d6b42a5d9b90eeafa64e43",
       "output": "pages/blog.webp"
     },
     "pages/developer-experience.webp": {
@@ -349,6 +349,12 @@
       "fingerprint": "5a6f3711bd53df652f3dccf04bd9a0f929dcea76df1b2fe5c30a1be0a89217f2",
       "output": "blog/flash-xteink-x4-international-firmware.webp"
     },
+    "blog/how-i-got-my-paraguayan-residency.webp": {
+      "baseDirectory": "public/og",
+      "digest": "e64fa6ebb6ad570d9927150cb99d64af5705560a960e7ba71b4c4c6ce5637701",
+      "fingerprint": "349176822452f034b53b889bfaaceb086d8bc9edf048b4b4e5bc74e69c7bfa70",
+      "output": "blog/how-i-got-my-paraguayan-residency.webp"
+    },
     "blog/lumen-ui-one-system-three-frameworks.webp": {
       "baseDirectory": "public/og",
       "digest": "d7fe5f87485780ad9cbd96343d2e9e657d364ed2ff5fe2c47ff1eee65bd09f7a",
@@ -435,21 +441,27 @@
     },
     "pages/blog--2.webp": {
       "baseDirectory": "public/og",
-      "digest": "56576ced392791c2ac3077c62199d1f25475cfbffbcc3b11687d76d8a9f122a1",
-      "fingerprint": "ac8ba4764efc59f2753941d8ffab49d29dfc0c8450ff3f52333f2a1d4d99c203",
+      "digest": "25cdc05ed6d08514c8f786733770f61b05f2ce8b84bf9f8ea987ba450993b1a2",
+      "fingerprint": "7106c5db88adcc554489d78f419a51eb12422a2acbaa107540ff974cef94e1a3",
       "output": "pages/blog--2.webp"
     },
     "pages/blog--3.webp": {
       "baseDirectory": "public/og",
-      "digest": "4c367e445891676423bc56179735d1b0db604d659e4b6914d582e843c2d1d88c",
-      "fingerprint": "1309018fe72563d2b9855f59f3d53dc330b3aa12b2b3ee3c2447dc30668154e0",
+      "digest": "9e6e088cb6282408952a1aeb60349d19da7fa954e05994dbfb0d88d6b9457026",
+      "fingerprint": "0cb8fa4667274b256f3d44e21193684b4adcff2d08454f9ce123ec4f3fc8bf1f",
       "output": "pages/blog--3.webp"
     },
     "pages/blog--4.webp": {
       "baseDirectory": "public/og",
-      "digest": "79421aeb4a8d0b0c53083fdbc16a253569c365cee14195975ad1a75a2c201d38",
-      "fingerprint": "6082a086fb9022e70edb83411229d1def7b580524aa23e5c0a06071f6f11ba2f",
+      "digest": "589f36dafe879157af51f33f80fb0d513ab9759a064dc0787b87ed92bf7fd04b",
+      "fingerprint": "638e03b337f1838c503bb3254295e4323ca0ba3f5fb085dfddb2bf48c871347f",
       "output": "pages/blog--4.webp"
+    },
+    "pages/blog--5.webp": {
+      "baseDirectory": "public/og",
+      "digest": "24adfb7b9fa50ca38f1b2800b9153c64055451f7cfe8376a9e7b16a3c08bf895",
+      "fingerprint": "c99ae4aa0ae3d9ec4a8d7c087c3ee6ab30d73362723a85257da83f7ca2457543",
+      "output": "pages/blog--5.webp"
     },
     "pages/blog--tags--react.webp": {
       "baseDirectory": "public/og",
@@ -1329,8 +1341,8 @@
     },
     "pages/es--blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "78dfe5fabf9b3464d27949dd2dc9a32ef2009b9258974e4db8b893901c647290",
-      "fingerprint": "8444341e52923fbdec0f6029527db787f919657c24043b802e133505d901167b",
+      "digest": "0ade09e8bacdef4dc77df1a4665b02b929e87b814b12c8a740496e47e386cf16",
+      "fingerprint": "acb291f679efdb5da59cb8193f85a2969112626971d36d5130c195f255980aec",
       "output": "pages/es--blog.webp"
     },
     "pages/es--developer-experience.webp": {
@@ -1627,6 +1639,12 @@
       "fingerprint": "3446fac0a24eaeae069a6b00d1c22b0f0fc3f600235fd03698b22ab1deb22e7b",
       "output": "pages/es--blog--flash-xteink-x4-international-firmware.webp"
     },
+    "pages/es--blog--how-i-got-my-paraguayan-residency.webp": {
+      "baseDirectory": "public/og",
+      "digest": "d9284ce408f1f3bcca1f7775c110f75beab269145dad9a6405cf5cbd6f050b63",
+      "fingerprint": "855f0eeccd1e109065bde76fc995c56c0e9bb5ea3b525c7460edf944eff00a38",
+      "output": "pages/es--blog--how-i-got-my-paraguayan-residency.webp"
+    },
     "pages/es--blog--lumen-ui-one-system-three-frameworks.webp": {
       "baseDirectory": "public/og",
       "digest": "0a6ff797ed9a763980140dfe8d5a12c754ed4be842d52d88877b5f228e992a2e",
@@ -1713,21 +1731,27 @@
     },
     "pages/es--blog--2.webp": {
       "baseDirectory": "public/og",
-      "digest": "d541f62c93e16f4a0915db5a1456dce9cf73c53f0081c6403fe96c57c9fb3339",
-      "fingerprint": "8e53489f9d78c33aad37f9f7508b9dda56197aade25bf6b8c924875a006b5868",
+      "digest": "1a6df7d3dff04f803750d55727bc94c4e70aab47c3b9cd542827ddf0f1965f2f",
+      "fingerprint": "742006aa8474180836e4eea6cb29776efeff65753521e331cf6df00c5e0cd185",
       "output": "pages/es--blog--2.webp"
     },
     "pages/es--blog--3.webp": {
       "baseDirectory": "public/og",
-      "digest": "ab973b46311e31a03b4f3e1276d3014e053705808c4dc89c74967a730a763abf",
-      "fingerprint": "16d6c5d105706170b6f5fedc91ea4f687fc49f34b73470b6778c461b37e783c7",
+      "digest": "0bd4724b99d2528add322ff50d64571f1f7468670bd29ced2928a1cc68794250",
+      "fingerprint": "1f8e236bd00f93affbbda32a2f4d1dc969596a46e4f42ba77edb395f2f74985b",
       "output": "pages/es--blog--3.webp"
     },
     "pages/es--blog--4.webp": {
       "baseDirectory": "public/og",
-      "digest": "128fc3f90c06301e89f032f2397a7fdb7b288b1985ab76a97fdd68f30941f8f5",
-      "fingerprint": "ab48aac6327849f06543f5b82b434c51e13aff574523f3a33fed814d0fcc8557",
+      "digest": "0ad84e0ff295596a6a7062f0d241eace7289a2f537262389dae29aec3e3fc0c3",
+      "fingerprint": "b771f4142f211aa4e92f5a82a7c5e74349e4b10605e4fc7640790519ec3b8c06",
       "output": "pages/es--blog--4.webp"
+    },
+    "pages/es--blog--5.webp": {
+      "baseDirectory": "public/og",
+      "digest": "6dc25963b2ce1c840acbb05d2c887e8ec4b39f07e2f7915a0fffc34c1ca52025",
+      "fingerprint": "765600aec11a808d2c4e40d7d9904036d36beff0df318969f6415502490c5e3f",
+      "output": "pages/es--blog--5.webp"
     },
     "pages/es--blog--tags--react.webp": {
       "baseDirectory": "public/og",

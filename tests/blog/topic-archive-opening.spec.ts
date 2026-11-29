@@ -3,12 +3,13 @@ import { expect, test } from '@playwright/test'
 
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
+  const topic = locale === 'es' ? 'Experiencia de desarrollo' : 'Developer experience'
 
   test(`${locale} topic brief follows pagination and keeps return links in the locale`, async ({ page }) => {
     await page.goto(`${prefix}/blog/tags/developer-experience/`)
     const opening = page.locator('[data-mono-stage]')
 
-    await expect(opening.getByRole('heading', { level: 1 })).toHaveText('Developer experience.')
+    await expect(opening.getByRole('heading', { level: 1 })).toHaveText(`${topic}.`)
     const description = await opening.locator('[data-topic-archive-description]').innerText()
 
     expect(description).toContain(locale === 'es' ? 'Herramientas y prácticas' : 'Tools and practices')
@@ -35,7 +36,7 @@ for (const locale of ['en', 'es'] as const) {
     await expect(page.locator('[data-blog-index] h3')).toHaveCount(12)
     await page.getByRole('link', { name: locale === 'es' ? 'Página siguiente' : 'Next page', exact: true }).click()
     await expect(page).toHaveURL(`${prefix}/blog/tags/developer-experience/2/`)
-    await expect(opening.getByRole('heading', { level: 1 })).toHaveText('Developer experience.')
+    await expect(opening.getByRole('heading', { level: 1 })).toHaveText(`${topic}.`)
     await expect(opening.locator('[data-topic-archive-description]')).toHaveText(description)
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',

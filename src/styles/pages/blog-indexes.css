@@ -115,6 +115,9 @@
   line-height: 1.02;
   letter-spacing: -0.045em;
   text-wrap: balance;
+  /* With enlarged text on a 320px screen, a long word ("Paraguayan") is wider than the column;
+     breaking it keeps the title and the story column inside the frame. */
+  overflow-wrap: anywhere;
 }
 
 [data-blog-latest-description] {

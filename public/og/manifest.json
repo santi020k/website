@@ -78,8 +78,8 @@
           "height": 630,
           "output": "pages/blog.webp",
           "primary": true,
-          "url": "/og/pages/blog.webp?v=2c8be0941f97",
-          "version": "2c8be0941f97",
+          "url": "/og/pages/blog.webp?v=96e05f0cc91a",
+          "version": "96e05f0cc91a",
           "width": 1200
         }
       ],
@@ -919,6 +919,23 @@
       "pathname": "/blog/flash-xteink-x4-international-firmware/",
       "title": "How I Flashed International Firmware on an Xteink X4"
     },
+    "/blog/how-i-got-my-paraguayan-residency/": {
+      "alt": "How I Got My Paraguayan Residency, From Temporary to Permanent — Santiago Molina",
+      "description": "Paraguay is my second home. I got temporary residency there in 2023 and permanent residency in 2025. These are the steps, documents, and official fees under the current rules, checked in November 2026.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "blog/how-i-got-my-paraguayan-residency.webp",
+          "primary": true,
+          "url": "/og/blog/how-i-got-my-paraguayan-residency.webp?v=349176822452",
+          "version": "349176822452",
+          "width": 1200
+        }
+      ],
+      "pathname": "/blog/how-i-got-my-paraguayan-residency/",
+      "title": "How I Got My Paraguayan Residency, From Temporary to Permanent"
+    },
     "/blog/lumen-ui-one-system-three-frameworks/": {
       "alt": "Lumen UI: One system, three frameworks — Santiago Molina",
       "description": "How I built 123 accessible primitives for Astro, React, and Web Components while sharing tokens and behavior without forcing one runtime model.",
@@ -1166,8 +1183,8 @@
           "height": 630,
           "output": "pages/blog--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--2.webp?v=ac8ba4764efc",
-          "version": "ac8ba4764efc",
+          "url": "/og/pages/blog--2.webp?v=7106c5db88ad",
+          "version": "7106c5db88ad",
           "width": 1200
         }
       ],
@@ -1183,8 +1200,8 @@
           "height": 630,
           "output": "pages/blog--3.webp",
           "primary": true,
-          "url": "/og/pages/blog--3.webp?v=1309018fe725",
-          "version": "1309018fe725",
+          "url": "/og/pages/blog--3.webp?v=0cb8fa466727",
+          "version": "0cb8fa466727",
           "width": 1200
         }
       ],
@@ -1200,13 +1217,30 @@
           "height": 630,
           "output": "pages/blog--4.webp",
           "primary": true,
-          "url": "/og/pages/blog--4.webp?v=6082a086fb90",
-          "version": "6082a086fb90",
+          "url": "/og/pages/blog--4.webp?v=638e03b337f1",
+          "version": "638e03b337f1",
           "width": 1200
         }
       ],
       "pathname": "/blog/4/",
       "title": "Blog · Page 4"
+    },
+    "/blog/5/": {
+      "alt": "Blog · Page 5 — Santiago Molina",
+      "description": "Notes on software, reading, gaming, and everyday discoveries by Santiago Molina.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/blog--5.webp",
+          "primary": true,
+          "url": "/og/pages/blog--5.webp?v=c99ae4aa0ae3",
+          "version": "c99ae4aa0ae3",
+          "width": 1200
+        }
+      ],
+      "pathname": "/blog/5/",
+      "title": "Blog · Page 5"
     },
     "/blog/tags/react/": {
       "alt": "React posts — Santiago Molina",
@@ -3499,8 +3533,8 @@
           "height": 630,
           "output": "pages/es--blog.webp",
           "primary": true,
-          "url": "/og/pages/es--blog.webp?v=8444341e5292",
-          "version": "8444341e5292",
+          "url": "/og/pages/es--blog.webp?v=acb291f679ef",
+          "version": "acb291f679ef",
           "width": 1200
         }
       ],
@@ -4340,6 +4374,23 @@
       "pathname": "/es/blog/flash-xteink-x4-international-firmware/",
       "title": "Cómo instalé el firmware internacional en un Xteink X4 · Español"
     },
+    "/es/blog/how-i-got-my-paraguayan-residency/": {
+      "alt": "Cómo obtuve mi residencia en Paraguay, de temporal a permanente · Español — Santiago Molina",
+      "description": "Paraguay es mi segundo hogar. Obtuve allí la residencia temporal en 2023 y la permanente en 2025. Estos son los pasos, los documentos y los aranceles oficiales con las reglas actuales, revisados en noviembre de 2026.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--blog--how-i-got-my-paraguayan-residency.webp",
+          "primary": true,
+          "url": "/og/pages/es--blog--how-i-got-my-paraguayan-residency.webp?v=855f0eeccd1e",
+          "version": "855f0eeccd1e",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/blog/how-i-got-my-paraguayan-residency/",
+      "title": "Cómo obtuve mi residencia en Paraguay, de temporal a permanente · Español"
+    },
     "/es/blog/lumen-ui-one-system-three-frameworks/": {
       "alt": "Lumen UI: un sistema, tres frameworks · Español — Santiago Molina",
       "description": "Cómo construí 123 primitivas accesibles para Astro, React y Web Components compartiendo tokens y comportamiento, sin imponer un único modelo de ejecución.",
@@ -4587,8 +4638,8 @@
           "height": 630,
           "output": "pages/es--blog--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--2.webp?v=8e53489f9d78",
-          "version": "8e53489f9d78",
+          "url": "/og/pages/es--blog--2.webp?v=742006aa8474",
+          "version": "742006aa8474",
           "width": 1200
         }
       ],
@@ -4604,8 +4655,8 @@
           "height": 630,
           "output": "pages/es--blog--3.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--3.webp?v=16d6c5d10570",
-          "version": "16d6c5d10570",
+          "url": "/og/pages/es--blog--3.webp?v=1f8e236bd00f",
+          "version": "1f8e236bd00f",
           "width": 1200
         }
       ],
@@ -4621,13 +4672,30 @@
           "height": 630,
           "output": "pages/es--blog--4.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--4.webp?v=ab48aac63278",
-          "version": "ab48aac63278",
+          "url": "/og/pages/es--blog--4.webp?v=b771f4142f21",
+          "version": "b771f4142f21",
           "width": 1200
         }
       ],
       "pathname": "/es/blog/4/",
       "title": "Blog · Página 4 · Español"
+    },
+    "/es/blog/5/": {
+      "alt": "Blog · Página 5 · Español — Santiago Molina",
+      "description": "Notas de Santiago Molina sobre software, lectura, videojuegos y descubrimientos cotidianos.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--blog--5.webp",
+          "primary": true,
+          "url": "/og/pages/es--blog--5.webp?v=765600aec11a",
+          "version": "765600aec11a",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/blog/5/",
+      "title": "Blog · Página 5 · Español"
     },
     "/es/blog/tags/react/": {
       "alt": "Artículos sobre React · Español — Santiago Molina",

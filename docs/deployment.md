@@ -13,7 +13,15 @@ Redirects, cache headers, and security headers are versioned in the repo:
   The build combines these with current technology labels in `dist/_redirects`.
 - [`public/_headers`](../public/_headers) handles cache and security headers.
 
-Cloudflare Pages picks both files up at the edge automatically. The header defaults include:
+Cloudflare Pages picks both files up at the edge automatically.
+
+Cloudflare's Email Address Obfuscation stays on for the zone, but `src/layouts/Base.astro` wraps
+every page body in `<!--email_off-->` markers, so the site's own `mailto:` links reach crawlers
+intact. Content that lists someone else's address closes the region around it
+(`<!--/email_off-->` before, `<!--email_off-->` after), as the Paraguayan residency guide does for
+its lawyer's contact list, so Cloudflare keeps obfuscating that address.
+
+The header defaults include:
 
 - **Content-Security-Policy**: allows the configured Giscus, Webmention, Buttondown, and optional Cloudflare Web Analytics integrations. The analytics beacon is emitted only in production with `CLOUDFLARE_WEB_ANALYTICS_TOKEN` set at build time.
   [`public/_headers`](../public/_headers) lists `'unsafe-inline'` for scripts only as the source
@@ -249,8 +257,9 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 ## Current release integration
 
-`release/v5.3.0` builds on v5.2.0 and supersedes `release/v5.2.1`. The current site
-uses published Lumen 5 packages and the santi020k theme. The historical sites retain
+`release/v6.1.0` builds on v6.0.0 (`f028a36f`); the
+[release checklist](release-checklist.md) names its scope. The current site uses
+published Lumen 5 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
 committed lockfile using Node 24 and the pnpm version in `package.json`. Regenerate
 social cards and résumé downloads when their inputs change.
@@ -327,13 +336,12 @@ mix another run's results.
 If a production regression is detected:
 
 1. Promote the previous healthy Cloudflare Pages production deployment. For a
-   regression in v5.3.0, use deployment `876e2ca5-af20-488c-9136-3d049422e005`
-   from commit `833a4c250f9bbbc38df153c3356b547a3af1311f` (package version 5.1.0),
-   completed on November 9, 2026. Its immutable URL is
-   <https://876e2ca5.private-website-5zr.pages.dev>.
-   The `v5.2.0` tag was created when the carried version bump reached `main`
-   in #167; it already contains the v5.3.0 application changes and is not the
-   previous production build. Preserve that tag and select the deployment by ID.
+   regression in v6.1.0, use the v6.0.0 deployment `4352e3bf-c1d7-4e86-939d-38f0ac73aadf`
+   from commit `f028a36f`. Its immutable URL is <https://4352e3bf.private-website-5zr.pages.dev>.
+   If v6.0.0 is also affected, use the v5.3.0 deployment
+   `fbff52c6-6eae-4888-b15f-177c294ccda2` from commit `a068e927`
+   (<https://fbff52c6.private-website-5zr.pages.dev>).
+   Select the deployment by ID; published version tags are never moved.
 2. Re-run the release smoke checks against the restored deployment.
 3. Prepare a revert or fix through a reviewed pull request and validate the
    resulting production deployment. Preserve any published version tag and use a

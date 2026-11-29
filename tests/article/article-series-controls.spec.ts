@@ -7,6 +7,7 @@ const overview = '/blog/series/building-a-production-nextjs-app/'
 for (const prefix of ['', '/es']) {
   const caption = prefix ? 'De la serie · Artículo 8 de 8' : 'From the series · Post 8 of 8'
   const language = prefix ? 'es-419' : 'en-US'
+  const seriesTitle = prefix ? 'Una app de Next.js lista para producción' : 'Building a Production Next.js App'
 
   for (const width of [390, 1440]) {
     test(`the ${prefix || 'English'} hero series destination preserves language at ${width}px`, async ({ page }) => {
@@ -16,7 +17,9 @@ for (const prefix of ['', '/es']) {
 
       await expect(page.locator('[data-hero-series-position]')).toHaveText(caption)
       await expect(link).toHaveAttribute('href', `${prefix}${overview}`)
-      await expect(link.locator('span[lang="en"]')).toHaveText('Building a Production Next.js App')
+      await expect(link.locator('span').first()).toHaveText(seriesTitle)
+      // The series title is translated, so it carries no lang of its own.
+      await expect(link.locator('span').first()).not.toHaveAttribute('lang')
       // The stage opening holds its facts back for a moment; focus once the link is shown.
       await expect(link).toBeVisible()
       await link.focus()

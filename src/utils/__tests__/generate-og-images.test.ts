@@ -185,8 +185,8 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     const cards = await collectCards()
     const pathnames = new Set(cards.map(card => card.route?.pathname))
 
-    expect(pathnames.has('/blog/4/')).toBe(true)
-    expect(pathnames.has('/blog/5/')).toBe(false)
+    expect(pathnames.has('/blog/5/')).toBe(true)
+    expect(pathnames.has('/blog/6/')).toBe(false)
   })
 
   test('keeps refreshed social cards aligned with page metadata', async () => {

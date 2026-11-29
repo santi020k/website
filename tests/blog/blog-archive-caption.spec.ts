@@ -7,6 +7,7 @@ import { waitForFonts } from '../helpers/rendering'
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
   const articlesLabel = locale === 'es' ? 'Artículos' : 'Articles'
+  const articleLabel = locale === 'es' ? 'Artículo' : 'Article'
   const ofLabel = locale === 'es' ? 'de' : 'of'
   const heading = locale === 'es' ? 'Del archivo.' : 'From the archive.'
 
@@ -30,7 +31,12 @@ for (const locale of ['en', 'es'] as const) {
       const start = (number - 1) * pageSize + 1
       const end = start + count - 1
 
-      await expect(caption).toHaveText(`${articlesLabel} ${start}–${end} ${ofLabel} ${total}`)
+      // A page holding a single post names its position instead of a range.
+      await expect(caption).toHaveText(
+        count === 1
+          ? `${articleLabel} ${start} ${ofLabel} ${total}`
+          : `${articlesLabel} ${start}–${end} ${ofLabel} ${total}`
+      )
       await expect(introduction.getByRole('heading', { level: 2 })).toHaveAccessibleName(heading)
       await expect(introduction.locator('[data-mono-head-aside] p')).toHaveCount(1)
       await expect(page.locator('[data-mono-stage]')).toBeVisible()

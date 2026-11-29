@@ -77,7 +77,6 @@ const socialImage = getSocialImageURL(
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const sameAs = [project.data.githubUrl, project.data.liveDemoUrl].filter(Boolean)
-const hasLiveDemo = Boolean(project.data.liveDemoUrl) && project.data.kind !== 'community'
 const projectTypeLabel = getProjectTypeLabel(project.data.kind)
 const projectStageLabel = getProjectStageLabel(project.data.kind, project.data.endingDate, project.data.draft)
 const projectNotesLabel = getProjectNotesLabel(project.data.kind)
@@ -112,7 +111,9 @@ const caseStudyRows = caseStudy
 
 const projectSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
-  '@type': hasLiveDemo ? ['CreativeWork', 'SoftwareApplication'] : 'CreativeWork',
+  // Not SoftwareApplication: Google's software-app result needs a price and ratings, and many case
+  // studies describe client work rather than an app.
+  '@type': 'CreativeWork',
   name: project.data.title,
   inLanguage: localeLanguage(project.data.contentLocale),
   description: metaDescription,

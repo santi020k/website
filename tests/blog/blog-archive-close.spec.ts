@@ -15,7 +15,7 @@ for (const locale of ['en', 'es'] as const) {
       const close = page.locator('[data-topic-close]')
       await expect(close.getByRole('heading', { level: 2 })).toHaveText(heading)
       await expect(close.locator('[data-blog-explore-kicker]')).toHaveText(
-        locale === 'es' ? ['29 temas', '48 artículos'] : ['29 topics', '48 posts']
+        locale === 'es' ? ['30 temas', '49 artículos'] : ['30 topics', '49 posts']
       )
       await expect(page.locator('[data-stats-section]')).toHaveCount(0)
       await expect(close.getByRole('link')).toHaveCount(2)

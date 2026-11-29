@@ -2,7 +2,7 @@ import { defineCollection, reference } from 'astro:content'
 
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
-import { postTranslationSchema, projectTranslationSchema } from './content-translations'
+import { postTranslationSchema, projectTranslationSchema, seriesTranslationSchema } from './content-translations'
 import { blogTopicIds } from './data/blog-topics'
 import { projectPurposeIds } from './data/project-purposes'
 import { travelNotesSchema } from './data/travel-notes-schema'
@@ -39,6 +39,8 @@ const series = defineCollection({
   loader: glob({ base: './src/content/series', pattern: '**/*.{md,mdx}' }),
   schema: baseSchema.extend({
     cadence: z.string(),
+    // Set to 'es' when a Spanish translation (src/content/series-translations) replaces the copy.
+    contentLocale: z.enum(['en', 'es']).default('en'),
     description: z.string(),
     draft: z.boolean().default(false),
     focusAreas: z.array(z.string()).default([]).transform(removeDuplicates),
@@ -261,10 +263,28 @@ const translationLoader = (collection: 'post' | 'project') =>
 
 const postTranslation = defineCollection({ loader: translationLoader('post'), schema: postTranslationSchema })
 const projectTranslation = defineCollection({ loader: translationLoader('project'), schema: projectTranslationSchema })
+const seriesTranslation = defineCollection({
+  // Kept beside, not inside, src/content/series so tools that read every series file skip them.
+  loader: glob({
+    base: './src/content/series-translations',
+    pattern: '*.es.{md,mdx}',
+    generateId: ({ entry }) => entry.replace(/\.es\.mdx?$/u, '')
+  }),
+  schema: seriesTranslationSchema
+})
 
 const country = defineCollection({
   loader: glob({ base: './src/content/country', pattern: '*.md' }),
   schema: travelNotesSchema
 })
 
-export const collections = { country, post, postTranslation, project, projectTranslation, series, talk }
+export const collections = {
+  country,
+  post,
+  postTranslation,
+  project,
+  projectTranslation,
+  series,
+  seriesTranslation,
+  talk
+}

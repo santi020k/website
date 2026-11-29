@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'vitest'
 
+import { blogTopicIds } from '@/data/blog-topics'
+import { spanishTopicLabels } from '@/i18n/catalogs/topic-labels'
+
 import { getAllTags, getBlogBrowseTags, getBlogTopicLabel, getRelatedBlogTags } from '../tags'
 
 const makePosts = (tagSets: string[][]) => tagSets.map(tags => ({ data: { tags } }))
@@ -83,6 +86,20 @@ describe('getBlogTopicLabel', () => {
     ['', '']
   ])('formats %s as a readable topic label', (tag, label) => {
     expect(getBlogTopicLabel(tag)).toBe(label)
+  })
+
+  test.each([
+    ['accessibility', 'Accesibilidad'],
+    ['developer-experience', 'Experiencia de desarrollo'],
+    ['security', 'Seguridad y privacidad'],
+    ['typescript', 'TypeScript'],
+    ['unlisted-topic', 'Unlisted topic']
+  ])('names %s in Spanish on the Spanish edition', (tag, label) => {
+    expect(getBlogTopicLabel(tag, 'es')).toBe(label)
+  })
+
+  test('has a Spanish label for every topic in the vocabulary, and only for those', () => {
+    expect(Object.keys(spanishTopicLabels).sort()).toEqual([...blogTopicIds].sort())
   })
 })
 

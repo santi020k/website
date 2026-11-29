@@ -28,6 +28,8 @@ const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const posts = await Promise.all(originalPosts.map(post => localizePost(post, locale)))
 const seriesHref = localizePath(getSeriesPath(series.id), locale)
+// Untranslated series keep their English copy, marked as such on the Spanish route.
+const seriesLang = series.data.contentLocale === locale ? undefined : series.data.contentLocale
 const currentIndex = posts.findIndex(post => post.id === currentPostId)
 
 const relation = (index: number): 'prev' | 'next' | undefined => {
@@ -52,9 +54,9 @@ const stateLabel = (isCurrent: boolean, rel: ReturnType<typeof relation>, body: 
       <span data-series-position>{t('series.position', { position, total })}</span>
     </p>
     <h2 id="series-navigation-heading" data-series-heading>
-      <a data-series-navigator-title href={seriesHref} lang="en">{series.data.title}</a>
+      <a data-series-navigator-title href={seriesHref} lang={seriesLang}>{series.data.title}</a>
     </h2>
-    <p data-series-description lang="en">{series.data.description}</p>
+    <p data-series-description lang={seriesLang}>{series.data.description}</p>
   </div>
 
   <nav aria-label={t('series.chapters', { title: series.data.title })} data-series-index>

@@ -29,7 +29,9 @@ const posts = await getCachedPosts()
 const allTags = getAllTags(posts)
 const topTag = allTags[0]
 // The index opens alphabetically, like a directory; "By count" restores the frequency order.
-const alphabeticalTags = [...allTags].sort(([a], [b]) => getBlogTopicLabel(a).localeCompare(getBlogTopicLabel(b)))
+const alphabeticalTags = [...allTags].sort(([a], [b]) =>
+  getBlogTopicLabel(a, locale).localeCompare(getBlogTopicLabel(b, locale), locale)
+)
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
@@ -53,9 +55,9 @@ const counters = [
   ...(topTag
     ? [
         {
-          description: t('topic.mostExplored', { topic: getBlogTopicLabel(topTag[0]) }),
+          description: t('topic.mostExplored', { topic: getBlogTopicLabel(topTag[0], locale) }),
           label: t('collection.mostWrittenAbout'),
-          source: { href: localizePath(getTagPath(topTag[0]), locale), label: getBlogTopicLabel(topTag[0]) },
+          source: { href: localizePath(getTagPath(topTag[0]), locale), label: getBlogTopicLabel(topTag[0], locale) },
           suffix: topTag[1] === 1 ? t('collection.post') : t('collection.posts7'),
           value: topTag[1]
         }
@@ -120,9 +122,9 @@ const counters = [
 
         <MotionGroup id="tags-list" data-topic-wall>
           {alphabeticalTags.map(([tag, count]) => (
-            <span data-count={String(count)} data-label={tag} data-name={getBlogTopicLabel(tag)} data-topic-entry data-ui-motion-key={tag}>
+            <span data-count={String(count)} data-label={tag} data-name={getBlogTopicLabel(tag, locale)} data-topic-entry data-ui-motion-key={tag}>
               <a data-mono-row-fill data-topic-card href={localizePath(getTagPath(tag), locale)}>
-                <span data-topic-name lang="en">{getBlogTopicLabel(tag)}</span>
+                <span data-topic-name>{getBlogTopicLabel(tag, locale)}</span>
                 <span data-mono-row-accent data-topic-count>
                   {count}<span class="sr-only"> {count === 1 ? t('collection.post') : t('collection.posts7')}</span>
                 </span>

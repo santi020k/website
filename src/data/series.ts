@@ -1,7 +1,7 @@
 import type { CollectionEntry } from 'astro:content'
 
 import { getCachedPosts, getCachedSeries } from '@/utils/content'
-import { localizePost } from '@/utils/content-translations'
+import { localizePost, localizeSeries } from '@/utils/content-translations'
 import { getReadingTime } from '@/utils/reading-time'
 import { getAdjacentSeriesPosts, sortSeriesPosts } from '@/utils/series'
 
@@ -36,14 +36,14 @@ export const getSeriesSummaries = async (locale: Locale = 'en') => {
       postCount: seriesPosts.length,
       posts: seriesPosts,
       readingMinutes: readingPosts.reduce((minutes, post) => minutes + getReadingTime(post.body), 0),
-      series
+      series: await localizeSeries(series, locale)
     }
   }))
 
   return summaries.filter(summary => summary !== undefined)
 }
 
-export const getSeriesContext = async (post: CollectionEntry<'post'>) => {
+export const getSeriesContext = async (post: CollectionEntry<'post'>, locale: Locale = 'en') => {
   if (!post.data.seriesId) return null
 
   const [seriesEntries, posts] = await Promise.all([
@@ -64,7 +64,7 @@ export const getSeriesContext = async (post: CollectionEntry<'post'>) => {
     position: currentIndex + 1,
     posts,
     previous,
-    series,
+    series: await localizeSeries(series, locale),
     total: posts.length
   }
 }

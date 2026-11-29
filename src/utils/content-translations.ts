@@ -11,6 +11,10 @@ type PostTranslation = CollectionEntry<'postTranslation'>
 
 type ProjectTranslation = CollectionEntry<'projectTranslation'>
 
+type Series = CollectionEntry<'series'>
+
+type SeriesTranslation = CollectionEntry<'seriesTranslation'>
+
 const translationMap = <Entry extends { id: string }>(load: () => Promise<Entry[]>) => {
   let pending: Promise<Map<string, Entry>> | undefined
 
@@ -34,6 +38,9 @@ const projects = translationMap(() => getCollection('projectTranslation'))
 
 export const getPostTranslation = async (id: string) => (await posts()).get(id)
 export const getProjectTranslation = async (id: string) => (await projects()).get(id)
+const seriesTranslations = translationMap(() => getCollection('seriesTranslation'))
+
+export const getSeriesTranslation = async (id: string) => (await seriesTranslations()).get(id)
 
 /** Preserve publication state and identity while replacing only authored copy. */
 export const mergePostTranslation = (post: Post, translation: PostTranslation): Post => {
@@ -115,6 +122,30 @@ export const mergeProjectTranslation = (project: Project, translation: ProjectTr
         : {})
     }
   }
+}
+
+/** The reading note keeps its English kind; only its text is translated. */
+export const mergeSeriesTranslation = (series: Series, translation: SeriesTranslation): Series => {
+  const { readingNote, ...copy } = translation.data
+
+  return {
+    ...series,
+    body: translation.body ?? '',
+    data: {
+      ...series.data,
+      ...copy,
+      contentLocale: 'es',
+      ...(series.data.readingNote && readingNote ? { readingNote: { ...series.data.readingNote, ...readingNote } } : {})
+    }
+  }
+}
+
+export const localizeSeries = async (series: Series, locale: Locale): Promise<Series> => {
+  if (locale === 'en') return series
+
+  const translation = await getSeriesTranslation(series.id)
+
+  return translation ? mergeSeriesTranslation(series, translation) : series
 }
 
 export const localizePost = async (post: Post, locale: Locale): Promise<Post> => {
