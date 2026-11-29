@@ -247,7 +247,7 @@ const cloudflareBeacon =
     {/* Cloudflare's Email Address Obfuscation rewrites mailto links to /cdn-cgi/l/email-protection,
         a 404 for crawlers, and shows "[email protected]" without JavaScript. The address is public
         in the JSON-LD and security.txt anyway, so the page opts out until the closing marker. */}
-    <Fragment set:html="<!--email_off-->" />
+    <!--email_off-->
     <ThemeProvider />
     <SkipLink href="#main">{t('shared.skipToContent')}</SkipLink>
     <MonoPreloader />
@@ -537,6 +537,6 @@ const cloudflareBeacon =
       })
     </script>
 
-    <Fragment set:html="<!--/email_off-->" />
+    <!--/email_off-->
   </body>
 </html>
