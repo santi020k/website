@@ -1,5 +1,21 @@
 # Changelog
 
+## 6.1.0
+
+### Minor Changes
+
+- [#175](https://github.com/santi020k/website/pull/175) [`d4b8ba3`](https://github.com/santi020k/website/commit/d4b8ba34399e413c1d3ce1c52943c8648755cafb) Thanks [@santi020k](https://github.com/santi020k)! - Publish "How I Got My Paraguayan Residency, From Temporary to Permanent" in English and Spanish: a
+  step-by-step guide to Paraguay's Mercosur and general temporary residency and the move to permanent
+  residency, with the documents and official Migraciones fees checked in November 2026.
+
+### Patch Changes
+
+- [#175](https://github.com/santi020k/website/pull/175) [`d4b8ba3`](https://github.com/santi020k/website/commit/d4b8ba34399e413c1d3ce1c52943c8648755cafb) Thanks [@santi020k](https://github.com/santi020k)! - Sharpen search signals after the v6 launch. The Spanish edition names its topics, blog series
+  and Speaking page in Spanish, and its titles drop the ` · Español` suffix. Topic pages get more
+  descriptive titles. Case-study structured data is `CreativeWork` only. Pages opt out of Cloudflare's email obfuscation, so
+  crawlers see real `mailto:` links instead of `/cdn-cgi/l/email-protection`. The home showreel
+  control keeps AA contrast.
+
 ## 6.0.0
 
 ### Major Changes
