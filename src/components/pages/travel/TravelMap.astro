@@ -46,14 +46,14 @@ const labels =
       variant="dotted"
       zoomLabels={pageLocale === 'es' ? { fit: 'Ajustar países destacados', level: 'Nivel de zoom', reset: 'Restablecer', viewport: 'Vista del mapa', zoomIn: 'Acercar', zoomOut: 'Alejar' } : { reset: 'Reset' }}
     />
-    <Card variant="unstyled" data-travel-controls data-lenis-prevent hidden>
+    <Card variant="unstyled" data-travel-controls hidden>
       <div data-travel-picker>
-        <p id="travel-picker-label" data-travel-picker-label><span class="mono-label">{t('page.exploreACountry')}</span><Icon name="globe-2" data-travel-controls-globe /></p>
+        <p id="travel-picker-label" data-travel-picker-label><span class="mono-label">{t('page.exploreACountry')}</span><Icon name="earth" data-travel-controls-globe /></p>
         <Select aria-labelledby="travel-picker-label" id="travel-country-picker" options={pickerOptions} placeholder={controlCopy.placeholder} />
       </div>
       <Icon name="rotate-ccw" data-travel-controls-reset />
     </Card>
-    <Card as="section" variant="unstyled" data-travel-selection data-lenis-prevent aria-labelledby="travel-selected-country" hidden>
+    <Card as="section" variant="unstyled" data-travel-selection aria-labelledby="travel-selected-country" hidden>
       <div data-travel-cover>
         <div data-travel-selection-header>
           <p data-travel-category>{t('page.aPlaceInMyStory')}</p>

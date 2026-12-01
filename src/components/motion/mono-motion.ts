@@ -1,6 +1,6 @@
 /**
  * Studio motion for the v6 home page and /work/, after the reference studio's interactions:
- * smooth scrolling, letter-by-letter titles, the pinned stage that becomes a card over a
+ * letter-by-letter titles, the pinned stage that becomes a card over a
  * mosaic, scrubbed statements, curtain reveals on work frames (the curtain lifts, the image
  * sharpens and settles from 1.2x), sheets whose arcs flatten as they pass, slide-in cards,
  * and a velocity marquee. Buttons stay still; their hover lives in CSS (`mono-pill`). The
@@ -13,16 +13,13 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
-import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
 const root = document.documentElement
 
-let lenis: Lenis | null = null
 let media: gsap.MatchMedia | null = null
 let splits: SplitText[] = []
-let tickerCallback: ((time: number) => void) | null = null
 let cleanups: (() => void)[] = []
 // Titles an opening already splits and raises, so the scroll reveals leave them alone.
 let openedTitles = new Set<Element>()
@@ -146,17 +143,6 @@ const runJobs = async (context: gsap.Context, cancelled: () => boolean) => {
   if (!cancelled()) ScrollTrigger.refresh()
 }
 
-/* ─── Smooth scrolling ─────────────────────────────────────────────────────── */
-const startLenis = () => {
-  // Anchors land where native scrolling does: Lenis already honours the page's scroll-padding-top,
-  // so an extra offset here would push every heading a header-height lower than reduced motion.
-  lenis = new Lenis({ anchors: true, autoRaf: false, lerp: 0.085, wheelMultiplier: 0.9 })
-  lenis.on('scroll', ScrollTrigger.update)
-  tickerCallback = time => lenis?.raf(time * 1000)
-  gsap.ticker.add(tickerCallback)
-  gsap.ticker.lagSmoothing(0)
-}
-
 /* ─── Split text ───────────────────────────────────────────────────────────── */
 type SplitKind = 'chars' | 'lines' | 'words'
 
@@ -230,10 +216,7 @@ const whenLifted = (callback: () => void) => {
     return
   }
 
-  lenis?.stop()
-
   const listener = () => {
-    lenis?.start()
     callback()
   }
 
@@ -607,8 +590,7 @@ const pinChapters = () => {
     const progress = Math.min(1, Math.max(0, centre / distance()))
     const top = trigger.start + progress * (trigger.end - trigger.start)
 
-    if (lenis) lenis.scrollTo(top, { immediate: true, force: true })
-    else window.scrollTo({ top, behavior: 'instant' })
+    window.scrollTo({ top, behavior: 'instant' })
 
     travel.progress(progress)
     trigger.update()
@@ -1051,19 +1033,16 @@ const start = () => {
   media.add(
     {
       motion: '(prefers-reduced-motion: no-preference)',
-      desktop: desktopQuery,
-      fine: '(hover: hover) and (pointer: fine)'
+      desktop: desktopQuery
     },
     context => {
-      const { desktop, fine, motion } = context.conditions ?? {}
+      const { desktop, motion } = context.conditions ?? {}
 
       if (!motion) {
         markReady()
 
         return
       }
-
-      if (fine) startLenis()
 
       const openings = { about: aboutOpening, home: homeOpening, page: pageOpening, work: workOpening } as const
       // Base's failsafe already showed the stage at rest because the engine came late; hiding
@@ -1107,14 +1086,9 @@ const start = () => {
 
         for (const instance of splits) instance.revert()
 
-        if (tickerCallback) gsap.ticker.remove(tickerCallback)
-
         cleanups = []
         openedTitles = new Set()
         splits = []
-        tickerCallback = null
-        lenis?.destroy()
-        lenis = null
       }
     }
   )

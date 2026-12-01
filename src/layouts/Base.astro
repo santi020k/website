@@ -313,11 +313,17 @@ const cloudflareBeacon =
       import { prefetch } from 'astro:prefetch'
       import { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
-      import { getRouteMove } from '@/utils/route-motion'
+      import { bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
+
+      import { stripLocale } from '@/i18n'
 
       let anchoringFrame = 0
       let followsFragment = false
-      let routeMoves = 0
+
+      // Mark each page change with the way it moves for Lumen's route-motion presets: the
+      // header's section links, in menu order, are the map, numbered archive pages pan, and the
+      // same page in another language only fades.
+      bindLumenRouteMotion({ archivePages: true, normalizePath: stripLocale })
 
       // Keyboard focus can still be scrolling the outgoing page. Stop that
       // animation before loading the next document so queued compositor updates
@@ -410,31 +416,6 @@ const cloudflareBeacon =
           followsFragment = event.navigationType !== 'traverse' && event.to.hash !== ''
 
           event.newDocument.body.dataset.clientNavigation = ''
-
-          // Tell view-transitions.css which way this page change moves (see route-motion.ts).
-          // The header's section links, in menu order, are the map. Swapping copies the
-          // destination root's attributes, so the marks go on the new document.
-          const sections = [...document.querySelectorAll<HTMLAnchorElement>('a[data-route-section]')].map(link => new URL(link.href).pathname)
-          const { glide, motion } = getRouteMove({ direction: event.direction, from: event.from, sections, to: event.to })
-          const nextRoot = event.newDocument.documentElement
-          const move = ++routeMoves
-
-          nextRoot.dataset.routeMotion = motion
-
-          if (glide) nextRoot.dataset.routeGlide = ''
-
-          // Clear the marks once this transition settles, unless a newer one has taken over.
-          const clearRouteMarks = () => {
-            if (move !== routeMoves) return
-
-            delete document.documentElement.dataset.routeMotion
-
-            delete document.documentElement.dataset.routeGlide
-          }
-
-          void event.viewTransition.finished.finally(clearRouteMarks).catch(() => {
-            // A skipped transition settles the same way; there is nothing else to undo.
-          })
 
           // A queued adjustment from the outgoing document must not move Astro's
           // restored position. Keep anchoring off across the root-attribute swap.

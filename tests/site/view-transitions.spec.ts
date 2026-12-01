@@ -27,7 +27,7 @@ const observeTransition = async (page: Page) => {
           root.dataset.transitionContentAnimated = String(targets.includes('::view-transition-new(root)'))
           root.dataset.transitionContentResized = String(targets.includes('::view-transition-group(root)'))
           root.dataset.transitionAnimationCount = String(animations.length)
-          root.dataset.transitionRouteMotion = root.dataset.routeMotion ?? ''
+          root.dataset.transitionRouteMotion = root.dataset.uiRouteMotion ?? ''
           root.dataset.transitionDotTraveled = String(targets.includes('::view-transition-group(site-nav-current)'))
           const header = document.querySelector('.site-header')
 
@@ -164,7 +164,7 @@ test.describe('View transitions', () => {
     await expect(root).toHaveAttribute('data-transition-route-motion', 'next')
     await expect(root).toHaveAttribute('data-transition-dot-traveled', 'true')
     await expect(root).toHaveAttribute('data-transition-shell-animated', 'false')
-    await expect(root).not.toHaveAttribute('data-route-motion')
+    await expect(root).not.toHaveAttribute('data-ui-route-motion')
     await expect(page.locator('.site-desktop-nav-dot').first()).toHaveCSS('view-transition-name', 'none')
 
     await root.evaluate(element => {
@@ -175,7 +175,7 @@ test.describe('View transitions', () => {
     await expect(root).toHaveAttribute('data-transition-ready', 'true')
     await expect(root).toHaveAttribute('data-transition-route-motion', 'prev')
     await expect(root).toHaveAttribute('data-transition-dot-traveled', 'true')
-    await expect(root).not.toHaveAttribute('data-route-motion')
+    await expect(root).not.toHaveAttribute('data-ui-route-motion')
   })
 
   test('rises into an opened article and settles back to its archive', async ({ page }) => {
@@ -200,7 +200,7 @@ test.describe('View transitions', () => {
     await expect(page).toHaveURL(/\/blog\/$/u)
     await expect(root).toHaveAttribute('data-transition-ready', 'true')
     await expect(root).toHaveAttribute('data-transition-route-motion', 'up')
-    await expect(root).not.toHaveAttribute('data-route-motion')
+    await expect(root).not.toHaveAttribute('data-ui-route-motion')
   })
 
   test('navigates without snapshot or entrance animations with reduced motion', async ({ page }) => {

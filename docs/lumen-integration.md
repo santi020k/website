@@ -628,9 +628,13 @@ stay hidden. Project viewers retain their direct-image fallback links and defer 
 Route snapshot styling lives in `view-transitions.css`. Astro keeps its existing
 navigation lifecycle and named article and project covers, cropping both cover snapshots to the
 moving frame through the `cover-art` transition class; the site uses Lumen's public
-`--ui-ease-emphasized` token for snapshot movement. Base marks each swap's direction on the
-destination root (`data-route-motion`, plus `data-route-glide` when the header section
-changes) so the page snapshots pan, rise, or settle back. Destination documents receive
+`--ui-ease-emphasized` token for snapshot movement. Base calls Lumen's `bindLumenRouteMotion`
+(`@santi020k/lumen-astro/route-motion`) with `stripLocale` and numbered archive pages, so it
+marks each swap's direction on the destination root (`data-ui-route-motion`, plus
+`data-ui-route-glide` when the header section changes). The header's section links carry
+`data-ui-route-section`, and Lumen Core's `route-motion.css` pans, rises, or settles the page
+snapshots; `view-transitions.css` keeps the header dot glide and a plain fade for
+unmarked transitions. Destination documents receive
 `data-client-navigation` before the swap to suppress duplicate hero entrances and
 the header logo's public draw/pop/reveal hooks. First-load animations remain intact.
 The header DOM still updates on every route, keeping active links, responsive

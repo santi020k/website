@@ -3,6 +3,7 @@
 @import "@santi020k/lumen-astro/styles/foundation.css";
 @import "@santi020k/lumen-astro/styles/themes/santi020k.css";
 @import "@santi020k/lumen-core/styles/motion.css";
+@import "@santi020k/lumen-core/styles/route-motion.css";
 @import "@santi020k/lumen-astro/tailwind.css";
 @import "./partials/tokens.css";
 @import "./partials/mono.css";

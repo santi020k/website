@@ -9,7 +9,6 @@ catalog:
   "@cspell/dict-es-es": 3.0.9
   pagefind: 1.6.0
   gsap: 3.15.1
-  lenis: 1.3.27
   hyperframes: 0.9.65
   turbo: 2.11.12
   "@astrojs/check": ^0.9.12
@@ -96,6 +95,8 @@ minimumReleaseAgeExclude:
   - "@santi020k/pawl@0.5.0"
   - "@santi020k/pawl-policy@0.5.0"
 overrides:
+  # Local Lumen 6 snapshot until 6.0.0 is on npm: its packages depend on lumen-core ^6.0.0.
+  "@santi020k/lumen-core@^6.0.0": file:/Users/santi020k/Projects/santi020k/.worktrees/lumen-v6-tarballs/santi020k-lumen-core-6.0.0.tgz
   # Keep legacy build and release tooling on patched transitive versions until
   # their direct dependencies adopt these releases.
   # Lighthouse CI only asks this launcher for installed Chrome paths; 0.15 drops rimraf 3 and glob 7.

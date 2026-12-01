@@ -442,7 +442,7 @@ html[data-motion="pending"]
   --mono-curtain: hsl(var(--canvas));
 }
 
-/* On dark themes the curves meet a dark cover, so each keeps the footer's faint lavender rim. */
+/* On dark themes the curves meet a dark cover, so each keeps the footer's faint rim. */
 :root[data-theme="santi020k-dark"] [data-mono-stage][data-mono-stage-hang][data-mono-sheet-end] {
   box-shadow: 0 1px 0 hsl(262 87% 76% / 0.18);
 }

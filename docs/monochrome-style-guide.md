@@ -132,7 +132,7 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   arc flattens from the deep `mono-sheet` curve and its content drifts up from under the
   edge. `SiteFooter`'s own script scrubs `--footer-rise` from 1 to 0, so the effect needs
   no motion engine, and it finishes by the end of the page even when the footer is
-  shorter than the viewport. A faint lavender rim keeps the arc legible over night
+  shorter than the viewport. A faint rim keeps the arc legible over night
   sections. Reduced motion, no JavaScript, and short pages whose footer is visible on load
   get the settled footer; keyboard focus inside it settles the content, so a focused link
   is never clipped.
@@ -172,8 +172,8 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    glass card that slides in, and the banner line; the sheet hangs into it from above and
    the footer rises over it below.
 
-Motion follows the reference studio (`src/components/motion/mono-motion.ts`, GSAP with
-Lenis): titles rise letter by letter; work frames reveal under a curtain in the
+Motion follows the reference studio (`src/components/motion/mono-motion.ts`, GSAP over
+native scrolling): titles rise letter by letter; work frames reveal under a curtain in the
 surrounding color that lifts on `circ.inOut` while the image sharpens from a blur and
 settles from 1.2x; cards with `data-mono-slide` rise 100px; groups stagger in; the
 marquee speeds up with scroll velocity; buttons stay still. The engine starts as soon as
@@ -193,8 +193,8 @@ independent of the engine, and hands off with `santi020k:intro-lift`. If the eng
 arrived after 2.5s, the stage shows at rest and a late engine skips the opening rather than
 hide it again. Primary navigation is prefetched once the page has loaded, and it and
 the engine load in idle time on every page, so later page changes swap in without a
-wait. Those changes move as one connected map (`view-transitions.css`, directions from
-`src/utils/route-motion.ts`): the header's sections pan in menu order while the brand dot
+wait. Those changes move as one connected map (Lumen's `route-motion.css` presets, marked by
+`bindLumenRouteMotion` in Base): the header's sections pan in menu order while the brand dot
 glides to the chosen link, opened pages rise over the page they came from, and going back
 reverses the move. All of it is progressive: content is fully
 visible without JavaScript and with reduced motion, and failsafes restore the page if
@@ -300,7 +300,7 @@ and `/work/`:
 </PageLayout>
 ```
 
-- `MonoStage` (`src/components/molecules/`): the lavender opening under the transparent bar,
+- `MonoStage` (`src/components/molecules/`): the whitesmoke opening under the transparent bar,
   with a parenthetical label, a poster title with a violet period and an optional count, a
   soft second line, the introduction and actions, an aside, the column marks, and a meta row.
   Layouts are `split` (default) and `center`. Sizes are `poster` and `display` (for long
@@ -364,7 +364,7 @@ foot on the shared one, so the cover reads as a window between two curves.
 - The cover keeps its own 16:9 at full width, centred in the visible window, and fades into
   the band's field (`--mono-cover-surface`, a project's `brand.surface`). `data-mono-cover-fit="art"`
   (case studies) holds the artwork at `64 × --mono-rem` so a mark keeps a studio scale; articles
-  run their scene across the full width. Dark themes give both curves the footer's lavender rim.
+  run their scene across the full width. Dark themes give both curves the footer's faint rim.
 - **Case study** (`layouts/Projects.astro`, `styles/pages/case-study.css`): the way back, the
   title across three columns with the type and years, the introduction, and the destinations
   in the fourth; the focus areas as a large numbered list beside the facts as ruled rows; the
@@ -385,7 +385,7 @@ looks like the page it opens. They keep text to a minimum: the header lockup (th
 metadata.
 
 - **Stage** (most pages, archives, topics, technologies, series, and travel notebooks): the
-  lavender stage, the column marks, and the page's own MonoStage title along the bottom, with the
+  whitesmoke stage, the column marks, and the page's own MonoStage title along the bottom, with the
   soft second line, the brand stop, and the superscript count where the page has them (the count
   rides on the widest line). Pages without a v6 stage yet use a short authored title in the same form.
 - **Stack** (the blog index, each blog archive page, and /travel/): the same stage title at left
@@ -404,7 +404,7 @@ metadata.
   names, not package or domain names (the package name belongs in the case study's body).
 - **Home**: "Santiago / Molina." at poster scale on the night panel with the violet glow, beside
   the home portrait in the same frame as the Work with me card. Without a photo, `homeCard` falls
-  back to the lavender stage with the column marks.
+  back to the whitesmoke stage with the column marks.
 - **Portrait** (About): "Engineer. Maker. / Always curious." beside the home portrait with his son
   (`photos/home/santiago-with-son-calm.webp`).
 - **Night** (Work with me): "Let's talk." on the night panel with the violet glow and the same

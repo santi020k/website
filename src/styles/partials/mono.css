@@ -446,25 +446,6 @@ body[data-studio] {
   }
 }
 
-/* Smooth scrolling (Lenis) owns the scroll position on motion pages; native smooth
-   behavior would fight it. */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-html.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-html.lenis.lenis-stopped {
-  overflow: clip;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
 /* Split-text masks: room for ascenders and descenders inside each clipped word or line. */
 .motion-word-mask,
 .motion-line-mask {

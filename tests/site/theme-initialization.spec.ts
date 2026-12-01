@@ -6,23 +6,32 @@ for (const { savedTheme, blockedMethod, expectedStoredTheme } of [
   { savedTheme: 'santi020k-dark', blockedMethod: 'setItem', expectedStoredTheme: 'santi020k-dark' },
   { savedTheme: 'dark', blockedMethod: 'getItem', expectedStoredTheme: 'SecurityError' }
 ] as const) {
-  test(`toggles ${savedTheme} before enhancement and after navigation with ${blockedMethod ?? 'available storage'}`, async ({ page }) => {
+  test(`toggles ${savedTheme} before enhancement and after navigation with ${blockedMethod ?? 'available storage'}`, async ({
+    page
+  }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
-    await page.addInitScript(({ savedTheme, blockedMethod }) => {
-      localStorage.setItem('lumen-theme', 'lumen-light')
-      localStorage.setItem('theme', savedTheme)
+    await page.addInitScript(
+      ({ savedTheme, blockedMethod }) => {
+        localStorage.setItem('lumen-theme', 'lumen-light')
+        localStorage.setItem('theme', savedTheme)
 
-      if (blockedMethod) {
-        Storage.prototype[blockedMethod] = () => {
-          throw new DOMException('Storage unavailable', 'SecurityError')
+        if (blockedMethod) {
+          Storage.prototype[blockedMethod] = () => {
+            throw new DOMException('Storage unavailable', 'SecurityError')
+          }
         }
-      }
 
-      document.addEventListener('ui:ready', () => {
-        document.documentElement.setAttribute('data-test-theme-ready', 'true')
-      }, { once: true })
-    }, { savedTheme, blockedMethod })
+        document.addEventListener(
+          'ui:ready',
+          () => {
+            document.documentElement.setAttribute('data-test-theme-ready', 'true')
+          },
+          { once: true }
+        )
+      },
+      { savedTheme, blockedMethod }
+    )
 
     let releaseMotion: () => void = () => undefined
     let motionHeld = false
@@ -51,9 +60,13 @@ for (const { savedTheme, blockedMethod, expectedStoredTheme } of [
       await toggle.click()
       await expect(root).toHaveAttribute('data-theme', 'santi020k-light')
       await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-      await expect(chromeColor).toHaveAttribute('content', 'hsl(257 64% 98%)')
+      await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 100%)')
 
-      await page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name: 'About', exact: true }).click()
+      await page
+        .getByRole('navigation', { name: 'Main menu' })
+        .first()
+        .getByRole('link', { name: 'About', exact: true })
+        .click()
       await expect(page).toHaveURL(/\/about\/$/u)
       await expect(page.locator('#nav-progress')).toHaveClass(/is-complete/u)
       await expect(root).toHaveAttribute('data-theme', 'santi020k-light')
@@ -64,7 +77,7 @@ for (const { savedTheme, blockedMethod, expectedStoredTheme } of [
       await toggle.click()
       await expect(root).toHaveAttribute('data-theme', 'santi020k-dark')
       await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-      await expect(chromeColor).toHaveAttribute('content', 'hsl(258 41% 8%)')
+      await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 4%)')
 
       releaseMotion()
       await expect(root).toHaveAttribute('data-test-theme-ready', 'true')
@@ -75,13 +88,15 @@ for (const { savedTheme, blockedMethod, expectedStoredTheme } of [
       await expect(toggle).toHaveAttribute('aria-pressed', 'false')
       await expect(toggle).toBeFocused()
 
-      expect(await page.evaluate(() => {
-        try {
-          return localStorage.getItem('theme')
-        } catch (error) {
-          return error instanceof DOMException ? error.name : String(error)
-        }
-      })).toBe(expectedStoredTheme)
+      expect(
+        await page.evaluate(() => {
+          try {
+            return localStorage.getItem('theme')
+          } catch (error) {
+            return error instanceof DOMException ? error.name : String(error)
+          }
+        })
+      ).toBe(expectedStoredTheme)
     } finally {
       releaseMotion()
       await page.unrouteAll({ behavior: 'ignoreErrors' })
