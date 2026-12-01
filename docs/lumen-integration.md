@@ -67,6 +67,22 @@ Lumen primitives the v6 pages still compose:
 - The blog topic index uses `Input` and `Toggle` for search and sort; the technology index
   uses `Input` for its search.
 
+## Project logo artwork
+
+The current site's Lumen project uses the Open light mark from Lumen's v6 brand assets.
+`src/content/project/lumen-ui/logo.svg` is the source; the 512px `logo.webp` preserves the
+existing image contract for project cards and other collection consumers. The personal website's
+own logo and the frozen `apps/v5` artwork remain separate.
+
+After replacing the source with an approved Lumen mark, regenerate its raster and derived covers
+from the repository root, then refresh the social images:
+
+```bash
+node --input-type=module -e 'import sharp from "sharp"; await sharp("src/content/project/lumen-ui/logo.svg", { density: 576 }).resize(512, 512).webp({ lossless: true }).toFile("src/content/project/lumen-ui/logo.webp");'
+pnpm run generate:project-images -- lumen-ui
+pnpm run generate:og
+```
+
 ## Documentation and feedback
 
 The repository README uses the site's generated OG hero and project artwork, with accessible
