@@ -44,7 +44,8 @@
   outline-offset: 3px;
 }
 
-/* The availability line is current, so its dot breathes slowly, as on /about/. */
+/* The availability line is current, so its dot (Lumen's StatusDot with `pulse`) breathes, as on
+   /about/. The ring follows the dot's violet; reduced motion keeps it still. */
 [data-contact-availability] {
   display: flex;
   flex-basis: 100%;
@@ -55,30 +56,11 @@
   line-height: 1.5;
 }
 
-[data-contact-availability] > span {
+[data-contact-availability] > .ui-status-dot {
+  --ui-status-dot-color: hsl(var(--brand-solid));
   width: calc(0.5 * var(--u));
   height: calc(0.5 * var(--u));
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: hsl(var(--brand-solid));
-  box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
   translate: 0 -0.1em;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-contact-availability] > span {
-    animation: contact-live 2.4s ease-out infinite;
-  }
-}
-
-@keyframes contact-live {
-  0% {
-    box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 0.5em hsl(var(--brand-solid) / 0);
-  }
 }
 
 [data-contact-identity] {
@@ -395,8 +377,8 @@
   padding-block: clamp(1.75rem, 3vw, 2.75rem);
 }
 
-/* Each row's rule is its own element, so the motion engine draws it in from the left
-   (data-motion-rule) while the row rises. */
+/* Each row's rule is its own element, so it draws in from the left (Lumen's ScrollReveal
+   `rule`) while the row rises. */
 :is([data-service-rule], [data-result-rule], [data-sent-step-rule]) {
   position: absolute;
   top: 0;
@@ -496,10 +478,6 @@
 }
 
 /* ─── Results: a night band between the two sheets ─────────────────────────── */
-[data-contact-results] {
-  --mono-curtain: var(--color-mono-night);
-}
-
 [data-contact-results] .mono-kicker {
   color: hsl(0 0% 100% / 0.78);
 }
@@ -652,8 +630,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Keep the curtain reveal's settle (Lumen ScrollReveal zooms the photo from 1.08 on transform). */
   [data-contact-portrait] img {
-    transition: scale 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      scale 1400ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform var(--ui-motion-duration, 1s) var(--ui-ease-emphasized) var(--ui-reveal-delay, 0ms);
   }
 
   [data-contact-portrait]:hover img {
@@ -1194,7 +1175,7 @@
 }
 
 @media (forced-colors: active) {
-  [data-contact-availability] > span {
+  [data-contact-availability] > .ui-status-dot {
     background: CanvasText;
   }
   [data-contact-email-body] {

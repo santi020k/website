@@ -4,6 +4,8 @@
  * round arrow. Articles close on them (back to the blog and on to the reading tracks, keeping the
  * v5 page-end hook data-post-final-return); the series overview passes its own reading bridge.
  */
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -62,7 +64,7 @@ const headingId = id ? `${id}-heading` : 'post-explore-heading'
     {description && <p>{description}</p>}
   </div>
   <nav aria-label={id ? t('series.moreWriting') : t('collection.pageEndNavigation')}>
-    <ol data-motion-stagger data-post-explore-list>
+    <RevealGroup animation="slide-up" as="ol" data-post-explore-list distance="lg" duration="scene" stagger={90}>
       {destinations.map(({ direction = 'forward', href, kicker, label }, index) => (
         <li>
           <a data-mono-row-fill data-post-explore-link data-return-link={direction === 'back' ? '' : undefined} href={href}>
@@ -73,6 +75,6 @@ const headingId = id ? `${id}-heading` : 'post-explore-heading'
           </a>
         </li>
       ))}
-    </ol>
+    </RevealGroup>
   </nav>
 </section>

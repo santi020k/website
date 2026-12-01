@@ -19,6 +19,7 @@ import '@/styles/pages/technology-rows.css'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Input from '@santi020k/lumen-astro/components/Input'
 import MotionGroup from '@santi020k/lumen-astro/components/MotionGroup'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 
 import { createTechnologyLinks, getTechnologyEntryCounts } from '@/data/project'
 import { getLocale, localizePath } from '@/i18n'
@@ -126,7 +127,7 @@ const meta = {
 }
 ---
 
-<PageLayout backdrop="plain" guides headerVariant="signature" mainClass="mono-page-main" motion="page" meta={meta}>
+<PageLayout backdrop="plain" guides headerVariant="signature" mainClass="mono-page-main" meta={meta}>
   <MonoStage
     headingId="technologies-heading"
     label={t('collection.capabilitiesIndex')}
@@ -194,7 +195,7 @@ data-technology-result-suffix
         <div data-technology-groups>
           {technologyGroups.map((group, index) => (
             <section aria-labelledby={`technology-group-${index}`} data-technology-group>
-              <div data-mono-reveal data-technology-intro>
+              <RevealGroup animation="slide-up" data-technology-intro duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
                 <span aria-hidden="true" data-technology-number>({String(index + 1).padStart(2, '0')})</span>
                 <h3 id={`technology-group-${index}`} tabindex="-1">
                   {localizeCollectionSource(locale, group.title)}<sup
@@ -204,9 +205,9 @@ aria-hidden="true"
                 </h3>
                 <p data-technology-group-count>{group.items.length} {group.items.length === 1 ? t('collection.tool') : t('home.hero.emphasis')} · {group.recurrence}</p>
                 <p>{group.summary}</p>
-              </div>
+              </RevealGroup>
 
-              <div data-mono-reveal data-technology-table>
+              <RevealGroup animation="slide-up" data-technology-table duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
                 <div aria-hidden="true" data-technology-head>{[0, 1].map(() => <div data-technology-columns>{columns.map(column => <span>{column}</span>)}</div>)}</div>
                 <MotionGroup aria-label={t('technology.collection', { name: localizeCollectionSource(locale, group.title) })} data-technology-links enterExit={false} role="list">
                   {group.items.map(({ count, href, posts, since, technology }) => (
@@ -230,7 +231,7 @@ data-technology-entry-unit
                     </span>
                   ))}
                 </MotionGroup>
-              </div>
+              </RevealGroup>
             </section>
           ))}
         </div>

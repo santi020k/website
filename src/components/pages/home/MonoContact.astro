@@ -1,5 +1,8 @@
 ---
 import { Image } from 'astro:assets'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+import { splitLumenText } from '@santi020k/lumen-core'
 import DefaultPortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -20,19 +23,25 @@ const { portrait = DefaultPortrait, portraitAlt } = Astro.props
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const title = t('home.mono.contact.title')
-// The closing period takes the brand purple, as it does after the name in the stage.
+// The closing period takes the brand purple, as it does after the name in the stage. It rises
+// last, right after the letters, so its split starts where theirs ends.
 const titleWords = title.endsWith('.') ? title.slice(0, -1) : title
+const periodOffset = splitLumenText(titleWords, { by: 'char' }).count
 ---
 
 <section data-mono-contact aria-labelledby="home-contact-heading" data-home-contact>
   <div aria-hidden="true" data-mono-contact-glow><span /><span /><span /></div>
   <div class="mono-shell" data-mono-contact-inner>
     <p class="mono-kicker" data-mono-contact-kicker><span class="mono-label">{t('home.mono.contact.label')}</span></p>
-    <h2 id="home-contact-heading" data-mono-contact-title>{titleWords}{titleWords !== title && <span data-mono-contact-period>.</span>}</h2>
+    <h2 id="home-contact-heading" data-mono-contact-title>
+      <SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={titleWords} trigger="visible" />{titleWords !== title && (
+        <span data-mono-contact-period><SplitText by="char" duration="scene" maxDelay={900} offset={periodOffset} stagger={22} text="." trigger="visible" /></span>
+      )}
+    </h2>
 
     <div data-mono-contact-grid>
       <figure data-mono-contact-portrait>
-        <div class="mono-frame" data-mono-mask>
+        <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
           <Image
             alt={portraitAlt ?? t('about.hero.portraitAlt')}
             src={portrait}
@@ -43,10 +52,10 @@ const titleWords = title.endsWith('.') ? title.slice(0, -1) : title
             loading="lazy"
           />
           <p class="mono-chip" aria-hidden="true"><span>Santiago Molina</span><span>santi020k</span></p>
-        </div>
+        </ScrollReveal>
       </figure>
 
-      <div data-mono-contact-card data-mono-slide>
+      <ScrollReveal animation="slide-up" data-mono-contact-card duration="scene" style="--ui-reveal-distance: 6.25rem">
         <p data-mono-contact-description>{t('home.mono.contact.description')}</p>
         <div data-mono-contact-actions>
           <a class="mono-pill" data-tone="paper" href={localizePath(`${siteConfig.contact.workWithMe}#start`, pageLocale)}><RollText>{t('home.mono.contact.start')}</RollText></a>
@@ -59,9 +68,9 @@ const titleWords = title.endsWith('.') ? title.slice(0, -1) : title
             <ArrowExchange direction="up-right" />
           </a>
         </div>
-      </div>
+      </ScrollReveal>
 
-      <p data-mono-contact-banner>{t('home.mono.contact.banner')}</p>
+      <p data-mono-contact-banner><SplitText by="word" duration="scene" maxDelay={900} stagger={50} text={t('home.mono.contact.banner')} trigger="visible" /></p>
     </div>
   </div>
 </section>

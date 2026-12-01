@@ -2,7 +2,7 @@
 /**
  * Three large counters in a row, each with a label, a one-line caption, and an optional
  * source link. Only real numbers from the repository belong here. Like /about/'s numbers:
- * the counters count up as they arrive (AnimatedNumber) while each rule draws in.
+ * the counters rise and count up as they arrive (AnimatedNumber) while each rule draws in.
  */
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -10,6 +10,8 @@ import RollText from '@/components/atoms/RollText.astro'
 import '@/styles/pages/profile.css'
 
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 interface ProfileStat {
   description: string
@@ -35,10 +37,10 @@ const { heading, headingId, id, stats } = Astro.props
 
 <section id={id} class="mono-shell" aria-labelledby={headingId} data-profile-stats>
   <h2 id={headingId} class="mono-kicker"><span class="mono-label">{heading}</span></h2>
-  <ul data-motion-stagger data-profile-stats-list>
+  <RevealGroup as="ul" animation="slide-up" distance="lg" duration="scene" stagger={90} data-profile-stats-list>
     {stats.map(({ description, label, prefix = '', source, suffix = '', unit, value }) => (
       <li data-profile-stat>
-        <span data-profile-stat-rule data-motion-rule aria-hidden="true" />
+        <ScrollReveal animation="rule" duration="scene" data-profile-stat-rule aria-hidden="true" />
         <p class="mono-kicker" data-profile-stat-label>{label}</p>
         <p data-profile-stat-value><AnimatedNumber locale="en-US" prefix={prefix} suffix={suffix} value={value} />{unit && <span>{unit}</span>}</p>
         <p data-profile-stat-description>{description}</p>
@@ -50,5 +52,5 @@ const { heading, headingId, id, stats } = Astro.props
         )}
       </li>
     ))}
-  </ul>
+  </RevealGroup>
 </section>

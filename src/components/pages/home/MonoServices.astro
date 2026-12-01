@@ -1,4 +1,6 @@
 ---
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -39,15 +41,15 @@ const services = [
 ---
 
 <section class="mono-shell" data-mono-services aria-labelledby="home-services-heading" data-home-services>
-  <div data-mono-section-heading data-mono-reveal>
+  <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
     <p class="mono-kicker"><span class="mono-label">{t('home.mono.services.label')}</span></p>
-    <h2 id="home-services-heading" class="mono-title">{t('home.mono.services.title')}</h2>
+    <h2 id="home-services-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.services.title')} trigger="visible" /></h2>
     <div data-mono-section-aside>
       <p>{t('home.mono.services.intro')}</p>
       <a class="mono-pill" href={localizePath(siteConfig.contact.workWithMe, pageLocale)}><RollText>{t('home.mono.services.action')}</RollText></a>
     </div>
-  </div>
-  <ol data-motion-stagger data-mono-services-list>
+  </RevealGroup>
+  <RevealGroup animation="slide-up" as="ol" data-mono-services-list distance="lg" duration="scene" stagger={90}>
     {services.map((service, index) => (
       <li>
         <a data-mono-service href={localizePath(service.href, pageLocale)}>
@@ -58,5 +60,5 @@ const services = [
         </a>
       </li>
     ))}
-  </ol>
+  </RevealGroup>
 </section>

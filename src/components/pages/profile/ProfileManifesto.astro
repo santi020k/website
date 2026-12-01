@@ -1,10 +1,14 @@
 ---
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 /**
  * A studio manifesto: short imperative lines stacked at display size, each numbered, with
  * its explanation at the right, and one outlined call to action under the list. The v6
  * replacement for the PrincipleCard grid on /developer-experience/. Each line rises letter by
- * letter as it enters (.mono-title in the motion engine) while its rule draws in below it.
+ * letter as it enters (Lumen SplitText; the soft continuation carries on the same count) while
+ * its rule draws in below it.
  */
+import { splitLumenText } from '@santi020k/lumen-core'
 import RollText from '@/components/atoms/RollText.astro'
 
 import '@/styles/pages/profile.css'
@@ -24,6 +28,8 @@ interface Props {
 }
 
 const { action, labelledBy, lines } = Astro.props
+// The continuation's letters follow the imperative's, so one line rises as one run.
+const letters = (text: string) => splitLumenText(text, { by: 'char' }).count
 ---
 
 <div data-profile-manifesto>
@@ -31,9 +37,9 @@ const { action, labelledBy, lines } = Astro.props
     {lines.map(({ body, subtitle, title }, index) => (
       <li data-profile-manifesto-line>
         <span data-profile-manifesto-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
-        <h3 class="mono-title">{title}{subtitle && <span> {subtitle}</span>}</h3>
+        <h3 class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={title} trigger="visible" />{subtitle && <span> <SplitText by="char" duration="scene" maxDelay={900} offset={letters(title)} stagger={22} text={subtitle} trigger="visible" /></span>}</h3>
         <p>{body}</p>
-        <span data-profile-manifesto-rule data-motion-rule aria-hidden="true" />
+        <ScrollReveal animation="rule" duration="scene" data-profile-manifesto-rule aria-hidden="true" />
       </li>
     ))}
   </ol>

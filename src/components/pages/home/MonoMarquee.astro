@@ -1,9 +1,11 @@
 ---
 /**
- * A band of poster-scale words that drifts sideways and speeds up with the scroll.
+ * A band of poster-scale words that drifts sideways and follows the scroll: Lumen's Marquee
+ * speeds it up with scroll velocity and reverses it while scrolling up (`velocity="follow"`).
  * Decorative: the same disciplines are listed in the opening, so the band is hidden from
- * assistive technology. Without motion it rests as a single line.
+ * assistive technology. With reduced motion it rests as a single line.
  */
+import Marquee from '@santi020k/lumen-astro/components/Marquee'
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 
@@ -16,14 +18,12 @@ const words = [
 ]
 ---
 
-<div aria-hidden="true" data-marquee data-mono-marquee>
-  <div data-marquee-track>
-    {[0, 1].map(() => (
-      <div data-marquee-set>
-        {words.map((word, index) => (
-          <span data-marquee-word data-outline={index % 2 === 1 ? '' : undefined}>{word}<span data-marquee-star>✦</span></span>
-        ))}
-      </div>
-    ))}
-  </div>
-</div>
+<Marquee
+  data-mono-marquee
+  duration={38}
+  items={words}
+  outline="alternate"
+  pauseControl={false}
+  separator="✦"
+  velocity="follow"
+/>

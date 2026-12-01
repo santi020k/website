@@ -1,26 +1,21 @@
 import { expect, type Page, test } from '@playwright/test'
 
-// The studio motion engine (GSAP, SplitText, Lenis). Holding it back keeps the page in the
-// boot script's `pending` state, as on a slow phone while the engine is still downloading.
-const engine = /\/_astro\/mono-motion\.[\w-]+\.js$/u
-
-const holdEngine = async (page: Page) => {
-  await page.route(engine, route => route.abort())
-}
-
+// Page openings run in CSS (src/styles/partials/openings.css). On phones the largest text rises
+// whole from a faint start, so Chrome counts it as painted with the first frame; on desktop
+// stage titles rise letter by letter through Lumen's SplitText.
 const openingState = (page: Page, selector: string) =>
-  page.evaluate(
-    target => ({
-      motion: document.documentElement.dataset.motion,
-      opacity: Number(getComputedStyle(document.querySelector(target) ?? document.body).opacity)
-    }),
-    selector
-  )
+  page.evaluate(target => {
+    const element = document.querySelector(target)
 
-test.describe('largest text paints before the motion engine', () => {
+    const style = getComputedStyle(element ?? document.body)
+
+    // The declared animation, which outlives the finished animation itself on a slow runner.
+    return { animation: style.animationName, opacity: Number(style.opacity) }
+  }, selector)
+
+test.describe('largest text paints with the first frame', () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await holdEngine(page)
   })
 
   for (const { route, selector } of [
@@ -30,33 +25,34 @@ test.describe('largest text paints before the motion engine', () => {
     { route: '/work/', selector: '#work-heading' },
     { route: '/work/', selector: '[data-work-stage-summary] > p' }
   ]) {
-    test(`${selector} on ${route} shows on phones while the engine is pending`, async ({ page }) => {
+    test(`${selector} on ${route} rises whole and visible on phones`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto(route, { waitUntil: 'domcontentloaded' })
 
       const state = await openingState(page, selector)
 
-      expect(state.motion).toBe('pending')
+      expect(state.animation).toBe('mono-copy-rise')
       expect(state.opacity).toBeGreaterThan(0)
     })
   }
 
-  test('the desktop stage keeps its title hidden for the letter-by-letter opening', async ({ page }) => {
+  test('the desktop stage raises its title letter by letter', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/blog/', { waitUntil: 'domcontentloaded' })
 
-    expect(await openingState(page, '[data-mono-stage-title]')).toEqual({ motion: 'pending', opacity: 0 })
+    const letters = page.locator('[data-mono-stage-title] [data-ui-split-text]').first()
+
+    await expect(letters).toHaveAttribute('data-trigger', 'load')
+    expect(await openingState(page, '[data-mono-stage-title]')).toEqual({ animation: 'none', opacity: 1 })
   })
 
-  test('a page without the engine keeps its stage at rest', async ({ page }) => {
+  test('the offline page keeps its stage at rest', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/offline/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('[data-mono-stage-title]')).toHaveCount(1)
 
     const animated = await page.evaluate(() =>
-      [...document.querySelectorAll('[data-mono-stage-title]')].some(
-        title => getComputedStyle(title).animationName === 'mono-copy-rise'
-      )
+      [...document.querySelectorAll('[data-mono-stage] *')].some(element => element.getAnimations().length > 0)
     )
 
     expect(animated).toBe(false)
@@ -65,7 +61,7 @@ test.describe('largest text paints before the motion engine', () => {
 
 test('a glyph no shipped font has does not download a full Montserrat face', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('[data-marquee-star]').first()).toHaveText('✦')
+  await expect(page.locator('[data-mono-marquee] .ui-marquee__separator').first()).toHaveText('✦')
   await page.evaluate(() => document.fonts.ready)
 
   const fonts = await page.evaluate(() =>

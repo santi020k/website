@@ -16,6 +16,7 @@ import '@/styles/pages/blog-indexes.css'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Input from '@santi020k/lumen-astro/components/Input'
 import MotionGroup from '@santi020k/lumen-astro/components/MotionGroup'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import Toggle from '@santi020k/lumen-astro/components/Toggle'
 
 import { getLocale, localizePath } from '@/i18n'
@@ -71,7 +72,6 @@ const counters = [
   guides
   headerVariant="signature"
   mainClass="mono-page-main"
-  motion="page"
   meta={{
     breadcrumbs,
     description: t('collection.browsePostsAboutSoftwareReadingGaming'),
@@ -105,7 +105,7 @@ const counters = [
         </div>
       </MonoHeading>
 
-      <div data-mono-reveal data-topic-index>
+      <RevealGroup animation="slide-up" data-topic-index duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
         <div data-topic-search-field>
           <label for="tag-filter"><Icon class="size-4.5 shrink-0" name="search" /><span>{t('collection.findATopic')}</span></label>
           <Input
@@ -138,7 +138,7 @@ const counters = [
           <span data-topic-empty-icon><Icon class="size-5.5" name="search-x" /></span>
           <h2 id="topic-empty-heading">{t('collection.noTopicsMatchThatSearch')}</h2>
         </section>
-      </div>
+      </RevealGroup>
     </section>
 
     <section aria-labelledby="topic-numbers-heading" class="mono-shell" data-topic-numbers>

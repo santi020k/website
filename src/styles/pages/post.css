@@ -382,7 +382,6 @@
 }
 
 :root[data-theme="santi020k-dark"] [data-post-after] {
-  --mono-curtain: hsl(var(--surface));
   background: hsl(var(--surface));
 }
 
@@ -1681,11 +1680,6 @@ main:has([data-article-skip]:focus) {
   [data-post-after] [data-article-newsletter] [data-newsletter] [data-newsletter-footer][data-newsletter-footer] {
     grid-column: 1;
   }
-}
-
-/* ─── Dark theme ────────────────────────────────────────────────────────────── */
-:root[data-theme="santi020k-dark"] [data-post-page] [data-mono-page-sheet] [data-post-mobile-toc] {
-  --mono-curtain: hsl(var(--surface));
 }
 
 /* ─── Reduced motion and forced colors ──────────────────────────────────────── */

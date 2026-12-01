@@ -11,9 +11,9 @@ const revealSeriesForAccessibility = async (page: Page) => {
   const group = page.locator('[data-blog-series-list]')
   const cards = group.locator('[data-series-card]')
 
-  // The motion engine reveals the rows in turn as they scroll in.
+  // Lumen's RevealGroup reveals the rows in turn as they scroll in.
   // Reveal every row so the audit measures its painted text, not a hidden state.
-  await expect(group).toHaveAttribute('data-motion-stagger', '')
+  await expect(group).toHaveAttribute('data-ui-reveal-group')
   await cards.last().scrollIntoViewIfNeeded()
   await expect(cards.first()).toBeVisible()
   for (const card of await cards.all()) await expect(card).toHaveCSS('opacity', '1')

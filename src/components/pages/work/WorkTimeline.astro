@@ -3,10 +3,11 @@
  * The career on /work/ as v6 index rows, newest first, in the résumé's columns: (Years) with the
  * year mark and the dates, (Company) with the main technologies, and (Role) with the summary.
  * Each row links to its case study: on hover or keyboard focus the company turns violet, the
- * round arrow fills, and the other rows step back, as on /portfolio/. The year mark's reels
- * spin on hover. Styles live in styles/pages/work.css.
+ * round arrow fills, and the other rows step back, as on /portfolio/. The header's rule draws
+ * in and each row rises as it enters (Lumen's ScrollReveal). Styles live in styles/pages/work.css.
  */
 import type { CollectionEntry } from 'astro:content'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
@@ -54,37 +55,39 @@ const rows = projects.map(project => {
     <span class="mono-label">{tp('v6.profile.resume.years')}</span>
     <span class="mono-label">{tp('v6.profile.resume.company')}</span>
     <span class="mono-label">{tp('v6.profile.resume.role')}</span>
-    <span data-motion-rule data-work-timeline-rule></span>
+    <ScrollReveal animation="rule" data-work-timeline-rule duration="scene" />
   </div>
   <ol aria-label={t('collection.professionalExperienceNewestFirst')} data-work-timeline>
     {rows.map(row => (
-      <li data-mono-reveal data-work-row-item={row.isCurrent ? 'current' : 'completed'}>
+      <li data-work-row-item={row.isCurrent ? 'current' : 'completed'}>
         {/* The link is named by its whole row, like /portfolio/'s rows, so its name always
             contains the visible text (WCAG 2.5.3). */}
-        <a data-mono-cursor={tp('page.viewCaseStudy')} data-work-row href={row.href}>
-          <div data-work-row-years>
-            <span data-work-row-year><YearMark year={row.year} /></span>
-            <span data-work-row-span>
-              <time datetime={row.start.iso}>{row.start.label}</time>
-              {' – '}
-              {row.end ? <time datetime={row.end.iso}>{row.end.label}</time> : <span data-work-row-present>{t('collection.present')}</span>}
-            </span>
-          </div>
-          <div data-work-row-company>
-            <h3 data-work-row-title lang={row.lang}>{row.company}</h3>
-            {row.technologies.length > 0 && (
-              <ul data-work-row-tech>
-                {row.technologies.map(technology => <li>{technology}</li>)}
-              </ul>
-            )}
-          </div>
-          <div data-work-row-copy>
-            <p data-work-row-role>{row.role}</p>
-            <p data-work-row-description lang={row.lang}>{row.description}</p>
-            <span data-work-row-action>{t('collection.readCaseStudy')}</span>
-          </div>
-          <span aria-hidden="true" data-work-row-arrow><ArrowExchange direction="up-right" /></span>
-        </a>
+        <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+          <a data-mono-cursor={tp('page.viewCaseStudy')} data-work-row href={row.href}>
+            <div data-work-row-years>
+              <span data-work-row-year><YearMark year={row.year} /></span>
+              <span data-work-row-span>
+                <time datetime={row.start.iso}>{row.start.label}</time>
+                {' – '}
+                {row.end ? <time datetime={row.end.iso}>{row.end.label}</time> : <span data-work-row-present>{t('collection.present')}</span>}
+              </span>
+            </div>
+            <div data-work-row-company>
+              <h3 data-work-row-title lang={row.lang}>{row.company}</h3>
+              {row.technologies.length > 0 && (
+                <ul data-work-row-tech>
+                  {row.technologies.map(technology => <li>{technology}</li>)}
+                </ul>
+              )}
+            </div>
+            <div data-work-row-copy>
+              <p data-work-row-role>{row.role}</p>
+              <p data-work-row-description lang={row.lang}>{row.description}</p>
+              <span data-work-row-action>{t('collection.readCaseStudy')}</span>
+            </div>
+            <span aria-hidden="true" data-work-row-arrow><ArrowExchange direction="up-right" /></span>
+          </a>
+        </ScrollReveal>
       </li>
     ))}
   </ol>

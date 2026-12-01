@@ -1,4 +1,6 @@
 ---
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -17,12 +19,12 @@ const t = pageTranslator(getLocale(Astro.url.pathname))
 <section id="about-collaboration" class="mono-shell" data-about-lanes aria-labelledby="about-collaboration-heading">
   <div data-mono-section-heading data-about-section-heading>
     <p class="mono-kicker"><span class="mono-label">{t('page.collaboration')}</span></p>
-    <h2 id="about-collaboration-heading" class="mono-title">{t('page.rangeWithAClearPurpose')}</h2>
+    <h2 id="about-collaboration-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('page.rangeWithAClearPurpose')} trigger="visible" /></h2>
     <div data-mono-section-aside>
       <p>{t('page.thePlacesWhereHandsOnEngineering')}</p>
     </div>
   </div>
-  <ol data-motion-stagger data-about-lanes-list>
+  <RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90} data-about-lanes-list>
     {lanes.map(({ description, fit, source, title }, index) => (
       <li data-about-lane>
         <span data-about-lane-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
@@ -40,5 +42,5 @@ const t = pageTranslator(getLocale(Astro.url.pathname))
         </div>
       </li>
     ))}
-  </ol>
+  </RevealGroup>
 </section>

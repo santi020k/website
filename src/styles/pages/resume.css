@@ -280,9 +280,9 @@
     }
   }
 
-  /* Entrance, in CSS rather than the motion engine, because this page is the PDF source and the
-     PDFs must never wait on an opening. It keeps the studio stages' rhythm (pageOpening in
-     motion/mono-motion.ts): the name and role rise from under their own line, the label,
+  /* Entrance, in CSS like every page opening, and kept here because this page is the PDF source
+     and the PDFs must never wait on an opening. It keeps the studio stages' rhythm
+     (styles/partials/openings.css): the name and role rise from under their own line, the label,
      summary, and contacts follow, and the column marks type in from the left before the last
      one blinks as the caret. It waits while the first-visit greeting covers the page; client
      navigation, reduced motion, and forced colors show the stage at rest, and print never
@@ -875,9 +875,7 @@
   }
 
   /* ─── Hover polish ────────────────────────────────────────────────────────── */
-  /* CSS only, as this page runs no motion engine: a role's rule darkens to ink and its year
-     mark spins once more (as year marks do inside links), and the section index draws its
-     underline. The reels rest on the same digit, so leaving the row snaps back unseen. */
+  /* CSS only: a role's rule darkens to ink and the section index draws its underline. */
   @media (hover: hover) and (pointer: fine) {
     #main [data-resume-sheet] :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]) {
       transition: border-top-color 420ms var(--ease-mono);
@@ -901,16 +899,6 @@
 
     #main [data-resume-index] a:hover {
       text-decoration-color: currentcolor;
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    #main
-      [data-resume-sheet]
-      :is([data-resume-entry], [data-resume-compact-entry], [data-resume-community-entry]):hover
-      [data-year-mark-reel] {
-      translate: 0 calc(-1em * (var(--digit) + 20));
-      transition: translate 1.1s var(--ease-mono) calc(var(--digit-index) * 0.07s);
     }
   }
 

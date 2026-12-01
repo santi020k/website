@@ -11,6 +11,9 @@ import { getFormattedDate } from '@/utils/date'
 import '@/styles/pages/profile.css'
 import '@/styles/pages/uses.css'
 
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+
 import { getLocale, localeLanguage, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { createAuthorSchema, createWebsiteSchemaReference } from '@/site.config'
@@ -219,7 +222,6 @@ const columns = [t('v6.profile.uses.item'), t('v6.profile.uses.usedFor'), t('v6.
     structuredData,
     title: t('uses.meta.title')
   }}
-  motion="page"
 >
   <MonoStage
     count={groups.reduce((total, group) => total + group.items.length, 0)}
@@ -251,7 +253,13 @@ const columns = [t('v6.profile.uses.item'), t('v6.profile.uses.usedFor'), t('v6.
     <div class="mono-shell" data-uses-index>
       {groups.map((group, groupIndex) => (
         <section id={group.id} aria-labelledby={`${group.id}-heading`} data-uses-group={group.id}>
-          <div data-uses-group-head data-mono-reveal>
+          <RevealGroup
+            animation="slide-up"
+            data-uses-group-head
+            duration="scene"
+            stagger={80}
+            style="--ui-reveal-distance: 2.5rem"
+          >
             <span data-uses-group-index aria-hidden="true">({String(groupIndex + 1).padStart(2, '0')})</span>
             <h2 id={`${group.id}-heading`}>{group.eyebrow}<sup
 class="mono-count"
@@ -261,14 +269,22 @@ aria-hidden="true"
               <p data-uses-group-title>{group.title}</p>
               <p>{group.description}</p>
             </div>
-          </div>
-          <span data-uses-rule data-motion-rule aria-hidden="true" />
+          </RevealGroup>
+          <ScrollReveal animation="rule" aria-hidden="true" data-uses-rule duration="scene" />
           <div data-uses-columns aria-hidden="true">
             {columns.map(column => (
 <span class="mono-kicker"><span class="mono-label">{column}</span></span>
 ))}
           </div>
-          <ul data-motion-stagger data-uses-list aria-labelledby={`${group.id}-heading`}>
+          <RevealGroup
+            as="ul"
+            animation="slide-up"
+            aria-labelledby={`${group.id}-heading`}
+            data-uses-list
+            distance="lg"
+            duration="scene"
+            stagger={90}
+          >
             {group.items.map(item => (
               <li data-mono-row-fill data-uses-item>
                 <h3>{item.title}</h3>
@@ -282,7 +298,7 @@ aria-hidden="true"
                 </div>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </section>
       ))}
     </div>

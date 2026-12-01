@@ -1,5 +1,8 @@
 ---
 import { Image } from 'astro:assets'
+import Parallax from '@santi020k/lumen-astro/components/Parallax'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import Clouds from '@/assets/photos/home/city-in-the-clouds.webp'
 import WorkPortrait from '@/assets/photos/home/santiago-smiling.webp'
 import ApproachPortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
@@ -21,8 +24,9 @@ const workingModes = [
 ]
 
 // After the reference studio's introduction: the copy and the numbers on the left, a column of
-// photographs on the right that drifts up against them as the section scrolls (desktop). The
-// sources are 800, 560 and 900 pixels wide, so the column stays near 26rem.
+// photographs on the right that drifts up a fifth of its height against them as the section
+// scrolls (Lumen Parallax, desktop only: about-studio.css). The sources are 800, 560 and 900
+// pixels wide, so the column stays near 26rem.
 const photographs = [
   { image: WorkPortrait, alt: t('page.portraitOfSantiagoMolinaSmiling'), shape: 'square' },
   { image: ApproachPortrait, alt: t('about.hero.portraitAlt'), shape: 'portrait' },
@@ -35,7 +39,7 @@ const photographs = [
     <p class="mono-kicker"><span class="mono-label">{t('about.mono.approach')}</span></p>
     <h2 id="about-working-modes-heading" data-about-approach-heading>{t('page.whereIUsuallyHelp')}</h2>
     <p data-about-approach-description>{t('page.aWorkingModelOfWhatI')}</p>
-    <ol data-motion-stagger data-about-approach-list>
+    <RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90} data-about-approach-list>
       {workingModes.map(({ description, title }, index) => (
         <li>
           <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -43,25 +47,27 @@ const photographs = [
           <p>{description}</p>
         </li>
       ))}
-    </ol>
+    </RevealGroup>
     <a class="mono-pill" href={localizePath(siteConfig.contact.workWithMe, pageLocale)}><RollText>{t('home.mono.services.action')}</RollText> <ArrowExchange direction="right" /></a>
     <AboutStats />
   </div>
-  <div data-about-intro-photos data-about-drift>
-    {photographs.map(({ alt, image, shape }) => (
-      <figure data-about-intro-photo={shape}>
-        <div class="mono-frame" data-mono-mask>
-          <Image
-            alt={alt}
-            src={image}
-            widths={[...new Set([320, 480, 640, image.width].filter(width => width <= image.width))]}
-            sizes="(min-width: 64rem) 26rem, 90vw"
-            format="webp"
-            quality={82}
-            loading="lazy"
-          />
-        </div>
-      </figure>
-    ))}
-  </div>
+  <Parallax data-about-intro-drift from={0} to={-20}>
+    <div data-about-intro-photos>
+      {photographs.map(({ alt, image, shape }) => (
+        <figure data-about-intro-photo={shape}>
+          <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
+            <Image
+              alt={alt}
+              src={image}
+              widths={[...new Set([320, 480, 640, image.width].filter(width => width <= image.width))]}
+              sizes="(min-width: 64rem) 26rem, 90vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+            />
+          </ScrollReveal>
+        </figure>
+      ))}
+    </div>
+  </Parallax>
 </section>

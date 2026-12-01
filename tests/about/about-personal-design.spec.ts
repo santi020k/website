@@ -19,11 +19,11 @@ const locales = [
     travel: '/es/travel/'
   }
 ] as const
-// v6 reveals the recommendations as a Lumen reveal group and the photographs under the shared
-// curtain, where each image settles from a blur once it is in view.
+// v6 reveals the recommendations as a Lumen reveal group and the photographs under Lumen curtain
+// reveals: each frame opens from below once it is in view while its image settles from a zoom.
 const motionGroups = '[data-about-life-photos], [data-about-testimonials]'
 const revealGroup = '[data-about-testimonials]'
-const curtainPhotos = '#about-life img'
+const curtainFrames = '#about-life .ui-scroll-reveal-curtain'
 const layouts = [
   { width: 1440, textSize: 100 },
   { width: 1024, textSize: 100 },
@@ -45,11 +45,20 @@ const expectPainted = async (group: Locator) => {
   await expect.poll(() => isPainted(group)).toBe(true)
 }
 
-const isSharp = (photographs: Locator) =>
-  photographs.evaluateAll(images => images.every(image => getComputedStyle(image).filter === 'none'))
+const isOpen = (frames: Locator) =>
+  frames.evaluateAll(elements =>
+    elements.every(frame => {
+      const image = frame.querySelector(':scope > img')
 
-const expectSharp = async (photographs: Locator) => {
-  await expect.poll(() => isSharp(photographs)).toBe(true)
+      // Lumen's curtain hides a pending frame with a mask; an open frame carries none.
+      return (
+        getComputedStyle(frame).maskImage === 'none' && image !== null && getComputedStyle(image).transform === 'none'
+      )
+    })
+  )
+
+const expectOpen = async (frames: Locator) => {
+  await expect.poll(() => isOpen(frames)).toBe(true)
 }
 
 for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
@@ -182,17 +191,23 @@ for (const { width, textSize } of [
     }, textSize)
     const groups = page.locator(motionGroups)
     const group = page.locator(revealGroup)
-    const photographs = page.locator(curtainPhotos)
+    const frames = page.locator(curtainFrames)
 
     await expect(groups).toHaveCount(2)
+    await expect(frames).toHaveCount(3)
     // The photographs come before the recommendations, so read both pending states first.
-    await expect(photographs.first()).toHaveCSS('filter', /blur/u)
+    await expect(frames.first()).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
+    await expect(frames.first()).toHaveCSS('mask-size', /0%/u)
     await expect(group).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
     await expect(group.locator(':scope > *').first()).toHaveCSS('opacity', '0')
     await group.locator(':scope > *').last().scrollIntoViewIfNeeded()
     await expectPainted(group)
-    await photographs.last().scrollIntoViewIfNeeded()
-    await expectSharp(photographs)
+    // Each frame opens when it intersects, so visit each one rather than jumping past it.
+    for (const frame of await frames.all()) {
+      await frame.scrollIntoViewIfNeeded()
+      await expect(frame).toHaveClass(/is-revealed/u)
+    }
+    await expectOpen(frames)
     await expectPainted(page.locator('[data-about-life-photos]'))
   })
 }
@@ -203,13 +218,13 @@ test('turning on reduced motion reveals all pending About content', async ({ pag
   const groups = page.locator(motionGroups)
 
   await expect(page.locator(revealGroup).locator(':scope > *').first()).toHaveCSS('opacity', '0')
-  await expect(page.locator(curtainPhotos).first()).toHaveCSS('filter', /blur/u)
+  await expect(page.locator(curtainFrames).first()).toHaveCSS('mask-size', /0%/u)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const group of await groups.all()) {
     await expectPainted(group)
     await expect(group.locator(':scope > *').first()).toHaveCSS('transform', 'none')
   }
-  await expectSharp(page.locator(curtainPhotos))
+  await expectOpen(page.locator(curtainFrames))
 })
 
 test.describe('About personal chapter without JavaScript', () => {

@@ -1,4 +1,5 @@
 ---
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import TestimonialSpotlight from '@/components/molecules/TestimonialSpotlight.astro'
@@ -19,7 +20,7 @@ const t = pageTranslator(getLocale(Astro.url.pathname))
 <section id="about-recommendations" class="mono-shell" data-about-voices aria-labelledby="about-recommendations-heading">
   <div data-mono-section-heading data-about-section-heading>
     <p class="mono-kicker"><span class="mono-label">{t('page.recommendations')}</span></p>
-    <h2 id="about-recommendations-heading" class="mono-title">{t('page.whatCollaboratorsSayAboutTheWork')}</h2>
+    <h2 id="about-recommendations-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('page.whatCollaboratorsSayAboutTheWork')} trigger="visible" /></h2>
     <div data-mono-section-aside>
       <p>{t('page.communicationReliabilityAndHelpingPeopleDo')}</p>
       <a class="mono-text-link" data-text-link href={siteConfig.contact.linkedin} rel="noopener noreferrer" target="_blank">

@@ -52,10 +52,6 @@
 }
 
 /* ─── Sheet ─────────────────────────────────────────────────────────────────── */
-[data-blog-sheet] {
-  --mono-curtain: hsl(var(--canvas));
-}
-
 [data-blog-sheet] [data-mono-head-aside] .mono-text-link {
   color: hsl(var(--ink));
 }
@@ -234,6 +230,19 @@
     box-shadow 240ms ease;
 }
 
+/* The pills are a Lumen RevealGroup's items, which rise on a transition of their own. This page's
+   colour transition outranks Lumen's layered one, so list the rise beside it. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-reveal-group[data-ui-scroll-reveal-bound="true"] > [data-blog-chip] {
+    transition:
+      opacity var(--ui-motion-duration) var(--ui-ease-emphasized) var(--ui-reveal-start),
+      transform var(--ui-motion-duration) var(--ui-ease-emphasized) var(--ui-reveal-start),
+      background-color 240ms ease,
+      color 240ms ease,
+      box-shadow 240ms ease;
+  }
+}
+
 [data-blog-chip-count] {
   color: hsl(var(--brand));
   font-size: 0.75rem;
@@ -272,7 +281,7 @@
 }
 
 /* ─── Archive: dated index rows ─────────────────────────────────────────────── */
-/* The top rule draws in from the left (data-motion-rule) before the rows rise. */
+/* The top rule draws in from the left (a Lumen ScrollReveal rule) before the rows rise. */
 [data-blog-index-rule] {
   display: block;
   height: 1px;
@@ -1070,7 +1079,7 @@ a[data-pager-previous]:hover {
   gap: 0.625rem;
 }
 
-/* The top rule draws in from the left as the counter rises (data-motion-rule). */
+/* The top rule draws in from the left as the counter rises (a Lumen ScrollReveal rule). */
 [data-blog-counter-rule] {
   display: block;
   justify-self: stretch;
@@ -1998,11 +2007,7 @@ a[data-pager-previous]:hover {
   }
 }
 
-/* ─── Theme, forced colours, motion ─────────────────────────────────────────── */
-:root[data-theme="santi020k-dark"] [data-blog-sheet] {
-  --mono-curtain: hsl(var(--surface));
-}
-
+/* ─── Forced colours, motion ────────────────────────────────────────────────── */
 @media (forced-colors: active) {
   [data-blog-chip],
   [data-blog-series-focus] li,

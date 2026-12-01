@@ -63,9 +63,10 @@ All live in `src/styles/partials/mono.css` as Tailwind utilities:
   a violet fill rises from below on a shallow arc while the label rolls; reduced motion
   cross-fades the colors instead.
 - `mono-sheet`: a section that rises over the previous one on a full-width half ellipse.
-  The motion engine scrubs `--mono-arc-progress` from 1 to 0 as it climbs, and, with
-  `data-mono-sheet-end`, `--mono-arc-end-progress` for a lower arc that hangs into the
-  next section and flattens as it leaves.
+  A CSS scroll timeline (`mono.css`) runs `--mono-arc-progress` from 1 to 0 as it climbs,
+  and, with `data-mono-sheet-end`, `--mono-arc-end-progress` for a lower arc that hangs into
+  the next section and flattens as it leaves. Browsers without scroll timelines, and reduced
+  motion, keep each arc at its resting depth.
 - `mono-frame` and `mono-chip`: a fixed crop with a paper caption chip.
 - `mono-shell`: the studio measure (`--mono-measure`) with the fluid gutter.
 
@@ -130,8 +131,7 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   shared contact panel just above it (see [Studio pages](#studio-pages)), and utility routes
   end on the footer alone. On every route it is the last sheet: as it enters, its
   arc flattens from the deep `mono-sheet` curve and its content drifts up from under the
-  edge. `SiteFooter`'s own script scrubs `--footer-rise` from 1 to 0, so the effect needs
-  no motion engine, and it finishes by the end of the page even when the footer is
+  edge. `SiteFooter`'s own script scrubs `--footer-rise` from 1 to 0, and it finishes by the end of the page even when the footer is
   shorter than the viewport. A faint rim keeps the arc legible over night
   sections. Reduced motion, no JavaScript, and short pages whose footer is visible on load
   get the settled footer; keyboard focus inside it settles the content, so a focused link
@@ -172,33 +172,35 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    glass card that slides in, and the banner line; the sheet hangs into it from above and
    the footer rises over it below.
 
-Motion follows the reference studio (`src/components/motion/mono-motion.ts`, GSAP over
-native scrolling): titles rise letter by letter; work frames reveal under a curtain in the
-surrounding color that lifts on `circ.inOut` while the image sharpens from a blur and
-settles from 1.2x; cards with `data-mono-slide` rise 100px; groups stagger in; the
-marquee speeds up with scroll velocity; buttons stay still. The engine starts as soon as
-the page is parsed and its font is ready, not at the window `load` event, places the
-stage's opening first, and then sets up the scroll reveals in short slices in document
-order, so a phone paints and responds while the page builds. Below 64rem the home and
-`/about/` statements rise as a block in CSS (`mono-copy-rise`) instead of line by line, so
-the largest text paints with the first frame; the rise starts faint rather than invisible,
-because Chrome never counts text whose first frame is transparent. The first-visit greeting
-(`MonoPreloader.astro`) plays once per visitor (again after 30 days) on whichever page the
-visit opens, in a visible tab; client-side navigation never greets. It is a real loader:
-the words run once (about a second), then the panel lifts as soon as the fonts are in and,
-where the engine runs, it has placed the opening, cycling on for at most 2.4s in all if they are late, and any
-click, key, wheel, or touch lifts it at once. It runs inline on the Web Animations API (the
-words take turns on the compositor, so they keep their rhythm while scripts start),
-independent of the engine, and hands off with `santi020k:intro-lift`. If the engine has not
-arrived after 2.5s, the stage shows at rest and a late engine skips the opening rather than
-hide it again. Primary navigation is prefetched once the page has loaded, and it and
-the engine load in idle time on every page, so later page changes swap in without a
-wait. Those changes move as one connected map (Lumen's `route-motion.css` presets, marked by
-`bindLumenRouteMotion` in Base): the header's sections pan in menu order while the brand dot
-glides to the chosen link, opened pages rise over the page they came from, and going back
-reverses the move. All of it is progressive: content is fully
-visible without JavaScript and with reduced motion, and failsafes restore the page if
-the engine or the greeting never arrives.
+Motion is Lumen first. Section titles rise letter by letter with Lumen's `SplitText`; groups
+and rows stagger in with `RevealGroup` and `ScrollReveal`; work frames reveal under Lumen's
+curtain and settle from a slight zoom; covers drift with `Parallax`; year marks roll on the
+`AnimatedNumber` odometer; the marquee speeds up with scroll velocity (`Marquee`); buttons stay
+still. Sheets flatten on CSS scroll timelines. GSAP's ScrollTrigger runs only for the two
+pinned scenes that Lumen does not cover: the home stage that shrinks into a card over the
+drifting mosaic (`home-stage.ts`) and the `/about/` chapters rail (`about-rail.ts`), each
+loaded only by the component that renders it, on desktop with motion allowed.
+
+Every page opening runs in CSS (`src/styles/partials/openings.css`): home's and `/about/`'s
+letters are server-rendered spans numbered with `--i`; other stage titles use `SplitText` with
+`trigger="load"` on desktop. Statements and introductions rise whole (`mono-copy-rise`), details
+follow, and the column marks type in before the last one blinks as the caret. Below 64rem stage
+titles also rise whole, so the largest text paints with the first frame; the rise starts faint
+rather than invisible, because Chrome never counts text whose first frame is transparent.
+Openings wait while the greeting covers the page, stay at rest after client navigation, and
+never run with reduced motion. The first-visit greeting (`MonoPreloader.astro`) plays once per
+visitor (again after 30 days) on whichever page the visit opens, in a visible tab; client-side
+navigation never greets. It is a real loader: the words run once (about a second), then the
+panel lifts as soon as the fonts are in, cycling on for at most 2.4s in all if they are late,
+and any click, key, wheel, or touch lifts it at once. It runs inline on the Web Animations API
+(the words take turns on the compositor, so they keep their rhythm while scripts start) and
+releases the page opening by setting `data-intro="lift"`. Primary navigation is prefetched once the page has
+loaded, so later page changes swap in without a wait. Those changes move as one connected map
+(Lumen's `route-motion.css` presets, marked by `bindLumenRouteMotion` in Base): the header's
+sections pan in menu order while the brand dot glides to the chosen link, opened pages rise
+over the page they came from, and going back reverses the move. All of it is progressive:
+content is fully visible without JavaScript and with reduced motion, and a greeting that never
+lifts is cleared by its failsafe.
 
 ## Work
 
@@ -278,10 +280,9 @@ century set soft, the last two digits on odometer reels one line tall, and the b
 period. The soft century still meets WCAG AA: 60% opacity on text-size marks (4.5:1), 50% on
 display-size marks of 24px and up (3:1), and 80% where the mark is already violet or soft
 ink. Hosts set `--year-mark-soft`; the list lives beside the mark's rules in `mono.css`.
-Inside a paper chip the mark takes the chip's ink. Where the motion engine runs, the reels wait at zero and roll into place the first
-time the mark is in view (an IntersectionObserver, so marks in sideways tracks roll when
-seen). Inside a link the reels spin one more turn on hover or keyboard focus and snap back to
-the same digit. The year is read once as text; the reels are hidden from assistive
+Inside a paper chip the mark takes the chip's ink. The last two digits are Lumen's
+`AnimatedNumber` odometer: they roll into place the first time the mark is in view and rest at
+once with reduced motion. The year is read once as text; the reels are hidden from assistive
 technology, search, and selection. Spans in kickers use plain full years (`2014–2026`).
 The `©` sign appears only in the footer copyright.
 
@@ -291,7 +292,7 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
 and `/work/`:
 
 ```astro
-<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" motion="page">
+<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main">
   <MonoStage label="…" title="…" count={n}>intro <Fragment slot="actions">…</Fragment></MonoStage>
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
     <section class="mono-shell"><MonoHeading label="…" title="…" headingId="…" /> …</section>
@@ -308,16 +309,15 @@ and `/work/`:
 - `MonoHeading`: a section label, a display title with a count, and an aside on the baseline.
 - `src/styles/components/mono-page.css`: the main reset, the stage, the white sheet that rises
   on the shared arc (`[data-mono-page-sheet]`), and a night band (`[data-mono-page-band]`).
-- `motion="page"` runs the shared reveals and the stage opening (`pageOpening` in
-  `mono-motion.ts`), with home's and `/about/`'s rhythm: the title rises letter by letter, the
-  introduction line by line, the label, aside, actions, and meta follow, and the column marks
-  type in before the last one blinks as the caret. It covers `MonoStage`, the article stage,
-  and the series stage. Below 64rem the title and introduction instead rise whole in CSS
-  (`mono-copy-rise`, as home's and `/about/`'s statements do, and `/work/`'s heading and
-  summary): they are the largest text on a phone, so they paint with the first frame instead of
-  waiting for the engine. Below 52rem the marks stay as four across, like home on phones; the
-  article stage swaps them for its meta hairline there.
-- `/resume/` is the PDF source, so it never runs the engine: its stage has the same column
+- Every studio stage opens in CSS (`openings.css`) with home's and `/about/`'s rhythm: the title
+  rises letter by letter (Lumen's `SplitText`), the introduction rises whole, the label, aside,
+  actions, and meta follow, and the column marks type in before the last one blinks as the
+  caret. It covers `MonoStage`, the article stage, the case-study stage, and the series stage.
+  Below 64rem the title rises whole too (`mono-copy-rise`, as `/work/`'s heading and summary
+  do): it is the largest text on a phone, so it paints with the first frame. Below 52rem the
+  marks stay as four across, like home on phones; the article stage swaps them for its meta
+  hairline there.
+- `/resume/` is the PDF source: its stage has the same column
   marks and a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for
   the greeting and skips client navigation and reduced motion.
 - Every content route closes the same way: the last sheet takes `data-mono-sheet-end` and
@@ -336,7 +336,7 @@ and `/work/`:
     travel)
   - a stack of full-width covers that stick under the bar while the next one slides over,
     each with a paper chip for the name and the year mark (projects, after "Work I"). Only the
-    first card of a stack lifts the curtain; the others drift (`data-motion-parallax="drift"`).
+    first card of a stack lifts Lumen's curtain; the others drift (`Parallax`, -3% to 3% at 1.08x).
     Narrow cards fade the cover into the project's `brand.surface` and set the copy below it.
   - table-like rows with labeled columns (uses, case-study facts)
   - numbered rows and manifesto lines (developer experience, work with me)
@@ -352,13 +352,13 @@ foot on the shared one, so the cover reads as a window between two curves.
 
 ```astro
 <section data-mono-stage data-mono-stage-hang data-mono-sheet data-mono-sheet-end>…</section>
-<figure data-mono-cover-band data-mono-mask [data-mono-cover-fit="art"]>
-  <span data-mono-cover-media data-motion-parallax="drift"><img …></span>
+<figure data-mono-cover-band [data-mono-cover-fit="art"]>
+  <Parallax clip data-mono-cover-media from={-3} to={3} zoom={1.08}><img …></Parallax>
 </figure>
 <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-cover-sheet>…</div>
 ```
 
-- The stage carries the sheet-end hooks only to get the engine's flattening; its own top
+- The stage carries the sheet-end hooks only to get the lower arc's flattening; its own top
   stays square under the bar. Without a cover, leave all three hang attributes off and the
   sheet rises over the stage as on every other studio page.
 - The cover keeps its own 16:9 at full width, centred in the visible window, and fades into

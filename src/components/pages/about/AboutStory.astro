@@ -1,4 +1,6 @@
 ---
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import YearMark from '@/components/atoms/YearMark.astro'
 
 import { getLocale } from '@/i18n'
@@ -12,7 +14,8 @@ const t = pageTranslator(pageLocale)
 const STUDIES_START_YEAR = 2012
 
 // The story by year, after the reference studio's year panels: the first websites at school,
-// university, the first professional role and Justbit, and how he works now.
+// university, the first professional role and Justbit, and how he works now. A rule draws in
+// above each row and the beat rises word by word while its year mark rolls.
 const years = [
   { year: CODING_START_YEAR, text: t('about.story.origin') },
   { year: STUDIES_START_YEAR, text: t('about.story.university') },
@@ -24,14 +27,14 @@ const years = [
 <section id="about-story" class="mono-shell" data-about-story aria-labelledby="about-story-heading">
   <div data-about-story-intro>
     <p class="mono-kicker"><span class="mono-label">{t('page.theShapeOfTheWork')}</span></p>
-    <h2 id="about-story-heading" class="mono-title">{t('about.story.title')}</h2>
+    <h2 id="about-story-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('about.story.title')} trigger="visible" /></h2>
   </div>
   <ol data-about-years>
     {years.map(({ text, year }) => (
-      <li data-about-year>
-        <span data-about-year-rule data-motion-rule aria-hidden="true" />
+      <li>
+        <ScrollReveal animation="rule" duration="scene" data-about-year-rule aria-hidden="true" />
         <p data-about-year-mark><YearMark year={year} /></p>
-        <p data-about-year-text>{text}</p>
+        <p data-about-year-text><SplitText by="word" duration="scene" stagger={40} text={text} trigger="visible" /></p>
       </li>
     ))}
   </ol>

@@ -1,5 +1,7 @@
 ---
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -38,15 +40,24 @@ const stats = [
 ---
 
 <section class="mono-shell" data-mono-about aria-labelledby="home-about-heading" data-home-about>
-  <div data-mono-about-intro data-mono-reveal>
+  <RevealGroup animation="slide-up" data-mono-about-intro duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
     <h2 id="home-about-heading" class="mono-kicker"><span class="mono-label">{t('home.mono.about.label')}</span></h2>
-    <p class="mono-statement">{t('home.mono.about.statement')}</p>
+    <p class="mono-statement"><SplitText by="word" duration="scene" stagger={60} text={t('home.mono.about.statement')} trigger="visible" /></p>
     <a class="mono-text-link" data-text-link href={localizePath('/about/', pageLocale)}>
       <span data-text-link-label><RollText>{t('home.mono.about.action')}</RollText></span>
       <ArrowExchange direction="right" />
     </a>
-  </div>
-  <ul data-motion-stagger data-mono-stats aria-label={t('page.experienceAndImpact')} id="home-stats">
+  </RevealGroup>
+  <RevealGroup
+    animation="slide-up"
+    aria-label={t('page.experienceAndImpact')}
+    as="ul"
+    data-mono-stats
+    distance="lg"
+    duration="scene"
+    id="home-stats"
+    stagger={90}
+  >
     {stats.map((stat, index) => (
       <li data-mono-stat>
         <p class="mono-kicker" data-mono-stat-label><span class="mono-label">{stat.label}</span></p>
@@ -55,5 +66,5 @@ const stats = [
         <span data-mono-stat-index aria-hidden="true">({String(index + 1).padStart(3, '0')})</span>
       </li>
     ))}
-  </ul>
+  </RevealGroup>
 </section>

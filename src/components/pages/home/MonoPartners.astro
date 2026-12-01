@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import { selectedOrganizations } from '@/data/profile'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -44,7 +45,7 @@ const organizations = await Promise.all(
     <h2 id="home-logos-heading" class="mono-kicker"><span class="mono-label">{t('home.mono.partners.label')}</span></h2>
     <p class="mono-kicker" aria-hidden="true">{span}</p>
   </div>
-  <ul data-motion-stagger>
+  <RevealGroup animation="slide-up" as="ul" distance="lg" duration="scene" stagger={90}>
     {organizations.map(({ href, label, logo, logoStyle, style, surface }) => (
       <li style={style}>
         <a aria-label={pageLocale === 'es' ? `${label}: ${t('page.caseStudy')}` : `${label} case study`} data-logo-tile data-logo-surface={surface} href={localizePath(href, pageLocale)}>
@@ -54,5 +55,5 @@ const organizations = await Promise.all(
         </a>
       </li>
     ))}
-  </ul>
+  </RevealGroup>
 </section>

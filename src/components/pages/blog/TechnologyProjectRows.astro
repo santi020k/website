@@ -2,11 +2,14 @@
 /**
  * Portfolio entries on a technology archive as "related work" rows: a small frame that the
  * curtain reveals, the title with its year mark, role and summary, the span, and the stack
- * with the archive's technology first. Styles: styles/pages/blog-indexes.css. Entries must
- * already be localized.
+ * with the archive's technology first. Short chapters rise in turn as one group (RevealGroup);
+ * a long one reveals each row as it enters (ScrollReveal). Styles: styles/pages/blog-indexes.css.
+ * Entries must already be localized.
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
@@ -24,7 +27,8 @@ interface Props {
 
 const { labelledBy, projects, technology } = Astro.props
 const locale = getLocale(Astro.url.pathname)
-// Short chapters stagger in as one group; a long one reveals each row as it enters.
+// Short chapters stagger in as one group; a long one reveals each row as it enters. The two
+// branches below differ only in that wrapper: keep their rows identical.
 const staggered = projects.length <= 12
 const matchedSlug = getTechnologySlug(technology)
 
@@ -46,26 +50,64 @@ const rows = projects.map(project => {
 })
 ---
 
-<ol aria-labelledby={labelledBy} data-motion-stagger={staggered ? '' : undefined} data-technology-projects>
-  {rows.map(row => (
-    <li data-mono-reveal={staggered ? undefined : ''}>
-      <a data-technology-project href={row.href}>
-        <span class="mono-frame" data-mono-mask data-technology-project-frame>
-          {row.cover ?
-            <Image alt="" loading="lazy" sizes="(min-width: 64rem) 18rem, 40vw" src={row.cover} widths={[320, 480, 640]} /> :
-            <span aria-hidden="true"><YearMark year={row.year} /></span>}
-        </span>
-        <span data-technology-project-main>
-          <h3 lang={row.lang}>{row.title}<span aria-hidden="true" data-technology-project-year><YearMark year={row.year} /></span></h3>
-          {row.role && <span data-technology-project-role>{row.role}</span>}
-          <span data-technology-project-description lang={row.lang}>{row.description}</span>
-        </span>
-        <span data-technology-project-facts>
-          <span>{row.range}</span>
-          <span><mark>{technology}</mark>{row.stack.length > 0 && <> · {row.stack.join(' · ')}</>}</span>
-        </span>
-        <span data-technology-project-arrow><ArrowExchange direction="up-right" /></span>
-      </a>
-    </li>
-  ))}
-</ol>
+{staggered ?
+  (
+    <RevealGroup
+      animation="slide-up"
+      aria-labelledby={labelledBy}
+      as="ol"
+      data-technology-projects
+      distance="lg"
+      duration="scene"
+      stagger={90}
+    >
+      {rows.map(row => (
+        <li>
+          <a data-technology-project href={row.href}>
+            <ScrollReveal animation="curtain" class="mono-frame" data-technology-project-frame duration="scene">
+              {row.cover ?
+                <Image alt="" loading="lazy" sizes="(min-width: 64rem) 18rem, 40vw" src={row.cover} widths={[320, 480, 640]} /> :
+                <span aria-hidden="true"><YearMark year={row.year} /></span>}
+            </ScrollReveal>
+            <span data-technology-project-main>
+              <h3 lang={row.lang}>{row.title}<span aria-hidden="true" data-technology-project-year><YearMark year={row.year} /></span></h3>
+              {row.role && <span data-technology-project-role>{row.role}</span>}
+              <span data-technology-project-description lang={row.lang}>{row.description}</span>
+            </span>
+            <span data-technology-project-facts>
+              <span>{row.range}</span>
+              <span><mark>{technology}</mark>{row.stack.length > 0 && <> · {row.stack.join(' · ')}</>}</span>
+            </span>
+            <span data-technology-project-arrow><ArrowExchange direction="up-right" /></span>
+          </a>
+        </li>
+      ))}
+    </RevealGroup>
+  ) :
+  (
+    <ol aria-labelledby={labelledBy} data-technology-projects>
+      {rows.map(row => (
+        <li>
+          <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+            <a data-technology-project href={row.href}>
+              <ScrollReveal animation="curtain" class="mono-frame" data-technology-project-frame duration="scene">
+                {row.cover ?
+                  <Image alt="" loading="lazy" sizes="(min-width: 64rem) 18rem, 40vw" src={row.cover} widths={[320, 480, 640]} /> :
+                  <span aria-hidden="true"><YearMark year={row.year} /></span>}
+              </ScrollReveal>
+              <span data-technology-project-main>
+                <h3 lang={row.lang}>{row.title}<span aria-hidden="true" data-technology-project-year><YearMark year={row.year} /></span></h3>
+                {row.role && <span data-technology-project-role>{row.role}</span>}
+                <span data-technology-project-description lang={row.lang}>{row.description}</span>
+              </span>
+              <span data-technology-project-facts>
+                <span>{row.range}</span>
+                <span><mark>{technology}</mark>{row.stack.length > 0 && <> · {row.stack.join(' · ')}</>}</span>
+              </span>
+              <span data-technology-project-arrow><ArrowExchange direction="up-right" /></span>
+            </a>
+          </ScrollReveal>
+        </li>
+      ))}
+    </ol>
+  )}

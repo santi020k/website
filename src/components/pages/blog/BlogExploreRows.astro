@@ -5,6 +5,8 @@
  * the series index, topic archives, and the technologies index.
  * Styles: styles/pages/blog-indexes.css.
  */
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -25,7 +27,7 @@ const { items, label } = Astro.props
 ---
 
 <nav aria-label={label} data-blog-explore>
-  <ol data-blog-explore-list data-motion-stagger>
+  <RevealGroup animation="slide-up" as="ol" data-blog-explore-list distance="lg" duration="scene" stagger={90}>
     {items.map(({ attributes, href, kicker, label: itemLabel }, index) => (
       <li>
         <a data-blog-explore-link data-mono-row-fill href={href} {...attributes}>
@@ -36,5 +38,5 @@ const { items, label } = Astro.props
         </a>
       </li>
     ))}
-  </ol>
+  </RevealGroup>
 </nav>

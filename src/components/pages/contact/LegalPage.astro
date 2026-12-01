@@ -6,14 +6,16 @@
  * the contact note set as the sheet's closing block, and the related pages as large rows.
  * The section, contact, and note hooks keep the names the policy specs use. Styles live in
  * styles/pages/legal.css, which also sets the printed page. Motion stays quiet: each section
- * rises in as it enters, the contact line scrubs in word by word, and the related pages take
- * the shared row fill (ContactRows).
+ * rises in as it enters, the contact line rises word by word (Lumen SplitText), and the related
+ * pages take the shared row fill (ContactRows).
  */
 import MonoStage from '@/components/molecules/MonoStage.astro'
 import type { ContactRow } from '@/components/pages/contact/ContactRows.astro'
 import ContactRows from '@/components/pages/contact/ContactRows.astro'
 
 import '@/styles/pages/legal.css'
+
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -89,7 +91,9 @@ const stageTitle = `${title} `
           <span aria-hidden="true">({pad(sections.length)})</span>
           <p class="mono-kicker"><span class="mono-label">{contactLabel}</span></p>
         </header>
-        <h2 id="policy-contact-heading" class="mono-statement">{contactTitle}</h2>
+        <h2 id="policy-contact-heading" class="mono-statement">
+          <SplitText by="word" duration="scene" stagger={60} text={contactTitle} trigger="visible" />
+        </h2>
         <div data-policy-contact-copy><slot /></div>
         <div data-policy-contact-note><slot name="note" /></div>
       </section>

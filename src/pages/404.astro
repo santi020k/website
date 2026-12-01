@@ -7,6 +7,8 @@ import PageLayout from '@/layouts/Base.astro'
 
 import '@/styles/pages/utility.css'
 
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+
 import { getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 
@@ -59,7 +61,6 @@ const meta = {
   headerVariant="signature"
   mainClass="mono-page-main"
   meta={meta}
-  motion="page"
 >
   <MonoStage
     headingId="error-heading"
@@ -91,7 +92,9 @@ const meta = {
     <section class="mono-shell" aria-labelledby="recovery-heading" data-recovery>
       <div data-utility-heading>
         <p class="mono-kicker"><span class="mono-label">{t('page.keepExploring')}</span></p>
-        <h2 id="recovery-heading" class="mono-title">{t('page.tryTheseInstead')}</h2>
+        <h2 id="recovery-heading" class="mono-title">
+          <SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('page.tryTheseInstead')} trigger="visible" />
+        </h2>
       </div>
       <nav aria-labelledby="recovery-heading" data-recovery-links>
         <ContactRows rows={recoveryRows} />

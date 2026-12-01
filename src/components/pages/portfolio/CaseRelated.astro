@@ -2,12 +2,13 @@
 /**
  * Related case studies, after the reference studio's "Related Works": covers side by side, each
  * with its name and year mark underneath and the role in soft ink. The whole card is one link,
- * named by its title. Where the motion engine runs, each cover lifts the shared curtain as it
- * enters, and on fine pointers the crosshair opens into the "View case study" pill.
+ * named by its title. Each cover lifts Lumen's curtain as it enters, and on fine pointers the
+ * crosshair opens into the "View case study" pill.
  * Styles live in styles/pages/case-study.css.
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import YearMark from '@/components/atoms/YearMark.astro'
 import { getLocale, localizePath } from '@/i18n'
@@ -45,7 +46,14 @@ const cards = projects.map(project => ({
     {cards.map(card => (
       <li>
         <a data-case-related-card data-mono-cursor={tp('page.viewCaseStudy')} href={card.href}>
-          <span aria-hidden="true" class="mono-frame" data-case-related-frame data-mono-mask style={`--card-surface: ${card.surface}`}>
+          <ScrollReveal
+            animation="curtain"
+            aria-hidden="true"
+            class="mono-frame"
+            data-case-related-frame
+            duration="scene"
+            style={`--card-surface: ${card.surface}`}
+          >
             {card.cover && (
               <Image
                 alt=""
@@ -55,7 +63,7 @@ const cards = projects.map(project => ({
                 loading="lazy"
               />
             )}
-          </span>
+          </ScrollReveal>
           <span data-case-related-meta>
             <h3 data-case-related-title lang={card.lang}>{card.title}</h3>
             <YearMark year={card.year} />

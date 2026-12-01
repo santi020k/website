@@ -158,31 +158,13 @@
   line-height: 1.5;
 }
 
-/* A live dot: the availability line is current, so it breathes slowly. */
-[data-about-stage-availability] > span {
+/* The availability line is current, so its dot (Lumen's StatusDot with `pulse`) breathes, as on
+   /work-with-me/. The ring follows the dot's violet; reduced motion keeps it still. */
+[data-about-stage-availability] > .ui-status-dot {
+  --ui-status-dot-color: hsl(var(--brand-solid));
   width: calc(0.5 * var(--u));
   height: calc(0.5 * var(--u));
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: hsl(var(--brand-solid));
-  box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
   translate: 0 -0.1em;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-about-stage-availability] > span {
-    animation: about-live 2.4s ease-out infinite;
-  }
-}
-
-@keyframes about-live {
-  0% {
-    box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 0.5em hsl(var(--brand-solid) / 0);
-  }
 }
 
 [data-about-stage-socials] {
@@ -385,7 +367,7 @@
 
 /* ─── Chapters: the night band of roles and organizations ─────────────────── */
 /* It rises over the stage on its own arc. Without the pinned choreography the heading sits
-   above a native horizontal scroller with snap points. On desktop the motion engine pins the
+   above a native horizontal scroller with snap points. On desktop about-rail.ts pins the
    band and moves the whole rail sideways as the page scrolls (data-pinned): the heading is
    the first panel, then each chapter as a large landscape panel sized to the viewport height.
    Each chapter carries its brand surface and accent; while pinned, the band leans toward the
@@ -1324,7 +1306,6 @@
 }
 
 :root[data-theme="santi020k-dark"] [data-about-sheet] {
-  --mono-curtain: hsl(var(--surface));
   background: hsl(var(--surface));
 }
 
@@ -1334,7 +1315,7 @@
   }
   [data-about-stage-dots] span,
   [data-about-stage-dots] span:last-child,
-  [data-about-stage-availability] > span {
+  [data-about-stage-availability] > .ui-status-dot {
     background: CanvasText;
   }
   [data-about-chapter-frame] {
@@ -1352,41 +1333,5 @@
   [data-about-explore-label],
   [data-about-explore-arrow] {
     transition: none;
-  }
-}
-
-/* ─── Motion states (see src/components/motion/mono-motion.ts) ─────────────── */
-/* Before the engine sets its own starting values, keep the opening out of sight. The boot
-   script in Base removes these states if the engine never arrives. Opacity only: GSAP folds a
-   CSS `translate` into its own offsets. */
-html[data-motion="pending"]
-  :is(
-    [data-about-stage-word] > span,
-    [data-about-stage-index] .mono-kicker,
-    [data-about-stage-index] li,
-    [data-about-stage-actions] > *,
-    [data-about-stage-availability],
-    [data-about-stage-socials] li,
-    [data-about-stage-meta] > *,
-    [data-about-stage-dots] span
-  ) {
-  opacity: 0;
-}
-
-@media (min-width: 64rem) {
-  html[data-motion="pending"] [data-about-stage-statement] {
-    opacity: 0;
-  }
-}
-
-/* On phones and tablets the statement opens here rather than line by line in the engine, so
-   the largest text on the screen paints with the first frame (as on home: home.css). */
-@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
-  body:not([data-client-navigation]) [data-about-stage-statement] {
-    animation: mono-copy-rise 900ms var(--ease-mono) 100ms both;
-  }
-
-  html[data-intro=""] [data-about-stage-statement] {
-    animation-play-state: paused;
   }
 }

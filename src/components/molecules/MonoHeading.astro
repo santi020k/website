@@ -5,6 +5,8 @@
  * right, on the title's baseline, and moves under it on narrow containers.
  * Styles live in styles/components/mono-page.css.
  */
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+
 import '@/styles/components/mono-page.css'
 
 interface Props {
@@ -42,7 +44,9 @@ const longestWord = Math.max(
 >
   <p class="mono-kicker"><span class="mono-label">{label}</span></p>
   <Tag id={headingId} class={size === 'title' ? 'mono-title' : undefined}>
-    {title}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}
+    {size === 'title'
+      ? <SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={title} trigger="visible" />
+      : title}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}
   </Tag>
   {hasAside && <div data-mono-head-aside><slot /></div>}
 </div>

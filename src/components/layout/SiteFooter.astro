@@ -80,7 +80,7 @@ const activePath = [...navLinks, ...resourceLinks]
 </footer>
 
 <script>
-  // The footer is the last sheet on every route, so this runs without the studio motion engine.
+  // The footer is the last sheet on every route, so it carries its own small scroll script.
   // It writes one number, --footer-rise: 1 as the footer's top edge enters the viewport, 0 once
   // the footer settles. footer.css turns it into the flattening arc and the content drift.
   const MOTION = '(prefers-reduced-motion: no-preference)'

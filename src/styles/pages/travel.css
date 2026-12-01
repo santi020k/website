@@ -44,7 +44,6 @@
 /* ─── Atlas: a night band that rises over the stage on its own arc ──────────── */
 [data-travel-band] {
   --u: var(--mono-rem);
-  --mono-curtain: var(--color-mono-night);
   margin-top: calc(-1 * var(--mono-arc-max));
   padding-block: calc(var(--mono-arc-max) * 0.7) calc(var(--mono-arc-max) + 3.5rem);
   background: var(--color-mono-night);
@@ -137,7 +136,7 @@
   padding-block: clamp(1.5rem, 2.6vw, calc(2.5 * var(--u)));
 }
 
-/* The row's top rule, drawn in from the left as the row enters (data-motion-rule). */
+/* The row's top rule, drawn in from the left as the row enters (Lumen's ScrollReveal `rule`). */
 [data-travel-row-rule] {
   position: absolute;
   top: 0;
@@ -424,6 +423,11 @@
 
 [data-travel-photo] .mono-chip {
   z-index: 3;
+}
+
+/* Each photograph drifts inside its frame as the row crosses the viewport (Lumen's Parallax). */
+[data-travel-photo-drift] {
+  height: 100%;
 }
 
 @container travel-photos (width < 44rem) {

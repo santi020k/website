@@ -19,6 +19,9 @@ import { getPostSlug } from '@/utils/posts'
 
 import '@/styles/pages/profile.css'
 
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { createAuthorSchema, createWebsiteSchemaReference, YEARS_OF_EXPERIENCE } from '@/site.config'
@@ -188,7 +191,6 @@ const breadcrumbs = [
     structuredData,
     title: t('page.developerExperienceAndEngineeringQuality')
   }}
-  motion="page"
 >
   <MonoStage label={t('page.developerExperience')} size="display" subtitle={t('page.improvesDelivery')} title={t('page.buildASystemThat')}>
     <p>{t('page.developerExperienceIsTheQualityOf')}</p>
@@ -210,13 +212,15 @@ const breadcrumbs = [
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
     <section id="working-definition" class="mono-shell" aria-labelledby="working-definition-heading" data-dx-section>
       {/* MonoHeading's statement size stays still; this one is the page's lead statement, so it
-          takes the same markup with .mono-statement and scrubs in word by word. */}
+          takes the same markup with .mono-statement and rises word by word (Lumen SplitText). */}
       <div data-has-aside data-mono-head data-size="statement">
         <p class="mono-kicker"><span class="mono-label">{t('page.workingDefinition')}</span></p>
-        <h2 id="working-definition-heading" class="mono-statement">{t('page.developerExperienceIsAnOperatingSystem')}</h2>
+        <h2 id="working-definition-heading" class="mono-statement">
+          <SplitText by="word" duration="scene" stagger={60} text={t('page.developerExperienceIsAnOperatingSystem')} trigger="visible" />
+        </h2>
         <div data-mono-head-aside><p>{t('page.theUsefulVersionOfDxConnects')}</p></div>
       </div>
-      <ul data-motion-stagger data-profile-pair>
+      <RevealGroup as="ul" animation="slide-up" data-profile-pair distance="lg" duration="scene" stagger={90}>
         <li>
           <p class="mono-kicker"><span class="mono-label">{t('page.theSystem')}</span></p>
           <h3>{t('page.makeThePathClear')}</h3>
@@ -227,7 +231,7 @@ const breadcrumbs = [
           <h3>{t('page.measureWhatChanges')}</h3>
           <p>{t('page.thatMeansMeasuringOutcomesInsteadOf')}</p>
         </li>
-      </ul>
+      </RevealGroup>
     </section>
 
     <section id="operating-model" class="mono-shell" aria-labelledby="operating-model-heading" data-dx-section>

@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import type { GetStaticPaths, Page } from 'astro'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
@@ -103,7 +104,6 @@ const blogListSchema = {
   guides
   headerVariant="signature"
   mainClass="mono-page-main"
-  motion="page"
   meta={{
     breadcrumbs,
     description: isFirstPage ?
@@ -202,15 +202,18 @@ data-blog-series
     )}
 
     {isFirstPage && siteConfig.newsletter?.formAction && (
-      <section
-id="blog-newsletter"
-aria-labelledby="newsletter-heading-compact"
-class="mono-shell"
-data-blog-newsletter
-data-mono-reveal
+      <ScrollReveal
+        id="blog-newsletter"
+        class="mono-shell"
+        animation="slide-up"
+        aria-labelledby="newsletter-heading-compact"
+        as="section"
+        data-blog-newsletter
+        duration="scene"
+        style="--ui-reveal-distance: 2.5rem"
       >
         <NewsletterSignup formAction={siteConfig.newsletter.formAction} />
-      </section>
+      </ScrollReveal>
     )}
   </div>
   <MonoContact />

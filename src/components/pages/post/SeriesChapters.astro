@@ -7,6 +7,8 @@
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import BlogReadPill from '@/components/pages/blog/BlogReadPill.astro'
 import { getLocale, localeLanguage, localizePath } from '@/i18n'
@@ -25,24 +27,26 @@ const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 ---
 
-<ol data-motion-stagger data-series-chapter-list>
+<RevealGroup animation="slide-up" as="ol" data-series-chapter-list distance="lg" duration="scene" stagger={90}>
   {posts.map((post, index) => (
     <li>
       <article data-arrow-owner data-post-gallery-card data-read-pill-owner data-series-chapter>
         <span aria-hidden="true" data-series-chapter-index>({String(index + 1).padStart(2, '0')})</span>
-        <span aria-hidden="true" class="mono-frame" data-mono-mask={post.data.coverImage ? '' : undefined} data-series-chapter-frame>
-          {post.data.coverImage && (
-            <Image
-              alt=""
-              format="webp"
-              loading="lazy"
-              quality={78}
-              sizes="(min-width: 64rem) 16rem, 40vw"
-              src={post.data.coverImage.src}
-              widths={[320, 480, 640]}
-            />
-          )}
-        </span>
+        {post.data.coverImage ?
+          (
+            <ScrollReveal animation="curtain" aria-hidden="true" class="mono-frame" data-series-chapter-frame duration="scene">
+              <Image
+                alt=""
+                format="webp"
+                loading="lazy"
+                quality={78}
+                sizes="(min-width: 64rem) 16rem, 40vw"
+                src={post.data.coverImage.src}
+                widths={[320, 480, 640]}
+              />
+            </ScrollReveal>
+          ) :
+          <span aria-hidden="true" class="mono-frame" data-series-chapter-frame />}
         <div data-series-chapter-copy>
           <p data-series-chapter-meta>
             <span>{t('collection.part')} {index + 1}</span>
@@ -59,4 +63,4 @@ const t = collectionTranslator(locale)
       </article>
     </li>
   ))}
-</ol>
+</RevealGroup>

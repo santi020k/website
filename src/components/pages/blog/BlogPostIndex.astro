@@ -10,6 +10,8 @@
  */
 import { Picture } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import BlogReadPill from '@/components/pages/blog/BlogReadPill.astro'
 import { getLocale, localeLanguage, localizePath } from '@/i18n'
@@ -57,9 +59,17 @@ const rows = posts.map((post, index) => {
 })
 ---
 
-{rows.length > 0 && <span aria-hidden="true" data-blog-index-rule data-motion-rule />}
+{rows.length > 0 && <ScrollReveal animation="rule" aria-hidden="true" data-blog-index-rule duration="scene" />}
 {rows.length > 0 && (
-  <ol aria-labelledby={labelledBy} data-blog-index data-motion-stagger>
+  <RevealGroup
+    animation="slide-up"
+    aria-labelledby={labelledBy}
+    as="ol"
+    data-blog-index
+    distance="lg"
+    duration="scene"
+    stagger={90}
+  >
     {rows.map(row => (
       <li data-blog-index-item>
         <a data-blog-row href={row.href}>
@@ -85,7 +95,7 @@ const rows = posts.map((post, index) => {
         </a>
       </li>
     ))}
-  </ol>
+  </RevealGroup>
 )}
 
 <script>

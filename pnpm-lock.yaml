@@ -2275,7 +2275,7 @@ packages:
       astro: '>=5'
 
   '@santi020k/lumen-astro@file:../lumen-v6-tarballs/santi020k-lumen-astro-6.0.0.tgz':
-    resolution: {integrity: sha512-3/vKpit8/6VltlIwkxhxdCIFNPs23esqO4rrfWsUlYUcGeDrfZrKbADIB9baxp1NOjxM/GAje3YqLRoV6s9bvQ==, tarball: file:../lumen-v6-tarballs/santi020k-lumen-astro-6.0.0.tgz}
+    resolution: {integrity: sha512-d+j7t/gZwazK2GbAPFwHXITOITo1PKudcPWutMQnzI42kSyeXpn/NThpztoKQjCf6NJERzm4ozM/RTsRlbbooQ==, tarball: file:../lumen-v6-tarballs/santi020k-lumen-astro-6.0.0.tgz}
     version: 6.0.0
     engines: {node: '>=22.12.0'}
     peerDependencies:
@@ -2300,7 +2300,7 @@ packages:
         optional: true
 
   '@santi020k/lumen-core@file:../lumen-v6-tarballs/santi020k-lumen-core-6.0.0.tgz':
-    resolution: {integrity: sha512-EzDOuaEFm/H8F2mst43m9gFP+qzHWDqSb52AhK3vmHk/+vo7vgtnDfL9krYhBl/XLyI2wfrdFxTpQMvSk7RXEw==, tarball: file:../lumen-v6-tarballs/santi020k-lumen-core-6.0.0.tgz}
+    resolution: {integrity: sha512-5Hw48e9PoyLBe0GDQcLgLTrXVdC8/ALCZ4Ozd9TdqqCbpGNlYjNAb9vd1ivecjnd+DDOk/IEZGxrHxd14m2QiA==, tarball: file:../lumen-v6-tarballs/santi020k-lumen-core-6.0.0.tgz}
     version: 6.0.0
     engines: {node: '>=22.12.0'}
     peerDependencies:
@@ -2333,7 +2333,7 @@ packages:
         optional: true
 
   '@santi020k/lumen@file:../lumen-v6-tarballs/santi020k-lumen-6.0.0.tgz':
-    resolution: {integrity: sha512-wuTPycaWXu+UW0+ehdhjhFJzIl+MpNyQPHbhsEc77U341y/uy5x8xTfXE2mK2kz9bMGoTDN/y3JnyCxYGM6q2g==, tarball: file:../lumen-v6-tarballs/santi020k-lumen-6.0.0.tgz}
+    resolution: {integrity: sha512-tAwi7bYCDDIqdNxS27sB3XBCz1rXnfTN1gnCUcd1IQfNV2hfxgu5xsDWh2wRbz4LGNiY0Am1TXLeZ9sg84u9Gw==, tarball: file:../lumen-v6-tarballs/santi020k-lumen-6.0.0.tgz}
     version: 6.0.0
     engines: {node: '>=22.12.0'}
     hasBin: true

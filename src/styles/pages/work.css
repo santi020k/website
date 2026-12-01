@@ -287,7 +287,7 @@
   line-height: 1.4;
 }
 
-/* The header's rule is its own element, so it can draw in from the left (data-motion-rule). */
+/* The header's rule is its own element, so it can draw in from the left (Lumen's rule reveal). */
 [data-work-timeline-rule] {
   position: absolute;
   inset: auto 0 0;
@@ -569,32 +569,5 @@
 @container work-page (width < 48rem) {
   [data-work-gallery-grid] {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Before the motion engine sets its starting values, keep the stage copy out of sight. */
-html[data-motion="pending"] [data-work-stage] :is(.mono-kicker, [data-work-stage-actions] > *) {
-  opacity: 0;
-}
-
-@media (min-width: 64rem) {
-  html[data-motion="pending"] [data-work-stage] :is(#work-heading, [data-work-stage-summary]) {
-    opacity: 0;
-  }
-}
-
-/* On phones and tablets the heading and summary open in CSS and paint with the first frame, as
-   the studio stages do (mono-page.css); workOpening in mono-motion.ts leaves them alone there. */
-@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
-  body:not([data-client-navigation]) [data-work-stage] :is(#work-heading, [data-work-stage-summary] > p) {
-    animation: mono-copy-rise 900ms var(--ease-mono) both;
-  }
-
-  body:not([data-client-navigation]) [data-work-stage] [data-work-stage-summary] > p {
-    animation-delay: 120ms;
-  }
-
-  html[data-intro=""] [data-work-stage] :is(#work-heading, [data-work-stage-summary] > p) {
-    animation-play-state: paused;
   }
 }

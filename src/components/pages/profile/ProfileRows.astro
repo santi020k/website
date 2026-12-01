@@ -6,6 +6,7 @@
  * The row's one link covers the whole row, so the shared row fill (`data-mono-row-fill`,
  * styles/components/mono-page.css) rises behind it on hover or focus.
  */
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -31,7 +32,7 @@ interface Props {
 const { id, items, labelledBy, rowHook } = Astro.props
 ---
 
-<ol id={id} aria-labelledby={labelledBy} data-motion-stagger data-profile-rows>
+<RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90} id={id} aria-labelledby={labelledBy} data-profile-rows>
   {items.map(({ body, category, href, linkLabel, title }, index) => (
     <li data-mono-row-fill data-profile-row {...(rowHook ? { [rowHook]: '' } : {})}>
       <span data-profile-row-index data-mono-row-accent aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
@@ -48,4 +49,4 @@ const { id, items, labelledBy, rowHook } = Astro.props
       </div>
     </li>
   ))}
-</ol>
+</RevealGroup>

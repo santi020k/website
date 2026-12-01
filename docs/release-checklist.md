@@ -25,6 +25,10 @@ version bump and changelog after integration into `main`.
   due posts (see [deployment](deployment.md#future-dated-content)).
 - [ ] Install the Renovate GitHub app for the repository (see
   [dependency security](dependency-security.md)).
+- [ ] Before `feature/lumen-6-motion` merges into a release, switch Lumen from the local tarballs
+  to the published 6.0.0 (a `lumen6` catalog entry, `minimumReleaseAgeExclude` entries, and no
+  `@santi020k/lumen-core@^6.0.0` override), then rerun `pnpm install` and the full gate (see
+  [Lumen integration](lumen-integration.md)).
 
 ### Before the pull request
 

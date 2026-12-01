@@ -1,5 +1,8 @@
 ---
 import { type CollectionEntry, render } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+import { splitLumenText } from '@santi020k/lumen-core'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -56,6 +59,10 @@ const metaTitle = series.data.seoTitle ?? series.data.title
 const metaDescription = series.data.seoDescription ?? series.data.description
 const heroTitle = series.data.title.trimEnd()
 const titleBody = /[.!?…]$/u.test(heroTitle) ? heroTitle.replace(/\.$/u, '') : heroTitle
+// The opening raises the title, then its stop, letter by letter on desktop
+// (styles/partials/openings.css).
+const titleLetters = splitLumenText(titleBody, { by: 'char' }).count
+const opening = { by: 'char', duration: 'scene', maxDelay: 500, stagger: 20, trigger: 'load' } as const
 const titleStop = heroTitle.endsWith('.') || !/[!?…]$/u.test(heroTitle)
 const firstPost = posts[0]
 const readingMinutes = posts.reduce((minutes, post) => minutes + getReadingTime(post.body), 0)
@@ -102,7 +109,6 @@ const bridge = [
     structuredData,
     title: metaTitle
   }}
-  motion="page"
 >
   <!-- The MonoStage composition (molecules/MonoStage.astro), written out so an untranslated
        series title keeps its English language on the Spanish route. -->
@@ -145,7 +151,9 @@ const bridge = [
       </div>
 
       <h1 id="series-entry-heading" class="mono-title" data-mono-stage-title lang={seriesLang}>
-        {titleBody}{titleStop && <span data-mono-stop>.</span>}{(
+        <SplitText {...opening} text={titleBody} />{titleStop && (
+          <span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
+        )}{(
           <sup class="mono-count" aria-hidden="true">({postCount})</sup>
         )}
       </h1>
@@ -153,7 +161,17 @@ const bridge = [
   </section>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-series-sheet data-mono-sheet-end>
-    <section id="series-preface" class="mono-shell" aria-labelledby="series-preface-label" data-mono-reveal data-series-overview>
+    <RevealGroup
+      id="series-preface"
+      class="mono-shell"
+      animation="slide-up"
+      aria-labelledby="series-preface-label"
+      as="section"
+      data-series-overview
+      duration="scene"
+      stagger={80}
+      style="--ui-reveal-distance: 2.5rem"
+    >
       <p id="series-preface-label" class="mono-kicker" data-series-preface-label>
         <span class="mono-label">{page('v6.post.series.preface')}</span>
       </p>
@@ -169,7 +187,7 @@ const bridge = [
         )}
       </div>
       {series.data.focusAreas.length > 0 && <SeriesFocus areas={series.data.focusAreas} lang={seriesLang} />}
-    </section>
+    </RevealGroup>
 
     <section id="series-chapters" class="mono-shell" aria-labelledby="series-chapters-heading" data-series-chapters>
       <MonoHeading count={postCount} headingId="series-chapters-heading" label={page('v6.post.series.readingOrder')} size="statement" title={t('series.readingOrderHeading')}>

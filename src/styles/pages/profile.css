@@ -88,6 +88,15 @@
   border-bottom: 1px solid hsl(var(--line));
 }
 
+/* The rows rise in a Lumen RevealGroup; the row fill's colour transition (mono-page.css) would
+   otherwise replace the group's opacity and transform transitions. */
+[data-profile-rows] > [data-profile-row] {
+  transition:
+    color 420ms var(--ease-mono),
+    opacity var(--ui-motion-duration, 0ms) var(--ui-ease-emphasized) var(--ui-reveal-start, 0ms),
+    transform var(--ui-motion-duration, 0ms) var(--ui-ease-emphasized) var(--ui-reveal-start, 0ms);
+}
+
 [data-profile-row-index] {
   color: hsl(var(--brand));
   font-size: calc(0.8125 * var(--u, 1rem));
@@ -345,8 +354,8 @@
   padding-top: 1.25rem;
 }
 
-/* Rules on their own elements, so the motion engine draws them in from the left
-   (data-motion-rule): above each counter, and under each manifesto line. */
+/* Rules on their own elements, so they draw in from the left (Lumen ScrollReveal
+   animation="rule"): above each counter, and under each manifesto line. */
 :is([data-profile-stat-rule], [data-profile-manifesto-rule]) {
   position: absolute;
   left: 0;
@@ -427,6 +436,9 @@
 @media (prefers-reduced-motion: reduce) {
   [data-profile-post-arrow] {
     transition: none;
+  }
+  [data-profile-rows] > [data-profile-row] {
+    transition: color 420ms var(--ease-mono);
   }
 }
 

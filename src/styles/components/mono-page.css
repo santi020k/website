@@ -7,7 +7,7 @@
  * routes that use them. docs/monochrome-style-guide.md ("Studio pages") records the pattern.
  *
  * Page shape:
- *   <Base backdrop="plain" headerVariant="signature" mainClass="mono-page-main" motion="page">
+ *   <Base backdrop="plain" headerVariant="signature" mainClass="mono-page-main">
  *     <MonoStage … />
  *     <div class="mono-sheet" data-mono-page-sheet data-mono-sheet [data-mono-sheet-end]>
  *       <section class="mono-shell">…</section> …
@@ -116,7 +116,7 @@
 }
 
 /* Column marks: the `_` of the `>_` mark, the last one the brand caret, sized like home's and
-   /about/'s. The motion engine types them in from the left and blinks the caret (pageOpening). */
+   /about/'s. The opening types them in from the left and blinks the caret (openings.css). */
 [data-mono-stage-dots] > span {
   width: var(--u);
   height: calc(0.1875 * var(--u));
@@ -252,60 +252,6 @@
   }
 }
 
-/* Before the engine sets its own starting values (pageOpening in motion/mono-motion.ts), keep
-   the opening out of sight. Base's boot script sets this state only where motion runs and
-   clears it after a few seconds if the engine never arrives. Opacity only: GSAP folds a CSS
-   `translate` into its own offsets. */
-html[data-motion="pending"]
-  [data-mono-stage]
-  :is(
-    [data-mono-stage-lead] > *,
-    [data-mono-stage-kicker],
-    [data-mono-stage-actions] > *,
-    [data-mono-stage-meta] > *,
-    [data-mono-stage-dots] > span,
-    [data-post-stage-crumbs],
-    [data-post-stage-byline],
-    [data-post-stage-intro] > :not(p)
-  ) {
-  opacity: 0;
-}
-
-@media (min-width: 64rem) {
-  html[data-motion="pending"]
-    [data-mono-stage]
-    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
-    opacity: 0;
-  }
-}
-
-/* On phones and tablets the title and introduction open here rather than letter by letter and
-   line by line in the engine (pageOpening in mono-motion.ts), as on home and /about/. They are
-   the largest text on the screen, so they paint with the first frame instead of waiting for the
-   engine to load, split, and play. Only pages that run the engine open this way; the others
-   keep their stage at rest. */
-@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
-  body:not([data-client-navigation]):has([data-motion-page])
-    [data-mono-stage]
-    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
-    animation: mono-copy-rise 900ms var(--ease-mono) both;
-  }
-
-  body:not([data-client-navigation]):has([data-motion-page])
-    [data-mono-stage]
-    :is([data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
-    animation-delay: 100ms;
-  }
-
-  /* At least as specific as the rise above, whose shorthand would otherwise reset the state. */
-  html[data-intro=""]
-    body:has([data-motion-page])
-    [data-mono-stage]
-    :is([data-mono-stage-title], [data-mono-stage-copy] > p, [data-post-stage-intro] > p) {
-    animation-play-state: paused;
-  }
-}
-
 /* ─── Sheet ─────────────────────────────────────────────────────────────────── */
 [data-mono-page-sheet] {
   --u: var(--mono-rem);
@@ -338,7 +284,6 @@ html[data-motion="pending"]
 }
 
 :root[data-theme="santi020k-dark"] [data-mono-page-sheet] {
-  --mono-curtain: hsl(var(--surface));
   background: hsl(var(--surface));
 }
 
@@ -349,13 +294,13 @@ html[data-motion="pending"]
  * as a window between two curves.
  *
  *   <section data-mono-stage data-mono-stage-hang data-mono-sheet data-mono-sheet-end>…</section>
- *   <figure data-mono-cover-band data-mono-mask>
- *     <span data-motion-parallax="drift" data-mono-cover-media><img …></span>
+ *   <figure data-mono-cover-band>
+ *     <Parallax clip data-mono-cover-media from={-3} to={3} zoom={1.08}><img …></Parallax>
  *   </figure>
  *   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-cover-sheet>…</div>
  *
- * The stage carries the sheet-end hooks so the engine flattens its hang as the page scrolls
- * (flattenSheets in motion/mono-motion.ts); its own top edge stays square under the bar. A
+ * The stage carries the sheet-end hooks so its hang flattens on the sheet scroll timeline as the
+ * page scrolls (mono.css); its own top edge stays square under the bar. A
  * stage without a cover keeps the plain shape: the attribute only applies with a band after it.
  * ─────────────────────────────────────────────────────────────────────────── */
 [data-mono-stage][data-mono-stage-hang][data-mono-sheet-end] {
@@ -377,21 +322,16 @@ html[data-motion="pending"]
      sheet arc below, so no corner ever opens onto the page behind it. */
   --mono-cover-window: clamp(20rem, 50vw, 88svh);
   --mono-cover-field: var(--mono-cover-surface, var(--color-mono-night));
-  --mono-curtain: hsl(var(--surface));
   position: relative;
   z-index: 0;
   height: calc(var(--mono-cover-window) + var(--mono-hang-max) + var(--mono-arc-deep));
   margin: calc(-1 * var(--mono-hang-max)) 0 0;
-  overflow: hidden;
+  /* clip, not hidden, so the cover's Parallax keeps the page as its scroll timeline. */
+  overflow: clip;
   /* The cover's own field: it shows while the cover loads and around artwork that does not
      fill the band (covers are dark, generate-project-images.mjs). */
   background: var(--mono-cover-field);
   container-type: inline-size;
-}
-
-/* While the curtain lifts, the field stays the cover's own, not the curtain's. */
-[data-mono-cover-band][data-mono-mask]:has(> [data-mono-curtain]) {
-  background: var(--mono-cover-field);
 }
 
 /* Scenes (articles) keep their own 16:9 across the full width, centred in the window, so they
@@ -436,10 +376,6 @@ html[data-motion="pending"]
 [data-mono-page-sheet][data-mono-cover-sheet] {
   margin-top: calc(-1 * var(--mono-arc-deep));
   padding-top: clamp(4rem, 9vw, calc(9 * var(--mono-rem)));
-}
-
-:root[data-theme="santi020k-dark"] [data-mono-cover-band] {
-  --mono-curtain: hsl(var(--canvas));
 }
 
 /* On dark themes the curves meet a dark cover, so each keeps the footer's faint rim. */
@@ -562,6 +498,17 @@ html[data-motion="pending"]
      the next row, while it may still reach a little past the row's sides. */
   overflow-y: clip;
   transition: color 420ms var(--ease-mono);
+}
+
+/* A row that a Lumen reveal moves keeps its entrance: the color transition above would
+   otherwise replace the reveal's opacity and transform transitions. */
+:is([data-ui-reveal-group] > [data-mono-row-fill], [data-ui-scroll-reveal][data-mono-row-fill]) {
+  transition:
+    color 420ms var(--ease-mono),
+    opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
+    transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
 }
 
 [data-mono-row-fill="brand"] {

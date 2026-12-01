@@ -1,4 +1,6 @@
 ---
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -17,10 +19,10 @@ const t = pageTranslator(getLocale(Astro.url.pathname))
 <section id="about-principles" class="mono-shell" data-about-principles aria-labelledby="about-principles-heading">
   <div data-about-principles-heading>
     <p class="mono-kicker"><span class="mono-label">{t('page.principles')}</span></p>
-    <h2 id="about-principles-heading" class="mono-title">{t('page.whatIBelieveAboutEngineering')}</h2>
+    <h2 id="about-principles-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('page.whatIBelieveAboutEngineering')} trigger="visible" /></h2>
     <p>{t('page.thePrinciplesIComeBackTo')}</p>
   </div>
-  <ol data-motion-stagger data-about-principles-list>
+  <RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90} data-about-principles-list>
     {principles.map(({ body, source, title }, index) => (
       <li data-about-principle>
         <span data-about-principle-index aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -32,5 +34,5 @@ const t = pageTranslator(getLocale(Astro.url.pathname))
         </a>
       </li>
     ))}
-  </ol>
+  </RevealGroup>
 </section>

@@ -1,0 +1,228 @@
+/* ─── Page openings ────────────────────────────────────────────────────────────
+   Home, /about/, /work/, and every studio stage open in CSS on the first document a visit
+   shows. Titles rise letter by letter: home and /about/ render their letters as spans numbered
+   with `--i`; other stages use Lumen's SplitText with `trigger="load"`, which animates itself.
+   Statements and introductions rise whole, details follow, and the column marks type in before
+   the last one blinks as the caret. Copy starts faint rather than invisible, so Chrome counts
+   the largest text as painted (animations.css). Openings wait while the greeting covers the
+   page, stay at rest after client navigation (route motion moves the page instead), and never
+   run with reduced motion. Every animation fills backwards only, so nothing is held after it. */
+
+@keyframes mono-letter-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes mono-detail-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.125rem);
+  }
+}
+
+@keyframes mono-mark-type {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes mono-count-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Children of detail groups take turns: the n-th child waits n - 1 steps. */
+:where(
+    [data-mono-hero-disciplines],
+    [data-mono-hero-actions],
+    [data-mono-hero-meta],
+    [data-mono-hero-dots],
+    [data-about-stage-index] ul,
+    [data-about-stage-actions],
+    [data-about-stage-socials] ul,
+    [data-about-stage-meta],
+    [data-about-stage-dots],
+    [data-mono-stage-lead],
+    [data-mono-stage-actions],
+    [data-mono-stage-meta],
+    [data-mono-stage-dots],
+    [data-post-stage-actions],
+    [data-work-stage-actions]
+  )
+  > * {
+  &:nth-child(2) {
+    --step: 1;
+  }
+  &:nth-child(3) {
+    --step: 2;
+  }
+  &:nth-child(4) {
+    --step: 3;
+  }
+  &:nth-child(5) {
+    --step: 4;
+  }
+  &:nth-child(n + 6) {
+    --step: 5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Letters: 900ms each, 18ms apart on home and 15ms on /about/. */
+  body:not([data-client-navigation]) [data-mono-hero-line] > span {
+    animation: mono-letter-rise 900ms var(--ease-mono) calc(var(--i, 0) * 18ms) backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  body:not([data-client-navigation]) [data-about-stage-word] > span {
+    animation: mono-letter-rise 900ms var(--ease-mono) calc(var(--i, 0) * 15ms) backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  /* Statements and introductions rise whole, 100ms in. */
+  body:not([data-client-navigation])
+    :is(
+      [data-mono-hero-statement],
+      [data-about-stage-statement],
+      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-copy] > p,
+      [data-mono-stage]:not([data-mono-stage-still]) [data-post-stage-intro] > p
+    ) {
+    animation: mono-copy-rise 900ms var(--ease-mono) 100ms backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  body:not([data-client-navigation]) [data-mono-hero-description] {
+    animation: mono-copy-rise 900ms var(--ease-mono) 160ms backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  /* Stage titles rise whole on phones and tablets, where they are the largest text and must
+     paint at once; on desktop SplitText raises them letter by letter. */
+  @media (max-width: 63.999rem) {
+    body:not([data-client-navigation]) [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-title] {
+      animation: mono-copy-rise 900ms var(--ease-mono) backwards;
+      animation-play-state: var(--opening-play, running);
+    }
+
+    [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-title] [data-ui-split-text] * {
+      animation: none;
+    }
+  }
+
+  /* /work/ opens the same way: its heading rises whole on phones and tablets, the summary 120ms
+     in, and the label and actions from 200ms, 50ms apart. */
+  @media (max-width: 63.999rem) {
+    body:not([data-client-navigation]) [data-work-stage] #work-heading {
+      animation: mono-copy-rise 900ms var(--ease-mono) backwards;
+      animation-play-state: var(--opening-play, running);
+    }
+
+    [data-work-stage] #work-heading [data-ui-split-text] * {
+      animation: none;
+    }
+  }
+
+  body:not([data-client-navigation]) [data-work-stage] [data-work-stage-summary] > p {
+    animation: mono-copy-rise 900ms var(--ease-mono) 120ms backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  body:not([data-client-navigation]) [data-work-stage] :is(.mono-kicker, [data-work-stage-actions] > *) {
+    animation: mono-detail-rise 700ms var(--ease-mono) calc(200ms + var(--step, 0) * 50ms) backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  /* A title's count fades in once its letters have landed. */
+  body:not([data-client-navigation])
+    :is([data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-title], [data-work-stage] #work-heading)
+    > .mono-count {
+    animation: mono-count-in 600ms ease-out 450ms backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  /* Details: 700ms each, 40ms apart (home actions and meta 50ms). */
+  body:not([data-client-navigation])
+    :is(
+      [data-mono-hero-disciplines] li,
+      [data-about-stage-index] .mono-kicker,
+      [data-about-stage-index] li,
+      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-lead] > *,
+      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-kicker],
+      [data-mono-stage]:not([data-mono-stage-still]) [data-post-stage-crumbs],
+      [data-mono-stage]:not([data-mono-stage-still]) [data-post-stage-byline],
+      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-actions] > *,
+      [data-mono-stage]:not([data-mono-stage-still]) [data-post-stage-actions] > *,
+      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-meta] > *
+    ) {
+    animation: mono-detail-rise 700ms var(--ease-mono) calc(180ms + var(--step, 0) * 40ms) backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  body:not([data-client-navigation])
+    :is(
+      [data-about-stage-actions] > *,
+      [data-about-stage-availability],
+      [data-about-stage-socials] li,
+      [data-about-stage-meta] > *
+    ) {
+    animation: mono-detail-rise 700ms var(--ease-mono) calc(300ms + var(--step, 0) * 40ms) backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  body:not([data-client-navigation]) :is([data-mono-hero-meta] > *, [data-mono-hero-actions] > *) {
+    animation: mono-detail-rise 700ms var(--ease-mono) calc(300ms + var(--step, 0) * 50ms) backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  body:not([data-client-navigation]) [data-mono-hero-scroll] {
+    animation: mono-detail-rise 700ms var(--ease-mono) 450ms backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  /* Column marks type in from 250ms, 60ms apart; the last one then blinks as the caret. */
+  body:not([data-client-navigation])
+    :is(
+      [data-mono-hero-dots],
+      [data-about-stage-dots],
+      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-dots]
+    )
+    > span {
+    animation: mono-mark-type 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(250ms + var(--step, 0) * 60ms) backwards;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  body:not([data-client-navigation])
+    :is(
+      [data-mono-hero-dots],
+      [data-about-stage-dots],
+      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-dots]
+    )
+    > span:last-child {
+    animation:
+      mono-mark-type 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(250ms + var(--step, 0) * 60ms) backwards,
+      mono-caret-blink 1060ms steps(1, end) calc(700ms + var(--step, 0) * 60ms) 4;
+    animation-play-state: var(--opening-play, running);
+  }
+
+  /* While the greeting covers the page, every opening waits for it to lift. The rules above read
+     their play state from --opening-play, which the root sets and every element inherits, so no
+     selector's specificity can let an opening run underneath the panel. */
+  html[data-intro=""] {
+    --opening-play: paused;
+  }
+
+  /* Lumen's own SplitText animations sit in its component layer, below these unlayered rules. */
+  html[data-intro=""] :is([data-mono-stage]:not([data-mono-stage-still]), [data-work-stage]) [data-ui-split-text] * {
+    animation-play-state: paused;
+  }
+}
+
+/* Client navigation keeps stage titles at rest: route motion already moves the page. */
+[data-client-navigation]
+  :is([data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-title], [data-work-stage] #work-heading)
+  [data-ui-split-text]
+  * {
+  animation: none;
+}

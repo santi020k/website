@@ -530,9 +530,10 @@ root so the page pans, rises, or settles back, and reduced motion is respected. 
 
 ### Studio Motion
 
-The v6 studio pages use one motion engine (`src/components/motion/mono-motion.ts`): the pinned
-home stage, letter-by-letter name, scrubbed statements, the velocity marquee, and row and
-cover reveals. The [Monochrome style guide](monochrome-style-guide.md) specifies each one.
+The v6 studio pages take their motion from Lumen (letter-by-letter titles, staggered rows,
+curtain and parallax covers, the odometer year marks, the velocity marquee, and route
+transitions) and from CSS (page openings and sheet arcs). GSAP runs only for the pinned home
+stage and the `/about/` chapters rail. The [Monochrome style guide](monochrome-style-guide.md) specifies each one.
 The v5 hero effects (gradient text, spinning portrait rings, floating cards, gradient
 dividers) are retired.
 

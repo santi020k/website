@@ -55,7 +55,7 @@
   justify-self: end;
 }
 
-/* The header's rule is its own element, so it can draw in from the left (data-motion-rule). */
+/* The header's rule is its own element, so it can draw in from the left (Lumen's rule reveal). */
 [data-portfolio-rows-rule] {
   position: absolute;
   inset: auto 0 0;

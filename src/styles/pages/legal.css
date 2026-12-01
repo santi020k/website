@@ -159,8 +159,8 @@
 }
 
 /* ─── The contact note: a lavender block that closes the sheet ─────────────── */
-/* Its line is the page's one statement: the motion engine scrubs it in word by word
-   (.mono-statement); the sizes below keep it at the block's scale. */
+/* Its line is the page's one statement (.mono-statement): it rises word by word with Lumen's
+   SplitText; the sizes below keep it at the block's scale. */
 [data-policy-contact] {
   display: grid;
   grid-template-columns: calc(4 * var(--u)) minmax(0, 1fr);

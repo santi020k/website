@@ -7,6 +7,7 @@
  */
 import type { CollectionEntry } from 'astro:content'
 
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
 import { localizePost } from '@/utils/content-translations'
@@ -32,7 +33,7 @@ const t = pageTranslator(pageLocale)
 const posts = await Promise.all(originalPosts.map(post => localizePost(post, pageLocale)))
 ---
 
-<ol aria-labelledby={labelledBy} data-motion-stagger data-profile-posts>
+<RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90} aria-labelledby={labelledBy} data-profile-posts>
   {posts.map((post, index) => (
     <li>
       <a data-mono-row-fill data-profile-post href={localizePath(getPostPath(post.id), pageLocale)}>
@@ -46,4 +47,4 @@ const posts = await Promise.all(originalPosts.map(post => localizePost(post, pag
       </a>
     </li>
   ))}
-</ol>
+</RevealGroup>

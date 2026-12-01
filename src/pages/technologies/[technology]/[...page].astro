@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import type { GetStaticPaths, Page } from 'astro'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
@@ -173,7 +174,7 @@ const meta = {
 }
 ---
 
-<PageLayout backdrop="plain" guides headerVariant="signature" mainClass="mono-page-main" motion="page" meta={meta}>
+<PageLayout backdrop="plain" guides headerVariant="signature" mainClass="mono-page-main" meta={meta}>
   <MonoStage
     headingId="technology-heading"
     label={t('collection.technologyEvidence')}
@@ -226,7 +227,15 @@ const meta = {
             {t(page.lastPage > 1 ? 'technology.connectedPageDescription' : 'technology.connectedDescription', { entries: entryContext })}
           </p>
         </MonoHeading>
-        <ul aria-label={t('technology.sharedWith', { technology })} data-motion-stagger data-stack-connections-list>
+        <RevealGroup
+          animation="slide-up"
+          aria-label={t('technology.sharedWith', { technology })}
+          as="ul"
+          data-stack-connections-list
+          distance="lg"
+          duration="scene"
+          stagger={90}
+        >
           {connections.map(([label, count]) => (
             <li>
               <a data-mono-row-fill href={localizePath(getTechnologyPath(label), locale)}>
@@ -236,7 +245,7 @@ const meta = {
               </a>
             </li>
           ))}
-        </ul>
+        </RevealGroup>
         <nav aria-label={t('collection.exploreMoreWork')} data-stack-connections-return>
           <a class="mono-pill" data-tone="outline" href={localizePath('/technologies/', locale)}><RollText>{t('collection.allTechnologies')}</RollText> <ArrowExchange direction="right" /></a>
           <a class="mono-pill" data-tone="outline" href={localizePath('/portfolio/', locale)}><RollText>{t('collection.browsePortfolio')}</RollText> <ArrowExchange direction="right" /></a>

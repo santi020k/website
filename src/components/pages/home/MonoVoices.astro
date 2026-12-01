@@ -1,4 +1,6 @@
 ---
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import FaqList from '@/components/molecules/FaqList.astro'
@@ -21,9 +23,9 @@ const { testimonials } = getLocalizedProfile(pageLocale)
 ---
 
 <section class="mono-shell" data-mono-voices aria-labelledby="home-testimonials-heading" data-home-testimonials>
-  <div data-mono-section-heading data-mono-reveal>
+  <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
     <p class="mono-kicker"><span class="mono-label">{t('home.mono.voices.label')}</span></p>
-    <h2 id="home-testimonials-heading" class="mono-title">{t('page.whatWorkingTogetherIsLike')}</h2>
+    <h2 id="home-testimonials-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('page.whatWorkingTogetherIsLike')} trigger="visible" /></h2>
     <div data-mono-section-aside>
       <p>{t('page.fromPeopleIVeManagedWorked')}</p>
       <a class="mono-text-link" data-text-link href={localizePath('/about/#about-recommendations', pageLocale)}>
@@ -31,16 +33,16 @@ const { testimonials } = getLocalizedProfile(pageLocale)
         <ArrowExchange direction="right" />
       </a>
     </div>
-  </div>
+  </RevealGroup>
   <TestimonialSpotlight items={testimonials.slice(0, 3)} data-home-testimonial-grid />
 </section>
 
 <section class="mono-shell" data-mono-faq aria-labelledby="home-faq-heading" data-home-faq>
-  <div data-mono-faq-heading data-mono-reveal>
+  <RevealGroup animation="slide-up" data-mono-faq-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
     <p class="mono-kicker"><span class="mono-label">{t('home.mono.faq.label')}</span></p>
-    <h2 id="home-faq-heading" class="mono-title">{t('page.beforeYouWrite')}</h2>
+    <h2 id="home-faq-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('page.beforeYouWrite')} trigger="visible" /></h2>
     <p>{t('page.talksRolesGrowingTeamsAiAnd')}</p>
     <a class="mono-pill" data-tone="outline" href={localizePath(siteConfig.contact.workWithMe, pageLocale)}><RollText>{t('shared.letSTalk')}</RollText></a>
-  </div>
+  </RevealGroup>
   <FaqList items={faq} />
 </section>

@@ -104,7 +104,8 @@ for (const { locale, prefix, japan, notRated, allCountries } of locales) {
         'content',
         new URL(card?.url ?? '/og/pages/travel.webp', 'https://santi020k.com').href
       )
-      await expect(page.locator('[data-country-summary]')).toHaveText(notes.summary ? [notes.summary] : [])
+      // The summary rises word by word (Lumen SplitText); its visually hidden label holds the plain text.
+      await expect(page.locator('[data-country-summary] .ui-sr-only')).toHaveText(notes.summary ? [notes.summary] : [])
       // Each highlight keeps its decorative (01) index before the note.
       await expect(page.locator('[data-country-highlights] li')).toHaveText(
         notes.highlights.map((highlight, index) => `(${String(index + 1).padStart(2, '0')})${highlight}`)

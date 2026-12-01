@@ -14,6 +14,11 @@ import PageLayout from '@/layouts/Base.astro'
 import '@/styles/pages/travel-country.css'
 import '@/styles/prose.css'
 
+import Parallax from '@santi020k/lumen-astro/components/Parallax'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+
 import { getCountryNotebooks } from '@/data/country'
 import type { TravelCountry } from '@/data/travel'
 import { getLocale, localeLanguage, localizePath, sharedTranslator } from '@/i18n'
@@ -88,7 +93,7 @@ const meta = {
 }
 ---
 
-<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta} motion="page">
+<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta}>
   <div data-country-notebook>
     <MonoStage headingId="country-heading" label={`${t('notebook')} · ${country.code}`} title={country.name}>
       <p>{t('introduction')}</p>
@@ -96,7 +101,7 @@ const meta = {
         <a class="mono-pill" href={allCountriesHref}><RollText>{t('allCountries')}</RollText> <ArrowExchange direction="left" /></a>
       </Fragment>
       <div slot="aside" data-country-cover>
-        <span data-country-cover-shape data-motion-parallax><CountryShape code={country.code} /></span>
+        <Parallax data-country-cover-shape from={-8} to={4} zoom={1.1}><CountryShape code={country.code} /></Parallax>
       </div>
       <dl slot="meta" data-country-facts>
         <div><dt>{page('v6.profile.travel.visitsColumn')}</dt><dd>{getLocalizedVisitLabel(country, locale)}</dd></div>
@@ -113,13 +118,25 @@ const meta = {
         </MonoHeading>
         {country.places.length > 0 ?
           (
-            <ol data-country-place-list role="list" data-motion-stagger>
+            <RevealGroup
+              as="ol"
+              animation="slide-up"
+              data-country-place-list
+              distance="lg"
+              duration="scene"
+              role="list"
+              stagger={90}
+            >
               {country.places.map((place, index) => (
                 <li><span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>{place}</li>
               ))}
-            </ol>
+            </RevealGroup>
           ) :
-          <p class="mono-statement">{t('home')}</p>}
+          (
+            <p class="mono-statement">
+              <SplitText by="word" duration="scene" stagger={60} text={t('home')} trigger="visible" />
+            </p>
+          )}
       </section>
 
       <section class="mono-shell" aria-labelledby="country-experience-heading" data-country-experience>
@@ -127,35 +144,58 @@ const meta = {
           <p>{t('perspective')}</p>
         </MonoHeading>
 
-        <dl data-country-when data-mono-reveal>
-          <div><dt>{t('when')}</dt><dd lang={notes.visitedWhen ? personalLanguage : undefined}>{notes.visitedWhen || t('missing')}</dd></div>
-        </dl>
+        {/* A description list can only hold its dt/dd groups, so the reveal wraps it. */}
+        <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+          <dl data-country-when>
+            <div><dt>{t('when')}</dt><dd lang={notes.visitedWhen ? personalLanguage : undefined}>{notes.visitedWhen || t('missing')}</dd></div>
+          </dl>
+        </ScrollReveal>
 
         {hasNotes && notes.language !== locale && <p data-country-language>{t(`written.${notes.language}`)}</p>}
-        {notes.summary && <p class="mono-statement" data-country-summary lang={personalLanguage}>{notes.summary}</p>}
+        {notes.summary && (
+          <p class="mono-statement" data-country-summary lang={personalLanguage}>
+            <SplitText by="word" duration="scene" stagger={60} text={notes.summary} trigger="visible" />
+          </p>
+        )}
         {notes.highlights.length > 0 && (
           <section data-country-highlights aria-labelledby="country-highlights-heading">
             <h3 id="country-highlights-heading" class="mono-kicker">
               <span class="mono-label">{t('highlights')}</span>
             </h3>
-            <ol lang={personalLanguage} role="list" data-motion-stagger>
+            <RevealGroup
+              as="ol"
+              animation="slide-up"
+              distance="lg"
+              duration="scene"
+              lang={personalLanguage}
+              role="list"
+              stagger={90}
+            >
               {notes.highlights.map((highlight, index) => <li><span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>{highlight}</li>)}
-            </ol>
+            </RevealGroup>
           </section>
         )}
         {hasNarrative && (
-          <section data-country-narrative aria-labelledby="country-notes-heading" data-mono-reveal>
+          <RevealGroup
+            as="section"
+            animation="slide-up"
+            aria-labelledby="country-notes-heading"
+            data-country-narrative
+            duration="scene"
+            stagger={80}
+            style="--ui-reveal-distance: 2.5rem"
+          >
             <h3 id="country-notes-heading" class="mono-kicker">
               <span class="mono-label">{t('notes')}</span>
             </h3>
             <div class="prose-santi max-w-none" lang={personalLanguage}><Content /></div>
-          </section>
+          </RevealGroup>
         )}
         {!hasNotes && (
-          <div data-country-empty data-mono-slide>
+          <ScrollReveal animation="slide-up" data-country-empty duration="scene" style="--ui-reveal-distance: 6.25rem">
             <h3>{t('coming')}</h3>
             <p>{t('empty')}</p>
-          </div>
+          </ScrollReveal>
         )}
       </section>
 
@@ -163,7 +203,7 @@ const meta = {
         <h2 id="country-next-heading" class="mono-kicker">
           <span class="mono-label">{page('page.keepExploring')}</span>
         </h2>
-        <ol data-motion-stagger>
+        <RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90}>
           {adjacentCountries.map(({ code, direction, href, kicker, name }) => (
             <li>
               <a data-country-next-link data-mono-row-fill href={href}>
@@ -174,7 +214,7 @@ const meta = {
               </a>
             </li>
           ))}
-        </ol>
+        </RevealGroup>
       </nav>
     </div>
   </div>

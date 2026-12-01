@@ -164,7 +164,7 @@ test.describe('the first-visit greeting', () => {
     const offset = () => letter.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).m42)
 
     await expect(root).toHaveAttribute('data-intro', '')
-    await expect(root).toHaveAttribute('data-motion', 'ready')
+    await expect(letter).toHaveCSS('animation-play-state', 'paused')
 
     // The name waits below its line while the panel covers it, then rises into place.
     expect(await offset()).toBeGreaterThan(0)
@@ -191,10 +191,8 @@ test.describe('the first-visit greeting', () => {
 })
 
 test.describe('navigation warm-up', () => {
-  test('prefetches the primary pages and loads the motion engine while idle', async ({ page }) => {
+  test('prefetches the primary pages while idle', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-
-    const engine = page.waitForRequest(/\/_astro\/mono-motion\.[\w-]+\.js$/u)
 
     await page.goto('/blog/')
 
@@ -207,7 +205,5 @@ test.describe('navigation warm-up', () => {
     // Every primary page except the current one, each once.
     await expect.poll(prefetched).toEqual(expect.arrayContaining(primaryPages))
     expect(await prefetched()).toHaveLength(primaryPages.length)
-
-    await engine
   })
 })

@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -21,15 +23,24 @@ const t = pageTranslator(pageLocale)
 
 {posts.length > 0 && (
   <section class="mono-shell" data-mono-writing aria-labelledby="writing-heading" data-home-writing>
-    <div data-mono-section-heading data-mono-reveal>
+    <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
       <p class="mono-kicker"><span class="mono-label">{t('home.mono.writing.label')}</span></p>
-      <h2 id="writing-heading" class="mono-title">{t('home.mono.writing.title')}</h2>
+      <h2 id="writing-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.writing.title')} trigger="visible" /></h2>
       <div data-mono-section-aside>
         <p>{t('page.notesFromTheWorkAndThe')}</p>
         <a class="mono-pill" data-tone="outline" href={localizePath('/blog/', pageLocale)}><RollText>{t('home.mono.writing.action')}</RollText></a>
       </div>
-    </div>
-    <ol data-motion-stagger data-mono-writing-list aria-labelledby="writing-heading" data-writing-list>
+    </RevealGroup>
+    <RevealGroup
+      animation="slide-up"
+      aria-labelledby="writing-heading"
+      as="ol"
+      data-mono-writing-list
+      data-writing-list
+      distance="lg"
+      duration="scene"
+      stagger={90}
+    >
       {posts.map((post, index) => (
         <li>
           <a data-mono-writing-row href={localizePath(getPostPath(post.id), pageLocale)} data-writing-row>
@@ -43,6 +54,6 @@ const t = pageTranslator(pageLocale)
           </a>
         </li>
       ))}
-    </ol>
+    </RevealGroup>
   </section>
 )}

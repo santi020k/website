@@ -7,7 +7,6 @@ import BackToTop from '@/components/atoms/BackToTop.astro'
 import SiteFooter from '@/components/layout/SiteFooter.astro'
 import SiteGuides from '@/components/layout/SiteGuides.astro'
 import SiteHeader from '@/components/layout/SiteHeader.astro'
-import MonoMotion from '@/components/motion/MonoMotion.astro'
 import MonoPreloader from '@/components/motion/MonoPreloader.astro'
 import BaseHead from '@/components/shared/BaseHead.astro'
 import CloudflareAnalytics from '@/components/shared/CloudflareAnalytics.astro'
@@ -34,11 +33,6 @@ interface Props {
   mainClass?: string | undefined
   mainSpacing?: 'generous' | 'standard'
   meta: SiteMeta
-  /**
-   * Runs the studio motion engine. `home`, `about`, and `work` add their opening
-   * choreography; `page` runs only the shared reveals (titles, frames, sheets, slides).
-   */
-  motion?: 'about' | 'home' | 'page' | 'work' | undefined
 }
 
 const {
@@ -47,7 +41,6 @@ const {
   headerVariant = 'dock',
   mainClass,
   mainSpacing = 'standard',
-  motion,
   meta: {
     articleDate,
     articleUpdated,
@@ -120,21 +113,17 @@ const cloudflareBeacon =
         setTimeout(() => document.documentElement.removeAttribute('data-instant-scroll'), 0)
       }, { capture: true })
     </script>
-    <script is:inline data-motion={motion ? '' : undefined}>
-      // Before first paint: decide whether this visit opens with the greeting, and let the
-      // motion engine start its opening from hidden states on pages that run it.
+    <script is:inline>
+      // Before first paint: decide whether this visit opens with the greeting.
       // A visitor is greeted once (again only after 30 days), on whichever page their visit
       // opens, when they can actually see it: never in a tab opened in the background, on a
       // Save-Data connection, or in an automated browser (tests and lab runs stay
       // deterministic). Only the visit's first document in this tab can greet, so a visit
       // that started without it is not greeted midway by a later full load. ClientRouter runs
       // this again after every swap, when the document has finished loading, so navigation
-      // never greets. Fallback timers release the page if the engine or the greeting never
-      // finishes.
+      // never greets. A fallback timer releases the page if the greeting never finishes.
       (() => {
         const root = document.documentElement
-        const script = document.currentScript
-        const motion = script?.hasAttribute('data-motion')
 
         if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
 
@@ -175,27 +164,10 @@ const cloudflareBeacon =
           }
         }
 
-        // The engine and the greeting load separately; each has its own failsafe.
-        if (motion) {
-          root.dataset.motion = 'pending'
-
-          // Content comes before choreography: past this point a late engine leaves the
-          // stage at rest instead of keeping it hidden (mono-motion.ts skips the opening).
-          setTimeout(() => {
-            if (root.dataset.motion === 'pending') root.dataset.motion = 'off'
-          }, 2500)
-        }
-
         // Whatever state the greeting is in (showing, skipped, or lifting on a timeline that
         // stopped), uncover the page. Clearing the mark also releases an opening that waits.
         setTimeout(() => {
-          const state = root.dataset.intro
-
-          if (state === undefined) return
-
           delete root.dataset.intro
-
-          if (state !== 'lift') document.dispatchEvent(new CustomEvent('santi020k:intro-lift'))
         }, 4500)
       })()
     </script>
@@ -303,7 +275,6 @@ const cloudflareBeacon =
       <SiteFooter />
     </div>
 
-    {motion && <MonoMotion page={motion} />}
     <BackToTop />
     <NavProgress />
     <UIPrimitives />
@@ -479,29 +450,10 @@ const cloudflareBeacon =
       // The first document load restores reload and cross-document history scroll.
       document.addEventListener('astro:page-load', allowSmoothScroll)
 
-      // Pages that do not run the studio motion engine load it once the browser is idle, so
-      // moving to home, /work/, or /about/ never waits on it. Until one of those pages loads,
-      // it only listens. Skipped where the engine would stay still anyway.
-      type NetworkHints = Navigator & { connection?: { effectiveType?: string, saveData?: boolean } }
-
-      const warmMotion = () => {
-        const { connection } = navigator as NetworkHints
-
-        if (connection?.saveData || /2g/u.test(connection?.effectiveType ?? '')) return
-
-        if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
-
-        import('@/components/motion/mono-motion').catch(() => {
-          // A failed warm-up is harmless: the engine loads with the page that needs it.
-        })
-      }
-
       const whenIdle = (callback: () => void) => {
         if ('requestIdleCallback' in window) requestIdleCallback(callback, { timeout: 5000 })
         else setTimeout(callback, 3000)
       }
-
-      whenIdle(warmMotion)
 
       // The header's primary pages (`data-warm-prefetch`) are fetched ahead of the first click,
       // but only after the page's own load and once the browser is idle. Astro's `load` strategy

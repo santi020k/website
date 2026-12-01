@@ -15,6 +15,8 @@ import type { ArrowDirection } from '@/utils/arrow-sprite'
 
 import '@/styles/pages/contact-rows.css'
 
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+
 export interface ContactRow {
   label: string
   kicker?: string | undefined
@@ -40,12 +42,16 @@ interface Props {
 const { class: className, layout = 'auto', rows, size = 'large' } = Astro.props
 ---
 
-<ol
+<RevealGroup
+  as="ol"
+  animation="slide-up"
   class:list={[className]}
   data-contact-rows
   data-layout={layout === 'stacked' ? 'stacked' : undefined}
-  data-motion-stagger
   data-size={size}
+  distance="lg"
+  duration="scene"
+  stagger={90}
 >
   {rows.map(({ arrow = 'up-right', attributes = {}, href, itemAttributes = {}, kicker, label, newTab }, index) => (
     <li {...itemAttributes}>
@@ -75,4 +81,4 @@ const { class: className, layout = 'auto', rows, size = 'large' } = Astro.props
         )}
     </li>
   ))}
-</ol>
+</RevealGroup>

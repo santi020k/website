@@ -118,7 +118,7 @@
   color: #fff;
 }
 
-/* This page runs without the motion engine, so its one effect is CSS: the indicator sends two
+/* This page keeps its stage at rest, so its one effect is CSS: the indicator sends two
    slow rings outwards when the page opens and again whenever the connection changes (each
    state has its own keyframes, so a change restarts them). Under five seconds (WCAG 2.2.2). */
 @media (prefers-reduced-motion: no-preference) {

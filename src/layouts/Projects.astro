@@ -37,7 +37,10 @@ import '@/styles/prose.css'
 import '@/styles/components/mono-page.css'
 import '@/styles/pages/case-study.css'
 
+import Parallax from '@santi020k/lumen-astro/components/Parallax'
 import ScrollProgress from '@santi020k/lumen-astro/components/ScrollProgress'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+import { splitLumenText } from '@santi020k/lumen-core'
 
 import { ogManifest } from '@/data/og-manifest'
 import { getLocale, localeLanguage, localizePath } from '@/i18n'
@@ -97,6 +100,10 @@ const endYear = (project.data.endingDate ?? new Date()).getUTCFullYear()
 const span = startYear === endYear ? String(startYear) : `${startYear}–${endYear}`
 // The title sets its size by its longest word, so a package name never leaves the stage.
 const titleBody = project.data.title.endsWith('.') ? project.data.title.slice(0, -1) : project.data.title
+// The opening raises the title, then its stop, letter by letter on desktop
+// (styles/partials/openings.css).
+const titleLetters = splitLumenText(titleBody, { by: 'char' }).count
+const opening = { by: 'char', duration: 'scene', maxDelay: 500, stagger: 20, trigger: 'load' } as const
 const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
 const longestWord = Math.max(...titleBody.split(/\s+/u).map(word => Array.from(graphemes.segment(word)).length), 4)
 
@@ -159,7 +166,6 @@ const breadcrumbs = [
     structuredData: projectSchema,
     title: metaTitle
   }}
-  motion="page"
 >
   <ScrollProgress />
 
@@ -184,7 +190,7 @@ const breadcrumbs = [
         </div>
 
         <h1 id="case-heading" class="mono-title" data-case-stage-title data-mono-stage-title lang={project.data.contentLocale}>
-          {titleBody}<span data-mono-stop>.</span>
+          <SplitText {...opening} text={titleBody} /><span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
         </h1>
 
         <div data-case-stage-intro data-mono-stage-intro>
@@ -209,10 +215,12 @@ const breadcrumbs = [
       </div>
     </section>
 
-    <!-- The cover runs edge to edge between the stage's hang and the sheet's arc. -->
+    <!-- The cover runs edge to edge between the stage's hang and the sheet's arc, and the artwork
+         drifts gently inside its window. It is the page's largest image and shows with the first
+         paint, so no curtain hides it once the runtime binds. -->
     {hasCover && cover && project.data.coverImage && (
-      <figure data-case-cover data-mono-cover-band data-mono-cover-fit="art" data-mono-mask style={`--mono-cover-surface: ${project.data.brand.surface}`}>
-        <span data-mono-cover-media data-motion-parallax="drift">
+      <figure data-case-cover data-mono-cover-band data-mono-cover-fit="art" style={`--mono-cover-surface: ${project.data.brand.surface}`}>
+        <Parallax clip data-mono-cover-media from={-3} to={3} zoom={1.08}>
           <Image
             alt={project.data.coverImage.alt}
             src={cover}
@@ -221,7 +229,7 @@ const breadcrumbs = [
             loading="eager"
             fetchpriority="high"
           />
-        </span>
+        </Parallax>
       </figure>
     )}
 

@@ -4,8 +4,9 @@
  * /studio): the story by year, the approach and the numbers beside a column of photographs
  * that drifts against them, and a night board of talks. src/pages/about.astro imports this
  * after about.css; the sheet's container (about-content) and its --u unit come from there.
- * The motion (letters rising from the last one, words rising, the drift) lives in
- * src/components/motion/mono-motion.ts; everything here reads complete without it. */
+ * The motion (letters and words rising, rules drawing in, curtains, the drift) comes from Lumen
+ * components (SplitText, ScrollReveal, RevealGroup, Parallax); everything here reads complete
+ * without it. */
 
 /* ─── Story by year ─────────────────────────────────────────────────────────── */
 /* Each beat is a row: the year mark at display size on the left, and the beat on
@@ -17,7 +18,7 @@
   list-style: none;
 }
 
-[data-about-year] {
+[data-about-years] > li {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, calc(30 * var(--u)));
@@ -58,7 +59,7 @@
 /* The year column is what is left beside the 30u beat, and the year mark is about a third of
    the sheet wide: below 50rem it no longer fits, and its period ran into the beat (768px). */
 @container about-content (width < 50rem) {
-  [data-about-year] {
+  [data-about-years] > li {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
@@ -70,8 +71,9 @@
 
 /* ─── Approach and numbers beside drifting photographs ────────────────────── */
 /* The copy column holds the approach and, under it, the numbers. The photographs stack in a
-   column no wider than their sources can fill; on desktop the engine moves the whole column
-   up by a fifth of its height across the section, so it slides past the copy. */
+   column no wider than their sources can fill; on desktop a Lumen Parallax
+   ([data-about-intro-drift]) moves the whole column up by a fifth of its height while it
+   crosses the viewport, so it slides past the copy. */
 [data-about-intro] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, calc(26 * var(--u)));
@@ -87,6 +89,13 @@
 [data-about-intro-photos] {
   display: grid;
   gap: var(--mono-gutter);
+}
+
+/* Below desktop the column stacks above the copy, where drifting would lift it into the story. */
+@media (max-width: 63.999rem) {
+  [data-about-intro-drift] > * {
+    animation: none;
+  }
 }
 
 [data-about-intro-photo] {
@@ -161,8 +170,10 @@
   [data-about-intro] {
     grid-template-columns: minmax(0, 1fr);
   }
-  [data-about-intro-photos] {
+  [data-about-intro-drift] {
     grid-row: 1;
+  }
+  [data-about-intro-photos] {
     width: min(100%, 22rem);
   }
   [data-about-intro-photo]:not([data-about-intro-photo="portrait"]) {
@@ -264,7 +275,11 @@
   color: hsl(0 0% 100% / 0.6);
   font-size: calc(0.9375 * var(--u));
   line-height: 1.4;
-  transition: color 400ms ease;
+  /* The rows rise in a Lumen RevealGroup; this rule would otherwise replace its transitions. */
+  transition:
+    color 400ms ease,
+    opacity var(--ui-motion-duration, 0ms) var(--ui-ease-emphasized) var(--ui-reveal-start, 0ms),
+    transform var(--ui-motion-duration, 0ms) var(--ui-ease-emphasized) var(--ui-reveal-start, 0ms);
 }
 
 [data-about-talk]:last-child {
