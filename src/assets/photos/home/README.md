@@ -10,7 +10,7 @@ is intentionally retained.
 | --- | --- | --- |
 | `santiago-with-son-calm.webp` | Photos library, Nov 21, 2026 | Natural photo; crop and tonal correction only; no generative retouching; metadata stripped. |
 | `santiago-with-son-smiling.webp` | Photos library, Nov 21, 2026 | Natural photo; crop and tonal correction only; no generative retouching; metadata stripped. |
-| `family-portrait.webp` | Photos library, Nov 21, 2026 | Natural photo; crop and tonal correction only; no generative retouching; metadata stripped. |
+| `family-portrait.webp` | User-provided HEIC, Dec 1, 2026 (`1EB0D303-3EA6-4A18-8AD6-61FEA0548A35`) | Natural photo; 4:5 crop and resize to 1200 × 1500 only; no tonal or generative edits; metadata stripped. |
 | `newborn-feet.webp` | Newborn session, Nov 2026 (`VIC01424`) | Professional photo; 4:5 crop only, no tonal or generative edits; metadata stripped. Chosen because it shows no face. |
 | `santiago-smiling.webp` | `IMG_1439` | Confirmed portrait; natural image, no generative retouching. |
 | `city-in-the-clouds.webp` | `IMG_3403` | Original travel photograph. |
