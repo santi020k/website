@@ -259,7 +259,7 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 `release/v6.1.0` builds on v6.0.0 (`f028a36f`); the
 [release checklist](release-checklist.md) names its scope. The current site uses
-published Lumen 5 packages and the santi020k theme. The historical sites retain
+published Lumen 6 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
 committed lockfile using Node 24 and the pnpm version in `package.json`. Regenerate
 social cards and résumé downloads when their inputs change.

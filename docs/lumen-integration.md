@@ -1,10 +1,8 @@
 # Lumen UI integration
 
 The site runs on Lumen 6: `@santi020k/lumen`, `@santi020k/lumen-astro`, and
-`@santi020k/lumen-core` at 6.0.0. Until 6.0.0 is published, the root manifest points at local
-tarballs packed from Lumen's `release/v6.0.0` and `pnpm-workspace.yaml` overrides
-`@santi020k/lumen-core@^6.0.0` to the same snapshot; switch both to a `lumen6` catalog entry at
-6.0.0 (with matching `minimumReleaseAgeExclude` entries) before this work merges into a release.
+`@santi020k/lumen-core` at the published 6.0.0, pinned by the `lumen6` catalog with matching
+`minimumReleaseAgeExclude` entries.
 The CLI is a development dependency; the adapter and Core remain runtime dependencies. The
 archived `apps/v5` keeps the `lumen5` catalog (5.3.0) and its core patch, and the motion studio
 keeps the default 4.4.0 catalog and its existing compatibility patch. Lumen 6 ships the dialog
@@ -728,7 +726,7 @@ Lumen retains the existing nodes, event handlers, live zoom status, and selectio
 The application initializer groups them once per page, preserving View Transition cleanup.
 
 The registry rollout updates the catalog entries together and retains exact release-age
-exceptions for the pinned Lumen 5.0.0 and historical 4.4.0 packages
+exceptions for the pinned Lumen 6.0.0, archived 5.3.0, and historical 4.4.0 packages
 under the existing supply-chain policy. The lockfile
 contains registry resolutions, and CV downloads are regenerated from the resulting build.
 Run the migration audit, website gates, Playwright interactions, and mobile / desktop visual
