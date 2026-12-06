@@ -180,6 +180,9 @@ test('project outcomes retain qualifiers, count suffixes, and mixed written clai
 
 const outcomeName = (project: string) => (project === 'tedx-medellin' ? 'Outcome summary' : 'Outcomes')
 
+// The work-history roles tell their story with a fourth outcome since the v6.2.0 content refresh.
+const fourOutcomeProjects = new Set(['datagran', 'justbit', 'nebular', 'optic-power', 'pads', 'smith-commerce', 'void'])
+
 test('published projects place one Outcomes card in the story instead of the sidebar', async ({ page }) => {
   for (const project of [
     'aaronmgz',
@@ -215,7 +218,7 @@ test('published projects place one Outcomes card in the story instead of the sid
     await expect(card).toHaveCount(1)
     await expect(page.locator('.prose-project [data-project-outcomes]')).toHaveCount(1)
     await expect(page.locator('[data-project-sidebar] [data-project-outcomes]')).toHaveCount(0)
-    await expect(card.getByRole('listitem')).toHaveCount(project === 'smith-commerce' ? 4 : 3)
+    await expect(card.getByRole('listitem')).toHaveCount(fourOutcomeProjects.has(project) ? 4 : 3)
     await expect(card.getByRole('heading', { level: 3 })).toHaveText(name)
     await expect(card.locator('[data-project-ledger]')).toHaveCount(0)
   }

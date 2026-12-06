@@ -17,9 +17,9 @@ for (const width of [320, 768, 1440]) {
       const xgamesRow = rows.filter({ has: page.getByRole('heading', { name: 'X Games', exact: true }) })
 
       await expect(rows).toHaveCount(24)
-      await expect(voidRow.locator('[data-portfolio-row-outcome]')).toHaveText('35% better system performance')
+      await expect(voidRow.locator('[data-portfolio-row-outcome]')).toHaveText('Launched within 6 months')
       await expect(voidRow.locator('[data-portfolio-row-role]')).toHaveText('Technical Lead')
-      await expect(voidRow).toHaveAccessibleName('Void.GG Technical Lead 35% better system performance 2023')
+      await expect(voidRow).toHaveAccessibleName('Void.GG Technical Lead Launched within 6 months 2023')
       await expect(xgamesRow.locator('[data-portfolio-row-outcome]')).toHaveText(
         '56+ pull requests merged across two codebases'
       )
