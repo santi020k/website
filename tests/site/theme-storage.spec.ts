@@ -59,8 +59,8 @@ test('follows system theme changes when no explicit choice exists', async ({ pag
 })
 
 for (const { mode, next, colors: expectedColors } of [
-  { mode: 'light', next: 'dark', colors: ['257 64% 98%', '267 77% 42%'] },
-  { mode: 'dark', next: 'light', colors: ['258 41% 8%', '262 87% 76%'] }
+  { mode: 'light', next: 'dark', colors: ['0 0% 100%', '267 77% 42%'] },
+  { mode: 'dark', next: 'light', colors: ['0 0% 4%', '262 87% 76%'] }
 ] as const) {
   for (const savedTheme of [mode, `santi020k-${mode}`]) {
     test(`restores ${savedTheme} with the named palette and keyboard toggle`, async ({ page }) => {
