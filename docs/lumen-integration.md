@@ -632,9 +632,11 @@ Route snapshot styling lives in `view-transitions.css`. Astro keeps its existing
 navigation lifecycle and named article and project covers, cropping both cover snapshots to the
 moving frame through the `cover-art` transition class; the site uses Lumen's public
 `--ui-ease-emphasized` token for snapshot movement. Base calls Lumen's `bindLumenRouteMotion`
-(`@santi020k/lumen-astro/route-motion`) with `stripLocale` and numbered archive pages, so it
-marks each swap's direction on the destination root (`data-ui-route-motion`, plus
-`data-ui-route-glide` when the header section changes). The header's section links carry
+(`@santi020k/lumen-astro/route-motion`) with the site's options in `src/utils/route-motion.ts`
+(`stripLocale` and numbered archive pages), so it marks each swap's direction on the destination
+root (`data-ui-route-motion`, plus `data-ui-route-glide` when the header section changes).
+`src/utils/__tests__/route-motion.test.ts` resolves the site's moves with the same options through
+Lumen Core's pure `resolveLumenRouteMove`. The header's section links carry
 `data-ui-route-section`, and Lumen Core's `route-motion.css` pans, rises, or settles the page
 snapshots; `view-transitions.css` keeps the header dot glide and a plain fade for
 unmarked transitions. Destination documents receive

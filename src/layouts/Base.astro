@@ -286,7 +286,7 @@ const cloudflareBeacon =
 
       import { bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
 
-      import { stripLocale } from '@/i18n'
+      import { siteRouteMotion } from '@/utils/route-motion'
 
       let anchoringFrame = 0
       let followsFragment = false
@@ -294,7 +294,7 @@ const cloudflareBeacon =
       // Mark each page change with the way it moves for Lumen's route-motion presets: the
       // header's section links, in menu order, are the map, numbered archive pages pan, and the
       // same page in another language only fades.
-      bindLumenRouteMotion({ archivePages: true, normalizePath: stripLocale })
+      bindLumenRouteMotion(siteRouteMotion)
 
       // Keyboard focus can still be scrolling the outgoing page. Stop that
       // animation before loading the next document so queued compositor updates
