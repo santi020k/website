@@ -286,6 +286,8 @@ const cloudflareBeacon =
 
       import { bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
 
+      import { finishOpeningsOnKeyboardFocus } from '@/utils/opening-focus'
+      import { keepPressedRevealsInPlace } from '@/utils/reveal-press'
       import { siteRouteMotion } from '@/utils/route-motion'
 
       let anchoringFrame = 0
@@ -295,6 +297,11 @@ const cloudflareBeacon =
       // header's section links, in menu order, are the map, numbered archive pages pan, and the
       // same page in another language only fades.
       bindLumenRouteMotion(siteRouteMotion)
+
+      // A mouse press inside a reveal that is still entering keeps its target under the pointer.
+      keepPressedRevealsInPlace(document)
+      // Keyboard focus inside main finishes the page opening, so it never lands on unpainted content.
+      finishOpeningsOnKeyboardFocus(document)
 
       // Keyboard focus can still be scrolling the outgoing page. Stop that
       // animation before loading the next document so queued compositor updates
