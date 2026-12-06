@@ -582,7 +582,8 @@ main:has([data-article-skip]:focus) {
 }
 
 /* ─── Continuation: series, share, discussion, mentions ─────────────────────── */
-[data-post-continuation] > * + * {
+/* Astro places the comments module script ahead of the closing group, so the rhythm skips scripts. */
+[data-post-continuation] > :not(script) ~ :not(script) {
   margin-top: clamp(3.5rem, 6vw, 5rem);
 }
 
