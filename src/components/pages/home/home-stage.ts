@@ -89,7 +89,9 @@ const pinStage = () => {
 
   timeline
     .to(stage, { scale: 0.62, borderRadius: 28, boxShadow: '0 40px 120px -30px hsl(0 0% 4% / 0.65)' }, 0)
-    .to(stage.querySelector('[data-mono-hero-scroll]'), { autoAlpha: 0, duration: 0.15 }, 0)
+    // An explicit start: the cue's CSS opening (openings.css) still holds it at opacity 0 when this
+    // timeline records its start values, which would otherwise keep it hidden at the top.
+    .fromTo(stage.querySelector('[data-mono-hero-scroll]'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.15 }, 0)
     .fromTo(
       tiles,
       { scale: 1.15, autoAlpha: 0.3 },
