@@ -189,7 +189,7 @@ const breadcrumbs = [
           </a>
         </div>
 
-        <h1 id="case-heading" class="mono-title" data-case-stage-title data-mono-stage-title lang={project.data.contentLocale}>
+        <h1 aria-label={`${titleBody}.`} id="case-heading" class="mono-title" data-case-stage-title data-mono-stage-title lang={project.data.contentLocale}>
           <SplitText {...opening} text={titleBody} /><span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
         </h1>
 

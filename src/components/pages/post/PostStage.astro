@@ -82,7 +82,7 @@ const hasCover = Boolean(post.data.coverImage)
   data-size="display"
 >
   <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
-    <h1 id="post-heading" lang={contentLocale} class="p-name mono-title" data-mono-stage-title data-post-stage-title data-scale={titleScale}>
+    <h1 aria-label={title} id="post-heading" lang={contentLocale} class="p-name mono-title" data-mono-stage-title data-post-stage-title data-scale={titleScale}>
       <SplitText {...opening} text={titleBody} />{titleBody !== title && (
         <span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
       )}

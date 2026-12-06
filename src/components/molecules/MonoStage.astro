@@ -54,6 +54,9 @@ const withoutStop = (text: string) => (text.endsWith('.') ? text.slice(0, -1) : 
 const titleBody = subtitle === undefined ? withoutStop(title) : title
 const subtitleBody = subtitle === undefined ? undefined : withoutStop(subtitle)
 const hasStop = lastLine.endsWith('.')
+// Each split run carries its own screen-reader label, and browsers join those labels with spaces
+// ("Title ."), so the heading names the whole title as it reads.
+const accessibleTitle = subtitle === undefined ? title : `${title} ${subtitle}`
 // The opening raises the title, then its stop and soft subtitle, letter by letter on desktop
 // (styles/partials/openings.css): each run continues the previous run's stagger.
 const titleLetters = splitLumenText(titleBody, { by: 'char' }).count
@@ -98,7 +101,7 @@ const hasIntro = Astro.slots.has('default')
 
     {hasMeta && <div data-mono-stage-meta><slot name="meta" /></div>}
 
-    <h1 id={headingId} class="mono-title" data-mono-stage-title>
+    <h1 aria-label={accessibleTitle} id={headingId} class="mono-title" data-mono-stage-title>
       <SplitText {...opening} text={titleBody} />{subtitle === undefined && hasStop && (
         <span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
       )}{count !== undefined && (

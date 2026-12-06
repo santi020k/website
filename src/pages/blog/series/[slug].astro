@@ -150,7 +150,7 @@ const bridge = [
         <span>{t('series.readingEstimate', { minutes: readingMinutes })}</span>
       </div>
 
-      <h1 id="series-entry-heading" class="mono-title" data-mono-stage-title lang={seriesLang}>
+      <h1 aria-label={titleStop ? `${titleBody}.` : titleBody} id="series-entry-heading" class="mono-title" data-mono-stage-title lang={seriesLang}>
         <SplitText {...opening} text={titleBody} />{titleStop && (
           <span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
         )}{(
