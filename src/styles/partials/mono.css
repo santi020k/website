@@ -394,6 +394,23 @@
    (openings.css) and sheet timelines, and the GSAP pins on home and /about/. Without JavaScript,
    or with reduced motion, every element above is already at rest. */
 
+/* SplitText paints its letters as generated content in hidden, unselectable boxes, and their
+   mask reaches 0.3em past the line so rising letters are never cut. At poster sizes that reach
+   would take presses meant for whatever sits under a title, so presses pass through the letters to
+   the heading or to the content below. */
+.ui-split-text__visual {
+  pointer-events: none;
+}
+
+/* Lumen's Parallax zooms its image so the drift never shows an edge, and keeps that zoom when
+   motion is reduced. Without the drift the zoom only crops, so covers and archived captures show
+   whole and at rest, as they did before Lumen drove the motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-parallax > :not(:where(figcaption, .ui-parallax)) {
+    scale: none;
+  }
+}
+
 /* Pills and text links that a Lumen reveal moves keep their entrance: their own transitions
    (mono-pill above, a[data-text-link] in utilities.css) would otherwise replace the reveal's
    opacity and transform transitions, so they would pop in instead of rising. */
