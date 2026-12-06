@@ -121,7 +121,9 @@ test.describe('Reveal groups on viewport entry', () => {
   })
 
   test.describe('at 1440px and 100% text', () => {
-    test.use({ viewport: { width: 1440, height: 900 } })
+    // A short desktop viewport keeps the nine-row index well taller than the viewport, so 15% of
+    // the viewport and 15% of the list are far enough apart to tell which one starts the reveal.
+    test.use({ viewport: { width: 1440, height: 600 } })
 
     test('a tall group reveals once it fills a fifth of the viewport', async ({ page }) => {
       await openWithTextSize(page, '/portfolio/', 100)

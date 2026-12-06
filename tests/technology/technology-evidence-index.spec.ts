@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+import { overflowingCopy } from '../helpers/rendering'
+
 for (const theme of ['light', 'dark'] as const) {
   test(`Evidence chapters preserve readable section context in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
@@ -25,24 +27,7 @@ for (const theme of ['light', 'dark'] as const) {
           document.documentElement.style.fontSize = `${value}%`
           await document.fonts.ready
         }, size)
-        const overflow = await chapters.evaluateAll(elements =>
-          elements.flatMap(element => {
-            const bounds = element.getBoundingClientRect()
-
-            return [...element.querySelectorAll('h2, p')]
-              .filter(copy => {
-                const range = document.createRange()
-
-                range.selectNodeContents(copy)
-                return [...range.getClientRects()].some(
-                  rect =>
-                    rect.width > 0 &&
-                    (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1)
-                )
-              })
-              .map(copy => copy.textContent)
-          })
-        )
+        const overflow = await overflowingCopy(chapters, 'h2, p', { bottom: true })
 
         expect(overflow, `Chapter copy must fit at ${width}px and ${size}%`).toEqual([])
       }

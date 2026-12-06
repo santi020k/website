@@ -17,6 +17,17 @@ const settledBox = async (locator: Locator) => {
   return previous
 }
 
+// A text link that a Lumen reveal moves also carries the reveal's opacity and transform
+// transitions (styles/partials/mono.css), so read the duration of its own color feedback.
+const transitionDuration = (locator: Locator, property: string) =>
+  locator.evaluate((element, name) => {
+    const style = getComputedStyle(element)
+    const durations = style.transitionDuration.split(', ')
+    const index = style.transitionProperty.split(', ').indexOf(name)
+
+    return index === -1 ? 'none' : durations[index % durations.length]
+  }, property)
+
 // v6 home text actions: the stage's "See selected work", the about and recommendations links,
 // then the footer's text links.
 const textActions = [
@@ -65,7 +76,7 @@ test.describe('Pointer text-link feedback', () => {
         await expect(label).toHaveCSS('background-size', '0% 1px')
         const before = await settledBox(link)
         const icons = await link.locator('svg').evaluateAll(elements => elements.map(element => element.outerHTML))
-        await expect(link).toHaveCSS('transition-duration', '0.48s')
+        await expect.poll(() => transitionDuration(link, 'color')).toBe('0.48s')
         await expect(label).toHaveCSS('transition-duration', '0.48s')
         await expect(label).toHaveCSS('transition-property', 'background-size')
 

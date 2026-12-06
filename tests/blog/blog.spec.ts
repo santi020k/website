@@ -282,21 +282,36 @@ test.describe('Blog page', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     const latest = page.locator('[data-latest-link]')
     const image = latest.locator('[data-blog-latest-frame] img')
+    const frame = latest.locator('[data-blog-latest-frame]')
+    // Lumen's curtain settles the frame's media child, which is the <picture> around the image.
+    const media = frame.locator(':scope > :is(picture, img)')
+    // v6 frames lean their image in on hover (mono-frame's scale), inside a fixed crop. The crop
+    // and the image's layout box are what must stay still.
+    const imageLayout = () =>
+      image.evaluate(element =>
+        element instanceof HTMLElement
+          ? [element.offsetLeft, element.offsetTop, element.offsetWidth, element.offsetHeight]
+          : []
+      )
     const card = page.locator('[data-blog-index-item]').filter({
       has: page.locator('a[href="/blog/open-sourcing-santi020k-auth-cloudflare/"]')
     })
 
-    // The curtain reveal settles the cover from 1.2x; measure it once it rests.
+    // The curtain reveal settles the cover from 1.08x; measure it once it rests.
     const untransformed = /^(?:none|matrix\(1, 0, 0, 1, 0, 0\))$/u
-    const coverTransform = () => image.evaluate(element => getComputedStyle(element).transform)
+    const coverTransform = () => media.evaluate(element => getComputedStyle(element).transform)
     await latest.scrollIntoViewIfNeeded()
     await expect(image).toBeVisible()
     await expect.poll(coverTransform).toMatch(untransformed)
-    const originalBounds = await image.boundingBox()
+    const originalBounds = await frame.boundingBox()
+    const originalLayout = await imageLayout()
 
+    expect(originalLayout).toHaveLength(4)
     await latest.hover()
+    await expect(media).toHaveCSS('transform', untransformed)
     await expect(image).toHaveCSS('transform', untransformed)
-    expect(await image.boundingBox()).toEqual(originalBounds)
+    expect(await frame.boundingBox()).toEqual(originalBounds)
+    expect(await imageLayout()).toEqual(originalLayout)
     await card.scrollIntoViewIfNeeded()
     await expect(card.locator('[data-blog-row-excerpt]')).toHaveText(
       'A reusable authentication foundation for Cloudflare apps, with email codes, passkeys, and separate accounts for every product.'

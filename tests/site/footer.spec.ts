@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { overflowingCopy } from '../helpers/rendering'
 
 for (const theme of ['light', 'dark']) {
   test(`footer distinguishes a parent section from the current page in ${theme}`, async ({ page }) => {
@@ -223,22 +224,8 @@ for (const theme of ['light', 'dark'] as const) {
         const contact = page.getByRole('region', { name: 'Let’s talk.' })
 
         await expect(contact.getByRole('link')).toHaveCount(path === '/privacy/' ? 0 : 3)
-        const clipped = await page.evaluate(() =>
-          [...document.querySelectorAll('[data-site-footer], [data-mono-contact]')].flatMap(surface => {
-            const bounds = surface.getBoundingClientRect()
-
-            return [...surface.querySelectorAll('p, h2, a')].flatMap(item => {
-              const range = document.createRange()
-
-              range.selectNodeContents(item)
-              return [...range.getClientRects()].some(
-                rect => rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
-              )
-                ? [item.textContent]
-                : []
-            })
-          })
-        )
+        // Measures painted copy only: a split title's screen-reader label is laid out on one line.
+        const clipped = await overflowingCopy(page.locator('[data-site-footer], [data-mono-contact]'), 'p, h2, a')
 
         expect(clipped, `${path} at ${width}px with enlarged text`).toEqual([])
         for (const link of await contact.getByRole('link').all()) {

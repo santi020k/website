@@ -38,21 +38,36 @@ for (const locale of ['en', 'es'] as const) {
         }, textSize)
         expect(
           await label.evaluate(element => {
-            const text = element.firstChild
-            if (text?.nodeType !== Node.TEXT_NODE) throw new Error('Expected a text section label')
             const bounds = element.getBoundingClientRect()
-            return [...(text.textContent ?? '').matchAll(/\S+/gu)]
-              .filter(match => {
+            // A split title paints each word as one box of letters; a plain title is a text node.
+            const words = [...element.querySelectorAll('.ui-split-text__word')]
+            const textWords = () => {
+              const text = element.firstChild
+              if (text?.nodeType !== Node.TEXT_NODE) throw new Error('Expected a section label')
+              return [...(text.textContent ?? '').matchAll(/\S+/gu)].map(match => {
                 const range = document.createRange()
                 range.setStart(text, match.index)
                 range.setEnd(text, match.index + match[0].length)
-                const rectangles = [...range.getClientRects()]
-                return (
+                return { rectangles: [...range.getClientRects()], word: match[0] }
+              })
+            }
+            const boxes =
+              words.length > 0
+                ? words.map(word => ({
+                    rectangles: [...word.getClientRects()],
+                    word: [...word.querySelectorAll('[data-ui-split-value]')]
+                      .map(item => item.getAttribute('data-ui-split-value'))
+                      .join('')
+                  }))
+                : textWords()
+            if (boxes.length === 0) throw new Error('Expected section label words')
+            return boxes
+              .filter(
+                ({ rectangles }) =>
                   new Set(rectangles.map(rectangle => rectangle.top)).size !== 1 ||
                   rectangles.some(rectangle => rectangle.left < bounds.left - 1 || rectangle.right > bounds.right + 1)
-                )
-              })
-              .map(match => match[0])
+              )
+              .map(({ word }) => word)
           }),
           `${locale} label at ${width}px and ${textSize} text`
         ).toEqual([])

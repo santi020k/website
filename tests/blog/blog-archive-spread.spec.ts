@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
-import { waitForFonts } from '../helpers/rendering'
+import { overflowingCopy, waitForFonts } from '../helpers/rendering'
 
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
@@ -57,20 +57,7 @@ for (const locale of ['en', 'es'] as const) {
           document.documentElement.style.fontSize = `${value}%`
           await document.fonts.ready
         }, size)
-        expect(
-          await hero.evaluate(element => {
-            const bounds = element.getBoundingClientRect()
-
-            return [...element.querySelectorAll('h1, p, a')].every(copy => {
-              const range = document.createRange()
-
-              range.selectNodeContents(copy)
-              return [...range.getClientRects()].every(
-                rect => rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1
-              )
-            })
-          })
-        ).toBe(true)
+        expect(await overflowingCopy(hero, 'h1, p, a')).toEqual([])
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }
       await page.setViewportSize({ width: 1440, height: 1100 })
