@@ -398,6 +398,7 @@ export const pageMessages = {
   'home.mono.marquee.lead': { en: 'Lead teams', es: 'Liderar equipos' },
   'home.mono.marquee.ship': { en: 'Ship tools', es: 'Lanzar herramientas' },
   'home.mono.marquee.teach': { en: 'Share what works', es: 'Compartir lo que funciona' },
+  'home.mono.marquee.pause': { en: 'Pause animation', es: 'Pausar animación' },
   'home.mono.contact.label': { en: 'Contact', es: 'Contacto' },
   'home.mono.contact.title': { en: 'Let’s talk.', es: 'Conversemos.' },
   'home.mono.contact.description': {

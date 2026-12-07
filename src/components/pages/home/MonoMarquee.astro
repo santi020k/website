@@ -3,7 +3,8 @@
  * A band of poster-scale words that drifts sideways and follows the scroll: Lumen's Marquee
  * speeds it up with scroll velocity and reverses it while scrolling up (`velocity="follow"`).
  * Decorative: the same disciplines are listed in the opening, so the band is hidden from
- * assistive technology. With reduced motion it rests as a single line.
+ * assistive technology. It moves for longer than five seconds, so Lumen's pause control stays on
+ * (WCAG 2.2.2). With reduced motion it rests as a single line.
  */
 import Marquee from '@santi020k/lumen-astro/components/Marquee'
 import { getLocale } from '@/i18n'
@@ -23,7 +24,7 @@ const words = [
   duration={38}
   items={words}
   outline="alternate"
-  pauseControl={false}
+  pauseLabel={t('home.mono.marquee.pause')}
   separator="✦"
   velocity="follow"
 />
