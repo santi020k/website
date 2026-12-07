@@ -37,7 +37,10 @@ const activePath = [...navLinks, ...resourceLinks]
   <div class="maker-footer-shell">
     <div class="maker-footer-directory">
       <div class="maker-footer-identity">
-        <a class="maker-footer-wordmark" href="https://santi020k.com" aria-label="Santiago Molina — santi020k">santi<span data-footer-wordmark-suffix>020k</span><span>.</span></a>
+        {/* One word that scales with the footer (footer.css). Firefox sizes its flex items a hair
+            under their tracked-in text, so `overflow-wrap: anywhere` on a narrow footer split it
+            into "sant" and "i"; it never wraps. */}
+        <a class="maker-footer-wordmark whitespace-nowrap" href="https://santi020k.com" aria-label="Santiago Molina — santi020k">santi<span data-footer-wordmark-suffix>020k</span><span>.</span></a>
         <p>{t('shared.engineerMakerAlwaysCurious')}</p>
         <p class="maker-footer-location">{t('shared.location')}</p>
         <a class="maker-footer-resume" data-text-link href={localizePath(siteConfig.contact.resume, locale)}><span data-text-link-label>{t('shared.viewResume')}</span><ArrowExchange direction="up-right" /></a>

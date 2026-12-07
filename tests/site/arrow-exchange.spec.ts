@@ -232,7 +232,14 @@ test.describe('Pointer arrow exchange', () => {
 
         expect(settled.glyphs[1]?.x).toBeCloseTo(resting.glyphs[0]?.x ?? Number.NaN, 2)
         expect(settled.glyphs[1]?.y).toBeCloseTo(resting.glyphs[0]?.y ?? Number.NaN, 2)
-        expect(settled.bounds, selector).toEqual(resting.bounds)
+        // The header pill's disc ends its hover rotated 45°. Firefox snaps a transformed box to its
+        // 1/60px layout unit, so the rotated box's centre can sit up to half that unit (≈0.008px)
+        // from the resting one; the layout size stays exact.
+        expect(settled.bounds, selector).toEqual({
+          ...resting.bounds,
+          x: expect.closeTo(resting.bounds.x, 1),
+          y: expect.closeTo(resting.bounds.y, 1)
+        })
         expect(await action.boundingBox(), selector).toEqual(buttonBounds)
         await expect(arrow).toHaveAttribute('aria-hidden', 'true')
 

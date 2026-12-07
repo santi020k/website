@@ -194,16 +194,23 @@ test.describe('navigation warm-up', () => {
   test('prefetches the primary pages while idle', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
 
+    // Astro warms a page with <link rel="prefetch"> where the engine supports it and with a
+    // low-priority fetch in WebKit, which has no link prefetch, so count the page requests that
+    // leave the document instead of the link elements. Pages are the only trailing-slash URLs.
+    const requestedPages: string[] = []
+
+    page.on('request', request => {
+      const { pathname } = new URL(request.url())
+
+      if (!request.isNavigationRequest() && pathname.endsWith('/')) requestedPages.push(pathname)
+    })
     await page.goto('/blog/')
 
     const primaryPages = ['/', '/about/', '/work/', '/projects/', '/travel/', '/work-with-me/']
-    const prefetched = () =>
-      page
-        .locator('head link[rel="prefetch"]')
-        .evaluateAll(links => links.map(link => new URL(link.getAttribute('href') ?? '', location.href).pathname))
+    const prefetched = () => [...requestedPages]
 
     // Every primary page except the current one, each once.
     await expect.poll(prefetched).toEqual(expect.arrayContaining(primaryPages))
-    expect(await prefetched()).toHaveLength(primaryPages.length)
+    expect(prefetched()).toHaveLength(primaryPages.length)
   })
 })
