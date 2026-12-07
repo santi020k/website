@@ -131,8 +131,8 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   shared contact panel just above it (see [Studio pages](#studio-pages)), and utility routes
   end on the footer alone. On every route it is the last sheet: as it enters, its
   arc flattens from the deep `mono-sheet` curve and its content drifts up from under the
-  edge. `SiteFooter`'s own script scrubs `--footer-rise` from 1 to 0, and it finishes by the end of the page even when the footer is
-  shorter than the viewport. A faint rim keeps the arc legible over night
+  edge. `SiteFooter`'s own script scrubs `--footer-rise` from 1 to 0, and it finishes by the
+  end of the page even when the footer is shorter than the viewport. A faint rim keeps the arc legible over night
   sections. Reduced motion, no JavaScript, and short pages whose footer is visible on load
   get the settled footer; keyboard focus inside it settles the content, so a focused link
   is never clipped.
@@ -178,8 +178,10 @@ inside a `RevealGroup`, so they stay selectable and translatable. Groups and row
 with `RevealGroup` and `ScrollReveal`; work frames reveal under Lumen's curtain and settle from
 a slight zoom; covers drift with `Parallax`; year marks roll on the `AnimatedNumber` odometer;
 the marquee speeds up with scroll velocity (`Marquee`) and keeps Lumen's pause control, since it
-moves for longer than five seconds (WCAG 2.2.2); buttons stay still. Sheets flatten on CSS scroll timelines. GSAP's ScrollTrigger runs only for the two
-pinned scenes that Lumen does not cover: the home stage that shrinks into a card over the
+moves for longer than five seconds (WCAG 2.2.2); buttons stay still. Sheets flatten on CSS
+scroll timelines, and keyboard focus that finishes the page openings leaves them, and Lumen's
+Parallax, following the scroll. GSAP's ScrollTrigger runs only for the two pinned scenes that
+Lumen does not cover: the home stage that shrinks into a card over the
 drifting mosaic (`home-stage.ts`) and the `/about/` chapters rail (`about-rail.ts`), each
 loaded only by the component that renders it, on desktop with motion allowed.
 

@@ -6,7 +6,20 @@ interface FakeAnimation extends EntranceAnimation {
   finished: boolean
 }
 
-const animate = (target: Element, { css = true, iterations = 1, playState = 'running' } = {}): FakeAnimation => {
+interface AnimateOptions {
+  css?: boolean
+  iterations?: number
+  playState?: string
+  timeline?: object
+}
+
+// The page's own timeline; scroll-driven animations run on a scroll or view timeline instead.
+const documentTimeline = { currentTime: 0 }
+
+const animate = (
+  target: Element,
+  { css = true, iterations = 1, playState = 'running', timeline = documentTimeline }: AnimateOptions = {}
+): FakeAnimation => {
   const animation: FakeAnimation = {
     ...(css ? { animationName: 'mono-detail-rise' } : {}),
     effect: { getTiming: () => ({ iterations }), target },
@@ -14,7 +27,8 @@ const animate = (target: Element, { css = true, iterations = 1, playState = 'run
       animation.finished = true
     },
     finished: false,
-    playState
+    playState,
+    timeline
   }
 
   return animation
@@ -41,13 +55,23 @@ describe('finishEntrances', () => {
     const scripted = animate(main, { css: false })
     const done = animate(main, { playState: 'finished' })
 
-    finishEntrances(main, [inside, outside, looping, scripted, done])
+    finishEntrances(main, [inside, outside, looping, scripted, done], documentTimeline)
 
     expect(inside.finished).toBe(true)
     expect(outside.finished).toBe(false)
     expect(looping.finished).toBe(false)
     expect(scripted.finished).toBe(false)
     expect(done.finished).toBe(false)
+  })
+
+  // A sheet arc or a Parallax cover finished here would hold its end state for the rest of the page.
+  test('leaves scroll-driven animations following the scroll', () => {
+    const main = find('main', HTMLElement)
+    const sheetArc = animate(find('main a', HTMLAnchorElement), { timeline: { source: main } })
+
+    finishEntrances(main, [sheetArc], documentTimeline)
+
+    expect(sheetArc.finished).toBe(false)
   })
 })
 
@@ -60,12 +84,14 @@ describe('finishOpeningsOnKeyboardFocus', () => {
       '<a href="#main" id="skip">Skip</a><main id="main" tabindex="-1"><a href="/work/">Work</a></main>'
     opening = animate(find('main a', HTMLAnchorElement))
     Object.defineProperty(document, 'getAnimations', { configurable: true, value: () => [opening] })
+    Object.defineProperty(document, 'timeline', { configurable: true, value: documentTimeline })
     release = finishOpeningsOnKeyboardFocus(document)
   })
 
   afterEach(() => {
     release()
     Reflect.deleteProperty(document, 'getAnimations')
+    Reflect.deleteProperty(document, 'timeline')
     document.body.innerHTML = ''
   })
 
