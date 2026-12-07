@@ -7,8 +7,10 @@ Personal portfolio and blog for Santiago Molina (@santi020k).
 v6.0.0 was published on November 28, 2026 (tag `v6.0.0` on `f028a36f`). It opened the v6
 Monochrome design era: a new home page, a Selected work stage and gallery on `/work/`, and a
 shell (palette, Inter typography, header, footer, and fixed guides) that every route inherits.
-The active release branch is `release/v6.1.0` (from `f028a36f`): the Paraguayan residency guide
-and the post-launch search fixes. Follow
+v6.1.0 (tag `v6.1.0` on `4a20e6f2`, December 6, 2026) added the Paraguayan residency guide and the
+post-launch search fixes. The active release branch is `release/v6.2.0`, built on v6.1.0: the
+move to Lumen 6 with the neutral palette, the refreshed work history, and Lumen's Open light
+artwork. Follow
 [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
 The v5 design is frozen into `apps/v5` and `/history/` lists v6 as the current chapter. Preserve
 the v5 design in `apps/v5`; v1–v4 are frozen builds in `packages/website-history/archives/`

@@ -294,9 +294,10 @@ composition and content reports belong in this repository. Security reports foll
   `Avatar` through TestimonialCard. About-only styles create open two-column
   Reading rows that stack on narrow containers; complete quotes and author footers
   remain intact. The shared card and homepage keep their own presentations.
-- About photos and recommendations use Lumen `RevealGroup` with the shared slow
-  slide-up entrance, 90ms stagger, and the default threshold. Reduced-motion
-  and no-JavaScript content visibility remain owned by the existing Lumen runtime.
+- About photos reveal one frame at a time under Lumen's `ScrollReveal` curtain;
+  recommendations use `RevealGroup` with the shared slow slide-up entrance, 90ms
+  stagger, and the default threshold. Reduced-motion and no-JavaScript content
+  visibility remain owned by the existing Lumen runtime.
 - Site-specific interface icons use Lumen `Icon` when Lucide provides the mark. Third-party brand
   logos remain on `astro-icon` because Lucide intentionally excludes brand assets.
 - Reading layouts use Lumen `ScrollProgress` directly. Articles pass `targetId="article-content"`
