@@ -682,13 +682,13 @@
     "portfolio/datagran-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "3aa02ebde7d15d4c2326df385a3c61cd5ff6002579dc62f2bc5e1a472d483b8d",
-      "fingerprint": "dc16afc533e368bcef29d1e2528fb193da291cdbe61d1ba7b85c037f95ed8b34",
+      "fingerprint": "edf27e1f711903d0654e23266ab916e7ab62ecb4ab3f76e178a65c891bde393a",
       "output": "portfolio/datagran-logo.webp"
     },
     "portfolio/datagran.webp": {
       "baseDirectory": "public/og",
       "digest": "3aa02ebde7d15d4c2326df385a3c61cd5ff6002579dc62f2bc5e1a472d483b8d",
-      "fingerprint": "dc16afc533e368bcef29d1e2528fb193da291cdbe61d1ba7b85c037f95ed8b34",
+      "fingerprint": "edf27e1f711903d0654e23266ab916e7ab62ecb4ab3f76e178a65c891bde393a",
       "output": "portfolio/datagran.webp"
     },
     "portfolio/dep-beacon-logo.webp": {
@@ -1942,7 +1942,7 @@
     "pages/es--portfolio--datagran.webp": {
       "baseDirectory": "public/og",
       "digest": "0c4b25519f99462dc16660f53ddd614a9d211e0a0de430e742ddd9e37e445c68",
-      "fingerprint": "a9099721b7a60a67e396688b6d404d51e240f6b3ed103efb754296272887c8e4",
+      "fingerprint": "9c26b27f04b1f5f19dcbfea81d243989a3e0d8e0b98cb7670481c859a478c0ed",
       "output": "pages/es--portfolio--datagran.webp"
     },
     "pages/es--portfolio--dep-beacon.webp": {
