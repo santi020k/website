@@ -138,9 +138,11 @@ for (const width of [320, 375, 390, 768, 1024, 1088, 1200, 1280, 1440]) {
       expect(geometry.outset).toBeGreaterThan(0)
       expect(Math.abs(geometry.markLeft - geometry.left)).toBeLessThanOrEqual(1)
 
+      // Both edges allow half a pixel: Firefox lays out in 1/60px units, so a control that ends
+      // exactly at the bar can report 984.00003 against a 984 bar.
       for (const control of geometry.controls) {
         expect(control.left).toBeGreaterThanOrEqual(Math.max(0, geometry.left - geometry.outset) - 0.5)
-        expect(control.right).toBeLessThanOrEqual(geometry.right)
+        expect(control.right).toBeLessThanOrEqual(geometry.right + 0.5)
         expect(control.height).toBeGreaterThanOrEqual(44)
         expect(control.width).toBeGreaterThanOrEqual(44)
       }
