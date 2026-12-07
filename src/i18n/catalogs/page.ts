@@ -529,8 +529,8 @@ export const pageMessages = {
     es: 'Lanzamiento en 6 meses'
   },
   'page.ledAFivePersonFrontEnd': {
-    en: 'Led a five-person front-end team in a 20-developer company',
-    es: 'Lideré un equipo frontend de cinco personas en una empresa de 20 desarrolladores'
+    en: 'Led a front-end team of five developers in a 20-developer company',
+    es: 'Lideré un equipo frontend de cinco desarrolladores en una empresa de 20 desarrolladores'
   },
   'page.ledAThreePersonTeamFor': {
     en: 'Led a three-person team for about 20 months',
