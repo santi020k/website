@@ -197,7 +197,7 @@ for (const { width, textSize } of [
     await expect(frames).toHaveCount(3)
     // The photographs come before the recommendations, so read both pending states first.
     await expect(frames.first()).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
-    await expect(frames.first()).toHaveCSS('mask-size', /0%/u)
+    await expect(frames.first()).toHaveCSS('mask-size', '100% 0%')
     await expect(group).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
     await expect(group.locator(':scope > *').first()).toHaveCSS('opacity', '0')
     await group.locator(':scope > *').last().scrollIntoViewIfNeeded()
@@ -218,7 +218,7 @@ test('turning on reduced motion reveals all pending About content', async ({ pag
   const groups = page.locator(motionGroups)
 
   await expect(page.locator(revealGroup).locator(':scope > *').first()).toHaveCSS('opacity', '0')
-  await expect(page.locator(curtainFrames).first()).toHaveCSS('mask-size', /0%/u)
+  await expect(page.locator(curtainFrames).first()).toHaveCSS('mask-size', '100% 0%')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const group of await groups.all()) {
     await expectPainted(group)
