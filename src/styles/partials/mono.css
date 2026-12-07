@@ -411,6 +411,11 @@
   }
 }
 
+/* Lumen's local preference (`data-ui-motion="reduce"`) holds Parallax still as well. */
+[data-ui-motion="reduce"] .ui-parallax > :not(:where(figcaption, .ui-parallax)) {
+  scale: none;
+}
+
 /* Pills and text links that a Lumen reveal moves keep their entrance: their own transitions
    (mono-pill above, a[data-text-link] in utilities.css) would otherwise replace the reveal's
    opacity and transform transitions, so they would pop in instead of rising. */
