@@ -4,26 +4,18 @@ One page for the release in flight. The [deployment runbook](deployment.md) expl
 evidence from earlier releases lives in [`docs/archive/`](archive/README.md). Record new evidence in the
 pull request rather than growing a log here.
 
-## Current release: v6.2.0
+## Current release: none
 
-`release/v6.2.0` builds on published v6.1.0 (`4a20e6f2`); the v6.0.0 record is
-[v6.0.0 release](archive/v6-release-readiness.md), and v6.1.0's evidence is in its
-[release](https://github.com/santi020k/website/pull/175) and
-[version](https://github.com/santi020k/website/pull/176) pull requests. It moves the site to
-Lumen 6: the neutral monochrome palette replaces the lavender stages, and scroll motion moves from
-the GSAP engine to Lumen's reveals, split headings, parallax, odometer year marks, the home marquee
-(with its own pause control) and route-motion presets. GSAP loads only for the home stage pin and
-the `/about/` chapters rail, and Lenis is gone. It also tells the full story behind each role on
-`/work/` and the résumé in English and Spanish, refreshes Lumen's project artwork with its Open
-light identity, and moves `cross-spawn` and `minimatch` past their advisories. Two minor
-Changesets and one patch request v6.2.0; the Release workflow generates the version bump and
-changelog after integration into `main`.
+v6.2.0 was published on December 7, 2026 (`v6.2.0` on `1fe83713`); its record is
+[v6.2.0 release](archive/v6.2-release-readiness.md). No release branch is open. New work starts
+from `main` until the next `release/v<semver>` branch opens. When it does, name it here with its
+base commit and scope, and use the gates below.
 
 ### Carried forward
 
-- [ ] Fix the Firefox, WebKit and mobile Playwright failures from
-  [E2E Matrix run 46190186581](https://github.com/santi020k/website/actions/runs/46190186581),
-  accepted as 6.0.1 work.
+- [ ] Fix the Firefox, WebKit and mobile Playwright failures. On v6.2.0,
+  [E2E Matrix run 47743801796](https://github.com/santi020k/website/actions/runs/47743801796)
+  failed 29 of 40 shards; Chromium passed.
 - [ ] Retire `src/utils/reveal-press.ts` once Lumen stops snapping a reveal to rest when a pointer
   press focuses inside it, and drop the reduced-motion Parallax override in `partials/mono.css`
   once Lumen's Parallax rests without its zoom.
