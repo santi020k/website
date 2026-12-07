@@ -162,16 +162,13 @@ const workListSchema = createProjectCollectionSchema(
       <div class="mono-shell" data-work-stage-inner>
         <p class="mono-kicker"><span class="mono-label" data-work-eyebrow-copy>{t('work.mono.label')} {careerSpan}</span></p>
         <h1 id="work-heading" class="work-heading"><SplitText
-  by="char"
-  duration="scene"
-  maxDelay={500}
-  stagger={22}
-  text={t('work.mono.title')}
-  trigger="load"
-/><sup
-class="mono-count"
-aria-hidden="true"
-                                                                         >({workProjects.length})</sup></h1>
+            by="char"
+            duration="scene"
+            maxDelay={500}
+            stagger={22}
+            text={t('work.mono.title')}
+            trigger="load"
+          /><sup class="mono-count" aria-hidden="true">({workProjects.length})</sup></h1>
         <div data-work-stage-summary>
           <p>{t('page.goodSoftwareTakesMoreThanCode')}</p>
           <p>{t('page.iHelpTeamsTurnComplexProblems')}</p>
