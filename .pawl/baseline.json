@@ -957,10 +957,6 @@
     "src/components/molecules/ResumeEvidenceNote.astro": {
       "pawl/organize-imports": 1
     },
-    "src/components/motion/mono-motion.ts": {
-      "no-await-in-loop": 1,
-      "no-void": 2
-    },
     "src/components/motion/row-cover.ts": {
       "no-void": 1
     },
@@ -1500,9 +1496,6 @@
     "src/data/travel.ts": {
       "pawl/format": 1
     },
-    "src/data/work-with-me.ts": {
-      "pawl/format": 1
-    },
     "src/env.d.ts": {
       "@typescript-eslint/no-namespace": 1
     },
@@ -1568,9 +1561,6 @@
       "pawl/format": 1
     },
     "src/pages/feed.xml.ts": {
-      "pawl/format": 1
-    },
-    "src/pages/manifest.webmanifest.ts": {
       "pawl/format": 1
     },
     "src/pages/portfolio/[...slug].astro": {
@@ -1731,8 +1721,6 @@
       "biome:style/noDescendingSpecificity": 4
     },
     "src/styles/partials/mono.css": {
-      "biome:complexity/noImportantStyles": 1,
-      "biome:style/noDescendingSpecificity": 2,
       "biome:suspicious/noDuplicateProperties": 2
     },
     "src/styles/partials/nav.css": {
@@ -1961,27 +1949,23 @@
       "pawl/organize-imports": 1
     },
     "tests/about/about-collaboration.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/about/about-exploration.spec.ts": {
       "no-await-in-loop": 4,
       "pawl/format": 1
     },
     "tests/about/about-organization-index.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tests/about/about-personal-design.spec.ts": {
       "no-await-in-loop": 6
     },
     "tests/about/about-profile-highlights.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tests/about/about-working-modes.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/about/about.spec.ts": {
       "no-await-in-loop": 3
@@ -2003,8 +1987,7 @@
       "pawl/format": 1
     },
     "tests/accessibility/recovery-state-accessibility.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
+      "no-await-in-loop": 1
     },
     "tests/archive/archive-keyboard.spec.ts": {
       "no-await-in-loop": 1
@@ -2021,20 +2004,10 @@
     },
     "tests/archive/legacy-card-interactions.spec.ts": {
       "no-await-in-loop": 9,
-      "no-shadow": 1,
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 3
-    },
-    "tests/archive/legacy-project-reflow.spec.ts": {
-      "pawl/format": 1
-    },
-    "tests/archive/older-page-reading.spec.ts": {
-      "pawl/format": 1
+      "no-shadow": 1
     },
     "tests/archive/older-surface-interactions.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 1
+      "no-await-in-loop": 4
     },
     "tests/archive/website-history.spec.ts": {
       "no-await-in-loop": 3
@@ -2293,9 +2266,6 @@
     },
     "tests/helpers/offline-preview.ts": {
       "no-void": 1,
-      "pawl/format": 1
-    },
-    "tests/helpers/rendering.ts": {
       "pawl/format": 1
     },
     "tests/helpers/sharing.ts": {
@@ -2645,11 +2615,7 @@
       "no-await-in-loop": 1
     },
     "tests/site/theme-initialization.spec.ts": {
-      "no-shadow": 2,
-      "pawl/format": 1
-    },
-    "tests/site/theme-storage.spec.ts": {
-      "pawl/format": 1
+      "no-shadow": 2
     },
     "tests/site/view-transitions.spec.ts": {
       "no-await-in-loop": 3,
@@ -2813,7 +2779,7 @@
       "skipped": 0
     },
     "scripts/js/__tests__/translation-source.test.ts": {
-      "assertions": 12,
+      "assertions": 13,
       "skipped": 0
     },
     "scripts/js/__tests__/webmentions-render.test.ts": {
@@ -2845,7 +2811,7 @@
       "skipped": 0
     },
     "src/data/__tests__/series.test.ts": {
-      "assertions": 14,
+      "assertions": 17,
       "skipped": 0
     },
     "src/data/__tests__/social-pages.test.ts": {
@@ -2937,7 +2903,7 @@
       "skipped": 0
     },
     "src/plugins/__tests__/project-ledger.test.ts": {
-      "assertions": 14,
+      "assertions": 15,
       "skipped": 0
     },
     "src/plugins/__tests__/readable-tables.test.ts": {
@@ -2997,7 +2963,7 @@
       "skipped": 0
     },
     "src/utils/__tests__/frozen-archive.test.ts": {
-      "assertions": 9,
+      "assertions": 12,
       "skipped": 0
     },
     "src/utils/__tests__/full-text-search.test.ts": {
@@ -3030,6 +2996,10 @@
     },
     "src/utils/__tests__/og-draft-assets.test.ts": {
       "assertions": 4,
+      "skipped": 0
+    },
+    "src/utils/__tests__/opening-focus.test.ts": {
+      "assertions": 10,
       "skipped": 0
     },
     "src/utils/__tests__/pagination.test.ts": {
@@ -3084,6 +3054,10 @@
       "assertions": 6,
       "skipped": 0
     },
+    "src/utils/__tests__/reveal-press.test.ts": {
+      "assertions": 10,
+      "skipped": 0
+    },
     "src/utils/__tests__/route-motion.test.ts": {
       "assertions": 23,
       "skipped": 0
@@ -3121,7 +3095,7 @@
       "skipped": 0
     },
     "src/utils/__tests__/tags.test.ts": {
-      "assertions": 26,
+      "assertions": 28,
       "skipped": 0
     },
     "src/utils/__tests__/technologies.test.ts": {
@@ -3157,19 +3131,19 @@
       "skipped": 0
     },
     "tests/about/about-organization-index.spec.ts": {
-      "assertions": 11,
+      "assertions": 12,
       "skipped": 0
     },
     "tests/about/about-personal-design.spec.ts": {
-      "assertions": 31,
+      "assertions": 38,
       "skipped": 0
     },
     "tests/about/about-profile-highlights.spec.ts": {
-      "assertions": 13,
+      "assertions": 14,
       "skipped": 0
     },
     "tests/about/about-working-modes.spec.ts": {
-      "assertions": 7,
+      "assertions": 8,
       "skipped": 0
     },
     "tests/about/about.spec.ts": {
@@ -3229,7 +3203,7 @@
       "skipped": 0
     },
     "tests/archive/legacy-card-interactions.spec.ts": {
-      "assertions": 28,
+      "assertions": 29,
       "skipped": 0
     },
     "tests/archive/legacy-project-reflow.spec.ts": {
@@ -3241,7 +3215,7 @@
       "skipped": 0
     },
     "tests/archive/older-surface-interactions.spec.ts": {
-      "assertions": 27,
+      "assertions": 28,
       "skipped": 0
     },
     "tests/archive/website-history.spec.ts": {
@@ -3365,7 +3339,7 @@
       "skipped": 0
     },
     "tests/article/article-series-controls.spec.ts": {
-      "assertions": 22,
+      "assertions": 23,
       "skipped": 0
     },
     "tests/article/article-skip-link.spec.ts": {
@@ -3413,7 +3387,7 @@
       "skipped": 0
     },
     "tests/article/reading-affordances.spec.ts": {
-      "assertions": 7,
+      "assertions": 8,
       "skipped": 0
     },
     "tests/article/reading-control-accessibility.spec.ts": {
@@ -3493,7 +3467,7 @@
       "skipped": 0
     },
     "tests/blog/blog.spec.ts": {
-      "assertions": 103,
+      "assertions": 107,
       "skipped": 0
     },
     "tests/blog/content-calendar.spec.ts": {
@@ -3553,7 +3527,7 @@
       "skipped": 0
     },
     "tests/blog/series-reading.spec.ts": {
-      "assertions": 71,
+      "assertions": 73,
       "skipped": 0
     },
     "tests/blog/start-here.spec.ts": {
@@ -3570,6 +3544,10 @@
     },
     "tests/home/hero-first-paint.spec.ts": {
       "assertions": 2,
+      "skipped": 0
+    },
+    "tests/home/home-marquee.spec.ts": {
+      "assertions": 7,
       "skipped": 0
     },
     "tests/home/home-monochrome.spec.ts": {
@@ -3589,7 +3567,7 @@
       "skipped": 0
     },
     "tests/home/landing-frames.spec.ts": {
-      "assertions": 21,
+      "assertions": 25,
       "skipped": 0
     },
     "tests/i18n/i18n-collections.spec.ts": {
@@ -3661,7 +3639,7 @@
       "skipped": 0
     },
     "tests/pages/travel-countries.spec.ts": {
-      "assertions": 37,
+      "assertions": 38,
       "skipped": 0
     },
     "tests/pages/travel.spec.ts": {
@@ -3993,7 +3971,7 @@
       "skipped": 0
     },
     "tests/site/page-load-performance.spec.ts": {
-      "assertions": 9,
+      "assertions": 10,
       "skipped": 0
     },
     "tests/site/page-styles.spec.ts": {
@@ -4050,6 +4028,10 @@
     },
     "tests/site/sitemap.spec.ts": {
       "assertions": 11,
+      "skipped": 0
+    },
+    "tests/site/split-text-scope.spec.ts": {
+      "assertions": 4,
       "skipped": 0
     },
     "tests/site/stat-cards.spec.ts": {
