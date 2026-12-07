@@ -172,11 +172,13 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    glass card that slides in, and the banner line; the sheet hangs into it from above and
    the footer rises over it below.
 
-Motion is Lumen first. Section titles rise letter by letter with Lumen's `SplitText`; groups
-and rows stagger in with `RevealGroup` and `ScrollReveal`; work frames reveal under Lumen's
-curtain and settle from a slight zoom; covers drift with `Parallax`; year marks roll on the
-`AnimatedNumber` odometer; the marquee speeds up with scroll velocity (`Marquee`); buttons stay
-still. Sheets flatten on CSS scroll timelines. GSAP's ScrollTrigger runs only for the two
+Motion is Lumen first. Section titles rise letter by letter with Lumen's `SplitText`, which
+splits headings only: statements, banners and other body copy rise whole with `ScrollReveal` or
+inside a `RevealGroup`, so they stay selectable and translatable. Groups and rows stagger in
+with `RevealGroup` and `ScrollReveal`; work frames reveal under Lumen's curtain and settle from
+a slight zoom; covers drift with `Parallax`; year marks roll on the `AnimatedNumber` odometer;
+the marquee speeds up with scroll velocity (`Marquee`) and keeps Lumen's pause control, since it
+moves for longer than five seconds (WCAG 2.2.2); buttons stay still. Sheets flatten on CSS scroll timelines. GSAP's ScrollTrigger runs only for the two
 pinned scenes that Lumen does not cover: the home stage that shrinks into a card over the
 drifting mosaic (`home-stage.ts`) and the `/about/` chapters rail (`about-rail.ts`), each
 loaded only by the component that renders it, on desktop with motion allowed.
