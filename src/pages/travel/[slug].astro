@@ -17,7 +17,6 @@ import '@/styles/prose.css'
 import Parallax from '@santi020k/lumen-astro/components/Parallax'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
-import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import { getCountryNotebooks } from '@/data/country'
 import type { TravelCountry } from '@/data/travel'
@@ -133,9 +132,9 @@ const meta = {
             </RevealGroup>
           ) :
           (
-            <p class="mono-statement">
-              <SplitText by="word" duration="scene" stagger={60} text={t('home')} trigger="visible" />
-            </p>
+            <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+              <p class="mono-statement">{t('home')}</p>
+            </ScrollReveal>
           )}
       </section>
 
@@ -153,9 +152,9 @@ const meta = {
 
         {hasNotes && notes.language !== locale && <p data-country-language>{t(`written.${notes.language}`)}</p>}
         {notes.summary && (
-          <p class="mono-statement" data-country-summary lang={personalLanguage}>
-            <SplitText by="word" duration="scene" stagger={60} text={notes.summary} trigger="visible" />
-          </p>
+          <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+            <p class="mono-statement" data-country-summary lang={personalLanguage}>{notes.summary}</p>
+          </ScrollReveal>
         )}
         {notes.highlights.length > 0 && (
           <section data-country-highlights aria-labelledby="country-highlights-heading">

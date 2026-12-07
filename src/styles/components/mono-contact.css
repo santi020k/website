@@ -215,6 +215,13 @@
   text-wrap: balance;
 }
 
+/* The banner is a reveal wrapping its paragraph, so the paragraph takes the banner's type rather
+   than the base paragraph colour and wrapping. */
+[data-mono-contact-banner] > p {
+  color: inherit;
+  text-wrap: inherit;
+}
+
 /* Three columns need room for the banner beside the 20rem portrait and the 27rem card: below
    about 76rem its column fell under 11rem and the line broke into eight short rows, so the
    banner takes its own row instead. */

@@ -16,6 +16,7 @@ import '@/styles/pages/travel.css'
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
 import Parallax from '@santi020k/lumen-astro/components/Parallax'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import { travelPageDescription, travelSummary } from '@/data/travel'
@@ -126,9 +127,9 @@ const meta = {
           />
         </h2>
       </div>
-      <p class="mono-statement" data-travel-roots-lead>
-        <SplitText by="word" duration="scene" stagger={60} text={t('page.colombiaIsWhereIMFrom')} trigger="visible" />
-      </p>
+      <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+        <p class="mono-statement" data-travel-roots-lead>{t('page.colombiaIsWhereIMFrom')}</p>
+      </ScrollReveal>
       <RevealGroup animation="slide-up" data-travel-roots-copy distance="lg" duration="scene" stagger={90}>
         <p>{t('page.someCountriesAppearOnceOnThis')}</p>
         <p>{t('page.iMStartingThisJournalWith')}</p>

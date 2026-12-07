@@ -70,7 +70,10 @@ const periodOffset = splitLumenText(titleWords, { by: 'char' }).count
         </div>
       </ScrollReveal>
 
-      <p data-mono-contact-banner><SplitText by="word" duration="scene" maxDelay={900} stagger={50} text={t('home.mono.contact.banner')} trigger="visible" /></p>
+      {/* Body copy rises whole, so it stays selectable and translatable; the grid places the reveal. */}
+      <ScrollReveal animation="slide-up" data-mono-contact-banner duration="scene" style="--ui-reveal-distance: 2.5rem">
+        <p>{t('home.mono.contact.banner')}</p>
+      </ScrollReveal>
     </div>
   </div>
 </section>
