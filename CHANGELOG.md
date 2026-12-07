@@ -1,5 +1,27 @@
 # Changelog
 
+## 6.2.0
+
+### Minor Changes
+
+- [#178](https://github.com/santi020k/website/pull/178) [`c16d2d9`](https://github.com/santi020k/website/commit/c16d2d9705238f16d227bdfc42329c575d0f10f9) Thanks [@santi020k](https://github.com/santi020k)! - Tell the full story behind each role on `/work/` and the résumé, in English and Spanish. Nebular
+  names Cosmovisión Noticias, the El Dorado airport screens and Zeepod. Justbit covers the
+  three-person team and why the studio closed. Datagran mentions Y Combinator, the move from developer
+  to front-end lead, code review and performance with large datasets. PADS covers the front-end rescue
+  with the CTO and the scale of the business. Optic Power covers US clients, mentoring and a Unity
+  game. Void covers the launch within six months and leading a team of nearly 16. X Games is framed as a
+  contract. Team sizes are now metrics, and the About story places Justbit in 2017 and says teams of up to 16 people. Telefónica is spelled with its accent.
+
+- [#178](https://github.com/santi020k/website/pull/178) [`c16d2d9`](https://github.com/santi020k/website/commit/c16d2d9705238f16d227bdfc42329c575d0f10f9) Thanks [@santi020k](https://github.com/santi020k)! - Move the site to Lumen 6. The neutral monochrome palette from the style guide replaces the
+  lavender stages. Scroll motion moves from the GSAP engine to Lumen's reveals, split headings,
+  parallax, odometer year marks, a marquee with its own pause control and route-motion presets,
+  with page openings and sheet arcs in CSS. GSAP now loads only for the home stage pin and the
+  /about/ chapters rail, and Lenis is gone.
+
+### Patch Changes
+
+- [#178](https://github.com/santi020k/website/pull/178) [`c16d2d9`](https://github.com/santi020k/website/commit/c16d2d9705238f16d227bdfc42329c575d0f10f9) Thanks [@santi020k](https://github.com/santi020k)! - Refresh Lumen's project logo, covers, and social artwork with its Open light identity.
+
 ## 6.1.0
 
 ### Minor Changes
