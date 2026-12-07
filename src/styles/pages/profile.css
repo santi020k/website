@@ -491,7 +491,8 @@
   overflow-wrap: break-word;
 }
 
-[data-profile-manifesto-line] h3 > span {
+/* Lumen's SplitText renders its own span, so the soft continuation takes an explicit hook. */
+[data-profile-manifesto-continuation] {
   color: hsl(var(--ink-soft));
 }
 

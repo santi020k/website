@@ -37,7 +37,7 @@ const letters = (text: string) => splitLumenText(text, { by: 'char' }).count
     {lines.map(({ body, subtitle, title }, index) => (
       <li data-profile-manifesto-line>
         <span data-profile-manifesto-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
-        <h3 class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={title} trigger="visible" />{subtitle && <span> <SplitText by="char" duration="scene" maxDelay={900} offset={letters(title)} stagger={22} text={subtitle} trigger="visible" /></span>}</h3>
+        <h3 class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={title} trigger="visible" />{subtitle && <span data-profile-manifesto-continuation> <SplitText by="char" duration="scene" maxDelay={900} offset={letters(title)} stagger={22} text={subtitle} trigger="visible" /></span>}</h3>
         <p>{body}</p>
         <ScrollReveal animation="rule" duration="scene" data-profile-manifesto-rule aria-hidden="true" />
       </li>
