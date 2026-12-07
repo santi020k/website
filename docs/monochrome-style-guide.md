@@ -424,8 +424,9 @@ same display from the Spanish catalogs.
 
 - Keyboard focus draws one complete ring around each work card; pointer focus draws none.
 - Decorative counts, column marks, guides, and the pointer label are hidden from assistive technology.
-- Letter-split headings are named by their words (`aria-label` set from the visible text,
-  decorative counts excluded) and their letter spans are hidden.
+- Letter-split headings are named by their words and their letter spans are hidden. A single
+  `SplitText` run names its heading through Lumen's screen-reader label; a heading built from
+  several runs takes an `aria-label` set from the visible text, decorative counts excluded.
 - No horizontal overflow at 320px or with 200% text; display type is container-sized.
 - Rows reflow rather than clip: grid tracks are `minmax(0, 1fr)`, display-size floors give way to
   `cqi` on phones, and a row's open read pill gives up its reserved width. Under 18rem the
