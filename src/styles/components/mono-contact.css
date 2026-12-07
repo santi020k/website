@@ -8,7 +8,6 @@
 /* The sheet hangs into this panel on its lower arc, so the panel starts under it by the
    deepest that arc gets. The glow is drawn in CSS, so it stays sharp at any width. */
 [data-mono-contact] {
-  --mono-curtain: var(--color-mono-night);
   --contact-tuck: clamp(4rem, 14vw, 13rem);
   /* The space between the panel's last line and the footer's settled edge. */
   --contact-close: calc(clamp(7rem, 12vw, 10rem) - 3.5rem);
@@ -214,6 +213,13 @@
   letter-spacing: -0.04em;
   text-align: right;
   text-wrap: balance;
+}
+
+/* The banner is a reveal wrapping its paragraph, so the paragraph takes the banner's type rather
+   than the base paragraph colour and wrapping. */
+[data-mono-contact-banner] > p {
+  color: inherit;
+  text-wrap: inherit;
 }
 
 /* Three columns need room for the banner beside the 20rem portrait and the 27rem card: below

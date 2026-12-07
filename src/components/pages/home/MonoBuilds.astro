@@ -1,6 +1,9 @@
 ---
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import RollText from '@/components/atoms/RollText.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
@@ -21,17 +24,14 @@ const t = pageTranslator(pageLocale)
 
 {projects.length > 0 && (
   <section class="mono-shell" data-mono-builds aria-labelledby="projects-heading" data-home-showcase="projects">
-    <div data-mono-section-heading data-mono-reveal>
+    <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
       <p class="mono-kicker"><span class="mono-label">{t('home.mono.builds.label')}</span></p>
-      <h2 id="projects-heading" class="mono-title">{t('home.mono.builds.title')}<sup
-class="mono-count"
-aria-hidden="true"
-                                                                                >({total})</sup></h2>
+      <h2 id="projects-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.builds.title')} trigger="visible" /><sup class="mono-count" aria-hidden="true">({total})</sup></h2>
       <div data-mono-section-aside>
         <p>{t('home.mono.builds.description')}</p>
         <a class="mono-pill" data-tone="outline" href={localizePath('/projects/', pageLocale)}><RollText>{t('page.allProjects')}</RollText></a>
       </div>
-    </div>
+    </RevealGroup>
 
     <ul data-mono-grid>
       {projects.map(project => {
@@ -40,9 +40,9 @@ aria-hidden="true"
         return (
           <li data-showcase-row>
             <a data-mono-grid-card data-mono-cursor={t('home.mono.builds.cursor')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
-              <div class="mono-frame" data-mono-grid-frame data-mono-mask>
+              <ScrollReveal animation="curtain" class="mono-frame" data-mono-grid-frame duration="scene">
                 {cover && <Image alt="" src={cover} widths={[480, 720, 960, 1280]} sizes="(min-width: 48rem) 48vw, 100vw" loading="lazy" />}
-              </div>
+              </ScrollReveal>
               <div data-mono-grid-caption>
                 <h3>{project.data.title}</h3>
                 <YearMark year={project.data.startingDate.getUTCFullYear()} />

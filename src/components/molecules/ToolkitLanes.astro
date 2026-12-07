@@ -4,6 +4,8 @@
  * then its technologies as chips with project counts. Shared by the toolkit on /work/ and the
  * stack on /projects/. Styles live in styles/components/toolkit-lanes.css.
  */
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+
 import ToolChip from '@/components/atoms/ToolChip.astro'
 import { createTechnologyLinks } from '@/data/project'
 import { getCachedProjects } from '@/utils/content'
@@ -36,19 +38,28 @@ const technologyLinks = createTechnologyLinks(await getCachedProjects())
 ---
 
 <div data-toolkit-lanes>
-  {lanes.map((lane, index) => (
-    <section aria-labelledby={`${idPrefix}-${lane.id}`} data-toolkit-lane={lane.id}>
-      <div data-toolkit-lane-head>
-        <span aria-hidden="true" data-toolkit-lane-index>({String(index + 1).padStart(2, '0')})</span>
-        <h3 id={`${idPrefix}-${lane.id}`}>{lane.title}</h3>
-        {lane.description && <p>{lane.description}</p>}
-      </div>
-      {/* A short lane rises chip by chip; a long one would take too long, so it stays put. */}
-      <ul aria-label={lane.listLabel ?? lane.title} data-motion-stagger={lane.items.length <= 12 ? '' : undefined} data-toolkit-lane-tags>
-        {lane.items.map(([name, count]) => (
-          <li><ToolChip count={count} href={localizePath(technologyLinks.href(name) ?? getTechnologyPath(name), locale)} label={name} /></li>
-        ))}
-      </ul>
-    </section>
-  ))}
+  {lanes.map((lane, index) => {
+    const listLabel = lane.listLabel ?? lane.title
+    const chips = lane.items.map(([name, count]) => (
+      <li><ToolChip count={count} href={localizePath(technologyLinks.href(name) ?? getTechnologyPath(name), locale)} label={name} /></li>
+    ))
+
+    return (
+      <section aria-labelledby={`${idPrefix}-${lane.id}`} data-toolkit-lane={lane.id}>
+        <div data-toolkit-lane-head>
+          <span aria-hidden="true" data-toolkit-lane-index>({String(index + 1).padStart(2, '0')})</span>
+          <h3 id={`${idPrefix}-${lane.id}`}>{lane.title}</h3>
+          {lane.description && <p>{lane.description}</p>}
+        </div>
+        {/* A short lane rises chip by chip; a long one would take too long, so it stays put. */}
+        {lane.items.length <= 12 ? (
+          <RevealGroup as="ul" animation="slide-up" aria-label={listLabel} data-toolkit-lane-tags distance="lg" duration="scene" stagger={90}>
+            {chips}
+          </RevealGroup>
+        ) : (
+          <ul aria-label={listLabel} data-toolkit-lane-tags>{chips}</ul>
+        )}
+      </section>
+    )
+  })}
 </div>

@@ -15,6 +15,10 @@ import { getPortfolioPath } from '@/utils/links'
 
 import '@/styles/pages/contact.css'
 
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+
 import { contactResultProjectIds, createFaqSchema } from '@/data/work-with-me'
 import { getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { getDirectContactMessage } from '@/i18n/intake'
@@ -84,7 +88,6 @@ const breadcrumbs = [
     structuredData,
     title: t('shared.workWithMe')
   }}
-  motion="page"
 >
   <ContactHero />
 
@@ -102,47 +105,50 @@ const breadcrumbs = [
           </span>
         </a>
       </h2>
-      <dl data-motion-stagger data-contact-details>
-        <div>
-          <dt class="mono-kicker"><span class="mono-label"><RollChars text={t('page.bookACall')} /></span></dt>
-          <dd>
-            <a class="mono-text-link" data-text-link href={siteConfig.contact.calendar} rel="noopener noreferrer" target="_blank">
-              <span data-text-link-label><RollText>{t('page.pickATimeOnMyCalendar')}</RollText></span>
-              <ArrowExchange direction="up-right" />
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt class="mono-kicker"><span class="mono-label"><RollChars text="WhatsApp" /></span></dt>
-          <dd>
-            <a class="mono-text-link" data-text-link href={localizePath(whatsappHref, pageLocale)} rel="noopener noreferrer" target="_blank">
-              <span data-text-link-label><RollText>{whatsappDisplay}</RollText></span>
-              <ArrowExchange direction="up-right" />
-            </a>
-            <span>{t('page.opensWhatsappWebOrTheApp')}</span>
-          </dd>
-        </div>
-        <div>
-          <dt class="mono-kicker"><span class="mono-label"><RollChars text={t('v6.contact.location')} /></span></dt>
-          <dd>Medellín, Colombia<span>{t('page.teamsWorldwideUtc5')}</span></dd>
-        </div>
-        <div>
-          <dt class="mono-kicker"><span class="mono-label"><RollChars text={shared('shared.elsewhere')} /></span></dt>
-          <dd>
-            <ul data-contact-elsewhere>
-              {elsewhere.map(({ href, label }) => (
-                <li>
-                  <a class="mono-text-link" data-text-link href={href} rel="noopener noreferrer me" target="_blank">
-                    <span data-text-link-label><RollText>{label}</RollText></span>
-                    <ArrowExchange direction="up-right" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <span>{t('page.forRecruitersAndFullerBriefs')}</span>
-          </dd>
-        </div>
-      </dl>
+      {/* A description list can only hold its dt/dd groups, so the details rise as one block. */}
+      <ScrollReveal animation="slide-up" distance="lg" duration="scene">
+        <dl data-contact-details>
+          <div>
+            <dt class="mono-kicker"><span class="mono-label"><RollChars text={t('page.bookACall')} /></span></dt>
+            <dd>
+              <a class="mono-text-link" data-text-link href={siteConfig.contact.calendar} rel="noopener noreferrer" target="_blank">
+                <span data-text-link-label><RollText>{t('page.pickATimeOnMyCalendar')}</RollText></span>
+                <ArrowExchange direction="up-right" />
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="mono-kicker"><span class="mono-label"><RollChars text="WhatsApp" /></span></dt>
+            <dd>
+              <a class="mono-text-link" data-text-link href={localizePath(whatsappHref, pageLocale)} rel="noopener noreferrer" target="_blank">
+                <span data-text-link-label><RollText>{whatsappDisplay}</RollText></span>
+                <ArrowExchange direction="up-right" />
+              </a>
+              <span>{t('page.opensWhatsappWebOrTheApp')}</span>
+            </dd>
+          </div>
+          <div>
+            <dt class="mono-kicker"><span class="mono-label"><RollChars text={t('v6.contact.location')} /></span></dt>
+            <dd>Medellín, Colombia<span>{t('page.teamsWorldwideUtc5')}</span></dd>
+          </div>
+          <div>
+            <dt class="mono-kicker"><span class="mono-label"><RollChars text={shared('shared.elsewhere')} /></span></dt>
+            <dd>
+              <ul data-contact-elsewhere>
+                {elsewhere.map(({ href, label }) => (
+                  <li>
+                    <a class="mono-text-link" data-text-link href={href} rel="noopener noreferrer me" target="_blank">
+                      <span data-text-link-label><RollText>{label}</RollText></span>
+                      <ArrowExchange direction="up-right" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <span>{t('page.forRecruitersAndFullerBriefs')}</span>
+            </dd>
+          </div>
+        </dl>
+      </ScrollReveal>
     </section>
 
     <section id="ways-to-work" class="mono-shell" aria-labelledby="ways-to-work-heading" data-contact-services>
@@ -150,10 +156,10 @@ const breadcrumbs = [
         <p>{t('page.fiveKindsOfWorkAllBuilt')}</p>
       </MonoHeading>
 
-      <ol data-motion-stagger data-services>
+      <RevealGroup as="ol" animation="slide-up" data-services distance="lg" duration="scene" stagger={90}>
         {workWithMeServices.map((service, index) => (
           <li data-service>
-            <span data-service-rule data-motion-rule aria-hidden="true" />
+            <ScrollReveal animation="rule" aria-hidden="true" data-service-rule duration="scene" />
             <span data-service-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
             <div data-service-summary>
               <h3>{service.title}</h3>
@@ -170,7 +176,7 @@ const breadcrumbs = [
             </div>
           </li>
         ))}
-      </ol>
+      </RevealGroup>
     </section>
   </div>
 
@@ -183,11 +189,11 @@ const breadcrumbs = [
           <ArrowExchange direction="right" />
         </a>
       </MonoHeading>
-      <ul data-motion-stagger data-results>
+      <RevealGroup as="ul" animation="slide-up" data-results distance="lg" duration="scene" stagger={90}>
         {results.map((result, index) => (
           <li>
             <a aria-describedby={`contact-result-${index}`} data-result href={localizePath(result.href, pageLocale)}>
-              <span data-result-rule data-motion-rule aria-hidden="true" />
+              <ScrollReveal animation="rule" aria-hidden="true" data-result-rule duration="scene" />
               {result.display.value && <span data-result-value>{result.display.value}</span>}
               <span data-result-label>{result.display.label}</span>
               <span data-result-project>{result.title}<ArrowExchange direction="up-right" /></span>
@@ -195,7 +201,7 @@ const breadcrumbs = [
             <p class="sr-only" id={`contact-result-${index}`}>{result.metric}</p>
           </li>
         ))}
-      </ul>
+      </RevealGroup>
     </div>
   </section>
 
@@ -208,7 +214,7 @@ const breadcrumbs = [
       <div data-contact-start-grid>
         <aside aria-labelledby="contact-process-label" data-contact-process>
           <figure data-contact-portrait>
-            <div class="mono-frame" data-mono-mask>
+            <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
               <Image
                 alt={t('about.hero.portraitAlt')}
                 format="webp"
@@ -219,13 +225,13 @@ const breadcrumbs = [
                 widths={[320, 480, 640, 880]}
               />
               <p class="mono-chip" aria-hidden="true"><RollChars text="Santiago Molina" /><span>Medellín</span></p>
-            </div>
+            </ScrollReveal>
           </figure>
           <p id="contact-process-label" class="mono-kicker"><span class="
             mono-label
           "
                                                             >{t('page.whatHappensNext')}</span></p>
-          <ol data-motion-stagger>
+          <RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90}>
             {workProcess.map((step, index) => (
               <li>
                 <span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
@@ -233,7 +239,7 @@ const breadcrumbs = [
                 <p>{step.body}</p>
               </li>
             ))}
-          </ol>
+          </RevealGroup>
         </aside>
 
         <ContactIntake />
@@ -254,10 +260,12 @@ const breadcrumbs = [
     <section id="contact-faq" class="mono-shell" aria-labelledby="contact-faq-heading" data-contact-faq>
       <div data-contact-faq-heading>
         <p class="mono-kicker"><span class="mono-label">{t('page.commonQuestions')}</span></p>
-        <h2 id="contact-faq-heading" class="mono-title">{t('page.beforeYouWrite')}<sup
-class="mono-count"
-aria-hidden="true"
-                                                                                  >({workWithMeFaq.length})</sup></h2>
+        <h2 id="contact-faq-heading" class="mono-title">
+          <SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('page.beforeYouWrite')} trigger="visible" /><sup
+            class="mono-count"
+            aria-hidden="true"
+          >({workWithMeFaq.length})</sup>
+        </h2>
         <p>{t('page.stillUnsureTheseAreTheQuestions')}</p>
         <a class="mono-pill" data-tone="outline" href="#start"><RollText>{t('page.writeAMessage')}</RollText></a>
       </div>

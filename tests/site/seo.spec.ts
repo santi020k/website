@@ -170,7 +170,7 @@ test.describe('SEO — meta tags', () => {
       {
         path: '/portfolio/xgames/',
         description:
-          'Built and scaled the official X Games digital platform — a high-traffic sports media site serving millions of fans — with real-time live streaming, geo-based access control, and a programmatic ad infrastructure powered by Google Ad Manager.'
+          'On contract, maintained and extended the official X Games platform for millions of fans while the new site launched, shipping geo-based live stream access and a Google Ad Manager integration.'
       },
       {
         path: '/blog/why-developer-experience-work-should-be-measured-like-product-work/',

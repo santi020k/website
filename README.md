@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://github.com/santi020k/website/actions/workflows/build.yml"><img src="https://github.com/santi020k/website/actions/workflows/build.yml/badge.svg" alt="Website quality gate"></a>
   <a href="https://github.com/santi020k/website/actions/workflows/codeql.yml"><img src="https://github.com/santi020k/website/actions/workflows/codeql.yml/badge.svg" alt="CodeQL security analysis"></a>
-  <a href="./docs/lumen-integration.md"><img src="https://img.shields.io/badge/Lumen-5-620AE6?style=flat-square" alt="Built with Lumen 5"></a>
+  <a href="./docs/lumen-integration.md"><img src="https://img.shields.io/badge/Lumen-6-620AE6?style=flat-square" alt="Built with Lumen 6"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-source--available-orange?style=flat-square" alt="Source-available license"></a>
 </p>
 
@@ -76,7 +76,7 @@ _Project artwork generated from this repository._
 | Foundation                    | What it does here                                                                                    |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Astro 7 + TypeScript**      | Static pages, typed content collections, Markdown/MDX, and View Transitions.                         |
-| **Lumen 5 + Tailwind CSS v4** | Accessible Astro primitives, shared semantic tokens, and site-owned editorial composition.           |
+| **Lumen 6 + Tailwind CSS v4** | Accessible Astro primitives, shared semantic tokens, and site-owned editorial composition.           |
 | **Native JavaScript**         | Search, filtering, sharing, and progressive enhancement without a frontend framework runtime.        |
 | **Cloudflare Pages**          | Production deployment from reviewed `main`, with versioned redirects, caching, and security headers. |
 

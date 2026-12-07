@@ -37,7 +37,10 @@ import '@/styles/article-print.css'
 import '@/styles/prose.css'
 import '@/styles/pages/post.css'
 
+import Parallax from '@santi020k/lumen-astro/components/Parallax'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ScrollProgress from '@santi020k/lumen-astro/components/ScrollProgress'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
 
 import { ogManifest } from '@/data/og-manifest'
@@ -89,7 +92,7 @@ const pageTargetUrl = new URL(stripLocale(Astro.url.pathname), Astro.site ?? 'ht
 
 const webmentions = WEBMENTION_API_KEY ? await fetchWebmentionsForTarget(pageTargetUrl, WEBMENTION_API_KEY) : []
 
-// The cover runs full-bleed between the stage and the sheet; the motion engine lifts a curtain off it.
+// The cover runs full-bleed between the stage and the sheet; Lumen's curtain lifts off it as it enters.
 const cover = coverImage
   ? {
       ...getResponsiveImageDimensions(coverImage.src, 2400, [640, 960, 1280, 1600, 2000]),
@@ -145,7 +148,6 @@ const breadcrumbs = [
     structuredData: blogPostingSchema,
     title
   }}
-  motion="page"
 >
   <style is:inline data-article-page-imprint set:html={getArticlePageImprint(title)} />
   <ScrollProgress targetId="article-content" />
@@ -167,10 +169,12 @@ const breadcrumbs = [
     <PostStage post={post} />
 
     <!-- The cover runs edge to edge between the stage's hang and the sheet's arc
-         (styles/components/mono-page.css); the motion engine lifts a curtain off it. -->
+         (styles/components/mono-page.css), and the image drifts gently inside its frame while the
+         band crosses the viewport (Parallax). It is the page's largest image and shows with the
+         first paint, so no curtain hides it once the runtime binds. -->
     {cover && (
-      <figure data-cover-art data-mono-cover-band data-mono-mask data-post-cover>
-        <span data-mono-cover-media data-motion-parallax="drift" data-post-cover-frame>
+      <figure data-cover-art data-mono-cover-band data-post-cover>
+        <Parallax clip data-mono-cover-media data-post-cover-frame from={-3} to={3} zoom={1.08}>
           <Picture
             alt={cover.alt}
             fallbackFormat="webp"
@@ -183,7 +187,7 @@ const breadcrumbs = [
             width={cover.width}
             widths={cover.widths}
           />
-        </span>
+        </Parallax>
       </figure>
     )}
 
@@ -238,13 +242,20 @@ const breadcrumbs = [
             />
           )}
 
-          <div data-article-closing data-mono-reveal id="article-close">
+          <RevealGroup
+            id="article-close"
+            animation="slide-up"
+            data-article-closing
+            duration="scene"
+            stagger={80}
+            style="--ui-reveal-distance: 2.5rem"
+          >
             <ShareButtons title={title} url={localURL.href} variant="colophon" />
 
             <CommentsSection />
 
             <WebmentionsSection mentions={webmentions} />
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
@@ -274,8 +285,10 @@ const breadcrumbs = [
     <PostRelated currentPostId={post.id} excludeSeriesId={post.data.seriesId} excludeUrls={recommendationUrls} tags={post.data.tags} />
 
     {siteConfig.newsletter && (
-      <aside aria-label="Newsletter" class="mono-shell" data-article-newsletter data-mono-reveal>
-        <NewsletterSignup formAction={siteConfig.newsletter.formAction} idSuffix="article" />
+      <aside aria-label="Newsletter" class="mono-shell" data-article-newsletter>
+        <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+          <NewsletterSignup formAction={siteConfig.newsletter.formAction} idSuffix="article" />
+        </ScrollReveal>
       </aside>
     )}
 

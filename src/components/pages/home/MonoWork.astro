@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -26,10 +28,7 @@ const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
     <div data-mono-work-aside>
       <div data-mono-work-sticky>
         <p class="mono-kicker"><span class="mono-label">{t('home.mono.work.label')} {span}</span></p>
-        <h2 id="work-heading" class="mono-title">{t('home.mono.work.title')}<sup
-class="mono-count"
-aria-hidden="true"
-                                                                            >({total})</sup></h2>
+        <h2 id="work-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.work.title')} trigger="visible" /><sup class="mono-count" aria-hidden="true">({total})</sup></h2>
         <p data-mono-work-description>{t('home.mono.work.description')}</p>
         <a class="mono-pill" href={localizePath('/work/', pageLocale)}><RollText>{t('home.mono.work.action')}</RollText></a>
       </div>
@@ -41,10 +40,10 @@ aria-hidden="true"
         return (
           <li data-showcase-row>
             <a data-mono-work-card data-mono-cursor={t('home.mono.work.cursor')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
-              <div class="mono-frame" data-mono-work-frame data-mono-mask>
+              <ScrollReveal animation="curtain" class="mono-frame" data-mono-work-frame duration="scene">
                 {cover && <Image alt="" src={cover} widths={[640, 960, 1280, 1600]} sizes="(min-width: 64rem) 62vw, 100vw" loading="lazy" />}
                 <div class="mono-chip"><h3>{project.data.title}</h3><YearMark year={project.data.startingDate.getUTCFullYear()} /></div>
-              </div>
+              </ScrollReveal>
               <span data-mono-work-meta>
                 <span>{project.data.role}</span>
                 <span data-mono-work-arrow><ArrowExchange direction="up-right" /></span>

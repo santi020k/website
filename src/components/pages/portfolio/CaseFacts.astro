@@ -7,6 +7,7 @@
  * Clients. Styles live in styles/pages/case-study.css.
  */
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -86,7 +87,7 @@ const extraTechnologies = sortTechnologiesByInterest(technologies.slice(6))
 class="mono-count"
 aria-hidden="true"
                                                                                     >({focusAreas.length})</sup></p>
-      <ol data-case-focus data-motion-stagger lang={contentLocale}>
+      <RevealGroup as="ol" animation="slide-up" data-case-focus distance="lg" duration="scene" lang={contentLocale} stagger={90}>
         {focusAreas.map(({ description, label }, index) => (
           <li>
             <span aria-hidden="true" data-case-focus-index>({String(index + 1).padStart(2, '0')})</span>
@@ -94,7 +95,7 @@ aria-hidden="true"
             <span data-case-focus-description>{description}</span>
           </li>
         ))}
-      </ol>
+      </RevealGroup>
     </div>
   )}
   <div data-case-facts-column>

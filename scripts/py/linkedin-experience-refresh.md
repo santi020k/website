@@ -1,24 +1,26 @@
 # LinkedIn Experience Refresh
 
-Historical working draft based on `cv.md`. The current resume source is
-`src/pages/resume.astro` and its project collections; compare these notes with that source before reuse.
+Ready-to-paste LinkedIn experience entries, aligned with the case studies in `src/content/project/`
+(the source of truth) as of the v6.2.0 experience refresh. Compare with those files before reuse.
 
-## Standardized titles and metrics (decided)
+## Titles and metrics (decided)
 
 - **Smith Commerce**: Senior Front End Developer
-- **X Games**: Senior Full Stack Engineer
-- **Void.GG**: Technical Lead
+- **X Games**: Senior Full Stack Engineer (contract)
+- **Void.GG**: Technical Lead (no formal title; grew into leading the engineering team)
 - **Optic Power**: Senior Full Stack Engineer
 - **PADS**: Technical Lead
-- **Datagran**: Front-End Lead — bug reduction **30%** everywhere
+- **Datagran**: Front-End Lead; bug reduction **30%** everywhere
+- **Justbit**: CTO & Co-Founder
 - **Nebular**: Full Stack Developer (no "Junior")
 
 ## Format guidelines for LinkedIn
 
 - Present tense for Smith Commerce, past tense for earlier roles.
-- Each role: 2-sentence scope summary + 3–4 concrete bullets + skills list.
-- Lead with the strongest measurable result in the first bullet.
-- Keep it concise — LinkedIn readers skim.
+- Each role: a short scope summary, 3–5 concrete bullets, and a skills list. Stay under LinkedIn's
+  2,000-character limit per entry.
+- Lead with the strongest measurable result or the clearest story.
+- Keep it concise: LinkedIn readers skim.
 
 ---
 
@@ -28,12 +30,12 @@ Historical working draft based on `cv.md`. The current resume source is
 **Dates:** May 2025 – Present
 **Location:** United States · Remote
 
-I lead front-end work on the rebuild of Marcone's storefront as a modern headless commerce experience. The focus has been performance, accessibility, delivery speed, and the engineering standards that let front-end and back-end teams move in parallel without losing quality.
+I build front-end systems for Smith's commerce clients. I have finished two projects so far: Marcone's move from a legacy monolith to a headless storefront, and F.W. Webb's new B2B purchasing experience. The focus is performance, accessibility, and standards that let front-end and back-end teams move in parallel.
 
-- Drove the front-end rebuild of Marcone's storefront, improving Lighthouse from 35 to 98 and cutting Time to Interactive by 75%.
-- Architected scalable front-end foundations with Next.js 15, React 19, TypeScript, and Turborepo, enabling parallel delivery against OpenAPI contracts and mocked services.
-- Delivered a 100% accessibility score through systematic WCAG implementation, component-level auditing, and reusable UI patterns.
-- Improved developer experience with Storybook, linting automation, and stronger team standards, reducing review friction and helping the team ship more predictably.
+- Rebuilt Marcone's storefront front end, improving Lighthouse from 35 to 98, cutting Time to Interactive by 75%, and improving First Contentful Paint by 60%.
+- Reached a 100% accessibility score on Marcone through WCAG work, component audits, and reusable UI patterns.
+- Set up front-end foundations with Next.js 15, React 19, TypeScript, and Turborepo, delivering against mocked OpenAPI contracts so the back end never blocked the UI.
+- Built F.W. Webb's product discovery, purchasing, and account workflows, turning complex B2B buying rules into clear interfaces and reusable CMS-driven content.
 
 **Skills:** Next.js · React · TypeScript · Turborepo · Tailwind CSS · Radix UI · TanStack Query · Zustand · Apollo Client · OpenAPI · Storybook · Jest · Playwright · Accessibility · CI/CD · AWS · Headless Commerce
 
@@ -42,17 +44,18 @@ I lead front-end work on the rebuild of Marcone's storefront as a modern headles
 ## X Games
 
 **Title:** Senior Full Stack Engineer
+**Employment type:** Contract
 **Dates:** Jan 2025 – Jul 2025
 **Location:** United States · Remote
 
-Helped maintain and evolve the official X Games digital platform during active broadcast event seasons, working on systems that served millions of concurrent fans. The platform sits at the intersection of live sports media, programmatic advertising, and geo-based content access — where a broken ad slot or a geo-routing failure affects thousands of users mid-event.
+A short contract to maintain and extend the official X Games platform while the team launched its new site. The work ran through active broadcast seasons, on systems serving millions of fans, where a broken ad slot or geo-routing failure hits users mid-event.
 
-- Built a full Google Ad Manager integration from scratch, including a custom React hook with retry logic, route-change cleanup, and slot teardown that held reliably under live broadcast traffic.
-- Implemented geo-based live stream access control via Sanity CMS flags, routing international audiences to correct streams without per-region code deployments.
-- Shipped responsive banner components, newsletter form variants, Sanity Studio schema extensions, and animated live event UX polish across two codebases.
-- Merged 56+ PRs across the Next.js frontend and Sanity CMS backend during active X Games event seasons.
+- Built a Google Ad Manager integration from scratch, including a custom React hook with retry logic, route-change handling, and slot cleanup that held up under live broadcast traffic.
+- Implemented geo-based live stream access through Sanity CMS flags, routing international audiences to the right streams without per-region deployments.
+- Shipped responsive ad banners, newsletter form variants, Sanity Studio schema extensions, and live event UX polish across two codebases.
+- Merged 56+ pull requests across the Next.js front end and the Sanity CMS back end.
 
-**Skills:** Next.js · React · JavaScript · SCSS · Sanity CMS · Sanity Studio · Firebase · Google Ad Manager · Google Tag Manager · Vercel · Node.js · Jest · Storybook · ESLint · Stylelint
+**Skills:** Next.js · React · JavaScript · SCSS · Sanity CMS · Firebase · Google Ad Manager · Google Tag Manager · Vercel · Node.js · Jest · Storybook
 
 ---
 
@@ -62,14 +65,14 @@ Helped maintain and evolve the official X Games digital platform during active b
 **Dates:** Feb 2023 – May 2025
 **Location:** United States · Remote
 
-Led technical delivery for a fast-moving gaming and esports platform spanning web, mobile, backend services, and real-time product experiences. The role combined architecture, team leadership, release systems, and product execution in an environment where speed only mattered if the platform remained reliable and maintainable.
+I joined Void as a developer to rescue an esports platform that had been in development for over a year without launching, after lost work and rushed rewrites. We launched within six months. I was then promoted to lead deployments and the whole development team, which grew to nearly 16 people. I worked with the CTO to set priorities and ship across web, mobile, backend, and real-time features.
 
-- Directed architecture across microservices, microfrontends, mobile apps, and real-time features, helping improve system performance by 35%.
-- Led a cross-functional team of 14+ engineers and designers, delivering multiple releases on time while maintaining 95%+ sprint velocity across quarters.
-- Implemented CI/CD pipelines and stronger DevOps practices, reducing deployment times by around 60% and lowering post-release incident risk.
-- Established engineering standards, modular boundaries, and delivery guardrails that reduced tech debt by 40% and made feature work easier to scale.
+- Helped launch a stalled platform within six months of joining, then fixed performance, responsive, and stability issues release by release.
+- Led a distributed team of nearly 16 people across time zones, including the Philippines, keeping 95%+ sprint velocity on a demanding roadmap.
+- Improved system performance by 35% through API, caching, and real-time work, and cut deployment times by around 60% with CI/CD improvements.
+- Set architecture and engineering standards across microservices, microfrontends, and mobile apps, reducing tech debt by 40%.
 
-**Skills:** React · Next.js · TypeScript · React Native · Node.js · NestJS · Socket.io · MongoDB · PostgreSQL · AWS · Docker · GitHub Actions · CI/CD · System Design · Microservices · Team Leadership · Developer Experience
+**Skills:** React · Next.js · React Native · TypeScript · Node.js · NestJS · Socket.io · MongoDB · PostgreSQL · AWS · Docker · GitHub Actions · NX · Mantine · Team Leadership
 
 ---
 
@@ -79,14 +82,14 @@ Led technical delivery for a fast-moving gaming and esports platform spanning we
 **Dates:** Jul 2021 – Feb 2023
 **Location:** United States · Remote
 
-Worked across several client products in parallel, helping teams ship dependable software in gaming, SaaS, and product engineering contexts. The role combined full-stack delivery, performance work, third-party integrations, and close collaboration with product and design.
+I worked full time with US clients and distributed teams across gaming, SaaS, and martech, from internal projects and early client ideas to work for companies like Team Liquid. I reported to an Engineering Manager and guided two or three mid and junior developers at a time across projects.
 
-- Built and maintained web applications with React, Node.js, and TypeScript across multiple client engagements, supporting launches for teams such as Team Liquid, NurtureBoss, and Stardust.gg.
-- Improved API performance by 40% by refactoring bottlenecks, optimizing queries, and tightening service-layer behavior.
-- Helped deliver faster front-end experiences through lazy loading, cleaner state management, and modular UI improvements.
-- Partnered closely with product managers and designers to ship intuitive user experiences without losing sight of reliability, testing, and delivery pace.
+- Improved API performance by 40% by refactoring bottlenecks and database queries, and sped up front ends with lazy loading and cleaner state management.
+- Team Liquid: built fan rewards and engagement features tied to streams and social activity, including YouTube and Twitch integrations.
+- NurtureBoss and Stardust.gg: built automated email and SMS flows, third-party integrations, and an OAuth-focused React component library for gaming and Web3 onboarding.
+- Worked in Unity on the interface and menus for version 2 of a social gaming product whose first version was built in Flash.
 
-**Skills:** React · Next.js · Node.js · TypeScript · GraphQL · PostgreSQL · MongoDB · React Native · Socket.io · Docker · AWS · GCP · Express.js · OAuth · Redux · Testing · CI/CD
+**Skills:** React · Next.js · TypeScript · Node.js · GraphQL · PostgreSQL · MongoDB · Elixir · React Native · Unity · AWS · GCP · Docker · Mentoring
 
 ---
 
@@ -96,14 +99,14 @@ Worked across several client products in parallel, helping teams ship dependable
 **Dates:** Jan 2020 – Jul 2021
 **Location:** Colombia · Remote
 
-Led the technical vision for a luxury real estate platform spanning the public website, broker tools, and mobile workflows. The work focused on building a connected product experience that improved property discovery for users while making day-to-day operations better for internal teams.
+PADS sells very high-value properties in exclusive locations. When I joined, the tech team was the CTO and one junior front-end developer, and the new product was stuck because the front end did not work as expected. I partnered with the CTO, who owned the backend, to rebuild it, launch it, and keep iterating.
 
-- Drove the architecture and technical direction of a modern real estate platform, supporting 50% growth in monthly active users over 12 months.
-- Managed cross-functional delivery across engineers and designers, launching features such as advanced property search, map-based discovery, and broker-facing workflows.
-- Prioritized scalability, maintainability, and product integrations so the platform could evolve without losing delivery speed.
-- Implemented internationalization and OAuth-based authentication to support multilingual flows and improve platform security.
+- Rebuilt and launched the stalled front end, then grew the platform into an internal back-office, a Next.js website, and a React Native app for brokers.
+- Grew monthly active users by 50% with faster search, maps, and geolocation-based property discovery.
+- Served hundreds of brokers and thousands of clients with an IT team that peaked at six people.
+- Added OAuth authentication and internationalization for secure, multilingual access.
 
-**Skills:** React · Next.js · React Native · TypeScript · Redux Sagas · Styled Components · OAuth · i18n · Google Maps API · Mapbox · Docker · AWS · Team Leadership · Product Architecture · Mobile Development
+**Skills:** React · Next.js · React Native · TypeScript · Redux Saga · Styled Components · Google Maps · Mapbox · Socket.io · AWS · Docker · i18n · OAuth
 
 ---
 
@@ -113,14 +116,14 @@ Led the technical vision for a luxury real estate platform spanning the public w
 **Dates:** Dec 2018 – Jan 2020
 **Location:** Antioquia, Colombia · Remote
 
-Led the front-end modernization of an AI-powered martech platform used by brands such as Rappi, Subway, and Telefonica. The challenge was to improve architecture, usability, and scalability while product work continued to move across dashboards, analytics, and campaign workflows.
+Datagran, a Y Combinator-backed AI martech startup, was my first international company: English every day with a global team, and clients such as Rappi, Subway, and Telefónica. I was hired as a React developer. Because I had already co-founded and run a studio, I took over the front end of the new product and the five developers hired to build it, inside a company of about 20 developers.
 
-- Led the migration from a legacy jQuery-based platform to a React and TypeScript architecture, improving maintainability and reducing bug incidence by over 30%.
-- Led front-end work on enterprise dashboards and analytics experiences, translating complex marketing and customer data into more usable workflows.
-- Collaborated closely with data and backend teams to build real-time visualizations and reporting surfaces that supported actionable decision-making.
-- Introduced D3.js, reusable UI patterns, and stronger front-end conventions that improved usability, accessibility, and long-term system health.
+- Cut bugs by 30% after moving the product off its legacy jQuery core onto React and TypeScript with typed components and shared standards.
+- Set up the code review process and front-end conventions, so code quality looked the same across the company.
+- Solved performance and usability problems on screens with very large datasets using list virtualization, memoization, incremental loading, and web workers.
+- Built data-heavy dashboards with D3.js and Highcharts with the backend and data teams.
 
-**Skills:** React · TypeScript · Redux Sagas · D3.js · Highcharts · Styled Components · JavaScript · SASS · Storybook · Cypress · Jest · ESLint · Front-End Architecture · Data Visualization · UI Systems
+**Skills:** React · TypeScript · Redux · Redux Saga · D3.js · Highcharts · Styled Components · Jest · Cypress · Storybook · Code Review · Team Leadership
 
 ---
 
@@ -130,14 +133,14 @@ Led the front-end modernization of an AI-powered martech platform used by brands
 **Dates:** Apr 2017 – Dec 2018
 **Location:** Colombia · On-site
 
-Co-founded a software studio and led the technical side of delivery from early client conversations through launch and iteration. The role combined engineering leadership, architecture, SEO-minded product delivery, and the operational discipline required to ship across different types of client work.
+I co-founded Justbit, a three-person software studio, and still hold its registered trademark. It was my first time leading a team, making business decisions, and running a company.
 
-- Defined the company's technology roadmap and delivery process from the ground up, contributing to 10+ client launches in the first year.
-- Oversaw a multidisciplinary engineering team and built a collaborative, fast-moving delivery culture that supported continuous iteration.
-- Delivered SEO-optimized WordPress and React-based solutions that helped some clients grow organic traffic by up to 70%.
-- Worked across marketing sites, e-commerce builds, and custom product work, balancing technical quality with business goals, search visibility, and conversion outcomes.
+- Shipped 10+ client launches in the first year with WordPress, WooCommerce, React, and Node.js.
+- Helped selected clients grow organic traffic by up to 70% through technical SEO, site structure, and performance work.
+- Owned the full cycle from sales conversations and scoping to launch, and built products of our own between client projects.
+- We eventually dissolved the team: salaries were high and sales could not keep the studio afloat. The lesson I kept is that selling and closing matter as much as building.
 
-**Skills:** React · TypeScript · Node.js · WordPress · PHP · WooCommerce · SEO · Google Ads · JavaScript · PostgreSQL · MySQL · Linux · Technical Leadership · Product Delivery · E-commerce
+**Skills:** React · Node.js · WordPress · WooCommerce · PHP · SEO · Team Leadership · Entrepreneurship
 
 ---
 
@@ -145,13 +148,13 @@ Co-founded a software studio and led the technical side of delivery from early c
 
 **Title:** Full Stack Developer
 **Dates:** Jan 2014 – Apr 2017
-**Location:** Medellin, Colombia · Hybrid
+**Location:** Medellín, Colombia · Hybrid
 
-Built early full-stack range by working across client web and mobile projects in a studio environment. This period was where backend fundamentals, front-end development, Android work, and delivery discipline started to come together in production.
+My first professional job, on a team of four. As the junior I worked on a bit of everything, learning from very strong senior engineers.
 
-- Worked across Ruby on Rails, AngularJS, Java, PHP, WordPress, and Cordova projects, contributing to both web and mobile deliveries.
-- Helped build Android applications and hybrid mobile products, gaining early experience with mobile design constraints and release workflows.
-- Supported client websites and commerce experiences built with WordPress and WooCommerce while learning how to ship under real deadlines.
-- Built the foundations that later shaped my work as a technical lead: code reviews, testing habits, version control, and iterative delivery across different stacks.
+- Built the Cosmovisión Noticias website in WordPress from scratch, with no templates, for my first big client.
+- Built an ultralight vanilla JavaScript system for screens at El Dorado airport, showing Cosmovisión Noticias live topics and other information.
+- Worked on Zeepod's website and hybrid app, and a little on the native apps that replaced the hybrid version for performance.
+- Delivered Ruby on Rails, AngularJS, Cordova, Android, and WordPress work for many other clients, including medical ones, using Git, Scrum, and Kanban daily.
 
-**Skills:** Ruby on Rails · AngularJS · Java · Android · PHP · WordPress · WooCommerce · Cordova · JavaScript · jQuery · PostgreSQL · MySQL · Linux · Git · Heroku
+**Skills:** JavaScript · Ruby on Rails · AngularJS · Java · Android · Cordova · WordPress · PHP · PostgreSQL · Git · Scrum · Kanban

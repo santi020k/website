@@ -6,6 +6,8 @@
  */
 import { Picture } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -34,7 +36,7 @@ const cover = coverSource
 
 <section id="blog-latest" class="mono-shell" aria-labelledby="blog-latest-heading" data-blog-latest>
   <a data-latest-link href={localizePath(getPostPath(post.id), locale)}>
-    <div class="mono-frame" data-blog-latest-frame data-mono-mask>
+    <ScrollReveal animation="curtain" class="mono-frame" data-blog-latest-frame duration="scene">
       {cover ?
         (
           <Picture
@@ -48,8 +50,8 @@ const cover = coverSource
         ) :
         <span aria-hidden="true" data-blog-latest-stamp><YearMark year={data.publishDate.getFullYear()} /></span>}
       <span class="mono-chip" data-blog-latest-chip><span>{localizeCollectionSource(locale, data.postType)}</span><span>{t('reading.duration', { minutes: getReadingTime(post.body) })}</span></span>
-    </div>
-    <div data-blog-latest-copy data-mono-reveal>
+    </ScrollReveal>
+    <RevealGroup animation="slide-up" data-blog-latest-copy duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
       <p class="mono-kicker"><span class="mono-label">{t('collection.latestPost')}</span></p>
       <p data-blog-latest-date>
         <time datetime={data.publishDate.toISOString()}>{getFormattedDate(data.publishDate, {}, localeLanguage(locale))}</time>
@@ -59,6 +61,6 @@ const cover = coverSource
       <p data-blog-latest-description lang={data.contentLocale}>{data.description}</p>
       {data.tags.length > 0 && <p data-blog-latest-topics>{data.tags.slice(0, 3).map(tag => getBlogTopicLabel(tag, locale)).join(' · ')}</p>}
       <span class="mono-pill" data-blog-latest-pill><RollText>{t('collection.readPost')}</RollText> <ArrowExchange direction="up-right" /></span>
-    </div>
+    </RevealGroup>
   </a>
 </section>

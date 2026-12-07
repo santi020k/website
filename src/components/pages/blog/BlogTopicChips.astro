@@ -4,6 +4,9 @@
  * and marks the current archive; `related` lists neighboring topics on a topic archive.
  * Same links and current-page rules as the v5 TagFilter. Styles: styles/pages/blog-indexes.css.
  */
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import { getLocale, localizePath } from '@/i18n'
@@ -22,7 +25,6 @@ const { activeTag, tags, totalTopics, variant = 'browse' } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const isRelated = variant === 'related'
-const Group = isRelated ? 'nav' : 'div'
 const headingLabel = t(isRelated ? 'topic.related' : 'collection.browseByTopic')
 
 // Later archive pages keep their group selected, but only its first page is the current page.
@@ -42,31 +44,50 @@ const chips = [
   }))
 ]
 
-// A short row of pills rises pill by pill; a long one rises as one group.
+// A short row of pills rises pill by pill on the wider stagger; a long one on the shorter reveal
+// rhythm. The related topics stay a navigation landmark, so their nav rises as one block.
 const staggered = chips.length <= 12
+const groupLabel = t(isRelated ? 'topic.related' : 'collection.filterByTopic')
 ---
 
 <div data-blog-topic-guide data-variant={variant}>
-  <div data-mono-reveal data-topic-guide-heading>
+  <RevealGroup animation="slide-up" data-topic-guide-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
     <p class="mono-kicker"><span class="mono-label">{headingLabel}</span></p>
     <a data-topic-guide-catalog data-text-link href={localizePath('/blog/tags/', locale)}>
       <span data-text-link-label><RollText>{t(totalTopics === 1 ? 'topic.allSingular' : 'topic.all', { total: totalTopics })}</RollText></span>
       <ArrowExchange direction="up-right" />
     </a>
-  </div>
-  <Group
-    aria-label={t(isRelated ? 'topic.related' : 'collection.filterByTopic')}
-    data-blog-related-topics={isRelated ? '' : undefined}
-    data-blog-tag-filter
-    data-mono-reveal={staggered ? undefined : ''}
-    data-motion-stagger={staggered ? '' : undefined}
-    role={isRelated ? undefined : 'group'}
-  >
-    {chips.map(chip => (
-      <a aria-current={getAriaCurrent(chip.href, chip.selected)} data-blog-chip href={localizePath(chip.href, locale)}>
-        <span data-blog-chip-label lang={chip.count === undefined ? undefined : 'en'}>{chip.label}</span>
-        {chip.count !== undefined && <span data-blog-chip-count>{chip.count}</span>}
-      </a>
-    ))}
-  </Group>
+  </RevealGroup>
+  {isRelated ?
+    (
+      <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+        <nav aria-label={groupLabel} data-blog-related-topics data-blog-tag-filter>
+          {chips.map(chip => (
+            <a aria-current={getAriaCurrent(chip.href, chip.selected)} data-blog-chip href={localizePath(chip.href, locale)}>
+              <span data-blog-chip-label lang={chip.count === undefined ? undefined : 'en'}>{chip.label}</span>
+              {chip.count !== undefined && <span data-blog-chip-count>{chip.count}</span>}
+            </a>
+          ))}
+        </nav>
+      </ScrollReveal>
+    ) :
+    (
+      <RevealGroup
+        animation="slide-up"
+        aria-label={groupLabel}
+        data-blog-tag-filter
+        distance={staggered ? 'lg' : 'md'}
+        duration="scene"
+        role="group"
+        stagger={staggered ? 90 : 80}
+        style={staggered ? undefined : '--ui-reveal-distance: 2.5rem'}
+      >
+        {chips.map(chip => (
+          <a aria-current={getAriaCurrent(chip.href, chip.selected)} data-blog-chip href={localizePath(chip.href, locale)}>
+            <span data-blog-chip-label lang={chip.count === undefined ? undefined : 'en'}>{chip.label}</span>
+            {chip.count !== undefined && <span data-blog-chip-count>{chip.count}</span>}
+          </a>
+        ))}
+      </RevealGroup>
+    )}
 </div>

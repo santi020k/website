@@ -194,8 +194,8 @@ test('install manifest keeps identity, launch scope, and generated icon contract
     id: '/',
     start_url: '/',
     scope: '/',
-    theme_color: '#09040f',
-    background_color: '#09040f',
+    theme_color: '#0a0a0a',
+    background_color: '#0a0a0a',
     display: 'standalone',
     icons: [
       { src: 'apple-touch-icon.webp', sizes: '180x180', type: 'image/webp' },

@@ -8,6 +8,8 @@
  * (HomeProductFilm). Styles: styles/pages/home.css (frame) and HomeProductFilm (control).
  */
 import { Image } from 'astro:assets'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -19,12 +21,12 @@ const year = new Date().getFullYear()
 ---
 
 <div data-mono-reel>
-  <div data-mono-reel-head data-mono-reveal>
+  <RevealGroup animation="slide-up" data-mono-reel-head duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
     <p class="mono-kicker"><span class="mono-label">{t('home.mono.showreel.label')} {year}</span></p>
     <p data-mono-reel-caption>{t('home.mono.showreel.caption')}</p>
-  </div>
+  </RevealGroup>
   <HomeProductFilm variant="reel">
-    <div class="mono-frame" data-mono-mask data-mono-reel-frame>
+    <ScrollReveal animation="curtain" class="mono-frame" data-mono-reel-frame duration="scene">
       <Image alt="" decoding="async" height={720} loading="lazy" src="/media/products/poster.webp" width={1280} />
       <video
         aria-hidden="true"
@@ -38,6 +40,6 @@ const year = new Date().getFullYear()
         tabindex="-1"
         width="1280"
       />
-    </div>
+    </ScrollReveal>
   </HomeProductFilm>
 </div>

@@ -130,7 +130,9 @@ test('the Spanish home translates the studio labels', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', /^es/u)
   await expect(page.locator('[data-home-hero]').getByRole('list', { name: 'Lo que hago' })).toBeVisible()
   await expect(page.locator('#work-heading')).toHaveAccessibleName('Experiencia')
-  await expect(page.locator('[data-home-contact]').getByRole('heading', { level: 2 })).toHaveText('Conversemos.')
+  await expect(page.locator('[data-home-contact]').getByRole('heading', { level: 2 })).toHaveAccessibleName(
+    'Conversemos.'
+  )
   await expect(page.locator('[data-home-showcase="work"] [data-showcase-row] a').first()).toHaveAttribute(
     'href',
     /^\/es\/portfolio\//u
@@ -178,7 +180,7 @@ test('the name rises at full opacity and rests without motion', async ({ page })
       .first()
       .evaluate(letter => getComputedStyle(letter).transform)
   ).toBe('none')
-  await expect(page.locator('[data-mono-reveal]').first()).toHaveCSS('opacity', '1')
+  await expect(page.locator('[data-mono-home] [data-ui-reveal-group] > *').first()).toHaveCSS('opacity', '1')
 })
 
 test('sections ease in as they enter and are settled once read', async ({ page }) => {
@@ -186,8 +188,8 @@ test('sections ease in as they enter and are settled once read', async ({ page }
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
 
-  // The engine fades a reveal group's children in as the group enters, not the group itself.
-  const services = page.locator('[data-home-services] [data-mono-reveal] > *').first()
+  // Lumen's RevealGroup fades its children in as the group enters, not the group itself.
+  const services = page.locator('[data-home-services] [data-mono-section-heading] > *').first()
 
   await expect(services).toHaveCSS('opacity', '0')
   await services.evaluate(element => {

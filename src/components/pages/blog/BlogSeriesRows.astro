@@ -5,6 +5,7 @@
  * index and /blog/series/. Styles: styles/pages/blog-indexes.css.
  */
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import { getLocale, localizePath } from '@/i18n'
@@ -57,7 +58,15 @@ const rows = await Promise.all(
 ---
 
 {rows.length > 0 && (
-  <ol aria-labelledby={labelledBy} data-blog-series-list data-motion-stagger>
+  <RevealGroup
+    animation="slide-up"
+    aria-labelledby={labelledBy}
+    as="ol"
+    data-blog-series-list
+    distance="lg"
+    duration="scene"
+    stagger={90}
+  >
     {rows.map(row => (
       <li data-blog-series-row data-series-card>
         <span aria-hidden="true" data-blog-series-index>({row.number})</span>
@@ -82,5 +91,5 @@ const rows = await Promise.all(
         <span aria-hidden="true" data-blog-series-arrow><ArrowExchange direction="up-right" /></span>
       </li>
     ))}
-  </ol>
+  </RevealGroup>
 )}

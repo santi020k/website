@@ -122,9 +122,12 @@ const reel = await Promise.all(
 </section>
 
 <script>
+  // The desktop pin and sideways travel (GSAP), loaded only where the chapters band renders.
+  import './about-rail'
+
   // Keyboard focus reveals the whole panel in the native scroller. A link that is only partly
   // visible already counts as visible, so the browser would leave its panel cut off at the edge.
-  // The pinned desktop rail moves with the page scroll instead, so it is left to the engine.
+  // The pinned desktop rail moves with the page scroll instead, so it is left to about-rail.ts.
   document.addEventListener('focusin', event => {
     const { target } = event
 

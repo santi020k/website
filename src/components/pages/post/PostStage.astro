@@ -1,4 +1,5 @@
 ---
+import type { CollectionEntry } from 'astro:content'
 /**
  * The v6 article opening, after the reference studio's post page: one centred column on the
  * whitesmoke stage (styles/components/mono-page.css). The breadcrumb sits at the top left; then
@@ -10,7 +11,8 @@
  * It keeps the article's microformats (p-name, p-summary, p-author h-card) and the hooks the
  * reading features and print edition use (data-publication-imprint, data-cover-byline, …).
  */
-import type { CollectionEntry } from 'astro:content'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+import { splitLumenText } from '@santi020k/lumen-core'
 
 import ArticlePrintAction from '@/components/article/ArticlePrintAction.astro'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
@@ -57,6 +59,10 @@ const label = [
 
 // A closing period takes the brand violet, as on every v6 display title.
 const titleBody = title.endsWith('.') ? title.slice(0, -1) : title
+// The opening raises the title, then its stop, letter by letter on desktop
+// (styles/partials/openings.css).
+const titleLetters = splitLumenText(titleBody, { by: 'char' }).count
+const opening = { by: 'char', duration: 'scene', maxDelay: 500, stagger: 20, trigger: 'load' } as const
 const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
 const longestWord = Math.max(...title.split(/[\s/-]+/u).map(word => Array.from(graphemes.segment(word)).length), 4)
 const titleScale = title.length > 70 ? 'long' : 'default'
@@ -76,8 +82,10 @@ const hasCover = Boolean(post.data.coverImage)
   data-size="display"
 >
   <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
-    <h1 id="post-heading" lang={contentLocale} class="p-name mono-title" data-mono-stage-title data-post-stage-title data-scale={titleScale}>
-      {titleBody}{titleBody !== title && <span data-mono-stop>.</span>}
+    <h1 aria-label={title} id="post-heading" lang={contentLocale} class="p-name mono-title" data-mono-stage-title data-post-stage-title data-scale={titleScale}>
+      <SplitText {...opening} text={titleBody} />{titleBody !== title && (
+        <span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
+      )}
     </h1>
 
     <div data-mono-stage-lead data-post-stage-lead>

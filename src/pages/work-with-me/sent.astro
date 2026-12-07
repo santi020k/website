@@ -6,6 +6,9 @@ import PageLayout from '@/layouts/Base.astro'
 
 import '@/styles/pages/contact.css'
 
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+
 import { getLocale, localizePath } from '@/i18n'
 import { getDirectContactMessage } from '@/i18n/intake'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -57,7 +60,6 @@ const channels = [
   headerVariant="signature"
   mainClass="mono-page-main"
   meta={meta}
-  motion="page"
 >
   <MonoStage
     headingId="sent-heading"
@@ -88,16 +90,16 @@ const channels = [
         <p class="mono-kicker"><span class="mono-label">{t('page.startAConversation')}</span></p>
         <h2 id="sent-steps-heading">{t('page.whatHappensNext')}</h2>
       </div>
-      <ol data-motion-stagger>
+      <RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90}>
         {workProcess.map((step, index) => (
           <li>
-            <span data-sent-step-rule data-motion-rule aria-hidden="true" />
+            <ScrollReveal animation="rule" aria-hidden="true" data-sent-step-rule duration="scene" />
             <span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
           </li>
         ))}
-      </ol>
+      </RevealGroup>
     </section>
   </div>
 </PageLayout>

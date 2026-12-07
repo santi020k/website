@@ -163,6 +163,9 @@
 [data-project-card-frame] {
   height: min(56.25cqi, var(--stack-room));
   min-height: 16rem;
+  /* Clip, not mono-frame's hidden: a hidden box is a scroll container, which would become the
+     cover's view timeline and freeze Parallax's drift halfway. */
+  overflow: clip;
   background: var(--card-surface, hsl(var(--surface-strong)));
 }
 
@@ -176,6 +179,15 @@
   background: var(--card-surface, hsl(var(--surface-strong)));
 }
 
+/* The cover drifts under Parallax's fixed zoom (ProjectStack). The frame's hover zoom
+   (mono-frame) sets the same property, so it multiplies the drift's zoom here instead of
+   replacing it, and the cover still leans in rather than shrinking. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-project-card]:is(:hover, :focus-visible) [data-project-card-media] > img {
+    scale: calc(var(--ui-parallax-zoom, 1) * 1.04);
+  }
+}
+
 /* A soft scrim at the foot keeps the white description legible over each cover's glow. */
 [data-project-card-frame]::after {
   position: absolute;
@@ -186,8 +198,8 @@
   pointer-events: none;
 }
 
-/* The copy sits over the scrim (z-index 1); the shared curtain (z-index 2, appended last)
-   still covers it while the first card waits to be revealed. */
+/* The copy sits over the scrim (z-index 1); the first card's curtain clips the whole frame,
+   copy included, while it waits to be revealed. */
 [data-project-card-index] {
   position: absolute;
   z-index: 2;

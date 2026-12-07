@@ -145,9 +145,6 @@ catalogs:
     jsdom:
       specifier: ^31.0.1
       version: 31.0.1
-    lenis:
-      specifier: 1.3.27
-      version: 1.3.27
     lint-staged:
       specifier: ^17.6.1
       version: 17.6.1
@@ -233,6 +230,16 @@ catalogs:
     '@santi020k/lumen-core':
       specifier: 5.3.0
       version: 5.3.0
+  lumen6:
+    '@santi020k/lumen':
+      specifier: 6.0.0
+      version: 6.0.0
+    '@santi020k/lumen-astro':
+      specifier: 6.0.0
+      version: 6.0.0
+    '@santi020k/lumen-core':
+      specifier: 6.0.0
+      version: 6.0.0
 
 overrides:
   '@lhci/cli>chrome-launcher': 0.15.2
@@ -260,11 +267,11 @@ importers:
         specifier: 'catalog:'
         version: 3.7.5
       '@santi020k/lumen-astro':
-        specifier: catalog:lumen5
-        version: 5.3.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: catalog:lumen6
+        version: 6.0.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@santi020k/lumen-core':
-        specifier: catalog:lumen5
-        version: 5.3.0(patch_hash=e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0)
+        specifier: catalog:lumen6
+        version: 6.0.0
       '@santi020k/theme':
         specifier: 'catalog:'
         version: 3.0.0
@@ -292,9 +299,6 @@ importers:
       hastscript:
         specifier: 'catalog:'
         version: 9.0.3
-      lenis:
-        specifier: 'catalog:'
-        version: 1.3.27
       mdast-util-directive:
         specifier: 'catalog:'
         version: 3.2.0(supports-color@7.2.0)
@@ -369,8 +373,8 @@ importers:
         specifier: 'catalog:'
         version: 1.1.0(typescript@6.0.3)
       '@santi020k/lumen':
-        specifier: catalog:lumen5
-        version: 5.3.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: catalog:lumen6
+        version: 6.0.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@santi020k/og':
         specifier: 'catalog:'
         version: 1.2.2(@types/node@24.19.2)
@@ -1828,6 +1832,9 @@ packages:
   '@lucide/icons@1.75.0':
     resolution: {integrity: sha512-5DRIg3OBeutVjeU/n3aEycqm3bRVG0oflitqO535eoKEKknW/r9q8OpfY/EENY4xJLHNLNdKnDHQrFfpPFE54g==}
 
+  '@lucide/icons@1.84.0':
+    resolution: {integrity: sha512-XdRErgzJAj3wrYPfnFmXI4VqZN4PLNJDktkXZqrV4Az94nXsUfTWCbBEADKN0G97G6lEWG6aqlrXr+1i6tAYOA==}
+
   '@manypkg/find-root@3.1.0':
     resolution: {integrity: sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA==}
     engines: {node: '>=20.0.0'}
@@ -2276,6 +2283,12 @@ packages:
     peerDependencies:
       astro: '>=5'
 
+  '@santi020k/lumen-astro@6.0.0':
+    resolution: {integrity: sha512-Hpcrwv2YnSWVSk/L2kTHRSxdge5t3B26TRdQPAR3XbaCNr/zAkRd6GRSKpnfaaEcZLdTmvBiJR2r5E1zUCrBeQ==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      astro: '>=5'
+
   '@santi020k/lumen-core@4.4.0':
     resolution: {integrity: sha512-z0SkzDCktTgm3W4ff60TDiBCItdiPRTfg56mhkLjWFWid7UnsUpr1uZTxl6deQtrKEUhiobacEhvX1UXKLOyOg==}
     engines: {node: '>=22.12.0'}
@@ -2287,6 +2300,15 @@ packages:
 
   '@santi020k/lumen-core@5.3.0':
     resolution: {integrity: sha512-nuVT1NWLtdbaPnbqdDFTwiuzBEiIjUEAFg47rrryzTfmIN4tHIvZEgtRCUjT2b89Om3oa4b4NpmhFzaaeQoDdA==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@rive-app/canvas': ^2.44.0
+    peerDependenciesMeta:
+      '@rive-app/canvas':
+        optional: true
+
+  '@santi020k/lumen-core@6.0.0':
+    resolution: {integrity: sha512-l7wo2lCLR6HzPYIqjRFwP/MJ7S96JqpXiqpvYl1PBvMQ/PYI3/RComVTRCiPyM0/ZxYTqzs9YKVu0R/SWvfWsA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@rive-app/canvas': ^2.44.0
@@ -2306,6 +2328,19 @@ packages:
 
   '@santi020k/lumen@5.3.0':
     resolution: {integrity: sha512-BluTlUdLZAxWpzjhvI6eeALEp5QQo7xyHsco3nIFHcWLMsBaMfhCKh3VLhryWEBMw5Q9cHnBo18pR/icUrjMow==}
+    engines: {node: '>=22.12.0'}
+    hasBin: true
+    peerDependencies:
+      react: '>=19'
+      vite: '*'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      vite:
+        optional: true
+
+  '@santi020k/lumen@6.0.0':
+    resolution: {integrity: sha512-EpWk/Ru4+XPsj9yjI4PeBpr4irywkxy23+cFpSlP0Xy/283eHFxQUrsUgVwtgUKkBE4bNhKBLcrp25xm0J9q0A==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -4148,22 +4183,11 @@ packages:
   launch-editor@2.14.2:
     resolution: {integrity: sha512-NHJEb30MGBCkmZXLZwz25t37QR4aY03ZzPYUJXOJaOa92uWwExI9SBQUuIznBYc1xkD7cJNGX7oc3Nl3sq2kQQ==}
 
-  lenis@1.3.27:
-    resolution: {integrity: sha512-QIHNH4LIfWyLfgH/5K0aTGZgyFJJ7GfHNcaH/AIgyKjb8gstLh5siNGvrVqz1w5ClLXzOvllBVk7vby8JzUVPQ==}
-    peerDependencies:
-      '@nuxt/kit': '>=3.0.0'
-      react: '>=17.0.0'
-      vue: '>=3.0.0'
-    peerDependenciesMeta:
-      '@nuxt/kit':
-        optional: true
-      react:
-        optional: true
-      vue:
-        optional: true
-
   libphonenumber-js@1.13.16:
     resolution: {integrity: sha512-tIOCM9yx2Go6d5/ZANe0K+G4AZek1Ymx81HxQpf19Sri4zMP95eQbKdnUGHAvFQ4nx0PeLhFqvAfisTADXj3tQ==}
+
+  libphonenumber-js@1.13.17:
+    resolution: {integrity: sha512-V92dxRHhYTsHF5B6IjR8rtKW6qL7xKuERPFFqZt7XQl8A+NikbwEzjhxGpM+R6JnWjaL7/wokWSdTG/eyYAscQ==}
 
   lighthouse-logger@1.2.0:
     resolution: {integrity: sha512-wzUvdIeJZhRsG6gpZfmSCfysaxNEr43i+QT+Hie94wvHDKFLi4n7C2GqZ4sTC+PH5b5iktmXJvU87rWvhP3lHw==}
@@ -7047,6 +7071,8 @@ snapshots:
 
   '@lucide/icons@1.75.0': {}
 
+  '@lucide/icons@1.84.0': {}
+
   '@manypkg/find-root@3.1.0':
     dependencies:
       '@manypkg/tools': 2.1.2
@@ -7380,6 +7406,14 @@ snapshots:
     transitivePeerDependencies:
       - '@rive-app/canvas'
 
+  '@santi020k/lumen-astro@6.0.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+    dependencies:
+      '@santi020k/lumen-core': 6.0.0
+      astro: 7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      uqr: 0.1.3
+    transitivePeerDependencies:
+      - '@rive-app/canvas'
+
   '@santi020k/lumen-core@4.4.0':
     dependencies:
       '@lucide/icons': 1.75.0
@@ -7389,6 +7423,11 @@ snapshots:
     dependencies:
       '@lucide/icons': 1.75.0
       libphonenumber-js: 1.13.16
+
+  '@santi020k/lumen-core@6.0.0':
+    dependencies:
+      '@lucide/icons': 1.84.0
+      libphonenumber-js: 1.13.17
 
   '@santi020k/lumen@4.4.0':
     dependencies:
@@ -7401,6 +7440,16 @@ snapshots:
   '@santi020k/lumen@5.3.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@santi020k/lumen-core': 5.3.0(patch_hash=e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0)
+      semver: 7.8.6
+      typescript: 6.0.3
+    optionalDependencies:
+      vite: 8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@rive-app/canvas'
+
+  '@santi020k/lumen@6.0.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+    dependencies:
+      '@santi020k/lumen-core': 6.0.0
       semver: 7.8.6
       typescript: 6.0.3
     optionalDependencies:
@@ -9304,9 +9353,9 @@ snapshots:
       picocolors: 1.1.1
       shell-quote: 1.12.0
 
-  lenis@1.3.27: {}
-
   libphonenumber-js@1.13.16: {}
+
+  libphonenumber-js@1.13.17: {}
 
   lighthouse-logger@1.2.0(supports-color@7.2.0):
     dependencies:

@@ -1,19 +1,24 @@
+import { resolveLumenRouteMove } from '@santi020k/lumen-core'
 import { describe, expect, test } from 'vitest'
 
-import { getRouteMove } from '../route-motion'
+import { getMenuLinks } from '@/site.config'
 
-const sections = ['/', '/about/', '/work/', '/projects/', '/travel/', '/blog/']
+import { siteRouteMotion } from '../route-motion'
+
+// The header marks these links as route sections, in menu order.
+const sections = getMenuLinks().map(({ path }) => path)
 const spanishSections = sections.map(path => `/es${path}`)
 
 const move = (from: string, to: string, direction = 'forward', roots = sections) =>
-  getRouteMove({
+  resolveLumenRouteMove({
+    ...siteRouteMotion,
     direction,
     from: new URL(from, 'https://santi020k.com'),
     sections: roots,
     to: new URL(to, 'https://santi020k.com')
   })
 
-describe('getRouteMove', () => {
+describe('site route motion', () => {
   test('pans between header sections in menu order and lets the marker glide', () => {
     expect(move('/work/', '/blog/')).toEqual({ glide: true, motion: 'next' })
     expect(move('/blog/', '/about/')).toEqual({ glide: true, motion: 'prev' })

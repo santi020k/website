@@ -14,6 +14,12 @@ import PageLayout from '@/layouts/Base.astro'
 import '@/styles/pages/profile.css'
 import '@/styles/pages/history.css'
 
+import Parallax from '@santi020k/lumen-astro/components/Parallax'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+import StatusDot from '@santi020k/lumen-astro/components/StatusDot'
+
 import current from '@santi020k/website-history/current'
 import versions from '@santi020k/website-history/versions'
 
@@ -59,7 +65,7 @@ const meta = {
 }
 ---
 
-<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta} motion="page">
+<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta}>
   <MonoStage label={t('page.aDigitalTimeCapsuleEst2026')} subtitle={t('page.overTime')} title={t('page.aWebsite')}>
     <p>{t('page.sameMakerDifferentChaptersACollection')}</p>
     <Fragment slot="actions">
@@ -85,16 +91,25 @@ const meta = {
       <ol id="versions" aria-label={t('page.websiteDesignErasNewestFirst')} data-history-timeline>
         {eras.map((era, index) => (
           <li id={era.id} data-history-era data-current={era.current ? '' : undefined}>
-            <span data-history-era-rule data-motion-rule aria-hidden="true" />
+            <ScrollReveal animation="rule" aria-hidden="true" data-history-era-rule duration="scene" />
             <article aria-labelledby={`${era.id}-title`} data-history-era-body>
               <div data-history-era-copy>
                 <p data-history-era-version aria-hidden="true">
                   <span data-history-era-index>({String(eras.length - index).padStart(2, '0')})</span>
-                  <span class="mono-title" data-history-era-number>{era.id.toUpperCase()}</span>
+                  <span class="mono-title" data-history-era-number>
+                    <SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={era.id.toUpperCase()} trigger="visible" />
+                  </span>
                   <span data-history-era-stamp><YearMark year={yearOf(era.date)} /></span>
                 </p>
-                <div data-history-era-detail data-mono-reveal>
+                <RevealGroup
+                  animation="slide-up"
+                  data-history-era-detail
+                  duration="scene"
+                  stagger={80}
+                  style="--ui-reveal-distance: 2.5rem"
+                >
                   <p class="mono-kicker" data-history-era-status>
+                    {era.current && <StatusDot pulse />}
                     <span class="mono-label">{era.current ? t('page.currentChapter') : t('page.preservedChapter')}</span>
                   </p>
                   <h2 id={`${era.id}-title`}>{localizePageSource(pageLocale, era.title)}</h2>
@@ -111,13 +126,13 @@ const meta = {
                     </a>
                     <span>{era.current ? t('page.stillEvolving') : t('page.browseableWithTheContentOfIts')}</span>
                   </div>
-                </div>
+                </RevealGroup>
               </div>
 
               <div data-history-era-captures>
                 <figure data-history-capture="desktop">
-                  <div class="mono-frame" data-mono-mask>
-                    <div data-history-capture-drift data-motion-parallax="drift">
+                  <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
+                    <Parallax clip data-history-capture-drift from={-3} to={3} zoom={1.08}>
                       <Image
                         src={imageFor(era.id, 'desktop')}
                         alt={`${era.id.toUpperCase()} ${t('page.homepageAtDesktopSize')}`}
@@ -125,14 +140,14 @@ const meta = {
                         sizes="(min-width: 90rem) 54rem, (min-width: 64rem) 58vw, (min-width: 40rem) 72vw, calc(100vw - 2.5rem)"
                         loading={index === 0 ? 'eager' : 'lazy'}
                       />
-                    </div>
+                    </Parallax>
                     <p class="mono-chip" aria-hidden="true"><span>{era.id.toUpperCase()}</span><span>{era.current ? t('page.today') : t('page.fromTheArchive')}</span></p>
-                  </div>
+                  </ScrollReveal>
                   <figcaption><span>{t('page.desktop')}</span><span>1440 × 1000</span></figcaption>
                 </figure>
                 <figure data-history-capture="mobile">
-                  <div class="mono-frame" data-mono-mask>
-                    <div data-history-capture-drift data-motion-parallax="drift">
+                  <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
+                    <Parallax clip data-history-capture-drift from={-3} to={3} zoom={1.08}>
                       <Image
                         src={imageFor(era.id, 'mobile')}
                         alt={`${era.id.toUpperCase()} ${t('page.homepageAtMobileSize')}`}
@@ -140,8 +155,8 @@ const meta = {
                         sizes="(min-width: 64rem) 17rem, (min-width: 40rem) 23vw, 13rem"
                         loading="lazy"
                       />
-                    </div>
-                  </div>
+                    </Parallax>
+                  </ScrollReveal>
                   <figcaption><span>{t('page.mobile')}</span><span>390 × 844</span></figcaption>
                 </figure>
               </div>
@@ -153,10 +168,16 @@ const meta = {
 
     <section class="mono-shell" aria-labelledby="history-note-title" data-history-note>
       <MonoHeading headingId="history-note-title" label={t('page.aNoteOnPreservation')} title={t('page.oldIdeasOpenDoors')} />
-      <div data-history-note-copy data-mono-reveal>
+      <RevealGroup
+        animation="slide-up"
+        data-history-note-copy
+        duration="scene"
+        stagger={80}
+        style="--ui-reveal-distance: 2.5rem"
+      >
         <p>{t('page.v1AndV2AreCuratedDesign')}</p>
         <p>{t('page.theArchivedDesignsAndContentStay')}</p>
-      </div>
+      </RevealGroup>
     </section>
   </div>
   <MonoContact />

@@ -109,10 +109,15 @@ test('reduced motion paints the recommendations before they enter the viewport',
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
-  const heading = page.locator('[data-home-testimonials] [data-mono-reveal]')
+  // Lumen's RevealGroup hides the heading's parts, not the heading, while it waits to enter.
+  const heading = page.locator('[data-home-testimonials] [data-mono-section-heading]')
 
-  await expect(heading).toHaveCSS('opacity', '1')
   await expect(heading).toHaveCSS('animation-name', 'none')
+  expect(
+    await heading
+      .locator(':scope > *')
+      .evaluateAll(parts => parts.length > 0 && parts.every(part => getComputedStyle(part).opacity === '1'))
+  ).toBe(true)
   await expect(page.locator('[data-home-testimonials] [data-testimonial]').first()).toHaveCSS('opacity', '1')
 })
 

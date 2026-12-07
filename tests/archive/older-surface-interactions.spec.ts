@@ -46,9 +46,15 @@ const finishAnimations = async (target: Locator) => {
       animations.push(...ancestor.getAnimations())
     }
 
+    // Scroll-driven animations (the covers' Lumen Parallax drift) follow the scroll position and
+    // never finish; hovering does not scroll, so they hold still and only timed entrances are awaited.
     await Promise.all(
       animations
-        .filter(animation => animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY)
+        .filter(
+          animation =>
+            animation.timeline === document.timeline &&
+            animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY
+        )
         .map(animation => animation.finished.catch(() => undefined))
     )
   })

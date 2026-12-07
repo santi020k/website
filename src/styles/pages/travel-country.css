@@ -14,13 +14,14 @@
   margin-top: clamp(1rem, 3vh, calc(2 * var(--u)));
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   padding: calc(1.75 * var(--u));
-  overflow: hidden;
+  /* clip, not hidden, so the silhouette's Parallax keeps the page as its scroll timeline. */
+  overflow: clip;
   border-radius: var(--radius-mono);
   background: var(--color-mono-night);
   place-items: center;
 }
 
-/* The silhouette drifts inside its tile while the stage scrolls away (data-motion-parallax). */
+/* The silhouette drifts inside its tile while the stage scrolls away (Lumen's Parallax). */
 [data-country-cover-shape] {
   display: grid;
   width: 100%;

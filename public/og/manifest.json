@@ -1816,15 +1816,15 @@
     },
     "/portfolio/datagran/": {
       "alt": "Datagran — Santiago Molina",
-      "description": "Led the front-end modernization of an AI martech platform, cutting bugs by 30% while moving the product from jQuery to a scalable React and TypeScript architecture.",
+      "description": "Led the front end of a Y Combinator-backed AI martech platform, cutting bugs by 30% while moving the product from jQuery to React and TypeScript.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "portfolio/datagran-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/datagran-logo.webp?v=b353cc512315",
-          "version": "b353cc512315",
+          "url": "/og/portfolio/datagran-logo.webp?v=3602fc474969",
+          "version": "3602fc474969",
           "width": 1200
         },
         {
@@ -1832,8 +1832,8 @@
           "height": 630,
           "output": "portfolio/datagran.webp",
           "primary": false,
-          "url": "/og/portfolio/datagran.webp?v=b353cc512315",
-          "version": "b353cc512315",
+          "url": "/og/portfolio/datagran.webp?v=3602fc474969",
+          "version": "3602fc474969",
           "width": 1200
         }
       ],
@@ -1920,15 +1920,15 @@
     },
     "/portfolio/justbit/": {
       "alt": "Justbit — Santiago Molina",
-      "description": "Co-founded a boutique software studio that shipped 10+ client launches in its first year and helped selected clients grow organic traffic by up to 70%.",
+      "description": "Co-founded a three-person studio that shipped 10+ client launches in its first year with WordPress and React, and helped selected clients grow organic traffic by up to 70%.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "portfolio/justbit-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/justbit-logo.webp?v=43551cdc2275",
-          "version": "43551cdc2275",
+          "url": "/og/portfolio/justbit-logo.webp?v=6ce3b83d436a",
+          "version": "6ce3b83d436a",
           "width": 1200
         },
         {
@@ -1936,8 +1936,8 @@
           "height": 630,
           "output": "portfolio/justbit.webp",
           "primary": false,
-          "url": "/og/portfolio/justbit.webp?v=43551cdc2275",
-          "version": "43551cdc2275",
+          "url": "/og/portfolio/justbit.webp?v=6ce3b83d436a",
+          "version": "6ce3b83d436a",
           "width": 1200
         }
       ],
@@ -1953,8 +1953,8 @@
           "height": 630,
           "output": "portfolio/lumen-ui-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/lumen-ui-logo.webp?v=dc7a053d74ac",
-          "version": "dc7a053d74ac",
+          "url": "/og/portfolio/lumen-ui-logo.webp?v=f5e210cf0c61",
+          "version": "f5e210cf0c61",
           "width": 1200
         },
         {
@@ -1962,8 +1962,8 @@
           "height": 630,
           "output": "portfolio/lumen-ui.webp",
           "primary": false,
-          "url": "/og/portfolio/lumen-ui.webp?v=dc7a053d74ac",
-          "version": "dc7a053d74ac",
+          "url": "/og/portfolio/lumen-ui.webp?v=f5e210cf0c61",
+          "version": "f5e210cf0c61",
           "width": 1200
         }
       ],
@@ -1972,15 +1972,15 @@
     },
     "/portfolio/nebular/": {
       "alt": "Nebular — Santiago Molina",
-      "description": "Shipped client web, Android, and commerce products across Rails, AngularJS, Java, and WordPress, building the release discipline and full-stack range I still rely on today as a senior engineer.",
+      "description": "My first job, on a team of four: I built the Cosmovisión Noticias site from scratch, an ultralight vanilla JS screen system for El Dorado airport, and hybrid and native mobile apps.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "portfolio/nebular-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/nebular-logo.webp?v=2bac1beb13de",
-          "version": "2bac1beb13de",
+          "url": "/og/portfolio/nebular-logo.webp?v=b5232914ae20",
+          "version": "b5232914ae20",
           "width": 1200
         },
         {
@@ -1988,8 +1988,8 @@
           "height": 630,
           "output": "portfolio/nebular.webp",
           "primary": false,
-          "url": "/og/portfolio/nebular.webp?v=2bac1beb13de",
-          "version": "2bac1beb13de",
+          "url": "/og/portfolio/nebular.webp?v=b5232914ae20",
+          "version": "b5232914ae20",
           "width": 1200
         }
       ],
@@ -2024,15 +2024,15 @@
     },
     "/portfolio/optic-power/": {
       "alt": "Optic Power — Santiago Molina",
-      "description": "Shipped across gaming, SaaS, and martech products in parallel, improving API performance by 40% while supporting launches for Team Liquid, NurtureBoss, and Stardust.gg.",
+      "description": "Built for US clients and distributed teams across gaming, SaaS, and martech, improving API performance by 40% and shipping work for Team Liquid, NurtureBoss, and Stardust.gg.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "portfolio/optic-power-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/optic-power-logo.webp?v=94e6e218c30a",
-          "version": "94e6e218c30a",
+          "url": "/og/portfolio/optic-power-logo.webp?v=11a50623b528",
+          "version": "11a50623b528",
           "width": 1200
         },
         {
@@ -2040,8 +2040,8 @@
           "height": 630,
           "output": "portfolio/optic-power.webp",
           "primary": false,
-          "url": "/og/portfolio/optic-power.webp?v=94e6e218c30a",
-          "version": "94e6e218c30a",
+          "url": "/og/portfolio/optic-power.webp?v=11a50623b528",
+          "version": "11a50623b528",
           "width": 1200
         }
       ],
@@ -2050,15 +2050,15 @@
     },
     "/portfolio/pads/": {
       "alt": "PADS — Santiago Molina",
-      "description": "Led the web, back-office, and mobile experience for a luxury real estate platform, growing monthly active users by 50% and improving broker workflows.",
+      "description": "Rebuilt and launched the web, back-office, and mobile platform for a luxury real estate business, growing monthly active users by 50% and improving broker workflows.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "portfolio/pads-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/pads-logo.webp?v=4f9513e9114e",
-          "version": "4f9513e9114e",
+          "url": "/og/portfolio/pads-logo.webp?v=62192e00905d",
+          "version": "62192e00905d",
           "width": 1200
         },
         {
@@ -2066,8 +2066,8 @@
           "height": 630,
           "output": "portfolio/pads.webp",
           "primary": false,
-          "url": "/og/portfolio/pads.webp?v=4f9513e9114e",
-          "version": "4f9513e9114e",
+          "url": "/og/portfolio/pads.webp?v=62192e00905d",
+          "version": "62192e00905d",
           "width": 1200
         }
       ],
@@ -2284,15 +2284,15 @@
     },
     "/portfolio/void/": {
       "alt": "Void.GG — Santiago Molina",
-      "description": "See how I led architecture and delivery for Void.GG across web, mobile, and backend systems while improving performance, release speed, and team flow.",
+      "description": "How I helped Void.GG launch within six months, then led its engineering team across web, mobile, and backend while improving performance and release speed.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "portfolio/void-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/void-logo.webp?v=53dc73619052",
-          "version": "53dc73619052",
+          "url": "/og/portfolio/void-logo.webp?v=750f127c57bb",
+          "version": "750f127c57bb",
           "width": 1200
         },
         {
@@ -2300,8 +2300,8 @@
           "height": 630,
           "output": "portfolio/void.webp",
           "primary": false,
-          "url": "/og/portfolio/void.webp?v=53dc73619052",
-          "version": "53dc73619052",
+          "url": "/og/portfolio/void.webp?v=750f127c57bb",
+          "version": "750f127c57bb",
           "width": 1200
         }
       ],
@@ -2310,15 +2310,15 @@
     },
     "/portfolio/xgames/": {
       "alt": "X Games — Santiago Molina",
-      "description": "Built and scaled the official X Games digital platform — a high-traffic sports media site serving millions of fans — with real-time live streaming, geo-based access control, and a programmatic ad infrastructure powered by Google Ad Manager.",
+      "description": "On contract, maintained and extended the official X Games platform for millions of fans while the new site launched, shipping geo-based live stream access and a Google Ad Manager integration.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "portfolio/xgames-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/xgames-logo.webp?v=5667c2e46333",
-          "version": "5667c2e46333",
+          "url": "/og/portfolio/xgames-logo.webp?v=18f529e87a8c",
+          "version": "18f529e87a8c",
           "width": 1200
         },
         {
@@ -2326,8 +2326,8 @@
           "height": 630,
           "output": "portfolio/xgames.webp",
           "primary": false,
-          "url": "/og/portfolio/xgames.webp?v=5667c2e46333",
-          "version": "5667c2e46333",
+          "url": "/og/portfolio/xgames.webp?v=18f529e87a8c",
+          "version": "18f529e87a8c",
           "width": 1200
         }
       ],
@@ -5226,15 +5226,15 @@
     },
     "/es/portfolio/datagran/": {
       "alt": "Datagran · Español — Santiago Molina",
-      "description": "Lideré la modernización del frontend de una plataforma de tecnología de marketing con IA, reduciendo los errores un 30% al pasar de jQuery a una arquitectura escalable con React y TypeScript.",
+      "description": "Lideré el frontend de una plataforma de tecnología de marketing con IA respaldada por Y Combinator, reduciendo los errores un 30% al pasar el producto de jQuery a React y TypeScript.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--portfolio--datagran.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--datagran.webp?v=399524ae6c2c",
-          "version": "399524ae6c2c",
+          "url": "/og/pages/es--portfolio--datagran.webp?v=a6fedb520305",
+          "version": "a6fedb520305",
           "width": 1200
         }
       ],
@@ -5294,15 +5294,15 @@
     },
     "/es/portfolio/justbit/": {
       "alt": "Justbit · Español — Santiago Molina",
-      "description": "Cofundé un estudio de software que realizó más de 10 lanzamientos para clientes en su primer año y ayudó a algunos de ellos a aumentar el tráfico orgánico hasta un 70%.",
+      "description": "Cofundé un estudio de tres personas que realizó más de 10 lanzamientos para clientes en su primer año con WordPress y React, y ayudó a algunos de ellos a aumentar el tráfico orgánico hasta un 70%.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--portfolio--justbit.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--justbit.webp?v=b868da321fc4",
-          "version": "b868da321fc4",
+          "url": "/og/pages/es--portfolio--justbit.webp?v=ac0142ce8e64",
+          "version": "ac0142ce8e64",
           "width": 1200
         }
       ],
@@ -5318,8 +5318,8 @@
           "height": 630,
           "output": "pages/es--portfolio--lumen-ui.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--lumen-ui.webp?v=a1848959a720",
-          "version": "a1848959a720",
+          "url": "/og/pages/es--portfolio--lumen-ui.webp?v=b3dcef118020",
+          "version": "b3dcef118020",
           "width": 1200
         }
       ],
@@ -5328,15 +5328,15 @@
     },
     "/es/portfolio/nebular/": {
       "alt": "Nebular · Español — Santiago Molina",
-      "description": "Entregué productos web, Android y de comercio para clientes con Rails, AngularJS, Java y WordPress, formando la disciplina de publicación y la amplitud full-stack que aún aplico como desarrollador sénior.",
+      "description": "Mi primer trabajo, en un equipo de cuatro: construí desde cero el sitio de Cosmovisión Noticias, un sistema ultraligero en JavaScript puro para pantallas del aeropuerto El Dorado y apps móviles híbridas y nativas.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--portfolio--nebular.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--nebular.webp?v=4a3b9857b941",
-          "version": "4a3b9857b941",
+          "url": "/og/pages/es--portfolio--nebular.webp?v=6ab550978a5c",
+          "version": "6ab550978a5c",
           "width": 1200
         }
       ],
@@ -5362,15 +5362,15 @@
     },
     "/es/portfolio/optic-power/": {
       "alt": "Optic Power · Español — Santiago Molina",
-      "description": "Entregué trabajo en paralelo para productos de videojuegos, SaaS y marketing, mejorando el rendimiento de las API un 40% y apoyando lanzamientos de Team Liquid, NurtureBoss y Stardust.gg.",
+      "description": "Trabajé con clientes de EE. UU. y equipos distribuidos en videojuegos, SaaS y marketing, mejorando el rendimiento de las API un 40% y entregando trabajo para Team Liquid, NurtureBoss y Stardust.gg.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--portfolio--optic-power.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--optic-power.webp?v=1d8c01f39c4b",
-          "version": "1d8c01f39c4b",
+          "url": "/og/pages/es--portfolio--optic-power.webp?v=51ef8a20fe58",
+          "version": "51ef8a20fe58",
           "width": 1200
         }
       ],
@@ -5379,15 +5379,15 @@
     },
     "/es/portfolio/pads/": {
       "alt": "PADS · Español — Santiago Molina",
-      "description": "Lideré la experiencia web, administrativa y móvil de una plataforma inmobiliaria de lujo, aumentando los usuarios activos mensuales un 50% y mejorando los flujos de los agentes.",
+      "description": "Reconstruí y lancé la plataforma web, administrativa y móvil de un negocio inmobiliario de lujo, aumentando los usuarios activos mensuales un 50% y mejorando los flujos de los agentes.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--portfolio--pads.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--pads.webp?v=c89a777d786b",
-          "version": "c89a777d786b",
+          "url": "/og/pages/es--portfolio--pads.webp?v=b1967151b785",
+          "version": "b1967151b785",
           "width": 1200
         }
       ],
@@ -5532,15 +5532,15 @@
     },
     "/es/portfolio/void/": {
       "alt": "Void.GG · Español — Santiago Molina",
-      "description": "Cómo lideré la arquitectura y la entrega de Void.GG en web, móvil y backend, mejorando el rendimiento, la velocidad de lanzamiento y el flujo del equipo.",
+      "description": "Cómo ayudé a lanzar Void.GG en seis meses y luego lideré su equipo de ingeniería en web, móvil y backend, mejorando el rendimiento y la velocidad de lanzamiento.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--portfolio--void.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--void.webp?v=b120f1286c5b",
-          "version": "b120f1286c5b",
+          "url": "/og/pages/es--portfolio--void.webp?v=835dc02ca3c7",
+          "version": "835dc02ca3c7",
           "width": 1200
         }
       ],
@@ -5549,15 +5549,15 @@
     },
     "/es/portfolio/xgames/": {
       "alt": "X Games · Español — Santiago Molina",
-      "description": "Construí y escalé la plataforma digital oficial de X Games, un sitio deportivo para millones de fans, con transmisiones en vivo, acceso por ubicación e infraestructura de publicidad programática con Google Ad Manager.",
+      "description": "Por contrato, mantuve y amplié la plataforma oficial de X Games para millones de fans mientras se lanzaba el sitio nuevo, con acceso a transmisiones por ubicación e integración con Google Ad Manager.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--portfolio--xgames.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--xgames.webp?v=bc329e88d028",
-          "version": "bc329e88d028",
+          "url": "/og/pages/es--portfolio--xgames.webp?v=de6595e5d5be",
+          "version": "de6595e5d5be",
           "width": 1200
         }
       ],

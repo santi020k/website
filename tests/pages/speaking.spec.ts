@@ -3,9 +3,9 @@ import { expect, type Page, test } from '@playwright/test'
 import { expectNoUnexpectedAccessibilityViolations, waitForVisibleAnimations } from '../helpers/accessibility'
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
 
-// A focus move scrolls the page natively, and the smooth scroller (Lenis) treats the next 400ms
-// as a native scroll, during which an in-page jump starts from a stale position. Wait until the
-// page has been still for longer than that window, as it is when a person presses Enter.
+// A focus move scrolls the page, and the root's smooth scrolling keeps it moving briefly, during
+// which an in-page jump starts from a stale position. Wait until the page has been still for a
+// moment, as it is when a person presses Enter.
 const settleScroll = (page: Page) =>
   page.evaluate(
     () =>

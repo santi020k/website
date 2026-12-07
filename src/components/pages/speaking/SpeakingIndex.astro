@@ -3,12 +3,13 @@
  * The talks as a studio index, after the reference's awards table: labelled columns (Event,
  * Talk, Place, Year) over one large row per session, newest first. Each row keeps everything
  * the timeline showed: the date or period, audience, evidence, description, topics, and the
- * event record, slides, and recording links. Each row's rule draws in and its columns rise
- * in reading order as it enters; on a fine pointer (or keyboard focus on one of its links) the
+ * event record, slides, and recording links. Each row's rule draws in and the row rises as it
+ * enters (Lumen's ScrollReveal); on a fine pointer (or keyboard focus on one of its links) the
  * shared ink fill rises under the row and its year spins (`data-mono-row-fill`, speaking.css).
  */
 import type { CollectionEntry } from 'astro:content'
-
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
@@ -53,17 +54,31 @@ const rows = talks.map((talk, index) => {
 ---
 
 <div data-speaking-talks>
-  <p data-speaking-index-columns aria-hidden="true" data-mono-reveal>
+  <RevealGroup
+    animation="slide-up"
+    aria-hidden="true"
+    data-speaking-index-columns
+    duration="scene"
+    stagger={80}
+    style="--ui-reveal-distance: 2.5rem"
+  >
     <span class="mono-label">{t('page.event')}</span>
     <span class="mono-label">{t('about.talks.talk')}</span>
     <span class="mono-label">{t('v6.profile.speaking.place')}</span>
     <span class="mono-label">{t('about.talks.year')}</span>
-  </p>
+  </RevealGroup>
   <ol data-speaking-timeline role="list">
     {rows.map(talk => (
       <li data-speaking-row data-evidence={talk.evidence}>
-        <span data-speaking-row-rule data-motion-rule aria-hidden="true" />
-        <article aria-labelledby={talk.id} data-mono-reveal data-mono-row-fill>
+        <ScrollReveal animation="rule" aria-hidden="true" data-speaking-row-rule duration="scene" />
+        <ScrollReveal
+          as="article"
+          animation="slide-up"
+          aria-labelledby={talk.id}
+          data-mono-row-fill
+          duration="scene"
+          style="--ui-reveal-distance: 2.5rem"
+        >
           <p data-session-event>{talk.event}</p>
           <div data-session-main>
             <h3 id={talk.id} data-session-title>{talk.title}</h3>
@@ -98,7 +113,7 @@ const rows = talks.map((talk, index) => {
               talk.dateLabel && <span>{talk.dateLabel}</span>}
             <span class="mono-label" data-session-evidence>{evidenceLabels[talk.evidence]}</span>
           </div>
-        </article>
+        </ScrollReveal>
       </li>
     ))}
   </ol>

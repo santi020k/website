@@ -11,7 +11,7 @@ const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
 const title = t('search.title')
 // The title rises letter by letter as the dialog opens (SiteSearch.astro). The heading keeps one
-// accessible name and the letters are hidden, as the motion engine does for split headings.
+// accessible name and the letters are hidden, as Lumen's SplitText does for split headings.
 const titleLetters = [...title]
 ---
 

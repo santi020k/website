@@ -257,9 +257,9 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 ## Current release integration
 
-`release/v6.1.0` builds on v6.0.0 (`f028a36f`); the
+`release/v6.2.0` builds on v6.1.0 (`4a20e6f2`); the
 [release checklist](release-checklist.md) names its scope. The current site uses
-published Lumen 5 packages and the santi020k theme. The historical sites retain
+published Lumen 6 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
 committed lockfile using Node 24 and the pnpm version in `package.json`. Regenerate
 social cards and résumé downloads when their inputs change.
@@ -336,11 +336,11 @@ mix another run's results.
 If a production regression is detected:
 
 1. Promote the previous healthy Cloudflare Pages production deployment. For a
-   regression in v6.1.0, use the v6.0.0 deployment `4352e3bf-c1d7-4e86-939d-38f0ac73aadf`
-   from commit `f028a36f`. Its immutable URL is <https://4352e3bf.private-website-5zr.pages.dev>.
-   If v6.0.0 is also affected, use the v5.3.0 deployment
-   `fbff52c6-6eae-4888-b15f-177c294ccda2` from commit `a068e927`
-   (<https://fbff52c6.private-website-5zr.pages.dev>).
+   regression in v6.2.0, use the v6.1.0 deployment `718bdc6b-1fb3-48aa-afb8-7541588cb956`
+   from commit `4a20e6f2`. Its immutable URL is <https://718bdc6b.private-website-5zr.pages.dev>.
+   If v6.1.0 is also affected, use the v6.0.0 deployment
+   `4352e3bf-c1d7-4e86-939d-38f0ac73aadf` from commit `f028a36f`
+   (<https://4352e3bf.private-website-5zr.pages.dev>).
    Select the deployment by ID; published version tags are never moved.
 2. Re-run the release smoke checks against the restored deployment.
 3. Prepare a revert or fix through a reviewed pull request and validate the

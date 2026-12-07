@@ -274,15 +274,16 @@
  * Without the script or with reduced motion it rests at 0, the settled footer.
  * ─────────────────────────────────────────────────────────────────────────── */
 .maker-footer {
-  --canvas: 258 41% 8%;
-  --surface: 258 41% 8%;
-  --surface-muted: 262 31% 12%;
-  --ink: 260 10% 95%;
-  --ink-soft: 262 10% 76%;
-  --ink-muted: 261 8% 64%;
-  --line: 261 18% 22%;
+  /* The night tokens, neutral like Lumen 6's santi020k dark palette, with the violet accent. */
+  --canvas: 0 0% 4%;
+  --surface: 0 0% 4%;
+  --surface-muted: 0 0% 12%;
+  --ink: 0 0% 95%;
+  --ink-soft: 0 0% 76%;
+  --ink-muted: 0 0% 64%;
+  --line: 0 0% 22%;
   --brand: 262 87% 76%;
-  --brand-soft: 262 45% 18%;
+  --brand-soft: 0 0% 11%;
   --footer-accent: 262 87% 76%;
   --footer-rise: 0;
   /* The mono-sheet arc (mono.css): shallow at 0, deepest at 1. */

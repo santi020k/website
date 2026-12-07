@@ -5,6 +5,7 @@
  * meta row with the portrait, place, and languages. Styles live in styles/pages/contact.css.
  */
 import { Image } from 'astro:assets'
+import StatusDot from '@santi020k/lumen-astro/components/StatusDot'
 import Portrait from '@/assets/photos/home/santiago-with-son-calm.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -34,7 +35,7 @@ const chapters = [
       <span data-text-link-label><RollText>{t('page.bookACall')}</RollText></span>
       <ArrowExchange direction="up-right" />
     </a>
-    <p data-contact-availability><span aria-hidden="true" />{localizePageSource(pageLocale, siteConfig.availability)}</p>
+    <p data-contact-availability><StatusDot pulse />{localizePageSource(pageLocale, siteConfig.availability)}</p>
   </Fragment>
 
   <nav slot="aside" aria-label={t('page.onThisPage')} data-contact-index>

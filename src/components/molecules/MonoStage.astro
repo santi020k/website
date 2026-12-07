@@ -7,11 +7,14 @@
  * `mono-sheet` (see `[data-mono-page-sheet]` in styles/components/mono-page.css).
  *
  * Use it with Base's `backdrop="plain"`, `headerVariant="signature"`, and
- * `mainClass="mono-page-main"`. `motion="page"` adds the letter rise and the shared reveals.
+ * `mainClass="mono-page-main"`. The page opening runs in CSS (styles/partials/openings.css).
  *
  * Slots: default (the introduction), `actions` (pills and text links), `aside` (left column,
  * under the label: an index, filters, or facts), and `meta` (a row under the column marks).
  */
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+import { splitLumenText } from '@santi020k/lumen-core'
+
 import '@/styles/components/mono-page.css'
 
 interface Props {
@@ -29,6 +32,8 @@ interface Props {
   layout?: 'center' | 'split'
   /** `poster` (default) for short titles; `display` for longer ones, such as a post or case study title. */
   size?: 'display' | 'poster'
+  /** Keeps the stage at rest instead of running the page opening (`/offline/`). */
+  still?: boolean
   class?: string | undefined
 }
 
@@ -39,6 +44,7 @@ const {
   label,
   layout = 'split',
   size = 'poster',
+  still = false,
   subtitle,
   title
 } = Astro.props
@@ -48,6 +54,14 @@ const withoutStop = (text: string) => (text.endsWith('.') ? text.slice(0, -1) : 
 const titleBody = subtitle === undefined ? withoutStop(title) : title
 const subtitleBody = subtitle === undefined ? undefined : withoutStop(subtitle)
 const hasStop = lastLine.endsWith('.')
+// Each split run carries its own screen-reader label, and browsers join those labels with spaces
+// ("Title ."), so the heading names the whole title as it reads.
+const accessibleTitle = subtitle === undefined ? title : `${title} ${subtitle}`
+// The opening raises the title, then its stop and soft subtitle, letter by letter on desktop
+// (styles/partials/openings.css): each run continues the previous run's stagger.
+const titleLetters = splitLumenText(titleBody, { by: 'char' }).count
+const subtitleLetters = subtitleBody === undefined ? 0 : splitLumenText(subtitleBody, { by: 'char' }).count
+const opening = { by: 'char', duration: 'scene', maxDelay: 500, stagger: 20, trigger: still ? 'none' : 'load' } as const
 // The poster size follows the longest word, so a long Spanish word never leaves the stage.
 const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
 const longestWord = Math.max(
@@ -67,6 +81,7 @@ const hasIntro = Astro.slots.has('default')
   class:list={[className]}
   data-layout={layout}
   data-mono-stage
+  data-mono-stage-still={still ? '' : undefined}
   data-size={size}
 >
   <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
@@ -86,13 +101,17 @@ const hasIntro = Astro.slots.has('default')
 
     {hasMeta && <div data-mono-stage-meta><slot name="meta" /></div>}
 
-    <h1 id={headingId} class="mono-title" data-mono-stage-title>
-      {titleBody}{subtitle === undefined && hasStop && <span data-mono-stop>.</span>}{count !== undefined && (
+    <h1 aria-label={accessibleTitle} id={headingId} class="mono-title" data-mono-stage-title>
+      <SplitText {...opening} text={titleBody} />{subtitle === undefined && hasStop && (
+        <span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
+      )}{count !== undefined && (
         <sup class="mono-count" aria-hidden="true">({count})</sup>
       )}
       {subtitleBody !== undefined && ' '}
       {subtitleBody !== undefined && (
-        <span data-mono-stage-soft>{subtitleBody}{hasStop && <span data-mono-stop>.</span>}</span>
+        <span data-mono-stage-soft><SplitText {...opening} offset={titleLetters} text={subtitleBody} />{hasStop && (
+          <span data-mono-stop><SplitText {...opening} offset={titleLetters + subtitleLetters} text="." /></span>
+        )}</span>
       )}
     </h1>
   </div>

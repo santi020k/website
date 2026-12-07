@@ -44,7 +44,8 @@ for (const theme of ['light', 'dark'] as const) {
         })
         await page.evaluate(() => document.fonts.ready)
         const panel = page.getByRole('region', { name: invitation.title })
-        await expect(panel.getByRole('heading', { level: 2 })).toHaveText(invitation.title)
+        // The statement rises word by word (Lumen SplitText): its name is the plain title.
+        await expect(panel.getByRole('heading', { level: 2 })).toHaveAccessibleName(invitation.title)
         await expect(panel.locator('[data-policy-contact-note]')).toHaveText(invitation.note)
         const contact = panel.getByRole('link', { name: 'hi@santi020k.com', exact: true })
         await expect(contact).toHaveAttribute('href', `mailto:hi@santi020k.com${invitation.subject}`)
@@ -65,6 +66,11 @@ for (const theme of ['light', 'dark'] as const) {
             const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
             let node = walker.nextNode()
             while (node) {
+              // Visually hidden copy (the split statement's label) is read, not laid out.
+              if (node.parentElement?.closest('.sr-only, .ui-sr-only')) {
+                node = walker.nextNode()
+                continue
+              }
               for (const match of (node.textContent ?? '').matchAll(/[A-Za-z0-9@.]+/gu)) {
                 const range = document.createRange()
                 range.setStart(node, match.index)

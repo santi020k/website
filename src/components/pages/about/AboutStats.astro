@@ -1,5 +1,6 @@
 ---
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -42,7 +43,7 @@ const stats = [
 
 <section id="about-profile-highlights" data-about-stats aria-labelledby="about-stats-heading">
   <h2 id="about-stats-heading" class="mono-kicker"><span class="mono-label">{t('about.mono.numbers')}</span></h2>
-  <ul data-motion-stagger data-about-numbers>
+  <RevealGroup as="ul" animation="slide-up" distance="lg" duration="scene" stagger={90} data-about-numbers>
     {stats.map(({ description, label, source, suffix, unit, value }) => (
       <li data-about-number>
         <p data-about-stat-value><AnimatedNumber locale="en-US" suffix={suffix} value={value} />{unit && <span>{unit}</span>}</p>
@@ -56,5 +57,5 @@ const stats = [
         </div>
       </li>
     ))}
-  </ul>
+  </RevealGroup>
 </section>

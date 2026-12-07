@@ -120,6 +120,13 @@
   }
 }
 
+/* ─── Cover ─────────────────────────────────────────────────────────────────── */
+/* The band clips instead of hiding its overflow: a hidden box is a scroll container, which
+   would become the artwork's view timeline and freeze Parallax's drift halfway. */
+[data-case-cover][data-mono-cover-band] {
+  overflow: clip;
+}
+
 /* ─── Overview: the focus beside the facts, then the case-study ledger ─────── */
 [data-case-opening] {
   display: grid;

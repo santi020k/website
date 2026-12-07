@@ -5,6 +5,9 @@
  * come from the collections, never invented.
  * Styles: styles/pages/blog-indexes.css.
  */
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -25,10 +28,18 @@ interface Props {
 const { items, labelledBy } = Astro.props
 ---
 
-<ul aria-labelledby={labelledBy} data-blog-counters data-motion-stagger>
+<RevealGroup
+  animation="slide-up"
+  aria-labelledby={labelledBy}
+  as="ul"
+  data-blog-counters
+  distance="lg"
+  duration="scene"
+  stagger={90}
+>
   {items.map(({ description, label, source, suffix, value }) => (
     <li data-blog-counter>
-      <span aria-hidden="true" data-blog-counter-rule data-motion-rule />
+      <ScrollReveal animation="rule" aria-hidden="true" data-blog-counter-rule duration="scene" />
       <p data-blog-counter-value>{value}{suffix && <span>{suffix}</span>}</p>
       <h3>{label}</h3>
       <p data-blog-counter-description>{description}</p>
@@ -40,4 +51,4 @@ const { items, labelledBy } = Astro.props
       )}
     </li>
   ))}
-</ul>
+</RevealGroup>

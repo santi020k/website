@@ -20,7 +20,8 @@ const expectRailBeforeClosing = async (page: Page) => {
   const railEndsBeforeClosing = () =>
     page.locator('[data-post-desktop-toc]').evaluate(rail => {
       const prose = document.querySelector('#article-content')
-      const closing = document.querySelector('[data-post-continuation]')?.firstElementChild
+      // Astro emits the comments module script ahead of the closing group; it renders no box.
+      const closing = document.querySelector('[data-post-continuation] > :not(script)')
 
       if (!prose || !closing) throw new Error('Missing article reading content')
 
@@ -53,7 +54,7 @@ for (const route of [seriesArticle, standaloneArticle]) {
       await expectRailBeforeClosing(page)
       const gap = await page.locator('[data-post-continuation]').evaluate(element => {
         const prose = document.querySelector('#article-content')?.getBoundingClientRect()
-        const first = element.firstElementChild?.getBoundingClientRect()
+        const first = element.querySelector(':scope > :not(script)')?.getBoundingClientRect()
 
         if (!prose || !first) throw new Error('Missing the closing flow')
         return first.top - prose.bottom

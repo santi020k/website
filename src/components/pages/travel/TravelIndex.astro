@@ -1,4 +1,6 @@
 ---
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 /**
  * The travel notebook as a studio index: one large row per country with its places, visits,
  * and personal score, in data order (not a travel timeline). On a fine pointer the country's
@@ -45,17 +47,32 @@ const rows = countries.map(country => {
     <p>{t('page.theCountriesCitiesAndRegionsI')}</p>
   </MonoHeading>
 
-  <div data-travel-index-columns aria-hidden="true" data-mono-reveal>
+  <RevealGroup
+    animation="slide-up"
+    aria-hidden="true"
+    data-travel-index-columns
+    duration="scene"
+    stagger={80}
+    style="--ui-reveal-distance: 2.5rem"
+  >
     <span class="mono-label">{t('v6.profile.travel.country')}</span>
     <span class="mono-label">{t('v6.profile.travel.placesColumn')}</span>
     <span class="mono-label">{t('v6.profile.travel.visitsColumn')}</span>
-  </div>
+  </RevealGroup>
 
   <ol data-travel-country-list role="list">
     {rows.map(({ country, href, id, score }) => (
-      <li data-mono-reveal>
-        <article id={`country-${id}`} aria-labelledby={`country-name-${id}`} data-travel-row>
-          <span data-travel-row-rule data-motion-rule aria-hidden="true" />
+      <li>
+        <ScrollReveal
+          as="article"
+          id={`country-${id}`}
+          animation="slide-up"
+          aria-labelledby={`country-name-${id}`}
+          data-travel-row
+          duration="scene"
+          style="--ui-reveal-distance: 2.5rem"
+        >
+          <ScrollReveal animation="rule" aria-hidden="true" data-travel-row-rule duration="scene" />
           <span data-travel-notebook-code aria-hidden="true">({country.code})</span>
           <h3 id={`country-name-${id}`} data-travel-row-name>
             <a data-travel-country-link href={href}><RollText>{country.name}</RollText><ArrowExchange direction="up-right" /></a>
@@ -71,7 +88,7 @@ const rows = countries.map(country => {
             <p data-travel-experience>{countryCopy('experience')} <span aria-hidden="true">·</span> {score}</p>
           </div>
           <span data-travel-row-reveal aria-hidden="true"><CountryShape code={country.code} /></span>
-        </article>
+        </ScrollReveal>
       </li>
     ))}
   </ol>

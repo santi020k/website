@@ -20,6 +20,9 @@ import { sortTechnologyCountsByInterest } from '@/utils/technologies'
 import '@/styles/pages/work.css'
 
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import { createProjectCollectionSchema, getUniqueTechnologiesWithCount } from '@/data/project'
 import { getLocale, localizePath } from '@/i18n'
@@ -146,7 +149,6 @@ const workListSchema = createProjectCollectionSchema(
   guides
   headerVariant="signature"
   mainClass="work-main"
-  motion="work"
   meta={{
     breadcrumbs,
     description: t('page.exploreSantiagoMolinaSEngineeringWork'),
@@ -159,10 +161,14 @@ const workListSchema = createProjectCollectionSchema(
     <section aria-labelledby="work-heading" data-work-stage>
       <div class="mono-shell" data-work-stage-inner>
         <p class="mono-kicker"><span class="mono-label" data-work-eyebrow-copy>{t('work.mono.label')} {careerSpan}</span></p>
-        <h1 id="work-heading" class="work-heading">{t('work.mono.title')}<sup
-class="mono-count"
-aria-hidden="true"
-                                                                         >({workProjects.length})</sup></h1>
+        <h1 id="work-heading" class="work-heading"><SplitText
+            by="char"
+            duration="scene"
+            maxDelay={500}
+            stagger={22}
+            text={t('work.mono.title')}
+            trigger="load"
+          /><sup class="mono-count" aria-hidden="true">({workProjects.length})</sup></h1>
         <div data-work-stage-summary>
           <p>{t('page.goodSoftwareTakesMoreThanCode')}</p>
           <p>{t('page.iHelpTeamsTurnComplexProblems')}</p>
@@ -186,9 +192,9 @@ aria-hidden="true"
             return (
               <li>
                 <a data-work-gallery-card data-mono-cursor={t('work.mono.cursor')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
-                  <div class="mono-frame" data-work-gallery-frame data-mono-mask>
+                  <ScrollReveal animation="curtain" class="mono-frame" data-work-gallery-frame duration="scene">
                     {cover && <Image alt="" src={cover} widths={[480, 720, 960, 1280]} sizes="(min-width: 48rem) 48vw, 100vw" loading={loading} />}
-                  </div>
+                  </ScrollReveal>
                   <div data-work-gallery-caption>
                     <h2>{project.data.title}</h2>
                     <YearMark year={project.data.startingDate.getUTCFullYear()} />
@@ -204,7 +210,7 @@ aria-hidden="true"
       {/* The numbers, as home's counters: a whitesmoke tile each, with the label, an index, the
           figure counting up, a caption, and where it comes from. */}
       <section id="career-at-a-glance" aria-label={t('page.careerAtAGlance')} class="mono-shell" data-work-numbers>
-        <ul data-motion-stagger data-work-stats>
+        <RevealGroup as="ul" animation="slide-up" data-work-stats distance="lg" duration="scene" stagger={90}>
           {careerStats.map(({ description, label, source, suffix, value }, index) => (
             <li data-work-stat>
               <p class="mono-kicker" data-work-stat-label><span class="mono-label">{label}</span></p>
@@ -219,7 +225,7 @@ aria-hidden="true"
               )}
             </li>
           ))}
-        </ul>
+        </RevealGroup>
       </section>
 
       <section id="experience" aria-labelledby="experience-heading" class="mono-shell" data-work-experience>

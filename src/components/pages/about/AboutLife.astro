@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import City from '@/assets/photos/home/city-after-dark.webp'
 import Family from '@/assets/photos/home/family-portrait.webp'
 import NewbornFeet from '@/assets/photos/home/newborn-feet.webp'
@@ -41,7 +43,7 @@ const photographs = [
 <section id="about-life" class="mono-shell" data-about-life aria-labelledby="about-life-heading">
   <div data-mono-section-heading data-about-section-heading>
     <p class="mono-kicker"><span class="mono-label">{t('about.life.eyebrow')}</span></p>
-    <h2 id="about-life-heading" class="mono-title">{t('about.life.title')}</h2>
+    <h2 id="about-life-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('about.life.title')} trigger="visible" /></h2>
     <div data-mono-section-aside>
       <p>{t('home.life.description')}</p>
       <a class="mono-pill" data-tone="outline" href={localizePath('/travel/', pageLocale)}><RollText>{t('home.life.travel')}</RollText> <ArrowExchange direction="right" /></a>
@@ -50,9 +52,9 @@ const photographs = [
   <div data-about-life-photos>
     {photographs.map(({ alt, caption, image, kind, sizes }) => (
       <figure data-about-life-photo={kind}>
-        <div class="mono-frame" data-mono-mask>
+        <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
           <Image src={image} alt={alt} widths={[...new Set([360, 480, 720, 960, image.width].filter(width => width <= image.width))]} sizes={sizes} format="webp" quality={84} loading="lazy" />
-        </div>
+        </ScrollReveal>
         <figcaption><span class="mono-label">{t('home.photo.throughMyLens')}</span> {caption}</figcaption>
       </figure>
     ))}

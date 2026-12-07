@@ -1,4 +1,5 @@
 ---
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -25,7 +26,7 @@ const destinations = [
     <p>{t('page.thePortfolioHasTheProjectEvidence')}</p>
   </div>
   <nav aria-label={t('page.continueExploring')}>
-    <ol data-motion-stagger data-about-explore-list>
+    <RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90} data-about-explore-list>
       {destinations.map(({ href, kicker, label }, index) => (
         <li>
           <a data-about-explore-link href={href}>
@@ -36,6 +37,6 @@ const destinations = [
           </a>
         </li>
       ))}
-    </ol>
+    </RevealGroup>
   </nav>
 </section>

@@ -69,85 +69,23 @@ html[data-astro-transition]
   object-fit: cover;
 }
 
-/* Route motion. Pages sit on one map, and Base marks each change with the way it moves
-   (`data-route-motion`, from src/utils/route-motion.ts):
-     next / prev   along the header's sections in menu order, or through numbered archive
-                   pages: the page pans the way the row reads.
-     deeper        into something opened from the page: it rises over the page it left.
-     up            back to an enclosing page or a section: the page drops away and the one
-                   beneath comes forward.
-     fade          the same page in another language.
-   A history step back replays the forward move in reverse. The root snapshots keep their
-   viewport size and scroll crop; only their position and opacity move. The outgoing page
-   clears within about 150ms as it gathers speed, so two headlines barely overlap, and the
-   destination follows 90–100ms behind it and settles slowly. */
+/* Route motion. Pages sit on one map: Lumen's route-motion presets
+   (@santi020k/lumen-core/styles/route-motion.css, imported by global.css) pan, rise, and settle the
+   root snapshots while Base marks each change with `data-ui-route-motion` through
+   bindLumenRouteMotion. Transitions that are not page changes keep a plain fade here;
+   these rules are unlayered, so they stay off marked roots and never override the presets. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
-:root {
-  --route-pan: clamp(2.5rem, 6vw, 5.5rem);
-  --route-rise: clamp(2rem, 7vh, 4.5rem);
-  --route-recede: calc(var(--route-rise) * -0.35);
-  --route-leave-ease: cubic-bezier(0.4, 0, 1, 1);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) {
+  html:not([data-ui-route-motion])::view-transition-old(root) {
     animation: route-leave 140ms ease-out both;
   }
 
-  ::view-transition-new(root) {
+  html:not([data-ui-route-motion])::view-transition-new(root) {
     animation: route-arrive 300ms var(--ui-ease-emphasized) 60ms both;
-  }
-
-  html[data-route-motion="next"]::view-transition-old(root) {
-    animation:
-      route-leave 150ms ease-out both,
-      route-leave-start 260ms var(--route-leave-ease) both;
-  }
-
-  html[data-route-motion="next"]::view-transition-new(root) {
-    animation:
-      route-arrive 280ms ease-out 100ms both,
-      route-arrive-end 640ms var(--ui-ease-emphasized) 100ms both;
-  }
-
-  html[data-route-motion="prev"]::view-transition-old(root) {
-    animation:
-      route-leave 150ms ease-out both,
-      route-leave-end 260ms var(--route-leave-ease) both;
-  }
-
-  html[data-route-motion="prev"]::view-transition-new(root) {
-    animation:
-      route-arrive 280ms ease-out 100ms both,
-      route-arrive-start 640ms var(--ui-ease-emphasized) 100ms both;
-  }
-
-  html[data-route-motion="deeper"]::view-transition-old(root) {
-    animation:
-      route-leave 160ms ease-out both,
-      route-recede 300ms var(--route-leave-ease) both;
-  }
-
-  html[data-route-motion="deeper"]::view-transition-new(root) {
-    animation:
-      route-arrive 280ms ease-out 90ms both,
-      route-rise 620ms var(--ui-ease-emphasized) 90ms both;
-  }
-
-  html[data-route-motion="up"]::view-transition-old(root) {
-    animation:
-      route-leave 160ms ease-out both,
-      route-drop 300ms var(--route-leave-ease) both;
-  }
-
-  html[data-route-motion="up"]::view-transition-new(root) {
-    animation:
-      route-arrive 280ms ease-out 90ms both,
-      route-surface 620ms var(--ui-ease-emphasized) 90ms both;
   }
 
   /* The dot slides on an even curve and stretches into a short pill halfway, like a drop
@@ -157,7 +95,7 @@ html[data-astro-transition]
     animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
   }
 
-  html[data-route-glide]::view-transition-image-pair(site-nav-current) {
+  html[data-ui-route-glide]::view-transition-image-pair(site-nav-current) {
     animation: route-dot-stretch 560ms cubic-bezier(0.76, 0, 0.24, 1) both;
   }
 
@@ -166,7 +104,7 @@ html[data-astro-transition]
   }
 
   ::view-transition-old(site-nav-current):only-child {
-    animation: route-dot-out 200ms var(--route-leave-ease) both;
+    animation: route-dot-out 200ms var(--ui-ease-accelerate, cubic-bezier(0.4, 0, 1, 1)) both;
   }
 }
 
@@ -179,54 +117,6 @@ html[data-astro-transition]
 @keyframes route-arrive {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes route-leave-start {
-  to {
-    transform: translateX(calc(var(--route-pan) * -1));
-  }
-}
-
-@keyframes route-leave-end {
-  to {
-    transform: translateX(var(--route-pan));
-  }
-}
-
-@keyframes route-arrive-end {
-  from {
-    transform: translateX(var(--route-pan));
-  }
-}
-
-@keyframes route-arrive-start {
-  from {
-    transform: translateX(calc(var(--route-pan) * -1));
-  }
-}
-
-@keyframes route-recede {
-  to {
-    transform: translateY(var(--route-recede)) scale(0.985);
-  }
-}
-
-@keyframes route-rise {
-  from {
-    transform: translateY(var(--route-rise));
-  }
-}
-
-@keyframes route-drop {
-  to {
-    transform: translateY(var(--route-rise));
-  }
-}
-
-@keyframes route-surface {
-  from {
-    transform: translateY(var(--route-recede)) scale(0.985);
   }
 }
 

@@ -1,10 +1,11 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
-// The v6 stage openings (mono-motion.ts) raise their actions from `autoAlpha: 0, y: 18`, so an
-// action is neither focusable nor still until its opening ends. Wait for the engine and for the
-// element to be fully shown and stationary across two frames before measuring or focusing it.
+// The v6 stage openings (openings.css) raise their actions from `opacity: 0` and 1.125rem below,
+// so an action is not still until its opening ends, and the openings wait while the first-visit
+// greeting covers the page. Wait for the greeting to be gone and the element to be fully shown
+// and stationary across two frames before measuring or focusing it.
 const settle = async (page: Page, target: Locator) => {
-  await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'pending')
+  await expect(page.locator('html')).not.toHaveAttribute('data-intro', '')
   await expect
     .poll(() =>
       target.evaluate(async element => {
@@ -133,11 +134,11 @@ test.describe('Pointer arrow exchange', () => {
       expect(unowned).toEqual([])
       await page.emulateMedia({ reducedMotion: 'no-preference' })
 
-      // The home scroll cue stays `visibility: hidden` until the opening reveals it, so a lazy
+      // The home scroll cue turns `visibility: hidden` while the pinned stage fades it, so a lazy
       // `:visible` `.first()` can focus one link and then assert on another. Pin the first focusable
       // arrow link by its index and use that one element for the whole check. Scroll reveals only
       // fade (opacity), which leaves a link focusable, so opacity is not part of the choice.
-      await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'pending')
+      await expect(page.locator('html')).not.toHaveAttribute('data-intro', '')
       const findIndex = () =>
         page
           .locator('main a')

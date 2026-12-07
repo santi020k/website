@@ -16,6 +16,9 @@ import { getPortfolioPath } from '@/utils/links'
 import '@/styles/pages/speaking.css'
 
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import { getLocale, localizePath } from '@/i18n'
 import { localizePageSource, pageTranslator } from '@/i18n/page-copy'
@@ -151,7 +154,6 @@ const structuredData = [
     structuredData,
     title: t('page.speakingAndCommunity')
   }}
-  motion="page"
 >
   <MonoStage
     count={talks.length}
@@ -207,16 +209,16 @@ const structuredData = [
       <h2 id="speaking-stats-heading" class="mono-kicker">
         <span class="mono-label">{t('about.mono.numbers')}</span>
       </h2>
-      <ul data-motion-stagger data-speaking-stats-list>
+      <RevealGroup as="ul" animation="slide-up" data-speaking-stats-list distance="lg" duration="scene" stagger={90}>
         {stats.map(({ description: caption, label, unit, value }) => (
           <li data-speaking-stat>
-            <span data-speaking-stat-rule data-motion-rule aria-hidden="true" />
+            <ScrollReveal animation="rule" aria-hidden="true" data-speaking-stat-rule duration="scene" />
             <p class="mono-kicker" data-speaking-stat-label>{label}</p>
             <p data-speaking-stat-value><AnimatedNumber locale={pageLocale === 'es' ? 'es-419' : 'en-US'} value={value} />{unit && <span>{unit}</span>}</p>
             <p data-speaking-stat-description>{caption}</p>
           </li>
         ))}
-      </ul>
+      </RevealGroup>
     </section>
 
     <section id="speaking-history" class="mono-shell" aria-labelledby="speaking-history-heading">
@@ -230,7 +232,10 @@ const structuredData = [
       <div data-speaking-sticky-heading>
         <p class="mono-kicker"><span class="mono-label">{t('page.topics')}</span></p>
         <h2 id="speaking-topics-heading" class="mono-title">
-          {t('page.whatISpeakAbout')}<sup class="mono-count" aria-hidden="true">({speakingTopics.length})</sup>
+          <SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('page.whatISpeakAbout')} trigger="visible" /><sup
+            class="mono-count"
+            aria-hidden="true"
+          >({speakingTopics.length})</sup>
         </h2>
         <p>{t('page.eachTopicDrawsOnRealProject')}</p>
         <a class="mono-text-link" data-text-link href={localizePath('/blog/', pageLocale)}>
@@ -239,7 +244,7 @@ const structuredData = [
           <ArrowExchange direction="right" />
         </a>
       </div>
-      <ol data-motion-stagger data-speaking-topic-list>
+      <RevealGroup as="ol" animation="slide-up" data-speaking-topic-list distance="lg" duration="scene" stagger={90}>
         {speakingTopics.map(({ description: body, source, subtitle, title }, index) => (
           <li data-speaking-topic>
             <span data-speaking-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
@@ -254,14 +259,14 @@ const structuredData = [
             </p>
           </li>
         ))}
-      </ol>
+      </RevealGroup>
     </section>
 
     <section id="speaking-formats" class="mono-shell" aria-labelledby="speaking-formats-heading">
       <MonoHeading count={speakingFormats.length} headingId="speaking-formats-heading" label={t('page.formats')} title={t('page.availableFormats')}>
         <p>{t('page.differentFormatsFitDifferentGoalsPick')}</p>
       </MonoHeading>
-      <ol data-motion-stagger data-speaking-format-list>
+      <RevealGroup as="ol" animation="slide-up" data-speaking-format-list distance="lg" duration="scene" stagger={90}>
         {speakingFormats.map(({ description: body, outcome, subtitle, title }, index) => (
           <li data-speaking-format>
             <span data-speaking-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
@@ -276,7 +281,7 @@ const structuredData = [
             </div>
           </li>
         ))}
-      </ol>
+      </RevealGroup>
     </section>
   </div>
 
@@ -285,18 +290,28 @@ const structuredData = [
       <div class="mono-shell" data-speaking-band-inner>
         <div data-speaking-band-heading>
           <p class="mono-kicker"><span class="mono-label">{t('shared.community')} {communityStart}–{t('page.present')}</span></p>
-          <h2 id="speaking-community-title" class="mono-title">ReactJS Colombia<span data-speaking-stop>.</span></h2>
+          <h2 aria-label="ReactJS Colombia." id="speaking-community-title" class="mono-title">
+            <SplitText by="char" duration="scene" maxDelay={900} stagger={22} text="ReactJS Colombia" trigger="visible" /><span
+              data-speaking-stop
+            >.</span>
+          </h2>
           <p>{t('page.since2017IVeHelpedCreate')}</p>
         </div>
 
         <article aria-labelledby="speaking-community-heading" data-speaking-band-row>
           <figure data-speaking-band-cover>
-            <div class="mono-frame" data-mono-mask>
+            <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
               {communityCover && <Image alt={communityWork.data.coverImage?.alt ?? ''} src={communityCover} widths={[480, 720, 960, 1280]} sizes="(min-width: 64rem) 46vw, 92vw" format="webp" loading="lazy" />}
-            </div>
+            </ScrollReveal>
             <figcaption class="mono-chip"><span>{localizePageSource(pageLocale, communityWork.data.role ?? '')}</span><YearMark year={communityWork.data.startingDate.getUTCFullYear()} /></figcaption>
           </figure>
-          <div data-speaking-band-body data-mono-reveal>
+          <RevealGroup
+            animation="slide-up"
+            data-speaking-band-body
+            duration="scene"
+            stagger={80}
+            style="--ui-reveal-distance: 2.5rem"
+          >
             <h3 id="speaking-community-heading">{t('page.buildingACommunityWhereEngineersCan')}</h3>
             <p>{t('speaking.communityDescription')}</p>
             <ul aria-label={t('page.communityImpact')} data-speaking-band-impact>
@@ -313,7 +328,7 @@ const structuredData = [
                 <ArrowExchange direction="right" />
               </a>
             </div>
-          </div>
+          </RevealGroup>
         </article>
       </div>
     </section>
@@ -337,7 +352,7 @@ const structuredData = [
       </MonoHeading>
 
       <section aria-labelledby="speaking-booking-heading" data-speaking-booking>
-        <div data-speaking-brief data-mono-slide>
+        <ScrollReveal animation="slide-up" data-speaking-brief duration="scene" style="--ui-reveal-distance: 6.25rem">
           <h3 id="speaking-booking-heading">{t('page.startWithABrief')}</h3>
           <p>{t('page.includeTheEventAudienceDateRange')}</p>
           <div data-speaking-brief-channel>
@@ -355,8 +370,8 @@ const structuredData = [
               <ArrowExchange direction="up-right" />
             </a>
           </div>
-        </div>
-        <ol data-motion-stagger data-speaking-notes>
+        </ScrollReveal>
+        <RevealGroup as="ol" animation="slide-up" data-speaking-notes distance="lg" duration="scene" stagger={90}>
           {bookingNotes.map(({ label, value }, index) => (
             <li>
               <span data-speaking-index aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
@@ -364,7 +379,7 @@ const structuredData = [
               <p>{value}</p>
             </li>
           ))}
-        </ol>
+        </RevealGroup>
       </section>
     </section>
   </div>

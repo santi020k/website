@@ -18,19 +18,23 @@ for (const blockedMethod of ['getItem', 'setItem'] as const) {
     const toggle = page.locator('[data-theme-toggle-btn]')
     const chromeColor = page.locator('meta[name="theme-color"][media="all"]')
 
-    await expect(chromeColor).toHaveAttribute('content', 'hsl(257 64% 98%)')
+    await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 100%)')
     await expect(root).toHaveAttribute('data-theme', 'santi020k-light')
     await toggle.click()
     await expect(root).toHaveAttribute('data-theme', 'santi020k-dark')
     await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-    await expect(chromeColor).toHaveAttribute('content', 'hsl(258 41% 8%)')
+    await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 4%)')
 
-    await page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name: 'About', exact: true }).click()
+    await page
+      .getByRole('navigation', { name: 'Main menu' })
+      .first()
+      .getByRole('link', { name: 'About', exact: true })
+      .click()
     await expect(page).toHaveURL(/\/about\/$/)
     await expect(page.locator('#nav-progress')).toHaveClass(/is-complete/)
     await expect(root).toHaveAttribute('data-theme', 'santi020k-dark')
     await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-    await expect(chromeColor).toHaveAttribute('content', 'hsl(258 41% 8%)')
+    await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 4%)')
 
     await page.emulateMedia({ colorScheme: 'dark' })
     await page.emulateMedia({ colorScheme: 'light' })
@@ -39,7 +43,7 @@ for (const blockedMethod of ['getItem', 'setItem'] as const) {
     await toggle.click()
     await expect(root).toHaveAttribute('data-theme', 'santi020k-light')
     await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-    await expect(chromeColor).toHaveAttribute('content', 'hsl(257 64% 98%)')
+    await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 100%)')
     await page.goBack()
     await expect(page).toHaveURL('/')
     await expect(root).toHaveAttribute('data-theme', 'santi020k-light')
@@ -55,8 +59,8 @@ test('follows system theme changes when no explicit choice exists', async ({ pag
 })
 
 for (const { mode, next, colors: expectedColors } of [
-  { mode: 'light', next: 'dark', colors: ['257 64% 98%', '267 77% 42%'] },
-  { mode: 'dark', next: 'light', colors: ['258 41% 8%', '262 87% 76%'] }
+  { mode: 'light', next: 'dark', colors: ['0 0% 100%', '267 77% 42%'] },
+  { mode: 'dark', next: 'light', colors: ['0 0% 4%', '262 87% 76%'] }
 ] as const) {
   for (const savedTheme of [mode, `santi020k-${mode}`]) {
     test(`restores ${savedTheme} with the named palette and keyboard toggle`, async ({ page }) => {

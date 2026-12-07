@@ -1,10 +1,12 @@
 # Lumen UI integration
 
-The dependency catalog and lockfile pin `@santi020k/lumen`, `@santi020k/lumen-astro`,
-and `@santi020k/lumen-core` to 5.0.0 through the `lumen5` catalog. The CLI is a development
-dependency; the adapter and Core remain runtime dependencies. Historical apps and the motion
-studio keep the default 4.4.0 catalog and its existing compatibility patch.
-Normal development and validation use those published dependencies. Import Lumen styles
+The site runs on Lumen 6: `@santi020k/lumen`, `@santi020k/lumen-astro`, and
+`@santi020k/lumen-core` at the published 6.0.0, pinned by the `lumen6` catalog with matching
+`minimumReleaseAgeExclude` entries.
+The CLI is a development dependency; the adapter and Core remain runtime dependencies. The
+archived `apps/v5` keeps the `lumen5` catalog (5.3.0) and its core patch, and the motion studio
+keeps the default 4.4.0 catalog and its existing compatibility patch. Lumen 6 ships the dialog
+spacing fix the 5.3.0 patch carried, so the current site needs no patch. Import Lumen styles
 once from `src/styles/global.css`, mount the default export from
 `@santi020k/lumen-astro/runtime` once in `src/layouts/Base.astro`, use public Lumen components
 instead of recreating their `ui-*` classes, and keep site-specific wrappers only when the published
@@ -21,6 +23,7 @@ shared stylesheet so Tailwind utilities can override component defaults:
 @import "@santi020k/lumen-astro/styles/foundation.css";
 @import "@santi020k/lumen-astro/styles/themes/santi020k.css";
 @import "@santi020k/lumen-core/styles/motion.css";
+@import "@santi020k/lumen-core/styles/route-motion.css";
 @import "@santi020k/lumen-astro/tailwind.css";
 ```
 
@@ -66,6 +69,22 @@ Lumen primitives the v6 pages still compose:
   chips (`ToolChip`, shared with `/projects/`) are native links.
 - The blog topic index uses `Input` and `Toggle` for search and sort; the technology index
   uses `Input` for its search.
+
+## Project logo artwork
+
+The current site's Lumen project uses the Open light mark from Lumen's v6 brand assets.
+`src/content/project/lumen-ui/logo.svg` is the source; the 512px `logo.webp` preserves the
+existing image contract for project cards and other collection consumers. The personal website's
+own logo and the frozen `apps/v5` artwork remain separate.
+
+After replacing the source with an approved Lumen mark, regenerate its raster and derived covers
+from the repository root, then refresh the social images:
+
+```bash
+node --input-type=module -e 'import sharp from "sharp"; await sharp("src/content/project/lumen-ui/logo.svg", { density: 576 }).resize(512, 512).webp({ lossless: true }).toFile("src/content/project/lumen-ui/logo.webp");'
+pnpm run generate:project-images -- lumen-ui
+pnpm run generate:og
+```
 
 ## Documentation and feedback
 
@@ -275,9 +294,10 @@ composition and content reports belong in this repository. Security reports foll
   `Avatar` through TestimonialCard. About-only styles create open two-column
   Reading rows that stack on narrow containers; complete quotes and author footers
   remain intact. The shared card and homepage keep their own presentations.
-- About photos and recommendations use Lumen `RevealGroup` with the shared slow
-  slide-up entrance, 90ms stagger, and explicit zero threshold. Reduced-motion
-  and no-JavaScript content visibility remain owned by the existing Lumen runtime.
+- About photos reveal one frame at a time under Lumen's `ScrollReveal` curtain;
+  recommendations use `RevealGroup` with the shared slow slide-up entrance, 90ms
+  stagger, and the default threshold. Reduced-motion and no-JavaScript content
+  visibility remain owned by the existing Lumen runtime.
 - Site-specific interface icons use Lumen `Icon` when Lucide provides the mark. Third-party brand
   logos remain on `astro-icon` because Lucide intentionally excludes brand assets.
 - Reading layouts use Lumen `ScrollProgress` directly. Articles pass `targetId="article-content"`
@@ -612,9 +632,15 @@ stay hidden. Project viewers retain their direct-image fallback links and defer 
 Route snapshot styling lives in `view-transitions.css`. Astro keeps its existing
 navigation lifecycle and named article and project covers, cropping both cover snapshots to the
 moving frame through the `cover-art` transition class; the site uses Lumen's public
-`--ui-ease-emphasized` token for snapshot movement. Base marks each swap's direction on the
-destination root (`data-route-motion`, plus `data-route-glide` when the header section
-changes) so the page snapshots pan, rise, or settle back. Destination documents receive
+`--ui-ease-emphasized` token for snapshot movement. Base calls Lumen's `bindLumenRouteMotion`
+(`@santi020k/lumen-astro/route-motion`) with the site's options in `src/utils/route-motion.ts`
+(`stripLocale` and numbered archive pages), so it marks each swap's direction on the destination
+root (`data-ui-route-motion`, plus `data-ui-route-glide` when the header section changes).
+`src/utils/__tests__/route-motion.test.ts` resolves the site's moves with the same options through
+Lumen Core's pure `resolveLumenRouteMove`. The header's section links carry
+`data-ui-route-section`, and Lumen Core's `route-motion.css` pans, rises, or settles the page
+snapshots; `view-transitions.css` keeps the header dot glide and a plain fade for
+unmarked transitions. Destination documents receive
 `data-client-navigation` before the swap to suppress duplicate hero entrances and
 the header logo's public draw/pop/reveal hooks. First-load animations remain intact.
 The header DOM still updates on every route, keeping active links, responsive
@@ -646,24 +672,24 @@ Restore the root manifest, named catalog, lockfile, and theme migration together
 
 ## Tall reveal groups
 
-Keep the website's 13 `threshold={0}` settings. The Lumen Astro runtime observes
-the configured threshold alone (`0.15` by default). In native Chromium and WebKit checks, a group
-entering below that ratio did not reliably trigger another observer callback after its initial
-offscreen notification. At 390 × 844 with 200% root text, the selected-projects group on
-`/portfolio/` measured about 7,150px tall. Less than 15% could fit in the viewport, leaving the
-featured card and supporting grid transparent when the zero threshold was removed.
-
-The explicit zero thresholds reveal these groups on viewport entry without changing the shared
-timing for other Lumen consumers. Observing `[0, threshold]` globally also revealed short sections
-with custom thresholds on entry, so that runtime change was rejected.
-
-Before removing the overrides, verify a compatible upstream solution that preserves custom
-threshold timing. Run `tests/site/reveal-entry.spec.ts` with native browser observers: it checks a
-group too tall to reach the default ratio, actual painted opacity, keyboard navigation, and a
-desktop entrance below that ratio. The route traversal in `tests/archive/legacy-card-interactions.spec.ts`
-covers the remaining consumers at mobile and desktop widths with 100% and 200% text.
+Reveals keep Lumen's default 0.15 threshold; no `threshold={0}` overrides remain. Lumen 6 reports
+every hundredth of visibility below the threshold and reveals an element taller than the viewport
+once its visible part fills that share of the viewport, so rows already on screen in a long list
+never wait for 15% of the whole list. Elements shorter than the viewport keep their ratio
+timing, and a threshold the element can never reach shows it at rest. `tests/site/reveal-entry.spec.ts`
+checks the tallest group (`/portfolio/` at 390 × 844 with 200% text), painted opacity, keyboard
+navigation, and a desktop entrance that fills a fifth of the viewport.
 
 ## Motion and effects
+
+- Scroll motion is Lumen first: `RevealGroup` and `ScrollReveal` (slide-up, rule, and curtain)
+  for rows, rules, and frames; `SplitText` for section titles; `Parallax` for drifting covers;
+  `AnimatedNumber`'s odometer for year marks; `Marquee` with scroll velocity on home; and
+  `StatusDot` for live dots. Site rules keep their own color transitions on pills, text links,
+  and filled rows while those elements reveal (`mono.css`, `mono-page.css`). Frames that hold a
+  `Parallax` use `overflow: clip`, because a hidden box would become its scroll timeline.
+- Page openings and sheet arcs run in CSS (`openings.css`, `mono.css`); GSAP's ScrollTrigger runs
+  only for the home stage pin and the `/about/` chapters rail (`home-stage.ts`, `about-rail.ts`).
 
 - Numeric homepage metrics and stack counts compose `AnimatedNumber`, with a stable screen-reader
   value and final content rendered on the server. Text-only statistics remain static.
@@ -703,7 +729,7 @@ Lumen retains the existing nodes, event handlers, live zoom status, and selectio
 The application initializer groups them once per page, preserving View Transition cleanup.
 
 The registry rollout updates the catalog entries together and retains exact release-age
-exceptions for the pinned Lumen 5.0.0 and historical 4.4.0 packages
+exceptions for the pinned Lumen 6.0.0, archived 5.3.0, and historical 4.4.0 packages
 under the existing supply-chain policy. The lockfile
 contains registry resolutions, and CV downloads are regenerated from the resulting build.
 Run the migration audit, website gates, Playwright interactions, and mobile / desktop visual
@@ -741,13 +767,12 @@ do not enable them over the approved styles without checking the resulting layou
 After updating Lumen, run these package-owned checks before the website gates:
 
 ```bash
-pnpm exec lumen migrate v4 --dry-run
 pnpm exec lumen audit-tokens src
 pnpm exec lumen doctor src
 ```
 
-The migration command should report no pending rewrites. Review its manual findings against the
-actual rendered site. The source token audit should report no incompatible semantic variables.
+Lumen 6 has no automatic source migration; follow its migration guide and review `doctor`'s findings against
+the actual rendered site. The source token audit should report no incompatible semantic variables.
 Confirm one Astro adapter, one stylesheet boundary, and one runtime mount; generated `dist/`
 styles are excluded from the source audit because minified selectors can produce false positives.
 

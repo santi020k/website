@@ -43,8 +43,8 @@
    its own units. Not the top of the line box, where it floated above the capitals, and not the
    cap height: display titles are set tight (line-height 0.9), so the line above hangs its
    descenders (the y of "enjoy," or "my") down to the capitals of the last line, right where a
-   cap-height count would sit. The motion engine keeps counts out of its letter split
-   (splitHeading in mono-motion.ts), because a word mask would undo this alignment. */
+   cap-height count would sit. Counts stay outside Lumen's SplitText (a sibling after it),
+   because a word mask would undo this alignment. */
 @property --mono-head-size {
   syntax: "<length>";
   inherits: true;
@@ -197,7 +197,7 @@
   }
 }
 
-/* The arc lengths and the progress the motion engine scrubs are registered as non-inherited.
+/* The arc lengths and the progress the scroll timelines run are registered as non-inherited.
    Every element that draws an arc sets its own values (the sheets below, the About chapters
    band, the stage hang, the article's after-sheet, the résumé sheet), so nothing inherits
    them, and a scrubbed frame restyles the sheet alone instead of the whole page inside it. */
@@ -224,7 +224,7 @@
 
 /* A section that rises over the one before it on a shallow, full-width arc. */
 @utility mono-sheet {
-  /* 0 is flat, 1 is the deepest arc; the motion engine scrubs the progress as it rises. */
+  /* 0 is flat, 1 is the deepest arc; a scroll timeline runs the progress as it rises. */
   --mono-arc-progress: 0.38;
   --mono-arc: calc(var(--mono-arc-flat) + (var(--mono-arc-deep) - var(--mono-arc-flat)) * var(--mono-arc-progress));
   position: relative;
@@ -233,8 +233,8 @@
   background: hsl(var(--canvas));
 }
 
-/* A sheet that also hangs into the next section on a lower half ellipse, which the motion
-   engine flattens as it leaves (--mono-arc-end-progress). The contact panel tucks under it
+/* A sheet that also hangs into the next section on a lower half ellipse, which its scroll
+   timeline flattens as it leaves (--mono-arc-end-progress). The contact panel tucks under it
    by the deepest the arc gets (components/mono-contact.css). A surface that continues a
    sheet without its own top arc (the article's after-sheet) uses the same lengths. */
 [data-mono-sheet-end] {
@@ -249,6 +249,54 @@
 [data-mono-sheet][data-mono-sheet-end] {
   z-index: 2;
   border-radius: 50% 50% 50% 50% / var(--mono-arc) var(--mono-arc) var(--mono-arc-end) var(--mono-arc-end);
+}
+
+/* The arcs flatten with the scroll on the browser's own scroll timelines: a sheet's top arc
+   from deep to flat while its top edge climbs from the bottom of the viewport to 20% from the
+   top, its lower arc while its bottom edge climbs from the bottom to 25% from the top. Without
+   scroll timelines, or with reduced motion, each arc rests at its in-between depth. */
+@keyframes mono-arc-flatten {
+  from {
+    --mono-arc-progress: 1;
+  }
+  to {
+    --mono-arc-progress: 0;
+  }
+}
+
+@keyframes mono-arc-end-flatten {
+  from {
+    --mono-arc-end-progress: 1;
+  }
+  to {
+    --mono-arc-end-progress: 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-ui-motion="reduce"]) [data-mono-sheet] {
+      animation: mono-arc-flatten linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 80vh;
+    }
+
+    :root:not([data-ui-motion="reduce"]) [data-mono-sheet-end] {
+      animation: mono-arc-end-flatten linear both;
+      animation-timeline: view();
+      animation-range: cover calc(100% - 100vh) cover calc(100% - 25vh);
+    }
+
+    :root:not([data-ui-motion="reduce"]) [data-mono-sheet][data-mono-sheet-end] {
+      animation:
+        mono-arc-flatten linear both,
+        mono-arc-end-flatten linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        cover 0% cover 80vh,
+        cover calc(100% - 100vh) cover calc(100% - 25vh);
+    }
+  }
 }
 
 /* Display type for section titles: tight Inter Display at the optical size of a poster. */
@@ -273,7 +321,9 @@
 /* Media frames: a fixed crop that the image settles into as it enters. */
 @utility mono-frame {
   position: relative;
-  overflow: hidden;
+  /* clip, not hidden: a hidden box is a scroll container, which would capture the view
+     timeline of a Lumen Parallax inside the frame and freeze its drift. */
+  overflow: clip;
   border-radius: var(--radius-mono);
   background: hsl(var(--surface-strong));
   isolation: isolate;
@@ -282,7 +332,10 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: scale 900ms var(--ease-mono);
+    /* The hover lean uses scale; Lumen's curtain settles the image with transform. */
+    transition:
+      scale 900ms var(--ease-mono),
+      transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized) var(--ui-reveal-delay, 0ms);
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -337,26 +390,53 @@
   }
 }
 
-/* Motion lives in src/components/motion/mono-motion.ts (GSAP + Lenis) and only enhances:
-   without JavaScript, or with reduced motion, every element above is already at rest. */
+/* Motion only enhances: Lumen's reveals, SplitText, Parallax and odometers, the CSS openings
+   (openings.css) and sheet timelines, and the GSAP pins on home and /about/. Without JavaScript,
+   or with reduced motion, every element above is already at rest. */
 
-/* The curtain over a work frame while motion runs (mono-motion.ts revealFrames). It takes the
-   colour of the surface around the frame: set --mono-curtain where that surface changes. */
-[data-mono-curtain] {
-  position: absolute;
-  z-index: 2;
-  inset: -1px;
-  background: var(--mono-curtain, hsl(var(--canvas)));
+/* SplitText paints its letters as generated content in hidden, unselectable boxes, and their
+   mask reaches 0.3em past the line so rising letters are never cut. At poster sizes that reach
+   would take presses meant for whatever sits under a title, so presses pass through the letters to
+   the heading or to the content below. */
+.ui-split-text__visual {
   pointer-events: none;
 }
 
-:root[data-theme="santi020k-dark"] :is([data-mono-home], [data-work-sheet]) {
-  --mono-curtain: hsl(var(--surface));
+/* Lumen's Parallax zooms its image so the drift never shows an edge, and keeps that zoom when
+   motion is reduced. Without the drift the zoom only crops, so covers and archived captures show
+   whole and at rest, as they did before Lumen drove the motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-parallax > :not(:where(figcaption, .ui-parallax)) {
+    scale: none;
+  }
 }
 
-/* Under a curtain the frame takes the same colour, so no placeholder shows at its corners. */
-[data-mono-mask]:has(> [data-mono-curtain]) {
-  background: var(--mono-curtain, hsl(var(--canvas)));
+/* Lumen's local preference (`data-ui-motion="reduce"`) holds Parallax still as well. */
+[data-ui-motion="reduce"] .ui-parallax > :not(:where(figcaption, .ui-parallax)) {
+  scale: none;
+}
+
+/* Pills and text links that a Lumen reveal moves keep their entrance: their own transitions
+   (mono-pill above, a[data-text-link] in utilities.css) would otherwise replace the reveal's
+   opacity and transform transitions, so they would pop in instead of rising. */
+:is([data-ui-reveal-group] > .mono-pill, .mono-pill[data-ui-scroll-reveal]) {
+  transition:
+    background-color 0s,
+    color 140ms ease 60ms,
+    box-shadow 480ms var(--ease-mono),
+    opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
+    transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
+}
+
+:is([data-ui-reveal-group] > a[data-text-link], a[data-text-link][data-ui-scroll-reveal]) {
+  transition:
+    color 480ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
+    transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
 }
 
 /* The Monochrome content measure: wider than the v5 frame, with one fluid gutter. */
@@ -446,32 +526,6 @@ body[data-studio] {
   }
 }
 
-/* Smooth scrolling (Lenis) owns the scroll position on motion pages; native smooth
-   behavior would fight it. */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-html.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-html.lenis.lenis-stopped {
-  overflow: clip;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-/* Split-text masks: room for ascenders and descenders inside each clipped word or line. */
-.motion-word-mask,
-.motion-line-mask {
-  margin-block: -0.12em -0.16em;
-  padding-block: 0.12em 0.16em;
-}
-
 /* Hover roll (atoms/RollText.astro): the label slides up and its text-shadow twin rises into
    place. Fine pointers only, never in forced colours, and single-line: on narrow screens or
    at large text sizes, labels may wrap, so they stay plain. */
@@ -502,11 +556,8 @@ html.lenis.lenis-stopped {
   }
 }
 
-/* Year mark (atoms/YearMark.astro): the century soft, the last two digits on odometer reels
-   one line tall, and the brand period. At rest each reel sits on its middle turn. Where the
-   engine runs it waits at zero (pending, then armed) and rolls into place when first seen
-   (rolling); inside a link it spins into the third turn on hover or focus and snaps back to
-   the same digit when released. */
+/* Year mark (atoms/YearMark.astro): the century soft, the last two digits on Lumen's odometer
+   reels (AnimatedNumber), and the brand period. */
 [data-year-mark] {
   white-space: nowrap;
 }
@@ -535,36 +586,8 @@ html.lenis.lenis-stopped {
   --year-mark-soft: 0.8;
 }
 
-[data-year-mark-digit] {
-  display: block;
-  height: 1em;
-  overflow: clip;
-}
-
-[data-year-mark-reel] {
-  display: block;
-  white-space: pre;
-  translate: 0 calc(-1em * (var(--digit) + 10));
-}
-
 [data-year-mark-period] {
   color: hsl(var(--brand-solid));
-}
-
-html[data-motion="pending"] [data-year-mark-reel],
-[data-year-mark="armed"] [data-year-mark-reel] {
-  translate: 0 0;
-}
-
-[data-year-mark="rolling"] [data-year-mark-reel] {
-  transition: translate 1.6s var(--ease-mono) calc(var(--digit-index) * 0.14s);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  a:is(:hover, :focus-visible) [data-year-mark-reel] {
-    translate: 0 calc(-1em * (var(--digit) + 20));
-    transition: translate 1.1s var(--ease-mono) calc(var(--digit-index) * 0.07s);
-  }
 }
 
 /* ─── First-visit greeting ────────────────────────────────────────────────── */

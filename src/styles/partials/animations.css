@@ -89,29 +89,22 @@
 
 /* The column-mark caret on the v6 stages (home, /about/, the studio and article stages): a
    terminal's rhythm four times, then steady, matching the crosshair caret in SiteGuides and
-   staying under five seconds (WCAG 2.2.2). The motion engine sets `data-caret-blink` once the
-   marks have landed; /resume/ runs the same keyframes from its own CSS entrance. */
+   staying under five seconds (WCAG 2.2.2). The page openings (openings.css) run it on the last
+   mark once the marks have landed; /resume/ runs the same keyframes from its own CSS entrance. */
 @keyframes mono-caret-blink {
   50% {
     opacity: 0;
   }
 }
 
-/* The home and /about/ stage statements on phones and tablets: a CSS rise in place of the
-   engine's line split, so the largest text paints at once (home.css, about.css). It starts
-   faint rather than invisible: Chrome never counts text whose first frame is fully transparent
-   as painted, even after it fades in, so the page's largest content would wait for the engine
-   to reveal something smaller. */
+/* Statements, introductions, and phone stage titles rise whole (openings.css), so the largest
+   text paints at once. The rise starts faint rather than invisible: Chrome never counts text
+   whose first frame is fully transparent as painted, even after it fades in, so the page's
+   largest content would wait for something smaller to reveal. */
 @keyframes mono-copy-rise {
   from {
     opacity: 0.2;
     transform: translateY(0.75rem);
-  }
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  [data-caret-blink] {
-    animation: mono-caret-blink 1060ms steps(1, end) 4;
   }
 }
 

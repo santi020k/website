@@ -9,6 +9,8 @@
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
@@ -68,12 +70,12 @@ const rows = projects.map((project, index) => {
         <span data-col="role" class="mono-label">{t('collection.role')}</span>
         {showOutcome && <span data-col="outcome" class="mono-label">{t('collection.outcome')}</span>}
         <span data-col="year" class="mono-label">{tp('v6.portfolio.year')}</span>
-        <span data-motion-rule data-portfolio-rows-rule></span>
+        <ScrollReveal animation="rule" data-portfolio-rows-rule duration="scene" />
       </div>
     )}
-    <ol aria-labelledby={labelledBy} data-motion-stagger={staggered ? '' : undefined} data-portfolio-rows>
-      {rows.map(row => (
-        <li data-mono-reveal={staggered ? undefined : ''}>
+    {(() => {
+      const items = rows.map(row => {
+        const link = (
           <a data-mono-cursor={tp('page.viewCaseStudy')} data-portfolio-row href={row.href}>
             <span aria-hidden="true" data-portfolio-row-index>({row.index})</span>
             <span aria-hidden="true" class="mono-frame" data-portfolio-row-thumb>
@@ -85,9 +87,35 @@ const rows = projects.map((project, index) => {
             <span data-portfolio-row-year><YearMark year={row.year} /></span>
             <span data-portfolio-row-arrow><ArrowExchange direction="up-right" /></span>
           </a>
-        </li>
-      ))}
-    </ol>
+        )
+
+        return (
+          <li>
+            {staggered ? link : (
+              <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">{link}</ScrollReveal>
+            )}
+          </li>
+        )
+      })
+
+      // An index taller than the viewport starts once it fills a share of the viewport, not of
+      // the whole list (Lumen's reveal), so its first rows never wait blank.
+      return staggered ? (
+        <RevealGroup
+          animation="slide-up"
+          aria-labelledby={labelledBy}
+          as="ol"
+          data-portfolio-rows
+          distance="lg"
+          duration="scene"
+          stagger={90}
+        >
+          {items}
+        </RevealGroup>
+      ) : (
+        <ol aria-labelledby={labelledBy} data-portfolio-rows>{items}</ol>
+      )
+    })()}
   </div>
 )}
 

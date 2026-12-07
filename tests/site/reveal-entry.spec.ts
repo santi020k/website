@@ -1,8 +1,8 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
-// v6 reveals lists with the motion engine (mono-motion.ts): a staggered list plays once its top
-// passes 88% of the viewport, with no visible-ratio requirement. A ratio threshold such as 0.15
-// would never be met by a list taller than the viewport, so a sliver must be enough.
+// v6 reveals lists with Lumen's RevealGroup at its default 0.15 threshold. A list taller than the
+// viewport reveals once its visible part fills 15% of the viewport, so rows already in view never
+// wait for 15% of the whole list.
 const sliverShare = 0.15
 
 const openWithTextSize = async (page: Page, route: string, textSize: number) => {
@@ -27,17 +27,17 @@ const openWithTextSize = async (page: Page, route: string, textSize: number) => 
   await page.evaluate(() => document.fonts.ready)
 }
 
-// The client-work index, staggered by the engine and still waiting below the fold.
+// The client-work index, staggered by Lumen and still waiting below the fold.
 const pendingProjectsGroup = async (page: Page) => {
-  const group = page.locator('#selected-work [data-portfolio-rows][data-motion-stagger]')
+  const group = page.locator('#selected-work [data-portfolio-rows][data-ui-reveal-group]')
 
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'ready')
-  await expect(group).toHaveAttribute('data-motion-stagger', '')
+  await expect(group).toHaveAttribute('data-ui-reveal-threshold', '0.15')
+  await expect(group).toHaveAttribute('data-ui-scroll-reveal-bound', 'true')
   await expect(
     group.locator(':scope > *').first(),
     'Motion must hide unrevealed rows, or the reveal assertions prove nothing'
   ).toHaveCSS('opacity', '0')
-  // Let the engine settle while the group is still below the viewport.
+  // Let Lumen settle while the group is still below the viewport.
   await page.evaluate(
     () =>
       new Promise<void>(resolve => {
@@ -65,7 +65,7 @@ const visibleShare = (group: Locator) =>
     return { height: rect.height, ratio: visible / rect.height, viewport: innerHeight }
   })
 
-// The engine animates inline styles, not Web Animations; read the paint once every row settles.
+// Lumen animates with CSS transitions; read the paint once every row settles.
 const paintedOpacities = (group: Locator) =>
   group.evaluate(element => [...element.children].map(child => getComputedStyle(child).opacity))
 
@@ -121,17 +121,20 @@ test.describe('Reveal groups on viewport entry', () => {
   })
 
   test.describe('at 1440px and 100% text', () => {
-    test.use({ viewport: { width: 1440, height: 900 } })
+    // A short desktop viewport keeps the nine-row index well taller than the viewport, so 15% of
+    // the viewport and 15% of the list are far enough apart to tell which one starts the reveal.
+    test.use({ viewport: { width: 1440, height: 600 } })
 
-    test('a group reveals when only a sliver enters the viewport', async ({ page }) => {
+    test('a tall group reveals once it fills a fifth of the viewport', async ({ page }) => {
       await openWithTextSize(page, '/portfolio/', 100)
       const group = await pendingProjectsGroup(page)
 
       await group.evaluate(element => {
         const top = element.getBoundingClientRect().top + scrollY
 
-        // Bring the top 14% of a viewport into view, past the 88% start line.
-        scrollTo({ top: top - Math.round(innerHeight * 0.86), behavior: 'instant' })
+        // Bring the group's top into the lowest fifth of the viewport: past 15% of the viewport,
+        // but far less than 15% of the whole group.
+        scrollTo({ top: top - Math.round(innerHeight * 0.8), behavior: 'instant' })
       })
       await expectPainted(group)
 

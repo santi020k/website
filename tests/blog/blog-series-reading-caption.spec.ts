@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
-import { waitForFonts } from '../helpers/rendering'
+import { overflowingCopy, waitForFonts } from '../helpers/rendering'
 
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
@@ -55,18 +55,7 @@ for (const locale of ['en', 'es'] as const) {
         expect(target.height).toBeGreaterThanOrEqual(44)
         expect(target.x).toBeGreaterThanOrEqual(bounds.x - 1)
         expect(target.x + target.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1)
-        expect(
-          await caption.evaluate(element => {
-            const box = element.getBoundingClientRect()
-
-            return [...element.querySelectorAll('h2,p,[data-text-link-label]')].every(copy => {
-              const range = document.createRange()
-
-              range.selectNodeContents(copy)
-              return [...range.getClientRects()].every(rect => rect.left >= box.left - 1 && rect.right <= box.right + 1)
-            })
-          })
-        ).toBe(true)
+        expect(await overflowingCopy(caption, 'h2,p,[data-text-link-label]')).toEqual([])
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }
       await expectNoUnexpectedAccessibilityViolations(page)

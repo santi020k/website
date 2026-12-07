@@ -6,6 +6,7 @@
  * Rows rise in turn and fill with ink from below on hover (data-mono-row-fill).
  */
 import type { CollectionEntry } from 'astro:content'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -45,10 +46,30 @@ const stateLabel = (isCurrent: boolean, rel: ReturnType<typeof relation>, body: 
 
   return t('reading.duration', { minutes: getReadingTime(body) })
 }
+
+const rows = posts.map((seriesPost, index) => {
+  const isCurrent = seriesPost.id === currentPostId
+  const rel = relation(index)
+
+  return {
+    arrow: rel === 'prev' ? ('left' as const) : ('right' as const),
+    current: isCurrent ? ('page' as const) : undefined,
+    href: localizePath(getPostPath(seriesPost.id), locale),
+    lang: seriesPost.data.contentLocale,
+    number: String(index + 1).padStart(2, '0'),
+    rel,
+    state: stateLabel(isCurrent, rel, seriesPost.body),
+    title: seriesPost.data.title
+  }
+})
+
+// A short series rises row by row; a long one stays still. The two branches below differ only
+// in the list element: keep their rows identical.
+const staggered = rows.length <= 12
 ---
 
 <section id="series-navigation" class="not-prose" aria-labelledby="series-navigation-heading" data-series-content data-post-series>
-  <div data-mono-reveal data-post-series-head>
+  <RevealGroup animation="slide-up" data-post-series-head duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
     <p class="mono-kicker" data-series-context>
       <span class="mono-label">{t('series.from')}</span>
       <span data-series-position>{t('series.position', { position, total })}</span>
@@ -57,37 +78,38 @@ const stateLabel = (isCurrent: boolean, rel: ReturnType<typeof relation>, body: 
       <a data-series-navigator-title href={seriesHref} lang={seriesLang}>{series.data.title}</a>
     </h2>
     <p data-series-description lang={seriesLang}>{series.data.description}</p>
-  </div>
+  </RevealGroup>
 
   <nav aria-label={t('series.chapters', { title: series.data.title })} data-series-index>
-    <ol data-motion-stagger={posts.length <= 12 ? '' : undefined} data-post-series-list>
-      {posts.map((seriesPost, index) => {
-        const isCurrent = seriesPost.id === currentPostId
-        const rel = relation(index)
-
-        return (
-          <li>
-            <a
-              aria-current={isCurrent ? 'page' : undefined}
-              data-mono-row-fill
-              data-post-series-row
-              data-series-step
-              href={localizePath(getPostPath(seriesPost.id), locale)}
-              rel={rel}
-            >
-              <span aria-hidden="true" data-mono-row-accent data-post-series-index>({String(index + 1).padStart(2, '0')})</span>
-              <span data-post-series-title lang={seriesPost.data.contentLocale}>{seriesPost.data.title}</span>
-              <span data-post-series-state>
-                {stateLabel(isCurrent, rel, seriesPost.body)}
-              </span>
-              <span aria-hidden="true" data-post-series-arrow>
-                <ArrowExchange direction={rel === 'prev' ? 'left' : 'right'} />
-              </span>
-            </a>
-          </li>
-        )
-      })}
-    </ol>
+    {staggered ?
+      (
+        <RevealGroup animation="slide-up" as="ol" data-post-series-list distance="lg" duration="scene" stagger={90}>
+          {rows.map(row => (
+            <li>
+              <a aria-current={row.current} data-mono-row-fill data-post-series-row data-series-step href={row.href} rel={row.rel}>
+                <span aria-hidden="true" data-mono-row-accent data-post-series-index>({row.number})</span>
+                <span data-post-series-title lang={row.lang}>{row.title}</span>
+                <span data-post-series-state>{row.state}</span>
+                <span aria-hidden="true" data-post-series-arrow><ArrowExchange direction={row.arrow} /></span>
+              </a>
+            </li>
+          ))}
+        </RevealGroup>
+      ) :
+      (
+        <ol data-post-series-list>
+          {rows.map(row => (
+            <li>
+              <a aria-current={row.current} data-mono-row-fill data-post-series-row data-series-step href={row.href} rel={row.rel}>
+                <span aria-hidden="true" data-mono-row-accent data-post-series-index>({row.number})</span>
+                <span data-post-series-title lang={row.lang}>{row.title}</span>
+                <span data-post-series-state>{row.state}</span>
+                <span aria-hidden="true" data-post-series-arrow><ArrowExchange direction={row.arrow} /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
   </nav>
 
   <a class="mono-text-link" data-post-series-overview href={seriesHref}>

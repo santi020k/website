@@ -5,12 +5,16 @@
  * the card, with a running (nn) index, the short description at its foot, and a paper chip
  * with the name and the year mark, as on the home page's client work. Covers are always dark
  * (generate-project-images.mjs), so the white copy reads on every one. On short screens and
- * in print the cards simply follow one another. Where the motion engine runs, the first card of each stack lifts the shared
- * curtain and every cover drifts gently as it passes (`data-motion-parallax="drift"`).
+ * in print the cards simply follow one another. The first card of each stack lifts Lumen's
+ * curtain as it enters, and every cover drifts gently inside its frame as it passes (Lumen's
+ * Parallax, at the gentle drift: ±3% under a fixed 1.08 zoom). Both rest without JavaScript,
+ * scroll-driven animation support, or with reduced motion.
  * Styles live in styles/pages/projects.css.
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import Parallax from '@santi020k/lumen-astro/components/Parallax'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import YearMark from '@/components/atoms/YearMark.astro'
 import { getLocale, localizePath } from '@/i18n'
@@ -48,39 +52,47 @@ const cards = projects.map((project, index) => ({
 
 {cards.length > 0 && (
   <ol aria-labelledby={labelledBy} data-project-stack>
-    {cards.map((card, index) => (
-      <li data-project-stack-item>
-        <a data-mono-cursor={t('page.viewCaseStudy')} data-project-card href={card.href}>
-          {/* Only the first card lifts a curtain: it enters over the sheet. The rest slide over
-              the card before them, where a sheet-coloured curtain would read as a hole. */}
-          <div
-            class="mono-frame"
-            data-mono-mask={index === 0 ? '' : undefined}
-            data-project-card-frame
-            style={`--card-surface: ${card.surface}`}
-          >
-            {card.cover && (
-              <span data-motion-parallax="drift" data-project-card-media>
-                <Image
-                  alt=""
-                  src={card.cover}
-                  widths={[640, 960, 1280, 1600, 2400]}
-                  sizes="(min-width: 120rem) 80vw, (min-width: 100rem) 92rem, 96vw"
-                  loading="lazy"
-                />
-              </span>
-            )}
-            <span aria-hidden="true" data-project-card-index>({card.index})</span>
-            <div data-project-card-foot>
-              <div class="mono-chip" data-project-card-chip>
-                <h3 lang={card.lang}>{card.title}</h3>
-                <YearMark year={card.year} />
-              </div>
-              <p data-project-card-description lang={card.lang}>{card.description}</p>
+    {cards.map((card, index) => {
+      const surface = `--card-surface: ${card.surface}`
+      const content = (
+        <Fragment>
+          {card.cover && (
+            <Parallax clip data-project-card-media from={-3} to={3} zoom={1.08}>
+              <Image
+                alt=""
+                src={card.cover}
+                widths={[640, 960, 1280, 1600, 2400]}
+                sizes="(min-width: 120rem) 80vw, (min-width: 100rem) 92rem, 96vw"
+                loading="lazy"
+              />
+            </Parallax>
+          )}
+          <span aria-hidden="true" data-project-card-index>({card.index})</span>
+          <div data-project-card-foot>
+            <div class="mono-chip" data-project-card-chip>
+              <h3 lang={card.lang}>{card.title}</h3>
+              <YearMark year={card.year} />
             </div>
+            <p data-project-card-description lang={card.lang}>{card.description}</p>
           </div>
-        </a>
-      </li>
-    ))}
+        </Fragment>
+      )
+
+      return (
+        <li data-project-stack-item>
+          <a data-mono-cursor={t('page.viewCaseStudy')} data-project-card href={card.href}>
+            {/* Only the first card lifts a curtain: it enters over the sheet. The rest slide over
+                the card before them, so they arrive whole. */}
+            {index === 0 ? (
+              <ScrollReveal animation="curtain" class="mono-frame" data-project-card-frame duration="scene" style={surface}>
+                {content}
+              </ScrollReveal>
+            ) : (
+              <div class="mono-frame" data-project-card-frame style={surface}>{content}</div>
+            )}
+          </a>
+        </li>
+      )
+    })}
   </ol>
 )}

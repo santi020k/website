@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import StatusDot from '@santi020k/lumen-astro/components/StatusDot'
 import StagePortrait from '@/assets/photos/home/santiago-smiling.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -22,6 +23,9 @@ const socials = siteConfig.socialLinks.filter(({ label }) => label === 'LinkedIn
 // accessible name is the plain sentence. The closing period takes the brand purple.
 const graphemes = new Intl.Segmenter(pageLocale, { granularity: 'grapheme' })
 
+// `--i` numbers every letter across both lines, so the opening staggers them in reading order
+// (styles/partials/openings.css).
+let letterCount = 0
 const titleLines = [t('about.hero.craft'), t('about.hero.curiosity')].map((line, lineIndex, lines) => {
   const words = line.split(' ')
 
@@ -29,8 +33,11 @@ const titleLines = [t('about.hero.craft'), t('about.hero.curiosity')].map((line,
     const letters = Array.from(graphemes.segment(word), ({ segment }) => segment)
     const isLast = lineIndex === lines.length - 1 && wordIndex === words.length - 1
     const period = isLast && letters.at(-1) === '.' ? letters.pop() : undefined
+    const offset = letterCount
 
-    return { letters, period }
+    letterCount += letters.length + (period ? 1 : 0)
+
+    return { letters, offset, period }
   })
 })
 
@@ -66,7 +73,7 @@ const longestWord = Math.max(...titleText.flatMap(line => line.split(' ')).map(w
           <ArrowExchange direction="right" />
         </a>
       </div>
-      <p data-about-stage-availability><span aria-hidden="true" />{localizePageSource(pageLocale, siteConfig.availability)}</p>
+      <p data-about-stage-availability><StatusDot pulse />{localizePageSource(pageLocale, siteConfig.availability)}</p>
       <ul data-about-stage-socials aria-label={t('page.connectWithSantiago')}>
         {socials.map(({ href, label }) => (
           <li>
@@ -109,12 +116,12 @@ const longestWord = Math.max(...titleText.flatMap(line => line.split(' ')).map(w
       <span class="sr-only">{t('about.hero.craft')} {t('about.hero.curiosity')}</span>
       {titleLines.map(words => (
         <span data-about-stage-line aria-hidden="true">
-          {words.map(({ letters, period }, index) => (
+          {words.map(({ letters, offset, period }, index) => (
             <>
               {index > 0 && ' '}
               <span data-about-stage-word>
-                {letters.map(letter => <span>{letter}</span>)}
-                {period && <span data-about-stage-period>{period}</span>}
+                {letters.map((letter, letterIndex) => <span style={`--i: ${offset + letterIndex}`}>{letter}</span>)}
+                {period && <span data-about-stage-period style={`--i: ${offset + letters.length}`}>{period}</span>}
               </span>
             </>
           ))}

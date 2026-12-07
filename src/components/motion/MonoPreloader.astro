@@ -7,15 +7,14 @@
  * navigation, with reduced motion, or without JavaScript.
  *
  * It is a real loader rather than a fixed delay. The words run once (about a second), then
- * the panel lifts as soon as the page beneath can open: the fonts have loaded and, on pages
- * that run the motion engine, it has placed the opening (or given up). Late pages keep it cycling for up to LONGEST, and any
+ * the panel lifts as soon as the page beneath can open: the fonts have loaded (the CSS opening
+ * waits for the lift). Late pages keep it cycling for up to LONGEST, and any
  * click, key, wheel, or touch lifts it at once.
  *
  * Everything visible runs on the compositor through the Web Animations API: the words are
  * stacked and take turns by opacity, so they keep their rhythm while the page's scripts
- * start up on the main thread, and the greeting never waits on the GSAP engine. When the
- * panel starts to lift it sets `data-intro="lift"` and dispatches `santi020k:intro-lift`,
- * which starts the opening. The mark is cleared when the lift ends, or after a timeout if a
+ * start up on the main thread. When the panel starts to lift it sets `data-intro="lift"`,
+ * which releases the CSS page opening (openings.css). The mark is cleared when the lift ends, or after a timeout if a
  * hidden tab has stopped its animations, so the page is never left covered.
  */
 import { getLocale } from '@/i18n'
@@ -65,11 +64,11 @@ const greetings =
     let wake = null
     // Stop, rather than reopen the panel, once Base's failsafe has cleared the mark or a
     // navigation has swapped this document's body out. The stage beneath is ready once the
-    // engine has placed its opening (or given up) and the fonts are in, so lifting never
-    // reveals an empty or reflowing hero.
+    // fonts are in (its CSS opening waits for the lift), so lifting never reveals a reflowing
+    // hero.
     const showing = () => waiting() && preloader.isConnected
     const skipped = () => root.dataset.intro === 'skip'
-    const pageReady = () => fontsReady && root.dataset.motion !== 'pending'
+    const pageReady = () => fontsReady
 
     // A pause that a visitor's input cuts short.
     const wait = ms => new Promise(resolve => {
@@ -91,8 +90,6 @@ const greetings =
       if (!preloader.isConnected) return
 
       root.dataset.intro = 'lift'
-
-      document.dispatchEvent(new CustomEvent('santi020k:intro-lift'))
     }
 
     // The first word rises in and holds. From FIRST_WORD on, every word owns one slot of a

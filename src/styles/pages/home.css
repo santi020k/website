@@ -43,7 +43,7 @@
 
 /* Only the desktop choreography shows the mosaic; elsewhere its lazy images never load. */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  html[data-motion="ready"] [data-hero-mosaic] {
+  [data-hero-pin][data-hero-motion] [data-hero-mosaic] {
     display: grid;
   }
 }
@@ -248,7 +248,7 @@
 }
 
 /* Column marks: the `_` of the `>_` mark on each column, typed in from the left. The last
-   one is the brand caret; the opening sets `data-caret-blink` on it once the marks land. */
+   one is the brand caret; the opening blinks it once the marks land (openings.css). */
 [data-mono-hero-dots] span {
   width: var(--u);
   height: calc(0.1875 * var(--u));
@@ -1240,92 +1240,13 @@
   }
 }
 
-/* ─── Motion states (see src/components/motion/mono-motion.ts) ─────────────── */
-/* Before the engine sets its own starting values, keep the opening out of sight. The boot
-   script in Base removes these states after 2.5 seconds if the engine has not arrived. */
-/* Opacity only: GSAP folds a CSS `translate` into its own offsets. */
-html[data-motion="pending"]
-  :is(
-    [data-mono-hero-line] > span,
-    [data-mono-hero-disciplines] li,
-    [data-mono-hero-actions] > *,
-    [data-mono-hero-meta] > *,
-    [data-mono-hero-scroll],
-    [data-mono-hero-dots] span
-  ) {
-  opacity: 0;
-}
-
-@media (min-width: 64rem) {
-  html[data-motion="pending"] :is([data-mono-hero-statement], [data-mono-hero-description]) {
-    opacity: 0;
-  }
-}
-
-/* On phones and tablets the statement and description open here rather than line by line in
-   the engine (openingLines in mono-motion.ts). They are the largest text on the screen, so
-   they paint with the first frame instead of waiting for the engine to load, split, and play.
-   They keep the opening's rhythm (in at 0.1s and 0.16s, 0.9s long), wait while the greeting
-   covers the page, and stay at rest after client navigation, like the rest of the opening
-   (the keyframes live in animations.css). */
-@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
-  body:not([data-client-navigation]) :is([data-mono-hero-statement], [data-mono-hero-description]) {
-    animation: mono-copy-rise 900ms var(--ease-mono) 100ms both;
-  }
-
-  body:not([data-client-navigation]) [data-mono-hero-description] {
-    animation-delay: 160ms;
-  }
-
-  html[data-intro=""] :is([data-mono-hero-statement], [data-mono-hero-description]) {
-    animation-play-state: paused;
-  }
-}
-
 /* ─── Marquee ─────────────────────────────────────────────────────────────── */
+/* Lumen's Marquee draws the band, the outlined words, and the stars; home keeps its poster
+   scale and the tighter display tracking. */
 [data-mono-marquee] {
-  overflow: hidden;
-  padding-block: clamp(1rem, 3vw, 2.5rem);
-  border-block: 1px solid hsl(var(--line));
+  --ui-marquee-font-size: clamp(3.5rem, 9vw, 9rem);
 }
 
-[data-marquee-track] {
-  display: flex;
-  width: max-content;
-}
-
-[data-marquee-set] {
-  display: flex;
-  flex-shrink: 0;
-}
-
-[data-marquee-word] {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(1.5rem, 3vw, 3rem);
-  padding-right: clamp(1.5rem, 3vw, 3rem);
-  color: hsl(var(--ink));
-  font-size: clamp(3.5rem, 9vw, 9rem);
-  font-weight: 600;
-  line-height: 1;
+[data-mono-marquee] .ui-marquee__item {
   letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-
-[data-marquee-word][data-outline] {
-  color: transparent;
-  -webkit-text-stroke: 1.5px hsl(var(--brand));
-}
-
-[data-marquee-star] {
-  color: hsl(var(--brand));
-  font-size: 0.4em;
-  -webkit-text-stroke: 0;
-}
-
-@media (forced-colors: active) {
-  [data-marquee-word][data-outline] {
-    color: CanvasText;
-    -webkit-text-stroke: 0;
-  }
 }

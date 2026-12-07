@@ -48,7 +48,7 @@ const disciplines = [
 // The wall the stage reveals as it becomes a card, after the reference's hero columns: client
 // and product sites in browser frames (src/assets/screens), app screens in pairs, travel
 // photographs (src/assets/photos/travel), and the covers of clients whose sites can't be shown.
-// Four columns drift in opposite directions (mono-motion.ts `driftMosaic`). Decorative: every
+// Four columns drift in opposite directions (home-stage.ts `driftMosaic`). Decorative: every
 // project is linked below.
 type Shot =
   | { kind: 'browser' | 'cover'; image: ImageMetadata }
@@ -97,10 +97,17 @@ const shotImage = { decoding: 'async', fetchpriority: 'low', loading: 'lazy', qu
 // accessible name stays the plain name.
 const graphemes = new Intl.Segmenter('en', { granularity: 'grapheme' })
 
-const nameLines = ['Santiago', 'Molina'].map(line => ({
-  line,
-  letters: Array.from(graphemes.segment(line), ({ segment }) => segment)
-}))
+// `--i` numbers every letter across both lines, so the opening staggers them in reading order
+// (styles/partials/openings.css).
+let letterCount = 0
+const nameLines = ['Santiago', 'Molina'].map(line => {
+  const letters = Array.from(graphemes.segment(line), ({ segment }) => segment)
+  const offset = letterCount
+
+  letterCount += letters.length + (line === 'Molina' ? 1 : 0)
+
+  return { letters, line, offset }
+})
 ---
 
 <div data-hero-pin>
@@ -175,10 +182,10 @@ const nameLines = ['Santiago', 'Molina'].map(line => ({
 
     <h1 id="home-heading" data-mono-hero-name data-home-hero-heading>
       <span class="sr-only">Santiago Molina</span>
-      {nameLines.map(({ letters, line }) => (
+      {nameLines.map(({ letters, line, offset }) => (
         <span data-mono-hero-line aria-hidden="true" data-line={line}>
-          {letters.map(letter => <span>{letter}</span>)}
-          {line === 'Molina' && <span data-mono-hero-period>.</span>}
+          {letters.map((letter, index) => <span style={`--i: ${offset + index}`}>{letter}</span>)}
+          {line === 'Molina' && <span data-mono-hero-period style={`--i: ${offset + letters.length}`}>.</span>}
         </span>
       ))}
     </h1>
@@ -190,3 +197,8 @@ const nameLines = ['Santiago', 'Molina'].map(line => ({
   </a>
 </section>
 </div>
+
+<script>
+  // The desktop pin and mosaic drift (GSAP), loaded only where the home stage renders.
+  import './home-stage'
+</script>

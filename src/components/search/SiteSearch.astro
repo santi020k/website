@@ -460,8 +460,8 @@ const t = sharedTranslator(locale)
     scale: 1.06;
   }
 
-  /* Rows that rise in reveal their cover as the work frames do (mono-motion.ts): a curtain in
-     the tile's colour lifts once the cover settles (loads or fails), and the cover settles from
+  /* Rows that rise in reveal their cover with a curtain, like the work frames: a curtain in the
+     tile's colour lifts once the cover settles (loads or fails), and the cover settles from
      1.15. Rows already showing keep their cover as it was. */
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     #site-search-results [data-site-search-enter] [data-site-search-thumb-frame]:has([data-site-search-thumb])::after {

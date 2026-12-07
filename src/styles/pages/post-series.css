@@ -396,11 +396,7 @@ a[data-focus-row]:focus-visible {
   }
 }
 
-/* ─── Dark theme, reduced motion, forced colors ─────────────────────────────── */
-:root[data-theme="santi020k-dark"] [data-series-sheet] {
-  --mono-curtain: hsl(var(--surface));
-}
-
+/* ─── Reduced motion, forced colors ─────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   [data-focus-name],
   [data-series-chapter-link] {

@@ -23,7 +23,7 @@ test.describe('Work with me', () => {
 
     await expect(page.locator('[data-result]')).toHaveCount(3)
     const outcomeClaims = [
-      { claim: '35% better system performance', href: '/portfolio/void/' },
+      { claim: 'Launched within 6 months', href: '/portfolio/void/' },
       {
         claim: 'Marcone: Lighthouse score improved from 35 to 98',
         href: '/portfolio/smith-commerce/'

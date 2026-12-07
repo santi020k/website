@@ -26,8 +26,8 @@
   border-bottom: 1px solid hsl(var(--line));
 }
 
-/* Each era opens on a rule that draws in from the left as it enters (data-motion-rule); the
-   first one is the timeline's ink rule. */
+/* Each era opens on a rule that draws in from the left as it enters (Lumen's ScrollReveal
+   `rule`); the first one is the timeline's ink rule. */
 [data-history-era-rule] {
   position: absolute;
   top: 0;
@@ -62,7 +62,7 @@
   top: 6.5rem;
 }
 
-/* The details under the number rise together as the era enters (data-mono-reveal). */
+/* The details under the number rise in turn as the era enters (Lumen's RevealGroup). */
 [data-history-era-detail] {
   width: 100%;
 }
@@ -122,29 +122,10 @@
   margin: 0;
 }
 
-/* The live chapter breathes, like the availability dot on /about/. */
-[data-history-era][data-current] [data-history-era-status]::before {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: hsl(var(--brand-solid));
-  content: "";
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-history-era][data-current] [data-history-era-status]::before {
-    animation: history-live 2.4s ease-out infinite;
-  }
-}
-
-@keyframes history-live {
-  0% {
-    box-shadow: 0 0 0 0 hsl(var(--brand-solid) / 0.45);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 0.5em hsl(var(--brand-solid) / 0);
-  }
+/* The live chapter breathes, like the availability dot on /about/ (Lumen's StatusDot with
+   `pulse`, which stays still under reduced motion). */
+[data-history-era-status] > .ui-status-dot {
+  --ui-status-dot-color: hsl(var(--brand-solid));
 }
 
 [data-history-era-copy] h2 {
@@ -244,8 +225,8 @@
   object-position: top center;
 }
 
-/* The capture's drift layer: it carries the gentle parallax (data-motion-parallax="drift"),
-   so the curtain can still settle the image inside it. */
+/* The capture's drift layer: Lumen's Parallax with the gentle drift (±3% at 1.08x), inside the
+   frame's curtain reveal. */
 [data-history-capture-drift] {
   width: 100%;
   height: 100%;
@@ -326,7 +307,7 @@
   [data-history-capture] .mono-frame {
     border: 1px solid CanvasText;
   }
-  [data-history-era][data-current] [data-history-era-status]::before {
+  [data-history-era-status] > .ui-status-dot {
     background: CanvasText;
   }
 }

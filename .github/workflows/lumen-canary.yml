@@ -135,12 +135,10 @@ jobs:
           NODE
           pnpm install --no-frozen-lockfile
 
-      - name: Exercise the v2 migration
+      - name: Diagnose the Lumen integration
         run: |
           rm -rf .lumen-candidate
-          pnpm exec lumen migrate v2 --cwd src --dry-run
-          pnpm exec lumen migrate v2 --cwd src --apply
-          pnpm exec lumen migrate v2 --cwd src --dry-run
+          pnpm exec lumen doctor src
 
       - name: Verify resolved adapter, umbrella, and core versions
         env:

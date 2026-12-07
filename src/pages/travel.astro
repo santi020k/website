@@ -14,6 +14,10 @@ import PageLayout from '@/layouts/Base.astro'
 import '@/styles/pages/travel.css'
 
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
+import Parallax from '@santi020k/lumen-astro/components/Parallax'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import { travelPageDescription, travelSummary } from '@/data/travel'
 import { getLocale, localizePath } from '@/i18n'
@@ -76,7 +80,7 @@ const meta = {
 }
 ---
 
-<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta} motion="page">
+<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta}>
   <MonoStage count={travelCountries.length} headingId="travel-heading" label={t('page.travelAndLifeAbroad7')} subtitle={t('page.moreThanOnePlace')} title={t('page.aLifeIn')}>
     <p>{t('page.colombianRootsAResidentOfParaguay')}</p>
     <p>{t('page.aGrowingCollectionOfPlacesAnd')}</p>
@@ -92,10 +96,17 @@ const meta = {
   </MonoStage>
 
   <section id="travel-atlas" class="mono-sheet" aria-labelledby="travel-atlas-heading" data-mono-sheet data-travel-band>
-    <div class="mono-shell" data-travel-band-head data-mono-reveal>
+    <RevealGroup
+      animation="slide-up"
+      class="mono-shell"
+      data-travel-band-head
+      duration="scene"
+      stagger={80}
+      style="--ui-reveal-distance: 2.5rem"
+    >
       <h2 id="travel-atlas-heading" class="mono-kicker"><span class="mono-label">{t('v6.profile.travel.atlas')}</span></h2>
       <p>{t('page.exploreMyHomeCountryAndThe')}</p>
-    </div>
+    </RevealGroup>
     <TravelMap />
   </section>
 
@@ -105,37 +116,56 @@ const meta = {
     <section class="mono-shell" aria-labelledby="travel-story-heading" data-travel-roots>
       <div data-travel-roots-heading>
         <p class="mono-kicker"><span class="mono-label">{t('page.rootsAndReturns')}</span></p>
-        <h2 id="travel-story-heading" class="mono-title">{t('page.colombiaParaguay')} {t('page.andThePlacesBetween')}</h2>
+        <h2 id="travel-story-heading" class="mono-title">
+          <SplitText
+            by="char"
+            duration="scene"
+            maxDelay={900}
+            stagger={22}
+            text={`${t('page.colombiaParaguay')} ${t('page.andThePlacesBetween')}`}
+            trigger="visible"
+          />
+        </h2>
       </div>
-      <p class="mono-statement" data-travel-roots-lead>{t('page.colombiaIsWhereIMFrom')}</p>
-      <div data-travel-roots-copy data-motion-stagger>
+      <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
+        <p class="mono-statement" data-travel-roots-lead>{t('page.colombiaIsWhereIMFrom')}</p>
+      </ScrollReveal>
+      <RevealGroup animation="slide-up" data-travel-roots-copy distance="lg" duration="scene" stagger={90}>
         <p>{t('page.someCountriesAppearOnceOnThis')}</p>
         <p>{t('page.iMStartingThisJournalWith')}</p>
-      </div>
+      </RevealGroup>
     </section>
 
     <section class="mono-shell" aria-labelledby="travel-photos-heading" data-travel-photos>
       <h2 id="travel-photos-heading" class="mono-kicker">
         <span class="mono-label">{t('home.photo.throughMyLens')}</span>
       </h2>
-      <div data-travel-photo-row data-motion-stagger>
+      <RevealGroup animation="slide-up" data-travel-photo-row distance="lg" duration="scene" stagger={90}>
         {photographs.map(({ alt, caption, image, kind, sizes }, index) => (
           <figure data-travel-photo={kind}>
             <div class="mono-frame">
-              <Image src={image} alt={alt} widths={[...new Set([360, 480, 720, 960, 1280, image.width].filter(width => width <= image.width))]} sizes={sizes} format="webp" quality={84} loading="lazy" data-motion-parallax />
+              <Parallax clip data-travel-photo-drift from={-8} to={4} zoom={1.12}>
+                <Image src={image} alt={alt} widths={[...new Set([360, 480, 720, 960, 1280, image.width].filter(width => width <= image.width))]} sizes={sizes} format="webp" quality={84} loading="lazy" />
+              </Parallax>
             </div>
             <figcaption class="mono-chip"><span>{caption}</span><span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span></figcaption>
           </figure>
         ))}
-      </div>
+      </RevealGroup>
     </section>
 
     <section class="mono-shell" aria-labelledby="travel-stories-heading" data-travel-stories>
-      <div data-travel-stories-heading data-mono-reveal>
+      <RevealGroup
+        animation="slide-up"
+        data-travel-stories-heading
+        duration="scene"
+        stagger={80}
+        style="--ui-reveal-distance: 2.5rem"
+      >
         <p class="mono-kicker"><span class="mono-label">{t('page.storiesToCome')}</span></p>
         <h2 id="travel-stories-heading">{t('page.moreThanPlaces')} {t('page.onAMap')}</h2>
         <p>{t('page.iMCollectingTheStoriesBehind')}</p>
-      </div>
+      </RevealGroup>
       <a data-travel-stories-link data-mono-row-fill href={localizePath('/blog/', pageLocale)}>
         <span data-travel-stories-index data-mono-row-accent aria-hidden="true">(01)</span>
         <span data-travel-stories-label><RollText>{t('page.readTheBlog')}</RollText></span>

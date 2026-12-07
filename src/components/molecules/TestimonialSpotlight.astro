@@ -13,7 +13,7 @@ const { items, class: className = '', ...attributes } = Astro.props
 ---
 
 <div data-testimonial-spread style={`--testimonial-supporting-count: ${Math.max(1, items.length - 1)}`}>
-  <RevealGroup animation="slide-up" class={className} duration="slow" stagger={90} threshold={0} {...attributes} data-testimonial-grid>
+  <RevealGroup animation="slide-up" class={className} duration="slow" stagger={90} {...attributes} data-testimonial-grid>
     {items.map(({ avatarInitials, avatarUrl, name, quote, relationship, role }, index) => (
       <div data-testimonial-item data-featured={index === 0 || undefined}>
         <TestimonialCard authorName={name} avatarInitials={avatarInitials} avatarUrl={avatarUrl} quote={quote} relationship={relationship} role={role} />
