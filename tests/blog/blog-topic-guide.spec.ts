@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { expectNoUnexpectedAccessibilityViolations, waitForVisibleAnimations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
 
 for (const theme of ['light', 'dark']) {
@@ -98,6 +98,8 @@ for (const theme of ['light', 'dark']) {
         await page.evaluate(value => {
           document.documentElement.style.fontSize = value
         }, size)
+        // Each resize can bring more of the guide into view, where its pills rise on a transition.
+        await waitForVisibleAnimations(page)
         const geometry = await guide.getByRole('link').evaluateAll(links =>
           links.map(link => {
             const rect = link.getBoundingClientRect()

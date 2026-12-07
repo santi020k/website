@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { expectNoUnexpectedAccessibilityViolations, waitForVisibleAnimations } from '../helpers/accessibility'
 
 // v6 replaced the v5 card gallery (focused, grid, and chapter layouts) with one dated row index
 // on every archive (`components/pages/blog/BlogPostIndex.astro`): the cover rises beside the
@@ -89,6 +89,8 @@ for (const locale of ['en', 'es'] as const) {
     const rows = page.locator('[data-blog-row]')
     await expect(rows).toHaveCount(2)
     await page.setViewportSize({ width: 1440, height: 1100 })
+    // The taller viewport brings the rows into view, and each rises on its own reveal transition.
+    await waitForVisibleAnimations(page)
     const geometry = await rows.evaluateAll(elements =>
       elements.map(element => {
         const box = element.getBoundingClientRect()
