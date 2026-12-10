@@ -58,10 +58,13 @@ for (const theme of ['light', 'dark'] as const) {
           return [element, ...element.querySelectorAll('mark')]
             .filter(label => {
               const box = label.getBoundingClientRect()
+              // An inline box has no client area: clientWidth is 0 in every engine, and Firefox
+              // still reports the text's width as scrollWidth (99 for "Design Systems"), so only
+              // a box with its own client area can clip its text. Inline labels keep the edge check.
+              const clipsText =
+                getComputedStyle(label).display !== 'inline' && label.scrollWidth > label.clientWidth + 1
 
-              return (
-                box.left < bounds.left - 1 || box.right > bounds.right + 1 || label.scrollWidth > label.clientWidth + 1
-              )
+              return box.left < bounds.left - 1 || box.right > bounds.right + 1 || clipsText
             })
             .map(label => label.textContent)
         })

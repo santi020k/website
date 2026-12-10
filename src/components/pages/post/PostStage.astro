@@ -11,6 +11,7 @@ import type { CollectionEntry } from 'astro:content'
  * It keeps the article's microformats (p-name, p-summary, p-author h-card) and the hooks the
  * reading features and print edition use (data-publication-imprint, data-cover-byline, …).
  */
+import Breadcrumb from '@santi020k/lumen-astro/components/Breadcrumb'
 import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import { splitLumenText } from '@santi020k/lumen-core'
 
@@ -92,12 +93,11 @@ const hasCover = Boolean(post.data.coverImage)
       <p class="mono-kicker"><span class="mono-label">{label}</span></p>
     </div>
 
-    <nav aria-label={page('v6.post.stage.breadcrumb')} data-post-stage-crumbs>
-      <ol>
-        <li><a href={localizePath('/blog/', locale)}>Blog</a></li>
-        <li><span aria-current="page">{article}</span></li>
-      </ol>
-    </nav>
+    <Breadcrumb
+      aria-label={page('v6.post.stage.breadcrumb')}
+      data-post-stage-crumbs
+      items={[{ href: localizePath('/blog/', locale), label: 'Blog' }, { label: article }]}
+    />
 
     <p data-cover-byline data-post-stage-byline>
       <span>{t('collection.writtenBy')}</span>

@@ -11,14 +11,14 @@ const { items } = Astro.props
 ---
 
 <div data-faq-list>
-  {items.map(({ answer, question }, index) => (
+  {items.map(({ answer, parts, question }, index) => (
     <details data-faq-item open={index === 0}>
       <summary>
         <span data-faq-number aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <span data-faq-question>{question}</span>
         <span data-faq-icon><Icon class="size-4.5" name="plus" /></span>
       </summary>
-      <p data-faq-answer>{answer}</p>
+      <p data-faq-answer>{parts ? parts.map(part => part.href ? <a href={part.href} rel="noopener noreferrer" target="_blank">{part.text}</a> : part.text) : answer}</p>
     </details>
   ))}
 </div>
@@ -59,6 +59,7 @@ const { items } = Astro.props
   }
   summary:hover [data-faq-icon] { background: hsl(var(--brand-soft)); }
   [data-faq-item][open] [data-faq-icon] { transform: rotate(45deg); }
+  [data-faq-answer] a { text-decoration: underline; text-underline-offset: 0.15em; }
   [data-faq-answer] {
     max-width: 42rem;
     margin: 0;

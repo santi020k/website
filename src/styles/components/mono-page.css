@@ -439,6 +439,17 @@
   text-wrap: balance;
 }
 
+/* Phone headings break long words (base.css), and Firefox's `balance` then narrows the line box
+   until a word that fits the column splits: "similar" in "More work in a similar lane." on a 320px
+   phone at 200% text. Firefox, which also lacks `pretty`, wraps the statement plainly there. */
+@media (max-width: 480px) {
+  @supports not (text-wrap: pretty) {
+    [data-mono-head][data-size="statement"] > :is(h2, h3) {
+      text-wrap: wrap;
+    }
+  }
+}
+
 [data-mono-head-aside] {
   display: grid;
   justify-items: start;

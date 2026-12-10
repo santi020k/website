@@ -827,6 +827,10 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 
 [data-case-related-card] {
   display: grid;
+  /* An explicit shrinkable track: with the implicit auto column, WebKit sizes the column to the
+     4:3 frame's min-content width (the cover image's percentage height resolved first), so the
+     cover and role ran past the card on narrow screens. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.375rem;
   color: hsl(var(--ink));
   text-decoration: none;

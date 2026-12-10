@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { linkCursor } from '../helpers/assertions'
 
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
@@ -98,7 +99,7 @@ for (const locale of ['en', 'es'] as const) {
       const initialSurface = await link.evaluate(element => getComputedStyle(element).backgroundColor)
 
       await count.hover()
-      for (const target of [link, label, count]) await expect(target).toHaveCSS('cursor', 'pointer')
+      for (const target of [link, label, count]) await expect(target).toHaveCSS('cursor', linkCursor(browserName))
       // Hover draws the chip's ring in ink but never fills it, so it can't pass for the current topic.
       await expect(link).not.toHaveCSS('box-shadow', initialShadow)
       await expect(link).not.toHaveCSS('box-shadow', 'none')

@@ -7,6 +7,8 @@
 @layer lumen.tokens {
   :root[data-theme="santi020k-light"] {
     --ink: 0 0% 4%;
+    --success: 134 61% 29%;
+    --warning: 36 85% 31%;
   }
 }
 

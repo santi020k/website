@@ -52,7 +52,7 @@ describe('localized contact content', () => {
     const schema = createFaqSchema(localized.workWithMeFaq, 'https://santi020k.com/es/work-with-me/')
 
     expect(schema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text })))
-      .toEqual(localized.workWithMeFaq)
+      .toEqual(localized.workWithMeFaq.map(({ question, answer }) => ({ question, answer })))
   })
 })
 

@@ -490,16 +490,14 @@
   }
 }
 
-/* The bar and footer follow the studio measure and zoom only on the studio pages (home and
+/* The footer follows the studio measure only on the studio pages (home and
    /work/, marked by Base's `guides` prop); reading pages keep the 96rem shell at 1x. */
 body {
   --mono-shell-measure: 96rem;
-  --mono-shell-zoom: 1;
 }
 
 body[data-studio] {
   --mono-shell-measure: var(--mono-measure);
-  --mono-shell-zoom: var(--mono-bar-zoom);
 }
 
 @utility mono-text-link {

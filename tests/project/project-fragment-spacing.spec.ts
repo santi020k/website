@@ -16,13 +16,9 @@ const expectWholeHeadingWords = async (headings: Locator) => {
   const brokenWords = await headings.evaluateAll(elements => elements.flatMap(element => {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
     const broken: string[] = []
-    const context = document.createElement('canvas').getContext('2d')
     const containerWidth = element.parentElement?.getBoundingClientRect().width
-    const style = getComputedStyle(element)
 
-    if (!context || containerWidth === undefined) throw new Error('Expected a measurable heading and its section')
-    context.font = style.font
-    const letterSpacing = Number.parseFloat(style.letterSpacing) || 0
+    if (containerWidth === undefined) throw new Error('Expected a measurable heading and its section')
     let node = walker.nextNode()
 
     while (node) {
@@ -31,11 +27,14 @@ const expectWholeHeadingWords = async (headings: Locator) => {
 
         range.setStart(node, word.index)
         range.setEnd(node, word.index + word[0].length)
+        const pieces = [...range.getClientRects()]
         // A word wider than the entire column must wrap at extreme text sizes.
-        // Decorative rules must not split words that fit the reading column.
-        const wordWidth = context.measureText(word[0]).width + letterSpacing * word[0].length
+        // Decorative rules must not split words that fit the reading column. Measure the word as
+        // laid out: Firefox rounds glyph advances to its 1/60px unit, so canvas text metrics can
+        // put "purchasing" at 239.95px when its line needs 240.017px of a 240px column.
+        const wordWidth = pieces.reduce((width, piece) => width + piece.width, 0)
 
-        if (wordWidth <= containerWidth && range.getClientRects().length > 1) broken.push(word[0])
+        if (wordWidth <= containerWidth && pieces.length > 1) broken.push(word[0])
       }
       node = walker.nextNode()
     }

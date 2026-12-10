@@ -129,6 +129,8 @@ test('Search heading treats the query as text and retains empty-state recovery',
 })
 
 test('Match arrows are created once per matched row instead of shipping with every catalog row', async ({ page }) => {
+  // The arrow column shows on tables 30rem and wider; phones drop it (checked at the end).
+  await page.setViewportSize({ width: 1280, height: 720 })
   await page.goto('/technologies/')
 
   const catalogArrows = page.locator('[data-technology-groups] [data-arrow-exchange]')
@@ -151,4 +153,8 @@ test('Match arrows are created once per matched row instead of shipping with eve
   await input.fill('react')
   await expect(page.locator('[data-technology-matches-list] [data-arrow-exchange]')).toHaveCount(matched)
   await expect(rows.first().locator('[data-arrow-exchange]')).toBeVisible()
+
+  // On a phone the narrow table keeps its figures and leaves the arrow out (blog-indexes.css).
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(rows.first().locator('[data-arrow-exchange]')).toBeHidden()
 })

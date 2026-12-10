@@ -23,7 +23,7 @@ const t = pageTranslator(pageLocale)
 ---
 
 {projects.length > 0 && (
-  <section class="mono-shell" data-mono-builds aria-labelledby="projects-heading" data-home-showcase="projects">
+  <section data-nav-section="/projects/" class="mono-shell" data-mono-builds aria-labelledby="projects-heading" data-home-showcase="projects">
     <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
       <p class="mono-kicker"><span class="mono-label">{t('home.mono.builds.label')}</span></p>
       <h2 id="projects-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.builds.title')} trigger="visible" /><sup class="mono-count" aria-hidden="true">({total})</sup></h2>

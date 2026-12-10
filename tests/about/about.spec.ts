@@ -133,6 +133,10 @@ test.describe('About page', () => {
 
     for (const width of [390, 1440, 800]) {
       await page.setViewportSize({ height: 900, width })
+      // Come back to the organization at this size. Focusing the element that already has focus
+      // does nothing, so a link that kept focus through the resize would never be brought into
+      // view; only a smooth scroll still running from the previous size could happen to show it.
+      await focusedLink.blur()
       await focusedLink.focus()
       await expect(focusedLink).toBeVisible()
       await expect(focusedLink).toBeFocused()
@@ -152,8 +156,21 @@ test.describe('About page', () => {
     })
 
     await page.setViewportSize({ height: 900, width: 800 })
-    await page.mouse.wheel(0, 2400)
+    // Scroll the page itself rather than send a wheel, which mobile WebKit cannot: scroll-driven
+    // work listens for the scroll either way. Two frames let any surviving listener run.
+    await page.evaluate(
+      () =>
+        new Promise<void>(resolve => {
+          window.scrollBy({ behavior: 'instant', top: 2400 })
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              resolve()
+            })
+          })
+        })
+    )
 
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
     expect(await detachedStatus.evaluate(status => status.textContent)).toBe('detached-sentinel')
   })
 

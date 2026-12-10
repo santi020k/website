@@ -76,10 +76,9 @@ All live in `src/styles/partials/mono.css` as Tailwind utilities:
 (`clamp(1rem, 0.8334vw, 1.5625rem)`). `--mono-measure` is `96 × --mono-rem`, so the
 measure is 96rem up to 1920px and widens to 150rem on ultrawide screens. The home and
 `/work/` stages size their grid, type, pills, portrait, and name cap in it, so they scale
-as one piece rather than leaving a narrow column and a small name. On those studio pages
-(`body[data-studio]`, set by Base's `guides` prop) the header and footer follow the same
-measure, and the bar zooms in steps (`--mono-bar-zoom`: 1.125 from 135rem, 1.25 from 150rem,
-1.375 from 170rem, and 1.5 from 187.5rem). Reading pages keep the 96rem shell at 1x.
+as one piece rather than leaving a narrow column and a small name. The header follows the same measure on every route
+and zooms in steps (`--mono-bar-zoom`: 1.125 from 135rem, 1.25 from 150rem,
+1.375 from 170rem, and 1.5 from 187.5rem). The footer follows the studio measure on pages with guides and uses 96rem elsewhere.
 The hero name cap is `12.25 × --mono-rem`. "Santiago" sets about 3.55em wide, and each
 line owns half the grid, so this cap keeps the last glyph inside its half.
 
@@ -108,8 +107,8 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   other links it shrinks. When the pointer rests for about a second the dot flattens into
   the `_` of the `>_` mark and blinks four times (under WCAG's five seconds), then holds
   steady; any movement or scroll turns it back into the dot. Lines use a faint white in `difference`, so
-  they read on paper, night, and photography in both themes. Touch and reduced motion
-  keep the still guides at the centre (phones: vertical only). Only home and `/work/` opt
+  they read on paper, night, and photography in both themes. Screens below 48rem and touch-first devices hide the guides.
+  Larger fine-pointer screens keep still guides at the centre with reduced motion. Only home and `/work/` opt
   in (`guides` prop on `Base`). Hidden in print and forced colors.
 - **Hover roll**: `RollText` wraps short labels in links and pills; on hover the words
   slide up and a text-shadow twin rises into place, so the label is read once. Fine

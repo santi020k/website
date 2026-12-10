@@ -286,35 +286,6 @@
   color: hsl(var(--ink-soft));
 }
 
-/* Character roll (RollChars.astro): hovering a contact block rolls its label letter by letter,
-   and hovering the portrait rolls its chip, after the reference's contact cards. */
-[data-roll-chars-word] {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-[data-roll-chars-word] > span {
-  display: inline-block;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  [data-roll-chars-word] {
-    --roll-distance: 1.5em;
-    line-height: 1.2;
-    vertical-align: top;
-    clip-path: inset(0 -0.1em);
-  }
-
-  [data-roll-chars-word] > span {
-    text-shadow: 0 var(--roll-distance) currentcolor;
-    transition: translate 620ms var(--ease-mono) calc(var(--char) * 16ms);
-  }
-
-  :is([data-contact-details] > div, [data-contact-portrait]):hover [data-roll-chars-word] > span {
-    translate: 0 calc(-1 * var(--roll-distance));
-  }
-}
-
 [data-contact-details] dd {
   display: grid;
   justify-items: start;

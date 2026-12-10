@@ -413,22 +413,25 @@
     grid-template-rows: auto auto auto 1fr auto;
   }
   [data-mono-hero-disciplines] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.25rem 1rem;
   }
-  [data-mono-hero-disciplines] li:not(:last-child)::after {
-    margin-left: 0.75rem;
-    color: hsl(var(--ink-muted));
-    content: "/";
+  [data-mono-hero-disciplines] li {
+    color: hsl(var(--ink-soft));
+    font-size: 0.8125rem;
   }
   [data-mono-hero-intro] {
     grid-column: 1;
     grid-row: 2;
-    margin-top: 2.5rem;
+    margin-top: 1.75rem;
+  }
+  [data-mono-hero-statement] {
+    font-size: clamp(1.75rem, 8cqi, 2.5rem);
   }
   [data-mono-hero-dots] {
     grid-row: 3;
+    margin-top: 2rem;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   [data-mono-hero-dots] span:is(:nth-child(2), :nth-child(3)) {
