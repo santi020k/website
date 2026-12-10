@@ -115,14 +115,18 @@ jobs:
             '@santi020k/lumen': candidate('lumen')
           }
 
-          const catalog = workspace.catalogs.lumen6
+          // pnpm catalogs require registry specs. Substitute the root consumer's three
+          // catalog references directly so the v5 archive and motion studio keep theirs.
+          const manifest = JSON.parse(await readFile('package.json', 'utf8'))
           for (const [name, tarball] of Object.entries(candidates)) {
-            if (!Object.hasOwn(catalog, name)) throw new Error(`Missing lumen6 catalog entry for ${name}`)
-            catalog[name] = tarball
+            const dependencies = name === '@santi020k/lumen' ? manifest.devDependencies : manifest.dependencies
+            if (dependencies[name] !== 'catalog:lumen6') throw new Error(`Unexpected root dependency for ${name}`)
+            dependencies[name] = tarball
           }
           for (const [parent, version] of [['lumen-astro', process.env.ASTRO_VERSION], ['lumen', process.env.LUMEN_VERSION]]) {
             workspace.overrides[`@santi020k/${parent}@${version}>@santi020k/lumen-core`] = candidates['@santi020k/lumen-core']
           }
+          await writeFile('package.json', JSON.stringify(manifest, null, 2) + '\n')
           await writeFile(path, dump(workspace, { lineWidth: -1 }))
           NODE
           pnpm install --no-frozen-lockfile
