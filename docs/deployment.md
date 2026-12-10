@@ -257,9 +257,8 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 ## Current release integration
 
-No release branch is open: v6.2.0 (`1fe83713`) is the latest published release, and the
-[release checklist](release-checklist.md) names the next release branch and its scope once it
-opens. The current site uses
+The active branch is `release/v6.2.1`, based on published v6.2.0 (`1fe83713`). The
+[release checklist](release-checklist.md) records its scope and gates. The current site uses
 published Lumen 6 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
 committed lockfile using Node 24 and the pnpm version in `package.json`. Regenerate
