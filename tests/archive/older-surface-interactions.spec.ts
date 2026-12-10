@@ -259,7 +259,7 @@ for (const width of [390, 1440]) {
           })
           await step.hover()
           await finishAnimations(step)
-          expect(await appearance()).toEqual(focused)
+          await expect.poll(appearance).toEqual(focused)
           await page.emulateMedia({ reducedMotion: 'reduce' })
           await expect(step).toHaveCSS('transition-property', 'none')
           await expectNoUnexpectedAccessibilityViolations(page)

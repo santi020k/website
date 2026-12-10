@@ -16,7 +16,9 @@
 
 [data-utility-heading] .mono-title {
   margin: 0;
-  font-size: clamp(2.75rem, 5.5vw, calc(5.5 * var(--u)));
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: min(clamp(2.75rem, 5.5vw, calc(5.5 * var(--u))), 15vw);
 }
 
 /* ─── 404 ──────────────────────────────────────────────────────────────────── */

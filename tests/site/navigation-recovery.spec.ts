@@ -147,19 +147,24 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
           // v6 archives list posts as index rows; each row is the link itself.
           const card = page.locator('a[data-blog-row]').nth(3)
           const link = card
+          await page.evaluate(() => document.fonts.ready)
           const cardTop = await card.evaluate(element => element.getBoundingClientRect().top + window.scrollY)
-          const archiveY = await scrollToY(page, Math.round(cardTop - 160))
+          const initialY = await scrollToY(page, Math.round(cardTop - 160))
           const articlePath = requireValue(await link.getAttribute('href'))
 
-          expect(archiveY).toBeGreaterThan(0)
-          // A fully visible link needs no actionability scroll, so Astro saves archiveY on click.
+          expect(initialY).toBeGreaterThan(0)
           await expect(link).toBeInViewport({ ratio: 1 })
+          await expect.poll(() => savedHistoryY(page)).toBe(initialY)
           await armNavigation(page)
           await link.click()
           await settleNavigation(page, 0)
           expect(currentPath(page)).toBe(articlePath)
           await expect(page.locator('html')).toHaveCSS('scroll-behavior', scrollBehavior)
 
+          // WebKit can align the focused link before Astro records the departing entry.
+          const archiveY = Number(requireValue(await page.locator('html').getAttribute('data-recovery-departure-y')))
+
+          expect(archiveY).toBeGreaterThan(0)
           const articleY = await page.evaluate(() => {
             window.scrollTo({
               behavior: 'instant',
