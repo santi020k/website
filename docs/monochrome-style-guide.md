@@ -11,8 +11,8 @@ A quiet studio index. Ink on white and whitesmoke, white on near-black, type set
 large and tight, and generous, even spacing. The work and the name carry the page;
 decoration is limited to fine rules, parenthetical labels, and one curve.
 
-- Color is reserved for content: project covers, photographs, and the purple logo mark.
-  The logo is the only colored element in the shell.
+- Use neutral surfaces and ink typography. Violet marks the logo, interactive states and
+  selected editorial accents. Covers and photographs retain their own colors.
 - Use whitesmoke stages for openings, white sheets for content, and the night surface
   for the closing photograph and the footer.
 - Prefer one frame per item. Captions sit beside or on top of frames, never in nested cards.
@@ -20,15 +20,20 @@ decoration is limited to fine rules, parenthetical labels, and one curve.
 
 ## Tokens
 
-`src/styles/partials/tokens.css` re-maps Lumen's semantic roles, so every route follows:
+The site uses Lumen’s named santi020k palettes. `src/styles/partials/tokens.css` deepens
+light-mode ink and the success and warning colors for readable text.
 
 | Role | Light | Dark |
 | --- | --- | --- |
 | `--canvas` | white | `#0a0a0a` |
 | `--surface` (stage) | whitesmoke, 96% | 8% |
 | `--line` | 89% | 20% |
-| `--ink` / `--brand` / `--accent` | `#0a0a0a` | white |
-| `--brand-solid` | santi020k purple (logo only) | santi020k purple |
+| `--ink` | `#0a0a0a` | 85% gray |
+| `--brand` | `267 77% 42%` | `262 87% 76%` |
+| `--accent` | `270 57% 44%` | `262 87% 76%` |
+| `--brand-solid` | `267 80% 38%` | `262 87% 46%` |
+| `--success` | `134 61% 29%` | `167 23% 59%` |
+| `--warning` | `36 85% 31%` | `40 77% 60%` |
 
 The footer always uses the night tokens, whatever the page theme.
 
