@@ -165,7 +165,9 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
           const archiveY = Number(requireValue(await page.locator('html').getAttribute('data-recovery-departure-y')))
 
           expect(archiveY).toBeGreaterThan(0)
-          const articleY = await page.evaluate(() => {
+          await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition')
+          await page.evaluate(() => document.fonts.ready)
+          const requestedY = await page.evaluate(() => {
             window.scrollTo({
               behavior: 'instant',
               top: Math.min(1200, document.documentElement.scrollHeight - window.innerHeight - 1)
@@ -174,12 +176,22 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
             return window.scrollY
           })
 
-          expect(articleY).toBeGreaterThan(0)
-          await expect.poll(() => savedHistoryY(page)).toBe(articleY)
+          expect(requestedY).toBeGreaterThan(0)
+          // Font and image layout can adjust the scroll anchor after scrollTo returns.
+          await expect
+            .poll(async () => {
+              const saved = await savedHistoryY(page)
+
+              return saved !== null && saved > 0 && saved === (await page.evaluate(() => window.scrollY))
+            })
+            .toBe(true)
 
           await armNavigation(page)
           await page.goBack()
           await settleNavigation(page, archiveY)
+          const articleY = Number(requireValue(await page.locator('html').getAttribute('data-recovery-departure-y')))
+
+          expect(articleY).toBeGreaterThan(0)
           expect(currentPath(page)).toBe('/blog/')
           expect(await page.evaluate(() => window.scrollY)).toBe(archiveY)
           await expectSettledPosition(page, archiveY)
