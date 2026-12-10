@@ -58,7 +58,8 @@ jobs:
             --exclude '^https://(www\.)?(twitter|x)\.com/' \
             --exclude '^https://(api\.whatsapp\.com|wa\.me)/' \
             --exclude '^https://(tokens\.)?indieauth\.com/' \
-            --exclude '^https://(www\.)?medium\.com/' \
+            --remap '^https://www\.cancilleria\.gov\.co/(.*)$ https://cancilleria.gov.co/$1' \
+            --exclude '^https://(www\.)?(medium\.com|towardsdev\.com)/' \
             --exclude '^https://(www\.)?npmjs\.com/' \
             --exclude '^https://(www\.)?marcone\.com/' \
             --files-from pages.txt || status=$?

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   candidate:
     name: Astro consumer
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
       LUMEN_RELEASE_MANIFEST_URL: ${{ inputs.release_manifest_url || github.event.client_payload.release_manifest_url }}

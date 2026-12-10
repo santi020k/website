@@ -76,7 +76,7 @@ jobs:
   e2e-matrix:
     name: ${{ matrix.project }} (${{ matrix.shard }}/8)
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Slow Ubuntu mirrors can take over 20 minutes to install WebKit dependencies.
     timeout-minutes: 60
     strategy:
