@@ -1000,6 +1000,8 @@
 
 [data-contact-faq-heading] {
   position: sticky;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   top: 7rem;
   display: grid;
   justify-items: start;
@@ -1008,7 +1010,7 @@
 
 [data-contact-faq-heading] .mono-title {
   margin: 0;
-  font-size: clamp(2.75rem, 5vw, calc(5 * var(--u)));
+  font-size: min(clamp(2.75rem, 5vw, calc(5 * var(--u))), 13cqi);
 }
 
 [data-contact-faq-heading] > p:not(.mono-kicker) {

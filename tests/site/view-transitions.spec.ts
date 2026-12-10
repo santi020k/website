@@ -299,14 +299,29 @@ test.describe('View transitions', () => {
     })
     await expect(page.locator('[data-header-shell]')).toHaveAttribute('data-scrolled', 'true')
 
-    await page.route('**/blog/', async route => {
-      await new Promise(resolve => setTimeout(resolve, 400))
-      await route.continue()
+    // Hold the router's preparation even when the destination was prefetched.
+    await page.evaluate(() => {
+      document.addEventListener(
+        'astro:before-preparation',
+        event => {
+          if (!('loader' in event) || typeof event.loader !== 'function') return
+
+          const load = event.loader
+          event.loader = async () => {
+            await new Promise<void>(resolve => {
+              document.addEventListener('release-test-navigation', () => resolve(), { once: true })
+            })
+            await load()
+          }
+        },
+        { once: true }
+      )
     })
 
     await page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name: 'Blog' }).click()
 
     await expect(progress).toHaveClass(/is-loading/)
+    await page.evaluate(() => document.dispatchEvent(new Event('release-test-navigation')))
     await expect(page).toHaveURL(/\/blog\/$/)
     await expect(progress).toHaveClass(/is-complete/)
   })

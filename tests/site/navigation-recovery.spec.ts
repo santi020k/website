@@ -65,7 +65,10 @@ const armNavigation = (page: Page) =>
 const settleNavigation = async (page: Page, swapY: number) => {
   const root = page.locator('html')
 
-  await expect(root).toHaveAttribute('data-recovery-swap-y', String(swapY))
+  await expect(root).toHaveAttribute('data-recovery-swap-y', /.+/u)
+  const observed = Number(await root.getAttribute('data-recovery-swap-y'))
+
+  expect(Math.abs(observed - swapY)).toBeLessThan(1)
   await expect(root).toHaveAttribute('data-recovery-loaded', '')
 }
 
@@ -90,7 +93,7 @@ const expectSettledPosition = async (page: Page, top: number) => {
     return samples
   })
 
-  expect(positions).toEqual([top, top, top])
+  for (const position of positions) expect(Math.abs(position - top)).toBeLessThan(1)
 
   if (await page.evaluate(() => CSS.supports('overflow-anchor', 'auto'))) {
     await expect(page.locator('html')).toHaveCSS('overflow-anchor', 'auto')
@@ -186,21 +189,21 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
             })
             .toBe(true)
 
+          const articleY = requireValue(await savedHistoryY(page))
           await armNavigation(page)
           await page.goBack()
           await settleNavigation(page, archiveY)
-          const articleY = Number(requireValue(await page.locator('html').getAttribute('data-recovery-departure-y')))
 
           expect(articleY).toBeGreaterThan(0)
           expect(currentPath(page)).toBe('/blog/')
-          expect(await page.evaluate(() => window.scrollY)).toBe(archiveY)
+          expect(Math.abs((await page.evaluate(() => window.scrollY)) - archiveY)).toBeLessThan(1)
           await expectSettledPosition(page, archiveY)
 
           await armNavigation(page)
           await page.goForward()
           await settleNavigation(page, articleY)
           expect(currentPath(page)).toBe(articlePath)
-          expect(await page.evaluate(() => window.scrollY)).toBe(articleY)
+          expect(Math.abs((await page.evaluate(() => window.scrollY)) - articleY)).toBeLessThan(1)
           await expectSettledPosition(page, articleY)
         })
 

@@ -412,6 +412,9 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   [data-case-links] {
     justify-content: flex-start;
   }
+  [data-case-stack-link] {
+    padding-inline: min(0.875rem, 2cqi);
+  }
   [data-case-stack-more] {
     justify-items: start;
   }

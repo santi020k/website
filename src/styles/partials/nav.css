@@ -1253,8 +1253,13 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
   .site-desktop-nav-link[aria-current] .site-desktop-nav-dot {
     background: CanvasText;
   }
+  .site-mobile-nav-toggle {
+    color: ButtonText;
+  }
   .site-menu-lines > span {
-    background: ButtonText;
+    color: ButtonText;
+    background: currentcolor;
+    forced-color-adjust: none;
   }
 }
 

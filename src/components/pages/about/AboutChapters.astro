@@ -128,9 +128,7 @@ const reel = await Promise.all(
   // Keyboard focus reveals the whole panel in the native scroller. A link that is only partly
   // visible already counts as visible, so the browser would leave its panel cut off at the edge.
   // The pinned desktop rail moves with the page scroll instead, so it is left to about-rail.ts.
-  document.addEventListener('focusin', event => {
-    const { target } = event
-
+  const revealChapter = (target: EventTarget | null) => {
     if (!(target instanceof Element)) return
 
     const chapter = target.closest<HTMLElement>('[data-about-chapter]')
@@ -143,6 +141,23 @@ const reel = await Promise.all(
 
     if (panel.left >= view.left && panel.right <= view.right) return
 
-    chapter.scrollIntoView({ block: 'nearest', inline: 'start' })
+    chapter.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'start' })
+  }
+
+  document.addEventListener('focusin', event => revealChapter(event.target))
+  window.addEventListener('resize', () => requestAnimationFrame(() => revealChapter(document.activeElement)))
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+
+    const chapter = event.target instanceof HTMLAnchorElement ? event.target.closest('[data-about-chapter]') : null
+    if (!chapter) return
+
+    const sibling = event.key === 'ArrowLeft' ? chapter.previousElementSibling : chapter.nextElementSibling
+    const link = sibling?.querySelector('a')
+    if (!(link instanceof HTMLAnchorElement)) return
+
+    event.preventDefault()
+    link.focus()
   })
 </script>

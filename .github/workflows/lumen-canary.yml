@@ -130,6 +130,7 @@ jobs:
           await writeFile(path, dump(workspace, { lineWidth: -1 }))
           NODE
           pnpm install --no-frozen-lockfile
+          pnpm exec biome format --write pnpm-workspace.yaml
 
       - name: Diagnose the Lumen integration
         run: |

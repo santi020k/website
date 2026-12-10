@@ -118,6 +118,9 @@ test.describe('About page', () => {
 
     await page.keyboard.press('ArrowRight')
 
+    await expect(focusedLink).toBeFocused()
+    await expect(items.nth(7)).toBeInViewport()
+    await page.keyboard.press('ArrowLeft')
     await expect(items.nth(6).getByRole('link')).toBeFocused()
     await expect(items.nth(6)).toBeInViewport()
     await expect(items.nth(8)).not.toBeInViewport({ ratio: 0.9 })

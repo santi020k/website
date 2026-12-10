@@ -638,6 +638,7 @@
 [data-about-chapter-head],
 [data-about-chapter-body] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   align-content: start;
   gap: 0.5rem;
@@ -713,6 +714,16 @@
   width: var(--u);
   height: var(--u);
   transition: rotate 420ms var(--ease-mono);
+}
+
+@container about-chapter (width < 18rem) {
+  [data-about-chapter] h3 {
+    font-size: min(1.75rem, 13cqi);
+  }
+  [data-about-chapter-context] {
+    display: block;
+    overflow: visible;
+  }
 }
 
 @container about-chapter (width >= 34rem) {

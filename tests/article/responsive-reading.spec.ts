@@ -386,33 +386,32 @@ for (const theme of ['light', 'dark'] as const) {
           await expectWithinScreen(page.locator('[data-history-note]'))
           await expectWithinScreen(page.locator('[data-history-era-actions] a'))
 
-          const previewsFit = await page
-            .locator('[data-history-era-captures]')
-            .first()
-            .evaluate(async element => {
-              const exhibit = element.getBoundingClientRect()
-              const images = [...element.querySelectorAll('img')]
+          const captures = page.locator('[data-history-era-captures]').first()
+          await captures.scrollIntoViewIfNeeded()
+          const previewsFit = await captures.evaluate(async element => {
+            const exhibit = element.getBoundingClientRect()
+            const images = [...element.querySelectorAll('img')]
 
-              await Promise.all(images.map(image => image.decode()))
+            await Promise.all(images.map(image => image.decode()))
 
-              const captionsFit = [...element.querySelectorAll('figcaption')].every(
-                caption => caption.scrollWidth <= caption.clientWidth + 1
-              )
+            const captionsFit = [...element.querySelectorAll('figcaption')].every(
+              caption => caption.scrollWidth <= caption.clientWidth + 1
+            )
 
-              const imagesFit =
-                images.length === 2 &&
-                images.every(image => {
-                  const bounds = image.getBoundingClientRect()
+            const imagesFit =
+              images.length === 2 &&
+              images.every(image => {
+                const bounds = image.getBoundingClientRect()
 
-                  return (
-                    bounds.left >= exhibit.left - 1 &&
-                    bounds.right <= exhibit.right + 1 &&
-                    Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.01
-                  )
-                })
+                return (
+                  bounds.left >= exhibit.left - 1 &&
+                  bounds.right <= exhibit.right + 1 &&
+                  Math.abs(bounds.width / bounds.height - image.naturalWidth / image.naturalHeight) < 0.01
+                )
+              })
 
-              return element.scrollWidth <= element.clientWidth + 1 && captionsFit && imagesFit
-            })
+            return element.scrollWidth <= element.clientWidth + 1 && captionsFit && imagesFit
+          })
 
           expect(previewsFit, 'Both complete captures and their captions fit inside the current era').toBe(true)
         }

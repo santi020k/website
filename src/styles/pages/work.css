@@ -384,6 +384,7 @@
 }
 
 [data-work-row-role] {
+  max-width: 100%;
   margin: 0;
   color: hsl(var(--ink));
   font-size: calc(1.25 * var(--u));
