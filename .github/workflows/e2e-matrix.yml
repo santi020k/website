@@ -109,9 +109,9 @@ jobs:
           name: production-build
           path: dist/
       - name: Install the Playwright browser
-        run: pnpm exec playwright install --with-deps "$BROWSER"
-        env:
-          BROWSER: ${{ matrix.browser }}
+        uses: ./.github/actions/install-playwright
+        with:
+          browser: ${{ matrix.browser }}
       - name: Run the browser project shard
         timeout-minutes: 40
         run: pnpm exec playwright test --project="$PROJECT" --shard="$SHARD/8" --reporter=line
