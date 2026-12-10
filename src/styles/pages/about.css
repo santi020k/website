@@ -810,6 +810,7 @@
 
 [data-about-sheet] [data-mono-section-aside] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1.25rem;
   padding-bottom: 0.5rem;
@@ -821,6 +822,11 @@
   color: hsl(var(--ink-soft));
   font-size: calc(0.9375 * var(--u));
   line-height: 1.6;
+}
+
+[data-about-sheet] [data-mono-section-aside] > .mono-text-link {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 [data-about-sheet] .mono-text-link svg {

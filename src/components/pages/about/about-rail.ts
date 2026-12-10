@@ -18,6 +18,30 @@ const all = <T extends Element = HTMLElement>(selector: string, scope: ParentNod
 let media: gsap.MatchMedia | null = null
 const cleanups: (() => void)[] = []
 
+// Keyboard focus reveals the whole panel in the native scroller. A link that is only partly
+// visible already counts as visible, so the browser would leave its panel cut off at the edge.
+// The pinned desktop rail reveals its cards by moving the page instead.
+const revealNativeChapter = (target: EventTarget | null) => {
+  if (!(target instanceof Element)) return
+
+  const chapter = target.closest<HTMLElement>('[data-about-chapter]')
+  const viewport = chapter?.closest<HTMLElement>('[data-about-chapters-viewport]')
+
+  if (!chapter || !viewport || viewport.closest('[data-pinned]')) return
+
+  const panel = chapter.getBoundingClientRect()
+  const view = viewport.getBoundingClientRect()
+
+  if (panel.left >= view.left && panel.right <= view.right && panel.bottom > 0 && panel.top < innerHeight) return
+
+  chapter.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'start' })
+}
+
+const restoreNativeFocus = () => requestAnimationFrame(() => revealNativeChapter(document.activeElement))
+document.addEventListener('focusin', event => revealNativeChapter(event.target))
+window.addEventListener('resize', restoreNativeFocus)
+ScrollTrigger.addEventListener('refresh', restoreNativeFocus)
+
 const pinChapters = () => {
   const section = document.querySelector<HTMLElement>('[data-about-chapters]')
   const pin = section?.querySelector<HTMLElement>('[data-about-chapters-pin]')
@@ -65,6 +89,7 @@ const pinChapters = () => {
   section.dataset.pinned = ''
   cleanups.push(() => {
     delete section.dataset.pinned
+    restoreNativeFocus()
 
     section.style.removeProperty('--chapter-tint')
   })
@@ -93,15 +118,15 @@ const pinChapters = () => {
 
   // The rail moves with the page scroll, so focus can't scroll it natively: a chapter that gets
   // keyboard focus off screen moves the page to the point where that chapter is centred.
-  const onFocus = (event: FocusEvent) => {
-    const card = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-about-chapter]') : null
+  const revealFocus = () => {
+    const card = document.activeElement?.closest<HTMLElement>('[data-about-chapter]')
     const trigger = travel.scrollTrigger
 
-    if (!card || !trigger || distance() === 0) return
+    if (!card || !rail.contains(card) || !section.hasAttribute('data-pinned') || !trigger || distance() === 0) return
 
     const bounds = card.getBoundingClientRect()
 
-    if (bounds.left >= 0 && bounds.right <= window.innerWidth) return
+    if (bounds.left >= 0 && bounds.right <= window.innerWidth && bounds.bottom > 0 && bounds.top < innerHeight) return
 
     const centre = card.offsetLeft + card.offsetWidth / 2 - pin.clientWidth / 2
     const progress = Math.min(1, Math.max(0, centre / distance()))
@@ -113,9 +138,13 @@ const pinChapters = () => {
     trigger.update()
   }
 
-  rail.addEventListener('focusin', onFocus)
+  const afterRefresh = () => requestAnimationFrame(revealFocus)
+  ScrollTrigger.addEventListener('refresh', afterRefresh)
+  afterRefresh()
+  rail.addEventListener('focusin', revealFocus)
   cleanups.push(() => {
-    rail.removeEventListener('focusin', onFocus)
+    ScrollTrigger.removeEventListener('refresh', afterRefresh)
+    rail.removeEventListener('focusin', revealFocus)
   })
 
   for (const card of cards) {
