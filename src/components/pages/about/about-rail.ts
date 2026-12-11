@@ -3,7 +3,7 @@
  * follows the chapter nearest the reading line, the band leans toward that chapter's brand
  * surface, each panel opens from a letterbox as it enters, and each cover drifts against the
  * track (AboutChapters.astro). GSAP's ScrollTrigger runs only here and on the home stage. Below
- * 64rem, on touch-first devices, with reduced motion, or without JavaScript, the band uses the
+ * 64rem, on devices with a coarse pointer, with reduced motion, or without JavaScript, the band uses the
  * native horizontal scroller (about.css).
  */
 import { gsap } from 'gsap'
@@ -198,7 +198,7 @@ const start = () => {
 
   media = gsap.matchMedia()
   media.add(
-    '(min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    '(min-width: 64rem) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)',
     () => {
       pinChapters()
 
