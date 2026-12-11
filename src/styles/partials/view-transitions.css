@@ -1,6 +1,7 @@
 /* Transition the viewport instead of a full-height main snapshot, which would
    stretch or jump when routes differ in length or scroll position. The header
    stays separate, and Astro owns navigation, history, focus, and announcements. */
+html[data-astro-transition],
 html[data-navigation-scroll] {
   overflow-anchor: none;
 }

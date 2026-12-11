@@ -38,9 +38,13 @@ const armNavigation = (page: Page) =>
     delete root.dataset.recoveryLoaded
     delete root.dataset.recoveryDepartureY
     document.addEventListener(
-      'astro:before-preparation',
+      'astro:before-swap',
       () => {
-        departureY = window.scrollY
+        // The outgoing history entry can change while the next document is loading.
+        const state: unknown = history.state
+        if (state && typeof state === 'object' && 'scrollY' in state && typeof state.scrollY === 'number') {
+          departureY = state.scrollY
+        }
       },
       { once: true }
     )
