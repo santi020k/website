@@ -118,9 +118,37 @@ test.describe('About page', () => {
 
     await page.keyboard.press('ArrowRight')
 
+    await expect(focusedLink).toBeFocused()
+    await expect(items.nth(7)).toBeInViewport()
+    await page.keyboard.press('ArrowLeft')
     await expect(items.nth(6).getByRole('link')).toBeFocused()
     await expect(items.nth(6)).toBeInViewport()
     await expect(items.nth(8)).not.toBeInViewport({ ratio: 0.9 })
+  })
+
+  test('a pointer opens a partially visible chapter on the first click', async ({ page }) => {
+    await page.setViewportSize({ width: 640, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(page.locator('html')).not.toHaveAttribute('data-intro', '')
+    await page.evaluate(() => document.fonts.ready)
+    const viewport = page.locator('[data-about-chapters-viewport]')
+    const link = viewport.locator('[data-about-chapter] > a').nth(1)
+    const destination = await link.getAttribute('href')
+    const point = await link.evaluate(element => {
+      window.scrollBy({ top: element.getBoundingClientRect().top - 140, behavior: 'instant' })
+      const bounds = element.getBoundingClientRect()
+
+      return { x: (bounds.left + innerWidth) / 2, y: bounds.top + 40, right: bounds.right }
+    })
+
+    expect(point.x).toBeLessThan(640)
+    expect(point.right).toBeGreaterThan(640)
+    const initialScroll = await viewport.evaluate(element => element.scrollLeft)
+    await page.mouse.move(point.x, point.y)
+    await page.mouse.down()
+    expect(await viewport.evaluate(element => element.scrollLeft)).toBe(initialScroll)
+    await page.mouse.up()
+    await expect.poll(() => new URL(page.url()).pathname).toBe(destination)
   })
 
   test('keeps the focused organization visible when responsive page sizes change', async ({ page }) => {
@@ -133,6 +161,10 @@ test.describe('About page', () => {
 
     for (const width of [390, 1440, 800]) {
       await page.setViewportSize({ height: 900, width })
+      // Come back to the organization at this size. Focusing the element that already has focus
+      // does nothing, so a link that kept focus through the resize would never be brought into
+      // view; only a smooth scroll still running from the previous size could happen to show it.
+      await focusedLink.blur()
       await focusedLink.focus()
       await expect(focusedLink).toBeVisible()
       await expect(focusedLink).toBeFocused()
@@ -152,8 +184,21 @@ test.describe('About page', () => {
     })
 
     await page.setViewportSize({ height: 900, width: 800 })
-    await page.mouse.wheel(0, 2400)
+    // Scroll the page itself rather than send a wheel, which mobile WebKit cannot: scroll-driven
+    // work listens for the scroll either way. Two frames let any surviving listener run.
+    await page.evaluate(
+      () =>
+        new Promise<void>(resolve => {
+          window.scrollBy({ behavior: 'instant', top: 2400 })
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              resolve()
+            })
+          })
+        })
+    )
 
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
     expect(await detachedStatus.evaluate(status => status.textContent)).toBe('detached-sentinel')
   })
 

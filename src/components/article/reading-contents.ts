@@ -4,8 +4,27 @@ class ReadingContentsElement extends HTMLElement {
   #automaticChapter: HTMLDetailsElement | null = null
   #manualChapters = new WeakSet<HTMLDetailsElement>()
 
+  #revealFocus = (event: FocusEvent) => {
+    const control = event.target
+    const rail = this.closest('[data-reading-rail]')
+
+    if (!(control instanceof HTMLElement) || !rail || !control.matches(':focus-visible')) return
+
+    requestAnimationFrame(() => {
+      if (document.activeElement !== control) return
+
+      const bounds = control.getBoundingClientRect()
+      const viewport = rail.getBoundingClientRect()
+
+      if (bounds.top < Math.max(0, viewport.top) || bounds.bottom > Math.min(innerHeight, viewport.bottom)) {
+        control.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' })
+      }
+    })
+  }
+
   #rememberChoice = (event: Event) => {
-    const control = event.target instanceof Element ? event.target.closest('[data-chapter-summary], a[href^="#"]') : null
+    const control =
+      event.target instanceof Element ? event.target.closest('[data-chapter-summary], a[href^="#"]') : null
     const chapter = control?.closest('[data-chapter-group]')
 
     // Choosing a chapter link is also a manual choice. Keep it open while the
@@ -22,15 +41,19 @@ class ReadingContentsElement extends HTMLElement {
 
     // An expanded mobile index sits above the story. Updating an offscreen
     // chapter must not move the section the reader has just scrolled to.
-    const target = this.querySelector('[data-contents-embedded]') && this.checkVisibility() &&
-      this.getBoundingClientRect().bottom <= 0 ?
-      document.getElementById(link.getAttribute('href')?.slice(1) ?? '') :
-      null
+    const target =
+      this.querySelector('[data-contents-embedded]') &&
+      this.checkVisibility() &&
+      this.getBoundingClientRect().bottom <= 0
+        ? document.getElementById(link.getAttribute('href')?.slice(1) ?? '')
+        : null
 
     const targetTop = target?.getBoundingClientRect().top
 
     if (
-      previous && previous !== chapter && !this.#manualChapters.has(previous) &&
+      previous &&
+      previous !== chapter &&
+      !this.#manualChapters.has(previous) &&
       !previous.contains(document.activeElement)
     ) {
       previous.open = false
@@ -56,8 +79,9 @@ class ReadingContentsElement extends HTMLElement {
       // A literal percent sign can still identify a heading.
     }
 
-    const link = [...this.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
-      .find(item => item.getAttribute('href') === `#${fragment}`)
+    const link = [...this.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].find(
+      item => item.getAttribute('href') === `#${fragment}`
+    )
 
     if (link) this.#showChapter(link)
   }
@@ -87,6 +111,7 @@ class ReadingContentsElement extends HTMLElement {
 
     this.#observer.observe(this, { attributeFilter: ['aria-current'], attributes: true, subtree: true })
 
+    this.addEventListener('focusin', this.#revealFocus)
     this.addEventListener('click', this.#rememberChoice)
 
     window.addEventListener('hashchange', this.#openFragment)
@@ -97,6 +122,7 @@ class ReadingContentsElement extends HTMLElement {
 
     window.removeEventListener('hashchange', this.#openFragment)
 
+    this.removeEventListener('focusin', this.#revealFocus)
     this.removeEventListener('click', this.#rememberChoice)
 
     this.#activeLink = null

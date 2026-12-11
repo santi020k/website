@@ -2,8 +2,9 @@ import type { LumenIconName } from '@santi020k/lumen-core'
 
 import type { Locale } from '@/i18n'
 import { defaultLocale, localizePath } from '@/i18n'
+import { getDirectContactMessage } from '@/i18n/intake'
 import { pageTranslator } from '@/i18n/page-copy'
-import { siteConfig } from '@/site.config'
+import { createWhatsAppHref, siteConfig } from '@/site.config'
 
 /** Projects whose first impact metric is quoted as a result on the contact page. */
 export const contactResultProjectIds = ['void', 'smith-commerce', 'optic-power'] as const
@@ -30,6 +31,7 @@ export interface WorkTopic {
 }
 
 export interface FaqItem {
+  parts?: { text: string; href?: string }[]
   answer: string
   question: string
 }
@@ -145,6 +147,17 @@ export const workProcess = getWorkProcess()
 export const getWorkWithMeFaq = (locale: Locale = defaultLocale): FaqItem[] => {
   const t = pageTranslator(locale)
 
+  const contactAnswer = t('page.sendAWhatsappMessageWithA')
+  const parts: NonNullable<FaqItem['parts']> = []
+  let offset = 0
+  for (const match of contactAnswer.matchAll(/\[([^\]]+)\]\((whatsapp|calendar)\)/gu)) {
+    const href =
+      match[2] === 'calendar' ? siteConfig.contact.calendar : createWhatsAppHref(getDirectContactMessage(locale))
+    parts.push({ text: contactAnswer.slice(offset, match.index) }, { text: match[1] ?? match[0], href })
+    offset = match.index + match[0].length
+  }
+  parts.push({ text: contactAnswer.slice(offset) })
+
   return [
     {
       question: t('page.whatKindOfWorkAreYou'),
@@ -164,7 +177,8 @@ export const getWorkWithMeFaq = (locale: Locale = defaultLocale): FaqItem[] => {
     },
     {
       question: t('page.howDoWeGetStarted'),
-      answer: t('page.sendAWhatsappMessageWithA')
+      answer: parts.map(part => part.text).join(''),
+      parts
     },
     {
       question: t('page.howIsTheWorkScoped'),

@@ -30,13 +30,17 @@ test('a prefetched redirect does not break a later offline navigation', async ({
     await page.evaluate(async () => {
       await fetch('/search-index.json')
     })
-    await expect.poll(() => page.evaluate(async () => {
-      const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
 
-      if (!name) throw new Error('Missing current worker cache')
+          if (!name) throw new Error('Missing current worker cache')
 
-      return Boolean(await (await caches.open(name)).match('/search-index.json'))
-    })).toBe(true)
+          return Boolean(await (await caches.open(name)).match('/search-index.json'))
+        })
+      )
+      .toBe(true)
 
     server.setOnline(false)
     await page.goto('/retired-page/')
@@ -63,15 +67,19 @@ test('an offline deep link reuses its cached page and keeps the query', async ({
     await page.evaluate(async () => {
       await fetch('/search-index.json')
     })
-    await expect.poll(() => page.evaluate(async () => {
-      const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
 
-      if (!name) throw new Error('Missing current worker cache')
+          if (!name) throw new Error('Missing current worker cache')
 
-      const cache = await caches.open(name)
+          const cache = await caches.open(name)
 
-      return Boolean(await cache.match('/')) && Boolean(await cache.match('/search-index.json'))
-    })).toBe(true)
+          return Boolean(await cache.match('/')) && Boolean(await cache.match('/search-index.json'))
+        })
+      )
+      .toBe(true)
 
     server.setOnline(false)
     await page.goto('/?q=Astro')
@@ -82,7 +90,12 @@ test('an offline deep link reuses its cached page and keeps the query', async ({
     await expect(page.locator('[data-site-search-result]').first()).toBeVisible()
 
     // A page that was never cached still reaches the offline document.
-    await page.goto('/about/?q=Astro')
+    const uncachedPath = '/blog/tags/typescript/?q=Astro'
+    expect(await page.evaluate(() => caches.match('/blog/tags/typescript/').then(Boolean))).toBe(false)
+    const offlineResponse = await page.goto(uncachedPath)
+
+    expect(offlineResponse?.fromServiceWorker()).toBe(true)
+    await expect(page).toHaveURL(uncachedPath)
     await expect(page).toHaveTitle('Offline | santi020k')
   } finally {
     await context.close()
@@ -103,13 +116,17 @@ test('an offline navigation without a trailing slash reuses its cached page', as
     await page.goto('/about/')
     const aboutTitle = await page.title()
 
-    await expect.poll(() => page.evaluate(async () => {
-      const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
 
-      if (!name) throw new Error('Missing current worker cache')
+          if (!name) throw new Error('Missing current worker cache')
 
-      return Boolean(await (await caches.open(name)).match('/about/'))
-    })).toBe(true)
+          return Boolean(await (await caches.open(name)).match('/about/'))
+        })
+      )
+      .toBe(true)
 
     server.setOnline(false)
     for (const path of ['/about', '/about?utm_source=bookmark']) {
@@ -124,7 +141,10 @@ test('an offline navigation without a trailing slash reuses its cached page', as
   }
 })
 
-test('offline file navigations fail while dotted technology aliases retain page recovery', async ({ browser, baseURL }) => {
+test('offline file navigations fail while dotted technology aliases retain page recovery', async ({
+  browser,
+  baseURL
+}) => {
   const server = await createOfflinePreview(baseURL)
   const context = await browser.newContext({ baseURL: server.url, reducedMotion: 'reduce' })
 
@@ -159,7 +179,10 @@ test('offline file navigations fail while dotted technology aliases retain page 
   }
 })
 
-test('page query variants share a query-free cache entry per Vary value and still work offline', async ({ browser, baseURL }) => {
+test('page query variants share a query-free cache entry per Vary value and still work offline', async ({
+  browser,
+  baseURL
+}) => {
   const server = await createOfflinePreview(baseURL, {}, { vary: 'Accept-Encoding, Accept-Language' })
   const context = await browser.newContext({ baseURL: server.url, reducedMotion: 'reduce' })
 
@@ -179,20 +202,22 @@ test('page query variants share a query-free cache entry per Vary value and stil
     // The later write gives the earlier background page writes time to settle.
     await page.goto('/about/?utm_source=newsletter')
 
-    const readKeys = () => page.evaluate(async () => {
-      const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
+    const readKeys = () =>
+      page.evaluate(async () => {
+        const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
 
-      if (!name) throw new Error('Missing current worker cache')
+        if (!name) throw new Error('Missing current worker cache')
 
-      return (await (await caches.open(name)).keys()).map(request => ({
-        url: request.url,
-        vary: [request.headers.get('accept-encoding'), request.headers.get('accept-language')]
-      }))
-    })
+        return (await (await caches.open(name)).keys()).map(request => ({
+          url: request.url,
+          vary: [request.headers.get('accept-encoding'), request.headers.get('accept-language')]
+        }))
+      })
 
     await expect.poll(async () => (await readKeys()).map(({ url }) => new URL(url).pathname)).toContain('/about/')
 
-    const pageKeys = (await readKeys()).map(({ url, vary }) => ({ url: new URL(url), vary }))
+    const pageKeys = (await readKeys())
+      .map(({ url, vary }) => ({ url: new URL(url), vary }))
       .filter(({ url }) => url.pathname.endsWith('/'))
     const homeKeys = pageKeys.filter(({ url }) => url.pathname === '/')
 
@@ -205,8 +230,9 @@ test('page query variants share a query-free cache entry per Vary value and stil
     await expect(page).not.toHaveTitle('Offline | santi020k')
     expect(new URL(page.url()).searchParams.get('q')).toBe('aaron')
     await expect(page.locator('#site-search-input')).toHaveValue('aaron')
-    await expect(page.locator('[data-site-search-result-title]').filter({ hasText: 'Why I Built Between Contractions' }))
-      .toHaveCount(1)
+    await expect(
+      page.locator('[data-site-search-result-title]').filter({ hasText: 'Why I Built Between Contractions' })
+    ).toHaveCount(1)
 
     // Unlike the homepage, About only entered the cache through the query URL
     // above. Both query-bearing and plain navigations must match that runtime key.
@@ -226,7 +252,9 @@ for (const width of [390, 1440]) {
   test(`first-visit offline recovery retains its assets after eviction at ${width}px`, async ({ browser, baseURL }) => {
     const server = await createOfflinePreview(baseURL)
     const context = await browser.newContext({
-      baseURL: server.url, reducedMotion: 'reduce', viewport: { width, height: 900 }
+      baseURL: server.url,
+      reducedMotion: 'reduce',
+      viewport: { width, height: 900 }
     })
 
     try {
@@ -244,7 +272,9 @@ for (const width of [390, 1440]) {
         if (!name) throw new Error('Missing current worker cache')
 
         const cache = await caches.open(name)
-        const assets = (await cache.keys()).filter(key => new URL(key.url).pathname.startsWith('/_astro/')).map(key => key.url)
+        const assets = (await cache.keys())
+          .filter(key => new URL(key.url).pathname.startsWith('/_astro/'))
+          .map(key => key.url)
 
         for (let index = 0; index < 270; index += 1) {
           await cache.put(`/_astro/old-${index}.js`, new Response('old asset'))
@@ -256,27 +286,39 @@ for (const width of [390, 1440]) {
       })
 
       expect(shellAssets.length).toBeGreaterThan(0)
-      await expect.poll(() => page.evaluate(async assets => {
-        const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
+      await expect
+        .poll(() =>
+          page.evaluate(async assets => {
+            const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
 
-        if (!name) throw new Error('Missing current worker cache')
+            if (!name) throw new Error('Missing current worker cache')
 
-        const cache = await caches.open(name)
+            const cache = await caches.open(name)
 
-        return {
-          count: (await cache.keys()).length,
-          retained: (await Promise.all(assets.map(asset => cache.match(asset)))).every(Boolean)
-        }
-      }, shellAssets)).toEqual({ count: 256, retained: true })
+            return {
+              count: (await cache.keys()).length,
+              retained: (await Promise.all(assets.map(asset => cache.match(asset)))).every(Boolean)
+            }
+          }, shellAssets)
+        )
+        .toEqual({ count: 256, retained: true })
 
       // The WebKit driver blocks even an unconditional worker response under
       // context.setOffline(true). Drop real connections instead; no worker or
       // Cache API behavior is mocked. Connectivity events have their own suite.
+      const uncachedPath = '/blog/tags/typescript/'
+
+      expect(await page.evaluate(path => caches.match(path).then(Boolean), uncachedPath)).toBe(false)
       server.setOnline(false)
-      await page.goto('/about/')
+      const offlineResponse = await page.goto(uncachedPath)
+
+      expect(offlineResponse?.fromServiceWorker()).toBe(true)
+      await expect(page).toHaveURL(uncachedPath)
       await expect(page).toHaveTitle('Offline | santi020k')
       await page.evaluate(() => document.fonts.ready)
-      expect(await page.locator('body').evaluate(element => getComputedStyle(element).fontFamily)).toContain('Montserrat')
+      expect(await page.locator('body').evaluate(element => getComputedStyle(element).fontFamily)).toContain(
+        'Montserrat'
+      )
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 
       const retry = page.getByRole('button', { name: 'Try again', exact: true })
@@ -284,9 +326,11 @@ for (const width of [390, 1440]) {
       await retry.focus()
       await expect(retry).toBeFocused()
       server.setOnline(true)
-      await expect(page.locator('[data-connection-status]')).toHaveText('Your browser reports a connection. Try again to load the latest page.')
+      await expect(page.locator('[data-connection-status]')).toHaveText(
+        'Your browser reports a connection. Try again to load the latest page.'
+      )
       await Promise.all([page.waitForEvent('load'), retry.press('Enter')])
-      await expect(page).toHaveURL('/about/')
+      await expect(page).toHaveURL('/blog/tags/typescript/')
       await expect(page).not.toHaveTitle('Offline | santi020k')
       await expect(page.locator('main h1')).toBeVisible()
     } finally {
@@ -299,7 +343,7 @@ for (const width of [390, 1440]) {
 for (const path of ['/search-index.json', '/pdf/cv.pdf', '/feed.xml']) {
   test(`revalidates mutable resource ${path} before serving a previously cached copy`, async ({ page, request }) => {
     const expected = await request.get(path)
-    const freshBytes = [...await expected.body()]
+    const freshBytes = [...(await expected.body())]
 
     await page.goto('/robots.txt')
     await page.evaluate(async resource => {
@@ -344,19 +388,23 @@ test('bounds accumulated assets without evicting the offline page or unrelated s
     await fetch('/search-index.json')
   })
 
-  await expect.poll(() => page.evaluate(async () => {
-    const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
 
-    if (!name) throw new Error('Missing current service worker cache')
+        if (!name) throw new Error('Missing current service worker cache')
 
-    const cache = await caches.open(name)
+        const cache = await caches.open(name)
 
-    return {
-      count: (await cache.keys()).length,
-      offline: Boolean(await cache.match('/offline/')),
-      unrelated: await (await (await caches.open('unrelated-cache')).match('/private'))?.text()
-    }
-  })).toEqual({ count: 256, offline: true, unrelated: 'untouched' })
+        return {
+          count: (await cache.keys()).length,
+          offline: Boolean(await cache.match('/offline/')),
+          unrelated: await (await (await caches.open('unrelated-cache')).match('/private'))?.text()
+        }
+      })
+    )
+    .toEqual({ count: 256, offline: true, unrelated: 'untouched' })
 })
 
 test('serves a partial PDF response after caching the complete file', async ({ page }) => {
@@ -411,9 +459,12 @@ test('bypasses a stale cached page for an ordinary GET route fetch', async ({ pa
 
     const cache = await caches.open(staticCacheName)
 
-    await cache.put('/', new Response('<html>STALE_MARKER</html>', {
-      headers: { 'content-type': 'text/html' }
-    }))
+    await cache.put(
+      '/',
+      new Response('<html>STALE_MARKER</html>', {
+        headers: { 'content-type': 'text/html' }
+      })
+    )
   })
 
   // The Astro ClientRouter fetches route HTML through a plain fetch(), not a
@@ -445,7 +496,10 @@ test('retires the previous release cache while preserving unrelated caches', asy
   expect(names).toContain('unrelated-cache')
 })
 
-test('a stalled connection serves a cached deep link and search index after the header deadline', async ({ browser, baseURL }) => {
+test('a stalled connection serves a cached deep link and search index after the header deadline', async ({
+  browser,
+  baseURL
+}) => {
   const server = await createOfflinePreview(baseURL)
   const context = await browser.newContext({ baseURL: server.url, reducedMotion: 'reduce' })
 
@@ -462,15 +516,19 @@ test('a stalled connection serves a cached deep link and search index after the 
     await page.evaluate(async () => {
       await (await fetch('/search-index.json')).text()
     })
-    await expect.poll(() => page.evaluate(async () => {
-      const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const name = (await caches.keys()).find(key => key.startsWith('santi020k-static-'))
 
-      if (!name) throw new Error('Missing current worker cache')
+          if (!name) throw new Error('Missing current worker cache')
 
-      const cache = await caches.open(name)
+          const cache = await caches.open(name)
 
-      return Boolean(await cache.match('/')) && Boolean(await cache.match('/search-index.json'))
-    })).toBe(true)
+          return Boolean(await cache.match('/')) && Boolean(await cache.match('/search-index.json'))
+        })
+      )
+      .toBe(true)
 
     server.setStalled(true)
     const started = Date.now()

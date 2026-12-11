@@ -26,8 +26,8 @@
       U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
-  /* Limit fallback faces to the shipped font's script and symbol ranges. Emoji
-     and unsupported scripts should go directly to a system fallback. */
+  /* The Latin subset handles general punctuation, including the hyphen inserted by Firefox.
+     Unavailable punctuation glyphs fall through to the system font. */
   @font-face {
     font-family: "Montserrat";
     src:
@@ -37,7 +37,7 @@
     font-weight: 100 900;
     font-display: swap;
     unicode-range:
-      U+0000-052F, U+1D00-1EFF, U+2000-22FF, U+24B6-24D0, U+25A0-25FF, U+27E8-27E9, U+2C60-2C7F, U+A700-A7FF,
+      U+0000-052F, U+1D00-1EFF, U+2070-22FF, U+24B6-24D0, U+25A0-25FF, U+27E8-27E9, U+2C60-2C7F, U+A700-A7FF,
       U+AB30-AB6F, U+FB00-FB06, U+FFFF;
   }
 
@@ -50,7 +50,7 @@
     font-weight: 100 900;
     font-display: swap;
     unicode-range:
-      U+0000-052F, U+1D00-1EFF, U+2000-22FF, U+24B6-24D0, U+25A0-25FF, U+27E8-27E9, U+2C60-2C7F, U+A700-A7FF,
+      U+0000-052F, U+1D00-1EFF, U+2070-22FF, U+24B6-24D0, U+25A0-25FF, U+27E8-27E9, U+2C60-2C7F, U+A700-A7FF,
       U+AB30-AB6F, U+FB00-FB06, U+FFFF;
   }
 

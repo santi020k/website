@@ -221,9 +221,8 @@ class="site-nav-count"
 aria-hidden="true"
 >({getNavigationCount(link.path)})</span>
 )}</span>
-                  {current === 'page' ?
-                    <span class="site-mobile-nav-current" aria-hidden="true">{t('shared.current')}</span> :
-                    <ArrowExchange class="site-mobile-nav-arrow" direction="right" />}
+                  {current === 'page' && <span class="site-mobile-nav-current" aria-hidden="true">{t('shared.current')}</span>}
+                  <ArrowExchange class="site-mobile-nav-arrow" direction="right" />
                 </a>
               )
             })}
@@ -251,6 +250,8 @@ variant="unstyled"
 </header>
 
 <script>
+import { stripLocale } from '@/i18n'
+
 const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 class SiteHeaderMobileNav extends HTMLElement {
@@ -685,9 +686,35 @@ if (!customElements.get('site-header-mobile-nav')) {
   customElements.define('site-header-mobile-nav', SiteHeaderMobileNav)
 }
 
+let sections: HTMLElement[] = []
+let menuLinks: HTMLAnchorElement[] = []
+let currentLabel: HTMLElement | null = null
+let activeSection = ''
+
+const updateSection = () => {
+  if (!sections.length) return
+  const readingLine = window.innerHeight / 3
+  const visible = sections.find(section => {
+    const { top, bottom } = section.getBoundingClientRect()
+    return top <= readingLine && bottom > readingLine
+  })
+  const path = visible?.dataset.navSection ?? '/'
+  if (activeSection === path) return
+  activeSection = path
+  for (const link of menuLinks) {
+    if (stripLocale(link.pathname) === path) {
+      link.setAttribute('aria-current', path === '/' ? 'page' : 'location')
+      if (currentLabel && link.hasAttribute('data-mobile-nav-link')) link.append(currentLabel)
+    } else {
+      link.removeAttribute('aria-current')
+    }
+  }
+}
+
 const updateHeaderScrollState = () => {
   const shell = document.querySelector<HTMLElement>('[data-header-shell]')
   const scrolled = String(window.scrollY > 10)
+  updateSection()
 
   if (shell && shell.dataset.scrolled !== scrolled) {
     shell.dataset.scrolled = scrolled
@@ -696,7 +723,15 @@ const updateHeaderScrollState = () => {
 
 window.addEventListener('scroll', updateHeaderScrollState, { passive: true })
 
-document.addEventListener('astro:page-load', updateHeaderScrollState)
+const syncHeader = () => {
+  sections = [...document.querySelectorAll<HTMLElement>('[data-nav-section]')]
+  menuLinks = [...document.querySelectorAll<HTMLAnchorElement>('.site-desktop-nav-link, .site-mobile-nav-link')]
+  currentLabel = document.querySelector('.site-mobile-nav-current')
+  activeSection = ''
+  updateHeaderScrollState()
+}
 
-updateHeaderScrollState()
+window.addEventListener('resize', updateHeaderScrollState)
+document.addEventListener('astro:page-load', syncHeader)
+syncHeader()
 </script>

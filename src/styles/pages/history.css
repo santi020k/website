@@ -141,6 +141,16 @@
   overflow-wrap: break-word;
 }
 
+/* Firefox has no `pretty` and drops it, so the title fell back to the global `balance` and split
+   "monochrome" and "personal" on a 320px phone at 200% text. Wrap plainly there, and keep words
+   whole: the phone heading rule's `hyphens: auto` would otherwise split "foundation". */
+@supports not (text-wrap: pretty) {
+  [data-history-era-copy] h2 {
+    text-wrap: wrap;
+    hyphens: manual;
+  }
+}
+
 [data-history-era-description] {
   max-width: calc(30 * var(--u));
   margin: 0;

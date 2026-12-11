@@ -24,7 +24,7 @@ catalog:
   "@commitlint/config-conventional": ^21.2.4
   "@iconify-json/tabler": ^1.2.46
   "@lhci/cli": ^0.16.1
-  "@playwright/test": ^1.65.1
+  "@playwright/test": 1.66.0
   "@santi020k/commitprompt": ^1.1.0
   # Pawl reads Biome's report format, so Biome stays on the exact version pawl declares.
   "@biomejs/biome": 2.6.8
@@ -101,11 +101,16 @@ minimumReleaseAgeExclude:
   - "@santi020k/og@1.2.2"
   - "@santi020k/pawl@0.5.0"
   - "@santi020k/pawl-policy@0.5.0"
+  # Firefox 162 fixes page crashes during keyboard navigation and accessibility scans.
+  - "@playwright/test@1.66.0"
+  - "playwright@1.66.0"
+  - "playwright-core@1.66.0"
 overrides:
   # Keep legacy build and release tooling on patched transitive versions until
   # their direct dependencies adopt these releases.
   # Lighthouse CI only asks this launcher for installed Chrome paths; 0.15 drops rimraf 3 and glob 7.
   "@lhci/cli>chrome-launcher": 0.15.2
+  css-what@<8.1.0: 8.1.0
   katex@<0.18.2: 0.18.2
   postcss-selector-parser@<7.1.6: 7.1.6
   fflate@>=0.7.0 <0.7.5: 0.7.5

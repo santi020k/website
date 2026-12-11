@@ -393,6 +393,28 @@ const cloudflareBeacon =
           // hash let the browser follow the fragment before after-swap.
           followsFragment = event.navigationType !== 'traverse' && event.to.hash !== ''
 
+          if (
+            event.navigationType === 'traverse' &&
+            typeof document.startViewTransition === 'function' &&
+            matchMedia('(pointer: coarse) and (prefers-reduced-motion: no-preference)').matches
+          ) {
+            // Mobile WebKit can move the viewport again when it releases an animated snapshot.
+            // Keep Astro's restored position unless the visitor has begun another interaction.
+            const interaction = new AbortController()
+            const stop = () => interaction.abort()
+            const options = { capture: true, passive: true, signal: interaction.signal }
+            for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'astro:before-preparation']) {
+              document.addEventListener(type, stop, options)
+            }
+            let restored: ScrollToOptions | undefined
+            document.addEventListener('astro:after-swap', () => {
+              restored = { top: window.scrollY, left: window.scrollX, behavior: 'instant' }
+            }, { once: true, signal: interaction.signal })
+            void event.viewTransition.finished.then(() => {
+              if (restored && !interaction.signal.aborted && !event.signal.aborted) window.scrollTo(restored)
+            }, stop).finally(stop)
+          }
+
           event.newDocument.body.dataset.clientNavigation = ''
 
           // A queued adjustment from the outgoing document must not move Astro's

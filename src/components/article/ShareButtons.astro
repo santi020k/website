@@ -2,6 +2,7 @@
 import Button from '@santi020k/lumen-astro/components/Button'
 import Card from '@santi020k/lumen-astro/components/Card'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import { createLumenShareLinks, type LumenShareTarget } from '@santi020k/lumen-core'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import LinkRecovery from '@/components/molecules/LinkRecovery.astro'
 
@@ -14,28 +15,15 @@ interface Props {
 }
 
 const { title, url, variant = 'sleeve' } = Astro.props
-const encodedTitle = encodeURIComponent(title)
-const encodedUrl = encodeURIComponent(url)
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
 
-const shareLinks = [
-  {
-    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    label: t('shared.shareOnLinkedin'),
-    platform: 'LinkedIn'
-  },
-  {
-    href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
-    label: t('shared.shareOnX'),
-    platform: 'X'
-  },
-  {
-    href: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
-    label: t('shared.shareOnWhatsapp'),
-    platform: 'WhatsApp'
-  }
-]
+const platformNames: Partial<Record<LumenShareTarget, string>> = { linkedin: 'LinkedIn', x: 'X', whatsapp: 'WhatsApp' }
+const shareLinks = createLumenShareLinks({ title, url }, Object.keys(platformNames), {
+  linkedin: t('shared.shareOnLinkedin'),
+  x: t('shared.shareOnX'),
+  whatsapp: t('shared.shareOnWhatsapp')
+})
 ---
 
 <Card aria-labelledby="share-heading" as="section" data-share-card data-share-variant={variant} variant="unstyled">
@@ -66,7 +54,7 @@ const shareLinks = [
   <div data-share-platforms>
     {shareLinks.map(link => (
       <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
-        <span>{link.platform}</span>
+        <span>{platformNames[link.target]}</span>
         <ArrowExchange direction="up-right" class="size-4 shrink-0" />
       </a>
     ))}

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import { getEntry } from 'astro:content'
+import TextRoll from '@santi020k/lumen-astro/components/TextRoll'
 import IntakePortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
@@ -9,7 +10,6 @@ import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import TestimonialSpotlight from '@/components/molecules/TestimonialSpotlight.astro'
 import ContactHero from '@/components/pages/contact/ContactHero.astro'
 import ContactIntake from '@/components/pages/contact/ContactIntake.astro'
-import RollChars from '@/components/pages/contact/RollChars.astro'
 import PageLayout from '@/layouts/Base.astro'
 import { getPortfolioPath } from '@/utils/links'
 
@@ -108,8 +108,8 @@ const breadcrumbs = [
       {/* A description list can only hold its dt/dd groups, so the details rise as one block. */}
       <ScrollReveal animation="slide-up" distance="lg" duration="scene">
         <dl data-contact-details>
-          <div>
-            <dt class="mono-kicker"><span class="mono-label"><RollChars text={t('page.bookACall')} /></span></dt>
+          <div data-ui-text-roll-trigger>
+            <dt class="mono-kicker"><span class="mono-label"><TextRoll mode="chars" stagger={16} text={t('page.bookACall')} /></span></dt>
             <dd>
               <a class="mono-text-link" data-text-link href={siteConfig.contact.calendar} rel="noopener noreferrer" target="_blank">
                 <span data-text-link-label><RollText>{t('page.pickATimeOnMyCalendar')}</RollText></span>
@@ -117,8 +117,8 @@ const breadcrumbs = [
               </a>
             </dd>
           </div>
-          <div>
-            <dt class="mono-kicker"><span class="mono-label"><RollChars text="WhatsApp" /></span></dt>
+          <div data-ui-text-roll-trigger>
+            <dt class="mono-kicker"><span class="mono-label"><TextRoll mode="chars" stagger={16} text="WhatsApp" /></span></dt>
             <dd>
               <a class="mono-text-link" data-text-link href={localizePath(whatsappHref, pageLocale)} rel="noopener noreferrer" target="_blank">
                 <span data-text-link-label><RollText>{whatsappDisplay}</RollText></span>
@@ -127,12 +127,12 @@ const breadcrumbs = [
               <span>{t('page.opensWhatsappWebOrTheApp')}</span>
             </dd>
           </div>
-          <div>
-            <dt class="mono-kicker"><span class="mono-label"><RollChars text={t('v6.contact.location')} /></span></dt>
+          <div data-ui-text-roll-trigger>
+            <dt class="mono-kicker"><span class="mono-label"><TextRoll mode="chars" stagger={16} text={t('v6.contact.location')} /></span></dt>
             <dd>Medellín, Colombia<span>{t('page.teamsWorldwideUtc5')}</span></dd>
           </div>
-          <div>
-            <dt class="mono-kicker"><span class="mono-label"><RollChars text={shared('shared.elsewhere')} /></span></dt>
+          <div data-ui-text-roll-trigger>
+            <dt class="mono-kicker"><span class="mono-label"><TextRoll mode="chars" stagger={16} text={shared('shared.elsewhere')} /></span></dt>
             <dd>
               <ul data-contact-elsewhere>
                 {elsewhere.map(({ href, label }) => (
@@ -213,7 +213,7 @@ const breadcrumbs = [
 
       <div data-contact-start-grid>
         <aside aria-labelledby="contact-process-label" data-contact-process>
-          <figure data-contact-portrait>
+          <figure data-contact-portrait data-ui-text-roll-trigger>
             <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
               <Image
                 alt={t('about.hero.portraitAlt')}
@@ -224,7 +224,7 @@ const breadcrumbs = [
                 src={IntakePortrait}
                 widths={[320, 480, 640, 880]}
               />
-              <p class="mono-chip" aria-hidden="true"><RollChars text="Santiago Molina" /><span>Medellín</span></p>
+              <p class="mono-chip" aria-hidden="true"><TextRoll mode="chars" stagger={16} text="Santiago Molina" /><span>Medellín</span></p>
             </ScrollReveal>
           </figure>
           <p id="contact-process-label" class="mono-kicker"><span class="

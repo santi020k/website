@@ -4,36 +4,22 @@ One page for the release in flight. The [deployment runbook](deployment.md) expl
 evidence from earlier releases lives in [`docs/archive/`](archive/README.md). Record new evidence in the
 pull request rather than growing a log here.
 
-## Current release: v6.2.0
+## Current release: v6.2.1
 
-`release/v6.2.0` builds on published v6.1.0 (`4a20e6f2`); the v6.0.0 record is
-[v6.0.0 release](archive/v6-release-readiness.md), and v6.1.0's evidence is in its
-[release](https://github.com/santi020k/website/pull/175) and
-[version](https://github.com/santi020k/website/pull/176) pull requests. It moves the site to
-Lumen 6: the neutral monochrome palette replaces the lavender stages, and scroll motion moves from
-the GSAP engine to Lumen's reveals, split headings, parallax, odometer year marks, the home marquee
-(with its own pause control) and route-motion presets. GSAP loads only for the home stage pin and
-the `/about/` chapters rail, and Lenis is gone. It also tells the full story behind each role on
-`/work/` and the résumé in English and Spanish, refreshes Lumen's project artwork with its Open
-light identity, and moves `cross-spawn` and `minimatch` past their advisories. Two minor
-Changesets and one patch request v6.2.0; the Release workflow generates the version bump and
-changelog after integration into `main`.
+`release/v6.2.1` builds on [v6.2.0](archive/v6.2-release-readiness.md) at `1fe83713`.
+It integrates Lumen 6 reading and navigation controls, studio layout refinements, the updated
+family portrait and cross-browser fixes.
 
 ### Carried forward
 
-- [ ] Fix the Firefox, WebKit and mobile Playwright failures from
-  [E2E Matrix run 46190186581](https://github.com/santi020k/website/actions/runs/46190186581),
-  accepted as 6.0.1 work.
+- [ ] Fix the Firefox, WebKit and mobile Playwright failures. On v6.2.0,
+  [E2E Matrix run 47743801796](https://github.com/santi020k/website/actions/runs/47743801796)
+  failed 29 of 40 shards; Chromium passed.
 - [ ] Retire `src/utils/reveal-press.ts` once Lumen stops snapping a reveal to rest when a pointer
   press focuses inside it, and drop the reduced-motion Parallax override in `partials/mono.css`
   once Lumen's Parallax rests without its zoom.
 - [ ] Update the 18 Spanish project translations that `pnpm run lint:content` reports as behind
   their English source.
-- [ ] Repair the **Lumen Astro candidate** workflow. Its install step expects one
-  `@santi020k/lumen-astro` catalog entry, but `pnpm-workspace.yaml` now has three (the default
-  catalog for the archives, `lumen5` for `apps/v5` and `lumen6` for the current site), and its
-  global overrides and single-version check would also pull `apps/v5` onto the candidate. Scope
-  the candidate to the `lumen6` catalog and the root package.
 - [ ] Add the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret so scheduled publishing can deploy
   due posts (see [deployment](deployment.md#future-dated-content)).
 - [ ] Install the Renovate GitHub app for the repository (see

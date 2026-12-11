@@ -1649,8 +1649,8 @@ export const pageMessages = {
   'page.sendAMessage': { en: 'Send a message', es: 'Enviar un mensaje' },
   'page.sendAnEmail': { en: 'Send an email', es: 'Enviar un correo' },
   'page.sendAWhatsappMessageWithA': {
-    en: 'Send a WhatsApp message with a line of context, or book a short call on my calendar. I’ll reply with questions or a proposed next step.',
-    es: 'Envía un mensaje por WhatsApp con una línea de contexto o reserva una llamada breve en mi calendario. Responderé con preguntas o una propuesta del siguiente paso.'
+    en: 'Send a [WhatsApp message](whatsapp) with a line of context, or [book a short call on my calendar](calendar). I’ll reply with questions or a proposed next step.',
+    es: 'Envía un [mensaje por WhatsApp](whatsapp) con una línea de contexto o [reserva una llamada breve en mi calendario](calendar). Responderé con preguntas o una propuesta del siguiente paso.'
   },
   'page.seniorCloudAndDevopsEngineer': {
     en: 'Senior Cloud & DevOps Engineer',

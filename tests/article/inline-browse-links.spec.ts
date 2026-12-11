@@ -68,7 +68,10 @@ test('inline links keep their zero horizontal padding in narrow action groups', 
 })
 
 test.describe('Inline browse link pointer feedback', () => {
-  test.use({ isMobile: false, hasTouch: false })
+  // The label roll is for fine pointers on screens 40rem and wider (`[data-roll]` in
+  // styles/partials/mono.css): narrower labels may wrap, so they stay plain. Phone projects
+  // otherwise keep their device viewport, so give them a desktop mouse and window.
+  test.use({ isMobile: false, hasTouch: false, viewport: { width: 1280, height: 720 } })
 
   for (const theme of ['light', 'dark'] as const) {
     test(`inline browse links preserve hover, focus and reduced motion in ${theme}`, async ({ page }) => {

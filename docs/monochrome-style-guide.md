@@ -11,8 +11,8 @@ A quiet studio index. Ink on white and whitesmoke, white on near-black, type set
 large and tight, and generous, even spacing. The work and the name carry the page;
 decoration is limited to fine rules, parenthetical labels, and one curve.
 
-- Color is reserved for content: project covers, photographs, and the purple logo mark.
-  The logo is the only colored element in the shell.
+- Use neutral surfaces and ink typography. Violet marks the logo, interactive states and
+  selected editorial accents. Covers and photographs retain their own colors.
 - Use whitesmoke stages for openings, white sheets for content, and the night surface
   for the closing photograph and the footer.
 - Prefer one frame per item. Captions sit beside or on top of frames, never in nested cards.
@@ -20,15 +20,20 @@ decoration is limited to fine rules, parenthetical labels, and one curve.
 
 ## Tokens
 
-`src/styles/partials/tokens.css` re-maps Lumen's semantic roles, so every route follows:
+The site uses Lumen’s named santi020k palettes. `src/styles/partials/tokens.css` deepens
+light-mode ink and the success and warning colors for readable text.
 
 | Role | Light | Dark |
 | --- | --- | --- |
 | `--canvas` | white | `#0a0a0a` |
 | `--surface` (stage) | whitesmoke, 96% | 8% |
 | `--line` | 89% | 20% |
-| `--ink` / `--brand` / `--accent` | `#0a0a0a` | white |
-| `--brand-solid` | santi020k purple (logo only) | santi020k purple |
+| `--ink` | `#0a0a0a` | 85% gray |
+| `--brand` | `267 77% 42%` | `262 87% 76%` |
+| `--accent` | `270 57% 44%` | `262 87% 76%` |
+| `--brand-solid` | `267 80% 38%` | `262 87% 46%` |
+| `--success` | `134 61% 29%` | `167 23% 59%` |
+| `--warning` | `36 85% 31%` | `40 77% 60%` |
 
 The footer always uses the night tokens, whatever the page theme.
 
@@ -76,10 +81,9 @@ All live in `src/styles/partials/mono.css` as Tailwind utilities:
 (`clamp(1rem, 0.8334vw, 1.5625rem)`). `--mono-measure` is `96 × --mono-rem`, so the
 measure is 96rem up to 1920px and widens to 150rem on ultrawide screens. The home and
 `/work/` stages size their grid, type, pills, portrait, and name cap in it, so they scale
-as one piece rather than leaving a narrow column and a small name. On those studio pages
-(`body[data-studio]`, set by Base's `guides` prop) the header and footer follow the same
-measure, and the bar zooms in steps (`--mono-bar-zoom`: 1.125 from 135rem, 1.25 from 150rem,
-1.375 from 170rem, and 1.5 from 187.5rem). Reading pages keep the 96rem shell at 1x.
+as one piece rather than leaving a narrow column and a small name. The header follows the same measure on every route
+and zooms in steps (`--mono-bar-zoom`: 1.125 from 135rem, 1.25 from 150rem,
+1.375 from 170rem, and 1.5 from 187.5rem). The footer follows the studio measure on pages with guides and uses 96rem elsewhere.
 The hero name cap is `12.25 × --mono-rem`. "Santiago" sets about 3.55em wide, and each
 line owns half the grid, so this cap keeps the last glyph inside its half.
 
@@ -108,8 +112,8 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   other links it shrinks. When the pointer rests for about a second the dot flattens into
   the `_` of the `>_` mark and blinks four times (under WCAG's five seconds), then holds
   steady; any movement or scroll turns it back into the dot. Lines use a faint white in `difference`, so
-  they read on paper, night, and photography in both themes. Touch and reduced motion
-  keep the still guides at the centre (phones: vertical only). Only home and `/work/` opt
+  they read on paper, night, and photography in both themes. Screens below 48rem and touch-first devices hide the guides.
+  Larger fine-pointer screens keep still guides at the centre with reduced motion. Only home and `/work/` opt
   in (`guides` prop on `Base`). Hidden in print and forced colors.
 - **Hover roll**: `RollText` wraps short labels in links and pills; on hover the words
   slide up and a text-shadow twin rises into place, so the label is read once. Fine

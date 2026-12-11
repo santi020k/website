@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
-import { requireValue } from '../helpers/assertions'
+import { linkCursor, requireValue } from '../helpers/assertions'
 import { waitForFonts } from '../helpers/rendering'
 
 for (const locale of ['en', 'es'] as const) {
@@ -82,7 +82,7 @@ for (const locale of ['en', 'es'] as const) {
       for (const link of await links.all()) {
         await link.focus()
         await expect(link).toHaveCSS('outline-style', 'solid')
-        await expect(link).toHaveCSS('cursor', 'pointer')
+        await expect(link).toHaveCSS('cursor', linkCursor(browserName))
       }
       await links.nth(0).focus()
       await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')

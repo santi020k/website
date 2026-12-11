@@ -132,9 +132,10 @@
 
 [data-work-gallery-caption] {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
   font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -374,6 +375,8 @@
 
 [data-work-row-copy] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   align-content: start;
   justify-items: start;
   gap: 0.625rem;
@@ -382,6 +385,7 @@
 }
 
 [data-work-row-role] {
+  max-width: 100%;
   margin: 0;
   color: hsl(var(--ink));
   font-size: calc(1.25 * var(--u));

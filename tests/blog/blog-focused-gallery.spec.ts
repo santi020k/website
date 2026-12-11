@@ -10,7 +10,7 @@ for (const locale of ['en', 'es'] as const) {
 
   for (const theme of ['light', 'dark'] as const) {
     // v6 topics come from a fixed vocabulary and hold at least two posts; gaming is one of the smallest.
-    test(`${locale} small topic row and its cover reflow accessibly in ${theme}`, async ({ page }) => {
+    test(`${locale} small topic row and its cover reflow accessibly in ${theme}`, async ({ page, hasTouch }) => {
       await page.addInitScript(value => {
         localStorage.setItem('theme', value)
       }, theme)
@@ -70,9 +70,14 @@ for (const locale of ['en', 'es'] as const) {
       const rowBounds = await link.boundingBox()
       const thumb = link.locator('[data-blog-row-thumb]')
       await link.hover()
-      await expect(thumb).toHaveCSS('opacity', '1')
-      const cover = await thumb.boundingBox()
-      expect((cover?.width ?? 0) / (cover?.height ?? 1)).toBeCloseTo(16 / 10, 2)
+      if (hasTouch) {
+        // The cover is a fine-pointer flourish (blog-indexes.css): touch screens keep the row plain.
+        await expect(thumb).toBeHidden()
+      } else {
+        await expect(thumb).toHaveCSS('opacity', '1')
+        const cover = await thumb.boundingBox()
+        expect((cover?.width ?? 0) / (cover?.height ?? 1)).toBeCloseTo(16 / 10, 2)
+      }
       expect(await link.boundingBox()).toEqual(rowBounds)
       await link.focus()
       await expect(link).toHaveCSS('outline-style', 'solid')

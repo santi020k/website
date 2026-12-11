@@ -38,9 +38,13 @@ const armNavigation = (page: Page) =>
     delete root.dataset.recoveryLoaded
     delete root.dataset.recoveryDepartureY
     document.addEventListener(
-      'astro:before-preparation',
+      'astro:before-swap',
       () => {
-        departureY = window.scrollY
+        // The outgoing history entry can change while the next document is loading.
+        const state: unknown = history.state
+        if (state && typeof state === 'object' && 'scrollY' in state && typeof state.scrollY === 'number') {
+          departureY = state.scrollY
+        }
       },
       { once: true }
     )
@@ -65,7 +69,10 @@ const armNavigation = (page: Page) =>
 const settleNavigation = async (page: Page, swapY: number) => {
   const root = page.locator('html')
 
-  await expect(root).toHaveAttribute('data-recovery-swap-y', String(swapY))
+  await expect(root).toHaveAttribute('data-recovery-swap-y', /.+/u)
+  const observed = Number(await root.getAttribute('data-recovery-swap-y'))
+
+  expect(Math.abs(observed - swapY)).toBeLessThan(1)
   await expect(root).toHaveAttribute('data-recovery-loaded', '')
 }
 
@@ -90,7 +97,7 @@ const expectSettledPosition = async (page: Page, top: number) => {
     return samples
   })
 
-  expect(positions).toEqual([top, top, top])
+  for (const position of positions) expect(Math.abs(position - top)).toBeLessThan(1)
 
   if (await page.evaluate(() => CSS.supports('overflow-anchor', 'auto'))) {
     await expect(page.locator('html')).toHaveCSS('overflow-anchor', 'auto')
@@ -147,20 +154,27 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
           // v6 archives list posts as index rows; each row is the link itself.
           const card = page.locator('a[data-blog-row]').nth(3)
           const link = card
+          await page.evaluate(() => document.fonts.ready)
           const cardTop = await card.evaluate(element => element.getBoundingClientRect().top + window.scrollY)
-          const archiveY = await scrollToY(page, Math.round(cardTop - 160))
+          const initialY = await scrollToY(page, Math.round(cardTop - 160))
           const articlePath = requireValue(await link.getAttribute('href'))
 
-          expect(archiveY).toBeGreaterThan(0)
-          // A fully visible link needs no actionability scroll, so Astro saves archiveY on click.
+          expect(initialY).toBeGreaterThan(0)
           await expect(link).toBeInViewport({ ratio: 1 })
+          await expect.poll(() => savedHistoryY(page)).toBe(initialY)
           await armNavigation(page)
           await link.click()
           await settleNavigation(page, 0)
           expect(currentPath(page)).toBe(articlePath)
           await expect(page.locator('html')).toHaveCSS('scroll-behavior', scrollBehavior)
 
-          const articleY = await page.evaluate(() => {
+          // WebKit can align the focused link before Astro records the departing entry.
+          const archiveY = Number(requireValue(await page.locator('html').getAttribute('data-recovery-departure-y')))
+
+          expect(archiveY).toBeGreaterThan(0)
+          await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition')
+          await page.evaluate(() => document.fonts.ready)
+          const requestedY = await page.evaluate(() => {
             window.scrollTo({
               behavior: 'instant',
               top: Math.min(1200, document.documentElement.scrollHeight - window.innerHeight - 1)
@@ -169,21 +183,31 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
             return window.scrollY
           })
 
-          expect(articleY).toBeGreaterThan(0)
-          await expect.poll(() => savedHistoryY(page)).toBe(articleY)
+          expect(requestedY).toBeGreaterThan(0)
+          // Font and image layout can adjust the scroll anchor after scrollTo returns.
+          await expect
+            .poll(async () => {
+              const saved = await savedHistoryY(page)
 
+              return saved !== null && saved > 0 && saved === (await page.evaluate(() => window.scrollY))
+            })
+            .toBe(true)
+
+          const articleY = requireValue(await savedHistoryY(page))
           await armNavigation(page)
           await page.goBack()
           await settleNavigation(page, archiveY)
+
+          expect(articleY).toBeGreaterThan(0)
           expect(currentPath(page)).toBe('/blog/')
-          expect(await page.evaluate(() => window.scrollY)).toBe(archiveY)
+          expect(Math.abs((await page.evaluate(() => window.scrollY)) - archiveY)).toBeLessThan(1)
           await expectSettledPosition(page, archiveY)
 
           await armNavigation(page)
           await page.goForward()
           await settleNavigation(page, articleY)
           expect(currentPath(page)).toBe(articlePath)
-          expect(await page.evaluate(() => window.scrollY)).toBe(articleY)
+          expect(Math.abs((await page.evaluate(() => window.scrollY)) - articleY)).toBeLessThan(1)
           await expectSettledPosition(page, articleY)
         })
 

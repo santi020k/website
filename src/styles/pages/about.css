@@ -630,12 +630,15 @@
 
 [data-about-chapter-copy] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 0.875rem;
 }
 
 [data-about-chapter-head],
 [data-about-chapter-body] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   align-content: start;
   gap: 0.5rem;
@@ -711,6 +714,16 @@
   width: var(--u);
   height: var(--u);
   transition: rotate 420ms var(--ease-mono);
+}
+
+@container about-chapter (width < 18rem) {
+  [data-about-chapter] h3 {
+    font-size: min(1.75rem, 13cqi);
+  }
+  [data-about-chapter-context] {
+    display: block;
+    overflow: visible;
+  }
 }
 
 @container about-chapter (width >= 34rem) {
@@ -797,6 +810,7 @@
 
 [data-about-sheet] [data-mono-section-aside] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1.25rem;
   padding-bottom: 0.5rem;
@@ -808,6 +822,11 @@
   color: hsl(var(--ink-soft));
   font-size: calc(0.9375 * var(--u));
   line-height: 1.6;
+}
+
+[data-about-sheet] [data-mono-section-aside] > .mono-text-link {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 [data-about-sheet] .mono-text-link svg {

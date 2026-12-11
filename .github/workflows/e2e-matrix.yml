@@ -76,7 +76,7 @@ jobs:
   e2e-matrix:
     name: ${{ matrix.project }} (${{ matrix.shard }}/8)
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Slow Ubuntu mirrors can take over 20 minutes to install WebKit dependencies.
     timeout-minutes: 60
     strategy:
@@ -109,9 +109,9 @@ jobs:
           name: production-build
           path: dist/
       - name: Install the Playwright browser
-        run: pnpm exec playwright install --with-deps "$BROWSER"
-        env:
-          BROWSER: ${{ matrix.browser }}
+        uses: ./.github/actions/install-playwright
+        with:
+          browser: ${{ matrix.browser }}
       - name: Run the browser project shard
         timeout-minutes: 40
         run: pnpm exec playwright test --project="$PROJECT" --shard="$SHARD/8" --reporter=line

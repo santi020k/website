@@ -1815,6 +1815,8 @@ a[data-pager-previous]:hover {
 
 [data-technology-project-main] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 0.5rem;
   min-width: 0;
 }
@@ -1829,6 +1831,7 @@ a[data-pager-previous]:hover {
 }
 
 [data-technology-project-year] {
+  display: inline-block;
   margin-left: 0.35em;
   color: hsl(var(--brand));
   font-size: 0.45em;

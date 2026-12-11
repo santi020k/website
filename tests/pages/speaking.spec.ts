@@ -70,7 +70,11 @@ test.describe('Speaking page', () => {
     await expect(articles).toHaveCSS('outline-style', 'solid')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL('/blog/')
-    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
+    // The writing opens at its start, under its own title. The v6 stage sets that title along its
+    // foot, below the index, lead, and actions, so a short phone screen (Mobile Safari's 664px)
+    // reaches it only with a scroll: check the landing position rather than the title's.
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Things I build, enjoy, and learn.')
   })
 
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {

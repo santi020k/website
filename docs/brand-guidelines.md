@@ -5,7 +5,7 @@
 > Single source of truth for the visual identity, voice, and implementation standards of the personal website and all related materials. Keep this document up to date whenever design tokens, components, or brand direction change.
 
 v6 (Monochrome) sets every route in Inter on white and whitesmoke, with ink type, fine
-rules, parenthetical labels, and the purple logo as the only color in the shell. The
+rules and parenthetical labels. Violet appears in the logo, interactive states and editorial accents. The
 [Monochrome style guide](monochrome-style-guide.md) is the authority for v6 layouts, type
 sizes, primitives, and motion; this document keeps the brand identity, voice, palette roles,
 and implementation standards. The v5 sculpted guide is archived in

@@ -136,7 +136,11 @@ test.describe('Contact panel pointer feedback', () => {
           }
         })
       await page.mouse.move(0, 0)
-      const restingLayout = await readActionLayout()
+      const resting = await readActionLayout()
+      // Firefox keeps a fractional scroll offset that is not a whole 1/60px layout unit, so once
+      // focus scrolls the page, top + scrollY can differ from the resting sum in the fourth decimal
+      // (9659.06622 against 9659.06641) while the row has not moved.
+      const restingLayout = { ...resting, y: expect.closeTo(resting.y, 2) }
       const restingRule = await rule.evaluate(element => getComputedStyle(element).backgroundSize)
       await action.hover()
       await expect(rule).not.toHaveCSS('background-size', restingRule)

@@ -1,3 +1,5 @@
+import { getLumenPaginationItems } from '@santi020k/lumen-core'
+
 export const BLOG_ARCHIVE_PAGE_SIZE = 12
 
 /** Placeholder rendered between non-adjacent page numbers in a pagination control. */
@@ -19,40 +21,7 @@ export const getArchivePageUrl = (baseUrl: string, pageNumber: number) => (
   pageNumber <= 1 ? baseUrl : `${baseUrl}${pageNumber}/`
 )
 
-/**
- * Returns the page numbers to render in a pagination control: always the first
- * and last page, plus the pages immediately around the current one.
- *
- * Runs of hidden pages collapse into a single `PAGINATION_GAP` entry, except
- * when the run is one page long — an ellipsis that stands in for a single
- * number costs the same horizontal space while hiding a usable target, so that
- * page is rendered instead.
- */
-export const getPaginationItems = (currentPage: number, lastPage: number): PaginationItem[] => {
-  const isVisible = (page: number) => page === 1 ||
-    page === lastPage ||
-    Math.abs(page - currentPage) <= 1
-
-  const items: PaginationItem[] = []
-
-  for (let page = 1; page <= lastPage; page++) {
-    if (isVisible(page)) {
-      items.push(page)
-
-      continue
-    }
-
-    // A lone hidden page is cheaper to show than to hide behind an ellipsis.
-    if (isVisible(page - 1) && isVisible(page + 1)) {
-      items.push(page)
-
-      continue
-    }
-
-    if (items.at(-1) !== PAGINATION_GAP) {
-      items.push(PAGINATION_GAP)
-    }
-  }
-
-  return items
-}
+export const getPaginationItems = (currentPage: number, lastPage: number): PaginationItem[] =>
+  getLumenPaginationItems({ current: currentPage, total: lastPage }).map(item =>
+    item.type === 'page' ? item.page : PAGINATION_GAP
+  )

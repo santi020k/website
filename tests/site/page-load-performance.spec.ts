@@ -78,14 +78,16 @@ test('a glyph no shipped font has does not download a full Montserrat face', asy
 test('primary pages are prefetched only after the page has loaded', async ({ page }) => {
   await page.goto('/blog/')
 
-  // A prefetch appears in the resource timeline once its response has arrived.
+  // A prefetch appears in the resource timeline once its response has arrived. The header's
+  // warmed links name the primary pages: Astro fetches them with <link rel="prefetch"> where the
+  // engine supports it and with a low-priority fetch in WebKit, which has no link prefetch.
   const timing = () =>
     page.evaluate(() => {
       const navigation = performance
         .getEntriesByType('navigation')
         .find((entry): entry is PerformanceNavigationTiming => entry instanceof PerformanceNavigationTiming)
       const prefetched = new Set(
-        [...document.querySelectorAll<HTMLLinkElement>('head link[rel="prefetch"]')].map(link => link.href)
+        [...document.querySelectorAll<HTMLAnchorElement>('a[data-warm-prefetch]')].map(link => link.href)
       )
 
       return {

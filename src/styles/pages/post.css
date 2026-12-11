@@ -53,21 +53,6 @@
   text-align: start;
 }
 
-[data-post-stage-crumbs] ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-post-stage-crumbs] li + li::before {
-  margin-inline-end: 0.5rem;
-  color: hsl(var(--brand));
-  content: "/" / "";
-}
-
 [data-post-stage-crumbs] a {
   color: hsl(var(--ink));
   text-decoration: none;
