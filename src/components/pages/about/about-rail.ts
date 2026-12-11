@@ -22,7 +22,7 @@ const cleanups: (() => void)[] = []
 // visible already counts as visible, so the browser would leave its panel cut off at the edge.
 // The pinned desktop rail reveals its cards by moving the page instead.
 const revealNativeChapter = (target: EventTarget | null) => {
-  if (!(target instanceof Element)) return
+  if (!(target instanceof Element) || !target.matches(':focus-visible')) return
 
   const chapter = target.closest<HTMLElement>('[data-about-chapter]')
   const viewport = chapter?.closest<HTMLElement>('[data-about-chapters-viewport]')
@@ -119,10 +119,10 @@ const pinChapters = () => {
   // The rail moves with the page scroll, so focus can't scroll it natively: a chapter that gets
   // keyboard focus off screen moves the page to the point where that chapter is centred.
   const revealFocus = () => {
-    const card = document.activeElement?.closest<HTMLElement>('[data-about-chapter]')
+    const card = rail.querySelector(':focus-visible')?.closest<HTMLElement>('[data-about-chapter]')
     const trigger = travel.scrollTrigger
 
-    if (!card || !rail.contains(card) || !section.hasAttribute('data-pinned') || !trigger || distance() === 0) return
+    if (!card || !section.hasAttribute('data-pinned') || !trigger || distance() === 0) return
 
     const bounds = card.getBoundingClientRect()
 
