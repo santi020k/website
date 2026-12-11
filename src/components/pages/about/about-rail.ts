@@ -3,8 +3,8 @@
  * follows the chapter nearest the reading line, the band leans toward that chapter's brand
  * surface, each panel opens from a letterbox as it enters, and each cover drifts against the
  * track (AboutChapters.astro). GSAP's ScrollTrigger runs only here and on the home stage. Below
- * 64rem, with reduced motion, or without JavaScript, the band is a native horizontal scroller
- * (about.css).
+ * 64rem, on touch-first devices, with reduced motion, or without JavaScript, the band uses the
+ * native horizontal scroller (about.css).
  */
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -197,20 +197,23 @@ const start = () => {
   if (!document.querySelector('[data-about-chapters]')) return
 
   media = gsap.matchMedia()
-  media.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
-    pinChapters()
+  media.add(
+    '(min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    () => {
+      pinChapters()
 
-    // Fonts still loading change the cards' widths; measure the travel again once they land.
-    document.fonts.ready
-      .then(() => {
-        ScrollTrigger.refresh()
-      })
-      .catch(() => undefined)
+      // Fonts still loading change the cards' widths; measure the travel again once they land.
+      document.fonts.ready
+        .then(() => {
+          ScrollTrigger.refresh()
+        })
+        .catch(() => undefined)
 
-    return () => {
-      for (const cleanup of cleanups.splice(0)) cleanup()
+      return () => {
+        for (const cleanup of cleanups.splice(0)) cleanup()
+      }
     }
-  })
+  )
 }
 
 document.addEventListener('astro:page-load', start)
