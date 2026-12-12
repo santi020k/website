@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.2.1
+
+### Patch Changes
+
+- [#182](https://github.com/santi020k/website/pull/182) [`7be9a7a`](https://github.com/santi020k/website/commit/7be9a7ae37ab33d49af6eb239842c550281ba92a) Thanks [@santi020k](https://github.com/santi020k)! - Publish the English and Spanish Pawl migration announcement and update the ESLint Config Basic project page with its maintenance status.
+
 ## 6.2.0
 
 ### Minor Changes
