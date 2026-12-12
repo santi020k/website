@@ -1,0 +1,39 @@
+---
+title: "De ESLint Config Basic a Pawl"
+description: "Por qué ESLint Config Basic pasa a modo de mantenimiento, qué aporta Pawl 1.0 y cómo ver una migración antes de aplicarla sin dejar de usar ESLint."
+coverImage:
+  alt: "Una rueda de trinquete violeta con una uña curva apoyada sobre uno de sus dientes"
+sourceHash: "92a3e20fa37c"
+---
+
+Creé ESLint Config Basic porque repetía la misma configuración plana en proyectos con React, Astro y TypeScript. Una configuración compartida me permitía empezar un repositorio con las reglas que ya usaba en otros. Con el tiempo, necesité algo más. Quería que los equipos compartieran un estándar aunque eligieran motores distintos y que pudieran activar controles más estrictos sin tener que corregir primero todos los hallazgos existentes.
+
+[Pawl 1.0 ya está disponible](https://github.com/santi020k/pawl/releases/tag/v1.0.0) y es mi recomendación para proyectos nuevos. ESLint Config Basic pasa a modo de mantenimiento. Las instalaciones existentes y su documentación siguen disponibles. Las nuevas funciones se desarrollarán en Pawl.
+
+## Comparte el estándar entre proyectos
+
+Pawl define el estándar en una política que puedes compartir. Un proyecto puede usar Biome, Oxlint o ESLint para el análisis y Biome o Prettier para el formato. Si tu equipo depende de complementos de ESLint, puede conservar ese motor o añadir paquetes para comprobaciones específicas. La cobertura de las reglas depende del motor y la configuración. Ejecuta `pawl doctor` para ver qué queda sin cubrir antes de elegir.
+
+La línea base registra los hallazgos que ya existen para cada archivo y regla. Si un archivo antiguo tiene dos avisos de una misma regla, la línea base registra dos. Un tercer aviso supera el límite registrado. Cuando el equipo corrige uno, puede reducir la cuenta en un cambio que pase por revisión. Así puede adoptar un estándar en un repositorio con años de historia sin esperar a que termine una limpieza general.
+
+## Da a los agentes un resultado con el que puedan trabajar
+
+Cuando le encargo un cambio puntual a un agente, quiero que pueda verificarlo y obtener un informe que le diga dónde actuar. En un proyecto donde Pawl ya está instalado, este comando emite una línea JSON por cada hallazgo, con indicaciones para corregirlo cuando están disponibles.
+
+```sh
+pnpm exec pawl check src/example.ts --format agent
+```
+
+La línea base también detecta nuevos comentarios que desactivan reglas y cambios que debilitan las pruebas. Ambos pueden pasar desapercibidos en una revisión con muchos cambios. En CI sigo ejecutando las pruebas y la comprobación de tipos del proyecto, y reviso el comportamiento del cambio.
+
+## Revisa una vista previa de la migración
+
+Desde la raíz de un proyecto que usa ESLint, consulta la vista previa antes de cambiar dependencias o configuración.
+
+```sh
+npx @santi020k/pawl migrate --dry-run
+```
+
+Revisa el informe para ver las diferencias en las opciones de las reglas, su cobertura y los archivos a los que se aplican. Puedes conservar ESLint, sobre todo si tu proyecto depende de sus complementos o reglas personalizadas. Cuando hayas revisado la configuración migrada, elimina el paquete anterior, vuelve a instalar las dependencias y ejecuta `pawl check --ci` junto con tus comprobaciones habituales.
+
+Consulta la [guía de migración a Pawl](https://pawl.santi020k.com/guide/migrate/) para seguir el proceso completo. Si estás iniciando un proyecto, empieza en la [documentación de Pawl](https://pawl.santi020k.com/).
