@@ -11,7 +11,7 @@ for (const locale of ['en', 'es'] as const) {
   test(`${locale} articles lead the archive before pagination and related topics`, async ({ page, browserName }) => {
     for (const archive of [
       { path: 'gaming', posts: 2, continuation: '[data-topic-guide-catalog]', middle: [] },
-      { path: 'developer-tools', posts: 9, continuation: '[data-topic-guide-catalog]', middle: [] },
+      { path: 'developer-tools', posts: 10, continuation: '[data-topic-guide-catalog]', middle: [] },
       { path: 'developer-experience', posts: 12, continuation: '[data-pager-number]', middle: ['data-split-pager'] },
       { path: 'developer-experience/2', posts: 4, continuation: '[data-pager-number]', middle: ['data-split-pager'] },
       { path: 'typescript/2', posts: 1, continuation: '[data-pager-number]', middle: ['data-split-pager'] }
@@ -51,7 +51,7 @@ for (const locale of ['en', 'es'] as const) {
         'CI/CD',
         'ESLint'
       ])
-      await expect(related.locator('[data-blog-chip-count]')).toHaveText(['9', '8', '7', '7'])
+      await expect(related.locator('[data-blog-chip-count]')).toHaveText(['10', '9', '7', '8'])
       await expect(related.locator('[aria-current]')).toHaveCount(0)
       await expect(related.locator('a[href$="/developer-experience/"]')).toHaveCount(0)
       expect(
@@ -71,8 +71,8 @@ for (const locale of ['en', 'es'] as const) {
     await expect(page.locator('[data-topic-archive-count] dt').first()).toHaveText(
       locale === 'es' ? 'artículos' : 'posts'
     )
-    await expect(page.locator('[data-topic-archive-count] dd').first()).toHaveText('8')
-    await expect(page.locator('[data-blog-row]')).toHaveCount(8)
+    await expect(page.locator('[data-topic-archive-count] dd').first()).toHaveText('9')
+    await expect(page.locator('[data-blog-row]')).toHaveCount(9)
   })
 
   for (const theme of ['light', 'dark'] as const) {
