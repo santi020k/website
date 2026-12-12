@@ -78,8 +78,8 @@
           "height": 630,
           "output": "pages/blog.webp",
           "primary": true,
-          "url": "/og/pages/blog.webp?v=96e05f0cc91a",
-          "version": "96e05f0cc91a",
+          "url": "/og/pages/blog.webp?v=7c155c852f25",
+          "version": "7c155c852f25",
           "width": 1200
         }
       ],
@@ -919,6 +919,23 @@
       "pathname": "/blog/flash-xteink-x4-international-firmware/",
       "title": "How I Flashed International Firmware on an Xteink X4"
     },
+    "/blog/from-eslint-config-basic-to-pawl/": {
+      "alt": "From ESLint Config Basic to Pawl — Santiago Molina",
+      "description": "Why ESLint Config Basic is moving to maintenance mode, what Pawl 1.0 adds, and how to preview a migration while keeping ESLint.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "blog/from-eslint-config-basic-to-pawl.webp",
+          "primary": true,
+          "url": "/og/blog/from-eslint-config-basic-to-pawl.webp?v=53fd593f4f4d",
+          "version": "53fd593f4f4d",
+          "width": 1200
+        }
+      ],
+      "pathname": "/blog/from-eslint-config-basic-to-pawl/",
+      "title": "From ESLint Config Basic to Pawl"
+    },
     "/blog/how-i-got-my-paraguayan-residency/": {
       "alt": "How I Got My Paraguayan Residency, From Temporary to Permanent — Santiago Molina",
       "description": "Paraguay is my second home. I got temporary residency there in 2023 and permanent residency in 2025. These are the steps, documents, and official fees under the current rules, checked in November 2026.",
@@ -1183,8 +1200,8 @@
           "height": 630,
           "output": "pages/blog--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--2.webp?v=7106c5db88ad",
-          "version": "7106c5db88ad",
+          "url": "/og/pages/blog--2.webp?v=3b740e8ee536",
+          "version": "3b740e8ee536",
           "width": 1200
         }
       ],
@@ -1200,8 +1217,8 @@
           "height": 630,
           "output": "pages/blog--3.webp",
           "primary": true,
-          "url": "/og/pages/blog--3.webp?v=0cb8fa466727",
-          "version": "0cb8fa466727",
+          "url": "/og/pages/blog--3.webp?v=52c4d55a90bd",
+          "version": "52c4d55a90bd",
           "width": 1200
         }
       ],
@@ -1217,8 +1234,8 @@
           "height": 630,
           "output": "pages/blog--4.webp",
           "primary": true,
-          "url": "/og/pages/blog--4.webp?v=638e03b337f1",
-          "version": "638e03b337f1",
+          "url": "/og/pages/blog--4.webp?v=1b31ef5ed6c6",
+          "version": "1b31ef5ed6c6",
           "width": 1200
         }
       ],
@@ -1234,8 +1251,8 @@
           "height": 630,
           "output": "pages/blog--5.webp",
           "primary": true,
-          "url": "/og/pages/blog--5.webp?v=c99ae4aa0ae3",
-          "version": "c99ae4aa0ae3",
+          "url": "/og/pages/blog--5.webp?v=87d45ce21c2a",
+          "version": "87d45ce21c2a",
           "width": 1200
         }
       ],
@@ -1336,8 +1353,8 @@
           "height": 630,
           "output": "pages/blog--tags--eslint.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--eslint.webp?v=1b99fc6a6e38",
-          "version": "1b99fc6a6e38",
+          "url": "/og/pages/blog--tags--eslint.webp?v=f1b3da98e8fe",
+          "version": "f1b3da98e8fe",
           "width": 1200
         }
       ],
@@ -1370,8 +1387,8 @@
           "height": 630,
           "output": "pages/blog--tags--code-quality.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--code-quality.webp?v=af00a63443bf",
-          "version": "af00a63443bf",
+          "url": "/og/pages/blog--tags--code-quality.webp?v=369c8ed64de8",
+          "version": "369c8ed64de8",
           "width": 1200
         }
       ],
@@ -1387,8 +1404,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools.webp?v=221f56d37f05",
-          "version": "221f56d37f05",
+          "url": "/og/pages/blog--tags--developer-tools.webp?v=842260b946c6",
+          "version": "842260b946c6",
           "width": 1200
         }
       ],
@@ -1625,8 +1642,8 @@
           "height": 630,
           "output": "pages/blog--tags--ai.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--ai.webp?v=0d8127aef30a",
-          "version": "0d8127aef30a",
+          "url": "/og/pages/blog--tags--ai.webp?v=0157e58aa9b0",
+          "version": "0157e58aa9b0",
           "width": 1200
         }
       ],
@@ -1642,8 +1659,8 @@
           "height": 630,
           "output": "pages/blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--open-source.webp?v=e2fbbd39393a",
-          "version": "e2fbbd39393a",
+          "url": "/og/pages/blog--tags--open-source.webp?v=c2ffb8dc2957",
+          "version": "c2ffb8dc2957",
           "width": 1200
         }
       ],
@@ -1875,8 +1892,8 @@
           "height": 630,
           "output": "portfolio/eslint-config-basic-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/eslint-config-basic-logo.webp?v=44abf55d196c",
-          "version": "44abf55d196c",
+          "url": "/og/portfolio/eslint-config-basic-logo.webp?v=883a7a0a2f01",
+          "version": "883a7a0a2f01",
           "width": 1200
         },
         {
@@ -1884,8 +1901,8 @@
           "height": 630,
           "output": "portfolio/eslint-config-basic.webp",
           "primary": false,
-          "url": "/og/portfolio/eslint-config-basic.webp?v=44abf55d196c",
-          "version": "44abf55d196c",
+          "url": "/og/portfolio/eslint-config-basic.webp?v=883a7a0a2f01",
+          "version": "883a7a0a2f01",
           "width": 1200
         }
       ],
@@ -3533,8 +3550,8 @@
           "height": 630,
           "output": "pages/es--blog.webp",
           "primary": true,
-          "url": "/og/pages/es--blog.webp?v=acb291f679ef",
-          "version": "acb291f679ef",
+          "url": "/og/pages/es--blog.webp?v=bc2179ba655a",
+          "version": "bc2179ba655a",
           "width": 1200
         }
       ],
@@ -4374,6 +4391,23 @@
       "pathname": "/es/blog/flash-xteink-x4-international-firmware/",
       "title": "Cómo instalé el firmware internacional en un Xteink X4 · Español"
     },
+    "/es/blog/from-eslint-config-basic-to-pawl/": {
+      "alt": "De ESLint Config Basic a Pawl · Español — Santiago Molina",
+      "description": "Por qué ESLint Config Basic pasa a modo de mantenimiento, qué aporta Pawl 1.0 y cómo ver una migración antes de aplicarla sin dejar de usar ESLint.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--blog--from-eslint-config-basic-to-pawl.webp",
+          "primary": true,
+          "url": "/og/pages/es--blog--from-eslint-config-basic-to-pawl.webp?v=6e0a30290319",
+          "version": "6e0a30290319",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/blog/from-eslint-config-basic-to-pawl/",
+      "title": "De ESLint Config Basic a Pawl · Español"
+    },
     "/es/blog/how-i-got-my-paraguayan-residency/": {
       "alt": "Cómo obtuve mi residencia en Paraguay, de temporal a permanente · Español — Santiago Molina",
       "description": "Paraguay es mi segundo hogar. Obtuve allí la residencia temporal en 2023 y la permanente en 2025. Estos son los pasos, los documentos y los aranceles oficiales con las reglas actuales, revisados en noviembre de 2026.",
@@ -4638,8 +4672,8 @@
           "height": 630,
           "output": "pages/es--blog--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--2.webp?v=742006aa8474",
-          "version": "742006aa8474",
+          "url": "/og/pages/es--blog--2.webp?v=746f41b16496",
+          "version": "746f41b16496",
           "width": 1200
         }
       ],
@@ -4655,8 +4689,8 @@
           "height": 630,
           "output": "pages/es--blog--3.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--3.webp?v=1f8e236bd00f",
-          "version": "1f8e236bd00f",
+          "url": "/og/pages/es--blog--3.webp?v=5f278ce5c86d",
+          "version": "5f278ce5c86d",
           "width": 1200
         }
       ],
@@ -4672,8 +4706,8 @@
           "height": 630,
           "output": "pages/es--blog--4.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--4.webp?v=b771f4142f21",
-          "version": "b771f4142f21",
+          "url": "/og/pages/es--blog--4.webp?v=4f6ceca63423",
+          "version": "4f6ceca63423",
           "width": 1200
         }
       ],
@@ -4689,8 +4723,8 @@
           "height": 630,
           "output": "pages/es--blog--5.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--5.webp?v=765600aec11a",
-          "version": "765600aec11a",
+          "url": "/og/pages/es--blog--5.webp?v=588f197edb77",
+          "version": "588f197edb77",
           "width": 1200
         }
       ],
@@ -4791,8 +4825,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--eslint.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--eslint.webp?v=4fcf378e50ac",
-          "version": "4fcf378e50ac",
+          "url": "/og/pages/es--blog--tags--eslint.webp?v=6aef563f49fd",
+          "version": "6aef563f49fd",
           "width": 1200
         }
       ],
@@ -4825,8 +4859,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--code-quality.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--code-quality.webp?v=aa5b8b84ddff",
-          "version": "aa5b8b84ddff",
+          "url": "/og/pages/es--blog--tags--code-quality.webp?v=8121f8b5600a",
+          "version": "8121f8b5600a",
           "width": 1200
         }
       ],
@@ -4842,8 +4876,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=656baf11ab92",
-          "version": "656baf11ab92",
+          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=5710fd0eb860",
+          "version": "5710fd0eb860",
           "width": 1200
         }
       ],
@@ -5080,8 +5114,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--ai.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--ai.webp?v=ab4d9dd8b1de",
-          "version": "ab4d9dd8b1de",
+          "url": "/og/pages/es--blog--tags--ai.webp?v=fa3a12e75a30",
+          "version": "fa3a12e75a30",
           "width": 1200
         }
       ],
@@ -5097,8 +5131,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--open-source.webp?v=39b7c7aedf09",
-          "version": "39b7c7aedf09",
+          "url": "/og/pages/es--blog--tags--open-source.webp?v=4dc145437cae",
+          "version": "4dc145437cae",
           "width": 1200
         }
       ],
@@ -5267,8 +5301,8 @@
           "height": 630,
           "output": "pages/es--portfolio--eslint-config-basic.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--eslint-config-basic.webp?v=849f948a8130",
-          "version": "849f948a8130",
+          "url": "/og/pages/es--portfolio--eslint-config-basic.webp?v=07227c1e0abd",
+          "version": "07227c1e0abd",
           "width": 1200
         }
       ],
