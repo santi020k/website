@@ -112,6 +112,7 @@ overrides:
   # astro check loads the Astro compiler through this WASM runtime; the 2.0 beta Vite pulls in crashes it.
   "@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime": 1.11.3
   yaml-language-server>yaml: 2.9.1
+  css-what@>=7.0.0 <8.1.0: 8.1.0
 patchedDependencies:
   "@santi020k/lumen-astro@4.4.0": patches/@santi020k__lumen-astro@4.4.0.patch
   # The dialog rule `.ui-dialog:has(> [data-slot="dialog-body"]) > * + *` restyled the whole page on

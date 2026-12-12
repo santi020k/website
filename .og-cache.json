@@ -27,8 +27,8 @@
     },
     "pages/blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "303240bf5e5948c70cd20d68544d1ab09daf2b3050d800d1348c0ecf666228fb",
-      "fingerprint": "96e05f0cc91a758140f29ca3dd88dbebc0a4e10c79d6b42a5d9b90eeafa64e43",
+      "digest": "746e1c6a2335852789bbf0ac278c33e5bb1e2535a41da46b12e50ec4e97b33ff",
+      "fingerprint": "7c155c852f25150c2bd17f827d8a5313e75de6fc28f4b1c921736ff5200411c0",
       "output": "pages/blog.webp"
     },
     "pages/developer-experience.webp": {
@@ -349,6 +349,12 @@
       "fingerprint": "5a6f3711bd53df652f3dccf04bd9a0f929dcea76df1b2fe5c30a1be0a89217f2",
       "output": "blog/flash-xteink-x4-international-firmware.webp"
     },
+    "blog/from-eslint-config-basic-to-pawl.webp": {
+      "baseDirectory": "public/og",
+      "digest": "08bfa225e1bf67dc8465146ae00b3dec3f2fc376708ad5593eb29a0316829bf5",
+      "fingerprint": "53fd593f4f4d01303193a44fe7ce4d90f04df2cc7e2f3ebe2294667c1cdae32f",
+      "output": "blog/from-eslint-config-basic-to-pawl.webp"
+    },
     "blog/how-i-got-my-paraguayan-residency.webp": {
       "baseDirectory": "public/og",
       "digest": "e64fa6ebb6ad570d9927150cb99d64af5705560a960e7ba71b4c4c6ce5637701",
@@ -441,26 +447,26 @@
     },
     "pages/blog--2.webp": {
       "baseDirectory": "public/og",
-      "digest": "25cdc05ed6d08514c8f786733770f61b05f2ce8b84bf9f8ea987ba450993b1a2",
-      "fingerprint": "7106c5db88adcc554489d78f419a51eb12422a2acbaa107540ff974cef94e1a3",
+      "digest": "8efae2223493ea87ea8a469c2d8fa939b6b1110a4d6792bcd934fde0468baf25",
+      "fingerprint": "3b740e8ee5361d92b9cbfdbe3d734bb3a6fd3853df51a78c189a4550f5887d97",
       "output": "pages/blog--2.webp"
     },
     "pages/blog--3.webp": {
       "baseDirectory": "public/og",
-      "digest": "9e6e088cb6282408952a1aeb60349d19da7fa954e05994dbfb0d88d6b9457026",
-      "fingerprint": "0cb8fa4667274b256f3d44e21193684b4adcff2d08454f9ce123ec4f3fc8bf1f",
+      "digest": "d7e9e7041b44c800d490db606a2a9a0542cae302a3c3613bcf82e66d3808bccb",
+      "fingerprint": "52c4d55a90bd2bc047c755e161dbbeb613dfbca4837e99c4cac148e48fad56cc",
       "output": "pages/blog--3.webp"
     },
     "pages/blog--4.webp": {
       "baseDirectory": "public/og",
-      "digest": "589f36dafe879157af51f33f80fb0d513ab9759a064dc0787b87ed92bf7fd04b",
-      "fingerprint": "638e03b337f1838c503bb3254295e4323ca0ba3f5fb085dfddb2bf48c871347f",
+      "digest": "0aad08babce57ab4d31a0e2f85c6c74dfdcf3a2afc84a54cc99d91c10e67bb23",
+      "fingerprint": "1b31ef5ed6c61b8d86e0d3225ba68c7190dfc91d68c9ddda46a385a594811f97",
       "output": "pages/blog--4.webp"
     },
     "pages/blog--5.webp": {
       "baseDirectory": "public/og",
-      "digest": "24adfb7b9fa50ca38f1b2800b9153c64055451f7cfe8376a9e7b16a3c08bf895",
-      "fingerprint": "c99ae4aa0ae3d9ec4a8d7c087c3ee6ab30d73362723a85257da83f7ca2457543",
+      "digest": "9469fb13c2f2c85b616afac08da307f9cb7997837da389781ae3509ded8aa308",
+      "fingerprint": "87d45ce21c2a8e82382180686ad58d66cbc3768559a73f4c49748a3e90b3b281",
       "output": "pages/blog--5.webp"
     },
     "pages/blog--tags--react.webp": {
@@ -495,8 +501,8 @@
     },
     "pages/blog--tags--eslint.webp": {
       "baseDirectory": "public/og",
-      "digest": "a5a39857391f668d94825e96657d77d74e0b4760f07d11c3b2f31cc614976f2a",
-      "fingerprint": "1b99fc6a6e3857c299bf72e55aeb74db151bba8c745b60773717e1810c30c987",
+      "digest": "2633bf17b4aa8fd8bc523b05df8bb7ec89d0aeda24f158a9cb4d783e13032f7d",
+      "fingerprint": "f1b3da98e8fe2496008b4390fd5dae88f0fe6875feed6cb556dc464d6883a45d",
       "output": "pages/blog--tags--eslint.webp"
     },
     "pages/blog--tags--testing.webp": {
@@ -507,14 +513,14 @@
     },
     "pages/blog--tags--code-quality.webp": {
       "baseDirectory": "public/og",
-      "digest": "1ca73c362f49c92335658af3d48b05112081c3d7ad8d35d3b81b8f766f4f98eb",
-      "fingerprint": "af00a63443bfab1f9025821e68871c3b3a9e8afc45ec76a609783cc10de39be0",
+      "digest": "4784a8f6325ff6a9d9d297092c029924db7c9f687eb45d4c5a8726bf46a3b9d1",
+      "fingerprint": "369c8ed64de870529e14edc1761aa3fddce3eea562941905c1499c55fead7a91",
       "output": "pages/blog--tags--code-quality.webp"
     },
     "pages/blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "fcbf529c4ccf481afe44719c10f819a1b7a3453b87669f91b68bbf57f515f866",
-      "fingerprint": "221f56d37f05374cc54d2e5414bc29c4b8a481b052dcf3911af09d44058c8265",
+      "digest": "a0ead7cbdd166e4a20bab8a14a219e1c8a21ad541692a06f8b477ef847b78f12",
+      "fingerprint": "842260b946c64030a78f15fcc21e77c0ed1472560543afde33d38580a80c2661",
       "output": "pages/blog--tags--developer-tools.webp"
     },
     "pages/blog--tags--macos.webp": {
@@ -597,14 +603,14 @@
     },
     "pages/blog--tags--ai.webp": {
       "baseDirectory": "public/og",
-      "digest": "3a15dc14023feebce1bc4b77534f08f59e14b1f1c4de98b40590e2b355cc0503",
-      "fingerprint": "0d8127aef30a5e0bfe4e4440a597324a488f12eea1e1f409f942b32de344e238",
+      "digest": "86e08a98be1f1fc702638364e0a44e88a20b44a84148a2d3ba563d5ad601d73f",
+      "fingerprint": "0157e58aa9b0cabeb3213a613900c1727067855118b95b66b3e73f96840067b9",
       "output": "pages/blog--tags--ai.webp"
     },
     "pages/blog--tags--open-source.webp": {
       "baseDirectory": "public/og",
-      "digest": "85d5ca617f660cf3e2af0ccfd5e595d4fd57c49e722ebd05266cb5ff329e7489",
-      "fingerprint": "e2fbbd39393a9eb67ec407707a9c704391d73079dddffe54047dc502de436c36",
+      "digest": "5df4a2e8bc9b930a20c6587b76dcd0fb32ebb43cc6ad3b150ad420fba0bf32af",
+      "fingerprint": "c2ffb8dc2957323d46549a12f52d36739246d46ff8d89b46515ee3c303000d7c",
       "output": "pages/blog--tags--open-source.webp"
     },
     "pages/blog--tags--cloudflare.webp": {
@@ -706,13 +712,13 @@
     "portfolio/eslint-config-basic-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "9163869cfcd58cffd4695739703a99f8e7270e30c9bcb0f42e00de2c510e54aa",
-      "fingerprint": "44abf55d196cec75851335c2e0067e54429040bc07cb510f553869f4675363a5",
+      "fingerprint": "0e84f0449a52a72dc3d29bc7ff83e1407bc957c7a6c3b77187967bbc5eb54dd4",
       "output": "portfolio/eslint-config-basic-logo.webp"
     },
     "portfolio/eslint-config-basic.webp": {
       "baseDirectory": "public/og",
       "digest": "9163869cfcd58cffd4695739703a99f8e7270e30c9bcb0f42e00de2c510e54aa",
-      "fingerprint": "44abf55d196cec75851335c2e0067e54429040bc07cb510f553869f4675363a5",
+      "fingerprint": "0e84f0449a52a72dc3d29bc7ff83e1407bc957c7a6c3b77187967bbc5eb54dd4",
       "output": "portfolio/eslint-config-basic.webp"
     },
     "portfolio/eslint-config-santi020k-logo.webp": {
@@ -1341,8 +1347,8 @@
     },
     "pages/es--blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "0ade09e8bacdef4dc77df1a4665b02b929e87b814b12c8a740496e47e386cf16",
-      "fingerprint": "acb291f679efdb5da59cb8193f85a2969112626971d36d5130c195f255980aec",
+      "digest": "2141aae66d16e5ae1fe2fe285cb5cab71456c7cb21170f1a142dc7d914982991",
+      "fingerprint": "bc2179ba655a07cd52d935b4858675aea769850ec272b8b9338debc864909de9",
       "output": "pages/es--blog.webp"
     },
     "pages/es--developer-experience.webp": {
@@ -1639,6 +1645,12 @@
       "fingerprint": "3446fac0a24eaeae069a6b00d1c22b0f0fc3f600235fd03698b22ab1deb22e7b",
       "output": "pages/es--blog--flash-xteink-x4-international-firmware.webp"
     },
+    "pages/es--blog--from-eslint-config-basic-to-pawl.webp": {
+      "baseDirectory": "public/og",
+      "digest": "f6429488df9692e12e8a01de186efcf7870895e968e3a1227deb9dedee47f383",
+      "fingerprint": "6e0a30290319c992eda1fa83b103760735e84ed6de14acce6d8f8835f6f893b9",
+      "output": "pages/es--blog--from-eslint-config-basic-to-pawl.webp"
+    },
     "pages/es--blog--how-i-got-my-paraguayan-residency.webp": {
       "baseDirectory": "public/og",
       "digest": "d9284ce408f1f3bcca1f7775c110f75beab269145dad9a6405cf5cbd6f050b63",
@@ -1731,26 +1743,26 @@
     },
     "pages/es--blog--2.webp": {
       "baseDirectory": "public/og",
-      "digest": "1a6df7d3dff04f803750d55727bc94c4e70aab47c3b9cd542827ddf0f1965f2f",
-      "fingerprint": "742006aa8474180836e4eea6cb29776efeff65753521e331cf6df00c5e0cd185",
+      "digest": "61ee9735c800302569b01a8262df76b208f82e48999c956805f9e102acdf6d47",
+      "fingerprint": "746f41b16496f52418cdc362f0bfdd44ae7a4c687f7a625989e96f3336bf077d",
       "output": "pages/es--blog--2.webp"
     },
     "pages/es--blog--3.webp": {
       "baseDirectory": "public/og",
-      "digest": "0bd4724b99d2528add322ff50d64571f1f7468670bd29ced2928a1cc68794250",
-      "fingerprint": "1f8e236bd00f93affbbda32a2f4d1dc969596a46e4f42ba77edb395f2f74985b",
+      "digest": "9f3d5d8c89a275a426c3b26bdfcf54b4ffa81d9a4e13d18ca8eef6162c93c762",
+      "fingerprint": "5f278ce5c86d9ffc19c8b7d6dbf0c8db24b7023f758defcd20dc69357818e9f8",
       "output": "pages/es--blog--3.webp"
     },
     "pages/es--blog--4.webp": {
       "baseDirectory": "public/og",
-      "digest": "0ad84e0ff295596a6a7062f0d241eace7289a2f537262389dae29aec3e3fc0c3",
-      "fingerprint": "b771f4142f211aa4e92f5a82a7c5e74349e4b10605e4fc7640790519ec3b8c06",
+      "digest": "a34e528c8690a596c6e64b7b78a7f72c82d15cc023be16a5d39548529cee4545",
+      "fingerprint": "4f6ceca63423817eefb17db0b5f131e45c35db80ff5b5312d782324fa324629b",
       "output": "pages/es--blog--4.webp"
     },
     "pages/es--blog--5.webp": {
       "baseDirectory": "public/og",
-      "digest": "6dc25963b2ce1c840acbb05d2c887e8ec4b39f07e2f7915a0fffc34c1ca52025",
-      "fingerprint": "765600aec11a808d2c4e40d7d9904036d36beff0df318969f6415502490c5e3f",
+      "digest": "56cee993cd179193971b6f731d46e2d5bd9f7650c48e77741731e96f86fe5bba",
+      "fingerprint": "588f197edb77c856ccabb7b85f2668eacc2beaa6078c0d891452acc5a6d5e18c",
       "output": "pages/es--blog--5.webp"
     },
     "pages/es--blog--tags--react.webp": {
@@ -1785,8 +1797,8 @@
     },
     "pages/es--blog--tags--eslint.webp": {
       "baseDirectory": "public/og",
-      "digest": "b3f6089592aa65c119d3569ea64058105e3f0038b96e817e14d79b119a0acce0",
-      "fingerprint": "4fcf378e50ac24a2942f0a3fdbf2fbdd1bf301157efedd40a1ac9c8e0ca822f3",
+      "digest": "2f10cbf30bc9ec3dd20e7ff0aa12b782414ac49f9d15ab8923bd0f03214fb2f6",
+      "fingerprint": "6aef563f49fd8625b71243d18bdc031a264ded915114ed809c87bc0f2bcb4773",
       "output": "pages/es--blog--tags--eslint.webp"
     },
     "pages/es--blog--tags--testing.webp": {
@@ -1797,14 +1809,14 @@
     },
     "pages/es--blog--tags--code-quality.webp": {
       "baseDirectory": "public/og",
-      "digest": "c091e5227ad11b355796908975ed393aada5a12255b4771007102019c3fdd3b9",
-      "fingerprint": "aa5b8b84ddffed509fdcac9265bd2102676323c47da2f4e12f0e808eafc28904",
+      "digest": "b1aa01799fe3cf627ef2ca05fbfbf6ad2054da73b9223eb12b6fa5d8ded31b07",
+      "fingerprint": "8121f8b5600a01bee977eae16cca1942777a32bc8c5ebc6252f0771a4f390251",
       "output": "pages/es--blog--tags--code-quality.webp"
     },
     "pages/es--blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "f18454683f262f61bd5e20f3b38fc540092dc77ab35049e4821b03896ba90258",
-      "fingerprint": "656baf11ab9250f280861f937c8d419ca3861169d7a6b3d28466a1c9b6fcddfb",
+      "digest": "de78a8d7f2b3a942c5182743e9dba95b893c4d1b1ec067294ab5efa601e0435d",
+      "fingerprint": "5710fd0eb860c4cdfaa7d5d27d673fe052338c39b73b85e500bc1deb83b341a8",
       "output": "pages/es--blog--tags--developer-tools.webp"
     },
     "pages/es--blog--tags--macos.webp": {
@@ -1887,14 +1899,14 @@
     },
     "pages/es--blog--tags--ai.webp": {
       "baseDirectory": "public/og",
-      "digest": "5e23532ddf3cb7bdc99d25b6e3394aec896af37bf3e4a26d08621488f3e449c1",
-      "fingerprint": "ab4d9dd8b1deede301b967d9dfe09c0d0a8a6c8183ec8b0ee46ab2348d5a0967",
+      "digest": "8ddb495c964ad3349a26128e0e7088810f91ecb8d0b67109638f16dc6653bdf1",
+      "fingerprint": "fa3a12e75a3089052eec39b1fa1893ed566fce1f5c794a43c301a8e24894ac88",
       "output": "pages/es--blog--tags--ai.webp"
     },
     "pages/es--blog--tags--open-source.webp": {
       "baseDirectory": "public/og",
-      "digest": "09d6583ae314f283e1b396a08825eccd58b0c5a36762d090f945b239559737ef",
-      "fingerprint": "39b7c7aedf09ec4694ec1c56087776478788c5c8050dcc86261962053d816628",
+      "digest": "35c63714c65fe20d755b841b27714cf8d97f2eb8a2303ac99f15f1a837edc9df",
+      "fingerprint": "4dc145437caeb8640ce3e61383e9cae4c1cc659c1b76798d0ba468df58f02f06",
       "output": "pages/es--blog--tags--open-source.webp"
     },
     "pages/es--blog--tags--cloudflare.webp": {
@@ -1954,7 +1966,7 @@
     "pages/es--portfolio--eslint-config-basic.webp": {
       "baseDirectory": "public/og",
       "digest": "ebebaf2f5eb5ed15627949de86c3f337b49182b684fe01e45656e73c2109c999",
-      "fingerprint": "849f948a81304b40f71c89d6f0d7f57523638a9d55f929e895be0c42d77cd218",
+      "fingerprint": "6bc72880e8da507694e1aa4d9890f37ab5f51f2ebc7cc599bcfc026a2e29ad5c",
       "output": "pages/es--portfolio--eslint-config-basic.webp"
     },
     "pages/es--portfolio--eslint-config-santi020k.webp": {

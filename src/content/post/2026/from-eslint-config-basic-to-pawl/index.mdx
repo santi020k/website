@@ -1,0 +1,42 @@
+---
+title: "From ESLint Config Basic to Pawl"
+description: "Why ESLint Config Basic is moving to maintenance mode, what Pawl 1.0 adds, and how to preview a migration while keeping ESLint."
+publishDate: "2026-12-12"
+coverImage:
+  src: "./cover.webp"
+  alt: "A violet ratchet wheel with a curved pawl resting against one tooth"
+tags: ["ai", "code-quality", "developer-tools", "eslint", "open-source"]
+postType: "Article"
+---
+
+I built ESLint Config Basic because I kept writing the same flat config for React, Astro, and TypeScript projects. A shared config made it easier to start a repository with the same rules I used elsewhere. Over time, I needed something the config alone couldn’t give me. I wanted teams to share a standard even when they chose different engines, and I wanted a way to introduce stricter checks without fixing every existing finding first.
+
+[Pawl 1.0 is out](https://github.com/santi020k/pawl/releases/tag/v1.0.0), and it’s what I recommend for new projects. ESLint Config Basic is moving to maintenance mode. Existing installs and documentation remain available, and new features will go into Pawl.
+
+## Carry the standard across projects
+
+Pawl puts the standard in a shared policy. A project can lint with Biome, Oxlint, or ESLint and format with Biome or Prettier. Teams that depend on ESLint plugins can keep ESLint or add packs for specific checks. Rule coverage varies by engine and setup. Run `pawl doctor` to see the gaps before choosing an engine.
+
+A baseline records existing findings by file and rule. Say an older file has two warnings for the same rule. The baseline records two, and a third finding exceeds that allowance. After fixing one, the team can lower the count in a reviewed change. That makes it possible to adopt a standard on a repository with years of history without waiting for a full cleanup.
+
+## Give coding agents a check they can act on
+
+When I give an agent a narrow change, I want it to run a narrow check and get a report it can use. In a project with Pawl installed, this emits one JSON line per finding, with fix guidance where available.
+
+```sh
+pnpm exec pawl check src/example.ts --format agent
+```
+
+The baseline also checks for new disable comments and weaker tests. Those are easy to miss in a busy diff. I still run the project’s tests and type checks in CI and review what the change actually does.
+
+## Preview an existing project
+
+From the root of an ESLint project, run the migration preview before changing dependencies or configuration.
+
+```sh
+npx @santi020k/pawl migrate --dry-run
+```
+
+Read the report for differences in rule options, coverage, and file scopes. Keeping ESLint is an option, especially when your project relies on its plugins or custom rules. Once you’re happy with the migrated configuration, remove the old package, reinstall, and run `pawl check --ci` alongside your normal checks.
+
+For the full walkthrough, see the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/). For a new project, start with the [Pawl quick start](https://pawl.santi020k.com/).
