@@ -172,6 +172,7 @@ const project = defineCollection({
           })
           .optional(),
         relevanceWeight: z.number().int().min(0).max(100).default(0),
+        status: z.enum(['active', 'archived']).default('active'),
         // Where the entry lives: /work/ (roles and client work), /projects/ (independent builds), or community.
         kind: z.enum(['work', 'project', 'community']),
         purpose: z.enum(projectPurposeIds).optional()

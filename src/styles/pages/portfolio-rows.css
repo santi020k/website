@@ -388,6 +388,18 @@
   }
 }
 
+/* The archive mark replaces the row number on desktop and the cover on phones. */
+@container portfolio-rows (20rem <= width < 52rem) {
+  [data-archive-mark] {
+    display: block;
+    grid-area: thumb;
+  }
+
+  [data-archive-mark] + [data-portfolio-row-thumb] {
+    display: none;
+  }
+}
+
 @container portfolio-rows (width < 20rem) {
   [data-portfolio-rows-wrap] [data-portfolio-row],
   [data-portfolio-rows-wrap][data-outcome] [data-portfolio-row] {

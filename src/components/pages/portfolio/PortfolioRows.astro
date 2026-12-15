@@ -53,6 +53,7 @@ const rows = projects.map((project, index) => {
     href: localizePath(getPortfolioPath(project.id), locale),
     index: String(index + 1).padStart(2, '0'),
     lang: project.data.contentLocale,
+    mark: variant === 'index' && project.data.status === 'archived' ? project.data.coverImage?.logo : undefined,
     outcome: project.data.impactMetrics[0],
     role: project.data.role ? localizeCollectionSource(locale, project.data.role) : t('collection.engineering'),
     title: project.data.title,
@@ -77,7 +78,9 @@ const rows = projects.map((project, index) => {
       const items = rows.map(row => {
         const link = (
           <a data-mono-cursor={tp('page.viewCaseStudy')} data-portfolio-row href={row.href}>
-            <span aria-hidden="true" data-portfolio-row-index>({row.index})</span>
+            {row.mark
+              ? <Image alt="" class="size-14" data-portfolio-row-index data-archive-mark src={row.mark} />
+              : <span aria-hidden="true" data-portfolio-row-index>({row.index})</span>}
             <span aria-hidden="true" class="mono-frame" data-portfolio-row-thumb>
               {row.cover && <Image alt="" src={row.cover} widths={[240, 480, 720]} sizes="(min-width: 64rem) 22rem, 7rem" loading="lazy" />}
             </span>

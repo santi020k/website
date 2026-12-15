@@ -769,6 +769,7 @@ const collectDisplayContext = async () => {
 
   const listed = projects.filter(entry => includeDrafts || entry.frontmatter.draft !== true)
   const ofType = (/** @type {string} */ type) => listed.filter(entry => entry.frontmatter.kind === type)
+  const activeProjects = ofType('project').filter(entry => entry.frontmatter.status !== 'archived')
   const seriesWithPosts = new Set(published.map(entry => entry.frontmatter.seriesId).filter(Boolean))
   /**
    * @param {ContentEntry[]} entries
@@ -778,8 +779,8 @@ const collectDisplayContext = async () => {
 
   return {
     firstPostYear: Math.min(...years(published, 'publishDate'), CURRENT_YEAR),
-    firstSideProjectYear: Math.min(...years(ofType('project'), 'startingDate'), CURRENT_YEAR),
-    portfolioCount: ofType('work').length + ofType('project').length,
+    firstSideProjectYear: Math.min(...years(activeProjects, 'startingDate'), CURRENT_YEAR),
+    portfolioCount: ofType('work').length + activeProjects.length,
     postCount: published.length,
     // Aligned with the blog's order, so a page's slice is that page's posts.
     postCovers: published.map(coverOf),

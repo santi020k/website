@@ -22,9 +22,11 @@ const t = collectionTranslator(locale)
 const allProjects = (await getCachedProjects()).sort(collectionRelevanceSortProjects)
 const localize = (projects: typeof allProjects) =>
   Promise.all(projects.map(project => localizeProject(project, locale)))
-// Every case study, strongest first: client work, then independent builds.
+// Each collection keeps the relevance order. Archived builds live on /projects/.
 const selectedWork = await localize(allProjects.filter(project => project.data.kind === 'work'))
-const selectedProjects = await localize(allProjects.filter(project => project.data.kind === 'project'))
+const independentProjects = allProjects.filter(project => project.data.kind === 'project')
+const selectedProjects = await localize(independentProjects.filter(project => project.data.status === 'active'))
+const hasArchive = independentProjects.some(project => project.data.status === 'archived')
 const caseStudyCount = selectedWork.length + selectedProjects.length
 const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
 
@@ -126,6 +128,9 @@ const breadcrumbs = [
           <p data-portfolio-group-lead>{collection.lead}</p>
           <p>{collection.summary}</p>
           <a class="mono-text-link" href={collection.href}><RollText>{collection.linkLabel}</RollText> <ArrowExchange direction="right" /></a>
+          {collection.id === 'independent-builds' && hasArchive && (
+            <a class="mono-text-link" href={localizePath('/projects/#archive', locale)}><RollText>{t('collection.archivedProjects')}</RollText> <ArrowExchange direction="right" /></a>
+          )}
         </MonoHeading>
         <PortfolioRows labelledBy={`${collection.id}-heading`} projects={collection.projects} />
       </section>

@@ -10,7 +10,7 @@ import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import '@/styles/components/mono-page.css'
 
 interface Props {
-  label: string
+  label?: string
   title: string
   count?: number | undefined
   headingId: string
@@ -42,7 +42,7 @@ const longestWord = Math.max(
   data-size={size}
   style={size === 'title' ? `--title-word: ${longestWord}` : undefined}
 >
-  <p class="mono-kicker"><span class="mono-label">{label}</span></p>
+  {label && <p class="mono-kicker"><span class="mono-label">{label}</span></p>}
   <Tag id={headingId} class={size === 'title' ? 'mono-title' : undefined}>
     {size === 'title'
       ? <SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={title} trigger="visible" />

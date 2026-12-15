@@ -93,6 +93,8 @@ const destination = getProjectPrimaryDestination(project.data)
 const hasStageDestinations =
   Boolean(destination) || hasProductPreviews || Boolean(project.data.liveDemoUrl && project.data.githubUrl)
 const cover = getProjectCoverForUsage(project.data.coverImage, 'hero')
+const archived = project.data.kind === 'project' && project.data.status === 'archived'
+const archiveLogo = archived ? project.data.coverImage?.logo : undefined
 const hasCover = Boolean(cover && project.data.coverImage)
 // The stage label carries the type and the span in full years, like "(Career 2014–2026)".
 const startYear = project.data.startingDate.getUTCFullYear()
@@ -146,6 +148,10 @@ const parentPage = (() => {
   return { name: t('nav.work'), url: localizePath('/work/', locale) }
 })()
 
+const returnPage = archived
+  ? { name: t('collection.archivedProjects'), url: localizePath('/projects/#archive', locale) }
+  : parentPage
+
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
   parentPage,
@@ -184,9 +190,12 @@ const breadcrumbs = [
     >
       <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
         <div data-case-stage-lead data-mono-stage-lead>
-          <a class="mono-text-link" data-case-back href={localizePath(parentPage.url, locale)}>
-            <ArrowExchange direction="left" /> <RollText>{`${t('collection.backTo')} ${localizeCollectionSource(locale, parentPage.name)}`}</RollText>
+          <a class="mono-text-link" data-case-back href={returnPage.url}>
+            <ArrowExchange direction="left" /> <RollText>{`${t('collection.backTo')} ${localizeCollectionSource(locale, returnPage.name)}`}</RollText>
           </a>
+          {archiveLogo && (
+            <Image alt="" class="col-start-2 row-start-1 size-16 justify-self-end" data-case-mark loading="eager" src={archiveLogo} />
+          )}
         </div>
 
         <h1 aria-label={`${titleBody}.`} id="case-heading" class="mono-title" data-case-stage-title data-mono-stage-title lang={project.data.contentLocale}>
@@ -264,7 +273,7 @@ const breadcrumbs = [
           <div data-case-closing>
             <ProjectStoryPair stories={relatedWriting} />
             <ShareButtons title={project.data.title} url={canonicalURL.href} variant="colophon" />
-            <CaseClose hasProductPreviews={hasProductPreviews} parentPage={parentPage} project={project} />
+            <CaseClose hasProductPreviews={hasProductPreviews} parentPage={returnPage} project={project} />
           </div>
         </div>
       </section>

@@ -62,19 +62,42 @@ test('purpose groups show every published personal project once and match struct
     .locator('[data-project-card]')
     .evaluateAll(links => links.map(link => (link instanceof HTMLAnchorElement ? link.pathname : '')))
   expect(new Set(visibleDestinations).size).toBe(15)
+  const archive = page.getByRole('region', { name: 'Archived projects', exact: true })
+  await expect(archive.getByRole('link', { name: /Snake/u })).toHaveAttribute('href', '/portfolio/snake/')
   const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
   const values = scripts.map((script): unknown => JSON.parse(script))
   const parsed = collectionSchema.parse(values.find(value => collectionSchema.safeParse(value).success))
 
-  expect(parsed.mainEntity.numberOfItems).toBe(15)
-  expect(parsed.mainEntity.itemListElement.map(item => new URL(item.url).pathname)).toEqual(visibleDestinations)
+  expect(parsed.mainEntity.numberOfItems).toBe(16)
+  expect(parsed.mainEntity.itemListElement.map(item => new URL(item.url).pathname)).toEqual([
+    ...visibleDestinations,
+    '/portfolio/snake/'
+  ])
   expect(parsed.mainEntity.itemListElement.every(item => new URL(item.url).origin === 'https://santi020k.com')).toBe(
     true
   )
   expect(parsed.mainEntity.itemListElement.map(item => item.position)).toEqual(
-    Array.from({ length: 15 }, (_, index) => index + 1)
+    Array.from({ length: 16 }, (_, index) => index + 1)
   )
 })
+
+for (const prefix of ['', '/es']) {
+  test(`the archived game links to the arcade from ${prefix}/portfolio/`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(`${prefix}/portfolio/`)
+    await page.locator(`a[href="${prefix}/projects/#archive"]`).click()
+    await expect(page).toHaveURL(`${prefix}/projects/#archive`)
+    await expect(page.locator('#archive [data-archive-mark]')).toBeVisible()
+    await page.locator('#archive [data-portfolio-row]').click()
+    await expect(page).toHaveURL(`${prefix}/portfolio/snake/`)
+    await expect(page.locator('[data-case-mark]')).toBeVisible()
+    await expect(page.locator('[data-case-back]')).toHaveAttribute('href', `${prefix}/projects/#archive`)
+    await expect(page.locator('[data-case-fact="status"] dd')).toHaveText(prefix ? 'Archivado' : 'Archived')
+    const game = page.locator('[data-case-actions] a[href="https://snake.santi020k.com/"]')
+    await expect(game).toBeVisible()
+    await expect(game).toHaveAttribute('target', '_blank')
+  })
+}
 
 test('purpose links support keyboard navigation and retain all projects', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -113,6 +136,7 @@ test.describe('without JavaScript', () => {
       page
     }) => {
       await page.goto(`${prefix}/projects/`)
+      await expect(page.locator('#archive [data-portfolio-row]')).toHaveAttribute('href', `${prefix}/portfolio/snake/`)
       const navigation = page.locator('[data-mono-stage]').getByRole('navigation', { name: navigationLabel })
       await navigation.getByRole('link', { name: new RegExp(experimentLabel, 'u') }).click()
       await expect(page).toHaveURL(`${prefix}/projects/#experiments`)
