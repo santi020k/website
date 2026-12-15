@@ -33,6 +33,7 @@ const makeProject = (
       impactMetrics: [],
       relevanceWeight: 0,
       startingDate: new Date('2022-01-01'),
+      status: 'active',
       technologies: [],
       title: 'Project',
       kind: 'work',

@@ -5,6 +5,7 @@ import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
 import ToolkitLanes from '@/components/molecules/ToolkitLanes.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
+import PortfolioRows from '@/components/pages/portfolio/PortfolioRows.astro'
 import ProjectStack from '@/components/pages/projects/ProjectStack.astro'
 import PageLayout from '@/layouts/Base.astro'
 
@@ -26,9 +27,11 @@ const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const tp = pageTranslator(locale)
 const allProjects = (await getCachedProjects()).sort(collectionDateSortProjects)
-const sideProjects = await Promise.all(
+const independentProjects = await Promise.all(
   allProjects.filter(p => p.data.kind === 'project').map(project => localizeProject(project, locale))
 )
+const archivedProjects = independentProjects.filter(project => project.data.status === 'archived')
+const sideProjects = independentProjects.filter(project => project.data.status === 'active')
 const rankedProjects = [...sideProjects].sort(collectionRelevanceSortProjects)
 
 const purposeKickers: Record<ProjectPurpose, string> = {
@@ -98,7 +101,7 @@ const breadcrumbs = [
 const projectsListSchema = createProjectCollectionSchema(
   t('collection.sideProjectsSantiagoMolina'),
   '/projects/',
-  showcaseProjects,
+  [...showcaseProjects, ...archivedProjects],
   Astro.site,
   locale
 )
@@ -128,6 +131,9 @@ const projectsListSchema = createProjectCollectionSchema(
     <Fragment slot="actions">
       <a class="mono-pill" href={siteConfig.contact.github} rel="noopener noreferrer" target="_blank"><RollText>{t('collection.viewGithub')}</RollText> <ArrowExchange /></a>
       <a class="mono-text-link" href={localizePath('/work/', locale)}><RollText>{t('collection.clientWork')}</RollText> <ArrowExchange direction="right" /></a>
+      {archivedProjects.length > 0 && (
+        <a class="mono-text-link" href="#archive"><RollText>{t('collection.archivedProjects')}</RollText> <ArrowExchange direction="down" /></a>
+      )}
     </Fragment>
     <nav slot="aside" aria-label={t('collection.browseProjectsByPurpose')} data-projects-paths>
       <ol>
@@ -179,6 +185,12 @@ const projectsListSchema = createProjectCollectionSchema(
           <a class="mono-text-link" href={localizePath('/technologies/', locale)}><RollText>{t('collection.allTechnologies')}</RollText> <ArrowExchange direction="right" /></a>
         </MonoHeading>
         <ToolkitLanes idPrefix="projects-lane" lanes={toolkitLanes} />
+      </section>
+    )}
+    {archivedProjects.length > 0 && (
+      <section aria-labelledby="archive-heading" class="mono-shell" data-projects-group id="archive" tabindex="-1">
+        <MonoHeading count={archivedProjects.length} headingId="archive-heading" size="statement" title={t('collection.archivedProjects')} />
+        <PortfolioRows labelledBy="archive-heading" projects={archivedProjects} showOutcome={false} />
       </section>
     )}
   </div>

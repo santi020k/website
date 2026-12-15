@@ -47,7 +47,11 @@ test.describe('localized collection structured data', () => {
     const articlePath = prefix ? /^\/es\/blog\//u : /^\/blog\//u
 
     for (const { route, cards, link } of [
-      { route: '/projects/', cards: '[data-project-stack-item]', link: '[data-project-card]' },
+      {
+        route: '/projects/',
+        cards: '[data-project-stack-item], #archive [data-portfolio-rows] > li',
+        link: '[data-project-card], [data-portfolio-row]'
+      },
       { route: '/work/', cards: '[data-work-row-item]', link: '[data-work-row]' },
       {
         route: '/technologies/typescript/',

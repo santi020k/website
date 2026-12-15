@@ -78,6 +78,7 @@ export const collectionMessages = {
   'collection.architecture': { en: 'Architecture', es: 'Arquitectura' },
   'collection.archive': { en: 'Archive', es: 'Archivo' },
   'collection.archived': { en: 'Archived', es: 'Archivado' },
+  'collection.archivedProjects': { en: 'Archived projects', es: 'Proyectos archivados' },
   'collection.article': { en: 'Article', es: 'Artículo' },
   'collection.article7': { en: 'article', es: 'artículo' },
   'collection.articles': { en: 'articles', es: 'artículos' },

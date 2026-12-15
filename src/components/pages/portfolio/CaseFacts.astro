@@ -52,7 +52,10 @@ const clients = clientNames ?? [liveDemoName ?? title]
 const destination = getProjectPrimaryDestination(project.data)
 // Only technologies with their own archive link out; the rest belong to this project alone.
 const technologyLinks = createTechnologyLinks(await getCachedProjects())
-const status = localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate))
+const status =
+  project.data.status === 'archived'
+    ? t('collection.archived')
+    : localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate))
 // Month and year in the page language; the span in whole years and months.
 const monthOptions: Intl.DateTimeFormatOptions = { day: undefined, month: 'short', year: 'numeric' }
 const toTime = (date: Date) => ({

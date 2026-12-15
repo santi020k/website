@@ -36,7 +36,10 @@ const [projects, posts] = await Promise.all([getCachedProjects(), getCachedPosts
 
 const navigationCounts = new Map<string, number>([
   ['/work/', projects.filter(project => project.data.kind === 'work').length],
-  ['/projects/', projects.filter(project => project.data.kind === 'project').length],
+  [
+    '/projects/',
+    projects.filter(project => project.data.kind === 'project' && project.data.status === 'active').length
+  ],
   ['/blog/', posts.length]
 ])
 
