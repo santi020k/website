@@ -917,6 +917,21 @@
   [data-mono-about-intro] .mono-statement {
     font-size: min(1.75rem, calc((100cqi - 2 * var(--mono-gutter)) / 5.5));
   }
+
+  /* Allow for Inter's wider text optical size on enlarged Spanish pages.
+     “Experiencia” shares its column with a count. “Herramientas” and
+     “Curiosidad” each need the full space between the page gutters. */
+  [data-mono-work-sticky]:lang(es) .mono-title {
+    font-size: min(18cqi, calc((100cqi - 1.25rem) / 5.25));
+  }
+
+  [data-mono-about-intro]:lang(es) .mono-statement {
+    font-size: min(1.75rem, calc((100cqi - 2 * var(--mono-gutter)) / 6.1));
+  }
+
+  [data-mono-builds]:lang(es) .mono-title {
+    font-size: min(3rem, calc((100cqi - 2 * var(--mono-gutter)) / 4.9));
+  }
 }
 
 [data-mono-stats] {

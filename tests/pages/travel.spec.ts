@@ -312,6 +312,8 @@ for (const width of [320, 390, 768, 1440, 1920]) {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/travel/')
     await expect(page.locator('[data-travel-controls]')).toBeVisible()
+    // Lumen can finish enhancing the country picker after the map reveals its controls.
+    await expect(travelPicker(page)).toBeVisible()
     const viewport = requireValue(await page.locator('[data-ui-world-map-viewport]').boundingBox())
     const controls = requireValue(await page.locator('.ui-world-map__zoom-controls').boundingBox())
     const picker = requireValue(await travelPicker(page).boundingBox())
