@@ -126,6 +126,31 @@ test.describe('About page', () => {
     await expect(items.nth(8)).not.toBeInViewport({ ratio: 0.9 })
   })
 
+  test('a pointer opens a partially visible chapter on the first click', async ({ page }) => {
+    await page.setViewportSize({ width: 640, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(page.locator('html')).not.toHaveAttribute('data-intro', '')
+    await page.evaluate(() => document.fonts.ready)
+    const viewport = page.locator('[data-about-chapters-viewport]')
+    const link = viewport.locator('[data-about-chapter] > a').nth(1)
+    const destination = await link.getAttribute('href')
+    const point = await link.evaluate(element => {
+      window.scrollBy({ top: element.getBoundingClientRect().top - 140, behavior: 'instant' })
+      const bounds = element.getBoundingClientRect()
+
+      return { x: (bounds.left + innerWidth) / 2, y: bounds.top + 40, right: bounds.right }
+    })
+
+    expect(point.x).toBeLessThan(640)
+    expect(point.right).toBeGreaterThan(640)
+    const initialScroll = await viewport.evaluate(element => element.scrollLeft)
+    await page.mouse.move(point.x, point.y)
+    await page.mouse.down()
+    expect(await viewport.evaluate(element => element.scrollLeft)).toBe(initialScroll)
+    await page.mouse.up()
+    await expect.poll(() => new URL(page.url()).pathname).toBe(destination)
+  })
+
   test('keeps the focused organization visible when responsive page sizes change', async ({ page }) => {
     await page.setViewportSize({ height: 900, width: 800 })
 

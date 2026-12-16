@@ -3,8 +3,8 @@
  * follows the chapter nearest the reading line, the band leans toward that chapter's brand
  * surface, each panel opens from a letterbox as it enters, and each cover drifts against the
  * track (AboutChapters.astro). GSAP's ScrollTrigger runs only here and on the home stage. Below
- * 64rem, with reduced motion, or without JavaScript, the band is a native horizontal scroller
- * (about.css).
+ * 64rem, on devices with a coarse pointer, with reduced motion, or without JavaScript, the band uses the
+ * native horizontal scroller (about.css).
  */
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -22,7 +22,7 @@ const cleanups: (() => void)[] = []
 // visible already counts as visible, so the browser would leave its panel cut off at the edge.
 // The pinned desktop rail reveals its cards by moving the page instead.
 const revealNativeChapter = (target: EventTarget | null) => {
-  if (!(target instanceof Element)) return
+  if (!(target instanceof Element) || !target.matches(':focus-visible')) return
 
   const chapter = target.closest<HTMLElement>('[data-about-chapter]')
   const viewport = chapter?.closest<HTMLElement>('[data-about-chapters-viewport]')
@@ -119,10 +119,10 @@ const pinChapters = () => {
   // The rail moves with the page scroll, so focus can't scroll it natively: a chapter that gets
   // keyboard focus off screen moves the page to the point where that chapter is centred.
   const revealFocus = () => {
-    const card = document.activeElement?.closest<HTMLElement>('[data-about-chapter]')
+    const card = rail.querySelector(':focus-visible')?.closest<HTMLElement>('[data-about-chapter]')
     const trigger = travel.scrollTrigger
 
-    if (!card || !rail.contains(card) || !section.hasAttribute('data-pinned') || !trigger || distance() === 0) return
+    if (!card || !section.hasAttribute('data-pinned') || !trigger || distance() === 0) return
 
     const bounds = card.getBoundingClientRect()
 
@@ -197,20 +197,23 @@ const start = () => {
   if (!document.querySelector('[data-about-chapters]')) return
 
   media = gsap.matchMedia()
-  media.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
-    pinChapters()
+  media.add(
+    '(min-width: 64rem) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)',
+    () => {
+      pinChapters()
 
-    // Fonts still loading change the cards' widths; measure the travel again once they land.
-    document.fonts.ready
-      .then(() => {
-        ScrollTrigger.refresh()
-      })
-      .catch(() => undefined)
+      // Fonts still loading change the cards' widths; measure the travel again once they land.
+      document.fonts.ready
+        .then(() => {
+          ScrollTrigger.refresh()
+        })
+        .catch(() => undefined)
 
-    return () => {
-      for (const cleanup of cleanups.splice(0)) cleanup()
+      return () => {
+        for (const cleanup of cleanups.splice(0)) cleanup()
+      }
     }
-  })
+  )
 }
 
 document.addEventListener('astro:page-load', start)
