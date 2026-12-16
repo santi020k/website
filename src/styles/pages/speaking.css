@@ -325,6 +325,8 @@
   letter-spacing: -0.04em;
   text-wrap: pretty;
   overflow-wrap: break-word;
+  /* Titles wrap between words; automatic hyphenation split "Bulletproof" in Safari. */
+  hyphens: manual;
 }
 
 [data-session-description] {
