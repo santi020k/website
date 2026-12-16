@@ -283,10 +283,6 @@
   transition: background-color 180ms ease;
 }
 
-.site-nav-contact:is(:hover, :focus-visible) .site-nav-contact-arrow {
-  background: hsl(var(--brand-soft));
-}
-
 @utility site-nav-resume {
   display: inline-flex;
   align-items: center;
@@ -501,6 +497,10 @@
 [data-mobile-nav-actions] .site-nav-contact-arrow {
   width: 2.25rem;
   height: 2.25rem;
+}
+
+.site-nav-contact:is(:hover, :focus-visible) .site-nav-contact-arrow {
+  background: hsl(var(--brand-soft));
 }
 
 @keyframes mobile-nav-panel-in {

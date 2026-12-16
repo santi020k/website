@@ -91,12 +91,12 @@ Architecture notes, content authoring rules, search, and date handling are colle
 | [Santi020k Theme](https://github.com/santi020k/santi020k-theme)                                             | Shared brand tokens and canonical product URLs.                                        |
 | [OG](https://github.com/santi020k/og)                                                                       | Generated social artwork, versioned manifests, and metadata audits.                    |
 | [Pawl](https://github.com/santi020k/pawl)                                                                   | Biome lint and format rules from one standard, with a ratchet that fails new findings. |
-| [Quality](https://github.com/santi020k/quality) / [Commitprompt](https://github.com/santi020k/commitprompt) | Quality v2 hooks, impact shadow plans, and validated Conventional Commits.             |
+| [Quality](https://github.com/santi020k/quality) / [Commitprompt](https://github.com/santi020k/commitprompt) | Quality 3 hooks, impact shadow plans, and validated Conventional Commits.              |
 | [Astro Doctor](https://github.com/santi020k/astro-doctor)                                                   | Changed-code diagnostics in pull requests.                                             |
 
 ## Run it locally
 
-Use **Node.js 24+** and **pnpm 11.28.13**, as declared in `package.json`.
+Use **Node.js 24+** and **pnpm 12.29.0**, as declared in `package.json`.
 
 ```bash
 git clone https://github.com/santi020k/website.git

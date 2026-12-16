@@ -6,35 +6,36 @@ allowBuilds:
   esbuild: true
   sharp: true
 catalog:
-  "@cspell/dict-es-es": 3.0.9
+  "@cspell/dict-es-es": 3.0.10
   pagefind: 1.6.0
   gsap: 3.15.1
-  hyperframes: 0.9.65
-  turbo: 2.11.12
+  hyperframes: 0.10.46
+  turbo: 2.11.14
   "@astrojs/check": ^0.9.12
-  "@astrojs/markdown-remark": ^7.3.9
-  "@astrojs/mdx": 8.1.6
-  "@astrojs/rss": 4.0.19
-  "@astrojs/sitemap": 3.7.5
-  "@astrojs/ts-plugin": ^1.11.0
-  "@axe-core/playwright": ^4.14.0
-  "@changesets/changelog-github": ^1.0.1
-  "@changesets/cli": ^3.0.3
-  "@commitlint/cli": ^21.2.4
-  "@commitlint/config-conventional": ^21.2.4
-  "@iconify-json/tabler": ^1.2.46
-  "@lhci/cli": ^0.16.1
+  "@astrojs/markdown-remark": ^7.4.0
+  "@astrojs/mdx": 8.2.0
+  "@astrojs/rss": 4.0.20
+  "@astrojs/sitemap": 3.7.8
+  "@astrojs/ts-plugin": ^1.11.1
+  "@axe-core/playwright": ^4.14.1
+  "@changesets/changelog-github": ^2.0.1
+  "@changesets/cli": ^3.2.0
+  # Commitprompt 1.1.0 validates commit messages against this config and rejects the
+  # header-breaking-change rule config-conventional 21.3 adds, so commitlint stays on 21.2.4
+  # until Commitprompt implements that rule.
+  "@commitlint/cli": 21.2.4
+  "@commitlint/config-conventional": 21.2.4
+  "@iconify-json/tabler": ^1.2.51
+  "@lhci/cli": ^0.17.0
   "@playwright/test": 1.66.0
   "@santi020k/commitprompt": ^1.1.0
   # Pawl reads Biome's report format, so Biome stays on the exact version pawl declares.
-  "@biomejs/biome": 2.6.8
-  "@santi020k/pawl": 0.5.0
-  "@santi020k/pawl-policy": 0.5.0
-  # The motion studio still renders with Lumen 4; the current site uses the lumen6 catalog and v5 lumen5.
-  "@santi020k/lumen-astro": 4.4.0
+  "@biomejs/biome": 2.6.10
+  "@santi020k/pawl": 1.0.0
+  "@santi020k/pawl-policy": 1.0.0
   "@santi020k/og": 1.2.2
-  "@santi020k/theme": ^3.0.0
-  "@shikijs/transformers": ^4.6.0
+  "@santi020k/theme": ^5.0.1
+  "@shikijs/transformers": ^4.6.1
   "@tailwindcss/typography": ^0.5.20
   "@tailwindcss/vite": ^4.3.5
   "@types/js-yaml": ^4.0.9
@@ -43,24 +44,25 @@ catalog:
   "@types/wawoff2": ^1.0.2
   "@types/hast": ^3.0.5
   "@types/mdast": ^4.0.4
-  "@types/node": ^24.19.2
+  # Node types follow the Node 24 runtime in .nvmrc and engines, not the latest Node major.
+  "@types/node": ^24.19.5
   "@types/unist": ^3.0.3
-  "@vitest/coverage-v8": ^5.1.0
-  "@vitest/ui": ^5.1.0
-  astro: 7.4.12
+  "@vitest/coverage-v8": ^5.1.2
+  "@vitest/ui": ^5.1.2
+  astro: 7.5.1
   astro-icon: ^1.2.0
-  cspell: ^10.5.1
+  cspell: ^10.7.0
   fast-xml-parser: ^5.12.1
   fast-xml-validator: ^1.4.4
   hastscript: ^9.0.3
-  js-yaml: ^5.5.0
-  jsdom: ^31.0.1
-  lint-staged: ^17.6.1
-  markdownlint: 0.42.1
-  mdast-util-directive: ^3.2.0
-  mdast-util-to-markdown: ^2.2.3
+  js-yaml: ^5.6.0
+  jsdom: ^31.3.0
+  lint-staged: ^17.7.0
+  markdownlint: 0.42.2
+  mdast-util-directive: ^3.2.1
+  mdast-util-to-markdown: ^2.2.6
   mdast-util-to-string: ^4.0.0
-  npm-run-all2: ^9.0.4
+  npm-run-all2: ^9.1.0
   parse5: ^8.1.1
   reading-time: ^1.5.0
   rehype-external-links: ^3.0.0
@@ -69,10 +71,11 @@ catalog:
   remark-directive: ^4.0.0
   remark-parse: ^11.0.0
   remark-stringify: ^11.0.0
-  sharp: ^0.35.5
-  subset-font: 2.9.0
+  sharp: ^0.35.6
+  subset-font: 2.10.0
   tailwindcss: ^4.3.5
-  # TypeScript 7 does not yet expose the programmatic API required by Astro and MDX tooling.
+  # TypeScript 7 does not yet expose the programmatic API required by Astro and MDX tooling, and
+  # @astrojs/check 0.9 accepts only TypeScript 5 or 6.
   typescript: ^6.0.3
   unified: ^11.0.5
   unist-util-visit: ^5.2.0
@@ -87,20 +90,21 @@ catalogs:
     "@santi020k/lumen": 5.3.0
     "@santi020k/lumen-astro": 5.3.0
     "@santi020k/lumen-core": 5.3.0
+  # The motion studio films the earlier eras with Lumen 4 and Theme 3; keep them until it is redrawn.
+  motion:
+    "@santi020k/lumen-astro": 4.4.0
+    "@santi020k/theme": ^3.0.0
   lumen6:
     "@santi020k/lumen": 6.1.0
     "@santi020k/lumen-astro": 6.1.0
     "@santi020k/lumen-core": 6.1.0
 minimumReleaseAgeExclude:
-  - "@santi020k/lumen@5.3.0"
-  - "@santi020k/lumen-astro@5.3.0"
-  - "@santi020k/lumen-core@5.3.0"
-  - "@santi020k/lumen@6.1.0"
-  - "@santi020k/lumen-astro@6.1.0"
-  - "@santi020k/lumen-core@6.1.0"
+  - "@santi020k/lumen@5.3.0 || 6.1.0"
+  - "@santi020k/lumen-astro@5.3.0 || 6.1.0"
+  - "@santi020k/lumen-core@5.3.0 || 6.1.0"
   - "@santi020k/og@1.2.2"
-  - "@santi020k/pawl@0.5.0"
-  - "@santi020k/pawl-policy@0.5.0"
+  - "@santi020k/theme@5.0.1"
+  - "@santi020k/theme-core@5.0.1"
   # Firefox 162 fixes page crashes during keyboard navigation and accessibility scans.
   - "@playwright/test@1.66.0"
   - "playwright@1.66.0"
@@ -108,8 +112,6 @@ minimumReleaseAgeExclude:
 overrides:
   # Keep legacy build and release tooling on patched transitive versions until
   # their direct dependencies adopt these releases.
-  # Lighthouse CI only asks this launcher for installed Chrome paths; 0.15 drops rimraf 3 and glob 7.
-  "@lhci/cli>chrome-launcher": 0.15.2
   css-what@<8.1.0: 8.1.0
   katex@<0.18.2: 0.18.2
   postcss-selector-parser@<7.1.6: 7.1.6
@@ -122,5 +124,7 @@ patchedDependencies:
   # The dialog rule `.ui-dialog:has(> [data-slot="dialog-body"]) > * + *` restyled the whole page on
   # every DOM insertion; the same spacing without :has(). Drop when Lumen Core ships the fix.
   "@santi020k/lumen-core@5.3.0": patches/@santi020k__lumen-core@5.3.0.patch
-  # Backport the two Parallel SVG masters until this site moves off Theme 3.
+  # Backport the two Parallel SVG masters until Theme ships them; the current site uses Theme 5 and
+  # the motion studio Theme 3.
   "@santi020k/theme@3.0.0": patches/@santi020k__theme@3.0.0.patch
+  "@santi020k/theme@5.0.1": patches/@santi020k__theme@5.0.1.patch

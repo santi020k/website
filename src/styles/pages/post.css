@@ -43,10 +43,6 @@
   text-decoration: none;
 }
 
-[data-post-stage-byline] a:is(:hover, :focus-visible) {
-  color: hsl(var(--brand));
-}
-
 /* The facts: one quiet, centred row of (Label) value pairs, then the topics as chips. */
 [data-mono-stage][data-post-stage] [data-mono-stage-meta][data-post-stage-meta] {
   display: flex;
@@ -103,12 +99,6 @@
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: -0.01em;
-}
-
-[data-post-fact] :is([data-publication-field="updated"], [data-publication-field="words"]) :is(dt, dd) {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-  font-weight: 400;
 }
 
 [data-post-fact] [data-publication-field="words"]::before {
@@ -394,23 +384,8 @@ main:has([data-article-skip]:focus) {
   border-inline-start: 1px solid hsl(var(--line));
 }
 
-[data-post-page] [data-reading-contents] [data-chapter-sections] a {
-  min-height: 2.25rem;
-  padding-block: 0.4375rem;
-  color: hsl(var(--ink-soft));
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
 [data-post-page] [data-reading-contents] [data-chapter-name] {
   font-size: 0.875rem;
-}
-
-[data-post-page] [data-reading-contents][data-reading-contents] a:is(:hover, [aria-current="location"]),
-[data-post-page] [data-reading-contents] [data-chapter-group][open] > summary,
-[data-post-page] [data-reading-contents] [data-chapter-summary]:hover {
-  color: hsl(var(--ink));
 }
 
 [data-post-page] [data-reading-contents] [data-chapter-sections] a[aria-current="location"]::before {
@@ -515,18 +490,6 @@ main:has([data-article-skip]:focus) {
   text-wrap: balance;
 }
 
-/* One box, so a title that wraps at large text sizes keeps one continuous focus ring. */
-[data-post-series] [data-series-heading] a {
-  display: inline-block;
-  color: inherit;
-  text-decoration: none;
-  transition: color 200ms ease;
-}
-
-[data-post-series] [data-series-heading] a:is(:hover, :focus-visible) {
-  color: hsl(var(--brand));
-}
-
 [data-post-series] [data-series-description] {
   max-width: 36rem;
   margin: 0;
@@ -596,15 +559,6 @@ main:has([data-article-skip]:focus) {
 [data-post-series-row]:focus-visible {
   outline: 2px solid hsl(var(--ink));
   outline-offset: -2px;
-}
-
-/* Fine pointers: the row fills with ink from below (data-mono-row-fill, mono-page.css), so its
-   title, state, and arrow keep the fill's paper colour. */
-@media (hover: hover) and (pointer: fine) {
-  [data-post-series-row][data-mono-row-fill]:is(:hover, :focus-visible)
-    :is([data-post-series-title], [data-post-series-arrow], [data-post-series-state]) {
-    color: inherit;
-  }
 }
 
 /* The article being read: violet index and state, a dot before the title. */
@@ -712,19 +666,6 @@ main:has([data-article-skip]:focus) {
   gap: 0.25rem 1.75rem;
 }
 
-[data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-platforms] a {
-  color: hsl(var(--ink));
-  font-size: 0.875rem;
-}
-
-[data-post-page] [data-article-closing] [data-share-platforms] a svg {
-  color: hsl(var(--ink-soft));
-}
-
-[data-post-page] [data-article-closing] [data-share-platforms] a:is(:hover, :focus-visible) svg {
-  color: inherit;
-}
-
 /* The platforms read as outline pills that fill with ink, like the blog's topic pills. */
 [data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-platforms][data-share-platforms] {
   gap: 0.5rem;
@@ -803,20 +744,6 @@ main:has([data-article-skip]:focus) {
   border-inline-start: 0;
 }
 
-[data-post-page]
-  [data-article-closing]
-  #comments
-  :is([data-discussion-summary], [data-discussion-body] a)[data-discussion-summary],
-[data-post-page] [data-article-closing] #comments [data-discussion-body] a {
-  color: hsl(var(--ink));
-  font-size: 0.875rem;
-}
-
-[data-post-page] [data-article-closing] #comments [data-discussion-summary]:is(:hover, :focus-visible),
-[data-post-page] [data-article-closing] #comments [data-discussion-body] a:is(:hover, :focus-visible) {
-  color: hsl(var(--brand));
-}
-
 [data-post-page] [data-article-closing] #comments [data-discussion-fold][data-discussion-fold] {
   margin-top: 1.25rem;
 }
@@ -889,10 +816,23 @@ main:has([data-article-skip]:focus) {
   flex-shrink: 0;
 }
 
+[data-post-page] [data-article-closing] [data-share-platforms] a svg {
+  color: hsl(var(--ink-soft));
+}
+
+[data-post-page] [data-article-closing] [data-share-platforms] a:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
+
 [data-article-prose] [data-article-references] ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+[data-post-related-list] > li {
+  position: sticky;
+  top: calc(6rem + var(--stack-index, 0) * 1.25rem);
 }
 
 [data-article-prose] [data-article-references] li {
@@ -941,10 +881,6 @@ main:has([data-article-skip]:focus) {
   font-weight: 400;
 }
 
-[data-article-prose] [data-reference-link]:hover :is([data-reference-title], [data-arrow-exchange]) {
-  color: var(--reference-accent);
-}
-
 [data-article-prose] [data-reference-link]:focus-visible {
   outline: 2px solid hsl(var(--ink));
   outline-offset: 4px;
@@ -969,6 +905,262 @@ main:has([data-article-skip]:focus) {
     align-self: center;
     margin: 0;
   }
+}
+
+/* Inline code: ink on the stage colour with a hairline, not a violet chip. */
+[data-post-page] [data-article-prose] :not(pre) > code {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.3125rem;
+  background: hsl(var(--surface));
+  box-shadow: inset 0 0 0 1px hsl(var(--line));
+  color: hsl(var(--ink));
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+[data-post-page] [data-article-prose] a > code {
+  color: inherit;
+}
+
+:root[data-theme="santi020k-dark"] [data-post-page] [data-article-prose] :not(pre) > code {
+  background: hsl(var(--canvas));
+}
+
+/* Quotations read like the studio's single large testimonial: the mark in violet, the words in
+   ink at statement scale, between two hairlines. */
+[data-post-page] [data-article-prose] [data-quote-layout] {
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding-block: 2rem;
+}
+
+/* ─── Related writing: three dated frames ───────────────────────────────────── */
+/* ─── Related writing: stacked story cards ─────────────────────────────────── */
+/* After the reference studio's related stories: each card holds the cover beside its copy on
+   a stage-coloured panel and sticks under the bar, so the next one slides over it and the
+   earlier ones stay as a stack of edges. Short screens, narrow sheets, and print simply list
+   them. */
+[data-post-related-list] {
+  display: grid;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-post-related-card] {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mono-gutter);
+  min-height: min(34rem, calc(100svh - 10rem));
+  padding: clamp(0.625rem, 1vw, 1rem);
+  border-radius: calc(2 * var(--radius-mono));
+  background: hsl(var(--surface));
+  box-shadow: 0 -1.5rem 3rem -2rem hsl(var(--ink) / 0.35);
+}
+
+/* A story without a cover keeps the panel and lets its copy take the whole card. */
+[data-post-related-card]:not(:has(img)) {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+[data-post-related-frame] {
+  height: 100%;
+  min-height: 16rem;
+  border-radius: calc(1.25 * var(--radius-mono));
+}
+
+[data-post-related-copy] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 3rem) clamp(0.75rem, 3vw, 3rem) clamp(1rem, 2vw, 1.5rem) 0;
+}
+
+[data-post-related-card]:not(:has(img)) [data-post-related-copy] {
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+
+[data-post-related-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+[data-post-related-meta] time {
+  color: hsl(var(--ink));
+  font-weight: 500;
+}
+
+[data-post-related-title] {
+  max-width: 16em;
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.625rem, 2.6vw, calc(2.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* The title link stretches over the whole card: one target, named by the title. */
+[data-post-related-link] {
+  color: inherit;
+  text-decoration: none;
+  transition: color 240ms ease;
+}
+
+[data-post-related-link]::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  content: "";
+}
+
+[data-post-related-excerpt] {
+  max-width: 34rem;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+[data-post-related-more].mono-pill {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+[data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-more].mono-pill::before {
+  translate: 0 -25%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (
+    min-width: 40rem
+  ) {
+  [data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-more] [data-roll] > span {
+    translate: 0 calc(-1 * var(--roll-distance));
+  }
+}
+
+[data-post-related-link]:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-frame] img {
+    scale: 1.04;
+  }
+}
+
+[data-post-related-card]:has(a:focus-visible) {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+[data-post-related] [data-related-topic-context] p {
+  margin: 0;
+}
+
+[data-related-topic-list] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-related-topic-list] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--line));
+  text-underline-offset: 0.3em;
+}
+
+[data-post-stage-byline] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-post-fact] :is([data-publication-field="updated"], [data-publication-field="words"]) :is(dt, dd) {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 400;
+}
+
+/* One box, so a title that wraps at large text sizes keeps one continuous focus ring. */
+[data-post-series] [data-series-heading] a {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+[data-post-related-card]:not(:has(img)) [data-post-related-frame] {
+  display: none;
+}
+
+[data-related-topic-list] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+  text-decoration-color: currentcolor;
+}
+
+[data-post-page] [data-reading-contents] [data-chapter-sections] a {
+  min-height: 2.25rem;
+  padding-block: 0.4375rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+[data-post-series] [data-series-heading] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-post-page] [data-reading-contents][data-reading-contents] a:is(:hover, [aria-current="location"]),
+[data-post-page] [data-reading-contents] [data-chapter-group][open] > summary,
+[data-post-page] [data-reading-contents] [data-chapter-summary]:hover {
+  color: hsl(var(--ink));
+}
+
+/* Fine pointers: the row fills with ink from below (data-mono-row-fill, mono-page.css), so its
+   title, state, and arrow keep the fill's paper colour. */
+@media (hover: hover) and (pointer: fine) {
+  [data-post-series-row][data-mono-row-fill]:is(:hover, :focus-visible)
+    :is([data-post-series-title], [data-post-series-arrow], [data-post-series-state]) {
+    color: inherit;
+  }
+}
+
+[data-post-page] [data-article-closing] [data-share-variant="colophon"] [data-share-platforms] a {
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+}
+
+[data-post-page] [data-article-closing] #comments [data-discussion-summary],
+[data-post-page] [data-article-closing] #comments [data-discussion-body] a {
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+}
+
+[data-post-page] [data-article-closing] #comments [data-discussion-summary]:is(:hover, :focus-visible),
+[data-post-page] [data-article-closing] #comments [data-discussion-body] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-article-prose] [data-reference-link]:hover :is([data-reference-title], [data-arrow-exchange]) {
+  color: var(--reference-accent);
 }
 
 /* ─── Code, quotes, and inline code ─────────────────────────────────────────── */
@@ -1192,32 +1384,6 @@ main:has([data-article-skip]:focus) {
   }
 }
 
-/* Inline code: ink on the stage colour with a hairline, not a violet chip. */
-[data-post-page] [data-article-prose] :not(pre) > code {
-  padding: 0.125rem 0.375rem;
-  border-radius: 0.3125rem;
-  background: hsl(var(--surface));
-  box-shadow: inset 0 0 0 1px hsl(var(--line));
-  color: hsl(var(--ink));
-  font-size: 0.875em;
-  font-weight: 500;
-}
-
-:root[data-theme="santi020k-dark"] [data-post-page] [data-article-prose] :not(pre) > code {
-  background: hsl(var(--canvas));
-}
-
-[data-post-page] [data-article-prose] a > code {
-  color: inherit;
-}
-
-/* Quotations read like the studio's single large testimonial: the mark in violet, the words in
-   ink at statement scale, between two hairlines. */
-[data-post-page] [data-article-prose] [data-quote-layout] {
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  padding-block: 2rem;
-}
-
 [data-post-page] [data-article-prose] [data-quote-mark] {
   width: 2rem;
   height: 2rem;
@@ -1250,119 +1416,6 @@ main:has([data-article-skip]:focus) {
   }
 }
 
-/* ─── Related writing: three dated frames ───────────────────────────────────── */
-/* ─── Related writing: stacked story cards ─────────────────────────────────── */
-/* After the reference studio's related stories: each card holds the cover beside its copy on
-   a stage-coloured panel and sticks under the bar, so the next one slides over it and the
-   earlier ones stay as a stack of edges. Short screens, narrow sheets, and print simply list
-   them. */
-[data-post-related-list] {
-  display: grid;
-  gap: clamp(1.5rem, 4vh, 2.5rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-post-related-list] > li {
-  position: sticky;
-  top: calc(6rem + var(--stack-index, 0) * 1.25rem);
-}
-
-[data-post-related-card] {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--mono-gutter);
-  min-height: min(34rem, calc(100svh - 10rem));
-  padding: clamp(0.625rem, 1vw, 1rem);
-  border-radius: calc(2 * var(--radius-mono));
-  background: hsl(var(--surface));
-  box-shadow: 0 -1.5rem 3rem -2rem hsl(var(--ink) / 0.35);
-}
-
-/* A story without a cover keeps the panel and lets its copy take the whole card. */
-[data-post-related-card]:not(:has(img)) {
-  grid-template-columns: minmax(0, 1fr);
-  min-height: 0;
-}
-
-[data-post-related-card]:not(:has(img)) [data-post-related-frame] {
-  display: none;
-}
-
-[data-post-related-card]:not(:has(img)) [data-post-related-copy] {
-  padding: clamp(1.25rem, 3vw, 3rem);
-}
-
-[data-post-related-frame] {
-  height: 100%;
-  min-height: 16rem;
-  border-radius: calc(1.25 * var(--radius-mono));
-}
-
-[data-post-related-copy] {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-  padding: clamp(1.25rem, 3vw, 3rem) clamp(0.75rem, 3vw, 3rem) clamp(1rem, 2vw, 1.5rem) 0;
-}
-
-[data-post-related-meta] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin: 0;
-  color: hsl(var(--ink-soft));
-  font-size: 0.8125rem;
-  line-height: 1.4;
-}
-
-[data-post-related-meta] time {
-  color: hsl(var(--ink));
-  font-weight: 500;
-}
-
-[data-post-related-title] {
-  max-width: 16em;
-  margin: 0;
-  color: hsl(var(--ink));
-  font-size: clamp(1.625rem, 2.6vw, calc(2.5 * var(--u)));
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-
-/* The title link stretches over the whole card: one target, named by the title. */
-[data-post-related-link] {
-  color: inherit;
-  text-decoration: none;
-  transition: color 240ms ease;
-}
-
-[data-post-related-link]::after {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  content: "";
-}
-
-[data-post-related-excerpt] {
-  max-width: 34rem;
-  margin: 0;
-  color: hsl(var(--ink-soft));
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-[data-post-related-more].mono-pill {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
 /* The pill answers the card: its fill rises and its label rolls while the card is hovered. */
 [data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-more].mono-pill {
   background-color: var(--pill-fill);
@@ -1374,64 +1427,8 @@ main:has([data-article-skip]:focus) {
     box-shadow 480ms var(--ease-mono);
 }
 
-[data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-more].mono-pill::before {
-  translate: 0 -25%;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (
-    min-width: 40rem
-  ) {
-  [data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-more] [data-roll] > span {
-    translate: 0 calc(-1 * var(--roll-distance));
-  }
-}
-
 [data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-link] {
   color: hsl(var(--brand));
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-post-related-card]:has(a:is(:hover, :focus-visible)) [data-post-related-frame] img {
-    scale: 1.04;
-  }
-}
-
-[data-post-related-card]:has(a:focus-visible) {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 4px;
-}
-
-[data-post-related-link]:focus-visible {
-  outline: none;
-}
-
-[data-post-related] [data-related-topic-context] p {
-  margin: 0;
-}
-
-[data-related-topic-list] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-related-topic-list] a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: hsl(var(--ink));
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: hsl(var(--line));
-  text-underline-offset: 0.3em;
-}
-
-[data-related-topic-list] a:is(:hover, :focus-visible) {
-  color: hsl(var(--brand));
-  text-decoration-color: currentcolor;
 }
 
 @container mono-page (width < 52rem) {

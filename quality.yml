@@ -12,17 +12,20 @@ tools:
     enabled: true
     check: false
     required: true
-  biome:
-    # pawl runs Biome with the repository baseline through verify:quality below.
-    enabled: true
-    check: false
-    required: true
   santi-og:
     # The required og-images task below supplies this site's non-default config.
     enabled: true
     check: false
     required: true
 tasks:
+  # Quality 3 detects pawl and leaves Biome, ESLint and Prettier to it. This task reports pawl's
+  # findings by file and line; verify:quality, which CI and pre-push call directly, runs it too.
+  pawl:
+    name: Pawl
+    command: pnpm
+    args: [--silent, exec, pawl, check, --ci, --format, json]
+    parser: pawl-json
+    required: true
   og-images:
     name: Open Graph image check
     command: pnpm

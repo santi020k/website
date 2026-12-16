@@ -248,17 +248,22 @@
     & [data-ui-code] > figcaption {
       margin-block: 0;
     }
-
-    /*
-     * Ordinary headers wrap instead of using a fixed three-column grid, where the
-     * non-shrinking language badge overflowed under the copy control at narrow or
-     * enlarged sizes. Metadata stays centered between the dots and the control when
-     * everything fits. Package-manager panels keep their own grid in ui.css.
-     */
-    & [data-ui-code]:not([data-article-code-folio], [data-package-manager-code-tabs] *) > figcaption {
+    & [data-article-code-folio] > figcaption {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      gap: 0.625rem;
+      border-bottom: 0;
+      padding: 0.875rem 1.5rem;
+    }
+
+    & [data-article-code-folio] > figcaption > span:not([aria-hidden]) {
+      flex: 1 1 5rem;
+      flex-wrap: wrap;
+      justify-content: start;
+      gap: 0.25rem 0.75rem;
+      color: hsl(var(--ink-soft));
+      font: 500 0.75rem / 1.6 var(--font-sans);
     }
 
     &
@@ -269,10 +274,6 @@
       justify-content: center;
     }
 
-    & [data-ui-code]:not([data-package-manager-code-tabs] *) > figcaption > [data-ui-code-copy] {
-      margin-inline-start: auto;
-    }
-
     & [data-ui-code-copy] {
       min-inline-size: 44px;
       min-block-size: 44px;
@@ -281,6 +282,27 @@
     /* A pressed-state scale can retarget edge taps outside the button. */
     & [data-ui-code-copy]:is(:hover, :active) {
       transform: none;
+    }
+
+    & [data-article-code-folio] [data-ui-code-copy] {
+      max-inline-size: 100%;
+      white-space: normal;
+      gap: 0.5rem;
+      border-color: transparent;
+      background: transparent;
+      padding-inline: 0.375rem;
+      color: hsl(var(--ink-soft));
+      font: 500 0.75rem / 1.6 var(--font-sans);
+    }
+
+    & [data-article-code-folio] [data-ui-code-copy]:hover,
+    & [data-article-code-folio] [data-ui-code-copy][data-state="copied"] {
+      color: var(--folio-accent);
+      background: hsl(var(--surface) / 0.5);
+    }
+
+    & [data-ui-code]:not([data-package-manager-code-tabs] *) > figcaption > [data-ui-code-copy] {
+      margin-inline-start: auto;
     }
 
     /* Keep Tailwind Typography's pre background from obscuring Lumen's code theme. */
@@ -335,30 +357,11 @@
         --ui-code-bg: var(--shiki-dark-bg, hsl(var(--surface)));
       }
     }
-
-    & [data-article-code-folio] > figcaption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.625rem;
-      border-bottom: 0;
-      padding: 0.875rem 1.5rem;
-    }
-
     & [data-article-code-folio] [data-code-folio-icon] {
       width: 1rem;
       height: 1rem;
       flex: 0 0 auto;
       color: var(--folio-accent);
-    }
-
-    & [data-article-code-folio] > figcaption > span:not([aria-hidden]) {
-      flex: 1 1 5rem;
-      flex-wrap: wrap;
-      justify-content: start;
-      gap: 0.25rem 0.75rem;
-      color: hsl(var(--ink-soft));
-      font: 500 0.75rem / 1.6 var(--font-sans);
     }
 
     & [data-article-code-folio] [data-prose-code-language] {
@@ -377,23 +380,6 @@
     & [data-article-code-folio] .ui-code__label {
       white-space: normal;
       overflow-wrap: anywhere;
-    }
-
-    & [data-article-code-folio] [data-ui-code-copy] {
-      max-inline-size: 100%;
-      white-space: normal;
-      gap: 0.5rem;
-      border-color: transparent;
-      background: transparent;
-      padding-inline: 0.375rem;
-      color: hsl(var(--ink-soft));
-      font: 500 0.75rem / 1.6 var(--font-sans);
-    }
-
-    & [data-article-code-folio] [data-ui-code-copy]:hover,
-    & [data-article-code-folio] [data-ui-code-copy][data-state="copied"] {
-      color: var(--folio-accent);
-      background: hsl(var(--surface) / 0.5);
     }
 
     & [data-article-code-folio] [data-ui-code-copy][data-state="error"] {
@@ -563,6 +549,18 @@
       color: hsl(var(--ink));
     }
 
+    /*
+     * Ordinary headers wrap instead of using a fixed three-column grid, where the
+     * non-shrinking language badge overflowed under the copy control at narrow or
+     * enlarged sizes. Metadata stays centered between the dots and the control when
+     * everything fits. Package-manager panels keep their own grid in ui.css.
+     */
+    & [data-ui-code]:not([data-article-code-folio], [data-package-manager-code-tabs] *) > figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     & [data-figure-copy] {
       min-width: 0;
       min-height: 6.875rem;
@@ -692,10 +690,19 @@
       overscroll-behavior-inline: contain;
     }
 
+    @variant dark {
+      & [data-prose-table] {
+        --table-folio-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
+      }
+    }
     & [data-article-table-folio] > [data-prose-table] {
       margin: 0;
       border: 0;
       border-radius: inherit;
+    }
+    & [data-prose-table]:focus-visible {
+      outline: 2px solid hsl(var(--accent));
+      outline-offset: 4px;
     }
 
     & [data-article-table-folio]:has(> [data-scroll-cue-message]:not([hidden])) > [data-prose-table] {
@@ -708,13 +715,6 @@
       padding: 0.8125rem 1.25rem;
       font: 400 0.75rem / 1.6 var(--font-sans);
     }
-
-    @variant dark {
-      & [data-prose-table] {
-        --table-folio-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
-      }
-    }
-
     & [data-prose-table] table {
       width: 100%;
       margin: 0;
@@ -807,11 +807,6 @@
         white-space: normal;
       }
     }
-
-    & [data-prose-table]:focus-visible {
-      outline: 2px solid hsl(var(--accent));
-      outline-offset: 4px;
-    }
     & :is([data-project-ledger], [data-checklist-ledger]) {
       container: prose-ledger / inline-size;
       margin-block: 1.5rem;
@@ -828,9 +823,6 @@
     & :is([data-project-ledger], [data-checklist-ledger]) > li {
       margin: 0;
       padding: 1.625rem 0;
-    }
-    & :is([data-project-ledger], [data-checklist-ledger]) > li + li {
-      border-top: 1px solid hsl(var(--line));
     }
     & :is([data-project-ledger-row], [data-checklist-ledger-row]) {
       display: grid;
@@ -872,6 +864,9 @@
       font-size: 0.9375rem;
       line-height: 1.733;
     }
+    & :is([data-project-ledger-detail], [data-checklist-ledger-detail]) > p + p {
+      margin-top: 1rem;
+    }
     &
       :is([data-project-ledger], [data-checklist-ledger])
       :is([data-project-ledger-detail], [data-checklist-ledger-detail])
@@ -880,9 +875,6 @@
       color: inherit;
       font-size: inherit;
       line-height: inherit;
-    }
-    & :is([data-project-ledger-detail], [data-checklist-ledger-detail]) > p + p {
-      margin-top: 1rem;
     }
     @container prose-ledger (width < 32.5rem) {
       & :is([data-project-ledger-split], [data-checklist-ledger-split]) {
@@ -909,6 +901,9 @@
     /* Checklist ledger keeps the shared composition with a smaller article label column. */
     & [data-checklist-ledger] > li {
       padding: 1.4375rem 0 1.4375rem 0.5rem;
+    }
+    & :is([data-project-ledger], [data-checklist-ledger]) > li + li {
+      border-top: 1px solid hsl(var(--line));
     }
     & [data-checklist-ledger-split] {
       grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.7fr);

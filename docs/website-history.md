@@ -123,7 +123,7 @@ and deployment paths. The v5 archive app lives in `apps/v5`; v1–v4 are frozen 
 `packages/website-history/archives/`. The era metadata, the shared Astro setup
 (`astro-config.mjs`), and the output transformations live in `packages/website-history`.
 
-- `pnpm install`: install the entire workspace with Node 24 and pnpm 11.
+- `pnpm install`: install the entire workspace with Node 24 and pnpm 12.
 - `pnpm run build`: generate current assets, build the current site and `apps/v5` with
   Turborepo, unpack each frozen era into `dist/vN/`, then assemble one static `dist/`
   deployment. `apps/v5/turbo.json` caches its `dist/`, so a rebuild replays an unchanged era

@@ -267,6 +267,34 @@
   @apply motion-reduce:transition-none;
 }
 
+@utility btn-primary {
+  @apply site-action border-ink bg-ink text-surface;
+  &:hover {
+    background: hsl(var(--ink-soft));
+  }
+}
+
+@utility btn-secondary {
+  @apply site-action border-line/65 bg-surface text-ink;
+  &:hover {
+    background: hsl(var(--surface-muted));
+  }
+}
+
+@utility btn-ghost {
+  @apply site-action border-transparent bg-transparent text-ink;
+  &:hover {
+    background: hsl(var(--surface-muted));
+  }
+}
+
+@utility btn-inline {
+  @apply site-action rounded-none border-transparent bg-transparent px-0 text-ink;
+  &:hover {
+    color: hsl(var(--brand));
+  }
+}
+
 /* One visual contract for Lumen copy controls and native article sharing. */
 @utility article-copy-action {
   @apply site-action;
@@ -282,10 +310,6 @@
   line-height: 1.6;
   text-align: start;
 
-  :root[data-theme="santi020k-dark"] & {
-    --copy-action-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
-  }
-
   &:is(:hover, :focus-visible),
   &.copied {
     border-color: var(--copy-action-accent);
@@ -294,20 +318,14 @@
     text-decoration: none;
   }
 
-  &:is(:hover, :focus-visible, .copied) [data-copy-action-icon] {
-    background: var(--copy-action-accent);
-    color: hsl(var(--surface));
+  :root[data-theme="santi020k-dark"] & {
+    --copy-action-accent: color-mix(in srgb, hsl(var(--accent)) 80%, hsl(var(--ink)));
   }
 
   &[data-link-recovery-active] {
     border-color: hsl(var(--danger));
     background: hsl(var(--surface));
     color: hsl(var(--ink));
-  }
-
-  &[data-link-recovery-active] [data-copy-action-icon] {
-    background: color-mix(in srgb, hsl(var(--danger)) 12%, hsl(var(--surface)));
-    color: hsl(var(--danger));
   }
 
   & > span {
@@ -337,6 +355,16 @@
       color 180ms ease;
   }
 
+  &:is(:hover, :focus-visible, .copied) [data-copy-action-icon] {
+    background: var(--copy-action-accent);
+    color: hsl(var(--surface));
+  }
+
+  &[data-link-recovery-active] [data-copy-action-icon] {
+    background: color-mix(in srgb, hsl(var(--danger)) 12%, hsl(var(--surface)));
+    color: hsl(var(--danger));
+  }
+
   & :is([data-copy-icon], [data-share-icon], [data-check-icon]) {
     width: 1.125rem;
     height: 1.125rem;
@@ -357,34 +385,6 @@
       background: ButtonFace;
       color: ButtonText;
     }
-  }
-}
-
-@utility btn-primary {
-  @apply site-action border-ink bg-ink text-surface;
-  &:hover {
-    background: hsl(var(--ink-soft));
-  }
-}
-
-@utility btn-secondary {
-  @apply site-action border-line/65 bg-surface text-ink;
-  &:hover {
-    background: hsl(var(--surface-muted));
-  }
-}
-
-@utility btn-ghost {
-  @apply site-action border-transparent bg-transparent text-ink;
-  &:hover {
-    background: hsl(var(--surface-muted));
-  }
-}
-
-@utility btn-inline {
-  @apply site-action rounded-none border-transparent bg-transparent px-0 text-ink;
-  &:hover {
-    color: hsl(var(--brand));
   }
 }
 
@@ -433,6 +433,9 @@ a[data-text-link] {
   text-decoration: none;
   transition: color 480ms cubic-bezier(0.25, 0.8, 0.25, 1);
 }
+a[data-text-link]:focus-visible {
+  color: var(--text-link-emphasis);
+}
 :root[data-theme="santi020k-dark"] a[data-text-link] {
   --text-link-emphasis: hsl(var(--accent));
 }
@@ -444,9 +447,6 @@ a[data-text-link] > [data-text-link-label] {
   background-position: left bottom;
   background-size: 0% 1px;
   transition: background-size 480ms cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-a[data-text-link]:focus-visible {
-  color: var(--text-link-emphasis);
 }
 a[data-text-link]:focus-visible > [data-text-link-label] {
   background-size: 100% 1px;

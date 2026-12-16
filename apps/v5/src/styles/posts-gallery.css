@@ -107,12 +107,6 @@
   font-weight: 600;
   line-height: 1.5;
 }
-[data-post-gallery-card] > a:is(:hover, :focus-visible) h3 {
-  color: hsl(var(--brand));
-}
-[data-theme="santi020k-dark"] [data-post-gallery-card] > a:is(:hover, :focus-visible) h3 {
-  color: hsl(var(--accent));
-}
 @media (prefers-reduced-motion: no-preference) {
   [data-post-gallery-card] h3 {
     transition: color 180ms ease;
@@ -207,6 +201,12 @@
 [data-post-gallery-grid="chapters"] h3 {
   max-width: 40ch;
   font-size: 1.625rem;
+}
+[data-post-gallery-card] > a:is(:hover, :focus-visible) h3 {
+  color: hsl(var(--brand));
+}
+[data-theme="santi020k-dark"] [data-post-gallery-card] > a:is(:hover, :focus-visible) h3 {
+  color: hsl(var(--accent));
 }
 [data-post-gallery-grid="chapters"] [data-post-gallery-copy] > p {
   max-width: 68ch;

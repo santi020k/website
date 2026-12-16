@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   impact:
-    name: Quality v2 impact shadow
+    name: Quality impact shadow
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - name: Install pinned Quality CLI
         run: |
-          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh -o "$RUNNER_TEMP/install-quality.sh"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/santi020k/quality/0a63ab1801cb6f777dfc8d9cfc673eb2494279a4/install.sh -o "$RUNNER_TEMP/install-quality.sh"
           sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality "v$(cat .quality-version)"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Set up Node.js for impact regression tests
@@ -79,7 +79,7 @@ jobs:
 
       - name: Run Astro Doctor on the changed code
         if: steps.changes.outputs.full == 'true' && github.event_name == 'pull_request'
-        uses: santi020k/astro-doctor@69a859a26a22de46a0da6b71cd1e894434d80c1f # v1
+        uses: santi020k/astro-doctor@49c118c4498b8c94b4ea7193e53719cad418c6fe # v2
         with:
           comment: "false"
           diff-only: "true"
@@ -87,7 +87,7 @@ jobs:
 
       - name: Set up pnpm workspace
         if: steps.changes.outputs.checks == 'true'
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
         with:
           node-version: 24.x
           # Archive and motion lint and type-check results are Turbo tasks; an unchanged
@@ -147,7 +147,7 @@ jobs:
 
       - name: Set up pnpm workspace
         if: steps.changes.outputs.full == 'true'
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
         with:
           node-version: 24.x
 
@@ -220,7 +220,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
         with:
           node-version: 24.x
 
@@ -278,7 +278,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
         with:
           node-version: 24.x
 

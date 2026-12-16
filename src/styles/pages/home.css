@@ -272,6 +272,10 @@
   transform-origin: 0 50%;
 }
 
+[data-mono-hero-line] > span {
+  display: inline-block;
+}
+
 [data-mono-hero-dots] span:last-child {
   background: hsl(var(--brand));
 }
@@ -362,10 +366,6 @@
 
 [data-mono-hero-line][data-line="Molina"] {
   grid-column: 3 / 5;
-}
-
-[data-mono-hero-line] > span {
-  display: inline-block;
 }
 
 /* The purple period ties the name to the santi020k. wordmark. */

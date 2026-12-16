@@ -8,7 +8,7 @@ local assets, one paused GSAP timeline, an interactive preview, and local
 
 ## Preview and export
 
-Use the repository's Node 24 and pnpm 11 versions, from the repository root:
+Use the repository's Node 24 and pnpm 12 versions, from the repository root:
 
 ```bash
 pnpm --filter @santi020k/website-motion dev
@@ -102,7 +102,8 @@ indexable history page. Attribution: [Santiago Molina](https://santi020k.com).
 
 `pnpm run verify:fast` checks the studio alongside the website and archives,
 including its own build and browser tests. `check:composition` additionally checks
-all export formats with HyperFrames. Tests verify local assets, chapter text and
+all export formats with HyperFrames; since HyperFrames 0.10 it reads the soundtrack with
+FFprobe, so it needs FFmpeg installed like the renders do. Tests verify local assets, chapter text and
 layout, deterministic seeking, keyboard controls, reduced motion, music playback
 and recovery, and preview accessibility. They save temporary representative stills
 under `renders/stills/`, including both bookends in every format.

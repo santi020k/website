@@ -40,10 +40,10 @@
 }
 
 /* Focus draws the fill, so the ring can sit closer. */
+[data-stack-connections-list] a[data-mono-row-fill]:focus-visible,
 :is([data-technology-links], [data-technology-matches-list])
   [data-technology-item]
-  > a[data-mono-row-fill]:focus-visible,
-[data-stack-connections-list] a[data-mono-row-fill]:focus-visible {
+  > a[data-mono-row-fill]:focus-visible {
   outline-offset: 3px;
 }
 

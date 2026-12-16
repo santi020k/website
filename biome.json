@@ -38,7 +38,14 @@
         "useConsistentHeadingLevel": "error",
         "useFencedCodeLanguage": "error",
         "useIncludes": "warn",
-        "useNullishCoalescing": "warn",
+        "useNullishCoalescing": {
+          "level": "warn",
+          "options": {
+            "ignorePrimitives": {
+              "string": true
+            }
+          }
+        },
         "usePromiseRejectErrors": "error",
         "useStringStartsEndsWith": "warn"
       },
@@ -79,6 +86,19 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["**/*.vue", "**/*.svelte", "**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off"
+          },
+          "style": {
+            "useImportType": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["scripts/**", "**/scripts/**", "**/bin/**"],
       "linter": {

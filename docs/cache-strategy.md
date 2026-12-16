@@ -195,11 +195,12 @@ and corrupted outputs; run it with `pnpm run test` and `pnpm run check:og` after
 - Feed/sitemap updates need to propagate quickly for SEO freshness.
 - HTML can be served stale briefly while the CDN refreshes in background.
 
-## Quality v2 impact rollout
+## Quality impact rollout
 
-`.quality-version` pins CLI 2.1.0, the first release whose `quality.yml` accepts the `biome`
-tool that pawl runs; shared workflow setup and the installer stay pinned to the immutable v2.0.0
-release commit. `quality-impact.json` describes the
+`.quality-version` pins CLI 3.0.0, which reads pawl 1's JSON report through the `pawl` task in
+`quality.yml`; shared workflow setup and the installer stay pinned to the immutable v3.0.0
+release commit. Quality 3 verifies only impact plans it made, so regenerate stored plans after
+changing the pin. `quality-impact.json` describes the
 current site, historical sites, motion studio, assembled build, browser checks,
 Lighthouse, documentation and fresh dependency audit. Shared or unknown paths select the
 full graph. Build consumers follow their prerequisites. Quality plans commands;

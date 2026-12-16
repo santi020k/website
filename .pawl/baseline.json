@@ -45,9 +45,6 @@
       "no-await-in-loop": 2,
       "pawl/format": 1
     },
-    "apps/motion/src/components/ProductFilm.astro": {
-      "pawl/format": 1
-    },
     "apps/motion/src/pages/[format].astro": {
       "no-shadow": 1
     },
@@ -59,7 +56,6 @@
       "pawl/format": 1
     },
     "apps/motion/src/scripts/timeline.ts": {
-      "no-void": 2,
       "pawl/format": 1
     },
     "apps/motion/src/styles/brand-bookend.css": {
@@ -99,15 +95,11 @@
     "apps/v5/src/assets/photos/portraits/README.md": {
       "pawl/format": 1
     },
-    "apps/v5/src/components/pages/home/home-product-film.ts": {
-      "no-void": 1
-    },
     "apps/v5/src/components/search/index-loader.ts": {
       "require-await": 1
     },
     "apps/v5/src/components/search/site-search.ts": {
-      "no-shadow": 1,
-      "no-void": 6
+      "no-shadow": 1
     },
     "apps/v5/src/content.config.ts": {
       "no-shadow": 2
@@ -607,41 +599,8 @@
     "apps/v5/src/styles/article-print.css": {
       "biome:complexity/noImportantStyles": 3
     },
-    "apps/v5/src/styles/pages/about.css": {
-      "biome:style/noDescendingSpecificity": 6
-    },
-    "apps/v5/src/styles/pages/history.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
-    "apps/v5/src/styles/pages/home.css": {
-      "biome:style/noDescendingSpecificity": 3
-    },
-    "apps/v5/src/styles/pages/resume.css": {
-      "biome:style/noDescendingSpecificity": 11
-    },
-    "apps/v5/src/styles/pages/travel-country.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
-    "apps/v5/src/styles/pages/work.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
     "apps/v5/src/styles/partials/base.css": {
       "biome:complexity/noImportantStyles": 1
-    },
-    "apps/v5/src/styles/partials/footer.css": {
-      "biome:style/noDescendingSpecificity": 4
-    },
-    "apps/v5/src/styles/partials/nav.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
-    "apps/v5/src/styles/partials/utilities.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
-    "apps/v5/src/styles/posts-gallery.css": {
-      "biome:style/noDescendingSpecificity": 2
-    },
-    "apps/v5/src/styles/prose.css": {
-      "biome:style/noDescendingSpecificity": 9
     },
     "apps/v5/src/utils/content-translations.ts": {
       "no-shadow": 1,
@@ -715,7 +674,6 @@
     },
     "public/sw.js": {
       "no-shadow": 4,
-      "no-void": 2,
       "pawl/format": 1,
       "unicorn/no-useless-undefined": 5
     },
@@ -843,9 +801,6 @@
       "no-await-in-loop": 1,
       "require-await": 1
     },
-    "scripts/js/generate-favicons.mjs": {
-      "pawl/format": 1
-    },
     "scripts/js/generate-fonts.mjs": {
       "no-await-in-loop": 1,
       "pawl/format": 1
@@ -914,12 +869,6 @@
     "src/components/article/reading-chapter-opener.ts": {
       "pawl/format": 1
     },
-    "src/components/article/reading-contents.ts": {
-      "pawl/format": 1
-    },
-    "src/components/article/ReadingChapterOpener.astro": {
-      "pawl/organize-imports": 1
-    },
     "src/components/article/ReadingContents.astro": {
       "pawl/organize-imports": 1
     },
@@ -957,12 +906,6 @@
     "src/components/molecules/ResumeEvidenceNote.astro": {
       "pawl/organize-imports": 1
     },
-    "src/components/motion/row-cover.ts": {
-      "no-void": 1
-    },
-    "src/components/pages/home/home-product-film.ts": {
-      "no-void": 2
-    },
     "src/components/project/ProjectEvidenceBrief.astro": {
       "pawl/format": 1,
       "pawl/organize-imports": 1
@@ -982,8 +925,7 @@
       "require-await": 1
     },
     "src/components/search/site-search.ts": {
-      "no-shadow": 1,
-      "no-void": 6
+      "no-shadow": 1
     },
     "src/components/shared/CloudflareAnalytics.astro": {
       "pawl/format": 1
@@ -1489,10 +1431,6 @@
       "pawl/organize-imports": 1,
       "unicorn/no-useless-undefined": 1
     },
-    "src/data/social-pages.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
     "src/data/travel.ts": {
       "pawl/format": 1
     },
@@ -1509,10 +1447,6 @@
     },
     "src/i18n/__tests__/route-twins.test.ts": {
       "pawl/format": 1
-    },
-    "src/i18n/__tests__/work-with-me.test.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
     },
     "src/i18n/article-copy.ts": {
       "pawl/format": 1
@@ -1535,9 +1469,6 @@
     },
     "src/i18n/project-story.ts": {
       "pawl/format": 1
-    },
-    "src/i18n/work-with-me.ts": {
-      "pawl/organize-imports": 1
     },
     "src/loaders/speaking.ts": {
       "pawl/format": 1
@@ -1660,77 +1591,29 @@
     "src/styles/components/package-manager-code-tabs.css": {
       "pawl/format": 1
     },
-    "src/styles/pages/about.css": {
-      "biome:style/noDescendingSpecificity": 13
-    },
     "src/styles/pages/blog-indexes.css": {
-      "biome:style/noDescendingSpecificity": 5,
       "biome:suspicious/noDuplicateProperties": 4
     },
     "src/styles/pages/case-study.css": {
-      "biome:style/noDescendingSpecificity": 3,
       "biome:suspicious/noDuplicateProperties": 4
     },
-    "src/styles/pages/contact-rows.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
     "src/styles/pages/contact.css": {
-      "biome:style/noDescendingSpecificity": 7,
       "biome:suspicious/noDuplicateProperties": 3
     },
-    "src/styles/pages/home.css": {
-      "biome:style/noDescendingSpecificity": 2
-    },
     "src/styles/pages/legal.css": {
-      "biome:complexity/noImportantStyles": 1,
-      "biome:style/noDescendingSpecificity": 1
-    },
-    "src/styles/pages/portfolio-rows.css": {
-      "biome:style/noDescendingSpecificity": 2
-    },
-    "src/styles/pages/portfolio.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
-    "src/styles/pages/post-series.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
-    "src/styles/pages/post.css": {
-      "biome:style/noDescendingSpecificity": 9
-    },
-    "src/styles/pages/profile.css": {
-      "biome:style/noDescendingSpecificity": 2
-    },
-    "src/styles/pages/projects.css": {
-      "biome:style/noDescendingSpecificity": 1
+      "biome:complexity/noImportantStyles": 1
     },
     "src/styles/pages/resume.css": {
-      "biome:style/noDescendingSpecificity": 11,
       "biome:suspicious/noDuplicateProperties": 9
-    },
-    "src/styles/pages/speaking.css": {
-      "biome:style/noDescendingSpecificity": 9
-    },
-    "src/styles/pages/technology-rows.css": {
-      "biome:style/noDescendingSpecificity": 1
     },
     "src/styles/partials/base.css": {
       "biome:complexity/noImportantStyles": 1
     },
     "src/styles/partials/footer.css": {
-      "biome:complexity/noImportantStyles": 1,
-      "biome:style/noDescendingSpecificity": 4
+      "biome:complexity/noImportantStyles": 1
     },
     "src/styles/partials/mono.css": {
       "biome:suspicious/noDuplicateProperties": 2
-    },
-    "src/styles/partials/nav.css": {
-      "biome:style/noDescendingSpecificity": 8
-    },
-    "src/styles/partials/utilities.css": {
-      "biome:style/noDescendingSpecificity": 1
-    },
-    "src/styles/prose.css": {
-      "biome:style/noDescendingSpecificity": 8
     },
     "src/types/index.ts": {
       "pawl/format": 1,
@@ -1806,9 +1689,6 @@
       "pawl/format": 1,
       "prefer-template": 3
     },
-    "src/utils/__tests__/project-writing.test.ts": {
-      "pawl/format": 1
-    },
     "src/utils/__tests__/reading-chapters.test.ts": {
       "pawl/format": 1,
       "pawl/organize-imports": 1
@@ -1837,7 +1717,6 @@
     },
     "src/utils/__tests__/service-worker.test.ts": {
       "no-await-in-loop": 1,
-      "no-void": 7,
       "pawl/format": 1,
       "unicorn/no-useless-undefined": 7
     },
@@ -1944,7 +1823,6 @@
     },
     "src/utils/webmentions-fetch.ts": {
       "no-await-in-loop": 1,
-      "no-void": 1,
       "pawl/format": 1,
       "pawl/organize-imports": 1
     },
@@ -2157,8 +2035,7 @@
       "no-await-in-loop": 4
     },
     "tests/article/reading-without-javascript.spec.ts": {
-      "no-await-in-loop": 4,
-      "pawl/format": 1
+      "no-await-in-loop": 4
     },
     "tests/article/related-writing-header.spec.ts": {
       "no-await-in-loop": 4
@@ -2262,10 +2139,6 @@
       "unicorn/prefer-number-properties": 1
     },
     "tests/helpers/clipboard.ts": {
-      "pawl/format": 1
-    },
-    "tests/helpers/offline-preview.ts": {
-      "no-void": 1,
       "pawl/format": 1
     },
     "tests/helpers/sharing.ts": {
@@ -2416,10 +2289,6 @@
     "tests/project/project-preview-viewer.spec.ts": {
       "no-await-in-loop": 3
     },
-    "tests/project/project-purposes.spec.ts": {
-      "biome:performance/useDomNodeTextContent": 1,
-      "no-await-in-loop": 2
-    },
     "tests/project/project-reading-brief.spec.ts": {
       "no-await-in-loop": 4,
       "pawl/format": 1
@@ -2443,8 +2312,7 @@
     },
     "tests/project/project-story-pair.spec.ts": {
       "biome:performance/useDomNodeTextContent": 2,
-      "no-await-in-loop": 5,
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tests/project/project-synthesis.spec.ts": {
       "no-await-in-loop": 2
@@ -2467,14 +2335,7 @@
       "pawl/format": 1
     },
     "tests/search/search-empty-state.spec.ts": {
-      "no-await-in-loop": 3,
-      "pawl/format": 1
-    },
-    "tests/search/search-full-text.spec.ts": {
-      "pawl/format": 1
-    },
-    "tests/search/search-layout.spec.ts": {
-      "pawl/format": 1
+      "no-await-in-loop": 3
     },
     "tests/search/search-lifecycle.spec.ts": {
       "no-await-in-loop": 3,
@@ -2595,15 +2456,11 @@
       "pawl/format": 1
     },
     "tests/site/service-worker.spec.ts": {
-      "no-await-in-loop": 5,
-      "pawl/format": 1
+      "no-await-in-loop": 5
     },
     "tests/site/site-resources.spec.ts": {
       "no-await-in-loop": 5,
       "no-shadow": 1
-    },
-    "tests/site/sitemap.spec.ts": {
-      "pawl/format": 1
     },
     "tests/site/stat-cards.spec.ts": {
       "no-await-in-loop": 2
@@ -2618,8 +2475,7 @@
       "no-shadow": 2
     },
     "tests/site/view-transitions.spec.ts": {
-      "no-await-in-loop": 3,
-      "no-void": 1
+      "no-await-in-loop": 3
     },
     "tests/technology/technology-catalog-first.spec.ts": {
       "no-await-in-loop": 3
@@ -2664,1435 +2520,1813 @@
   "tests": {
     "apps/motion/tests/film.spec.ts": {
       "assertions": 35,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "apps/motion/tests/products.spec.ts": {
       "assertions": 8,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "apps/v5/tests/accessibility-guide/dialog.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "apps/v5/tests/accessibility-guide/scan.spec.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "apps/v5/tests/accessibility-guide/skip-link.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/announce-published-posts.test.ts": {
       "assertions": 16,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/apply-script-policy.test.ts": {
       "assertions": 31,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/archive-cache-context.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/audit-built-pages.test.ts": {
       "assertions": 24,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/capture-website-history.test.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/check-scheduled-posts.test.ts": {
       "assertions": 22,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/check-webmentions.test.ts": {
       "assertions": 21,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/ci-change-detection.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/cloudflare-redirects.test.ts": {
       "assertions": 29,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/country-content-lint.test.ts": {
       "assertions": 8,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/cover-image-render.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/dependency-security.test.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/favicon-ico.test.ts": {
-      "assertions": 14,
-      "skipped": 0
+      "assertions": 19,
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/frontmatter.test.ts": {
       "assertions": 6,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/generate-localized-error-pages.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/generate-offline-worker.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/generate-project-images.test.ts": {
-      "assertions": 60,
-      "skipped": 0
+      "assertions": 66,
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/lint-markdown.test.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/redirects-pages.test.ts": {
       "assertions": 2,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/resume-source-fingerprint.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/sitemap.test.ts": {
       "assertions": 36,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/task-runtime-cache.test.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/technology-social-image.test.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/title-only-drafts.test.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/translation-source.test.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "scripts/js/__tests__/webmentions-render.test.ts": {
       "assertions": 37,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/components/search/__tests__/recent-searches.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/components/search/__tests__/row-entrances.test.ts": {
       "assertions": 6,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/config/__tests__/content-sitemap.test.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/data/__tests__/blog-topics.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/data/__tests__/profile.test.ts": {
       "assertions": 8,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/data/__tests__/project.test.ts": {
       "assertions": 42,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/data/__tests__/series.test.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/data/__tests__/social-pages.test.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/data/__tests__/travel-notes-schema.test.ts": {
       "assertions": 14,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/i18n/__tests__/collection-copy.test.ts": {
       "assertions": 50,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/i18n/__tests__/messages.test.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/i18n/__tests__/page-source-coverage.test.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/i18n/__tests__/pages.test.ts": {
       "assertions": 24,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/i18n/__tests__/paths.test.ts": {
       "assertions": 26,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/i18n/__tests__/route-twins.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/i18n/__tests__/topic-copy.test.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/i18n/__tests__/work-with-me.test.ts": {
-      "assertions": 26,
-      "skipped": 0
+      "assertions": 28,
+      "skipped": 0,
+      "masks": 0
     },
     "src/loaders/__tests__/loaders.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/article-checklists.test.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/article-figures.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/article-headings.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/article-opening.test.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/article-quotes.test.ts": {
       "assertions": 10,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/article-references.test.ts": {
       "assertions": 39,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/code-token-classes.test.ts": {
       "assertions": 8,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/external-link-rel.test.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/lumen-code.test.ts": {
       "assertions": 36,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/plugins.test.ts": {
       "assertions": 34,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/print-references.test.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/project-ledger.test.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/plugins/__tests__/readable-tables.test.ts": {
-      "assertions": 11,
-      "skipped": 0
+      "assertions": 14,
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/archive-indexing.test.ts": {
       "assertions": 6,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/article-code.test.ts": {
       "assertions": 34,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/article-control-language.test.ts": {
       "assertions": 32,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/article-page-imprint.test.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/article-publication.test.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/built-page.test.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/content-date.test.ts": {
       "assertions": 4,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/content-dates.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/content-translations.test.ts": {
-      "assertions": 26,
-      "skipped": 0
+      "assertions": 28,
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/content.test.ts": {
       "assertions": 29,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/date.test.ts": {
       "assertions": 21,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/feed-content.test.ts": {
       "assertions": 29,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/feed-html.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/frozen-archive.test.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/full-text-search.test.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/generate-og-images.test.ts": {
-      "assertions": 77,
-      "skipped": 0
+      "assertions": 78,
+      "skipped": 0,
+      "masks": 1
     },
     "src/utils/__tests__/git.test.ts": {
       "assertions": 2,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/home-product-film.test.ts": {
       "assertions": 26,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/llms.test.ts": {
       "assertions": 6,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/logo-optics.test.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/og-cache-portability.test.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/og-draft-assets.test.ts": {
       "assertions": 4,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/opening-focus.test.ts": {
       "assertions": 10,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/pagination.test.ts": {
       "assertions": 14,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/portfolio-metric.test.ts": {
       "assertions": 18,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/posts.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/project-brand.test.ts": {
       "assertions": 16,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/project-cover.test.ts": {
       "assertions": 6,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/project-meta.test.ts": {
-      "assertions": 39,
-      "skipped": 0
+      "assertions": 41,
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/project-reading-brief.test.ts": {
       "assertions": 16,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/project-writing.test.ts": {
       "assertions": 4,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/reading-chapters.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/reading-time.test.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/related-posts.test.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/render-og-card.test.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/responsive-image.test.ts": {
       "assertions": 6,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/reveal-press.test.ts": {
       "assertions": 10,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/route-motion.test.ts": {
       "assertions": 23,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/search.test.ts": {
       "assertions": 49,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/security-txt.test.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/seo.test.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/series-reading-note.test.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/series.test.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/service-worker.test.ts": {
       "assertions": 193,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/site-config.test.ts": {
       "assertions": 6,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/social-image.test.ts": {
       "assertions": 25,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/tags.test.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/technologies.test.ts": {
       "assertions": 22,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/translated-headings.test.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/translation-corpus.test.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/utils.test.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/webmentions-fetch.test.ts": {
       "assertions": 53,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "src/utils/__tests__/website-history.test.ts": {
       "assertions": 37,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/about/about-collaboration.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/about/about-exploration.spec.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/about/about-organization-index.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/about/about-personal-design.spec.ts": {
-      "assertions": 38,
-      "skipped": 0
+      "assertions": 43,
+      "skipped": 0,
+      "masks": 0
+    },
+    "tests/about/about-portrait.spec.ts": {
+      "assertions": 19,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/about/about-profile-highlights.spec.ts": {
       "assertions": 14,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/about/about-working-modes.spec.ts": {
       "assertions": 8,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/about/about.spec.ts": {
-      "assertions": 52,
-      "skipped": 0
+      "assertions": 60,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/about/family-photography.spec.ts": {
       "assertions": 25,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/accessibility-guide/content.spec.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/accessibility-guide/dialog.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/accessibility-guide/scan.spec.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/accessibility-guide/skip-link.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/accessibility/accessibility-helper.spec.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/accessibility/accessibility-statement.spec.ts": {
       "assertions": 6,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/accessibility/accessibility-states.spec.ts": {
       "assertions": 25,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/accessibility/recovery-state-accessibility.spec.ts": {
       "assertions": 37,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/archive/archive-keyboard.spec.ts": {
       "assertions": 48,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 1
     },
     "tests/archive/archive-top-banner.spec.ts": {
       "assertions": 34,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/archive/archive-utility-controls.spec.ts": {
       "assertions": 57,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/archive/legacy-article-content.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/archive/legacy-card-interactions.spec.ts": {
       "assertions": 29,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 2
     },
     "tests/archive/legacy-project-reflow.spec.ts": {
       "assertions": 23,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/archive/older-page-reading.spec.ts": {
       "assertions": 19,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/archive/older-surface-interactions.spec.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/archive/website-history.spec.ts": {
       "assertions": 71,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-chapter-companion.spec.ts": {
       "assertions": 30,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-checklists.spec.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-closing.spec.ts": {
       "assertions": 41,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-code-scroll-cue.spec.ts": {
       "assertions": 22,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-copy-recovery.spec.ts": {
       "assertions": 31,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-example-fold.spec.ts": {
       "assertions": 45,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-figure-viewer.spec.ts": {
       "assertions": 50,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-figures.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-fresh-recommendations.spec.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-headings.spec.ts": {
       "assertions": 10,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-hero-actions.spec.ts": {
       "assertions": 26,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-imported-code.spec.ts": {
       "assertions": 32,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-language-imprint.spec.ts": {
       "assertions": 30,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-link-recovery.spec.ts": {
       "assertions": 19,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-microformats.spec.ts": {
       "assertions": 8,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-opening.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-page-imprint.spec.ts": {
       "assertions": 19,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-print-references.spec.ts": {
       "assertions": 29,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-print-shortcut.spec.ts": {
       "assertions": 32,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-print.spec.ts": {
       "assertions": 34,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-progress.spec.ts": {
       "assertions": 32,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-publication-imprint.spec.ts": {
       "assertions": 31,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-publication-sharing.spec.ts": {
       "assertions": 20,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-reading-boundary.spec.ts": {
       "assertions": 22,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-reading-imprint.spec.ts": {
       "assertions": 19,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-reading.spec.ts": {
       "assertions": 35,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-reference-ledger.spec.ts": {
       "assertions": 30,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-section-arrival.spec.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-section-reference.spec.ts": {
       "assertions": 51,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-series-controls.spec.ts": {
       "assertions": 23,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-skip-link.spec.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-subsection-arrival.spec.ts": {
       "assertions": 33,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/article-table-scroll-cue.spec.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/code-copy.spec.ts": {
       "assertions": 34,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/comments-lifecycle.spec.ts": {
       "assertions": 122,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/contextual-return.spec.ts": {
       "assertions": 41,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/inline-browse-links.spec.ts": {
       "assertions": 14,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/package-manager-copy-recovery.spec.ts": {
       "assertions": 42,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/package-manager-scroll-cue.spec.ts": {
       "assertions": 26,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/package-manager-scroll.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/post-navigation.spec.ts": {
       "assertions": 25,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/reading-affordances.spec.ts": {
       "assertions": 8,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/reading-control-accessibility.spec.ts": {
       "assertions": 36,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/reading-controls-reflow.spec.ts": {
       "assertions": 21,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/reading-rail-focus.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/reading-without-javascript.spec.ts": {
       "assertions": 33,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/related-writing-header.spec.ts": {
       "assertions": 20,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/responsive-reading.spec.ts": {
       "assertions": 50,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/share-and-newsletter.spec.ts": {
       "assertions": 80,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/share-announcements.spec.ts": {
       "assertions": 32,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/share-lifecycle.spec.ts": {
       "assertions": 62,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/article/shared-reading-navigation.spec.ts": {
       "assertions": 21,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-archive-caption.spec.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-archive-close.spec.ts": {
       "assertions": 23,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-archive-spread.spec.ts": {
       "assertions": 20,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-focused-gallery.spec.ts": {
-      "assertions": 38,
-      "skipped": 0
+      "assertions": 39,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-opening.spec.ts": {
       "assertions": 24,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-related-topics.spec.ts": {
       "assertions": 32,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-series-reading-caption.spec.ts": {
       "assertions": 20,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-series.spec.ts": {
       "assertions": 34,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog-topic-guide.spec.ts": {
       "assertions": 30,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/blog.spec.ts": {
-      "assertions": 107,
-      "skipped": 0
+      "assertions": 110,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/content-calendar.spec.ts": {
       "assertions": 2,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/content-dates.spec.ts": {
       "assertions": 10,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/feed.spec.ts": {
       "assertions": 46,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/newsletter-email-recovery.spec.ts": {
       "assertions": 52,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/newsletter-feed.spec.ts": {
       "assertions": 40,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/newsletter-handoff.spec.ts": {
       "assertions": 47,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-chapter-brief.spec.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-close.spec.ts": {
       "assertions": 32,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-composition.spec.ts": {
       "assertions": 18,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-focus-links.spec.ts": {
       "assertions": 14,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-index-reading-bridge.spec.ts": {
       "assertions": 21,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-reader-preface.spec.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-reading-bridge.spec.ts": {
       "assertions": 20,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-reading-doorway.spec.ts": {
       "assertions": 26,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/series-reading.spec.ts": {
       "assertions": 73,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/start-here.spec.ts": {
       "assertions": 25,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/tag-filter-lifecycle.spec.ts": {
       "assertions": 16,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/blog/topic-archive-opening.spec.ts": {
       "assertions": 37,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/home/hero-first-paint.spec.ts": {
       "assertions": 2,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/home/home-marquee.spec.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/home/home-monochrome.spec.ts": {
-      "assertions": 56,
-      "skipped": 0
+      "assertions": 65,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/home/home-product-film.spec.ts": {
       "assertions": 58,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/home/home-recommendations.spec.ts": {
       "assertions": 19,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/home/home.spec.ts": {
       "assertions": 87,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/home/landing-frames.spec.ts": {
       "assertions": 25,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/i18n/i18n-collections.spec.ts": {
       "assertions": 23,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/i18n/i18n-contact.spec.ts": {
       "assertions": 24,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/i18n/i18n-search-recovery.spec.ts": {
       "assertions": 33,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/i18n/i18n.spec.ts": {
       "assertions": 48,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/i18n/spanish-content.spec.ts": {
       "assertions": 30,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/i18n/spanish-visual.spec.ts": {
       "assertions": 1,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/not-found.spec.ts": {
-      "assertions": 24,
-      "skipped": 0
+      "assertions": 36,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/policy-contact.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/policy-sections.spec.ts": {
       "assertions": 10,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/privacy.spec.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/resume-downloads.spec.ts": {
       "assertions": 4,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/resume-experience.spec.ts": {
       "assertions": 46,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/resume-navigation.spec.ts": {
       "assertions": 16,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/resume-profile.spec.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/resume-skills.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/speaking.spec.ts": {
-      "assertions": 140,
-      "skipped": 0
+      "assertions": 144,
+      "skipped": 0,
+      "masks": 2
     },
     "tests/pages/terms.spec.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/travel-countries.spec.ts": {
       "assertions": 38,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/travel.spec.ts": {
-      "assertions": 217,
-      "skipped": 0
+      "assertions": 225,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/work-career-highlights.spec.ts": {
       "assertions": 18,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/work-gallery.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/work-timeline.spec.ts": {
       "assertions": 32,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/work-toolkit.spec.ts": {
       "assertions": 23,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/pages/work-with-me.spec.ts": {
       "assertions": 50,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
+    },
+    "tests/project/el-culto.spec.ts": {
+      "assertions": 8,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/index-filters.spec.ts": {
       "assertions": 67,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/portfolio-cards.spec.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/portfolio-evidence.spec.ts": {
-      "assertions": 17,
-      "skipped": 0
+      "assertions": 19,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/portfolio-opening.spec.ts": {
-      "assertions": 30,
-      "skipped": 0
+      "assertions": 32,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/portfolio.spec.ts": {
-      "assertions": 72,
-      "skipped": 0
+      "assertions": 78,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/product-previews.spec.ts": {
       "assertions": 35,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-chapter-groups.spec.ts": {
       "assertions": 48,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-client-masthead.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-comparison.spec.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-consumer-trail.spec.ts": {
-      "assertions": 23,
-      "skipped": 0
+      "assertions": 24,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-context-lead.spec.ts": {
-      "assertions": 33,
-      "skipped": 0
+      "assertions": 35,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-detail-lists.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-editorial.spec.ts": {
-      "assertions": 27,
-      "skipped": 0
+      "assertions": 28,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-evidence-brief.spec.ts": {
       "assertions": 18,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-focus.spec.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-fragment-spacing.spec.ts": {
       "assertions": 3,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-gallery-sizing.spec.ts": {
-      "assertions": 13,
-      "skipped": 0
+      "assertions": 15,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-hero-destinations.spec.ts": {
       "assertions": 30,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-hero-facts.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-logo-centering.spec.ts": {
-      "assertions": 6,
-      "skipped": 0
+      "assertions": 7,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-navigation.spec.ts": {
       "assertions": 27,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-outcome-trail.spec.ts": {
       "assertions": 10,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-outcomes.spec.ts": {
       "assertions": 33,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-preview-viewer.spec.ts": {
       "assertions": 88,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-purposes.spec.ts": {
-      "assertions": 29,
-      "skipped": 0
+      "assertions": 50,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-reading-brief.spec.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-reading-close.spec.ts": {
       "assertions": 18,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-related-work.spec.ts": {
-      "assertions": 21,
-      "skipped": 0
+      "assertions": 25,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-release-status.spec.ts": {
       "assertions": 22,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-replacement.spec.ts": {
-      "assertions": 13,
-      "skipped": 0
+      "assertions": 15,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-return-destinations.spec.ts": {
       "assertions": 37,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-section-cadence.spec.ts": {
       "assertions": 21,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-stack.spec.ts": {
-      "assertions": 40,
-      "skipped": 0
+      "assertions": 42,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-story-pair.spec.ts": {
-      "assertions": 12,
-      "skipped": 0
+      "assertions": 14,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-synthesis.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/project-technical-highlights.spec.ts": {
       "assertions": 20,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/projects.spec.ts": {
       "assertions": 52,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/related-work-header.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/release-discovery-layout.spec.ts": {
       "assertions": 2,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/project/shipped-systems.spec.ts": {
       "assertions": 14,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/mobile-nav-search-focus.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-cache.spec.ts": {
       "assertions": 68,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-empty-state.spec.ts": {
-      "assertions": 16,
-      "skipped": 0
+      "assertions": 24,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-full-text.spec.ts": {
       "assertions": 26,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-layout.spec.ts": {
       "assertions": 40,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-lifecycle.spec.ts": {
       "assertions": 70,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-motion.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-navigation.spec.ts": {
       "assertions": 69,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-result-cards.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/search/search-unavailable-state.spec.ts": {
       "assertions": 18,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/arrow-exchange.spec.ts": {
       "assertions": 52,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/card-focus.spec.ts": {
       "assertions": 21,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/design-system-interactions.spec.ts": {
       "assertions": 7,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
+    },
+    "tests/site/detail-stage.spec.ts": {
+      "assertions": 29,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/enlarged-text-regressions.spec.ts": {
-      "assertions": 12,
-      "skipped": 0
+      "assertions": 17,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/external-links.spec.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/first-visit-greeting.spec.ts": {
-      "assertions": 29,
-      "skipped": 0
+      "assertions": 31,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/fonts.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/footer.spec.ts": {
-      "assertions": 65,
-      "skipped": 0
+      "assertions": 67,
+      "skipped": 0,
+      "masks": 0
+    },
+    "tests/site/index-row-covers.spec.ts": {
+      "assertions": 16,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/llms.spec.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/localized-collection-schema.spec.ts": {
       "assertions": 16,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/lumen-interactions.spec.ts": {
       "assertions": 35,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/lumen-motion.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/lumen-outcome-chapter.spec.ts": {
       "assertions": 21,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/lumen-v2.spec.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 1
     },
     "tests/site/mobile-header-background.spec.ts": {
       "assertions": 8,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/mobile-interactions.spec.ts": {
       "assertions": 52,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/mobile-menu-layout.spec.ts": {
       "assertions": 9,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/navbar-surfaces.spec.ts": {
       "assertions": 10,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/navbar.spec.ts": {
       "assertions": 108,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/navigation-progress.spec.ts": {
       "assertions": 34,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/navigation-recovery.spec.ts": {
-      "assertions": 70,
-      "skipped": 0
+      "assertions": 74,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/normal-mobile-affordances.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/offline-lifecycle.spec.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/offline-preview-boundary.spec.ts": {
       "assertions": 20,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/page-affordances.spec.ts": {
       "assertions": 24,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/page-composition.spec.ts": {
       "assertions": 37,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/page-load-performance.spec.ts": {
-      "assertions": 10,
-      "skipped": 0
+      "assertions": 12,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/page-styles.spec.ts": {
       "assertions": 1,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/remaining-page-affordances.spec.ts": {
       "assertions": 31,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/remaining-pages-responsive.spec.ts": {
       "assertions": 38,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/responsive-exploration.spec.ts": {
       "assertions": 46,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/reveal-entry.spec.ts": {
       "assertions": 14,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/route-coverage.spec.ts": {
       "assertions": 19,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/script-policy.spec.ts": {
       "assertions": 17,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/scroll-state.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/seo.spec.ts": {
       "assertions": 105,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/service-worker-outages.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/service-worker-registration.spec.ts": {
       "assertions": 5,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/service-worker.spec.ts": {
       "assertions": 59,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/site-resources.spec.ts": {
-      "assertions": 53,
-      "skipped": 0
+      "assertions": 56,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/sitemap.spec.ts": {
       "assertions": 11,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/split-text-scope.spec.ts": {
       "assertions": 4,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/stat-cards.spec.ts": {
       "assertions": 13,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/supporting-page-reflow.spec.ts": {
       "assertions": 41,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/text-link-hover.spec.ts": {
       "assertions": 28,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/theme-initialization.spec.ts": {
       "assertions": 19,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/theme-storage.spec.ts": {
-      "assertions": 34,
-      "skipped": 0
+      "assertions": 38,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/site/view-transitions.spec.ts": {
       "assertions": 80,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 1
     },
     "tests/technology/technologies.spec.ts": {
-      "assertions": 43,
-      "skipped": 0
+      "assertions": 45,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/technology/technology-catalog-first.spec.ts": {
       "assertions": 27,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/technology/technology-evidence-index.spec.ts": {
       "assertions": 26,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/technology/technology-evidence-ledger.spec.ts": {
       "assertions": 15,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/technology/technology-match-ledger.spec.ts": {
-      "assertions": 34,
-      "skipped": 0
+      "assertions": 35,
+      "skipped": 0,
+      "masks": 0
     },
     "tests/technology/technology-matched-stack.spec.ts": {
       "assertions": 18,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "tests/technology/technology-stack-connections.spec.ts": {
       "assertions": 12,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "workers/csp-report/src/index.test.ts": {
       "assertions": 23,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     },
     "workers/csp-report/src/reports.test.ts": {
       "assertions": 14,
-      "skipped": 0
+      "skipped": 0,
+      "masks": 0
     }
   }
 }
