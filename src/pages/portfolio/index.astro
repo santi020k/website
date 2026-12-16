@@ -26,8 +26,8 @@ const localize = (projects: typeof allProjects) =>
 const selectedWork = await localize(allProjects.filter(project => project.data.kind === 'work'))
 const independentProjects = allProjects.filter(project => project.data.kind === 'project')
 const selectedProjects = await localize(independentProjects.filter(project => project.data.status === 'active'))
+const community = await localize(allProjects.filter(project => project.data.kind === 'community'))
 const hasArchive = independentProjects.some(project => project.data.status === 'archived')
-const caseStudyCount = selectedWork.length + selectedProjects.length
 const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
 
 const collections = [
@@ -54,9 +54,22 @@ const collections = [
     linkLabel: t('collection.allIndependentProjects'),
     projects: selectedProjects,
     summary: t('collection.openSourceAndSelfDirectedWork')
+  },
+  {
+    count: community.length,
+    description: t('portfolio.communityDescription'),
+    href: localizePath('/speaking/', locale),
+    id: 'community',
+    label: t('shared.community'),
+    kicker: t('portfolio.communityLocation'),
+    lead: t('portfolio.communityLead'),
+    linkLabel: t('collection.speakingAndCommunity'),
+    projects: community,
+    summary: t('portfolio.communitySummary')
   }
 ].filter(collection => collection.count > 0)
 
+const caseStudyCount = collections.reduce((total, collection) => total + collection.count, 0)
 const caseStudyLabel = (count: number) => (count === 1 ? t('collection.caseStudy8') : t('collection.caseStudies'))
 
 const breadcrumbs = [

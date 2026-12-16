@@ -50,6 +50,17 @@ for (const theme of ['light', 'dark']) {
   })
 }
 
+for (const [prefix, name] of [
+  ['', 'Launching the digital front door for TEDx Medellín 2019'],
+  ['/es', 'Lanzar la puerta de entrada digital de TEDx Medellín 2019']
+] as const) {
+  test(`the TEDx opening is labelled by its heading at ${prefix}/portfolio/tedx-medellin/`, async ({ page }) => {
+    await page.goto(`${prefix}/portfolio/tedx-medellin/`)
+    const opening = page.getByRole('region', { name, exact: true })
+    await expect(opening.getByRole('heading', { level: 2, name, exact: true })).toBeVisible()
+  })
+}
+
 test('opening fragment remains reachable without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const page = await context.newPage()
@@ -89,7 +100,7 @@ test('PostLens uses the shared opening and retains its release qualifications', 
 })
 
 for (const theme of ['light', 'dark']) {
-  test(`Lumen context lead preserves both opening paragraphs in ${theme}`, async ({ page }) => {
+  test(`Lumen context lead preserves the library history and platform details in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.addInitScript(value => {
       localStorage.setItem('theme', value)
@@ -106,8 +117,12 @@ for (const theme of ['light', 'dark']) {
     await expect(opening.getByText('Project notes', { exact: true })).toBeVisible()
     await expect(opening.getByText('Active project', { exact: true })).toBeVisible()
     await expect(page.locator('[data-content-notes]')).toHaveCount(0)
-    await expect(paragraphs).toHaveCount(2)
-    await expect(paragraphs.first()).toContainText(
+    await expect(paragraphs).toHaveCount(3)
+    await expect(paragraphs.first().getByRole('link', { name: 'Gelato UI' })).toHaveAttribute(
+      'href',
+      'https://github.com/santi020k/gelato-ui'
+    )
+    await expect(paragraphs.nth(1)).toContainText(
       'React Native, SwiftUI, and Jetpack Compose extend the foundations into native interfaces.'
     )
     await expect(paragraphs.last()).toContainText(

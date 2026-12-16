@@ -9,14 +9,15 @@ for (const theme of ['light', 'dark'] as const) {
     await page.goto('/technologies/react-js/')
     const chapters = page.locator('[data-technology-chapter]')
 
+    // The evidence archive includes four retired React.js projects alongside the two active ones.
     await expect(chapters.getByRole('heading', { level: 2 })).toHaveText([
-      'Projects.(4)',
+      'Projects.(6)',
       'Community.(1)',
       'Work experience.(7)'
     ])
     await expect(chapters.locator('[data-mono-head] .mono-label')).toHaveText(['React.js', 'React.js', 'React.js'])
     await expect(chapters.locator('[data-technology-chapter-count]')).toHaveText([
-      '4 projects',
+      '6 projects',
       '1 initiative',
       '7 roles'
     ])
@@ -56,9 +57,9 @@ for (const theme of ['light', 'dark'] as const) {
     const links = index.getByRole('link')
 
     await expect(hero.getByRole('heading', { level: 1 })).toHaveText('React.js In practice.')
-    await expect(links).toHaveText(['7 Work experience', '4 Projects', '1 Community'])
+    await expect(links).toHaveText(['7 Work experience', '6 Projects', '1 Community'])
     await expect(hero.locator('[data-mono-stage-copy]')).toContainText(
-      '12 entries across professional work, independent projects, and community.'
+      '14 entries across professional work, independent projects, and community.'
     )
     await links.first().focus()
     for (const link of await hero.getByRole('link').all()) {

@@ -69,6 +69,12 @@ issue in the package's repository.
   site already shares one arrow symbol through `<use>` (`src/utils/arrow-sprite.ts`), which could
   be a library feature: one `<symbol>` per icon name per page, referenced by every instance.
 
+## `@santi020k/lumen-core`
+
+- Increase the contrast of the light santi020k theme’s success and warning text on neutral
+  surfaces. The website supplies darker values in `src/styles/partials/tokens.css` until the
+  named theme meets 4.5:1 on canvas, surface and surface-muted.
+
 ## `@santi020k/theme`
 
 - Limit the `typography.css` Montserrat faces with `unicode-range`. Both faces cover every

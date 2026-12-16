@@ -135,7 +135,24 @@ for (const era of eras) {
 
     await toggle.click()
     await panel.locator(`a[href="${destination}"]`).first().focus()
-    await page.keyboard.press('Enter')
+    // Astro changes the URL before the destination header resets its menu on page-load.
+    // Let that reset finish before reopening the menu with Space.
+    await Promise.all([
+      page.evaluate(
+        path =>
+          new Promise<void>(resolve => {
+            const loaded = () => {
+              if (location.pathname !== path) return
+              document.removeEventListener('astro:page-load', loaded)
+              resolve()
+            }
+
+            document.addEventListener('astro:page-load', loaded)
+          }),
+        destination
+      ),
+      page.keyboard.press('Enter')
+    ])
     await expect(page).toHaveURL(new RegExp(`${destination}$`))
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await toggle.focus()

@@ -9,7 +9,7 @@
 /* Stage: three counts from the notebook data, under the label. */
 [data-travel-counts] {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem var(--mono-gutter);
   max-width: calc(34 * var(--u));
   margin: clamp(1.25rem, 4vh, calc(2.5 * var(--u))) 0 0;
@@ -39,6 +39,28 @@
   font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.055em;
+}
+
+/* Keep all three figures together and give the longer first label more room on phones. */
+@container mono-stage (width < 30rem) {
+  [data-travel-counts] {
+    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+}
+
+@container mono-stage (width < 19rem) {
+  [data-travel-counts] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+  [data-travel-counts] > div {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    text-align: end;
+  }
 }
 
 /* ─── Atlas: a night band that rises over the stage on its own arc ──────────── */
@@ -396,16 +418,19 @@
 }
 
 /* Through my lens: three photographs of equal height, each under a curtain. */
+[data-travel-photos] {
+  container: travel-photos / inline-size;
+}
+
 [data-travel-photos] > .mono-kicker {
   margin: 0 0 1.5rem;
 }
 
 [data-travel-photo-row] {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: var(--mono-gutter);
-  container: travel-photos / inline-size;
 }
 
 [data-travel-photo] {
@@ -432,14 +457,32 @@
 
 @container travel-photos (width < 44rem) {
   [data-travel-photo-row] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   [data-travel-photo="wide"] {
     grid-column: 1 / -1;
   }
-  [data-travel-photo="tall"] {
-    grid-column: 1 / -1;
-    width: min(100%, 22rem);
+}
+
+/* When the caption would cover most of a portrait, put it below the frame. */
+@container travel-photos (width < 28rem) {
+  [data-travel-photo] .mono-chip {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    max-width: none;
+    padding: 0.625rem 0 0;
+    background: transparent;
+    color: hsl(var(--ink));
+  }
+  [data-travel-photo] .mono-chip > span:last-child {
+    color: hsl(var(--brand));
+  }
+}
+
+@container travel-photos (width < 18rem) {
+  [data-travel-photo-row] {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

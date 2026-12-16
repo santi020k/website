@@ -112,6 +112,13 @@ describe('translated content ownership', () => {
     ).toBe(false)
   })
 
+  test('uses the Spanish destination from the original project when available', () => {
+    const data = { ...project.data, liveDemoUrl: 'https://example.com/en/', liveDemoUrlEs: 'https://example.com/' }
+
+    expect(mergeProjectTranslation({ ...project, data }, translated).data.liveDemoUrl).toBe(data.liveDemoUrlEs)
+    expect(data.liveDemoUrl).toBe('https://example.com/en/')
+  })
+
   test('keeps project destinations and assets while translating their labels', () => {
     expect(mergeProjectTranslation(project, translated).data.closingLinks).toEqual([
       { label: 'Leer documentación', href: 'https://example.com/docs/' }

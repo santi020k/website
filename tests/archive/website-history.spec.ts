@@ -29,6 +29,7 @@ for (const theme of ['light', 'dark']) {
     await expect(page.locator('#v6 [data-history-era-action]')).toHaveAttribute('href', '/')
     const firstCaptures = page.locator('#v6 [data-history-era-captures] img')
     await expect(firstCaptures).toHaveCount(2)
+    await firstCaptures.first().scrollIntoViewIfNeeded()
     await firstCaptures.evaluateAll(async images => {
       await Promise.all(
         images.map(image =>
@@ -45,6 +46,7 @@ for (const theme of ['light', 'dark']) {
     for (const width of [320, 375, 390, 639, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       await page.evaluate(async () => {
+        window.scrollTo({ top: 0, behavior: 'instant' })
         await new Promise<void>(resolve =>
           requestAnimationFrame(() =>
             requestAnimationFrame(() => {

@@ -22,9 +22,17 @@
    stage shrinks into a card over the mosaic. */
 [data-hero-pin] {
   --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
+  /* In the plain opening the sheet overlaps the stage directly. Extend the background
+     under the arc without moving the name when the desktop pin takes over. */
+  --hero-edge: clamp(2.5rem, 5vw, calc(5 * var(--mono-rem)));
+  --hero-underlay: calc(var(--mono-arc-max) - var(--hero-edge));
   position: relative;
   margin-top: calc(-1 * var(--hero-header));
   background: var(--color-mono-night);
+}
+
+[data-hero-pin][data-hero-motion] {
+  --hero-underlay: 0px;
 }
 
 /* The wall behind the card: four columns of mixed shots (browser-framed screens, app screens
@@ -143,15 +151,14 @@
 }
 
 [data-mono-hero] {
-  --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  min-height: max(40rem, 100svh);
+  min-height: calc(100svh + var(--hero-underlay));
   overflow: hidden;
   transform-origin: 50% 50%;
-  padding: calc(var(--hero-header) + clamp(1.5rem, 5vh, 3.5rem)) 0 calc(var(--mono-arc-max) + 1.5rem);
+  padding: calc(var(--hero-header) + clamp(1.5rem, 4svh, 4rem)) 0 calc(2 * var(--hero-edge) + var(--hero-underlay));
   background: hsl(var(--surface));
   container: home-hero / inline-size;
 }
@@ -163,7 +170,7 @@
   display: grid;
   flex: 1;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   column-gap: var(--mono-gutter);
   width: 100%;
   max-width: var(--mono-measure);
@@ -172,7 +179,7 @@
 }
 
 [data-mono-hero-disciplines] {
-  grid-column: 1;
+  grid-column: 1 / 3;
   grid-row: 1;
   margin: 0;
   padding: 0;
@@ -183,23 +190,28 @@
   color: hsl(var(--ink));
   font-size: calc(0.875 * var(--u));
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.6;
   letter-spacing: -0.01em;
 }
 
 [data-mono-hero-intro] {
   grid-column: 3 / 5;
   grid-row: 1;
-  max-width: calc(36 * var(--u));
+  max-width: calc(40 * var(--u));
 }
 
 [data-mono-hero-statement] {
   color: hsl(var(--ink));
-  font-size: clamp(1.375rem, 2.1vw, calc(2 * var(--u)));
+  font-size: clamp(1.5rem, 3cqi, calc(3 * var(--u)));
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
   text-wrap: balance;
+}
+
+[data-mono-hero-statement] span {
+  display: block;
+  color: hsl(var(--ink-soft));
 }
 
 [data-mono-hero-description] {
@@ -215,7 +227,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: calc(0.75 * var(--u)) calc(1.5 * var(--u));
-  margin-top: calc(1.75 * var(--u));
+  margin-top: calc(1.375 * var(--u));
 }
 
 [data-mono-hero-actions] .mono-pill {
@@ -229,12 +241,14 @@
   align-items: center;
   gap: calc(0.5 * var(--u));
   min-height: 2.75rem;
+  scroll-margin-block: 0.5rem;
   color: hsl(var(--ink));
   font-size: calc(0.875 * var(--u));
   font-weight: 500;
 }
 
-[data-mono-hero-link] svg {
+[data-mono-hero-link] [data-arrow-exchange] {
+  flex: none;
   width: var(--u);
   height: var(--u);
 }
@@ -244,7 +258,8 @@
   grid-column: 1 / -1;
   grid-row: 2;
   grid-template-columns: subgrid;
-  margin-top: clamp(2.5rem, 7vh, 5rem);
+  align-self: center;
+  margin-block: clamp(1.5rem, 4svh, calc(3.5 * var(--u)));
 }
 
 /* Column marks: the `_` of the `>_` mark on each column, typed in from the left. The last
@@ -268,7 +283,7 @@
   align-items: center;
   align-self: end;
   gap: calc(0.875 * var(--u));
-  padding-block: calc(2 * var(--u)) calc(1.25 * var(--u));
+  margin-bottom: calc(1.5 * var(--u));
 }
 
 /* At avatar size the crop zooms in just enough to fill the circle with both faces whole and
@@ -298,10 +313,10 @@
   font-size: calc(0.875 * var(--u));
   font-weight: 500;
   line-height: 1.45;
-  text-wrap: nowrap;
+  text-wrap: pretty;
 }
 
-[data-mono-hero-meta] div p + p {
+[data-mono-hero-meta] :where(p) + p {
   color: hsl(var(--ink-muted));
   font-weight: 400;
 }
@@ -336,8 +351,9 @@
 [data-mono-hero-line] {
   display: block;
   overflow: clip;
-  margin-block: -0.06em -0.16em;
-  padding-block: 0.06em 0.16em;
+  /* Leave the full descender of the g inside the entrance mask. */
+  margin-block: -0.06em -0.23em;
+  padding-block: 0.06em 0.23em;
 }
 
 [data-mono-hero-line][data-line="Santiago"] {
@@ -354,30 +370,35 @@
 
 /* The purple period ties the name to the santi020k. wordmark. */
 [data-mono-hero-period] {
-  color: hsl(var(--brand-solid));
+  color: hsl(var(--brand));
 }
 
+/* Opposite the portrait, clear of the incoming sheet even without scroll motion. */
 [data-mono-hero-scroll] {
-  position: absolute;
-  z-index: 2;
-  bottom: calc(var(--mono-arc-max) * 0.45 + 1rem);
-  left: 50%;
   display: inline-flex;
+  grid-column: 1 / 3;
+  grid-row: 3;
+  place-self: center start;
   align-items: center;
-  gap: calc(0.375 * var(--mono-rem));
-  min-height: max(2.75rem, calc(2.75 * var(--mono-rem)));
-  padding: 0 var(--mono-rem);
-  border-radius: 999px;
-  background: hsl(var(--ink));
-  color: hsl(var(--canvas));
-  font-size: calc(0.75 * var(--mono-rem));
+  gap: calc(0.625 * var(--u));
+  min-height: calc(2.75 * var(--u));
+  margin-bottom: calc(1.5 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
   font-weight: 500;
-  translate: -50% 0;
 }
 
-[data-mono-hero-scroll] svg {
-  width: calc(0.875 * var(--mono-rem));
-  height: calc(0.875 * var(--mono-rem));
+[data-mono-hero-arrow] {
+  display: grid;
+  width: calc(2.125 * var(--u));
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid hsl(var(--ink) / 0.25);
+  border-radius: 50%;
+}
+
+[data-mono-hero-scroll]:is(:hover, :focus-visible) [data-mono-hero-arrow] {
+  border-color: currentColor;
 }
 
 [data-mono-hero-scroll]:focus-visible {
@@ -389,6 +410,9 @@
   [data-mono-hero-grid] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  [data-mono-hero-disciplines] {
+    grid-column: 1;
+  }
   [data-mono-hero-intro] {
     grid-column: 2;
   }
@@ -397,52 +421,89 @@
   }
   [data-mono-hero-name] {
     grid-template-columns: minmax(0, 1fr);
-    font-size: min(9rem, 19cqi);
+    row-gap: 0.06em;
+    font-size: min(10rem, 20cqi);
   }
   [data-mono-hero-line][data-line] {
     grid-column: 1;
   }
-  [data-mono-hero-dots] span:is(:nth-child(2), :nth-child(3)) {
-    display: none;
+  [data-mono-hero-dots] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--mono-gutter);
+  }
+  [data-mono-hero-scroll] {
+    grid-column: 2;
+    grid-row: 4;
+    place-self: end;
+    margin-bottom: 0;
   }
 }
 
 @container home-hero (width < 36rem) {
   [data-mono-hero-grid] {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto auto;
   }
   [data-mono-hero-disciplines] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.75rem;
+    display: grid;
+    grid-row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem var(--mono-gutter);
+    margin-top: 1.75rem;
   }
-  [data-mono-hero-disciplines] li:not(:last-child)::after {
-    margin-left: 0.75rem;
-    color: hsl(var(--ink-muted));
-    content: "/";
+  [data-mono-hero-disciplines] li {
+    color: hsl(var(--ink-soft));
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  [data-mono-hero-disciplines] li:last-child {
+    grid-column: 1 / -1;
   }
   [data-mono-hero-intro] {
     grid-column: 1;
-    grid-row: 2;
-    margin-top: 2.5rem;
+  }
+  [data-mono-hero-statement] {
+    font-size: min(clamp(1.75rem, 7.5cqi, 2.5rem), 13cqi);
+  }
+  [data-mono-hero-actions] {
+    gap: 0.25rem 1rem;
+    margin-top: 1.125rem;
   }
   [data-mono-hero-dots] {
     grid-row: 3;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  [data-mono-hero-dots] span:is(:nth-child(2), :nth-child(3)) {
-    display: block;
+    margin-block: clamp(1.125rem, 3svh, 2rem);
   }
   [data-mono-hero-meta] {
     grid-row: 4;
   }
   [data-mono-hero-name] {
     grid-row: 5;
-    font-size: min(7rem, 21cqi);
+    font-size: min(8rem, 23cqi);
   }
   [data-mono-hero-scroll] {
     display: none;
+  }
+}
+
+/* Tighten the gaps on short phones without shrinking either action's touch target. */
+@media (height < 46rem) {
+  @container home-hero (width < 36rem) {
+    [data-mono-hero-description],
+    [data-mono-hero-actions] {
+      margin-top: 0.75rem;
+    }
+    [data-mono-hero-disciplines] {
+      margin-top: 1.125rem;
+    }
+    [data-mono-hero-dots] {
+      margin-block: 0.875rem;
+    }
+    [data-mono-hero-meta] {
+      margin-bottom: 1.125rem;
+    }
+    [data-mono-hero-name] {
+      font-size: min(7rem, 21cqi);
+    }
   }
 }
 
@@ -455,15 +516,43 @@
     align-items: center;
     row-gap: calc(0.375 * var(--u));
   }
-  [data-mono-hero-meta] p {
-    text-wrap: wrap;
-  }
   [data-mono-hero-avatar] {
     grid-row: span 2;
   }
   [data-mono-hero-since] {
     margin-left: 0;
     text-align: left;
+  }
+}
+
+@container home-hero (width < 22rem) {
+  [data-mono-hero-disciplines] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-hero-avatar] {
+    width: 20cqi;
+    height: 20cqi;
+  }
+}
+
+@container home-hero (width < 24rem) {
+  [data-mono-hero-meta] p {
+    font-size: 0.8125rem;
+  }
+}
+
+@container home-hero (width < 18rem) {
+  [data-mono-hero-meta] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-hero-avatar] {
+    grid-row: auto;
+    margin-bottom: 0.5rem;
+  }
+  [data-mono-hero-name] {
+    /* At 200% text the gutters take a quarter of a 320px viewport. Allow for
+       the wider Inter glyphs when the browser keeps the text optical size. */
+    font-size: min(20cqi, calc((100cqi - 2 * var(--mono-gutter)) / 3.9));
   }
 }
 
@@ -476,7 +565,7 @@
 }
 
 [data-mono-home] > * + * {
-  margin-top: clamp(6rem, 12vw, 11rem);
+  margin-top: clamp(5rem, 11vw, 10rem);
 }
 
 /* v5's floating bubbles, kept to the sheet: the layer sits under every section (the sheet is a
@@ -537,6 +626,11 @@
 @container home-content (width < 52rem) {
   [data-mono-section-heading] {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* SplitText keeps each word in a mask. Size the longest one, “Curiosidad”,
+     against the space left between the gutters even with enlarged text. */
+  [data-mono-section-heading] > .mono-title {
+    font-size: min(clamp(3rem, 7.5vw, 7.5rem), calc((100cqi - 2 * var(--mono-gutter)) / 4.65));
   }
 }
 
@@ -657,7 +751,17 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   [data-mono-partners] [data-logo-tile] {
-    padding: 0.5rem;
+    height: 3.5rem;
+    padding: 0.25rem;
+  }
+}
+
+@container home-content (width < 20rem) {
+  [data-mono-partners-heading] {
+    flex-wrap: wrap;
+  }
+  [data-mono-partners] ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -669,6 +773,7 @@
 }
 
 [data-mono-work-aside] {
+  container-type: inline-size;
   min-width: 0;
 }
 
@@ -676,12 +781,19 @@
   position: sticky;
   top: 7rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1.25rem;
 }
 
 [data-mono-work-sticky] .mono-title {
-  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  /* Reserve the superscript's width inside this column, including when its
+     minimum font size grows independently of the title at 200% text. */
+  font-size: min(clamp(3.5rem, 7vw, 7.5rem), 35cqi);
+}
+
+[data-mono-work-sticky]:where(:lang(es)) .mono-title {
+  font-size: min(clamp(3.5rem, 7vw, 7.5rem), 18cqi, calc((100cqi - 1.25rem) / 4.9));
 }
 
 [data-mono-work-description] {
@@ -701,6 +813,7 @@
 
 [data-mono-work-card] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   color: hsl(var(--ink));
   text-decoration: none;
@@ -762,9 +875,35 @@
   }
 }
 
+/* On small frames move the caption below the artwork before it covers the logo. */
+@container home-content (width < 22rem) {
+  [data-mono-work-frame] {
+    aspect-ratio: auto;
+    background: transparent;
+    border-radius: 0;
+  }
+  [data-mono-work-frame] img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-mono);
+  }
+  [data-mono-work-frame] .mono-chip {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    max-width: none;
+    margin-top: 0.875rem;
+    padding: 0;
+    background: transparent;
+    color: hsl(var(--ink));
+    font-size: 0.9375rem;
+  }
+}
+
 /* ─── About: statement and counters ────────────────────────────────────────── */
 [data-mono-about-intro] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1.5rem;
   max-width: 68rem;
@@ -772,6 +911,27 @@
 
 [data-mono-about-intro] h2 {
   margin: 0;
+}
+
+@container home-content (width < 18rem) {
+  [data-mono-about-intro] .mono-statement {
+    font-size: min(1.75rem, calc((100cqi - 2 * var(--mono-gutter)) / 5.5));
+  }
+
+  /* Allow for Inter's wider text optical size on enlarged Spanish pages.
+     “Experiencia” shares its column with a count. “Herramientas” and
+     “Curiosidad” each need the full space between the page gutters. */
+  [data-mono-work-sticky]:lang(es) .mono-title {
+    font-size: min(18cqi, calc((100cqi - 1.25rem) / 5.25));
+  }
+
+  [data-mono-about-intro]:lang(es) .mono-statement {
+    font-size: min(1.75rem, calc((100cqi - 2 * var(--mono-gutter)) / 6.1));
+  }
+
+  [data-mono-builds]:lang(es) .mono-title {
+    font-size: min(3rem, calc((100cqi - 2 * var(--mono-gutter)) / 4.9));
+  }
 }
 
 [data-mono-stats] {
@@ -784,12 +944,16 @@
 }
 
 [data-mono-stat] {
+  --stat-inset: 1.5rem;
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 3;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  row-gap: 0;
   min-width: 0;
   min-height: 17rem;
-  padding: 1.5rem;
+  padding: var(--stat-inset);
   border-radius: var(--radius-mono);
   background: hsl(var(--surface));
 }
@@ -801,16 +965,16 @@
   color: hsl(var(--ink-soft));
 }
 
-/* A fixed distance from the label, not pushed down by the description: a one-line caption
-   must not drop its number below the others in the row. */
+/* The subgrid shares label and figure baselines even when one label wraps. */
 [data-mono-stat-value] {
-  margin-top: clamp(3rem, 5.5vw, 5rem);
+  margin-top: clamp(1.75rem, 5.5vw, 5rem);
   color: hsl(var(--ink));
   font-size: clamp(3rem, 5vw, 4.75rem);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.05em;
+  white-space: nowrap;
 }
 
 [data-mono-stat-description] {
@@ -823,8 +987,8 @@
 
 [data-mono-stat-index] {
   position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
+  top: var(--stat-inset);
+  right: var(--stat-inset);
   color: hsl(var(--brand));
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
@@ -836,12 +1000,34 @@
   }
 }
 
-@container home-content (width < 30rem) {
+@container home-content (width < 36rem) {
+  [data-mono-stats] {
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  [data-mono-stat] {
+    --stat-inset: min(1rem, 5cqi);
+    min-height: 0;
+  }
+  [data-mono-stat-value] {
+    font-size: min(3rem, 11.5cqi);
+  }
+  [data-mono-stat-label] {
+    padding-top: 1.625rem;
+    padding-inline-end: 0;
+  }
+  [data-mono-stat-index] {
+    right: auto;
+    left: var(--stat-inset);
+  }
+}
+
+@container home-content (width < 23rem) {
   [data-mono-stats] {
     grid-template-columns: minmax(0, 1fr);
   }
-  [data-mono-stat] {
-    min-height: 13rem;
+  [data-mono-stat-value] {
+    font-size: min(3rem, 22cqi);
   }
 }
 
@@ -857,6 +1043,7 @@
 
 [data-mono-grid-card] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.875rem;
   color: hsl(var(--ink));
   text-decoration: none;
@@ -868,9 +1055,10 @@
 
 [data-mono-grid-caption] {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
   font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1033,6 +1221,22 @@
   }
 }
 
+@container home-content (width < 24rem) {
+  [data-mono-service-title],
+  [data-mono-service-description] {
+    grid-column: 1 / -1;
+  }
+  [data-mono-service-title] {
+    font-size: min(1.75rem, 10cqi);
+  }
+  [data-mono-service-index] {
+    grid-column: 1;
+  }
+  [data-mono-service-arrow] {
+    grid-row: 1;
+  }
+}
+
 /* ─── Writing: an index of dated rows ──────────────────────────────────────── */
 [data-mono-writing-list] {
   margin: 0;
@@ -1126,10 +1330,10 @@
     display: none;
   }
   [data-mono-writing-meta] {
+    display: flex;
+    flex-wrap: wrap;
     grid-column: 1;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    gap: 0 0.75rem;
+    gap: 0.125rem 0.75rem;
   }
   /* Container-sized, so long words such as "authentication" stay whole at enlarged text. */
   [data-mono-writing-title] {
@@ -1141,6 +1345,16 @@
   [data-mono-writing-arrow] {
     grid-column: 2;
     grid-row: 1 / 3;
+  }
+}
+
+@container home-content (width < 24rem) {
+  [data-mono-writing-title] {
+    grid-column: 1 / -1;
+    font-size: min(1.25rem, 8cqi);
+  }
+  [data-mono-writing-arrow] {
+    grid-row: 1;
   }
 }
 
@@ -1177,6 +1391,10 @@
   }
   [data-mono-faq-heading] {
     position: static;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-faq-heading] .mono-title {
+    font-size: min(2.75rem, 17cqi);
   }
 }
 

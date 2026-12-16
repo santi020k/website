@@ -123,13 +123,16 @@ for (const route of ['/portfolio/smith-commerce/', '/portfolio/lumen-ui/']) {
     const cover = page.locator('[data-case-cover]')
 
     await expect(cover).toHaveCount(1)
-    // v6 dropped the project-cover transition name (4ba572b9); the case study rises over the page
-    // it came from. Its cover band carries one image, fetched first as the opening's artwork.
-    const images = cover.locator('img')
+    // Only the primary screen competes for the first paint. The phone is secondary.
+    const images = cover.locator('img[fetchpriority="high"]')
+    const phone = cover.locator('[data-case-screen="phone"]')
 
+    await expect(cover.locator('img')).toHaveCount(2)
     await expect(images).toHaveCount(1)
     await expect(images).toHaveAttribute('loading', 'eager')
-    await expect(images).toHaveAttribute('fetchpriority', 'high')
+    await expect(images).toHaveAttribute('data-case-screen', 'desktop')
+    await expect(phone).toHaveAttribute('loading', 'lazy')
+    await expect(phone).toHaveAttribute('fetchpriority', 'low')
   })
 }
 

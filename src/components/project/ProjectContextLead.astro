@@ -17,7 +17,8 @@ if (project?.data.notesLayout !== 'context-lead') {
 }
 
 const label = getProjectNotesLabel(project.data.kind)
-const stage = getProjectStageLabel(project.data.kind, project.data.endingDate, project.data.draft)
+const { kind, endingDate, draft, status } = project.data
+const stage = getProjectStageLabel(kind, endingDate, draft, status)
 ---
 
 <section aria-labelledby={headingId} class="not-prose" data-project-context-lead>

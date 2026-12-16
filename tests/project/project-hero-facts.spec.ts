@@ -51,6 +51,10 @@ for (const theme of ['light', 'dark']) {
           const overflow = await card.evaluate(element => {
             const bounds = element.getBoundingClientRect()
             const clipped: string[] = []
+            // Values end exactly on the grid's edge. Firefox reports each edge from 1/60px layout
+            // units through single-precision floats, so a range's right edge can read a few
+            // hundred-thousandths of a pixel past an identical box edge.
+            const epsilon = 0.01
             // A closed "More technologies" disclosure keeps its list out of the layout, so only
             // read what is rendered: everything outside it, plus its summary.
             const rendered = (node: Node) => {
@@ -74,10 +78,10 @@ for (const theme of ['light', 'dark']) {
                 rects.some(
                   rect =>
                     rect.width &&
-                    (rect.left < bounds.left ||
-                      rect.right > bounds.right ||
-                      rect.top < bounds.top ||
-                      rect.bottom > bounds.bottom)
+                    (rect.left < bounds.left - epsilon ||
+                      rect.right > bounds.right + epsilon ||
+                      rect.top < bounds.top - epsilon ||
+                      rect.bottom > bounds.bottom + epsilon)
                 )
               ) {
                 clipped.push(child.textContent)

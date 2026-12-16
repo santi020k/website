@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 import sharp from 'sharp'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 
 import {
   buildProjectSvg,
@@ -296,7 +296,14 @@ coverImage:
     expect(solid?.logoCoverage).toBeGreaterThan(0.99)
     expect(ring?.logoCoverage).toBeLessThan(0.7)
 
+    const custom = path.join(root, 'custom')
+    await fs.mkdir(custom)
+    await fs.writeFile(
+      path.join(custom, 'index.mdx'),
+      '---\ntitle: Custom\ndescription: Hand-drawn.\ncoverImage:\n  src: ./cover.webp\n---\n'
+    )
     const outputs = await generateProjectImages({ projectsRoot: root, slugs: ['ring', 'solid'] })
+    expect(await fs.readdir(custom)).toEqual(['index.mdx'])
     const heroes = outputs.filter(output => output.endsWith('cover-horizontal.webp'))
     const widths = await Promise.all(
       heroes.map(async output => {
@@ -439,6 +446,59 @@ coverImage:
     expect(svg).toContain('class="eyebrow footer-label">SANTI020K / PORTFOLIO</text>')
     expect(svg).toContain(`.footer-label { fill: ${readableFooterAccent};`)
   })
+
+  test('bulk discovery preserves standalone covers with or without a separate logo', async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'project-standalone-'))
+    onTestFinished(() => fs.rm(root, { force: true, recursive: true }))
+    const image = await sharp({ create: { background: '#7c3aed', channels: 4, height: 16, width: 16 } })
+      .webp()
+      .toBuffer()
+    const cover = 'src: ./cover.webp\n  alt: Hand-drawn cover'
+    const logo = 'logo: ./logo.webp'
+
+    const fixtures = {
+      custom: cover,
+      generated: `${cover}\n  horizontal: ./cover-horizontal.webp\n  ${logo}`,
+      screenshot: `${cover}\n  ${logo}\n  logoAspect: square\n  logoSurface: light`
+    }
+
+    await Promise.all(
+      Object.entries(fixtures).map(async ([slug, fields]) => {
+        const directory = path.join(root, slug)
+        await fs.mkdir(directory)
+        await fs.writeFile(
+          path.join(directory, 'index.mdx'),
+          `---\ntitle: ${slug}\ndescription: A fixture.\ncoverImage:\n  ${fields}\n---\n`
+        )
+        await fs.writeFile(path.join(directory, 'cover.webp'), image)
+        if (slug !== 'custom') await fs.writeFile(path.join(directory, 'logo.webp'), image)
+      })
+    )
+
+    expect((await discoverProjects(root)).map(project => project.slug)).toEqual(['generated'])
+    expect((await discoverProjects(root, ['screenshot'])).map(project => project.slug)).toEqual(['screenshot'])
+    await expect(generateProjectImages({ projectsRoot: root, slugs: ['custom'] })).rejects.toThrow(
+      'coverImage.logo is required'
+    )
+
+    await fs.unlink(path.join(root, 'custom', 'cover.webp'))
+    await expect(discoverProjects(root)).rejects.toThrow('cover.webp')
+  })
+
+  test.each(['logo: null', 'mark: ./mark.svg', 'horizontal: ./cover-horizontal.webp'])(
+    'bulk discovery still requires a valid logo for %s',
+    async field => {
+      const root = await fs.mkdtemp(path.join(os.tmpdir(), 'project-malformed-'))
+      onTestFinished(() => fs.rm(root, { force: true, recursive: true }))
+      const directory = path.join(root, 'sample')
+      await fs.mkdir(directory)
+      await fs.writeFile(
+        path.join(directory, 'index.md'),
+        `---\ntitle: Sample\ndescription: A fixture.\ncoverImage:\n  src: ./cover.webp\n  alt: Sample\n  ${field}\n---\n`
+      )
+      await expect(discoverProjects(root)).rejects.toThrow('coverImage.logo is required')
+    }
+  )
 
   test('rejects unknown project slugs', async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'project-images-'))

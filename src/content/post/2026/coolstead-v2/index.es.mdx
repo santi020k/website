@@ -1,0 +1,23 @@
+---
+title: "Cómo investigar un pico de temperatura con Coolstead 2"
+description: "Sigue una exportación de vídeo desde el pico de temperatura hasta las apps que usaron la CPU y decide si ajustar la ventilación desde la barra de menús."
+coverImage:
+  alt: "Una cinta marfil forma un pico redondeado sobre un caqui pequeño en una base lila"
+sourceHash: "c2f4d33c5acc"
+---
+
+Termina una exportación de vídeo, los ventiladores bajan de revoluciones y, cuando miras la temperatura del Mac, ya ha vuelto a su nivel habitual. Con Coolstead 2 puedes volver a ese momento. El panel tiene tres vistas para averiguar qué pasó y decidir si quieres cambiar algo antes de la siguiente exportación.
+
+## Encuentra el pico en Overview
+
+Abre **Overview** y selecciona la hora en la que exportaste el vídeo. Sigue la curva de temperatura y la velocidad de los ventiladores durante el pico y el enfriamiento. En el detalle de los sensores puedes ver de dónde viene cada lectura. Si quieres comparar esta exportación con la siguiente, guarda el intervalo como CSV.
+
+## Consulta qué apps usaron la CPU
+
+En **CPU Activity**, selecciona el mismo periodo. Las apps se ordenan por su uso medio de CPU durante ese intervalo. Si lo acotas a la exportación, puedes ver actividad que apenas se aprecia en la media de toda la sesión. Puedes buscar tu editor por nombre. Un hueco indica que falta una muestra. Un uso alto de CPU da una pista sobre la carga de trabajo, pero no mide la temperatura de esa app.
+
+## Elige la ventilación para la siguiente exportación
+
+Puedes dejar que macOS regule los ventiladores y volver a consultar ambas vistas cuando exportes de nuevo. Si tu Mac admite el control de ventiladores y lo has activado, puedes elegir un perfil o iniciar un Boost temporal desde **Fan Control** o la barra de menús. Para una exportación corta, un Boost de cinco minutos te permite probar una ventilación más intensa y volver automáticamente al perfil anterior.
+
+El nuevo icono tiene tres aspas marfil y un centro naranja sobre un fondo ciruela. La app y las guías de monitoreo y refrigeración están en el [sitio de Coolstead](https://coolstead.santi020k.com/).

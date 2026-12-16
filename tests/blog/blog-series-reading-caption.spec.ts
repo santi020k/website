@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
-import { requireValue } from '../helpers/assertions'
+import { linkCursor, requireValue } from '../helpers/assertions'
 import { overflowingCopy, waitForFonts } from '../helpers/rendering'
 
 for (const locale of ['en', 'es'] as const) {
@@ -61,7 +61,7 @@ for (const locale of ['en', 'es'] as const) {
       await expectNoUnexpectedAccessibilityViolations(page)
       await browse.focus()
       await expect(browse).toHaveCSS('outline-style', 'solid')
-      await expect(browse).toHaveCSS('cursor', 'pointer')
+      await expect(browse).toHaveCSS('cursor', linkCursor(browserName))
       await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
       await expect(firstSeries).toBeFocused()
       await browse.focus()

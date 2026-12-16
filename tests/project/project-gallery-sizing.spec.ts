@@ -43,6 +43,50 @@ const getVisibleBounds = async (locator: Locator) => {
   })
 }
 
+for (const [route, width, height, size] of [
+  ['/es/projects/', 320, 640, '200%'],
+  ['/projects/', 568, 320, '100%'],
+  ['/es/projects/', 800, 640, '200%']
+] as const) {
+  test(`project captions fit on ${route} at ${width}×${height} with ${size} text`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(route)
+    const cards = page.locator('[data-project-stack-item]')
+
+    expect(await cards.count()).toBeGreaterThan(1)
+    await page.evaluate(async fontSize => {
+      document.documentElement.style.fontSize = fontSize
+      await document.fonts.ready
+    }, size)
+    const clipped = await cards.evaluateAll(items =>
+      items.flatMap(item => {
+        const frame = item.getBoundingClientRect()
+        const image = item.querySelector('img')?.getBoundingClientRect()
+        const foot = item.querySelector('[data-project-card-foot]')
+        const bounds = foot?.getBoundingClientRect()
+        const style = getComputedStyle(item)
+
+        // Sticky cards must fit below the bar so the following card cannot cover their copy.
+        if (
+          image &&
+          foot &&
+          bounds &&
+          bounds.top >= image.top + image.height * 0.72 - 1 &&
+          bounds.bottom <= frame.bottom + 1 &&
+          foot.scrollWidth <= foot.clientWidth + 1 &&
+          (style.position !== 'sticky' || frame.height + Number.parseFloat(style.top) <= innerHeight + 1)
+        )
+          return []
+
+        return [item.querySelector('a')?.getAttribute('href')]
+      })
+    )
+
+    expect(clipped).toEqual([])
+  })
+}
+
 for (const gallery of galleryRoutes) {
   for (const { width, fontSize } of [
     { width: 375, fontSize: '100%' },

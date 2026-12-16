@@ -16,10 +16,84 @@
 
 [data-utility-heading] .mono-title {
   margin: 0;
-  font-size: clamp(2.75rem, 5.5vw, calc(5.5 * var(--u)));
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: min(clamp(2.75rem, 5.5vw, calc(5.5 * var(--u))), 15vw);
 }
 
 /* ─── 404 ──────────────────────────────────────────────────────────────────── */
+/* Zero peeks through the middle digit in the stage's left column. The heading still names
+   the full error, and print and forced colors use its original typeset number. */
+[data-not-found-number] {
+  display: none;
+}
+
+@media screen and (forced-colors: none) {
+  .not-found-stage [data-mono-stage-title] > [data-ui-split-text] {
+    display: none;
+  }
+
+  .not-found-stage [data-mono-stage-intro] {
+    align-self: center;
+  }
+
+  .not-found-stage [data-mono-stage-dots] {
+    margin-top: 2rem;
+  }
+
+  [data-not-found-number] {
+    display: block;
+    width: min(100%, calc(27.5 * var(--u)));
+    /* Align the first four with the label, allowing for the studio backdrop. */
+    margin-left: max(-5.4%, calc(-1.4 * var(--u)));
+    /* Blend against the stage even while its entrance animation isolates the artwork. */
+    background: hsl(var(--surface));
+  }
+
+  :root[data-theme="santi020k-dark"] [data-not-found-number] {
+    background: hsl(var(--canvas));
+  }
+
+  /* Crop the empty space above and below the digits, keeping the floor shadow. */
+  [data-not-found-number] img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.98;
+    object-fit: cover;
+    object-position: 50% 53%;
+  }
+
+  [data-not-found-number] [data-artwork="light"] {
+    mix-blend-mode: multiply;
+    filter: brightness(1.13);
+  }
+
+  [data-not-found-number] [data-artwork="dark"] {
+    mix-blend-mode: lighten;
+    filter: brightness(1.06);
+  }
+
+  :root[data-theme="santi020k-dark"] [data-not-found-number] [data-artwork="light"],
+  :root[data-theme="santi020k-light"] [data-not-found-number] [data-artwork="dark"] {
+    display: none;
+  }
+
+  @container mono-stage (width < 52rem) {
+    [data-not-found-number] {
+      width: min(77%, 21rem);
+      margin-left: -4%;
+    }
+
+    .not-found-stage [data-mono-stage-dots] {
+      margin-top: 0;
+    }
+
+    .not-found-stage [data-mono-stage-title] {
+      font-size: min(13.25cqi, var(--stage-word-limit));
+    }
+  }
+}
+
 [data-not-found-path] {
   display: flex;
   flex-wrap: wrap;

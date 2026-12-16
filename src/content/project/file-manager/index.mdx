@@ -1,0 +1,93 @@
+---
+title: "File Manager"
+description: "A 2024 technical assignment preserved as a browser-local file workspace."
+cardDescription: "An archived technical test with a live demo for organizing and previewing files."
+brand:
+  primary: "#114e49"
+  secondary: "#e0f1bd"
+  surface: "#114e49"
+role: "Creator"
+startingDate: "11 Mar 2024"
+updatedDate: "12 Dec 2026"
+kind: "project"
+purpose: "apps"
+status: "archived"
+githubUrl: "https://github.com/santi020k/file-manager"
+liveDemoUrl: "https://file.santi020k.com/"
+technologies: ["Next.js", "React.js", "TypeScript", "Lumen UI", "IndexedDB", "Cloudflare Workers"]
+notesLayout: "context-lead"
+coverImage:
+  src: "./cover.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  logoSurface: "light"
+  alt: "File Manager with a navigation rail, folder shortcuts, and a gallery showing the contents of sample files"
+previews:
+  description: "The starter workspace with sample folders and documents."
+  images:
+    - src: "./workspace.webp"
+      alt: "File Manager with a navigation rail, folder shortcuts, and a gallery showing the contents of sample files"
+      title: "A workspace ready to explore"
+      caption: "The starter files make it possible to try search, previews, and file actions right away."
+impactMetrics:
+  - "Organizes imported files and folders in browser storage"
+  - "Lets visitors try the workflow with sample files on first launch"
+focusAreas:
+  - label: "File organization"
+    description: "Folders, search, favorites, and recoverable trash"
+  - label: "Browser storage"
+    description: "File contents and workspace metadata stay on the device"
+  - label: "Inspection and export"
+    description: "Preview supported files and download them from the workspace"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="file-manager" headingId="a-file-workspace-in-the-browser">
+
+## A file workspace in the browser
+
+I built File Manager for a technical test in March 2024. The prototype explored choosing and moving files across cloud storage services. I kept the assignment in the archive and rebuilt the everyday file workflows as a browser-local demo.
+
+</ProjectContextLead>
+
+<ProjectPreviews projectId="file-manager">
+
+### Inside the product
+
+</ProjectPreviews>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Working with files", href: "#working-with-files" },
+    { label: "Keeping the workspace local", href: "#keeping-the-workspace-local" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="file-manager"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Working with files
+
+</ProjectSectionHeading>
+
+The 2024 prototype used a teal file gallery. The Lumen 6 redesign carries that idea forward with a navigation rail, compact folders, and thumbnails that show the actual contents of supported files.
+
+Start with sample files or import your own. Create folders, search the workspace, rename or move files, and star items you want to find again. You can preview supported files, download a copy, or recover items from the trash.
+
+<ProjectSectionHeading>
+
+### Keeping the workspace local
+
+</ProjectSectionHeading>
+
+Cloudflare Workers serves the static Next.js export. IndexedDB stores the files and folder structure in the browser, so the workspace survives a reload. The public repository preserves the original 2024 prototype.

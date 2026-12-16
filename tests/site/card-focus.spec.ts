@@ -77,7 +77,7 @@ for (const width of [390, 1440]) {
             )
 
             // v6 lists each portfolio collection as text-first rows; the row link draws the ring.
-            for (const group of ['selected-work', 'independent-builds']) {
+            for (const group of ['selected-work', 'independent-builds', 'community']) {
               const link = page.locator(`[data-portfolio-group="${group}"] [data-portfolio-row]`).first()
               const item = link.locator('xpath=..')
 

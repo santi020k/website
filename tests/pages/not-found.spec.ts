@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { waitForImages } from '../helpers/rendering'
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
 
 test.describe('404 page', () => {
@@ -24,6 +25,42 @@ test.describe('404 page', () => {
 
     await expect(errorSection).toBeVisible()
     await expect(errorSection.getByRole('heading', { level: 1 })).toHaveAttribute('id', 'error-heading')
+  })
+
+  test('Zero illustrates the error without replacing its accessible or printed number', async ({ page }) => {
+    const heading = page.getByRole('heading', { name: '404 Page not found.', level: 1, exact: true })
+    const number = heading.locator(':scope > [data-ui-split-text]')
+    const artwork = page.locator('[data-not-found-number]')
+    const portrait = artwork.locator('img:visible')
+
+    await expect(heading).toBeVisible()
+    await expect(portrait).toBeVisible()
+    await expect(portrait).toHaveAttribute('alt', '')
+    await waitForImages(portrait)
+    await expect(number).toBeHidden()
+
+    await page.emulateMedia({ media: 'print' })
+    await expect(artwork).toBeHidden()
+    await expect(number).toBeVisible()
+    await expect(number).toHaveText('404')
+  })
+
+  test('Zero follows the selected theme even when it differs from the system', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+    const artwork = page.locator('[data-not-found-number] img:visible')
+    const toggle = page.locator('[data-theme-toggle-btn]')
+
+    await expect(artwork).toHaveAttribute('src', /404-light/u)
+    await toggle.click()
+    await expect(artwork).toHaveAttribute('src', /404-dark/u)
+    await expect(artwork).toHaveAttribute('alt', '')
+    await waitForImages(artwork)
+
+    await page.goto('/es/404/')
+    await expect(artwork).toHaveAttribute('src', /404-dark/u)
+    await toggle.click()
+    await expect(artwork).toHaveAttribute('src', /404-light/u)
+    await waitForImages(artwork)
   })
 
   test('should provide navigation links back to key pages', async ({ page }) => {
@@ -110,6 +147,7 @@ test.describe('404 page', () => {
       // The entrance motion renders at rest, so the capture never lands mid-rise.
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.reload()
+      await waitForImages(page.locator('[data-not-found-number] img:visible'))
       await expect(page).toHaveScreenshot('not-found-page.png')
     })
   }

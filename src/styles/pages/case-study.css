@@ -21,45 +21,15 @@
 }
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
-/* Row 1: the way back. Row 2: the title across three columns, and the introduction in the
-   fourth, both resting on the same baseline, as in the reference. */
-[data-case-stage] [data-mono-stage-grid] {
-  align-items: end;
-  row-gap: clamp(3rem, 9vh, calc(6.5 * var(--u)));
-}
-
-[data-case-stage] [data-mono-stage-lead][data-case-stage-lead] {
+[data-case-mark] {
   grid-column: 1 / -1;
-  grid-row: 1;
-  align-self: start;
+  width: clamp(2.625rem, 4cqi, calc(3.5 * var(--u)));
+  height: auto;
+  margin-block: clamp(-1.5rem, -1.5cqi, -0.5rem) clamp(1rem, 1.5cqi, 1.5rem);
 }
 
-[data-mono-stage][data-case-stage] [data-mono-stage-title][data-case-stage-title] {
-  grid-column: 1 / 4;
-  grid-row: 2;
-  /* The longest word sets the ceiling across three of the four columns. */
-  font-size: min(calc(10 * var(--u)), 10.5cqi, calc(70cqi / (var(--title-word) * 0.6)));
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-}
-
-[data-mono-stage][data-case-stage] [data-mono-stage-intro][data-case-stage-intro] {
-  grid-column: 4 / 5;
-  grid-row: 2;
-  gap: calc(1.125 * var(--u));
-  max-width: none;
-  /* Sit the introduction on the title's last baseline, not its descender. */
-  padding-bottom: 0.4em;
-}
-
-[data-case-stage-intro] [data-mono-stage-copy] > p:first-child {
-  font-size: clamp(1rem, 1.2vw, calc(1.1875 * var(--u)));
-  line-height: 1.38;
-  letter-spacing: -0.015em;
-}
-
-[data-case-stage] [data-mono-stage-kicker] {
-  margin: 0;
+[data-case-stage]:not([data-mono-stage-hang]) {
+  padding-bottom: calc(var(--mono-arc-max) + clamp(3rem, 6vw, 5rem));
 }
 
 [data-case-actions] {
@@ -74,57 +44,79 @@
   max-width: 100%;
 }
 
-[data-case-back] {
-  color: hsl(var(--ink-soft));
-}
-
-[data-case-back]:is(:hover, :focus-visible) {
-  color: hsl(var(--ink));
-}
-
-[data-case-back]:focus-visible,
 [data-case-actions] .mono-text-link:focus-visible {
   outline: 2px solid hsl(var(--ink));
   outline-offset: 3px;
 }
 
-/* Between a tablet and a laptop the introduction moves under the title, at the right half. */
-@container mono-stage (width < 80rem) {
-  [data-mono-stage][data-case-stage] [data-mono-stage-title][data-case-stage-title] {
-    grid-column: 1 / -1;
-    font-size: min(calc(9 * var(--u)), 12cqi, calc(94cqi / (var(--title-word) * 0.6)));
-  }
-
-  [data-mono-stage][data-case-stage] [data-mono-stage-intro][data-case-stage-intro] {
-    grid-column: 3 / 5;
-    grid-row: 3;
-    padding-bottom: 0;
-  }
-}
-
-@container mono-stage (width < 52rem) {
-  [data-case-stage] [data-mono-stage-grid] {
-    row-gap: 2rem;
-  }
-  [data-case-stage] [data-mono-stage-lead][data-case-stage-lead] {
-    grid-column: 1;
-  }
-
-  [data-mono-stage][data-case-stage] [data-mono-stage-title][data-case-stage-title] {
-    grid-column: 1;
-    font-size: min(calc(9 * var(--u)), 16cqi, calc(100cqi / (var(--title-word) * 0.6)));
-  }
-
-  [data-mono-stage][data-case-stage] [data-mono-stage-intro][data-case-stage-intro] {
-    grid-column: 1;
-  }
-}
-
 /* ─── Cover ─────────────────────────────────────────────────────────────────── */
-/* The band clips instead of hiding its overflow: a hidden box is a scroll container, which
-   would become the artwork's view timeline and freeze Parallax's drift halfway. */
 [data-case-cover][data-mono-cover-band] {
-  overflow: clip;
+  --mono-cover-window: clamp(min(82vw, 20rem), 50vw, 88svh);
+  --mono-cover-surface: hsl(var(--project-surface));
+  background:
+    radial-gradient(ellipse at 15% 90%, hsl(var(--project-primary) / 0.48), transparent 65%),
+    radial-gradient(ellipse at 84% 30%, hsl(var(--project-secondary) / 0.4), transparent 65%), var(--mono-cover-surface);
+}
+
+/* Art fills the band like a post cover. Keep enough of each landscape in
+   view on phones to see both sides of the scene. */
+[data-case-cover="illustration"][data-mono-cover-band] {
+  --mono-cover-window: clamp(min(64vw, 18rem), 50vw, 88svh);
+  background: var(--mono-cover-surface);
+}
+
+/* Keep the whole device group inside the two arcs, even on a short, wide display.
+   Parallax moves the pair together. The screens need crisp edges on all four sides. */
+figure[data-case-cover][data-mono-cover-fit] [data-mono-cover-media] {
+  --mono-cover-media-width: min(89cqi, 1.46 * var(--mono-cover-window), 68 * var(--u));
+  --mono-cover-media-height: var(--case-phone-height, calc(var(--mono-cover-media-width) * 0.5625));
+  mask-image: none;
+}
+
+[data-case-screens] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+
+[data-case-screens] img[data-case-screen] {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  border-radius: 1.3cqi;
+  box-shadow: var(--shadow-case-display);
+}
+
+[data-case-screens] img[data-case-screen="phone"] {
+  border-radius: 13% / 6%;
+  box-shadow: var(--shadow-case-phone);
+}
+
+[data-case-cover="responsive"] [data-case-screens] img:first-child {
+  width: 91%;
+}
+
+[data-case-cover="responsive"] [data-case-screens] img[data-case-screen="phone"] {
+  right: 0;
+  bottom: -1.5cqi;
+  width: 21%;
+}
+
+[data-case-cover="mobile"] {
+  --case-phone-height: min(82cqi, var(--mono-cover-window) * 0.8, 38 * var(--u));
+}
+
+[data-case-cover="mobile"] [data-case-screens] {
+  display: flex;
+  justify-content: center;
+  gap: 3.5cqi;
+}
+
+[data-case-cover="mobile"] [data-case-screens] img[data-case-screen] {
+  position: static;
+  width: auto;
+  height: 100%;
 }
 
 /* ─── Overview: the focus beside the facts, then the case-study ledger ─────── */
@@ -411,6 +403,9 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   [data-case-stack],
   [data-case-links] {
     justify-content: flex-start;
+  }
+  [data-case-stack-link] {
+    padding-inline: min(0.875rem, 2cqi);
   }
   [data-case-stack-more] {
     justify-items: start;
@@ -827,6 +822,10 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 
 [data-case-related-card] {
   display: grid;
+  /* An explicit shrinkable track: with the implicit auto column, WebKit sizes the column to the
+     4:3 frame's min-content width (the cover image's percentage height resolved first), so the
+     cover and role ran past the card on narrow screens. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.375rem;
   color: hsl(var(--ink));
   text-decoration: none;
@@ -879,6 +878,25 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   outline: 2px solid hsl(var(--ink));
   outline-offset: 6px;
   border-radius: var(--radius-mono);
+}
+
+/* A single related story shares the row with its introduction. */
+[data-case-related-list][data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container mono-page (width >= 60rem) {
+  [data-case-related]:has([data-case-related-list][data-count="1"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--mono-gutter);
+  }
+
+  [data-case-related]:has([data-case-related-list][data-count="1"]) [data-mono-head] {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 0;
+  }
 }
 
 @container mono-page (width < 40rem) {

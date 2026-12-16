@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
-import { overflowingCopy } from '../helpers/rendering'
+import { overflowingCopy, waitForImages } from '../helpers/rendering'
 
 for (const theme of ['light', 'dark']) {
   test(`footer distinguishes a parent section from the current page in ${theme}`, async ({ page }) => {
@@ -37,6 +37,12 @@ test('footer preserves profile identity, source links, and navigation', async ({
   await expect(footer.locator('a[href="https://santi020k.com"]')).toHaveAccessibleName('Santiago Molina — santi020k')
   await expect(footer.locator('a[href="https://github.com/santi020k"]')).toHaveAttribute('rel', /\bme\b/)
   await expect(footer.locator('.maker-footer-resume')).toHaveAttribute('href', '/resume/')
+  const zero = footer.locator('.maker-footer-zero')
+  await expect(zero).toHaveAttribute('alt', '')
+  await expect(zero).toHaveAttribute('loading', 'lazy')
+  await zero.scrollIntoViewIfNeeded()
+  await waitForImages(zero)
+
   const versionLink = footer.locator('.maker-footer-version')
   const visibleVersion = (await versionLink.innerText()).trim()
 
@@ -136,7 +142,11 @@ test.describe('Contact panel pointer feedback', () => {
           }
         })
       await page.mouse.move(0, 0)
-      const restingLayout = await readActionLayout()
+      const resting = await readActionLayout()
+      // Firefox keeps a fractional scroll offset that is not a whole 1/60px layout unit, so once
+      // focus scrolls the page, top + scrollY can differ from the resting sum in the fourth decimal
+      // (9659.06622 against 9659.06641) while the row has not moved.
+      const restingLayout = { ...resting, y: expect.closeTo(resting.y, 2) }
       const restingRule = await rule.evaluate(element => getComputedStyle(element).backgroundSize)
       await action.hover()
       await expect(rule).not.toHaveCSS('background-size', restingRule)

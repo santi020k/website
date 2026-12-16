@@ -10,6 +10,7 @@ const t = sharedTranslator(locale)
 ---
 
 <BackToTop
+  focusTarget="#main"
   id="back-to-top"
   inert
   aria-label={t('shared.scrollBackToTop')}
@@ -82,8 +83,6 @@ undefined
       queueMicrotask(onScroll)
     }
 
-    btn.addEventListener('click', focusMain)
-
     btn.addEventListener('blur', onBlur)
 
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -100,8 +99,6 @@ undefined
       window.removeEventListener('scroll', onScroll)
 
       window.removeEventListener('resize', onScroll)
-
-      btn.removeEventListener('click', focusMain)
 
       btn.removeEventListener('blur', onBlur)
     }

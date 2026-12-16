@@ -6,12 +6,12 @@ test('Stack connections link to related archives using shared-entry counts', asy
   const ending = page.getByRole('region', { name: 'Used alongside React.js' })
   const connections = ending.getByRole('list').getByRole('link')
 
-  await expect(ending).toContainText('Other technologies listed in these 12 entries.')
+  await expect(ending).toContainText('Other technologies listed in these 14 entries.')
   await expect(connections).toHaveText([
-    'TypeScript11 shared entries',
+    'TypeScript13 shared entries',
     'JavaScript9 shared entries',
+    'Next.js9 shared entries',
     'ESLint8 shared entries',
-    'Next.js8 shared entries',
     'CI/CD7 shared entries',
     'Developer Experience (DX)7 shared entries'
   ])
@@ -20,8 +20,8 @@ test('Stack connections link to related archives using shared-entry counts', asy
   expect(paths).toEqual([
     '/technologies/typescript/',
     '/technologies/javascript/',
-    '/technologies/eslint/',
     '/technologies/next-js/',
+    '/technologies/eslint/',
     '/technologies/ci-cd/',
     '/technologies/developer-experience-dx/'
   ])
@@ -96,7 +96,7 @@ test('Stack connections work without JavaScript', async ({ browser }) => {
     await page.goto('/technologies/react-js/#stack-connections-heading')
     const ending = page.getByRole('region', { name: 'Used alongside React.js' })
 
-    await ending.getByRole('link', { name: 'TypeScript 11 shared entries' }).focus()
+    await ending.getByRole('link', { name: 'TypeScript 13 shared entries' }).focus()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/technologies\/typescript\/$/u)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('TypeScript In practice.')

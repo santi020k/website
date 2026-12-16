@@ -1,6 +1,6 @@
 ---
 title: "De ESLint Config Basic a Pawl"
-description: "Por qué ESLint Config Basic pasa a modo de mantenimiento, qué aporta Pawl 1.0 y cómo ver una migración antes de aplicarla sin dejar de usar ESLint."
+description: "Por qué ESLint Config Basic pasa a modo de mantenimiento, qué aporta Pawl 1.0 y cómo previsualizar una migración sin dejar de usar ESLint."
 coverImage:
   alt: "Una rueda de trinquete violeta con una uña curva apoyada sobre uno de sus dientes"
 sourceHash: "92a3e20fa37c"
@@ -26,9 +26,9 @@ pnpm exec pawl check src/example.ts --format agent
 
 La línea base también detecta nuevos comentarios que desactivan reglas y cambios que debilitan las pruebas. Ambos pueden pasar desapercibidos en una revisión con muchos cambios. En CI sigo ejecutando las pruebas y la comprobación de tipos del proyecto, y reviso el comportamiento del cambio.
 
-## Revisa una vista previa de la migración
+## Previsualiza la migración de un proyecto existente
 
-Desde la raíz de un proyecto que usa ESLint, consulta la vista previa antes de cambiar dependencias o configuración.
+Desde la raíz de un proyecto que usa ESLint, previsualiza la migración antes de cambiar dependencias o configuración.
 
 ```sh
 npx @santi020k/pawl migrate --dry-run

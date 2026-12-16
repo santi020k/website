@@ -175,7 +175,10 @@ test('shared compositions retain inline code, resource links and product qualifi
 
   await expect(packageLink).toHaveCount(1)
   await expect(packageLink).toHaveAttribute('rel', /noopener noreferrer/u)
-  await expect(page.locator('.prose-project')).toContainText('experimental')
+  await expect(page.locator('[data-project-context-lead]')).toContainText('the package is available as a 0.x release')
+  await expect(page.locator('.prose-project')).toContainText(
+    'must still be verified on each consumer’s production origin'
+  )
   await page.goto('/portfolio/roadscore/')
   await expect(page.locator('#project-return a[href="https://roadscore.santi020k.com/app/"]')).toHaveCount(1)
   await expect(page.locator('.prose-project')).toContainText('The iPhone and iPad release remains in preparation.')

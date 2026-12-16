@@ -55,6 +55,25 @@ describe('readable Markdown tables', () => {
     }])
   })
 
+  test('applies numeric presentation to right-aligned header and data cells', () => {
+    const heading = element('th', [text('Cash fee')])
+    const price = element('td', [text('Gs. 234,154')])
+    const name = element('td', [text('Certificate')])
+
+    heading.properties.align = 'right'
+    price.properties.align = 'right'
+    name.properties.align = 'left'
+
+    transform([element('table', [
+      element('thead', [element('tr', [element('th'), heading])]),
+      element('tbody', [element('tr', [name, price])])
+    ])])
+
+    expect(heading.properties.dataNumeric).toBe('true')
+    expect(price.properties.dataNumeric).toBe('true')
+    expect(name.properties.dataNumeric).toBeUndefined()
+  })
+
   test('uses a caption before a nearby heading and numbers repeated tables', () => {
     const tree = transform([
       element('h2', [text('Results')]),

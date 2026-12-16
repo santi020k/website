@@ -9,13 +9,19 @@ import { getPostPath } from '../../src/utils/links'
 const content = path.resolve('src/content/project')
 const curated = readdirSync(content).flatMap(id => {
   const body = readFileSync(path.join(content, id, 'index.mdx'), 'utf8')
-  const references = [...body.matchAll(/^ {2}- post: "([^"]+)"$/gmu)].map(match => match[1] ?? '')
+  const references = [...body.matchAll(/^ *- (post|url): "([^"]+)"$/gmu)].flatMap(([, field, value]) =>
+    value ? [{ destination: field === 'url' ? value : getPostPath(value), external: field === 'url' }] : []
+  )
 
   return references.length && !/^draft: true$/mu.test(body) ? [{ id, references }] : []
 })
 
-test('all curated projects link to their selected published writing without empty filler', async ({ page, request }) => {
+test('all curated projects link to their selected published writing without empty filler', async ({
+  page,
+  request
+}) => {
   expect(curated.length).toBeGreaterThanOrEqual(14)
+  expect(curated.map(project => project.id)).toContain('doppel')
   for (const { id, references } of curated) {
     await page.goto(`/portfolio/${id}/`)
     const writing = page.locator('[data-project-story-pair]')
@@ -24,8 +30,7 @@ test('all curated projects link to their selected published writing without empt
     const links = writing.getByRole('link')
 
     await expect(links).toHaveCount(references.length)
-    for (const [index, reference] of references.entries()) {
-      const destination = getPostPath(reference)
+    for (const [index, { destination, external }] of references.entries()) {
       const link = links.nth(index)
       const story = writing.locator('[data-writing-story]').nth(index)
       // Label in Name: the computed name starts with the visible action, then the story title.
@@ -34,7 +39,11 @@ test('all curated projects link to their selected published writing without empt
 
       await expect(link).toHaveAttribute('href', destination)
       await expect(link).toHaveAccessibleName(`${action}: ${title}`)
-      expect((await request.get(destination)).ok()).toBe(true)
+      if (external) {
+        await expect(link).toHaveAttribute('target', '_blank')
+      } else {
+        expect((await request.get(destination)).ok()).toBe(true)
+      }
     }
   }
   await page.goto('/portfolio/smith-commerce/')
@@ -42,18 +51,23 @@ test('all curated projects link to their selected published writing without empt
 })
 
 test('Story pair aligns content rows and remains readable and keyboard usable when stacked', async ({ page }) => {
-  for (const { width, axis } of [{ width: 390, axis: 'x' }, { width: 1440, axis: 'y' }] as const) {
+  for (const { width, axis } of [
+    { width: 390, axis: 'x' },
+    { width: 1440, axis: 'y' }
+  ] as const) {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('/portfolio/postlens/#project-writing-heading')
     const writing = page.locator('[data-project-story-pair]')
 
     await writing.scrollIntoViewIfNeeded()
     for (const selector of ['[data-writing-label]', 'h3', '[data-writing-description]', '[data-writing-link]']) {
-      const boxes = await writing.locator(selector).evaluateAll(elements => elements.map(element => {
-        const { x, y } = element.getBoundingClientRect()
+      const boxes = await writing.locator(selector).evaluateAll(elements =>
+        elements.map(element => {
+          const { x, y } = element.getBoundingClientRect()
 
-        return { x, y }
-      }))
+          return { x, y }
+        })
+      )
 
       expect(boxes).toHaveLength(2)
       const delta = (boxes[1]?.[axis] ?? 0) - (boxes[0]?.[axis] ?? 0)

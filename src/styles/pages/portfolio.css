@@ -1,9 +1,9 @@
 @reference "../global.css";
 
 /* ─── /portfolio/ (and /es/portfolio/) ────────────────────────────────────────
- * A MonoStage with the two collections as a numbered index, then one white sheet with
+ * A MonoStage with the collections as a numbered index, then one white sheet with
  * every case study as a text-first index (PortfolioRows), client work first, and the
- * shared contact panel. The rows have their own stylesheet (portfolio-rows.css).
+ * shared contact panel. The rows have their own stylesheet (components/index-row.css).
  * ─────────────────────────────────────────────────────────────────────────── */
 
 /* Stage index: the collections, numbered, with counts and a line each. /projects/ imports this
@@ -133,6 +133,14 @@
 
 [data-portfolio-group] [data-mono-head-aside] .mono-text-link {
   margin-top: 0.25rem;
+}
+
+/* At enlarged text sizes, WebKit can use Inter's wider optical size. Leave
+   room for the count beside the single word Community or Comunidad. */
+@container (width < 20rem) {
+  [data-portfolio-group="community"] .mono-title {
+    font-size: min(3rem, calc((var(--head-width) - 1.25rem) / 5.25));
+  }
 }
 
 :root[data-theme="santi020k-dark"] [data-portfolio-path-arrow] {

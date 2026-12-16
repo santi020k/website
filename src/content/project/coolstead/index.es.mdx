@@ -3,8 +3,8 @@ title: "Coolstead"
 description: "Creé una aplicación nativa para la barra de menús de macOS que supervisa las condiciones térmicas y aplica una curva gradual y limitada de ventilación sin sustituir la protección térmica de macOS."
 cardDescription: "Una aplicación para la barra de menús de macOS que supervisa la temperatura y regula los ventiladores junto a la protección térmica del sistema."
 coverImage:
-  alt: "Logotipo de refrigeración de Coolstead sobre una portada azul oscura con detalles cian"
-impactMetrics: ["Devuelve cada ventilador controlado al modo automático al detener la refrigeración o cerrar la aplicación", "Limita la velocidad solicitada al 75% del rango informado por cada ventilador", "Permite usar Macs sin ventilador con una experiencia solo de monitoreo"]
+  alt: "Impulsor de tres aspas marfil con centro coral sobre una portada color ciruela"
+impactMetrics: ["Devuelve cada ventilador controlado al modo automático al detener la refrigeración o cerrar la aplicación", "Limita los perfiles estándar al 75% del rango informado por cada ventilador", "Permite usar Macs sin ventilador con una experiencia solo de monitoreo"]
 focusAreas:
   - label: "Visibilidad térmica"
     description: "Monitoreo nativo del hardware del Mac desde la barra de menús"
@@ -12,8 +12,8 @@ focusAreas:
     description: "Curvas de ventilación limitadas con cambios suaves del objetivo"
   - label: "Recuperación segura"
     description: "Vuelta al control automático cuando las lecturas no son fiables"
-relatedWritingLabels: ["Historia del producto"]
-sourceHash: "87df1007bb9e"
+relatedWritingLabels: ["Novedades de Coolstead 2", "Historia del producto"]
+sourceHash: "66bba06cc846"
 ---
 
 import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
@@ -94,7 +94,7 @@ El producto es deliberadamente conservador. Controlar los ventiladores afecta al
 
 <ProjectCapabilityEntry number={1} title={"Una aplicación nativa para la barra de menús"}>
 
-con estado térmico actual, lecturas de temperatura, monitoreo de ventiladores y controles de refrigeración equilibrada.
+con un panel renovado en la versión 2. Overview muestra el historial térmico, CPU Activity desglosa el uso de CPU por app y Fan Control permite elegir perfiles y activar Boost por tiempo limitado.
 
 </ProjectCapabilityEntry>
 
@@ -106,7 +106,7 @@ para el conjunto acotado de operaciones que requieren permisos elevados.
 
 <ProjectCapabilityEntry number={3} title={"Un modelo de control limitado"}>
 
-que ajusta las solicitudes al rango informado por el ventilador y nunca pide más del 75% de ese rango.
+que limita los perfiles estándar al 75% del rango útil de cada ventilador. El perfil Max Power se activa por separado y puede alcanzar el máximo indicado.
 
 </ProjectCapabilityEntry>
 

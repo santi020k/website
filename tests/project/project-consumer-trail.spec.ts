@@ -21,8 +21,12 @@ for (const theme of ['light', 'dark']) {
     await expect(examples.getByRole('link').last()).toHaveAccessibleName(
       'Homepage numbers The homepage counters count up with AnimatedNumber.'
     )
-    const migration = trail.getByRole('link', { name: 'v3 to v4 migration guide' })
+    const migration = trail.getByRole('link', { name: 'v5 to v6 migration guide' })
 
+    await expect(migration).toHaveAttribute(
+      'href',
+      'https://github.com/santi020k/lumen/blob/main/docs/migrating-v5-to-v6.md'
+    )
     await expect(migration).toHaveAttribute('target', '_blank')
     await expect(migration).toHaveAttribute('rel', /noopener/)
     await expect(migration).toHaveAttribute('rel', /noreferrer/)

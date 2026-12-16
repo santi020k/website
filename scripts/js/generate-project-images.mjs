@@ -285,6 +285,19 @@ const resolveLogoPath = (projectDirectory, coverImage) => {
   return path.resolve(projectDirectory, configuredLogo)
 }
 
+// A single authored image can have a separate logo for the site's logo rows. A mark,
+// scale or generated variant still requires the full artwork configuration.
+/** @param {Record<string, unknown>} coverImage */
+const getStandaloneCover = coverImage => {
+  const fields = ['src', 'alt', 'ogImage']
+
+  if ('logo' in coverImage) fields.push('logo', 'logoAspect', 'logoSurface')
+  if (!Object.keys(coverImage).every(key => fields.includes(key))) return
+  if (!getString(coverImage, 'alt')?.trim()) return
+
+  return getString(coverImage, 'src')?.trim()
+}
+
 /**
  * Covers can draw a different file from `logo`: a brand's symbol instead of its full wordmark, or
  * a version drawn for dark grounds. `logo` and `logoSurface` stay as they are for the logo rows.
@@ -356,7 +369,8 @@ export const getLogoCoverage = async (logoPath, bounds) => {
   return Math.min(1, mass / (bounds.width * bounds.height))
 }
 
-export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
+/** @param {string} [projectsRoot] @param {string[]} [slugs] */
+export const discoverProjects = async (projectsRoot = PROJECTS_ROOT, slugs = []) => {
   const entries = await fs.readdir(projectsRoot, { withFileTypes: true })
 
   const directories = entries
@@ -364,8 +378,11 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
     .map(entry => entry.name)
     .sort()
 
-  return Promise.all(
-    directories.map(async slug => {
+  // A targeted render should not require logos for unrelated, hand-authored covers.
+  const selected = slugs.length > 0 ? directories.filter(slug => slugs.includes(slug)) : directories
+
+  const projects = await Promise.all(
+    selected.map(async slug => {
       const directory = path.join(projectsRoot, slug)
       const files = await fs.readdir(directory)
       const entry = files.find(file => /^index\.mdx?$/u.test(file))
@@ -380,6 +397,15 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
 
       if (!title || !description || !isRecord(coverImage)) {
         throw new Error(`${slug}: title, description, and coverImage are required`)
+      }
+
+      const standaloneCover = slugs.length === 0 && getStandaloneCover(coverImage)
+
+      if (standaloneCover) {
+        if ('logo' in coverImage) await sharp(resolveLogoPath(directory, coverImage)).metadata()
+        await sharp(path.resolve(directory, standaloneCover)).metadata()
+
+        return
       }
 
       const logoPath = resolveLogoPath(directory, coverImage)
@@ -421,6 +447,8 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
       }
     })
   )
+
+  return projects.filter(project => project !== undefined)
 }
 
 /** @param {string} title @param {boolean} portrait */
@@ -795,18 +823,16 @@ export const getProjectImageVariants = project =>
  * @param {{ projectsRoot?: string, slugs?: string[] }} [options]
  */
 export const generateProjectImages = async ({ projectsRoot = PROJECTS_ROOT, slugs = [] } = {}) => {
-  const projects = await discoverProjects(projectsRoot)
+  const projects = await discoverProjects(projectsRoot, slugs)
   const unknownSlugs = slugs.filter(slug => !projects.some(project => project.slug === slug))
 
   if (unknownSlugs.length > 0) {
     throw new Error(`Unknown project slug(s): ${unknownSlugs.join(', ')}`)
   }
 
-  const selected = slugs.length > 0 ? projects.filter(project => slugs.includes(project.slug)) : projects
-
   const outputs = []
 
-  for (const project of selected) {
+  for (const project of projects) {
     for (const variant of getProjectImageVariants(project)) {
       outputs.push(await renderProjectImage(project, variant))
     }

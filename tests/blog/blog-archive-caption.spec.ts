@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
-import { requireValue } from '../helpers/assertions'
+import { linkCursor, requireValue } from '../helpers/assertions'
 import { waitForFonts } from '../helpers/rendering'
 
 for (const locale of ['en', 'es'] as const) {
@@ -43,7 +43,10 @@ for (const locale of ['en', 'es'] as const) {
     }
   })
 
-  test(`Archive caption reflows with pointer and keyboard topic navigation: ${locale}`, async ({ page }) => {
+  test(`Archive caption reflows with pointer and keyboard topic navigation: ${locale}`, async ({
+    page,
+    browserName
+  }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(`${prefix}/blog/2/#posts`)
     const caption = page.locator('[data-blog-archive-caption]')
@@ -93,7 +96,7 @@ for (const locale of ['en', 'es'] as const) {
         const target = guide.locator(selector).first()
 
         await target.hover()
-        await expect(target).toHaveCSS('cursor', 'pointer')
+        await expect(target).toHaveCSS('cursor', linkCursor(browserName))
       }
       await expectNoUnexpectedAccessibilityViolations(page)
     }

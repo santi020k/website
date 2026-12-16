@@ -1,0 +1,105 @@
+---
+title: "Stickers by Santi020k"
+seoTitle: "Stickers by Santi020k | WhatsApp sticker gallery"
+description: "I built a bilingual gallery for my WhatsApp stickers and the packs from El Culto. Search in English or Spanish and try a reply in a sample chat."
+cardDescription: "Find a WhatsApp sticker in Spanish or English. Preview the reply in a chat and save one sticker or a whole pack."
+brand:
+  primary: "#6032c5"
+  secondary: "#ffcf3e"
+  surface: "#211f25"
+role: "Creator"
+startingDate: "2026-12-15"
+liveDemoUrl: "https://getstickerpack.com/publisher/santi020k"
+liveDemoName: "Sticker Maker"
+kind: "project"
+purpose: "apps"
+technologies: ["Astro", "TypeScript", "Lumen UI", "Localization", "Playwright"]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  alt: "A winking yellow sticker with a corner peeling up to reveal its white backing"
+previews:
+  description: "The Spanish gallery on desktop and an English chat preview on a phone."
+  images:
+    - src: "./gallery.webp"
+      alt: "Featured packs for Zero, apps, developer tools and dogs above the search box and a grid of stickers."
+      title: "Browse by pack or by mood"
+      caption: "The top row groups stickers by pack. The filters below bring reactions from different packs together."
+    - src: "./chat.webp"
+      alt: "In a dark chat, Emma the dog replies “Yo no fui” to a question about feathers all over the living room."
+      title: "Read the reply in context"
+      caption: "The English caption reads “Wasn’t me.” The little feather on Emma’s chin tells a different story."
+impactMetrics:
+  - "148 stickers across 13 WhatsApp packs"
+  - "English and Spanish captions and sample conversations for every sticker"
+  - "Individual images and full packs available without JavaScript"
+focusAreas:
+  - label: "Search"
+    description: "Find a reaction by its wording, character or pack name in either language"
+  - label: "Chat previews"
+    description: "See the sticker against a light or dark chat background"
+  - label: "Downloads"
+    description: "Save one WebP image or take the whole pack to WhatsApp"
+notesLayout: "context-lead"
+relatedWriting:
+  - post: "2026/building-a-whatsapp-sticker-gallery"
+    label: "Product story"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="stickers" headingId="a-reply-for-the-group-chat">
+
+## A reply for the group chat
+
+“Can I send you a ten-minute voice note?” Zero, the felt ferret from this site, already has his headphones on. His sticker says *Te escucho*. I’m listening.
+
+I gave each sticker in the gallery a message to answer. That way you can see how a joke lands before you send it to the group.
+
+</ProjectContextLead>
+
+<ProjectPreviews projectId="stickers">
+
+### Inside the product
+
+</ProjectPreviews>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Finding a sticker", href: "#familiar-faces" },
+    { label: "Getting a pack", href: "#one-sticker-or-the-whole-pack" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="stickers"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Familiar faces
+
+</ProjectSectionHeading>
+
+The first three packs came from [El Culto](/portfolio/el-culto/), my group of friends in Medellín. Since then, Zero, the dogs and even a few of my apps have joined the conversation. Search for *RoadScore* and you’ll find four replies from the little car in my [road trip game](/portfolio/roadscore/).
+
+If you only remember a pair of headphones, type *headphones* or *audífonos*. Either search brings up Zero. Tap the heart to keep him in your favorites on that browser, or copy a link that opens his reply directly.
+
+<ProjectSectionHeading>
+
+### One sticker or the whole pack
+
+</ProjectSectionHeading>
+
+I built the gallery with Astro and TypeScript. Each pack starts as a single `.wastickers` file. Astro extracts the images when it builds the site, so the sticker you see in the preview is the one you get in the pack. The download links and installation guide work even with JavaScript turned off.
+
+To try one in WhatsApp, open [Zero’s pack](https://getstickerpack.com/stickers/santi020k-zero) or [La manada](https://getstickerpack.com/stickers/santi020k-la-manada) in Sticker Maker.

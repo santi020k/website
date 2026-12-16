@@ -3,32 +3,33 @@ import sharp from 'sharp'
 
 const measureLogo = async (screenshot: Buffer) => {
   const { data, info } = await sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true })
-  let left = info.width
-  let right = -1
-  let top = info.height
-  let bottom = -1
+  // The current OG mark sits on a dark square tile. Trace the tile across its
+  // middle axes, inside the halo and clear of the rounded corners of the frame.
+  const middleX = Math.floor(info.width / 2)
+  const middleY = Math.floor(info.height / 2)
+  const greenAt = (x: number, y: number) => data[(y * info.width + x) * info.channels + 1] ?? 255
+  const measureAxis = (length: number, green: (position: number) => number) => {
+    const start = Math.floor(length / 5)
+    const end = length - start
+    let first = end
+    let last = start
 
-  for (let offset = 0; offset < data.length; offset += info.channels) {
-    const red = data[offset] ?? 0
-    const green = data[offset + 1] ?? 0
-    const blue = data[offset + 2] ?? 0
+    for (let position = start; position < end; position++) {
+      if (green(position) >= 31) continue
+      first = Math.min(first, position)
+      last = position
+    }
 
-    // Isolate the bright mint mark from the darker decorative folds.
-    if (green < 225 || blue < 120 || green < red * 1.5) continue
-    const x = (offset / info.channels) % info.width
-    const y = Math.floor(offset / info.channels / info.width)
-
-    left = Math.min(left, x)
-    right = Math.max(right, x)
-    top = Math.min(top, y)
-    bottom = Math.max(bottom, y)
+    return { size: last - first + 1, offset: Math.abs(first + last + 1 - length) / 2 }
   }
+  const xAxis = measureAxis(info.width, x => greenAt(x, middleY))
+  const yAxis = measureAxis(info.height, y => greenAt(middleX, y))
 
   return {
-    height: bottom - top + 1,
-    width: right - left + 1,
-    horizontalOffset: Math.abs((left + right + 1) / 2 - info.width / 2),
-    verticalOffset: Math.abs((top + bottom + 1) / 2 - info.height / 2)
+    height: yAxis.size,
+    width: xAxis.size,
+    horizontalOffset: xAxis.offset,
+    verticalOffset: yAxis.offset
   }
 }
 
@@ -62,6 +63,7 @@ for (const width of [375, 1440]) {
 
       expect(logo.width).toBeGreaterThan(0)
       expect(logo.height).toBeGreaterThan(0)
+      expect(Math.abs(logo.width - logo.height)).toBeLessThanOrEqual(4)
       expect(logo.horizontalOffset).toBeLessThanOrEqual(1.5)
       expect(logo.verticalOffset).toBeLessThanOrEqual(1.5)
     })

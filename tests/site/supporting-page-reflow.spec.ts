@@ -145,7 +145,8 @@ for (const width of [320, 390, 1440]) {
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
           const react = snapshot.getByRole('link', { name: /^React\.js/ })
 
-          await expect(react).toHaveAccessibleName('React.js 4')
+          // Only Aaronmgz and Lumen UI use React.js among active personal projects.
+          await expect(react).toHaveAccessibleName('React.js 2')
           await tabTo(page, react, browserName)
           await expect(react).toBeFocused()
           await expectOutline(react)

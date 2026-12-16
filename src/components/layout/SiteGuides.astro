@@ -5,8 +5,8 @@
  * and the dot opens into a label pill over anything marked `data-mono-cursor="Label"`
  * (work cards read "View case study"). Two touches make it ours rather than the template's:
  * the label types itself in behind a caret, and when the pointer rests the dot flattens
- * into the `_` of the `>_` mark and blinks a few times before holding still. Touch,
- * keyboard, and reduced-motion visitors keep the still guides at the centre. Landing pages
+ * into the `_` of the `>_` mark and blinks a few times before holding still. Narrow screens and touch devices hide the guides. Desktop
+ * keyboard and reduced-motion visitors keep the still guides at the centre. Landing pages
  * opt in through Base's `guides` prop.
  *
  * Everything here is decorative: hidden from assistive technology and never takes input.
@@ -160,11 +160,7 @@
     transition: opacity 240ms ease;
   }
 
-  @media (max-width: 47.999rem) {
-    site-guides:not([data-live]) :is([data-site-guide="horizontal"], [data-site-guide="cursor"]) { display: none; }
-  }
-
-  @media print, (forced-colors: active) {
+  @media (width < 48rem), (hover: none), (pointer: coarse), print, (forced-colors: active) {
     [data-site-guide] { display: none; }
   }
 </style>

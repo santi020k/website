@@ -24,7 +24,7 @@ catalog:
   "@commitlint/config-conventional": ^21.2.4
   "@iconify-json/tabler": ^1.2.46
   "@lhci/cli": ^0.16.1
-  "@playwright/test": ^1.65.1
+  "@playwright/test": 1.66.0
   "@santi020k/commitprompt": ^1.1.0
   # Pawl reads Biome's report format, so Biome stays on the exact version pawl declares.
   "@biomejs/biome": 2.6.8
@@ -88,33 +88,39 @@ catalogs:
     "@santi020k/lumen-astro": 5.3.0
     "@santi020k/lumen-core": 5.3.0
   lumen6:
-    "@santi020k/lumen": 6.0.0
-    "@santi020k/lumen-astro": 6.0.0
-    "@santi020k/lumen-core": 6.0.0
+    "@santi020k/lumen": 6.1.0
+    "@santi020k/lumen-astro": 6.1.0
+    "@santi020k/lumen-core": 6.1.0
 minimumReleaseAgeExclude:
   - "@santi020k/lumen@5.3.0"
   - "@santi020k/lumen-astro@5.3.0"
   - "@santi020k/lumen-core@5.3.0"
-  - "@santi020k/lumen@6.0.0"
-  - "@santi020k/lumen-astro@6.0.0"
-  - "@santi020k/lumen-core@6.0.0"
+  - "@santi020k/lumen@6.1.0"
+  - "@santi020k/lumen-astro@6.1.0"
+  - "@santi020k/lumen-core@6.1.0"
   - "@santi020k/og@1.2.2"
   - "@santi020k/pawl@0.5.0"
   - "@santi020k/pawl-policy@0.5.0"
+  # Firefox 162 fixes page crashes during keyboard navigation and accessibility scans.
+  - "@playwright/test@1.66.0"
+  - "playwright@1.66.0"
+  - "playwright-core@1.66.0"
 overrides:
   # Keep legacy build and release tooling on patched transitive versions until
   # their direct dependencies adopt these releases.
   # Lighthouse CI only asks this launcher for installed Chrome paths; 0.15 drops rimraf 3 and glob 7.
   "@lhci/cli>chrome-launcher": 0.15.2
+  css-what@<8.1.0: 8.1.0
   katex@<0.18.2: 0.18.2
   postcss-selector-parser@<7.1.6: 7.1.6
   fflate@>=0.7.0 <0.7.5: 0.7.5
   # astro check loads the Astro compiler through this WASM runtime; the 2.0 beta Vite pulls in crashes it.
   "@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime": 1.11.3
   yaml-language-server>yaml: 2.9.1
-  css-what@>=7.0.0 <8.1.0: 8.1.0
 patchedDependencies:
   "@santi020k/lumen-astro@4.4.0": patches/@santi020k__lumen-astro@4.4.0.patch
   # The dialog rule `.ui-dialog:has(> [data-slot="dialog-body"]) > * + *` restyled the whole page on
   # every DOM insertion; the same spacing without :has(). Drop when Lumen Core ships the fix.
   "@santi020k/lumen-core@5.3.0": patches/@santi020k__lumen-core@5.3.0.patch
+  # Backport the two Parallel SVG masters until this site moves off Theme 3.
+  "@santi020k/theme@3.0.0": patches/@santi020k__theme@3.0.0.patch

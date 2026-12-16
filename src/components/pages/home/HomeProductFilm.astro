@@ -175,6 +175,26 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
     home-product-film[data-variant='reel'] [data-film-label] { font-size: 0.875rem; }
     home-product-film[data-variant='reel'] [data-film-duration] { font-size: 0.6875rem; }
   }
+  /* Let the label grow below the 16:9 poster at enlarged text sizes. The entire
+     frame remains one target for the button and the no-script file link. */
+  @container home-content (width < 18rem) {
+    home-product-film[data-variant='reel'] [data-film-stage] > [data-film-trigger] {
+      padding: calc(56.25% + 0.5rem) 0 0;
+    }
+    home-product-film[data-variant='reel'] [data-film-control] {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      border-radius: var(--radius-mono);
+      background: var(--color-mono-night);
+      box-shadow: none;
+    }
+    home-product-film[data-variant='reel'] [data-film-play] {
+      flex: none;
+      width: 2rem;
+      height: 2rem;
+    }
+  }
 
   /* The film opens on a night panel, like the contact panel and the film itself: the
      (Showreel) label, the title at display size with the violet period, a glass close button,

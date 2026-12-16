@@ -114,6 +114,84 @@
   object-position: 50% 40%;
 }
 
+[data-about-intro-photo="square"] {
+  position: relative;
+  container: about-portrait / inline-size;
+}
+
+/* The two portraits share one crop. Santi stays underneath while Zero fades in. */
+[data-about-zero] {
+  position: absolute;
+  inset: 0;
+}
+
+[data-about-zero][aria-hidden="true"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mono-frame [data-about-zero] {
+    transition: opacity 240ms var(--ease-mono);
+  }
+}
+
+[data-about-switch].mono-pill {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  gap: 0.5rem;
+  max-width: calc(100% - 2rem);
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid hsl(var(--line));
+  font-size: 0.8125rem;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+[data-about-switch]::after {
+  order: -1;
+  width: 0.4375rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: hsl(var(--brand-solid));
+  content: "";
+}
+
+[data-about-switch]:is(:hover, :focus-visible)::after {
+  background: currentColor;
+}
+
+[data-about-switch].mono-pill:focus-visible {
+  box-shadow: 0 0 0 0.25rem var(--color-mono-night);
+}
+
+[data-about-switch][hidden] {
+  display: none;
+}
+
+/* At enlarged text sizes the label would cover the face. Give it its own row. */
+@container about-portrait (width < 15rem) {
+  [data-about-switch].mono-pill {
+    position: relative;
+    inset: auto;
+    max-width: 100%;
+    margin-top: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+  [data-about-switch]::after,
+  [data-about-switch] [aria-hidden] {
+    display: none;
+  }
+}
+
+@media print {
+  [data-about-switch].mono-pill {
+    display: none;
+  }
+}
+
 [data-about-intro-photo="portrait"] .mono-frame {
   aspect-ratio: 4 / 5;
 }
@@ -174,14 +252,18 @@
     grid-row: 1;
   }
   [data-about-intro-photos] {
-    width: min(100%, 22rem);
+    grid-template-columns: 5fr 4fr;
   }
-  [data-about-intro-photo]:not([data-about-intro-photo="portrait"]) {
+  [data-about-intro-photo="wide"] {
     display: none;
   }
 }
 
 @container about-content (width < 34rem) {
+  [data-about-intro-photos] {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 22rem);
+  }
   [data-about-number] {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -202,12 +284,13 @@
   position: sticky;
   top: 7rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1.25rem;
 }
 
-[data-about-talks-aside] .mono-title {
-  font-size: clamp(3rem, 6.5vw, calc(6.5 * var(--u)));
+[data-about-talks] [data-about-talks-aside] .mono-title {
+  font-size: min(clamp(3rem, 6.5vw, calc(6.5 * var(--u))), calc((100cqi - 2 * var(--mono-gutter) - 1.5rem) / 3.3));
 }
 
 [data-about-talks-description] {
@@ -334,6 +417,16 @@
   }
   [data-about-talk-title] {
     grid-column: 1 / -1;
+  }
+}
+
+@container about-content (width < 22rem) {
+  [data-about-talk] {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  [data-about-talk-year] {
+    justify-self: start;
   }
 }
 

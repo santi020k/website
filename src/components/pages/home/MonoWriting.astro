@@ -22,7 +22,7 @@ const t = pageTranslator(pageLocale)
 ---
 
 {posts.length > 0 && (
-  <section class="mono-shell" data-mono-writing aria-labelledby="writing-heading" data-home-writing>
+  <section data-nav-section="/blog/" class="mono-shell" data-mono-writing aria-labelledby="writing-heading" data-home-writing>
     <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
       <p class="mono-kicker"><span class="mono-label">{t('home.mono.writing.label')}</span></p>
       <h2 id="writing-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.writing.title')} trigger="visible" /></h2>

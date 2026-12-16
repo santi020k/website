@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 interface MockPost {
   id: string
-  data: { publishDate: Date, draft: boolean }
+  data: { publishDate: Date; draft: boolean }
 }
 
 const { getCollectionMock } = vi.hoisted(() => ({
@@ -13,7 +13,8 @@ vi.mock('astro:content', () => ({ getCollection: getCollectionMock }))
 
 const selection = (id: string, label = 'Project story') => ({ post: { collection: 'post' as const, id }, label })
 const post = (id: string, publishDate = '2026-01-01', draft = false): MockPost => ({
-  id, data: { publishDate: new Date(publishDate), draft }
+  id,
+  data: { publishDate: new Date(publishDate), draft }
 })
 
 describe('curated project writing', () => {
@@ -34,10 +35,14 @@ describe('curated project writing', () => {
     getCollectionMock.mockResolvedValue([post('live'), post('draft', '2026-01-01', true), post('future', '2027-01-01')])
     const { getProjectWriting } = await import('../content')
     const result = await getProjectWriting([
-      selection('draft'), selection('future'), selection('missing'), selection('live'), selection('live')
+      selection('draft'),
+      selection('future'),
+      selection('missing'),
+      selection('live'),
+      selection('live')
     ])
 
-    expect(result.map(story => story.post.id)).toEqual(['live'])
+    expect(result).toEqual([{ label: 'Project story', post: post('live') }])
   })
 
   test('preserves editorial order and labels rather than sorting the pair by publication date', async () => {
@@ -45,8 +50,9 @@ describe('curated project writing', () => {
     const { getProjectWriting } = await import('../content')
     const result = await getProjectWriting([selection('older', 'System design'), selection('newer', 'Launch note')])
 
-    expect(result.map(story => [story.post.id, story.label])).toEqual([
-      ['older', 'System design'], ['newer', 'Launch note']
+    expect(result).toEqual([
+      { label: 'System design', post: post('older') },
+      { label: 'Launch note', post: post('newer', '2026-10-25') }
     ])
   })
 

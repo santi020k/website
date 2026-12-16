@@ -1,10 +1,8 @@
 ---
-import type { MarkdownHeading } from 'astro'
-
-import ReadingContents from '@/components/article/ReadingContents.astro'
-
 import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import type { MarkdownHeading } from 'astro'
+import ReadingContents from '@/components/article/ReadingContents.astro'
 
 import { getLocale } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
@@ -30,7 +28,7 @@ const sectionCount = tocHeadings.filter(heading => heading.depth <= 2).length ||
   >
     <Collapsible data-toc-opener>
       <summary data-toc-summary>
-        <span>{t('collection.onThisPage')}</span>{' '}
+        <span class="mono-label">{t('collection.onThisPage')}</span>{' '}
         <span data-toc-count>{t(sectionCount === 1 ? 'reading.sectionCountOne' : 'reading.sectionCount', { count: sectionCount })}</span>
         <Icon class="size-4 shrink-0" data-toc-toggle-icon name="chevron-down" />
         {companion && <span data-toc-current lang={locale} hidden />}

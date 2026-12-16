@@ -27,6 +27,13 @@ export const rehypeReadableTables: Plugin<[], Root> = () => (tree, file) => {
 
     if (parent.type === 'element' && parent.properties.dataProseTable !== undefined) return SKIP
 
+    // Use the author's right-aligned Markdown columns for Lumen's numeric presentation.
+    visit(node, 'element', cell => {
+      if ((cell.tagName === 'td' || cell.tagName === 'th') && cell.properties.align === 'right') {
+        cell.properties.dataNumeric = 'true'
+      }
+    })
+
     const caption = node.children.find(child => child.type === 'element' && child.tagName === 'caption')
     const label = caption ? textContent(caption).trim() : heading
 

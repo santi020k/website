@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { linkCursor } from '../helpers/assertions'
 
 const readFontSizes = (elements: Element[]) =>
   elements.map(element => Number.parseFloat(getComputedStyle(element).fontSize))
@@ -15,7 +16,7 @@ for (const locale of ['en', 'es'] as const) {
       const close = page.locator('[data-topic-close]')
       await expect(close.getByRole('heading', { level: 2 })).toHaveText(heading)
       await expect(close.locator('[data-blog-explore-kicker]')).toHaveText(
-        locale === 'es' ? ['30 temas', '50 artículos'] : ['30 topics', '50 posts']
+        locale === 'es' ? ['30 temas', '53 artículos'] : ['30 topics', '53 posts']
       )
       await expect(page.locator('[data-stats-section]')).toHaveCount(0)
       await expect(close.getByRole('link')).toHaveCount(2)
@@ -49,7 +50,7 @@ for (const locale of ['en', 'es'] as const) {
       await close.scrollIntoViewIfNeeded()
       const bounds = await first.boundingBox()
       await first.hover()
-      await expect(first).toHaveCSS('cursor', 'pointer')
+      await expect(first).toHaveCSS('cursor', linkCursor(browserName))
       await expect(first.locator('[data-blog-explore-arrow]')).toHaveCSS('rotate', '45deg')
       expect(await first.boundingBox()).toEqual(bounds)
       await first.focus()

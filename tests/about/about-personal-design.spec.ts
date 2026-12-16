@@ -62,6 +62,25 @@ const expectOpen = async (frames: Locator) => {
 }
 
 for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
+  test(`the mobile profile introduces Santiago before the section guide in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+
+    const heading = page.locator('[data-about-stage-title]')
+    const guide = page.locator('[data-about-stage-index]')
+    const actions = page.locator('[data-about-stage-actions]')
+
+    await expect(heading).toBeInViewport({ ratio: 1 })
+    await expect(actions).toBeInViewport({ ratio: 1 })
+    await expect(guide.getByRole('link')).toHaveCount(7)
+    const position = (locator: Locator) => locator.evaluate(element => element.getBoundingClientRect().top)
+
+    expect(await position(heading)).toBeLessThan(await position(actions))
+    expect(await position(actions)).toBeLessThan(await position(guide))
+  })
+
   for (const theme of ['light', 'dark'] as const) {
     test(`About personal chapters keep photos, full quotes and links readable in ${locale}, ${theme}`, async ({
       page
@@ -116,7 +135,9 @@ for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
           await document.fonts.ready
         }, textSize)
         const clipped = await page
-          .locator('[data-about-hero], #about-life, #about-recommendations')
+          .locator(
+            '[data-about-hero], #about-life, #about-recommendations, #about-story, #about-collaboration, #about-principles, #about-speaking'
+          )
           .evaluateAll(sections =>
             sections.flatMap(section => {
               const bounds = section.getBoundingClientRect()

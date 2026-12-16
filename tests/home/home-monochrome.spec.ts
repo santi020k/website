@@ -19,9 +19,29 @@ test('the stage names Santiago and keeps the statement, disciplines, and actions
   await expect(hero.getByRole('list', { name: 'What I do' }).getByRole('listitem')).toHaveCount(5)
   await expect(hero.getByRole('link', { name: 'Let’s talk', exact: true })).toHaveAttribute('href', '/work-with-me/')
   await expect(hero.getByRole('link', { name: 'See selected work' })).toHaveAttribute('href', '/portfolio/')
-  await expect(hero.getByRole('link', { name: 'Scroll down' })).toHaveAttribute('href', '#home-work')
   await expect(hero.getByRole('img', { name: 'Santiago Molina holding his baby son.' })).toBeVisible()
+  // The scroll cue is for wide stages: home.css removes it once the stage is narrower than 36rem,
+  // where the phone layout stacks the name under the introduction.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(hero.locator('[data-mono-hero-scroll]')).toBeHidden()
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await expect(hero.getByRole('link', { name: 'Scroll down' })).toHaveAttribute('href', '#home-work')
 })
+
+for (const [width, height] of [
+  [768, 1024],
+  [1280, 720]
+] as const) {
+  test(`the scroll link clears the curved sheet and reaches Work at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+
+    await page.getByRole('link', { name: 'Scroll down' }).click()
+    await expect(page).toHaveURL('/#home-work')
+    await expect(page.locator('#work-heading')).toBeInViewport()
+  })
+}
 
 test('the sheet connects real work, writing, and contact destinations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -79,40 +99,80 @@ test('section counts and labels stay out of accessible names', async ({ page }) 
   await expect(page.locator('#work-heading')).toHaveAccessibleName('Work')
   await expect(page.locator('#projects-heading')).toHaveAccessibleName('Curiosity, made useful.')
   await expect(page.locator('#home-logos-heading')).toHaveAccessibleName('Trusted by')
-  await expect(
-    page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name: 'Work', exact: true })
-  ).toBeVisible()
+
+  const mainMenuWork = page
+    .getByRole('navigation', { name: 'Main menu' })
+    .first()
+    .getByRole('link', { name: 'Work', exact: true })
+
+  // Wide headers show the menu row; narrower ones fold it behind the Menu button (nav.css), so
+  // open it there. Either way the count stays out of the link's name.
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await expect(mainMenuWork).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Menu navigation', exact: true }).click()
+  await expect(mainMenuWork).toBeVisible()
 })
+
+const measureHomeLayout = (page: Page, textSize: number) =>
+  page.evaluate(async size => {
+    document.documentElement.style.fontSize = `${size}%`
+    await document.fonts.ready
+
+    const displayText = document.querySelectorAll(
+      '[data-mono-hero-line], [data-mono-home] :is(.mono-title, .mono-statement)'
+    )
+    const overflow = [...displayText]
+      .filter(title => title.scrollWidth > Math.min(title.clientWidth, title.parentElement?.clientWidth ?? 0) + 1)
+      .map(heading => heading.id || heading.textContent)
+    const work = document.getElementById('work-heading')
+
+    if (!work?.querySelector('.mono-count')) throw new Error('Missing Work heading or count')
+
+    const workLines = work.clientHeight / Number.parseFloat(getComputedStyle(work).lineHeight)
+    const rowTops = new Map<number, number>()
+    const misplaced = [...document.querySelectorAll('#home-stats [data-ui-animated-number-output]')].flatMap(value => {
+      const card = value.closest('li')?.getBoundingClientRect()
+      const number = value.getBoundingClientRect()
+
+      if (!card) throw new Error('Missing impact card')
+
+      // Labels may wrap, but the numbers in each row should still line up.
+      const top = rowTops.get(card.top) ?? number.top
+
+      rowTops.set(card.top, top)
+
+      return value.getClientRects().length !== 1 || number.right > card.right + 1 || Math.abs(number.top - top) > 1
+        ? [value.textContent]
+        : []
+    })
+
+    return { width: document.documentElement.scrollWidth, overflow, workLines, misplaced }
+  }, textSize)
 
 for (const locale of ['en', 'es'] as const) {
   for (const theme of ['light', 'dark'] as const) {
-    test(`the home reflows without overflow or clipped names in ${locale}, ${theme}`, async ({ page }) => {
+    test(`home headings and figures reflow without clipping in ${locale}, ${theme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.goto(`${prefixes[locale]}/`)
 
       for (const [width, textSize] of [
         [320, 100],
+        [320, 200],
         [390, 200],
         [768, 100],
+        [1024, 100],
         [1024, 200],
         [1440, 100]
       ] as const) {
         await page.setViewportSize({ width, height: 900 })
-        await page.evaluate(async size => {
-          document.documentElement.style.fontSize = `${size}%`
-          await document.fonts.ready
-        }, textSize)
+        const layout = await measureHomeLayout(page, textSize)
+        const size = `${width}px at ${textSize}%`
 
-        expect(
-          await page.evaluate(() => document.documentElement.scrollWidth),
-          `${width}px at ${textSize}%`
-        ).toBeLessThanOrEqual(width)
-
-        const clipped = await page
-          .locator('[data-mono-hero-line]')
-          .evaluateAll(lines => lines.some(line => line.scrollWidth > line.clientWidth + 1))
-
-        expect(clipped, `name lines at ${width}px and ${textSize}%`).toBe(false)
+        expect(layout.width, size).toBeLessThanOrEqual(width)
+        expect(layout.overflow, `overflowing display text at ${size}`).toEqual([])
+        expect(layout.workLines, `work title and count at ${size}`).toBeCloseTo(1, 1)
+        expect(layout.misplaced, `wrapped or misaligned impact figures at ${size}`).toEqual([])
       }
 
       await page.setViewportSize({ width: 1280, height: 900 })
@@ -155,7 +215,9 @@ const letterState = (page: Page) =>
 
 test('the name rises at full opacity and rests without motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
+  // The rise starts with the first render and lasts about a second, which a slow page load (the
+  // phone profiles render at up to 3x) can outlast. Sample from the moment the document arrives.
+  await page.goto('/', { waitUntil: 'commit' })
 
   const samples: { offset: number; opacity: string }[] = []
   const sample = async () => {
@@ -214,22 +276,45 @@ test('the fixed guides are decorative and never take input', async ({ page }) =>
   await expect(page.locator('site-guides')).toHaveCount(0)
 })
 
-test('work frames show a pointer label that assistive technology never reads', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/')
+test.describe('touch-first studio pages', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
 
-  // The crosshair's dot opens into the label pill and types the label in behind a caret.
-  const cursor = page.locator('site-guides')
-  const card = page.locator('[data-home-showcase="work"] [data-showcase-row] a').first()
+  for (const route of ['/', '/work/']) {
+    test(`crosshair guides stay hidden after rotating on ${route}`, async ({ page }) => {
+      await page.goto(route)
+      const guides = page.locator('site-guides [data-site-guide]')
+      const visibleGuides = guides.filter({ visible: true })
 
-  await expect(cursor).toHaveAttribute('aria-hidden', 'true')
-  await card.scrollIntoViewIfNeeded()
-  await card.hover()
-  await expect(cursor).toHaveAttribute('data-label', '')
-  await expect(cursor.locator('[data-site-guide-text]')).toHaveText('View case study')
-  await page.mouse.move(4, 4)
-  await expect(cursor).not.toHaveAttribute('data-label')
+      await expect(guides).toHaveCount(3)
+      await expect(visibleGuides).toHaveCount(0)
+      await page.setViewportSize({ width: 844, height: 390 })
+      await expect(visibleGuides).toHaveCount(0)
+    })
+  }
+})
+
+test.describe('the pointer label', () => {
+  // The crosshair follows only a fine pointer that hovers (SiteGuides.astro); touch screens never
+  // get it, so phone projects take a desktop mouse here.
+  test.use({ isMobile: false, hasTouch: false })
+
+  test('work frames show a pointer label that assistive technology never reads', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+
+    // The crosshair's dot opens into the label pill and types the label in behind a caret.
+    const cursor = page.locator('site-guides')
+    const card = page.locator('[data-home-showcase="work"] [data-showcase-row] a').first()
+
+    await expect(cursor).toHaveAttribute('aria-hidden', 'true')
+    await card.scrollIntoViewIfNeeded()
+    await card.hover()
+    await expect(cursor).toHaveAttribute('data-label', '')
+    await expect(cursor.locator('[data-site-guide-text]')).toHaveText('View case study')
+    await page.mouse.move(4, 4)
+    await expect(cursor).not.toHaveAttribute('data-label')
+  })
 })
 
 test.describe('the home without JavaScript', () => {

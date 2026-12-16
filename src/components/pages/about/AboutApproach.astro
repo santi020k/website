@@ -4,10 +4,10 @@ import Parallax from '@santi020k/lumen-astro/components/Parallax'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import Clouds from '@/assets/photos/home/city-in-the-clouds.webp'
-import WorkPortrait from '@/assets/photos/home/santiago-smiling.webp'
 import ApproachPortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
+import AboutPortrait from '@/components/pages/about/AboutPortrait.astro'
 import AboutStats from '@/components/pages/about/AboutStats.astro'
 
 import { getLocale, localizePath } from '@/i18n'
@@ -28,7 +28,6 @@ const workingModes = [
 // scrolls (Lumen Parallax, desktop only: about-studio.css). The sources are 800, 560 and 900
 // pixels wide, so the column stays near 26rem.
 const photographs = [
-  { image: WorkPortrait, alt: t('page.portraitOfSantiagoMolinaSmiling'), shape: 'square' },
   { image: ApproachPortrait, alt: t('about.hero.portraitAlt'), shape: 'portrait' },
   { image: Clouds, alt: t('about.photo.cloudsAlt'), shape: 'wide' }
 ]
@@ -53,6 +52,7 @@ const photographs = [
   </div>
   <Parallax data-about-intro-drift from={0} to={-20}>
     <div data-about-intro-photos>
+      <AboutPortrait />
       {photographs.map(({ alt, image, shape }) => (
         <figure data-about-intro-photo={shape}>
           <ScrollReveal animation="curtain" class="mono-frame" duration="scene">
@@ -62,7 +62,7 @@ const photographs = [
               widths={[...new Set([320, 480, 640, image.width].filter(width => width <= image.width))]}
               sizes="(min-width: 64rem) 26rem, 90vw"
               format="webp"
-              quality={82}
+              {...(shape === 'wide' ? { quality: 82 } : {})}
               loading="lazy"
             />
           </ScrollReveal>

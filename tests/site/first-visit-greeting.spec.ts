@@ -76,13 +76,20 @@ test.describe('the first-visit greeting', () => {
     await expect(preloader).toBeHidden()
   })
 
-  test('greets a first visit on every kind of page, then uncovers it', async ({ browser, request }) => {
+  test('greets a first visit on every kind of page, then uncovers it', async ({ browser, page: index }) => {
     // One of each layout: stages with and without an opening, archives, an article, a case
     // study, and a Spanish page.
-    const blog = await (await request.get('/blog/')).text()
-    const portfolio = await (await request.get('/work/')).text()
-    const article = /data-blog-row[^>]*href="([^"]+)"/u.exec(blog)?.[1]
-    const caseStudy = /href="(\/portfolio\/[^"/]+\/)"/u.exec(portfolio)?.[1]
+    await index.goto('/blog/')
+
+    const article = (await index.locator('a[data-blog-row]').first().getAttribute('href')) ?? ''
+
+    expect(article).toMatch(/^\/blog\/[^/]+\/$/u)
+    await index.goto('/work/')
+
+    const caseStudy = (await index.locator('a[data-work-gallery-card]').first().getAttribute('href')) ?? ''
+
+    expect(caseStudy).toMatch(/^\/portfolio\/[^/]+\/$/u)
+
     const paths = [
       '/',
       '/about/',
@@ -98,13 +105,11 @@ test.describe('the first-visit greeting', () => {
     ]
 
     for (const path of paths) {
-      expect(path, 'every kind of page has a sample').toBeDefined()
-
       const context = await browser.newContext()
       const page = await context.newPage()
 
       await asVisitor(page)
-      await page.goto(path ?? '/', { waitUntil: 'domcontentloaded' })
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
 
       const root = page.locator('html')
 
@@ -194,16 +199,23 @@ test.describe('navigation warm-up', () => {
   test('prefetches the primary pages while idle', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
 
+    // Astro warms a page with <link rel="prefetch"> where the engine supports it and with a
+    // low-priority fetch in WebKit, which has no link prefetch, so count the page requests that
+    // leave the document instead of the link elements. Pages are the only trailing-slash URLs.
+    const requestedPages: string[] = []
+
+    page.on('request', request => {
+      const { pathname } = new URL(request.url())
+
+      if (!request.isNavigationRequest() && pathname.endsWith('/')) requestedPages.push(pathname)
+    })
     await page.goto('/blog/')
 
     const primaryPages = ['/', '/about/', '/work/', '/projects/', '/travel/', '/work-with-me/']
-    const prefetched = () =>
-      page
-        .locator('head link[rel="prefetch"]')
-        .evaluateAll(links => links.map(link => new URL(link.getAttribute('href') ?? '', location.href).pathname))
+    const prefetched = () => [...requestedPages]
 
     // Every primary page except the current one, each once.
     await expect.poll(prefetched).toEqual(expect.arrayContaining(primaryPages))
-    expect(await prefetched()).toHaveLength(primaryPages.length)
+    expect(prefetched()).toHaveLength(primaryPages.length)
   })
 })

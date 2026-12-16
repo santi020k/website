@@ -44,53 +44,46 @@ const arrowPosition = (arrow: Locator) =>
 test.describe('Pointer arrow exchange', () => {
   test.use({ isMobile: false, hasTouch: false })
 
-  test('homepage cards, contact panel, and footer links exchange their arrows without changing their footprint', async ({
-    page
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 900 })
-    await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await page.goto('/')
+  for (const [surface, selectors] of Object.entries({
+    hero: ['[data-mono-hero-link]', '[data-mono-hero-scroll]'],
+    cards: ['[data-mono-work-card]', '[data-mono-service]', '[data-mono-writing-row]', '.mono-text-link'],
+    contact: ['[data-mono-contact-link][href^="https:"]', '[data-mono-contact-link][href^="mailto:"]'],
+    footer: ['.maker-footer-resume', '.maker-footer-social a', '.maker-footer-version']
+  })) {
+    test(`homepage ${surface} links exchange their arrows without changing their footprint`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 })
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.goto('/')
 
-    for (const selector of [
-      '[data-mono-hero-link]',
-      '[data-mono-hero-scroll]',
-      '[data-mono-work-card]',
-      '[data-mono-service]',
-      '[data-mono-writing-row]',
-      '.mono-text-link',
-      '[data-mono-contact-link][href^="https:"]',
-      '[data-mono-contact-link][href^="mailto:"]',
-      '.maker-footer-resume',
-      '.maker-footer-social a',
-      '.maker-footer-version'
-    ]) {
-      const arrow = page
-        .locator(selector)
-        .first()
-        .locator('[data-arrow-exchange]')
-        .or(page.locator(`${selector}[data-arrow-exchange]`).first())
-      await expect(arrow).toHaveCount(1)
-      const action = arrow.locator('xpath=ancestor::a[1]')
-      await action.scrollIntoViewIfNeeded()
-      await page.mouse.move(0, 0)
-      await settle(page, action)
-      const resting = await arrowPosition(arrow)
-      const track = arrow.locator('[data-arrow-track]')
+      for (const selector of selectors) {
+        const arrow = page
+          .locator(selector)
+          .first()
+          .locator('[data-arrow-exchange]')
+          .or(page.locator(`${selector}[data-arrow-exchange]`).first())
+        await expect(arrow).toHaveCount(1)
+        const action = arrow.locator('xpath=ancestor::a[1]')
+        await action.scrollIntoViewIfNeeded()
+        await page.mouse.move(0, 0)
+        await settle(page, action)
+        const resting = await arrowPosition(arrow)
+        const track = arrow.locator('[data-arrow-track]')
 
-      await action.hover()
-      await expect(track).toHaveCSS('animation-duration', '0.48s')
-      await expect.poll(() => track.evaluate(element => element.getAnimations()[0]?.playState)).toBe('finished')
-      const settled = await arrowPosition(arrow)
+        await action.hover()
+        await expect(track).toHaveCSS('animation-duration', '0.48s')
+        await expect.poll(() => track.evaluate(element => element.getAnimations()[0]?.playState)).toBe('finished')
+        const settled = await arrowPosition(arrow)
 
-      expect(settled.glyphs[1]?.x, selector).toBeCloseTo(resting.glyphs[0]?.x ?? Number.NaN, 2)
-      expect(settled.glyphs[1]?.y, selector).toBeCloseTo(resting.glyphs[0]?.y ?? Number.NaN, 2)
-      expect(settled.bounds.width, selector).toEqual(resting.bounds.width)
-      expect(settled.bounds.height, selector).toEqual(resting.bounds.height)
-      await expect(arrow).toHaveAttribute('aria-hidden', 'true')
-      await page.mouse.move(0, 0)
-      await expect(track).toHaveCSS('transform', 'none')
-    }
-  })
+        expect(settled.glyphs[1]?.x, selector).toBeCloseTo(resting.glyphs[0]?.x ?? Number.NaN, 2)
+        expect(settled.glyphs[1]?.y, selector).toBeCloseTo(resting.glyphs[0]?.y ?? Number.NaN, 2)
+        expect(settled.bounds.width, selector).toEqual(resting.bounds.width)
+        expect(settled.bounds.height, selector).toEqual(resting.bounds.height)
+        await expect(arrow).toHaveAttribute('aria-hidden', 'true')
+        await page.mouse.move(0, 0)
+        await expect(track).toHaveCSS('transform', 'none')
+      }
+    })
+  }
 
   for (const path of [
     '/',
@@ -232,7 +225,14 @@ test.describe('Pointer arrow exchange', () => {
 
         expect(settled.glyphs[1]?.x).toBeCloseTo(resting.glyphs[0]?.x ?? Number.NaN, 2)
         expect(settled.glyphs[1]?.y).toBeCloseTo(resting.glyphs[0]?.y ?? Number.NaN, 2)
-        expect(settled.bounds, selector).toEqual(resting.bounds)
+        // The header pill's disc ends its hover rotated 45°. Firefox snaps a transformed box to its
+        // 1/60px layout unit, so the rotated box's centre can sit up to half that unit (≈0.008px)
+        // from the resting one; the layout size stays exact.
+        expect(settled.bounds, selector).toEqual({
+          ...resting.bounds,
+          x: expect.closeTo(resting.bounds.x, 1),
+          y: expect.closeTo(resting.bounds.y, 1)
+        })
         expect(await action.boundingBox(), selector).toEqual(buttonBounds)
         await expect(arrow).toHaveAttribute('aria-hidden', 'true')
 

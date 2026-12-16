@@ -4,8 +4,8 @@
  * the same page), so these rules stay out of the render-blocking Base bundle.
  *
  * v6 article: a whitesmoke stage on MonoStage's grid (components/pages/post/PostStage.astro)
- * with the label, the title at display size, the summary and byline, the row of column marks, and a
- * four-column meta row; then one white sheet that rises on the arc with the cover in a studio
+ * with the shared detail heading, byline, publication facts and topics. One white sheet
+ * rises on the arc with the cover in a studio
  * frame, the prose beside a quiet sticky index in the left column, the series as numbered rows,
  * the share, discussion, and webmention colophons, related writing as three dated frames, the
  * newsletter, and big explore rows back to the blog. The default footer closes the page: its
@@ -17,106 +17,6 @@
  * specificity to win over their scoped defaults. */
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
-/* One centred column, as the reference studio opens a post: the breadcrumb at the top left,
-   then the label, the title, the summary, the byline, the publication facts, and the topics.
-   The rows are placed explicitly, so the h1 stays first in the document. */
-[data-mono-stage][data-post-stage]:not([data-mono-stage-hang]) {
-  padding-bottom: calc(var(--mono-arc-max) + 2rem);
-}
-
-[data-post-stage] [data-mono-stage-grid] {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-items: start;
-  row-gap: 0;
-  text-align: center;
-}
-
-[data-mono-stage][data-post-stage]
-  :is(
-    [data-post-stage-lead],
-    [data-post-stage-crumbs],
-    [data-post-stage-byline],
-    [data-post-stage-intro],
-    [data-post-stage-meta]
-  ) {
-  grid-column: 1;
-}
-
-[data-post-stage-crumbs] {
-  grid-row: 1;
-  justify-self: start;
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: start;
-}
-
-[data-post-stage-crumbs] ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-post-stage-crumbs] li + li::before {
-  margin-inline-end: 0.5rem;
-  color: hsl(var(--brand));
-  content: "/" / "";
-}
-
-[data-post-stage-crumbs] a {
-  color: hsl(var(--ink));
-  text-decoration: none;
-}
-
-[data-post-stage-crumbs] a:is(:hover, :focus-visible) {
-  color: hsl(var(--brand));
-}
-
-[data-mono-stage][data-post-stage] [data-post-stage-lead] {
-  grid-row: 2;
-  justify-items: center;
-  margin-top: clamp(2.5rem, 8vh, calc(5 * var(--u)));
-}
-
-/* The title follows the longest word (MonoStage's --title-word), balances over two or three
-   lines, and steps down for long titles. */
-[data-mono-stage][data-post-stage] [data-mono-stage-title][data-post-stage-title] {
-  grid-row: 3;
-  max-width: min(100%, 14.5em);
-  margin-block: clamp(1.25rem, 3vh, calc(1.75 * var(--u))) clamp(1.5rem, 4vh, calc(2.25 * var(--u)));
-  font-size: min(calc(5.75 * var(--u)), 7cqi, calc(100cqi / (var(--title-word) * 0.6)));
-  line-height: 0.95;
-  letter-spacing: -0.05em;
-  text-wrap: balance;
-}
-
-[data-mono-stage][data-post-stage] [data-mono-stage-title][data-scale="long"] {
-  max-width: min(100%, 17em);
-  font-size: min(calc(4.5 * var(--u)), 5.5cqi, calc(100cqi / (var(--title-word) * 0.6)));
-}
-
-[data-mono-stage][data-post-stage] [data-post-stage-intro] {
-  grid-row: 4;
-  justify-items: center;
-  gap: calc(1 * var(--u));
-  max-width: calc(42 * var(--u));
-}
-
-[data-post-stage] [data-editorial-summary] {
-  margin: 0;
-  color: hsl(var(--ink-soft));
-  font-size: clamp(1.0625rem, 1.35vw, calc(1.3125 * var(--u)));
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
 [data-post-stage-actions] {
   display: flex;
   flex-wrap: wrap;
@@ -127,11 +27,10 @@
 [data-post-stage-byline] {
   display: flex;
   flex-wrap: wrap;
-  grid-row: 5;
   align-items: baseline;
   justify-content: center;
   gap: 0.375rem;
-  margin: clamp(1.5rem, 4vh, calc(2.25 * var(--u))) 0 0;
+  margin: clamp(1rem, 1.75vw, calc(1.5 * var(--u))) 0 0;
   color: hsl(var(--ink-soft));
   font-size: calc(0.875 * var(--u));
   line-height: 1.5;
@@ -152,7 +51,6 @@
 [data-mono-stage][data-post-stage] [data-mono-stage-meta][data-post-stage-meta] {
   display: flex;
   flex-wrap: wrap;
-  grid-row: 6;
   align-items: center;
   justify-content: center;
   gap: 0.5rem clamp(1.25rem, 2.5vw, calc(2 * var(--u)));
@@ -331,17 +229,6 @@
   border-radius: 0.125rem;
 }
 
-@container mono-stage (width < 52rem) {
-  [data-mono-stage][data-post-stage] [data-mono-stage-title][data-post-stage-title] {
-    font-size: min(calc(4.5 * var(--u)), 11cqi, calc(100cqi / (var(--title-word) * 0.6)));
-    line-height: 1;
-  }
-
-  [data-mono-stage][data-post-stage] [data-mono-stage-title][data-scale="long"] {
-    font-size: min(calc(4 * var(--u)), 9.5cqi, calc(100cqi / (var(--title-word) * 0.6)));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-post-stage] [data-topic-link] {
     transition: none;
@@ -438,7 +325,9 @@ main:has([data-article-skip]:focus) {
 
 /* ─── Contents: the quiet index ─────────────────────────────────────────────── */
 [data-post-rail-label] {
-  margin: 0 0 1rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid hsl(var(--ink));
   font-size: 0.8125rem;
 }
 
@@ -544,30 +433,35 @@ main:has([data-article-skip]:focus) {
 }
 
 [data-post-page] [data-post-mobile-toc] [data-toc-opener][data-toc-opener] {
-  border: 1px solid hsl(var(--line));
-  border-radius: var(--radius-mono);
+  border: 0;
+  border-block: 1px solid hsl(var(--ink));
+  border-radius: 0;
   background: hsl(var(--canvas));
-  box-shadow: 0 1rem 2rem -1.5rem hsl(var(--ink) / 0.25);
+  box-shadow: none;
 }
 
 [data-post-page] [data-post-mobile-toc] [data-toc-summary][data-toc-summary] {
+  min-height: 3rem;
+  padding: 0.625rem 0;
   color: hsl(var(--ink));
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
-[data-post-page] [data-post-mobile-toc] [data-companion-ready] [data-toc-opener][open] {
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
+[data-post-mobile-toc] [data-toc-summary] [data-toc-toggle-icon] {
+  color: hsl(var(--brand));
 }
 
 [data-post-page] [data-post-mobile-toc] [data-companion-ready] reading-contents {
-  border-color: hsl(var(--line));
-  border-radius: 0 0 var(--radius-mono) var(--radius-mono);
+  inset-inline: 0;
+  inset-block-start: 100%;
+  border: 0;
+  border-bottom: 1px solid hsl(var(--ink));
+  border-radius: 0;
   background: hsl(var(--canvas));
 }
 
 [data-post-page] [data-post-mobile-toc] [data-reading-contents][data-contents-embedded] {
-  padding: 0 1.125rem 0.5rem;
+  padding: 0 0 0.5rem;
 }
 
 :root[data-theme="santi020k-dark"]

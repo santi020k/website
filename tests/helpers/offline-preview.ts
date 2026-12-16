@@ -28,6 +28,9 @@ export const createOfflinePreview = async (
   }
 
   const server = createServer((request, response) => {
+    // Exercise the service worker cache independently of the browser HTTP cache.
+    response.setHeader('Cache-Control', 'no-store')
+
     if (!online) {
       request.socket.destroy()
 
@@ -121,20 +124,21 @@ export const createOfflinePreview = async (
     },
     // Counts every request held while stalled, including ones already released.
     heldRequestCount: () => heldRequests,
-    close: () => new Promise<void>((resolve, reject) => {
-      releaseStalled()
+    close: () =>
+      new Promise<void>((resolve, reject) => {
+        releaseStalled()
 
-      server.closeAllConnections()
+        server.closeAllConnections()
 
-      server.close(error => {
-        if (error) {
-          reject(error)
+        server.close(error => {
+          if (error) {
+            reject(error)
 
-          return
-        }
+            return
+          }
 
-        resolve()
+          resolve()
+        })
       })
-    })
   }
 }

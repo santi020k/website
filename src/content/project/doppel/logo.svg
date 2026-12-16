@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Doppel">
+  <rect width="64" height="64" rx="14" fill="#6329D9"/>
+  <g fill="#fff">
+    <path d="M9 11h14a16 16 0 0 1 15 10h-9a9 9 0 0 0-6-3h-7v18H9Z"/>
+    <path fill-rule="evenodd" d="M22 26h15a15 15 0 0 1 0 30H22Zm7 7v16h8a8 8 0 0 0 0-16Z"/>
+  </g>
+</svg>

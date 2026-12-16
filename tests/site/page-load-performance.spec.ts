@@ -75,21 +75,34 @@ test('a glyph no shipped font has does not download a full Montserrat face', asy
   expect(fonts).not.toContainEqual(expect.stringMatching(/\/montserrat-(?:italic-)?variable\.[\w-]+\.woff2$/u))
 })
 
-test('primary pages are prefetched only after the page has loaded', async ({ page }) => {
+test('the outcome arrow needs no fallback web font', async ({ page }) => {
+  await page.goto('/portfolio/smith-commerce/')
+  await expect(page.locator('[data-outcome-previous]')).toHaveText('35 →')
+  await page.evaluate(() => document.fonts.ready)
+
+  const fonts = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name))
+
+  expect(fonts).not.toContainEqual(expect.stringMatching(/\/montserrat-.*\.woff2$/u))
+})
+
+test('primary pages are prefetched only after the page has loaded and painted', async ({ page }) => {
   await page.goto('/blog/')
 
-  // A prefetch appears in the resource timeline once its response has arrived.
+  // A prefetch appears in the resource timeline once its response has arrived. The header's
+  // warmed links name the primary pages: Astro fetches them with <link rel="prefetch"> where the
+  // engine supports it and with a low-priority fetch in WebKit, which has no link prefetch.
   const timing = () =>
     page.evaluate(() => {
       const navigation = performance
         .getEntriesByType('navigation')
         .find((entry): entry is PerformanceNavigationTiming => entry instanceof PerformanceNavigationTiming)
       const prefetched = new Set(
-        [...document.querySelectorAll<HTMLLinkElement>('head link[rel="prefetch"]')].map(link => link.href)
+        [...document.querySelectorAll<HTMLAnchorElement>('a[data-warm-prefetch]')].map(link => link.href)
       )
 
       return {
         loaded: navigation?.loadEventStart ?? Number.POSITIVE_INFINITY,
+        painted: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0,
         starts: performance
           .getEntriesByType('resource')
           .filter(entry => prefetched.has(entry.name))
@@ -99,7 +112,7 @@ test('primary pages are prefetched only after the page has loaded', async ({ pag
 
   await expect.poll(async () => (await timing()).starts.length).toBeGreaterThan(0)
 
-  const { loaded, starts } = await timing()
+  const { loaded, painted, starts } = await timing()
 
-  for (const start of starts) expect(start).toBeGreaterThanOrEqual(loaded)
+  for (const start of starts) expect(start).toBeGreaterThanOrEqual(Math.max(loaded, painted))
 })

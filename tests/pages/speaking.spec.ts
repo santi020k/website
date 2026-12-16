@@ -70,7 +70,11 @@ test.describe('Speaking page', () => {
     await expect(articles).toHaveCSS('outline-style', 'solid')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL('/blog/')
-    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
+    // The writing opens at its start, under its own title. The v6 stage sets that title along its
+    // foot, below the index, lead, and actions, so a short phone screen (Mobile Safari's 664px)
+    // reaches it only with a scroll: check the landing position rather than the title's.
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Things I build, enjoy, and learn.')
   })
 
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
@@ -234,6 +238,14 @@ test.describe('Speaking page', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 
+  test('the Spanish community cover uses the project translation', async ({ page }) => {
+    await page.goto('/es/speaking/')
+    await expect(page.locator('[data-speaking-band-cover] img')).toHaveAttribute(
+      'alt',
+      /^Logotipo de ReactJS Colombia /u
+    )
+  })
+
   test('should present ReactJS Colombia as community work', async ({ browserName, page }) => {
     const communityHeading = page.getByRole('heading', { name: /ReactJS Colombia/i, level: 2 })
     const communitySection = page.locator('section').filter({ has: communityHeading })
@@ -316,16 +328,21 @@ test.describe('Speaking page', () => {
     const rows = page.locator('[data-speaking-row]')
     const interview = rows.filter({ hasText: 'Surviving Technical Interviews in React' })
     const links = interview.getByRole('link')
-    await expect(interview.locator('[data-session-link-kind]')).toHaveText(['Event', 'Slides', 'Recording'])
-    await expect(links).toHaveText(['View record', 'Open deck', 'Watch talk'])
+    await expect(interview.locator('[data-session-link-kind]')).toHaveText(['Event', 'Slides', 'Recording', 'Source'])
+    await expect(links).toHaveText(['View record', 'Open deck', 'Watch talk', 'View source'])
     await expect(links.nth(0)).toHaveAttribute('href', 'https://www.meetup.com/react-js-medellin/events/298624910/')
     await expect(links.nth(1)).toHaveAttribute('href', 'https://interviews.santi020k.com/1')
     await expect(links.nth(2)).toHaveAttribute('href', 'https://www.youtube.com/watch?v=UtBZP93cOUs')
 
+    await expect(links.nth(3)).toHaveAttribute('href', 'https://github.com/santi020k/interviews')
+
     await expect(rows.first().locator('[data-session-link-kind]')).toHaveText(['Event', 'Slides'])
-    await expect(
-      rows.filter({ hasText: 'Styling Server-Side Rendered Next.js Applications' }).locator('[data-session-link-kind]')
-    ).toHaveText(['Event', 'Recording'])
+    const nextTalk = rows.filter({ hasText: 'Styling Server-Side Rendered Next.js Applications' })
+    await expect(nextTalk.locator('[data-session-link-kind]')).toHaveText(['Event', 'Recording', 'Source'])
+    await expect(nextTalk.getByRole('link', { name: 'View source', exact: true })).toHaveAttribute(
+      'href',
+      'https://github.com/santi020k/next-meetup'
+    )
     await expect(
       rows
         .filter({ has: page.getByRole('heading', { name: 'React Hooks', exact: true }) })

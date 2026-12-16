@@ -1,0 +1,29 @@
+---
+title: "One Mac app, two accounts"
+description: "Why I built Doppel, how to give a work account its own place in the Dock, and what to check before relying on a second sign-in."
+publishDate: "2026-12-10"
+tags: ["macos", "product-engineering"]
+coverImage:
+  src: "./cover.webp"
+  alt: "Two square tiles in separate trays, one ivory and one lilac with a violet dot in the corner"
+---
+
+Imagine a client sends you a link while your personal account is open. Before you can answer them, you have to remember which account is active, switch to the right one, and find the link again. I built Doppel around the moment before the first click. I wanted to be able to choose “Work” right from the Dock.
+
+## Give the second account a place
+
+Doppel starts with an app already on your Mac. Choose it, give the copy a name such as **Work**, and pick a badge you can recognize at Dock size. Underneath, the copy gets its own macOS bundle identifier. For apps with known profile settings, Doppel can also point it at a separate data folder.
+
+Those two details solve different problems. The badge tells you which app you opened. Where the app stores its session determines whether you can stay signed in twice.
+
+## Try the round trip
+
+With a new copy, I’d start with one ordinary task. Sign in to the work account, open the original, and check which account each one shows. If the app sends you to a browser to sign in, follow the link back and see which copy receives it. You can record both results in Doppel for that app version and profile configuration.
+
+If all you need is a browser for one client, there’s a shorter path. Under **Manage Profiles → Chrome Profiles**, add the client’s name. Its running profile gets a labeled Dock tile. Clicking it brings that profile’s Chrome windows forward, which is handy when the two accounts have nearly identical tabs open.
+
+## When the project ends
+
+Removing a copy keeps its profile data by default. If the client comes back, you can restore the copy from **Manage Profiles** with the original app installed. You can also choose to delete the data when removing the copy.
+
+Doppel is a personal project for people who share one Mac between different parts of their day. The app and CLI are free to use on Apple silicon Macs running macOS 14 or later. [See the Doppel project](/portfolio/doppel/) or [check public releases for a Mac download](https://github.com/santi020k/doppel-releases/releases).

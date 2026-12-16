@@ -3,6 +3,8 @@ import { defaultLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { CAREER_START_YEAR, YEARS_OF_EXPERIENCE } from '@/site.config'
 
+export const speakingCommunityId = 'react-js-colombia'
+
 export interface SocialProofItem {
   context: string
   label: string
@@ -161,7 +163,7 @@ export const getSelectedOrganizations = (locale: Locale = defaultLocale): Social
       context: t('page.communityTalksWorkshopsAndMentorshipThrough'),
       label: 'ReactJS Colombia',
       logoSurface: 'light',
-      projectId: 'react-js-colombia'
+      projectId: speakingCommunityId
     }
   ]
 }

@@ -1,9 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-// /portfolio/ lists every case study as a text-first index row (PortfolioRows.astro): the
-// index, a cover thumbnail, the title, the role, the first outcome, the year mark, and an arrow.
-const caseStudyCount = 24
+// Nine client roles, fifteen active builds and two communities. Archived builds live on /projects/.
+const caseStudyCount = 9 + 15 + 2
 
 const startsWith = (text: string) => new RegExp(`^${text.replaceAll(/[$()*+.?[\\\]^{|}]/gu, '\\$&')} `, 'u')
 
@@ -57,10 +56,11 @@ for (const theme of ['light', 'dark']) {
                   child.scrollWidth > child.clientWidth + 1)
               )
             })
-            // Only the outcome may clamp; the title and role are always read in full.
-            const clamped = [...element.querySelectorAll('[data-portfolio-row-title], [data-portfolio-row-role]')].some(
-              child => getComputedStyle(child).webkitLineClamp !== 'none'
-            )
+            const clamped = [
+              ...element.querySelectorAll(
+                '[data-portfolio-row-title], [data-portfolio-row-role], [data-portfolio-row-outcome]'
+              )
+            ].some(child => getComputedStyle(child).webkitLineClamp !== 'none')
             const thumbVisible = getComputedStyle(thumb).opacity !== '0' && cover.width > 0
 
             return {
@@ -94,7 +94,9 @@ for (const theme of ['light', 'dark']) {
     for (const row of await page.locator('[data-portfolio-row]').all()) {
       const title = row.locator('h3')
 
-      await row.scrollIntoViewIfNeeded()
+      // Center the row before measuring it. At a fractional viewport edge Playwright
+      // can scroll again during hover, changing the viewport coordinates of a still row.
+      await row.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
       await page.mouse.move(0, 0)
       const restingBounds = await row.boundingBox()
       const restingColor = await title.evaluate(element => getComputedStyle(element).color)

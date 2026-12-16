@@ -1,0 +1,85 @@
+---
+title: "Stickers by Santi020k"
+seoTitle: "Stickers by Santi020k | Galería de stickers para WhatsApp"
+description: "Reuní mis stickers de WhatsApp y los de El Culto en una galería bilingüe. Puedes buscar en español o en inglés y probar la respuesta en un chat de ejemplo."
+cardDescription: "Busca un sticker de WhatsApp en español o en inglés. Mira cómo queda en el chat y descarga uno o el paquete completo."
+coverImage:
+  alt: "Un sticker amarillo que guiña el ojo con una esquina levantada que deja ver el reverso blanco"
+previews:
+  description: "La galería en español en el computador y la vista previa de un chat en inglés en el celular."
+  images:
+    - alt: "Paquetes destacados de Zero, apps, herramientas de desarrollo y perros sobre el buscador y la cuadrícula de stickers."
+      title: "Busca por paquete o por estado de ánimo"
+      caption: "La primera fila agrupa los stickers por paquete. Los filtros de abajo reúnen reacciones de distintos paquetes."
+    - alt: "En un chat con fondo oscuro, Emma responde «Yo no fui» cuando le preguntan por las plumas que hay por toda la sala."
+      title: "Lee la respuesta en contexto"
+      caption: "Debajo del sticker se lee «Wasn’t me». La pluma que Emma tiene pegada al hocico cuenta otra historia."
+impactMetrics:
+  - "148 stickers en 13 paquetes para WhatsApp"
+  - "Frases y conversaciones de ejemplo en español e inglés para cada sticker"
+  - "Descargas de imágenes individuales y paquetes completos sin JavaScript"
+focusAreas:
+  - label: "Búsqueda"
+    description: "Encuentra una reacción por la frase, el personaje o el paquete en cualquiera de los dos idiomas"
+  - label: "Vista previa"
+    description: "Mira cómo queda el sticker en un chat con fondo claro u oscuro"
+  - label: "Descargas"
+    description: "Guarda una imagen WebP o lleva el paquete completo a WhatsApp"
+relatedWritingLabels: ["Historia del producto"]
+sourceHash: "b286160a1902"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="stickers" headingId="a-reply-for-the-group-chat">
+
+## Una respuesta para el chat del grupo
+
+«¿Te puedo mandar un audio de diez minutos?» Zero, el hurón de fieltro de este sitio, ya tiene puestos los audífonos. Su sticker dice *Te escucho*.
+
+A cada sticker de la galería le escribí un mensaje para que tuviera a qué responder. Así puedes ver si se entiende el chiste antes de mandarlo al grupo.
+
+</ProjectContextLead>
+
+<ProjectPreviews projectId="stickers">
+
+### Dentro del producto
+
+</ProjectPreviews>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Buscar un sticker", href: "#familiar-faces" },
+    { label: "Descargar un paquete", href: "#one-sticker-or-the-whole-pack" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="stickers"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Caras conocidas
+
+</ProjectSectionHeading>
+
+Los primeros tres paquetes salieron de [El Culto](/es/portfolio/el-culto/), mi parche de amigos en Medellín. Después llegaron Zero, los perros y hasta algunas de mis apps. Si buscas *RoadScore*, encuentras cuatro respuestas del carrito de mi [juego para viajes por carretera](/es/portfolio/roadscore/).
+
+Si solo te acuerdas de los audífonos, escribe *audífonos* o *headphones*. Con cualquiera de las dos palabras te sale Zero. Toca el corazón para guardarlo en los favoritos de ese navegador o copia el enlace que abre directamente su respuesta.
+
+<ProjectSectionHeading>
+
+### Un sticker o el paquete completo
+
+</ProjectSectionHeading>
+
+Hice la galería con Astro y TypeScript. Cada paquete parte de un archivo `.wastickers`. Astro extrae las imágenes al generar el sitio. Así, el sticker de la vista previa es el mismo que recibes en el paquete. Los enlaces de descarga y la guía de instalación funcionan incluso si desactivas JavaScript.
+
+Para probarlos en WhatsApp, abre [el paquete de Zero](https://getstickerpack.com/stickers/santi020k-zero) o [La manada](https://getstickerpack.com/stickers/santi020k-la-manada) en Sticker Maker.

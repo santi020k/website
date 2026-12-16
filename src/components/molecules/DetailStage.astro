@@ -1,0 +1,83 @@
+---
+/**
+ * The shared article and case-study opening. The page supplies its destinations
+ * and publication details. A stage without artwork joins directly to the sheet.
+ */
+import SplitText from '@santi020k/lumen-astro/components/SplitText'
+import { splitLumenText } from '@santi020k/lumen-core'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+import '@/styles/components/mono-page.css'
+import '@/styles/components/detail-stage.css'
+
+interface Props {
+  kind: 'post' | 'case'
+  back: { href: string; label: string }
+  title: string
+  label: string
+  description: string
+  lang: string
+  hasCover: boolean
+}
+
+const { back, description, hasCover, kind, label, lang, title } = Astro.props
+const page = pageTranslator(getLocale(Astro.url.pathname))
+const article = kind === 'post'
+const headingId = `${kind}-heading`
+const hang = hasCover ? '' : undefined
+const titleBody = title.endsWith('.') ? title.slice(0, -1) : title
+const stop = !article || titleBody !== title
+const opening = { by: 'char', duration: 'scene', maxDelay: 500, stagger: 20, trigger: 'load' } as const
+const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
+const words = titleBody.split(article ? /[\s/-]+/u : /\s+/u)
+const longestWord = Math.max(...words.map(word => Array.from(graphemes.segment(word)).length), 4)
+const hook = (part = '') => ({ [`data-${kind}-stage${part}`]: '' })
+---
+
+<section
+  aria-labelledby={headingId}
+  data-article-opening={article ? '' : undefined}
+  data-detail-stage={kind}
+  data-mono-sheet={hang}
+  data-mono-sheet-end={hang}
+  data-mono-stage
+  data-mono-stage-hang={hang}
+  data-size="display"
+  {...hook()}
+>
+  <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
+    <div data-detail-bar data-mono-stage-lead {...hook('-lead')}>
+      <nav aria-label={page('v6.post.stage.breadcrumb')} data-post-stage-crumbs={article ? '' : undefined}>
+        <a class="mono-text-link" data-case-back={article ? undefined : ''} href={back.href}>
+          <ArrowExchange direction="left" /> <RollText>{back.label}</RollText>
+        </a>
+      </nav>
+      <p class="mono-kicker" data-mono-stage-kicker><span class="mono-label">{label}</span></p>
+    </div>
+    <slot name="identity" />
+    <h1
+      aria-label={article ? title : `${titleBody}.`}
+      class:list={['mono-title', { 'p-name': article }]}
+      data-mono-stage-title
+      data-scale={title.length > 70 ? 'long' : 'default'}
+      id={headingId}
+      lang={lang}
+      {...hook('-title')}
+    >
+      <SplitText {...opening} text={titleBody} />{stop && (
+        <span data-mono-stop><SplitText {...opening} offset={splitLumenText(titleBody, { by: 'char' }).count} text="." /></span>
+      )}
+    </h1>
+    <div data-mono-stage-intro {...hook('-intro')}>
+      <div data-mono-stage-copy>
+        <p class:list={{ 'p-summary': article }} data-editorial-summary={article ? '' : undefined} lang={lang}>{description}</p>
+      </div>
+      <slot name="actions" />
+    </div>
+    <slot />
+  </div>
+</section>

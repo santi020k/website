@@ -1,5 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
+import { overflowingCopy } from '../helpers/rendering'
+
 const enlargeText = async (page: Page, size = 200) => {
   await page.evaluate(async textSize => {
     document.documentElement.style.fontSize = `${textSize}%`
@@ -49,6 +51,41 @@ const expectVisibleTextToFit = async (container: Locator) => {
 
 for (const prefix of ['', '/es']) {
   const portfolioTotal = prefix ? /^\d+ casos de estudio seleccionados$/u : /^\d+ selected case studies$/u
+
+  for (const { route, selector, width, size } of [
+    { route: '/work-with-me/', selector: '[data-mono-stage-title]', width: 320, size: 200 },
+    { route: '/developer-experience/', selector: '#working-definition-heading', width: 320, size: 200 },
+    { route: '/developer-experience/', selector: '#operating-model-heading', width: 832, size: 100 }
+  ]) {
+    test(`${prefix}${route} keeps ${selector} inside its column at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(`${prefix}${route}`)
+      await enlargeText(page, size)
+      const heading = page.locator(selector)
+      await expect(heading).toBeVisible()
+      await expectVisibleTextToFit(heading)
+      expect(await overflowingCopy(heading, ':scope > span')).toEqual([])
+    })
+  }
+
+  test(`${prefix}/blog/ pairs guide links on phones and stacks them with enlarged text`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(`${prefix}/blog/`)
+    const guide = page.locator('[data-blog-stage-index]')
+    const links = guide.getByRole('link')
+    const rows = () => links.evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().top)))
+
+    await expect(guide).toBeVisible()
+    await enlargeText(page, 100)
+    const [first, second] = await rows()
+    expect(first).toBe(second)
+    await expectVisibleTextToFit(guide)
+    await enlargeText(page)
+    expect(new Set(await rows()).size).toBe(await links.count())
+    await expectVisibleTextToFit(guide)
+  })
 
   for (const theme of ['light', 'dark'] as const) {
     test.describe(`Reflow regressions ${prefix || 'English'} in ${theme}`, () => {

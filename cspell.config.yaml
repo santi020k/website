@@ -10,6 +10,8 @@ languageSettings:
     locale: en,es,es_ES
     caseSensitive: false
 words:
+  # Between Contractions repository name used in the screenshot sources.
+  - betweencontractions
   # Image tooling and design references named in docs.
   - fontconfig
   - fontkit
@@ -41,6 +43,18 @@ words:
   # Firefox preference names used by Playwright.
   - prefs
   - typeaheadfind
+  # Sticker gallery character and WhatsApp pack format.
+  - Kloeh
+  - wastickers
+  # El Culto mascots and Medellín expressions in the community story.
+  - Diablito
+  - Fede
+  - Lito
+  - acerqués
+  - parceros
+  - podés
+  - póker
+  - probás
   # Spanish technical prose and regional vocabulary used in authored translations.
   - accionables
   - activadores
@@ -97,6 +111,7 @@ words:
   - migrador
   - modularización
   - monorepositorio
+  - muévelos
   - multihilo
   - multijugador
   - multiproceso
@@ -106,6 +121,7 @@ words:
   - notariza
   - notarización
   - observabilidad
+  - previsualiza
   - previsualizar
   - previsualizan
   - prioritariamente
@@ -145,6 +161,7 @@ words:
   - renderizarlas
   - renderizarse
   - reordenamiento
+  - responderle
   - serializadas
   - serialización
   - sobrescrituras
@@ -534,7 +551,9 @@ words:
   - appcasts
   - Coolstead
   - Difftale
+  - Doppel
   - fanless
+  - Gelato
   - geocoder
   - llms
   - Squeezy

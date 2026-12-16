@@ -37,7 +37,7 @@ const commandGroups: readonly CommandGroup[] = [
 
 const shareLinks: readonly ShareLink[] = [
   { href: /^https:\/\/www\.linkedin\.com\/sharing\/share-offsite\/\?url=/u, name: 'Share on LinkedIn' },
-  { href: /^https:\/\/twitter\.com\/intent\/tweet\?text=/u, name: 'Share on X' },
+  { href: /^https:\/\/x\.com\/intent\/post\?url=/u, name: 'Share on X' },
   { href: /^https:\/\/api\.whatsapp\.com\/send\?text=/u, name: 'Share on WhatsApp' }
 ]
 
@@ -47,13 +47,13 @@ const viewports = [
 ] as const
 
 // The tablist names each group; it stays in the DOM even when the fallback hides it.
-const codeTabsGroup = (page: Page, label: string): Locator => page
-  .locator('[data-package-manager-code-tabs]')
-  .filter({ has: page.getByRole('tablist', { includeHidden: true, name: label }) })
+const codeTabsGroup = (page: Page, label: string): Locator =>
+  page
+    .locator('[data-package-manager-code-tabs]')
+    .filter({ has: page.getByRole('tablist', { includeHidden: true, name: label }) })
 
-const hasNoDocumentOverflow = (page: Page): Promise<boolean> => page.evaluate(() => (
-  document.documentElement.scrollWidth <= document.documentElement.clientWidth
-))
+const hasNoDocumentOverflow = (page: Page): Promise<boolean> =>
+  page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
 
 const openNativeContents = async (page: Page) => {
   const opener = page.locator('[data-post-mobile-toc] [data-toc-opener]')
@@ -111,6 +111,9 @@ for (const viewport of viewports) {
 
         await expect(share).toBeVisible()
         await expect(share).toHaveAttribute('href', link.href)
+        expect(decodeURIComponent((await share.getAttribute('href')) ?? '')).toContain(
+          `https://santi020k.com${ARTICLE_PATH}`
+        )
         await expect(share).toHaveAttribute('target', '_blank')
         await expect(share).toHaveAttribute('rel', 'noopener noreferrer')
       }
@@ -132,7 +135,9 @@ for (const viewport of viewports) {
 
       const sharing = page.locator('[data-share-card]')
 
-      await expect(sharing.getByRole('button', { includeHidden: true, name: ARTICLE_COPY_LABEL, exact: true })).toHaveCount(1)
+      await expect(
+        sharing.getByRole('button', { includeHidden: true, name: ARTICLE_COPY_LABEL, exact: true })
+      ).toHaveCount(1)
       await expect(sharing.getByRole('button', { name: ARTICLE_COPY_LABEL, exact: true })).toHaveCount(0)
       expect(await hasNoDocumentOverflow(page)).toBe(true)
     })
@@ -152,7 +157,9 @@ for (const viewport of viewports) {
         await expect(tablist.getByRole('tab')).toHaveText(['npm', 'yarn', 'pnpm', 'Bun'])
         await expect(tablist.getByRole('tab', { name: 'npm', exact: true })).toHaveAttribute('aria-selected', 'true')
         await expect(tabs.getByRole('tabpanel')).toHaveCount(1)
-        await expect(tabs.getByRole('region', { name: `${group.label} code`, exact: true })).toHaveText([group.commands[0]])
+        await expect(tabs.getByRole('region', { name: `${group.label} code`, exact: true })).toHaveText([
+          group.commands[0]
+        ])
         await expect(tabs.getByRole('button', { name: CODE_COPY_LABEL, exact: true })).toBeVisible()
       }
 
@@ -183,7 +190,8 @@ for (const viewport of viewports) {
 
       await expect(copy).toHaveText('Link copied!', { useInnerText: true })
       // The permalink drops the live query and fragment.
-      await expect.poll(() => page.evaluate(key => sessionStorage.getItem(key), ARTICLE_COPY_STORAGE_KEY))
+      await expect
+        .poll(() => page.evaluate(key => sessionStorage.getItem(key), ARTICLE_COPY_STORAGE_KEY))
         .toBe(`https://santi020k.com${ARTICLE_COPY_PATH}`)
     })
   })

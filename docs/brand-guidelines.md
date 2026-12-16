@@ -1,11 +1,11 @@
 # Santi020k — Brand Guidelines
 
-**Version:** 3.6 · **Last updated:** November 2026 · **Owner:** Santiago Molina (@santi020k)
+**Version:** 3.8 · **Last updated:** December 2026 · **Owner:** Santiago Molina (@santi020k)
 
 > Single source of truth for the visual identity, voice, and implementation standards of the personal website and all related materials. Keep this document up to date whenever design tokens, components, or brand direction change.
 
 v6 (Monochrome) sets every route in Inter on white and whitesmoke, with ink type, fine
-rules, parenthetical labels, and the purple logo as the only color in the shell. The
+rules and parenthetical labels. Violet appears in the logo, interactive states and editorial accents. The
 [Monochrome style guide](monochrome-style-guide.md) is the authority for v6 layouts, type
 sizes, primitives, and motion; this document keeps the brand identity, voice, palette roles,
 and implementation standards. The v5 sculpted guide is archived in
@@ -86,27 +86,31 @@ The site itself demonstrates the engineering values it talks about: fast, access
 
 ## 2. Logo
 
-The logo is a custom WebP wordmark with a stylised "S2K" letterform representing the handle `@santi020k`.
+Parallel pairs the violet `>_` tile with `santi020k.` in Inter. The cursor cut follows the
+lower arm of the chevron. Its flat top starts under the tip of the chevron. On the 80-unit
+tile, the prompt spans 40 units vertically and both shapes end at y = 59. The smaller
+favicon opens the gap and fits the cursor to two rows of pixels at 16 px.
 
-### Specifications
+The prompt and cursor
+use the stage color in light mode and white in dark mode. Forced colors use the system
+canvas and text colors. The wordmark ends with a violet period.
 
-| Property | Wordmark (Primary) | Icon (Square) |
-| :---------------- | :------------------ | :-------------- |
-| **Source file** | `@santi020k/theme/assets/logos/logo-santi020k.webp` | `@santi020k/theme/assets/logos/logo-square.webp` |
-| **Primary format** | WebP | WebP |
-| **Aspect Ratio** | 6.34:1 | 1:1 |
-| **Rendered size** | `width="228" height="36"` | `width="32" height="32"` |
-| **Primary Use** | Headers, Mastheads | Favicons, Manifest, App Icons |
+| Surface | Source |
+| :------ | :----- |
+| Header | `src/components/atoms/AnimatedLogo.astro` and `src/components/layout/SiteHeader.astro` |
+| App icons, structured data, social cards and films | `@santi020k/theme/assets/logos/logo-square.svg` |
+| Browser icons | `@santi020k/theme/assets/favicons/favicon.svg` |
+| Downloadable wordmark | `@santi020k/theme/assets/logos/logo-santi020k.svg` for light surfaces and `logo-santi020k-dark.svg` for dark surfaces, also available as PNG and WebP |
 
 ### Usage Rules
 
 | ✅ Do | ❌ Don't |
 | :---- | :------- |
-| Use the `.webp` source file for all web contexts | Use old logo or icon files |
+| Keep the prompt and cursor white in shared assets | Use a dark prompt on the violet tile |
 | Place on white, light, or dark backgrounds | Place on mid-tone backgrounds that reduce contrast |
 | Scale proportionally with `width` and `height` attributes | Stretch, rotate, or distort |
 | Maintain clear space on all sides | Crop or crowd the mark |
-| Keep the logo fill aligned with brand purple (`--color-brand`, approx. `#5a0fdb` in all themes) | Recolor to unrelated hues (e.g. blue or orange) |
+| Use `--brand-solid` for the header tile | Recolor the tile to match a project |
 | Wrap in an `<a>` with `aria-label` when used as a home link | Add drop shadows, borders, or glows |
 
 ---
@@ -191,7 +195,11 @@ The image generator treats the declared palette as authoritative and only extrac
 as a fallback for legacy fixtures.
 
 Generate project artwork with `pnpm run generate:project-images` (optionally followed by project
-slugs). It reads Markdown and MDX entries and preserves each source logo. Horizontal and portrait
+slugs). It reads Markdown and MDX entries and preserves each source logo. Bulk generation
+checks and preserves standalone covers, including those with a separate logo for the index.
+Entries with generated variants, a mark or a logo scale use the artwork generator.
+Naming a project explicitly requires a logo and can replace its existing cover.
+Horizontal and portrait
 covers (v6, "Halo") set the mark on a dark field in the declared brand surface, lit like a studio
 set: the brand color glows from behind the mark, one thin ring (the site's single curve) circles
 it, the corners fall off to shadow, and the mark casts a soft shadow of its own shape. A fixed-seed
@@ -216,17 +224,19 @@ The timeline and project type remain in the page metadata.
 
 Source logos should have transparent outer canvases so they blend into the declared brand
 surface. Preserve backgrounds that belong to the app icon itself, but avoid opaque or partially
-transparent rectangular backdrops around the mark. RoadScore uses its original transparent
-Android foreground asset from `apps/mobile/assets/images/android-icon-foreground.png` in the
-RoadScore repository. Nebular retains its original white raster mark and lettering, with the
-gray backdrop removed from the alpha channel. After replacing a source logo, regenerate its
-project covers and OG cards.
+transparent rectangular backdrops around the mark. RoadScore uses the Passing Lane mark from
+`design/branding/roadscore-mark.svg` in the RoadScore repository. Its covers and case-study
+identity use a rounded export of the app icon from `apps/mobile/assets/images/icon.png`.
+Nebular retains its original white raster mark and lettering, with the gray backdrop removed
+from the alpha channel. After replacing a source logo, regenerate its project covers and OG cards.
 
 ReactJS Colombia keeps its original circular badge, with stray pixels outside the badge removed
 from the alpha channel. Keep its internal colors and artwork intact when cleaning the source.
 
 Auth retains its original vector lock. Quality uses the original vector from
 `apps/site/public/logo.svg` in the Quality repository so both stay sharp at larger sizes.
+Dep Beacon uses the Echo icon from `packages/vscode-dep-beacon/resources/icon.svg` in the
+Dep Beacon repository. The portfolio covers and product film share this SVG.
 
 Project colors must stay scoped to a project surface. Do not recolor global navigation, shared
 buttons, or the Santi020k logo to match the current project.
@@ -329,10 +339,11 @@ Custom `--container-*` values in `@theme` override Tailwind defaults for tighter
 
 | Asset | Source path | Usage |
 | :----------- | :---------- | :---- |
-| Logo | `@santi020k/theme/assets/logos/logo-santi020k.webp` | Site identity |
+| Logo | [Logo sources](#2-logo) | Site identity |
 | Portraits and personal photos | `src/assets/photos/home/` | Home and About; sources and treatment in its `README.md` |
+| Zero, the felt ferret | `src/assets/brand/zero/` | Headphones portrait on About, empty search results, 404 and footer |
 | Default OG image | `public/default.webp` | Social share fallback |
-| Favicon | `public/favicon.svg` | Browser icon generated from the square mark |
+| Favicon | `public/favicon.svg` | Small Parallel drawing for browser tabs |
 | Fonts | `src/assets/fonts/`, `public/fonts/` | Inter Variable (primary) and Montserrat (fallback) |
 
 ### Open Graph Images
@@ -821,10 +832,10 @@ All internal links use trailing slashes.
 
 | Asset | Path | Notes |
 | :--------------- | :-------------------------------- | :------------------------------ |
-| Shared logos | `@santi020k/theme/assets/logos/` | Source for generated icons, social images, and shared brand surfaces |
+| Shared logos | `@santi020k/theme/assets/logos/` | Parallel master for apps, social cards and shared brand surfaces |
 | Personal photos | `src/assets/photos/home/` | Home and About portraits |
 | Default OG image | `public/default.webp` | Served statically |
-| Favicon | `public/favicon.svg` | Square wrapper generated from the current mark |
+| Favicon | `public/favicon.svg` | Generated from the dedicated small drawing |
 | Fonts | `src/assets/fonts/`, `public/fonts/` | Inter Variable (primary), Montserrat (fallback) |
 
 ### Key Source Files
@@ -853,6 +864,8 @@ All internal links use trailing slashes.
 
 | Version | Date | Changes |
 | :------ | :--------- | :------ |
+| 3.8 | December 2026 | Adopted Parallel in the header, social cards, films and app icons, with a separate drawing for browser tabs. |
+| 3.7 | December 2026 | Documented the v6 header logo and the white prompt on dark surfaces. |
 | 3.6 | November 2026 | Moved blog cover art to the lilac matte studio direction: matte rounded forms on a lilac floor under an aubergine field, one thin circle, and one small accent. The post archive was regenerated in this style. |
 | 3.5 | November 2026 | Aligned the guide with v6: Inter as the primary typeface with Montserrat as the fallback, Monochrome references for type scale, cards, header, motion, and the home page, and removal of retired v5 components and hero effects. |
 | 3.4 | November 2026 | Rebuilt Open Graph cards in the v6 studio style: Inter poster titles with the brand stop, parenthetical labels, column marks, framed covers and portraits, and no description text. |

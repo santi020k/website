@@ -122,7 +122,9 @@ for (const width of [375, 1440]) {
     await page.goBack()
     await expect(page.locator('body')).toHaveAttribute('data-studio', '')
     await expect(page.locator('[data-header-shell]')).toHaveAttribute('data-header-frame', '')
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
+      // Base.astro restores the history position once the outgoing snapshot is released.
+      await document.activeViewTransition?.finished
       window.scrollTo(0, 500)
     })
     await expect(page.locator('[data-header-shell]')).toHaveAttribute('data-scrolled', 'true')

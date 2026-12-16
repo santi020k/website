@@ -1,0 +1,22 @@
+name: Install Playwright browser
+description: Install the browser and its signed Ubuntu system dependencies
+inputs:
+  browser:
+    description: Playwright browser name
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
+      run: |
+        # Hosted runners include a Microsoft feed that can reject requests. Playwright
+        # installs its system libraries from Ubuntu and does not need that feed.
+        shopt -s nullglob
+        for source in /etc/apt/sources.list.d/*.{list,sources}; do
+          if grep -q 'https://packages\.microsoft\.com/' "$source"; then
+            sudo mv -- "$source" "$RUNNER_TEMP/"
+          fi
+        done
+        pnpm exec playwright install --with-deps "$BROWSER"

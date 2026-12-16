@@ -1,0 +1,19 @@
+---
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+
+interface Props {
+  kind: 'blog' | 'portfolio' | 'work'
+  date: string
+  title: string
+  description: string
+}
+
+const { date, description, kind, title } = Astro.props
+---
+
+<div aria-hidden="true" data-index-head data-portfolio-rows-head={kind === 'portfolio' ? '' : undefined} data-work-timeline-head={kind === 'work' ? '' : undefined}>
+  <span class="mono-label">{date}</span>
+  <span class="mono-label">{title}</span>
+  <span class="mono-label">{description}</span>
+  <ScrollReveal animation="rule" data-index-rule duration="scene" />
+</div>

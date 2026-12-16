@@ -1,21 +1,22 @@
 ---
-title: "Quality"
-seoTitle: "Quality: One CLI for Repository Checks"
+title: "Quality by santi020k"
+seoTitle: "Quality by santi020k: One CLI for Repository Checks"
 description: "Built a fast, predictable code-quality CLI and GitHub Action that detects and coordinates native analyzers across Rust, Swift, Android, Kotlin, JavaScript, and Astro repositories."
 cardDescription: "One command to coordinate code-quality checks. Run the right native analyzers across web, mobile, and systems projects."
 brand:
-  primary: "#1f70ea"
-  secondary: "#18a8f0"
-  surface: "#08152d"
+  primary: "#e0baf7"
+  secondary: "#faf3eb"
+  surface: "#291027"
 role: "Creator"
 startingDate: "21 Aug 2026"
+updatedDate: "15 Dec 2026"
 githubUrl: "https://github.com/santi020k/quality"
 liveDemoUrl: "https://quality.santi020k.com/"
 kind: "project"
 purpose: "developer-tools"
 relevanceWeight: 75
 impactMetrics: [
-  "Coordinates 13 native analyzers across Rust, Swift, Android, Kotlin, JavaScript, TypeScript, and Astro",
+  "Coordinates 18 built-in adapters for code, spelling, workflows, and web metadata",
   "Supports changed-file runs, repository baselines, external adapters, concurrent execution, and cross-repository audits",
   "Ships native binaries and a GitHub Action with annotations, job summaries, checksum verification, and SARIF output"
   ]
@@ -29,9 +30,10 @@ coverImage:
   horizontal: "./cover-horizontal.webp"
   vertical: "./cover-vertical.webp"
   logo: "./logo.svg"
+  mark: "./wordmark.svg"
   logoAspect: "square"
   logoSurface: "dark"
-  alt: "Quality logo on a dark cover with blue accents"
+  alt: "Quality in ivory between lilac braces, with an asterisk above the i on a plum cover"
   ogImage: "./cover.webp"
 focusAreas:
   - label: "Tool coordination"
@@ -67,7 +69,7 @@ I built `quality` for repositories where “run the checks” stops being a simp
 
 A modern product may contain Rust services, a Swift application, Android modules, TypeScript packages, and an Astro site. Each ecosystem already has good analyzers. The missing layer is a predictable way to detect them, run them together, normalize the results, and explain what a repository expects.
 
-`quality` is that layer. It coordinates native tools rather than replacing them.
+I carried that idea into the Quality 3 logo. The braces bring the tools together, and the asterisk above the i stands for any tool a repository needs.
 
 </ProjectContextLead>
 
@@ -134,9 +136,9 @@ with `init`, `doctor`, `check`, `format`, `fix`, `baseline`, `repositories`, `in
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={2} title={"Thirteen built-in adapters"}>
+<ProjectCapabilityEntry number={2} title={"Eighteen built-in adapters"}>
 
-covering Cargo fmt, Clippy, SwiftLint, SwiftFormat, Android Lint, detekt, ktlint, ESLint, Astro Check, Prettier, CSpell, Knip, and Actionlint.
+cover code, formatting, spelling, GitHub workflows, and Open Graph metadata. A repository that uses Pawl can run it as a task and send its findings to Quality.
 
 </ProjectCapabilityEntry>
 

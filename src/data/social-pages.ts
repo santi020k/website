@@ -1,6 +1,5 @@
-import { getTechnologyPath } from '@/utils/links'
-
 import { YEARS_OF_EXPERIENCE } from '@/site.config'
+import { getTechnologyPath } from '@/utils/links'
 
 export interface SocialPageDefinition {
   description: string
@@ -10,7 +9,8 @@ export interface SocialPageDefinition {
 }
 
 export const homeSocialPage: SocialPageDefinition = {
-  description: 'Engineering leader and full-stack architect helping teams modernize systems, automate delivery, and improve developer experience.',
+  description:
+    'Engineering leader and full-stack architect helping teams modernize systems, automate delivery, and improve developer experience.',
   pathname: '/',
   title: 'Engineering Leader & Full-Stack Architect',
   type: 'Homepage'
@@ -18,13 +18,15 @@ export const homeSocialPage: SocialPageDefinition = {
 
 export const staticSocialPages: SocialPageDefinition[] = [
   {
-    description: 'A living history of santi020k.com, with real desktop and mobile captures and usable preserved design eras.',
+    description:
+      'A living history of santi020k.com, with real desktop and mobile captures and usable preserved design eras.',
     pathname: '/history/',
     title: 'Website History',
     type: 'History'
   },
   {
-    description: 'Explore the places I have visited across the Americas, Europe, and Asia, from my roots in Colombia to life abroad as a resident of Paraguay.',
+    description:
+      'Explore the places I have visited across the Americas, Europe, and Asia, from my roots in Colombia to life abroad as a resident of Paraguay.',
     pathname: '/travel/',
     title: 'Travel & Life Abroad',
     type: 'Travel'
@@ -58,7 +60,8 @@ export const staticSocialPages: SocialPageDefinition[] = [
     type: 'Blog'
   },
   {
-    description: 'A curated showcase of professional engineering projects, open-source contributions, and technical experiments across headless commerce, gaming, and SaaS.',
+    description:
+      'Selected client work, independent products, open-source tools, and community projects by Santiago Molina.',
     pathname: '/portfolio/',
     title: 'Engineering Portfolio - Santiago Molina',
     type: 'Portfolio'
@@ -85,7 +88,8 @@ export const staticSocialPages: SocialPageDefinition[] = [
     type: 'Speaking'
   },
   {
-    description: 'Browse Santiago Molina’s capabilities and technologies across frontend architecture, product systems, testing, and delivery.',
+    description:
+      'Browse Santiago Molina’s capabilities and technologies across frontend architecture, product systems, testing, and delivery.',
     pathname: '/technologies/',
     title: 'Capabilities & Technologies',
     type: 'Technology'

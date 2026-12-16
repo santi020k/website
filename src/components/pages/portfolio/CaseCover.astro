@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets'
+import Parallax from '@santi020k/lumen-astro/components/Parallax'
+import type { ProjectDetailCover } from '@/data/project-detail-cover'
+import { getResponsiveImageDimensions } from '@/utils/responsive-image'
+
+interface Props {
+  cover: ProjectDetailCover
+}
+
+const {
+  cover: { layout, primary, companion }
+} = Astro.props
+const { src, alt } = primary
+const phone = layout === 'mobile'
+const illustration = layout === 'illustration'
+const desktopSize = companion ? 'min(81vw, 117svh, 62rem)' : 'min(89vw, 129svh, 68rem)'
+const phoneSize = 'min(38vw, 33svh, 17.75rem)'
+// A landscape viewport shows the top of the site. Phone captures stay whole.
+const height = phone ? src.height : Math.round((src.width * 9) / 16)
+---
+
+<figure data-case-cover={layout} data-mono-cover-band data-mono-cover-fit={illustration ? undefined : 'art'}>
+  <Parallax clip={illustration} data-mono-cover-media from={-2} to={2} zoom={illustration ? 1.05 : 1}>
+    {illustration ? (
+      <Image
+        {...getResponsiveImageDimensions(src, 1600, [480, 640, 960, 1280])}
+        alt={alt}
+        src={src}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    ) : (
+      <div data-case-screens>
+        <Image
+          alt={alt}
+          data-case-screen={phone ? 'phone' : 'desktop'}
+          src={src}
+          width={src.width}
+          height={height}
+          fit="cover"
+          position="top"
+          widths={phone ? [240, 360, 480, 640, 780] : [400, 640, 960, 1200, 1600, 1920, 2400]}
+          sizes={phone ? phoneSize : desktopSize}
+          loading="eager"
+          fetchpriority="high"
+        />
+        {companion && (
+          <Image
+            alt={companion.alt}
+            data-case-screen="phone"
+            src={companion.src}
+            widths={[160, 240, 360, 480, 640, 780]}
+            sizes={phone ? phoneSize : 'min(19vw, 27svh, 14.5rem)'}
+            loading="lazy"
+            fetchpriority="low"
+          />
+        )}
+      </div>
+    )}
+  </Parallax>
+</figure>

@@ -62,7 +62,12 @@ export const getCachedSeries = cacheCollection(() =>
   getCollection('series', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
 )
 
-/** Curated project reading, always excluding drafts and scheduled posts, including in dev. */
+type ProjectWritingSelection = NonNullable<CollectionEntry<'project'>['data']['relatedWriting']>[number]
+export type ProjectStory =
+  | { label: string; post: CollectionEntry<'post'> }
+  | Extract<ProjectWritingSelection, { url: string }>
+
+/** Curated project reading, always excluding unpublished local posts, including in dev. */
 export const getProjectWriting = async (selections: CollectionEntry<'project'>['data']['relatedWriting'] = []) => {
   if (!selections.length) return []
 
@@ -70,7 +75,14 @@ export const getProjectWriting = async (selections: CollectionEntry<'project'>['
   const now = new Date()
   const seen = new Set<string>()
 
-  return selections.flatMap(selection => {
+  return selections.flatMap<ProjectStory>(selection => {
+    if ('url' in selection) {
+      if (seen.has(selection.url)) return []
+
+      seen.add(selection.url)
+      return [selection]
+    }
+
     const post = posts.get(selection.post.id)
 
     if (!post || post.data.draft || post.data.publishDate > now || seen.has(post.id)) return []

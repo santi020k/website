@@ -4,15 +4,22 @@ import { expect, test } from '@playwright/test'
 
 const productionSecurityPolicy = async () => {
   const headers = await readFile(new URL('../../public/_headers', import.meta.url), 'utf8')
-  const policy = headers.split('\n').find(line => line.trim().startsWith('Content-Security-Policy:'))
-    ?.trim().slice('Content-Security-Policy:'.length).trim()
+  const policy = headers
+    .split('\n')
+    .find(line => line.trim().startsWith('Content-Security-Policy:'))
+    ?.trim()
+    .slice('Content-Security-Policy:'.length)
+    .trim()
 
   if (!policy) throw new Error('Missing production Content Security Policy')
 
   // Production serves HTTPS. On the HTTP-only preview, WebKit honors this
   // transport directive by attempting TLS against the HTTP server. Exercise
   // every source/WASM restriction here; transport enforcement belongs to HTTPS smoke checks.
-  return policy.split(';').filter(directive => directive.trim() !== 'upgrade-insecure-requests').join(';')
+  return policy
+    .split(';')
+    .filter(directive => directive.trim() !== 'upgrade-insecure-requests')
+    .join(';')
 }
 
 const entries = [
@@ -26,14 +33,16 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('appends body matches once while retaining primary results and native keyboard navigation', async ({ page }) => {
-  await page.route('**/pagefind/pagefind.js', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: `export async function debouncedSearch() { return { results: [
+  await page.route('**/pagefind/pagefind.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `export async function debouncedSearch() { return { results: [
       { data: async () => ({ url: '/about/', plain_excerpt: 'Duplicate' }) },
       { data: async () => ({ url: '/work/index.html', plain_excerpt: 'A primary body mention &amp; context.' }) },
       { data: async () => ({ url: '//evil.example/work/', plain_excerpt: 'External' }) }
     ] } }`
-  }))
+    })
+  )
   await page.goto('/?q=primary')
 
   const results = page.locator('#site-search-results')
@@ -51,10 +60,12 @@ test('settles a lazy chunk failure without page errors and retains primary match
   const errors: string[] = []
 
   page.on('pageerror', error => errors.push(error.message))
-  await page.route('**/pagefind/pagefind.js', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: 'export async function debouncedSearch() { throw new Error("chunk unavailable") }'
-  }))
+  await page.route('**/pagefind/pagefind.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: 'export async function debouncedSearch() { throw new Error("chunk unavailable") }'
+    })
+  )
   await page.goto('/?q=primary')
   await expect(page.locator('#site-search-results')).toHaveAttribute('data-site-search-state', 'settled')
   await expect(page.locator('[data-site-search-result]')).toHaveCount(1)
@@ -64,28 +75,32 @@ test('settles a lazy chunk failure without page errors and retains primary match
 })
 
 test('an unavailable body search does not claim that an unmatched query has no results', async ({ page }) => {
-  await page.route('**/pagefind/pagefind.js', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: 'export async function debouncedSearch() { throw new Error("chunk unavailable") }'
-  }))
+  await page.route('**/pagefind/pagefind.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: 'export async function debouncedSearch() { throw new Error("chunk unavailable") }'
+    })
+  )
   await page.goto('/?q=unmatched')
   await expect(page.locator('#site-search-results')).toHaveAttribute('data-site-search-state', 'settled')
   await expect(page.locator('#site-search-results')).toHaveText(
     'Content search is temporarily unavailable. Showing title and tag matches.'
   )
-  await expect(page.locator('#site-search-results')).not.toContainText('No results found')
+  await expect(page.locator('#site-search-results')).not.toContainText('Zero results')
 })
 
 test('stale responses cannot replace newer queries or enter a new page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.route('**/pagefind/pagefind.js', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: `export async function debouncedSearch(query) {
+  await page.route('**/pagefind/pagefind.js', route =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `export async function debouncedSearch(query) {
       await new Promise(resolve => setTimeout(resolve, query === 'older' ? 700 : 20));
       if (query === 'older') document.documentElement.dataset.oldSearchComplete = 'true';
       return { results: [{ data: async () => ({ url: '/work/', plain_excerpt: query }) }] };
     }`
-  }))
+    })
+  )
   await page.goto('/?q=older')
   const input = page.locator('#site-search-input')
 
@@ -97,7 +112,11 @@ test('stale responses cannot replace newer queries or enter a new page', async (
   await expect(page.locator('[data-site-search-result-description]')).toHaveText('newer')
   await input.fill('older')
   await input.press('Escape')
-  await page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name: 'About', exact: true }).click()
+  await page
+    .getByRole('navigation', { name: 'Main menu' })
+    .first()
+    .getByRole('link', { name: 'About', exact: true })
+    .click()
   await expect(page).toHaveURL(/\/about\/$/u)
   await expect(page.locator('#site-search-results')).toBeEmpty()
 })
@@ -129,7 +148,9 @@ test('content search stays lazy and the production index includes only current p
   await page.locator('#site-search-input').fill('changesets')
   await expect(page.locator('#site-search-results')).toHaveAttribute('data-site-search-state', 'settled')
   await expect(page.locator('[data-site-search-full-text]')).toHaveCount(1)
-  const hrefs = await page.locator('[data-site-search-result]').evaluateAll(links => links.map(link => link.getAttribute('href')))
+  const hrefs = await page
+    .locator('[data-site-search-result]')
+    .evaluateAll(links => links.map(link => link.getAttribute('href')))
 
   expect(hrefs.every(href => typeof href === 'string' && /^\/(?:blog|portfolio)\//u.test(href))).toBe(true)
   expect(requests).toBeGreaterThan(0)

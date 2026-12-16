@@ -686,6 +686,10 @@
       vertical-align: top;
     }
 
+    & [data-prose-table] :is(th, td)[data-numeric="true"] {
+      text-align: var(--ui-table-cell-align);
+    }
+
     /* Cells wrap, but keep enough width that four-column tables stay readable on mobile. */
     & [data-prose-table] :is(tbody, tfoot) :is(td, th) {
       min-inline-size: 12ch;

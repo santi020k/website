@@ -4,7 +4,7 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 
 const systems = [
   { title: 'Astro Doctor', label: 'Explore Astro Doctor', href: '/portfolio/astro-doctor/' },
-  { title: 'ESLint Config Basic', label: 'Explore the ESLint toolkit', href: '/portfolio/eslint-config-basic/' },
+  { title: 'Pawl', label: 'Explore Pawl', href: '/portfolio/pawl/' },
   { title: 'Lumen UI', label: 'Explore Lumen UI', href: '/portfolio/lumen-ui/' }
 ]
 

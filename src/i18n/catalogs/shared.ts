@@ -150,7 +150,7 @@ export const sharedMessages = {
     en: 'No matching results for {query}. Try different keywords.',
     es: 'No se encontraron resultados para {query}. Prueba otras palabras.'
   },
-  'shared.noResultsFound': { en: 'No results found', es: 'No se encontraron resultados' },
+  'shared.noResultsFound': { en: 'Zero results', es: 'Cero resultados' },
   'shared.open': { en: 'Open', es: 'Abrir' },
   'shared.openDiscussion': { en: 'Open discussion', es: 'Abrir conversación' },
   'shared.openOriginalImage': { en: 'Open original image', es: 'Abrir imagen original' },

@@ -78,7 +78,6 @@ export const collectionMessages = {
   'collection.architecture': { en: 'Architecture', es: 'Arquitectura' },
   'collection.archive': { en: 'Archive', es: 'Archivo' },
   'collection.archived': { en: 'Archived', es: 'Archivado' },
-  'collection.archivedProjects': { en: 'Archived projects', es: 'Proyectos archivados' },
   'collection.article': { en: 'Article', es: 'Artículo' },
   'collection.article7': { en: 'article', es: 'artículo' },
   'collection.articles': { en: 'articles', es: 'artículos' },
@@ -86,6 +85,7 @@ export const collectionMessages = {
     en: 'Articles, guides, and personal notes about {topic}.',
     es: 'Artículos, guías y notas personales sobre {topic}.'
   },
+  'collection.archivedProjects': { en: 'Archived projects', es: 'Proyectos archivados' },
   'collection.automation': { en: 'Automation', es: 'Automatización' },
   'collection.backTo': { en: 'Back to', es: 'Volver a' },
   'collection.backToAllPosts': { en: 'Back to all posts', es: 'Volver a todos los artículos' },
@@ -136,6 +136,17 @@ export const collectionMessages = {
   'collection.capabilitiesAndTechnologies': { en: 'Capabilities & Technologies', es: 'Capacidades y tecnologías' },
   'collection.capabilitiesIndex': { en: 'Capabilities index', es: 'Índice de capacidades' },
   'collection.caseStudies': { en: 'case studies', es: 'casos de estudio' },
+  'portfolio.browseCommunity': { en: 'All community projects', es: 'Todos los proyectos comunitarios' },
+  'portfolio.communityDescription': {
+    en: 'React workshops and game nights with friends.',
+    es: 'Talleres de React y noches de juegos entre amigos.'
+  },
+  'portfolio.communityLocation': { en: 'Medellín, Colombia', es: 'Medellín, Colombia' },
+  'portfolio.communityLead': { en: 'There’s always room for one more.', es: 'Siempre cabe alguien más.' },
+  'portfolio.communitySummary': {
+    en: 'At ReactJS Colombia, developers teach each other at free meetups. At El Culto, friends put a date on “let’s catch up sometime.”',
+    es: 'En ReactJS Colombia compartimos lo que sabemos en encuentros gratuitos. En El Culto le ponemos fecha al «hay que vernos» entre amigos.'
+  },
   'portfolio.selectedCaseStudy': { en: '{count} selected case study', es: '{count} caso de estudio seleccionado' },
   'portfolio.selectedCaseStudies': {
     en: '{count} selected case studies',
@@ -284,8 +295,8 @@ export const collectionMessages = {
   'collection.matchesFor': { en: 'Matches for', es: 'Coincidencias para' },
   'collection.matchingTechnologies': { en: 'Matching technologies', es: 'Tecnologías coincidentes' },
   'collection.meetupsWorkshopsAndMentorshipThatHelp': {
-    en: 'Meetups, workshops, and mentorship that help engineers learn and connect.',
-    es: 'Encuentros, talleres y acompañamiento para aprender y conectar entre profesionales de ingeniería.'
+    en: 'Groups where people meet, share what they know and make plans together.',
+    es: 'Grupos para conocernos, compartir lo que sabemos y hacer planes juntos.'
   },
   'collection.metrics': { en: 'Metrics', es: 'Métricas' },
   'collection.moreCommunityWork': { en: 'More community work.', es: 'Más trabajo comunitario.' },
@@ -432,8 +443,8 @@ export const collectionMessages = {
     es: 'Descubre los roles, productos y decisiones detrás de estas herramientas.'
   },
   'collection.selectedClientSystemsProductWorkOpen': {
-    en: 'Selected client systems, product work, open-source tools, and technical experiments by Santiago Molina.',
-    es: 'Sistemas para clientes, productos, herramientas de código abierto y experimentos técnicos de Santiago Molina.'
+    en: 'Selected client work, independent products, open-source tools, and community projects by Santiago Molina.',
+    es: 'Una selección de trabajos para clientes, productos propios, herramientas de código abierto y proyectos comunitarios de Santiago Molina.'
   },
   'collection.selectedPortfolioSantiagoMolina': {
     en: 'Selected Portfolio — Santiago Molina',
@@ -466,6 +477,7 @@ export const collectionMessages = {
   'collection.sortTopics': { en: 'Sort topics', es: 'Ordenar temas' },
   'collection.speakingAndCommunity': { en: 'Speaking & Community', es: 'Charlas y comunidad' },
   'collection.stack': { en: 'Stack', es: 'Tecnologías' },
+  'collection.summary': { en: 'Summary', es: 'Resumen' },
   'collection.supportingToolsAcrossDeliveryTestingAnd': {
     en: 'Supporting tools across delivery, testing, and DX.',
     es: 'Herramientas de apoyo para entrega, pruebas y experiencia de desarrollo.'
@@ -479,8 +491,8 @@ export const collectionMessages = {
   'collection.technologyEvidence': { en: 'Technology evidence', es: 'Evidencia de uso de tecnologías' },
   'collection.technologyOrCapability': { en: 'Technology or capability', es: 'Tecnología o capacidad' },
   'collection.theArchitectureTradeoffsAndOutcomesBehind': {
-    en: 'The architecture, tradeoffs, and outcomes behind client systems and independent products. Choose where to start.',
-    es: 'La arquitectura, las decisiones y los resultados detrás de sistemas para clientes y productos independientes. Elige por dónde empezar.'
+    en: 'The decisions behind my client work, the products I build, and the communities I help bring together.',
+    es: 'Las decisiones detrás de mi trabajo con clientes, los productos que creo y las comunidades que ayudo a reunir.'
   },
   'collection.theDecisionsBehindTheseResults': {
     en: 'The decisions behind these results',
@@ -534,6 +546,7 @@ export const collectionMessages = {
   'collection.viewGithub': { en: 'View GitHub', es: 'Ver GitHub' },
   'collection.viewProductPreviews': { en: 'View product previews', es: 'Ver imágenes del producto' },
   'collection.viewWorkHistory': { en: 'View work history', es: 'Ver trayectoria laboral' },
+  'collection.visitDoppelReleases': { en: 'Visit Doppel releases', es: 'Ver versiones de Doppel' },
   'collection.wordCount': { en: 'Word count', es: 'Cantidad de palabras' },
   'collection.words': { en: 'words', es: 'palabras' },
   'collection.workExperience': { en: 'Work experience', es: 'Experiencia laboral' },
