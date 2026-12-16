@@ -195,7 +195,11 @@ The image generator treats the declared palette as authoritative and only extrac
 as a fallback for legacy fixtures.
 
 Generate project artwork with `pnpm run generate:project-images` (optionally followed by project
-slugs). It reads Markdown and MDX entries and preserves each source logo. Horizontal and portrait
+slugs). It reads Markdown and MDX entries and preserves each source logo. Bulk generation
+checks and preserves standalone covers, including those with a separate logo for the index.
+Entries with generated variants, a mark or a logo scale use the artwork generator.
+Naming a project explicitly requires a logo and can replace its existing cover.
+Horizontal and portrait
 covers (v6, "Halo") set the mark on a dark field in the declared brand surface, lit like a studio
 set: the brand color glows from behind the mark, one thin ring (the site's single curve) circles
 it, the corners fall off to shadow, and the mark casts a soft shadow of its own shape. A fixed-seed

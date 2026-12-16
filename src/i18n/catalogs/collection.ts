@@ -546,6 +546,7 @@ export const collectionMessages = {
   'collection.viewGithub': { en: 'View GitHub', es: 'Ver GitHub' },
   'collection.viewProductPreviews': { en: 'View product previews', es: 'Ver imágenes del producto' },
   'collection.viewWorkHistory': { en: 'View work history', es: 'Ver trayectoria laboral' },
+  'collection.visitDoppelReleases': { en: 'Visit Doppel releases', es: 'Ver versiones de Doppel' },
   'collection.wordCount': { en: 'Word count', es: 'Cantidad de palabras' },
   'collection.words': { en: 'words', es: 'palabras' },
   'collection.workExperience': { en: 'Work experience', es: 'Experiencia laboral' },

@@ -85,6 +85,18 @@ test('purpose groups and the archive show each personal project once and match s
 })
 
 for (const prefix of ['', '/es']) {
+  test(`an archive entry without an end date shows its start only at ${prefix}/portfolio/file-manager/`, async ({
+    page
+  }) => {
+    await page.goto(`${prefix}/portfolio/file-manager/`)
+    const timeline = page.locator('[data-case-fact="timeline"] dd')
+    const label = prefix ? 'Archivado' : 'Archived'
+    await expect(timeline.locator('time')).toHaveAttribute('datetime', '2024-03')
+    await expect(timeline).toHaveText(prefix ? 'mar 2024' : 'Mar 2024')
+    await expect(page.locator('[data-case-status="done"]')).toHaveText(label)
+    await expect(page.locator('[data-context-meta]')).toContainText(label)
+  })
+
   test(`the archived game links to the arcade from ${prefix}/portfolio/`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(`${prefix}/portfolio/`)

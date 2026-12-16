@@ -9,7 +9,7 @@ import { getPostPath } from '../../src/utils/links'
 const content = path.resolve('src/content/project')
 const curated = readdirSync(content).flatMap(id => {
   const body = readFileSync(path.join(content, id, 'index.mdx'), 'utf8')
-  const references = [...body.matchAll(/^ {2}- (post|url): "([^"]+)"$/gmu)].flatMap(([, field, value]) =>
+  const references = [...body.matchAll(/^ *- (post|url): "([^"]+)"$/gmu)].flatMap(([, field, value]) =>
     value ? [{ destination: field === 'url' ? value : getPostPath(value), external: field === 'url' }] : []
   )
 
@@ -21,6 +21,7 @@ test('all curated projects link to their selected published writing without empt
   request
 }) => {
   expect(curated.length).toBeGreaterThanOrEqual(14)
+  expect(curated.map(project => project.id)).toContain('doppel')
   for (const { id, references } of curated) {
     await page.goto(`/portfolio/${id}/`)
     const writing = page.locator('[data-project-story-pair]')

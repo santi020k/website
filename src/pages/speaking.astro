@@ -12,6 +12,7 @@ import SpeakingIndex from '@/components/pages/speaking/SpeakingIndex.astro'
 import { speakingCommunityId } from '@/data/profile'
 import PageLayout from '@/layouts/Base.astro'
 import { getCachedPosts, getCachedProjects } from '@/utils/content'
+import { localizeProject } from '@/utils/content-translations'
 import { getPortfolioPath } from '@/utils/links'
 
 import '@/styles/pages/speaking.css'
@@ -39,7 +40,8 @@ const t = pageTranslator(pageLocale)
 const { speakingFormats, speakingTopics, testimonials } = getLocalizedProfile(pageLocale)
 const talks = await getSpeakingTalks(pageLocale)
 const postCount = (await getCachedPosts()).length
-const communityWork = (await getCachedProjects()).find(project => project.id === speakingCommunityId)
+const community = (await getCachedProjects()).find(project => project.id === speakingCommunityId)
+const communityWork = community && (await localizeProject(community, pageLocale))
 // Every number on the page is counted from the talk collection.
 const years = talks.map(({ year }) => year)
 const firstYear = Math.min(...years)

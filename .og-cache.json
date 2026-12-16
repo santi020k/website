@@ -730,13 +730,13 @@
     "portfolio/doppel-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "6958bbac9054746dc1c1ef688c7a6bf3f79d32d375046acbd94ef4a1ba3f2197",
-      "fingerprint": "4932ff9070cec2fa4e17445f9d74fcc2f1561f7489372856fa08258590262af1",
+      "fingerprint": "ad58cc9ec93a7eb2427a52654ab567a9d15a681258495ec2b11c84ffb2e4a4ff",
       "output": "portfolio/doppel-logo.webp"
     },
     "portfolio/doppel.webp": {
       "baseDirectory": "public/og",
       "digest": "6958bbac9054746dc1c1ef688c7a6bf3f79d32d375046acbd94ef4a1ba3f2197",
-      "fingerprint": "4932ff9070cec2fa4e17445f9d74fcc2f1561f7489372856fa08258590262af1",
+      "fingerprint": "ad58cc9ec93a7eb2427a52654ab567a9d15a681258495ec2b11c84ffb2e4a4ff",
       "output": "portfolio/doppel.webp"
     },
     "portfolio/el-culto-logo.webp": {
@@ -982,13 +982,13 @@
     "portfolio/tedx-medellin-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "60f6505975d4707d81ce7b35fb3f767da55742d9d0e8fecddf5972821d22ef51",
-      "fingerprint": "6d36e965b1051bfb56f2609fb3b4b2ebacef01c502e19fceebe6c5f11c31b253",
+      "fingerprint": "8ee95342468cc6724ba9ff8a54cac6f770bd6492b5c0d4bbb77cdbd16ef21ba1",
       "output": "portfolio/tedx-medellin-logo.webp"
     },
     "portfolio/tedx-medellin.webp": {
       "baseDirectory": "public/og",
       "digest": "60f6505975d4707d81ce7b35fb3f767da55742d9d0e8fecddf5972821d22ef51",
-      "fingerprint": "6d36e965b1051bfb56f2609fb3b4b2ebacef01c502e19fceebe6c5f11c31b253",
+      "fingerprint": "8ee95342468cc6724ba9ff8a54cac6f770bd6492b5c0d4bbb77cdbd16ef21ba1",
       "output": "portfolio/tedx-medellin.webp"
     },
     "portfolio/unsaid-logo.webp": {
@@ -2092,7 +2092,7 @@
     "pages/es--portfolio--doppel.webp": {
       "baseDirectory": "public/og",
       "digest": "42a8ef045aac0b95ac3cc3668c4107154301bb03161eea0bcae32ebc70004a3b",
-      "fingerprint": "ba92eedc5fff35ca6645a56b1b95c87ecbc9feabbd34c85558f1602e6b3bef8b",
+      "fingerprint": "3a86e1e9c8ed1f925f0ece1fd1cd17745e631afc32bc7e1345a4ac279c694e4c",
       "output": "pages/es--portfolio--doppel.webp"
     },
     "pages/es--portfolio--el-culto.webp": {
@@ -2218,7 +2218,7 @@
     "pages/es--portfolio--tedx-medellin.webp": {
       "baseDirectory": "public/og",
       "digest": "cc0c6ee855329fb29332dd3fc7acef753916ce8859e10ae535ea046a4ea132a0",
-      "fingerprint": "6873c95471dacae4897d58b8f297c1f99b34a7bc63598b6da9155ec75b2280af",
+      "fingerprint": "c27e0c54c1aa435e3a778302e0e03eea4a4d86c0cfcf95e17a37af17a03b6a13",
       "output": "pages/es--portfolio--tedx-medellin.webp"
     },
     "pages/es--portfolio--unsaid.webp": {

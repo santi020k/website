@@ -80,7 +80,9 @@ const socialImage = getSocialImageURL(
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const sameAs = [project.data.githubUrl, project.data.liveDemoUrl].filter(Boolean)
 const projectTypeLabel = getProjectTypeLabel(project.data.kind)
-const projectStageLabel = getProjectStageLabel(project.data.kind, project.data.endingDate, project.data.draft)
+const { kind, endingDate, draft, status } = project.data
+const archived = kind === 'project' && status === 'archived'
+const projectStageLabel = getProjectStageLabel(kind, endingDate, draft, status)
 const projectNotesLabel = getProjectNotesLabel(project.data.kind)
 const projectNotesDescription = getProjectNotesDescription(project.data.kind)
 const projectRelatedHeading = getProjectRelatedHeading(project.data.kind)
@@ -97,7 +99,7 @@ const identity = mark && mark.width === mark.height ? mark : logo
 const hasCover = Boolean(cover)
 // The stage label carries the type and the span in full years, like "(Career 2014–2026)".
 const startYear = project.data.startingDate.getUTCFullYear()
-const endYear = (project.data.endingDate ?? new Date()).getUTCFullYear()
+const endYear = endingDate?.getUTCFullYear() ?? (archived ? startYear : new Date().getUTCFullYear())
 const span = startYear === endYear ? String(startYear) : `${startYear}–${endYear}`
 
 const caseStudyRows = caseStudy
@@ -139,7 +141,6 @@ const parentPage = (() => {
   return { name: t('nav.work'), url: localizePath('/work/', locale) }
 })()
 
-const archived = project.data.kind === 'project' && project.data.status === 'archived'
 const returnPage = archived
   ? { name: t('collection.archivedProjects'), url: localizePath('/projects/#archive', locale) }
   : parentPage

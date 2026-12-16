@@ -52,10 +52,16 @@ export const getProjectStatusLabel = (draft: boolean, endingDate?: Date): Projec
   return endingDate ? 'Completed' : 'Active'
 }
 
-export const getProjectStageLabel = (type: ProjectType, endingDate?: Date, draft = false): string => {
+export const getProjectStageLabel = (
+  type: ProjectType,
+  endingDate?: Date,
+  draft = false,
+  status?: 'active' | 'archived'
+): string => {
   const meta = PROJECT_TYPE_META[key(type)]
 
   if (draft) return `Draft ${meta.typeLabel.toLowerCase()}`
+  if (status === 'archived') return 'Archived'
 
   return endingDate ? meta.stageCompleted : meta.stageActive
 }

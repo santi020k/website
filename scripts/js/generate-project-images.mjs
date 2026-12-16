@@ -285,6 +285,19 @@ const resolveLogoPath = (projectDirectory, coverImage) => {
   return path.resolve(projectDirectory, configuredLogo)
 }
 
+// A single authored image can have a separate logo for the site's logo rows. A mark,
+// scale or generated variant still requires the full artwork configuration.
+/** @param {Record<string, unknown>} coverImage */
+const getStandaloneCover = coverImage => {
+  const fields = ['src', 'alt', 'ogImage']
+
+  if ('logo' in coverImage) fields.push('logo', 'logoAspect', 'logoSurface')
+  if (!Object.keys(coverImage).every(key => fields.includes(key))) return
+  if (!getString(coverImage, 'alt')?.trim()) return
+
+  return getString(coverImage, 'src')?.trim()
+}
+
 /**
  * Covers can draw a different file from `logo`: a brand's symbol instead of its full wordmark, or
  * a version drawn for dark grounds. `logo` and `logoSurface` stay as they are for the logo rows.
@@ -368,7 +381,7 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT, slugs = [])
   // A targeted render should not require logos for unrelated, hand-authored covers.
   const selected = slugs.length > 0 ? directories.filter(slug => slugs.includes(slug)) : directories
 
-  return Promise.all(
+  const projects = await Promise.all(
     selected.map(async slug => {
       const directory = path.join(projectsRoot, slug)
       const files = await fs.readdir(directory)
@@ -384,6 +397,15 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT, slugs = [])
 
       if (!title || !description || !isRecord(coverImage)) {
         throw new Error(`${slug}: title, description, and coverImage are required`)
+      }
+
+      const standaloneCover = slugs.length === 0 && getStandaloneCover(coverImage)
+
+      if (standaloneCover) {
+        if ('logo' in coverImage) await sharp(resolveLogoPath(directory, coverImage)).metadata()
+        await sharp(path.resolve(directory, standaloneCover)).metadata()
+
+        return
       }
 
       const logoPath = resolveLogoPath(directory, coverImage)
@@ -425,6 +447,8 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT, slugs = [])
       }
     })
   )
+
+  return projects.filter(project => project !== undefined)
 }
 
 /** @param {string} title @param {boolean} portrait */

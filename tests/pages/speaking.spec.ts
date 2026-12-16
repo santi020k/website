@@ -238,6 +238,14 @@ test.describe('Speaking page', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 
+  test('the Spanish community cover uses the project translation', async ({ page }) => {
+    await page.goto('/es/speaking/')
+    await expect(page.locator('[data-speaking-band-cover] img')).toHaveAttribute(
+      'alt',
+      /^Logotipo de ReactJS Colombia /u
+    )
+  })
+
   test('should present ReactJS Colombia as community work', async ({ browserName, page }) => {
     const communityHeading = page.getByRole('heading', { name: /ReactJS Colombia/i, level: 2 })
     const communitySection = page.locator('section').filter({ has: communityHeading })

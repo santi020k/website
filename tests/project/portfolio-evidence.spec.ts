@@ -2,8 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
-// When a case study has an outcome, its /portfolio/ row displays the first claim and reads it as
-// part of the link name.
+// Each portfolio row includes the first outcome in the visible text and accessible name.
 for (const width of [320, 768, 1440]) {
   for (const theme of ['light', 'dark'] as const) {
     test(`Portfolio evidence retains claims and navigation at ${width}px in ${theme}`, async ({ page }) => {
@@ -16,6 +15,7 @@ for (const width of [320, 768, 1440]) {
       const postlensRow = rows.filter({ has: page.getByRole('heading', { name: 'PostLens', exact: true }) })
       const xgamesRow = rows.filter({ has: page.getByRole('heading', { name: 'X Games', exact: true }) })
 
+      await expect(rows).toHaveCount(26)
       await expect(rows.filter({ hasText: /ESLint Config (Basic|Santi020k)/u })).toHaveCount(0)
       await expect(voidRow.locator('[data-portfolio-row-outcome]')).toHaveText('Launched within 6 months')
       await expect(voidRow.locator('[data-portfolio-row-role]')).toHaveText('Technical Lead')
@@ -37,7 +37,8 @@ for (const width of [320, 768, 1440]) {
           document.documentElement.style.fontSize = size
         }, fontSize)
         for (const row of await rows.all()) {
-          await expect(row.locator('[data-portfolio-row-title], [data-portfolio-row-outcome]').last()).toBeVisible()
+          await expect(row.locator('[data-portfolio-row-title]')).toBeVisible()
+          await expect(row.locator('[data-portfolio-row-outcome]')).toBeVisible()
           await expect(row).toHaveAttribute('href', /^\/portfolio\/.+\/$/u)
           await expect(row).toHaveAccessibleName(/\S \d{4}$/u)
           await row.focus()

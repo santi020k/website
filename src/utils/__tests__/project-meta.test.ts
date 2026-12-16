@@ -46,6 +46,11 @@ describe('getProjectStageLabel', () => {
     expect(getProjectStageLabel('project')).toBe('Active project')
   })
 
+  test('keeps archived projects out of the active stage even without an end date', () => {
+    expect(getProjectStageLabel('project', undefined, false, 'archived')).toBe('Archived')
+    expect(getProjectStageLabel('project', new Date(), false, 'archived')).toBe('Archived')
+  })
+
   test('returns "Completed work" for work with end date', () => {
     expect(getProjectStageLabel('work', new Date())).toBe('Completed work')
   })

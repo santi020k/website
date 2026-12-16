@@ -64,6 +64,7 @@ const toTime = (date: Date) => ({
 })
 const start = toTime(startingDate)
 const end = endingDate ? toTime(endingDate) : undefined
+const showRange = Boolean(end) || !archived
 const spanEnd = endingDate ?? new Date()
 const totalMonths = Math.max(
   1,
@@ -121,8 +122,11 @@ aria-hidden="true"
     <div data-case-fact="timeline">
       <dt class="mono-kicker"><span class="mono-label">{t('collection.timeline')}</span></dt>
       <dd>
-        <span data-case-fact-value><time datetime={start.datetime}>{start.label}</time> – {end ? <time datetime={end.datetime}>{end.label}</time> : t('collection.present')}</span>
-        <span data-case-fact-note>{duration}</span>
+        <span data-case-fact-value>
+          <time datetime={start.datetime}>{start.label}</time>
+          {showRange && <> – {end ? <time datetime={end.datetime}>{end.label}</time> : t('collection.present')}</>}
+        </span>
+        {showRange && <span data-case-fact-note>{duration}</span>}
       </dd>
     </div>
     <div data-case-fact="status">

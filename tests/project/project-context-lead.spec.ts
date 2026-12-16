@@ -50,6 +50,17 @@ for (const theme of ['light', 'dark']) {
   })
 }
 
+for (const [prefix, name] of [
+  ['', 'Launching the digital front door for TEDx Medellín 2019'],
+  ['/es', 'Lanzar la puerta de entrada digital de TEDx Medellín 2019']
+] as const) {
+  test(`the TEDx opening is labelled by its heading at ${prefix}/portfolio/tedx-medellin/`, async ({ page }) => {
+    await page.goto(`${prefix}/portfolio/tedx-medellin/`)
+    const opening = page.getByRole('region', { name, exact: true })
+    await expect(opening.getByRole('heading', { level: 2, name, exact: true })).toBeVisible()
+  })
+}
+
 test('opening fragment remains reachable without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const page = await context.newPage()

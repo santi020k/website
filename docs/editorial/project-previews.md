@@ -24,7 +24,7 @@ The `#inside-the-product` heading is the navigation target; the existing
 `#product-previews` fragment remains available on the gallery region.
 
 Smith places its gallery after the F.W. Webb introduction. PostLens and Lumen place
-it after their two opening paragraphs, before Goals. Projects without previews do
+theirs after the introduction, before Goals. Projects without previews do
 not gain a gallery or navigation entry. Keep annotations as visible text.
 Do not crop interfaces, invent product screens, or use private customer content.
 
@@ -50,19 +50,10 @@ metric attribution; these captures do not establish the current production state
 
 ## Current sources
 
-- Lumen's `preview-web.webp` and `preview-apple.webp` are unchanged copies of
-  `apps/docs/src/assets/platforms/web.webp` and `apple.webp` in the Lumen repository.
-  Its platform-assets README records the October 3, 2026 web capture and the native
-  playground Store capture. These use illustrative data and do not establish
-  current physical-device qualification.
-- PostLens's `preview-photos.webp` and `preview-editor.webp` derive from its native
-  screenshot evidence under `apps/ios/fastlane/screenshots/evidence/en-US/iphone/`:
-  `0D0AA99C-3746-4FE0-BAD9-010AE76769BA.png` and
-  `8CC215B4-C683-41EF-8891-223A48AFF350.png`. The source manifest maps them to the
-  Photos and Editor XCTest captures from candidate `3b38c041`, October 20, 2026.
-  The source workflow uses generated fictional photos, never the user's library.
-  Sharp resizes them to 960 pixels wide without cropping and encodes WebP at
-  quality 88. Metadata is stripped by default. Astro creates delivery variants.
+- Lumen's web preview shows the light Atlas workspace in Lumen 6. Its iPhone
+  preview shows the release checklist in the SwiftUI playground. Both use sample data.
+- The PostLens gallery and editor previews come from the local iOS simulator.
+  See the [capture notes](../../src/assets/screens/README.md) for both products.
 - F.W. Webb's `webb-home-desktop.webp` and `webb-home-mobile.webp` show Smith's
   storefront running locally with development content in a signed-out session.
   The captures use desktop and mobile layouts, with no customer account data.
@@ -74,8 +65,8 @@ metric attribution; these captures do not establish the current production state
   Both captures use a 2× device scale. Sharp resizes the desktop image to 1920 pixels
   wide and encodes both complete screens as WebP at quality 88.
 
-PostLens captions deliberately identify version 2.0 as a development preview and
-disclose generated samples and illustrative scores. Recheck the public store
-listing before changing that wording; a capture or local build is not a release.
+PostLens 2 is available on iPhone and iPad. The gallery shows a redesign in
+development. Keep the disclosure about generated sample photos, illustrative
+scores and differences from the released app.
 Refresh from the real application and retain the disclosure whenever fixtures are
 used. Do not reuse private purchase or App Review screens.
