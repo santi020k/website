@@ -2,8 +2,8 @@
 
 /* ─── /projects/ (and /es/projects/) ──────────────────────────────────────────
  * A MonoStage with the purposes as a numbered index, then one white sheet where each
- * purpose is a chapter: a MonoHeading and a stack of full-width covers that stick under the
- * bar while the next one slides over it (components/pages/projects/ProjectStack.astro),
+ * purpose is a chapter: a MonoHeading and a stack of product posters that stick under the bar
+ * and fold into tabs as the next one slides over (components/pages/projects/ProjectStack.astro),
  * after the reference studio's "Work I" list. The toolkit closes the sheet, and the shared
  * contact panel follows. src/pages/projects/index.astro imports this file, so these rules
  * stay out of the Base bundle (and /es/ reuses the same page component).
@@ -119,23 +119,42 @@
 }
 
 /* ─── The stack ───────────────────────────────────────────────────────────── */
-/* Every card sticks just under the bar (its 0.75rem top padding plus 4rem, at the bar's
-   zoom) and is never taller than the space left below it, so the next card can cover it
-   whole; the room also keeps the chip clear of the back-to-top button. Block layout on
-   purpose: a sticky grid item is held inside its own grid area. */
+/* components/pages/projects/ProjectStack.astro. By default the posters follow one another in a
+   column; the sticky stack below is for screens with room for it. Every card has the same
+   height (--card-height), so each moment in the stack is a fixed distance along the list:
+   card i lands under the bar after i steps. The list's view timeline plays each card's entrance
+   and its fold into a tab at those distances, without JavaScript. */
+@property --landed {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --folded {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 [data-project-stack] {
-  --stack-top: calc(1.5rem + 4rem * var(--mono-bar-zoom));
-  --stack-gap: clamp(1.5rem, 3vw, calc(2.5 * var(--mono-rem)));
-  --stack-room: calc(100svh - var(--stack-top) - 5.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
   container: project-stack / inline-size;
+  view-timeline: --project-stack block;
 }
 
 [data-project-stack-item] {
-  position: sticky;
-  top: var(--stack-top);
+  --stack-top: calc(1.25rem + 4rem * var(--mono-bar-zoom));
+  --stack-gap: 1.25rem;
+  --tab: 0rem;
+  --inset: min(clamp(1rem, 2.4cqi, calc(2.25 * var(--mono-rem))), 5cqi);
+  --strip: 2.75rem;
+  /* The name fills its measure (in rem, set per width) without passing the cap. */
+  --name-measure: 18.5;
+  --name-cap: 3.5;
+  --name-size: min(var(--name-cap), var(--name-measure) / (var(--chars) * 0.56));
+  position: relative;
   margin-bottom: var(--stack-gap);
 }
 
@@ -143,158 +162,405 @@
   margin-bottom: 0;
 }
 
-/* A keyboard user moving back up the stack reaches cards the next one covers: lift the
-   focused card above the rest so its ring and content are seen. */
-[data-project-stack-item]:has(:focus-visible) {
-  z-index: 1;
-}
-
 [data-project-card] {
-  display: block;
-  border-radius: var(--radius-mono);
-  color: #fff;
-  text-decoration: none;
-}
-
-[data-project-card]:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 4px;
-}
-
-/* Wide covers are 16:9, capped to the room under the bar; the cover crops around its
-   centred mark, so a cap never loses it. */
-[data-project-card-frame] {
-  --card-inset: min(clamp(1rem, 2vw, 1.5rem), 5cqi);
-  height: min(56.25cqi, var(--stack-room));
-  min-height: 16rem;
-  /* Clip, not mono-frame's hidden: a hidden box is a scroll container, which would become the
-     cover's view timeline and freeze Parallax's drift halfway. */
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: var(--strip) auto auto minmax(0, 1fr);
   overflow: clip;
-  background: var(--card-surface, hsl(var(--surface-strong)));
+  border-radius: var(--radius-mono);
+  background: var(--poster);
+  color: var(--poster-ink);
+  text-decoration: none;
+  isolation: isolate;
 }
 
-/* The frame and the media layer carry the project's surface colour (ProjectStack sets
-   --card-surface), so a cover still loading shows its own dark field and narrow cards can
-   let the cover fade into it. */
-[data-project-card-media] {
+/* Light falls from the top corner, so a flat color still reads as a surface. */
+[data-project-card]::before {
   position: absolute;
+  z-index: -1;
   inset: 0;
-  display: block;
-  background: var(--card-surface, hsl(var(--surface-strong)));
-}
-
-/* The cover drifts under Parallax's fixed zoom (ProjectStack). The frame's hover zoom
-   (mono-frame) sets the same property, so it multiplies the drift's zoom here instead of
-   replacing it, and the cover still leans in rather than shrinking. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-project-card]:is(:hover, :focus-visible) [data-project-card-media] > img {
-    scale: calc(var(--ui-parallax-zoom, 1) * 1.04);
-  }
-}
-
-/* A soft scrim at the foot keeps the white description legible over each cover's glow. */
-[data-project-card-frame]::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 45%);
+  background: radial-gradient(
+    60% 110% at 90% 110%,
+    color-mix(in oklab, var(--poster-surface) 30%, transparent),
+    transparent 65%
+  );
   content: "";
   pointer-events: none;
 }
 
-/* The copy sits over the scrim (z-index 1); the first card's curtain clips the whole frame,
-   copy included, while it waits to be revealed. */
-[data-project-card-index] {
-  position: absolute;
-  z-index: 2;
-  top: var(--card-inset);
-  left: var(--card-inset);
-  color: rgb(255 255 255 / 0.72);
-  font-size: min(0.8125rem, 7.5cqi);
+[data-project-card]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+[data-project-card-index],
+[data-project-card-year] {
+  display: flex;
+  grid-row: 1;
+  align-items: center;
+  padding-inline: var(--inset);
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
 
-/* The chip comes first in the source, so the link reads name, year, then description;
-   on wide cards the row is reversed to put the chip in the corner, as in the reference. */
-[data-project-card-foot] {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  left: 0;
+[data-project-card-index] {
+  grid-column: 1;
+}
+
+[data-project-card-year] {
+  --year-mark-soft: 1;
+  grid-column: 2;
+}
+
+[data-project-card-year] [data-year-mark-period] {
+  color: inherit;
+}
+
+[data-project-card-name] {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+  padding-inline: var(--inset);
+  color: inherit;
+  /* Enlarged text on a phone: the longest word still fits the poster whole. */
+  font-size: min(var(--name-size) * 1rem, 84cqi / (var(--word) * 0.62));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+[data-project-card-copy] {
   display: flex;
-  flex-direction: row-reverse;
+  grid-row: 3;
+  grid-column: 1 / -1;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem 2.5rem;
-  padding: var(--card-inset);
+  gap: 1rem;
+  padding: 0.625rem var(--inset) 1.25rem;
 }
 
-[data-project-card-chip] {
-  position: static;
-  flex-shrink: 0;
-  max-width: min(100%, 26rem);
-  font-size: 0.9375rem;
-}
-
-[data-project-card-description] {
-  max-width: 34rem;
+[data-project-card] [data-project-card-description] {
+  max-width: 30rem;
   margin: 0;
-  color: rgb(255 255 255 / 0.88);
-  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  color: inherit;
+  font-size: 0.9375rem;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.4;
   letter-spacing: -0.01em;
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
-/* On short screens and in print the stack becomes a plain column. */
-@media (max-height: 32rem), print {
-  [data-project-stack-item] {
-    position: relative;
-    top: auto;
+[data-project-card-arrow] {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--poster-ink);
+  color: var(--poster);
+  transition: scale 500ms var(--ease-mono);
+}
+
+/* ─── The product: a browser window, phones, or both, running off the foot ──── */
+[data-project-card-media] {
+  position: relative;
+  grid-row: 4;
+  grid-column: 1 / -1;
+  align-self: start;
+  height: 52cqi;
+  margin-inline: var(--inset);
+  perspective: 90rem;
+}
+
+[data-project-card-window],
+[data-project-card-phone] {
+  overflow: clip;
+  background: var(--poster-surface);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.6);
+}
+
+[data-project-card-window] {
+  border-radius: 0.75rem;
+  transform-origin: 50% 100%;
+}
+
+[data-project-card-window] img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-project-card-bar] {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.625rem;
+  padding-inline: 0.75rem;
+  background: color-mix(in oklab, var(--poster-surface) 88%, #fff);
+}
+
+[data-project-card-bar] > span {
+  width: 0.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.28);
+}
+
+[data-project-card-phone] {
+  position: absolute;
+  top: 24%;
+  right: 4%;
+  width: 30%;
+  border: 0.3125rem solid #0a0a0a;
+  border-radius: clamp(1rem, 2.4cqi, 2rem);
+}
+
+[data-project-card-phone] img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+/* Without a window the phones stand as a pair. */
+[data-project-card-media]:not([data-window]) [data-project-card-phone] {
+  top: 0;
+  right: 53%;
+  width: 41%;
+}
+
+[data-project-card-media]:not([data-window]) [data-project-card-phone] + [data-project-card-phone] {
+  top: 12%;
+  right: 6%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-project-card-media] {
+    transition: translate 700ms var(--ease-mono);
   }
-  [data-project-card-frame] {
-    height: 56.25cqi;
-    min-height: 0;
+  [data-project-card]:is(:hover, :focus-visible) [data-project-card-media] {
+    translate: 0 -0.75rem;
+  }
+  [data-project-card]:is(:hover, :focus-visible) [data-project-card-arrow] {
+    scale: 1.12;
   }
 }
 
-/* Let the caption set the minimum space it needs below the faded artwork. The cover
-   keeps its portrait crop on tall screens and its full 16:9 composition on short ones. */
-@container project-stack (width < 40rem) {
-  [data-project-card-frame] {
-    --cover-height: clamp(56.25cqi, calc(0.58 * var(--stack-room)), 72.5cqi);
-    display: grid;
-    align-items: end;
-    height: auto;
-    min-height: min(125cqi, var(--stack-room));
-    padding-top: calc(0.8 * var(--cover-height));
+/* Wide posters: the name and copy hold the left column, the product the right. */
+@container project-stack (width >= 56rem) {
+  [data-project-stack-item] {
+    --name-measure: 20;
+    --name-cap: 4.5;
+    --card-cap: 52cqi;
+    --strip: 3.25rem;
   }
-  [data-project-card-media] img {
-    height: var(--cover-height);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  [data-project-card] {
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+    grid-template-rows: var(--strip) auto minmax(0, 1fr);
+    height: 46cqi;
   }
-  [data-project-card-foot] {
-    position: relative;
+  [data-project-card-year] {
+    justify-self: end;
+  }
+  [data-project-card-name] {
+    grid-column: 1;
+    padding-top: 0.25rem;
+    white-space: nowrap;
+  }
+  [data-project-card-copy] {
+    grid-row: 3;
+    grid-column: 1;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    padding-bottom: var(--inset);
   }
-  [data-project-card-chip] {
-    max-width: 100%;
-    font-size: min(0.9375rem, 11cqi);
+  [data-project-card] [data-project-card-description] {
+    max-width: 27rem;
+    font-size: clamp(1rem, 1.35cqi, calc(1.1875 * var(--mono-rem)));
+  }
+  [data-project-card-arrow] {
+    display: grid;
+  }
+  [data-project-card-media] {
+    grid-row: 2 / -1;
+    grid-column: 2;
+    height: auto;
+    align-self: stretch;
+    margin-inline: 0 var(--inset);
+  }
+  [data-project-card-phone] {
+    top: 16%;
+    right: auto;
+    left: -5%;
+    width: 24%;
+  }
+  [data-project-card-media]:not([data-window]) [data-project-card-phone] {
+    right: auto;
+    left: 12%;
+    width: 33%;
+  }
+  [data-project-card-media]:not([data-window]) [data-project-card-phone] + [data-project-card-phone] {
+    right: auto;
+    left: 54%;
   }
 }
 
-/* Scroll the whole card when enlarged captions wrap heavily or the space below the bar
-   and above the controls is too short for a portrait stack. */
-@container project-stack (width < 17rem) or ((width < 40rem) and (width > calc(100svh - 11rem))) {
+@container project-stack (width >= 76rem) {
   [data-project-stack-item] {
-    position: relative;
-    top: auto;
+    --name-measure: 26.5;
+    --name-cap: 5.75;
+  }
+}
+
+@container project-stack (width >= 84rem) {
+  [data-project-stack-item] {
+    --name-measure: 30.5;
+    --name-cap: 7;
+  }
+}
+
+/* ─── Stacked: screens with room, at a regular text size ──────────────────── */
+/* Each card is as tall as the space left under the bar and the tabs of the whole chapter, so
+   the last one fits whole below them. Short windows and enlarged text (few rem across for the
+   height) keep the column. */
+@media screen and (min-height: 40rem) {
+  @container project-stack not (
+    ((width < 28rem) and (width > calc(100svh - 28rem))) or ((width < 56rem) and (width > calc(100svh + 6rem))) or (
+      (width < 72rem) and (width > calc(100svh + 22rem))
+    )
+  ) {
+    [data-project-stack-item] {
+      --card-height: min(
+        calc(100svh - var(--stack-top) - (var(--count) - 1) * var(--tab) - 1.5rem),
+        var(--card-cap, 48rem)
+      );
+      --step: calc(var(--card-height) + var(--stack-gap) - var(--tab));
+      position: sticky;
+      top: calc(var(--stack-top) + var(--i) * var(--tab));
+      /* The bottom margin keeps a card's tab above the ones after it as the chapter scrolls
+         away; the next card's negative margin takes the space back. */
+      margin-top: calc(var(--stack-gap) - (var(--count) - var(--i)) * var(--tab));
+      margin-bottom: calc((var(--count) - 1 - var(--i)) * var(--tab));
+    }
+    [data-project-stack-item]:first-child {
+      margin-top: 0;
+    }
+    /* A keyboard user moving back up the stack reaches cards the next one covers: lift the
+       focused card above the rest so its ring and content are seen. */
+    [data-project-stack-item]:has(:focus-visible) {
+      z-index: 1;
+    }
+    [data-project-card] {
+      height: var(--card-height);
+      box-shadow: 0 -1.5rem 3rem -2rem rgb(0 0 0 / 0.5);
+    }
+    /* The product runs off the poster's foot, whatever the screen's height. Captures crop from
+       the right, so their headline stays whole. */
+    [data-project-card-media] {
+      height: auto;
+      align-self: stretch;
+    }
+    [data-project-card-window] {
+      height: calc(100% + 1.5rem);
+    }
+    [data-project-card-window] img {
+      height: calc(100% - 1.625rem);
+      object-fit: cover;
+      object-position: 0 0;
+    }
+  }
+}
+
+/* The fold: with scroll-driven animations and motion allowed, covered cards keep a tab. */
+@supports (animation-timeline: view()) {
+  @media screen and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+    @container project-stack not (
+      ((width < 28rem) and (width > calc(100svh - 28rem))) or ((width < 56rem) and (width > calc(100svh + 6rem))) or (
+        (width < 72rem) and (width > calc(100svh + 22rem))
+      )
+    ) {
+      [data-project-stack-item] {
+        --tab: clamp(1.75rem, 4svh, 2.75rem);
+        --strip: var(--tab);
+        --lands: calc(var(--i) * var(--step) - var(--stack-top));
+        animation:
+          project-land linear both,
+          project-fold linear both;
+        animation-timeline: --project-stack;
+        animation-range:
+          exit-crossing calc(var(--lands) - var(--card-height)) exit-crossing var(--lands),
+          exit-crossing calc(var(--lands) + var(--step) * 0.5) exit-crossing calc(var(--lands) + var(--step));
+      }
+      /* The last card stays open. */
+      [data-project-stack-item]:last-child {
+        animation-name: project-land, none;
+      }
+      /* The name shrinks from the poster into the tab, beside its index. */
+      [data-project-card-name] {
+        --tab-size: 1.0625;
+        padding-inline: 0;
+        margin-inline: var(--inset);
+        transform-origin: 0 0;
+        transform: translate(
+            calc(min(1, var(--folded) * 2) * 2.75rem),
+            calc(
+              var(--folded) *
+              (
+                -0.5 *
+                var(--tab) -
+                var(--name-lead, 0rem) *
+                var(--tab-size) /
+                (var(--name-size)) -
+                0.525rem *
+                var(--tab-size)
+              )
+            )
+          )
+          scale(calc(1 - var(--folded) * (1 - var(--tab-size) / (var(--name-size)))));
+      }
+      [data-project-card-window] {
+        transform: translateY(calc((1 - var(--landed)) * 9rem)) rotateX(calc((1 - var(--landed)) * -22deg));
+      }
+      [data-project-card-phone] {
+        transform: translateY(calc((1 - var(--landed)) * 18rem));
+      }
+      [data-project-card-phone] + [data-project-card-phone] {
+        transform: translateY(calc((1 - var(--landed)) * 27rem));
+      }
+    }
+    @container project-stack (width >= 56rem) {
+      [data-project-card-name] {
+        --name-lead: 0.25rem;
+      }
+    }
+  }
+}
+
+@keyframes project-land {
+  from {
+    --landed: 0;
+  }
+  to {
+    --landed: 1;
+  }
+}
+
+@keyframes project-fold {
+  from {
+    --folded: 0;
+  }
+  to {
+    --folded: 1;
   }
 }
 
@@ -324,7 +590,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-projects-path-arrow] {
+  [data-projects-path-arrow],
+  [data-project-card-arrow] {
     transition: none;
   }
   [data-projects-paths] a:is(:hover, :focus-visible) [data-projects-path-arrow] {
@@ -336,12 +603,7 @@
   [data-projects-path-arrow] {
     border: 1px solid CanvasText;
   }
-  [data-project-card-frame]::after {
-    display: none;
-  }
-  [data-project-card-description],
-  [data-project-card-index] {
-    background: Canvas;
-    color: CanvasText;
+  [data-project-card] {
+    border: 1px solid CanvasText;
   }
 }

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
-// /projects/ stacks every independent project as one full-width cover card (ProjectStack.astro),
+// /projects/ stacks every independent project as one full-width product poster (ProjectStack.astro),
 // grouped into purpose chapters that the stage's aside links to.
 const categories = [
   { id: 'developer-tools', title: 'Developer tools', kicker: 'For builders' },
@@ -34,7 +34,7 @@ for (const width of [320, 375, 768, 1440]) {
       await project.focus()
       await expect(project).toBeFocused()
       await expect(project).toHaveAttribute('href', /\/portfolio\/.+\/$/)
-      const image = projects.first().locator('img')
+      const image = projects.first().locator('[data-project-card-window] img')
       await expect
         .poll(() =>
           image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
@@ -105,12 +105,13 @@ test('product-first cards keep concise copy and lead to the case study', async (
   await expect(postlens.locator('[data-project-card-description]')).toHaveText(
     'A private photo studio for iPhone and iPad. Choose your best shots, refine them, and compose layouts ready to share.'
   )
-  await expect(postlens.locator('[data-project-card-chip] h3')).toHaveAttribute('lang', 'en')
+  await expect(postlens.locator('h3[data-project-card-name]')).toHaveAttribute('lang', 'en')
   await expect(postlens.locator('[data-project-card-index]')).toHaveAttribute('aria-hidden', 'true')
-  await expect(postlens.locator('[data-project-card-frame]')).toHaveAttribute('style', /--card-surface: #/u)
+  await expect(postlens).toHaveAttribute('style', /--poster: #[\da-f]{6}; --poster-ink: #/u)
   // Keep titles and descriptions in accessible HTML, outside the artwork.
-  await expect(postlens.locator('img')).toHaveAttribute('src', /cover-horizontal/u)
-  await expect(postlens.locator('img')).toHaveAttribute('alt', '')
+  // The poster shows the app itself: PostLens on two phones.
+  await expect(postlens.locator('[data-project-card-phone] img[alt=""]')).toHaveCount(2)
+  await expect(postlens.locator('img:not([alt=""])')).toHaveCount(0)
 
   // Keep the complete case-study description independent of its short card copy.
   await project.click()

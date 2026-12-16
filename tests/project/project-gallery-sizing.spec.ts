@@ -23,15 +23,6 @@ const galleryRoutes: GalleryRoute[] = [
     layouts: { 375: 'stacked', 767: 'beside', 900: 'stacked' },
     ratio: 16 / 10,
     route: '/technologies/react-js/'
-  },
-  {
-    // /projects/ stacks full-width 16:9 covers; narrow cards stand portrait with the copy below.
-    card: '[data-project-card]',
-    copy: '[data-project-card-foot]',
-    image: '[data-project-card-media] img',
-    layouts: { 375: 'stacked', 767: 'overlay', 900: 'stacked' },
-    ratio: 16 / 9,
-    route: '/projects/'
   }
 ]
 
@@ -46,7 +37,13 @@ const getVisibleBounds = async (locator: Locator) => {
 for (const [route, width, height, size] of [
   ['/es/projects/', 320, 640, '200%'],
   ['/projects/', 568, 320, '100%'],
-  ['/es/projects/', 800, 640, '200%']
+  ['/es/projects/', 800, 640, '200%'],
+  ['/es/projects/', 390, 844, '100%'],
+  ['/projects/', 820, 1180, '100%'],
+  ['/projects/', 1024, 768, '100%'],
+  ['/es/projects/', 1280, 720, '100%'],
+  ['/projects/', 1440, 900, '200%'],
+  ['/projects/', 2560, 1440, '100%']
 ] as const) {
   test(`project captions fit on ${route} at ${width}×${height} with ${size} text`, async ({ page }) => {
     await page.setViewportSize({ width, height })
@@ -62,19 +59,25 @@ for (const [route, width, height, size] of [
     const clipped = await cards.evaluateAll(items =>
       items.flatMap(item => {
         const frame = item.getBoundingClientRect()
-        const image = item.querySelector('img')?.getBoundingClientRect()
-        const foot = item.querySelector('[data-project-card-foot]')
-        const bounds = foot?.getBoundingClientRect()
+        const name = item.querySelector('[data-project-card-name]')?.getBoundingClientRect()
+        const copy = item.querySelector('[data-project-card-copy]')
+        const bounds = copy?.getBoundingClientRect()
+        const media = item.querySelector('[data-project-card-media]')?.getBoundingClientRect()
         const style = getComputedStyle(item)
 
-        // Sticky cards must fit below the bar so the following card cannot cover their copy.
+        // The name, the copy, and the product follow one another, and a sticky card fits below
+        // the bar so the next card cannot cover its copy.
         if (
-          image &&
-          foot &&
+          name &&
+          copy &&
           bounds &&
-          bounds.top >= image.top + image.height * 0.72 - 1 &&
+          media &&
+          name.right <= frame.right + 1 &&
+          bounds.top >= name.bottom - 1 &&
+          (media.left >= bounds.right - 1 || media.top >= bounds.bottom - 1) &&
+          media.height > 80 &&
           bounds.bottom <= frame.bottom + 1 &&
-          foot.scrollWidth <= foot.clientWidth + 1 &&
+          copy.scrollWidth <= copy.clientWidth + 1 &&
           (style.position !== 'sticky' || frame.height + Number.parseFloat(style.top) <= innerHeight + 1)
         )
           return []
@@ -155,5 +158,44 @@ for (const gallery of galleryRoutes) {
     expect(imageBox.width / imageBox.height).toBeCloseTo(gallery.ratio, 2)
     expect(gallery.layouts[767] === 'beside' ? copyBeside : copyAcrossFoot).toBe(true)
     expect(copyBox.y).toBeLessThan(imageBox.y + imageBox.height)
+  })
+}
+
+// By the end of a chapter every project is on one screen: the last poster open, and the ones
+// before it as tabs that still show their name.
+for (const { route, width, height } of [
+  { route: '/projects/', width: 1440, height: 900 },
+  { route: '/es/projects/', width: 1280, height: 720 },
+  { route: '/es/projects/', width: 390, height: 844 }
+]) {
+  test(`covered posters fold into named tabs on ${route} at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(route)
+    // Browsers without scroll-driven animations cover each poster whole instead.
+    const folds = await page.evaluate(() => CSS.supports('animation-timeline: view()'))
+    const stack = page.locator('[data-project-stack]').first()
+
+    await stack.evaluate(list => {
+      scrollTo({ top: list.getBoundingClientRect().bottom + scrollY - innerHeight + 24, behavior: 'instant' })
+    })
+
+    const hidden = () =>
+      stack.evaluate(list =>
+        [...list.children].flatMap((item, index, items) => {
+          const name = item.querySelector('[data-project-card-name]')
+          const box = name?.getBoundingClientRect()
+          const next = items[index + 1]?.getBoundingClientRect().top ?? innerHeight
+          const top = item.getBoundingClientRect().top
+
+          return box && box.top >= top - 1 && box.bottom <= next + 1 ? [] : [index]
+        })
+      )
+
+    const covered = folds
+      ? []
+      : Array.from({ length: (await stack.locator(':scope > li').count()) - 1 }, (_, index) => index)
+
+    await expect.poll(hidden).toEqual(covered)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   })
 }

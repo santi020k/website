@@ -387,10 +387,14 @@ and `/work/`:
 - Ideas taken from the Mōno reference's internal pages, using only real data:
   - text-first index rows with year marks and covers on hover (portfolio, blog archive,
     travel)
-  - a stack of full-width covers that stick under the bar while the next one slides over,
-    each with a paper chip for the name and the year mark (projects, after "Work I"). Only the
-    first card of a stack lifts Lumen's curtain; the others drift (`Parallax`, -3% to 3% at 1.08x).
-    Narrow cards fade the cover into the project's `brand.surface` and set the copy below it.
+  - a stack of product posters (projects, after "Work I"). Each card takes the project's
+    `brand.primary`, with night or white text, whichever reads better
+    (`getProjectPosterInk`), sets the name at display size, and shows the real product from
+    `project-detail-cover.ts` in a browser window, on phones, or both. The cards stick under the
+    bar while the next one slides over; a covered card folds into a colored tab with its name
+    and year, so a chapter ends with every project on one screen. The motion is one CSS view
+    timeline in `projects.css`. Browsers without it, and reduced motion, keep the plain stack;
+    short screens, enlarged text, and print get a column.
   - table-like rows with labeled columns (uses, case-study facts)
   - numbered rows and manifesto lines (developer experience, work with me)
   - a dated status page (now) and a year-marked timeline (history)
