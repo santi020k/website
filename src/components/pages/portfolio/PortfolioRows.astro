@@ -12,7 +12,7 @@ import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
 import { getPortfolioPath } from '@/utils/links'
-import { getProjectCoverForUsage } from '@/utils/project-cover'
+import { getProjectCoverForUsage, getProjectIdentityMark } from '@/utils/project-cover'
 
 interface Props {
   /** Entries already localized for the page. */
@@ -42,7 +42,11 @@ const rows = projects.map((project, index) => {
     href: localizePath(getPortfolioPath(project.id), locale),
     index: String(index + 1).padStart(2, '0'),
     lang: project.data.contentLocale,
-    mark: variant === 'index' && project.data.status === 'archived' ? project.data.coverImage?.logo : undefined,
+    // Archived rows lead with the same icon as the case study and the hover cover.
+    mark:
+      variant === 'index' && project.data.status === 'archived'
+        ? getProjectIdentityMark(project.data.coverImage)
+        : undefined,
     outcome: project.data.impactMetrics[0],
     role: project.data.role ? localizeCollectionSource(locale, project.data.role) : t('collection.engineering'),
     title: project.data.title,

@@ -22,6 +22,7 @@ import QualityPhone from '@/assets/screens/quality-phone.webp'
 import RoadScore from '@/assets/screens/roadscore-home.webp'
 import RoadScorePhone from '@/assets/screens/roadscore-phone.webp'
 import Theme from '@/assets/screens/santi020k-theme-home.webp'
+import Snake from '@/assets/screens/snake-home.webp'
 import EslintBasic from '@/content/project/eslint-config-basic/npm.webp'
 import EslintConfig from '@/content/project/eslint-config-santi020k/npm.webp'
 import VoidHome from '@/content/project/void/home.webp'
@@ -211,6 +212,14 @@ const captures = new Map<string, Capture & { companion?: Capture }>([
     }
   ],
   [
+    'snake',
+    {
+      src: Snake,
+      en: 'The Snake arcade with a lime-green snake and a violet diamond on a dark grid.',
+      es: 'El arcade de Snake con una serpiente verde lima y un diamante violeta sobre una cuadrícula oscura.'
+    }
+  ],
+  [
     'void',
     {
       src: VoidHome,
@@ -237,11 +246,6 @@ export const getProjectDetailCover = ({ id, data }: CollectionEntry<'project'>):
     const localize = (image: Capture) => ({ src: image.src, alt: image[data.contentLocale] })
 
     return screenCover(localize(capture), capture.companion && localize(capture.companion))
-  }
-
-  // Snake's landscape cover is the game itself. The other covers are identity artwork.
-  if (id === 'snake' && data.coverImage?.horizontal) {
-    return screenCover({ src: data.coverImage.horizontal, alt: data.coverImage.alt })
   }
 
   const illustration = projectIllustrations.get(id)

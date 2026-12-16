@@ -11,7 +11,7 @@ import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
-import { collectionDateSortProjects, collectionRelevanceSortProjects } from '@/utils/date'
+import { collectionRelevanceSortProjects } from '@/utils/date'
 import { sortTechnologyCountsByInterest } from '@/utils/technologies'
 
 import '@/styles/pages/projects.css'
@@ -26,13 +26,13 @@ import { siteConfig } from '@/site.config'
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const tp = pageTranslator(locale)
-const allProjects = (await getCachedProjects()).sort(collectionDateSortProjects)
+// Every list on the page, the purpose chapters and the archive alike, runs by relevance.
+const allProjects = [...(await getCachedProjects())].sort(collectionRelevanceSortProjects)
 const independentProjects = await Promise.all(
   allProjects.filter(p => p.data.kind === 'project').map(project => localizeProject(project, locale))
 )
 const archivedProjects = independentProjects.filter(project => project.data.status === 'archived')
 const sideProjects = independentProjects.filter(project => project.data.status === 'active')
-const rankedProjects = [...sideProjects].sort(collectionRelevanceSortProjects)
 
 const purposeKickers: Record<ProjectPurpose, string> = {
   'developer-tools': tp('v6.portfolio.forBuilders'),
@@ -46,7 +46,7 @@ const visibleGroups = projectPurposeIds
     kicker: purposeKickers[purpose],
     title: localizeCollectionSource(locale, projectPurposes[purpose].title),
     description: localizeCollectionSource(locale, projectPurposes[purpose].description),
-    projects: rankedProjects.filter(project => project.data.purpose === purpose)
+    projects: sideProjects.filter(project => project.data.purpose === purpose)
   }))
   .filter(group => group.projects.length > 0)
 

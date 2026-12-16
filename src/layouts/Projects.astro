@@ -22,6 +22,7 @@ import BaseLayout from '@/layouts/Base.astro'
 import { getProjectWriting } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { getProjectBrandStyle } from '@/utils/project-brand'
+import { getProjectIdentityMark } from '@/utils/project-cover'
 import { getProjectPrimaryDestination } from '@/utils/project-destinations'
 import {
   getProjectNotesDescription,
@@ -94,8 +95,7 @@ const destination = getProjectPrimaryDestination(project.data)
 const hasStageDestinations =
   Boolean(destination) || hasProductPreviews || Boolean(project.data.liveDemoUrl && project.data.githubUrl)
 const cover = getProjectDetailCover(project)
-const { logo, mark } = project.data.coverImage ?? {}
-const identity = mark && mark.width === mark.height ? mark : logo
+const identity = getProjectIdentityMark(project.data.coverImage)
 const hasCover = Boolean(cover)
 // The stage label carries the type and the span in full years, like "(Career 2014–2026)".
 const startYear = project.data.startingDate.getUTCFullYear()

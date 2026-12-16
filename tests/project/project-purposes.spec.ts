@@ -1,25 +1,26 @@
 import { expect, test } from '@playwright/test'
 import { z } from 'astro/zod'
 
+// Each list runs in relevance order (relevanceWeight, then the most recent start).
 const publishedGroups = [
   {
     id: 'developer-tools',
     title: 'Developer tools',
-    projects: ['lumen-ui', 'astro-doctor', 'auth', 'dep-beacon', 'og', 'pawl', 'quality', 'santi020k-theme']
+    projects: ['lumen-ui', 'astro-doctor', 'auth', 'og', 'pawl', 'quality', 'santi020k-theme', 'dep-beacon']
   },
   {
     id: 'apps',
     title: 'Apps',
-    projects: ['postlens', 'between-contractions', 'roadscore', 'coolstead', 'aaronmgz', 'doppel', 'stickers']
+    projects: ['postlens', 'between-contractions', 'roadscore', 'doppel', 'coolstead', 'aaronmgz', 'stickers']
   }
 ] as const
 
 const archivedSlugs = [
-  'unsaid',
-  'file-manager',
   'eslint-config-basic',
+  'unsaid',
   'nomad-counter',
   'snake',
+  'file-manager',
   'eslint-config-santi020k'
 ]
 const showcaseCount = publishedGroups.reduce((total, group) => total + group.projects.length, 0)
@@ -48,8 +49,8 @@ test('purpose groups and the archive show each personal project once and match s
       await expect(section.getByRole('heading', { level: 3 })).toHaveCount(group.projects.length)
       const destinations = await section
         .locator('a[data-project-card]')
-        .evaluateAll(links => links.map(item => item.getAttribute('href')).sort())
-      expect(destinations).toEqual(group.projects.map(id => `/portfolio/${id}/`).sort())
+        .evaluateAll(links => links.map(item => item.getAttribute('href')))
+      expect(destinations).toEqual(group.projects.map(id => `/portfolio/${id}/`))
     })
   )
 
@@ -66,6 +67,8 @@ test('purpose groups and the archive show each personal project once and match s
     .locator('#archive [data-portfolio-row]')
     .evaluateAll(links => links.map(link => link.getAttribute('href')))
   expect(archivedDestinations).toEqual(archivedSlugs.map(id => `/portfolio/${id}/`))
+  // Every archived row leads with its project icon.
+  await expect(page.locator('#archive [data-portfolio-row] [data-archive-mark]')).toHaveCount(archivedSlugs.length)
   const archive = page.getByRole('region', { name: 'Archived projects', exact: true })
   await expect(archive.getByRole('link', { name: /Snake/u })).toHaveAttribute('href', '/portfolio/snake/')
   const listedDestinations = [...visibleDestinations, ...archivedDestinations]

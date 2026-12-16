@@ -52,7 +52,9 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
   [travel editing guide](editorial/travel.md) for data and title-only drafts.
 - **Projects:** `relevanceWeight` ranks personal projects across the homepage and portfolio.
   The Projects page groups entries by `purpose`: `developer-tools`, `apps`, and `experiments`,
-  preserving relevance within each group and matching structured data to the visible order.
+  preserving relevance within each group and in the archive, and matching structured data to
+  the visible order. Every personal project cover is its app icon, generated with
+  `pnpm run generate:project-images -- <slug>`; archived rows show the same icon.
   Category links work without JavaScript; drafts remain unpublished.
 - **Project destinations:** the shared hero uses Destination brief for the website or repository.
   Named return reuses those names in the closing navigation, with a link back to product previews.
