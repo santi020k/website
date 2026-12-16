@@ -1,10 +1,10 @@
 ---
 /**
  * Client work as a shelf: four roles stand side by side like book spines in their own colors,
- * and the scroll pulls them open one at a time. The open one shows the real product in browser
- * windows, the company at display size, and its first result as a large figure that counts with
- * the scroll. The rest keep their mark and name on the spine, so every role stays one press
- * away. On phones the shelf turns and the spines lie across the screen.
+ * and the scroll pulls them open one at a time. Each panel is a poster in the client's color: the
+ * role's first result set large inside a drawing that counts it out (MonoWorkScene.astro), over
+ * the company, the role and the result in words. The rest keep their mark and name on the spine,
+ * so every role stays one press away. On phones the shelf turns and the spines lie across it.
  *
  * The motion is CSS alone (styles/components/home-shelf.css): one view timeline on the track
  * slides each panel over the one before it. Without scroll-driven animations, with reduced
@@ -18,14 +18,14 @@ import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
-import { getWorkScreens } from '@/data/home-work-screens'
+import MonoWorkScene from '@/components/pages/home/MonoWorkScene.astro'
+import { getWorkScene } from '@/data/home-work-scenes'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
-import { accentOnNight } from '@/loaders/career-playback'
 import { CAREER_START_YEAR } from '@/site.config'
 import { getPortfolioPath } from '@/utils/links'
 import { getProjectPosterInk } from '@/utils/project-brand'
-import { getProjectCoverForUsage, getProjectIdentityMark } from '@/utils/project-cover'
+import { getProjectIdentityMark } from '@/utils/project-cover'
 import { getFigureReels, getResultFigure } from '@/utils/result-figure'
 
 import '@/styles/components/home-shelf.css'
@@ -44,21 +44,18 @@ const roles = projects.map((project, index) => {
   const { brand, contentLocale, coverImage, impactMetrics, role, startingDate, title } = project.data
 
   return {
-    art: getProjectCoverForUsage(coverImage, 'background'),
     href: localizePath(getPortfolioPath(project.id), pageLocale),
     figure: getResultFigure(impactMetrics[0]),
     lang: contentLocale,
     mark: getProjectIdentityMark(coverImage),
     metric: impactMetrics[0],
     role,
-    screens: getWorkScreens(project.id),
+    scene: getWorkScene(project.id),
     style: [
       `--i: ${index}`,
       `--chars: ${title.length}`,
       `--spine: ${brand.primary}`,
-      `--spine-ink: ${getProjectPosterInk(brand.primary)}`,
-      `--panel: ${brand.surface}`,
-      `--accent: ${accentOnNight(brand)}`
+      `--spine-ink: ${getProjectPosterInk(brand.primary)}`
     ].join('; '),
     title,
     year: startingDate.getUTCFullYear()
@@ -84,9 +81,6 @@ const roles = projects.map((project, index) => {
         {roles.map(role => (
           <li data-mono-shelf-item data-showcase-row style={role.style}>
             <a data-mono-work-card data-mono-cursor={t('home.mono.work.cursor')} href={role.href}>
-              <span class="mono-frame" data-mono-shelf-art>
-                {role.art && <Image alt="" src={role.art} widths={[640, 960, 1280, 1920]} sizes="(min-width: 52rem) 82vw, 100vw" loading="lazy" />}
-              </span>
               <span aria-hidden="true" data-mono-shelf-spine data-pagefind-ignore>
                 {role.mark && <Image alt="" height={96} loading="lazy" src={role.mark} width={96} />}
                 <span data-mono-shelf-spine-name>{role.title}</span>
@@ -94,25 +88,9 @@ const roles = projects.map((project, index) => {
               <div data-mono-shelf-body>
                 <span data-mono-shelf-year><YearMark year={role.year} /></span>
                 <span data-mono-shelf-arrow><ArrowExchange direction="right" /></span>
-                {/* Not lazy: a closed panel keeps its tile outside the shelf, where it would load too late. */}
-                <div data-mono-shelf-media data-screens={role.screens ? (role.screens.back ? 2 : 1) : 0}>
-                  {role.screens
-                    ? [role.screens.back, role.screens.front].filter(screen => screen !== undefined).map(screen => (
-                        <span data-mono-shelf-window>
-                          <span data-mono-shelf-bar><span /><span /><span /></span>
-                          <Image alt="" src={screen} widths={[480, 720, 960, 1280, 1920]} sizes="(min-width: 52rem) 54vw, 88vw" loading="lazy" />
-                        </span>
-                      ))
-                    : role.mark && (
-                        <span data-mono-shelf-mark><Image alt="" decoding="async" fetchpriority="low" height={512} loading="eager" src={role.mark} width={512} /></span>
-                      )}
-                </div>
-                <div data-mono-shelf-title>
-                  <h3 lang={role.lang}>{role.title}</h3>
-                  <p lang={role.lang}>{role.role}</p>
-                </div>
-                {role.metric && (
-                  <div data-mono-shelf-result>
+                <div data-mono-shelf-media data-scene={role.scene}>
+                  <div data-mono-shelf-scene>
+                    {role.scene && <MonoWorkScene scene={role.scene} />}
                     {role.figure && (
                       <span aria-hidden="true" data-mono-shelf-figure data-pagefind-ignore>
                         {getFigureReels(role.figure).map(reel => (
@@ -121,9 +99,13 @@ const roles = projects.map((project, index) => {
                         {role.figure.suffix && <span>{role.figure.suffix}</span>}
                       </span>
                     )}
-                    <p lang={role.lang}>{role.metric}</p>
                   </div>
-                )}
+                </div>
+                <div data-mono-shelf-title>
+                  <h3 lang={role.lang}>{role.title}</h3>
+                  <p lang={role.lang}>{role.role}</p>
+                </div>
+                {role.metric && <p data-mono-shelf-result lang={role.lang}>{role.metric}</p>}
               </div>
             </a>
           </li>

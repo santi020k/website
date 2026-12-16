@@ -92,3 +92,21 @@ for (const { list, name, stops, track: trackSelector } of scenes) {
     expect(tops[2]).toBeGreaterThan(tops[0] ?? 0)
   })
 }
+
+test('every drawing on the work shelf counts out the result written under it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+
+  const card = (scene: string) =>
+    page.locator('[data-mono-work-card]').filter({ has: page.locator(`[data-scene="${scene}"]`) })
+  const result = (scene: string) => card(scene).locator('[data-mono-shelf-result]')
+
+  await expect(result('dial')).toContainText('from 35 to 98')
+  await expect(result('launch')).toContainText('6 months')
+  await expect(card('launch').locator('circle[data-lit], [data-lead] circle:not([data-off])')).toHaveCount(6)
+  await expect(result('ramp')).toContainText('56+')
+  await expect(card('ramp').locator('[data-lit] circle')).toHaveCount(56)
+  await expect(result('skyline')).toContainText('50%')
+  await expect(card('skyline').locator('g[data-before] rect')).toHaveCount(40)
+  await expect(card('skyline').locator('[data-lit] rect')).toHaveCount(20)
+})

@@ -19,6 +19,7 @@ import { getPortfolioPath, getPostPath } from '@/utils/links'
 
 import '@/styles/pages/home.css'
 
+import { getWorkScene } from '@/data/home-work-scenes'
 import { createFaqSchema } from '@/data/work-with-me'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -34,8 +35,10 @@ const independentProjects = allProjects.filter(
   project => project.data.kind === 'project' && project.data.status === 'active'
 )
 
+// Each role on the shelf has its own drawing, so only those with one stand on it.
 const workProjects = await Promise.all(
-  [...professionalProjects]
+  professionalProjects
+    .filter(project => getWorkScene(project.id))
     .sort(collectionRelevanceSortProjects)
     .slice(0, 4)
     .map(project => localizeProject(project, pageLocale))

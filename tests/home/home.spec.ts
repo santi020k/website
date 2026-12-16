@@ -232,7 +232,8 @@ test('homepage project imagery has usable sources and readable titles', async ({
   const cards = page.locator('[data-showcase-row] a')
 
   await expect(cards).toHaveCount(8)
-  // Every card shows its art, and the product screens or the app tile over it.
+  // Client work is drawn (tests/home/home-scenes.spec.ts); every build shows its screens.
+  await expect(page.locator('[data-home-showcase="work"] a [data-mono-scene-art]')).toHaveCount(4)
   expect(await cards.evaluateAll(links => links.filter(link => !link.querySelector('img')).length)).toBe(0)
 
   // The grid leaves out the shelf's spines, and the small marks on them.

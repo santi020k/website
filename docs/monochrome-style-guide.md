@@ -181,11 +181,13 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    (marks authored for a light surface get their paper tile). Then client work as a shelf
    (`MonoWork.astro`, `components/home-shelf.css`): each role is a panel with a spine in its
    brand color carrying its mark and name, and the scroll slides the panels open one at a time.
-   The open panel shows the real product in browser windows (`data/home-work-screens.ts`, with
-   the page it replaced standing behind, or the app tile when there is no capture), the company
-   and role, and the first result as a large figure on odometer reels that roll with the scroll
-   (`utils/result-figure.ts` reads it from the sentence). On narrow screens the spines lie across
-   the screen and the panels rise. Four counters follow
+   Each panel is a flat poster in the client's color. It never shows the client's interface, whose
+   design is not ours: a drawing counts out the role's first result in marks (`MonoWorkScene.astro`,
+   assigned in `data/home-work-scenes.ts`; only roles with a drawing stand on the shelf), with the
+   result set large inside it on odometer reels (`utils/result-figure.ts` reads it from the
+   sentence). Marks at half strength were there before the work; full ones are what it added, and
+   they light up with the scroll. Redraw the scene when its result changes. On narrow screens the
+   spines lie across the screen and the panels rise. Four counters follow
    the statement and share a baseline in each row even when their labels wrap. Independent
    builds are a flight (`MonoBuilds.astro`, `components/home-flight.css`): the title fills the
    screen, the scroll carries the camera through it, and the real product screens come up out of
