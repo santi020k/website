@@ -135,6 +135,14 @@
   margin-top: 0.25rem;
 }
 
+/* At enlarged text sizes, WebKit can use Inter's wider optical size. Leave
+   room for the count beside the single word Community or Comunidad. */
+@container (width < 20rem) {
+  [data-portfolio-group="community"] .mono-title {
+    font-size: min(3rem, calc((var(--head-width) - 1.25rem) / 5.25));
+  }
+}
+
 :root[data-theme="santi020k-dark"] [data-portfolio-path-arrow] {
   background: hsl(var(--surface-strong));
 }

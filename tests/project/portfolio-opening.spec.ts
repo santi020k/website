@@ -104,6 +104,27 @@ for (const width of [320, 390, 768, 1440]) {
   }
 }
 
+for (const route of ['/portfolio/', '/es/portfolio/']) {
+  test(`the community title and count fit at 200% with Inter's text optical size on ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(route)
+    const heading = page.locator('#community-heading')
+
+    const dimensions = await heading.evaluate(async element => {
+      document.documentElement.style.fontSize = '200%'
+      // Linux WebKit keeps the wider text glyphs even at display sizes.
+      element.style.fontVariationSettings = '"opsz" 14'
+      await document.fonts.ready
+
+      return { available: element.clientWidth, used: element.scrollWidth }
+    })
+
+    await expect(heading.locator('.mono-count')).toBeVisible()
+    expect(dimensions.used).toBeLessThanOrEqual(dimensions.available)
+  })
+}
+
 test.describe('Portfolio paths without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
