@@ -74,11 +74,13 @@
   text-decoration: none;
 }
 
-[data-legal-index] a > span {
-  flex-shrink: 0;
-  color: hsl(var(--brand));
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
+[data-policy-contact-copy] a {
+  color: hsl(var(--ink));
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
 }
 
 [data-legal-index] a:hover {
@@ -188,6 +190,13 @@
   line-height: 1.6;
 }
 
+[data-legal-index] a > span {
+  flex-shrink: 0;
+  color: hsl(var(--brand));
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
 [data-policy-contact-label] p {
   margin: 0;
 }
@@ -213,15 +222,6 @@
 [data-policy-contact-copy] p,
 [data-policy-contact-note] p {
   margin: 0;
-}
-
-[data-policy-contact-copy] a {
-  color: hsl(var(--ink));
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  overflow-wrap: anywhere;
 }
 
 [data-policy-contact-copy] a:hover {

@@ -48,6 +48,11 @@
   border-radius: 0.75rem 0.25rem 0.25rem 0.25rem;
 }
 
+.history-era-actions > span {
+  color: hsl(var(--ink-soft));
+  font-size: 0.6875rem;
+}
+
 .history-hero-print-label > span:first-child {
   font-weight: 500;
   color: hsl(var(--ink));
@@ -220,14 +225,6 @@
   font-size: 0.75rem;
 }
 
-.remaining-pages .history-era .history-era-heading h2 {
-  font-size: clamp(1.875rem, 3vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.04em;
-  hyphens: manual;
-}
-
 .history-era-heading p {
   max-width: 44rem;
   margin-top: 1rem;
@@ -275,11 +272,6 @@
   border-color: hsl(var(--accent));
 }
 
-.history-era-actions > span {
-  color: hsl(var(--ink-soft));
-  font-size: 0.6875rem;
-}
-
 /* Long era labels wrap inside the action instead of widening the page with enlarged text. */
 [data-history-era-action] {
   max-width: 100%;
@@ -304,6 +296,14 @@
   line-height: 1.2;
   letter-spacing: -0.05em;
   font-weight: 500;
+}
+
+.remaining-pages .history-era .history-era-heading h2 {
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  hyphens: manual;
 }
 
 .history-colophon-seal .ui-icon {

@@ -159,6 +159,16 @@
   font-weight: 500;
 }
 
+[data-profile-post-arrow] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-profile-manifesto] .mono-pill svg {
+  width: 1rem;
+  height: 1rem;
+}
+
 :is([data-profile-row-copy], [data-profile-stat], [data-profile-footnote]) a[data-text-link] svg {
   width: 0.875rem;
   height: 0.875rem;
@@ -258,11 +268,6 @@
     background-color 280ms ease,
     color 280ms ease,
     rotate 420ms var(--ease-mono);
-}
-
-[data-profile-post-arrow] svg {
-  width: 1rem;
-  height: 1rem;
 }
 
 [data-profile-post]:is(:hover, :focus-visible) [data-profile-post-arrow] {
@@ -502,11 +507,6 @@
   color: hsl(var(--ink-soft));
   font-size: calc(0.9375 * var(--u, 1rem));
   line-height: 1.6;
-}
-
-[data-profile-manifesto] .mono-pill svg {
-  width: 1rem;
-  height: 1rem;
 }
 
 @container mono-page (width < 60rem) {

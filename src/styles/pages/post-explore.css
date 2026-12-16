@@ -54,6 +54,11 @@
   text-decoration: none;
 }
 
+[data-post-explore-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
 [data-post-explore-list] li:last-child [data-post-explore-link] {
   border-bottom: 1px solid hsl(var(--line));
 }
@@ -111,11 +116,6 @@
 
 [data-post-explore-link]:is(:hover, :focus-visible) [data-post-explore-arrow][data-direction="forward"] {
   rotate: 45deg;
-}
-
-[data-post-explore-link]:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 4px;
 }
 
 /* Fine pointers: the row fills with ink from below (data-mono-row-fill, mono-page.css), so the

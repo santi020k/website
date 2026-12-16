@@ -93,6 +93,12 @@ figure[data-case-cover][data-mono-cover-fit] [data-mono-cover-media] {
   box-shadow: var(--shadow-case-phone);
 }
 
+[data-case-story] .prose-project img:not(:where(.not-prose, .not-prose *)) {
+  border: 0;
+  border-radius: var(--radius-mono);
+  box-shadow: none;
+}
+
 [data-case-cover="responsive"] [data-case-screens] img:first-child {
   width: 91%;
 }
@@ -142,7 +148,9 @@ figure[data-case-cover][data-mono-cover-fit] [data-mono-cover-media] {
 }
 
 [data-case-fact="focus"] .mono-count,
-[data-case-fact="stack"] > dt .mono-count {
+[data-case-contents-compact] .mono-count,
+[data-case-fact="stack"] > dt .mono-count,
+[data-case-contents-rail] .mono-kicker .mono-count {
   font-size: calc(0.6875 * var(--u));
 }
 
@@ -352,21 +360,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   display: none;
 }
 
-[data-case-stack-more] > summary svg {
-  width: 0.875rem;
-  height: 0.875rem;
-  transition: rotate 320ms var(--ease-mono);
-}
-
-[data-case-stack-more][open] > summary svg {
-  rotate: 180deg;
-}
-
-[data-case-stack-more] > summary:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 2px;
-}
-
 [data-case-links] {
   display: flex;
   flex-wrap: wrap;
@@ -471,11 +464,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-[data-case-contents-rail] .mono-kicker .mono-count,
-[data-case-contents-compact] .mono-count {
-  font-size: calc(0.6875 * var(--u));
-}
-
 [data-case-contents-compact] {
   display: none;
 }
@@ -491,6 +479,11 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   font-weight: 500;
   list-style: none;
   cursor: pointer;
+}
+
+[data-case-stack-more] > summary:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
 }
 
 [data-case-contents-compact] > summary::-webkit-details-marker {
@@ -598,6 +591,10 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   letter-spacing: -0.02em;
 }
 
+[data-case-close-destinations] li {
+  max-width: 100%;
+}
+
 [data-case-story] .prose-project [data-checklist-ledger] > li {
   padding-inline-start: 0;
 }
@@ -623,12 +620,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 
 [data-case-story] .prose-project p:first-of-type {
   max-width: none;
-}
-
-[data-case-story] .prose-project img:not(:where(.not-prose, .not-prose *)) {
-  border: 0;
-  border-radius: var(--radius-mono);
-  box-shadow: none;
 }
 
 /* Share: the colophon, with its label in parentheses, as on articles. */
@@ -669,14 +660,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 [data-case-closing] [data-share-variant="colophon"] [data-share-platforms] a {
   color: hsl(var(--ink));
   font-size: 0.875rem;
-}
-
-[data-case-closing] [data-share-platforms] a svg {
-  color: hsl(var(--ink-soft));
-}
-
-[data-case-closing] [data-share-platforms] a:is(:hover, :focus-visible) svg {
-  color: hsl(var(--brand));
 }
 
 [data-case-closing] #copy-link-btn {
@@ -729,10 +712,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   list-style: none;
 }
 
-[data-case-close-destinations] li {
-  max-width: 100%;
-}
-
 [data-case-close-row] {
   display: flex;
   flex-wrap: wrap;
@@ -769,6 +748,24 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 [data-case-close-arrow] svg {
   width: calc(1.125 * var(--u));
   height: calc(1.125 * var(--u));
+}
+
+[data-case-stack-more] > summary svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: rotate 320ms var(--ease-mono);
+}
+
+[data-case-stack-more][open] > summary svg {
+  rotate: 180deg;
+}
+
+[data-case-closing] [data-share-platforms] a svg {
+  color: hsl(var(--ink-soft));
+}
+
+[data-case-closing] [data-share-platforms] a:is(:hover, :focus-visible) svg {
+  color: hsl(var(--brand));
 }
 
 [data-case-close-copy] {

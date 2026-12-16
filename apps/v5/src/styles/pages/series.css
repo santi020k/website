@@ -48,13 +48,13 @@
   text-wrap: balance;
 }
 
+[data-series-preface-body] p + p {
+  margin-top: 1rem;
+}
+
 [data-series-preface-body] > p:first-of-type {
   padding-inline-start: 1.125rem;
   border-inline-start: 2px solid var(--preface-accent);
-}
-
-[data-series-preface-body] p + p {
-  margin-top: 1rem;
 }
 
 [data-series-reader-note] {

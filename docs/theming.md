@@ -83,8 +83,9 @@ import { fontFamily, staticAssets } from '@santi020k/theme'
 - The header, motion studio, social cards and app icons share `assets/logos/logo-square.svg`.
   Browser icons use the wider gap in `assets/favicons/favicon.svg`. Run `pnpm run generate:icons`
   to reproduce the public files.
-- A versioned pnpm patch supplies those two Parallel drawings to Theme 3.0.0. Remove the
-  patch when the pinned package ships both drawings. The v5 archive stays on Theme 2.
+- Versioned pnpm patches supply those two Parallel drawings to Theme 5.0.1 for the current site
+  and to Theme 3.0.0 for the motion studio. Remove each patch when its pinned package ships both
+  drawings. The v5 archive stays on Theme 2.
 - Direct `@santi020k/theme/assets/...` imports are preferred for Vite/Astro-managed image URLs.
 - `import.meta.resolve('@santi020k/theme/assets/...')` is preferred in Node scripts that need filesystem paths for Sharp or Satori.
 

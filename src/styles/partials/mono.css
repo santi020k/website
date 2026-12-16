@@ -345,51 +345,6 @@
   }
 }
 
-/* Captions on photography: a paper chip in the corner of the frame. */
-@utility mono-chip {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 1;
-  display: inline-flex;
-  /* Name and handle share a line when they fit; with enlarged text on a narrow frame the
-     handle drops under the name instead of running past the frame's clip. */
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.125rem 0.375rem;
-  max-width: calc(100% - 1.5rem);
-  overflow-wrap: anywhere;
-  padding: 0.4375rem 0.625rem;
-  border-radius: 0.375rem;
-  background: var(--color-mono-paper);
-  color: var(--color-mono-night);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-
-  & > :first-child {
-    margin: 0;
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-  }
-
-  & > span:last-child {
-    color: hsl(0 0% 40%);
-    font-weight: 500;
-  }
-
-  /* A year mark takes the chip's ink, so its soft century keeps AA contrast on the paper. */
-  & > [data-year-mark]:last-child {
-    color: inherit;
-  }
-
-  @media (forced-colors: active) {
-    border: 1px solid CanvasText;
-  }
-}
-
 /* Motion only enhances: Lumen's reveals, SplitText, Parallax and odometers, the CSS openings
    (openings.css) and sheet timelines, and the GSAP pins on home and /about/. Without JavaScript,
    or with reduced motion, every element above is already at rest. */
@@ -437,14 +392,6 @@
     var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
     transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
     var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
-}
-
-/* The Monochrome content measure: wider than the v5 frame, with one fluid gutter. */
-@utility mono-shell {
-  width: 100%;
-  max-width: var(--mono-measure);
-  margin-inline: auto;
-  padding-inline: var(--mono-gutter);
 }
 
 /* Wide and ultrawide screens: --mono-rem is exactly 1rem up to a 1920px viewport and grows
@@ -500,30 +447,6 @@ body[data-studio] {
   --mono-shell-measure: var(--mono-measure);
 }
 
-@utility mono-text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  color: hsl(var(--ink));
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-
-  & svg {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  /* The arrow's box matches its glyph and keeps its size, so a long label wraps instead of
-     the glyph spilling past the link (enlarged text in a narrow aside). */
-  & > [data-arrow-exchange] {
-    flex-shrink: 0;
-    width: 1rem;
-    height: 1rem;
-  }
-}
-
 /* Hover roll (atoms/RollText.astro): the label slides up and its text-shadow twin rises into
    place. Fine pointers only, never in forced colours, and single-line: on narrow screens or
    at large text sizes, labels may wrap, so they stay plain. */
@@ -558,6 +481,83 @@ body[data-studio] {
    reels (AnimatedNumber), and the brand period. */
 [data-year-mark] {
   white-space: nowrap;
+}
+
+/* Captions on photography: a paper chip in the corner of the frame. */
+@utility mono-chip {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  /* Name and handle share a line when they fit; with enlarged text on a narrow frame the
+     handle drops under the name instead of running past the frame's clip. */
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.375rem;
+  max-width: calc(100% - 1.5rem);
+  overflow-wrap: anywhere;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 0.375rem;
+  background: var(--color-mono-paper);
+  color: var(--color-mono-night);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+
+  & > :first-child {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  & > span:last-child {
+    color: hsl(0 0% 40%);
+    font-weight: 500;
+  }
+
+  /* A year mark takes the chip's ink, so its soft century keeps AA contrast on the paper. */
+  & > [data-year-mark]:last-child {
+    color: inherit;
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* The Monochrome content measure: wider than the v5 frame, with one fluid gutter. */
+@utility mono-shell {
+  width: 100%;
+  max-width: var(--mono-measure);
+  margin-inline: auto;
+  padding-inline: var(--mono-gutter);
+}
+
+@utility mono-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+
+  & svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* The arrow's box matches its glyph and keeps its size, so a long label wraps instead of
+     the glyph spilling past the link (enlarged text in a narrow aside). */
+  & > [data-arrow-exchange] {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
 }
 
 [data-year-mark-glyphs] {

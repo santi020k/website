@@ -10,9 +10,6 @@
   padding: 1.5rem 1.25rem 1rem;
 }
 
-.site-header:has([data-header-frame]) {
-  padding-bottom: 0;
-}
 #main[data-page-frame] {
   padding-top: 0;
 }
@@ -69,10 +66,6 @@
   isolation: isolate;
 }
 
-.site-header-shell[data-header-frame][data-scrolled="false"] .site-header-brand {
-  border-radius: 1.5rem 1.5rem 0 0;
-}
-
 .site-header-brand::after {
   position: absolute;
   z-index: -1;
@@ -88,6 +81,10 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 220ms ease;
+}
+
+.site-header-brand::after {
+  display: none;
 }
 
 .site-header-shell[data-header-frame][data-scrolled="false"] .site-header-brand::after {
@@ -140,6 +137,16 @@
   transition:
     color 180ms ease,
     background-color 180ms ease;
+}
+
+.site-desktop-nav-link {
+  gap: 0.5rem;
+  padding-inline: 0.25rem;
+  border-radius: 0;
+  color: hsl(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .site-desktop-nav-link:hover {
@@ -259,10 +266,6 @@
   transition: background-color 180ms ease;
 }
 
-.site-nav-contact:is(:hover, :focus-visible) .site-nav-contact-arrow {
-  background: hsl(var(--brand-soft));
-}
-
 @utility site-nav-resume {
   display: inline-flex;
   align-items: center;
@@ -297,17 +300,6 @@
   background: hsl(var(--brand-soft));
   color: hsl(var(--brand));
   cursor: pointer;
-}
-
-.site-mobile-nav-toggle:hover,
-.site-mobile-nav-toggle[aria-expanded="true"] {
-  border-color: transparent;
-  background: hsl(var(--brand-soft));
-  color: hsl(var(--brand));
-}
-
-:root[data-theme="santi020k-dark"] .site-mobile-nav-toggle {
-  color: hsl(var(--accent));
 }
 
 @utility site-menu-symbol {
@@ -356,11 +348,6 @@
   border-radius: 0 0 1.5rem 1.5rem;
   background: hsl(var(--surface));
   box-shadow: var(--shadow-nav-scrolled);
-}
-
-[data-nav-visible] .site-header-shell {
-  border-radius: 1.5rem 1.5rem 0 0;
-  box-shadow: none;
 }
 
 [data-nav-visible] .site-header-shell[data-header-frame]::before {
@@ -437,6 +424,11 @@
   gap: 0.375rem;
 }
 
+.site-nav-contact {
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+
 [data-mobile-nav-actions] .site-nav-contact {
   min-height: 2.875rem;
   font-size: 0.8125rem;
@@ -472,11 +464,6 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-}
-
-[data-mobile-nav-actions] .site-nav-contact-arrow {
-  width: 2.25rem;
-  height: 2.25rem;
 }
 
 @keyframes mobile-nav-panel-in {
@@ -842,12 +829,21 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
   padding-inline: var(--mono-gutter);
 }
 
+.site-header:has([data-header-frame]) {
+  padding-bottom: 0;
+}
+
 /* Keep the same bar measure and control size on every route. */
 .site-header-shell {
   max-width: calc((var(--mono-measure) - 2 * var(--mono-gutter)) / var(--mono-bar-zoom));
   min-height: 4rem;
   border-radius: 999px;
   zoom: var(--mono-bar-zoom);
+}
+
+[data-nav-visible] .site-header-shell {
+  border-radius: 1.5rem 1.5rem 0 0;
+  box-shadow: none;
 }
 
 .site-header-shell::before {
@@ -880,38 +876,6 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
 
 .site-header-shell[data-scrolled="true"] {
   box-shadow: none;
-}
-
-/* The v5 shoulder joined the bar to a framed hero; v6 openings run full bleed. The brand and
-   the utilities keep their inner padding but hang it into the outset, so their contents meet
-   the gutter while hit areas and focus rings keep room. */
-.site-header-brand,
-.site-header-shell[data-header-frame][data-scrolled="false"] .site-header-brand {
-  min-height: 4rem;
-  margin-inline-start: calc(-1 * var(--site-bar-outset));
-  padding-inline: var(--site-bar-outset) 0.5rem;
-  border-radius: 999px;
-}
-
-.site-header-brand::after {
-  display: none;
-}
-
-.site-header-actions {
-  margin-inline-end: calc(-1 * var(--site-bar-outset));
-  padding-right: var(--site-bar-outset);
-}
-
-/* The open menu hangs from the surface, not from the contents, and its rows start under the
-   mark and end under the last control. */
-.site-mobile-nav {
-  left: calc(var(--mobile-nav-left, 1rem) - var(--site-bar-outset));
-  width: calc(var(--mobile-nav-width, calc(100% - 2rem)) + 2 * var(--site-bar-outset));
-}
-
-/* Less the surface's 1px outline. */
-.site-mobile-nav-surface {
-  padding-inline: calc(var(--site-bar-outset) - 1px);
 }
 
 /* ─── Logo ──────────────────────────────────────────────────────────────────
@@ -1046,6 +1010,34 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
   }
 }
 
+/* The v5 shoulder joined the bar to a framed hero; v6 openings run full bleed. The brand and
+   the utilities keep their inner padding but hang it into the outset, so their contents meet
+   the gutter while hit areas and focus rings keep room. */
+.site-header-brand,
+.site-header-shell[data-header-frame][data-scrolled="false"] .site-header-brand {
+  min-height: 4rem;
+  margin-inline-start: calc(-1 * var(--site-bar-outset));
+  padding-inline: var(--site-bar-outset) 0.5rem;
+  border-radius: 999px;
+}
+
+.site-header-actions {
+  margin-inline-end: calc(-1 * var(--site-bar-outset));
+  padding-right: var(--site-bar-outset);
+}
+
+/* The open menu hangs from the surface, not from the contents, and its rows start under the
+   mark and end under the last control. */
+.site-mobile-nav {
+  left: calc(var(--mobile-nav-left, 1rem) - var(--site-bar-outset));
+  width: calc(var(--mobile-nav-width, calc(100% - 2rem)) + 2 * var(--site-bar-outset));
+}
+
+/* Less the surface's 1px outline. */
+.site-mobile-nav-surface {
+  padding-inline: calc(var(--site-bar-outset) - 1px);
+}
+
 .site-desktop-nav {
   gap: clamp(0.25rem, 1.8vw, 2.25rem);
 }
@@ -1064,16 +1056,6 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
   .site-header-contact {
     display: none;
   }
-}
-
-.site-desktop-nav-link {
-  gap: 0.5rem;
-  padding-inline: 0.25rem;
-  border-radius: 0;
-  color: hsl(var(--ink));
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 .site-desktop-nav-link:hover {
@@ -1165,11 +1147,6 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
   color: hsl(var(--ink));
 }
 
-.site-nav-contact {
-  padding: 0.25rem;
-  border-radius: 999px;
-}
-
 .site-nav-contact-label {
   padding-inline: 1rem 0.25rem;
 }
@@ -1179,6 +1156,11 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
   transition:
     transform 320ms var(--ease-mono),
     background-color 180ms ease;
+}
+
+[data-mobile-nav-actions] .site-nav-contact-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .site-nav-contact:is(:hover, :focus-visible) .site-nav-contact-arrow {
@@ -1199,6 +1181,10 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
   border-radius: 999px;
   background: transparent;
   color: hsl(var(--ink));
+}
+
+:root[data-theme="santi020k-dark"] .site-mobile-nav-toggle {
+  color: hsl(var(--accent));
 }
 
 :root[data-theme="santi020k-dark"] .site-mobile-nav-toggle {

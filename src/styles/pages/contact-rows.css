@@ -33,6 +33,16 @@
   cursor: pointer;
 }
 
+[data-contact-row]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+}
+
+/* Compact rows: next steps and channels, where the label is a sentence, not a destination. */
+[data-contact-rows][data-size="compact"] [data-contact-row] {
+  padding-block: clamp(1rem, 2vw, 1.75rem);
+}
+
 [data-contact-rows] > li:last-child [data-contact-row] {
   border-bottom: 1px solid hsl(var(--line));
 }
@@ -96,11 +106,6 @@
   rotate: 45deg;
 }
 
-[data-contact-row]:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 4px;
-}
-
 /* Row fill (mono-page.css): with a fine pointer the ink rises from below the rule and the row
    reads in the canvas colour, so the label stays canvas instead of violet and the round arrow
    turns to a paper disc. The shared primitive covers links; the site-search row is a button,
@@ -140,11 +145,6 @@
   [data-contact-row][data-mono-row-fill]:focus-visible {
     outline-offset: calc(clamp(0.5rem, 1.2vw, 1rem) + 4px);
   }
-}
-
-/* Compact rows: next steps and channels, where the label is a sentence, not a destination. */
-[data-contact-rows][data-size="compact"] [data-contact-row] {
-  padding-block: clamp(1rem, 2vw, 1.75rem);
 }
 
 [data-contact-rows][data-size="compact"] [data-contact-row-label] {

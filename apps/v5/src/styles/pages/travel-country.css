@@ -41,9 +41,6 @@
   color: hsl(var(--brand));
   font-size: 0.75rem;
 }
-[data-country-places] > p:not(.editorial-eyebrow) {
-  margin-top: 1.5rem;
-}
 
 [data-country-scorecard] {
   overflow: hidden;
@@ -54,9 +51,6 @@
 [data-country-scorecard] > header {
   padding: 2rem;
   background: hsl(var(--brand-soft));
-}
-[data-country-scorecard] > header > p {
-  margin-top: 0.75rem;
 }
 [data-country-scorecard] > dl {
   padding: 0.5rem 2rem;
@@ -121,6 +115,12 @@
 }
 [data-country-empty] > p {
   margin-top: 0.75rem;
+}
+[data-country-scorecard] > header > p {
+  margin-top: 0.75rem;
+}
+[data-country-places] > p:not(.editorial-eyebrow) {
+  margin-top: 1.5rem;
 }
 
 [data-theme="santi020k-dark"] [data-country-places] li > span,

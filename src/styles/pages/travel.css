@@ -211,12 +211,12 @@
   color: hsl(var(--brand));
 }
 
-[data-travel-row]:hover [data-travel-country-link] {
-  color: hsl(var(--brand));
-}
-
 [data-travel-country-link]:focus-visible {
   outline: none;
+}
+
+[data-travel-row]:hover [data-travel-country-link] {
+  color: hsl(var(--brand));
 }
 
 [data-travel-row]:has([data-travel-country-link]:focus-visible) {

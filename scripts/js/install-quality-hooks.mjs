@@ -29,7 +29,7 @@ if (!hasCompatibleQualityCli()) {
   process.stderr.write(
     [
       `[hooks] Quality CLI ${qualityRelease} is required to install repository hooks.`,
-      `Install it with: curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh | sh -s -- santi020k/quality ${qualityRelease}`,
+      `Install it with: curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/santi020k/quality/0a63ab1801cb6f777dfc8d9cfc673eb2494279a4/install.sh | sh -s -- santi020k/quality ${qualityRelease}`,
       'Then run: pnpm run hooks:install',
       ''
     ].join('\n')
