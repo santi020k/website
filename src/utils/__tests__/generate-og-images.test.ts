@@ -422,9 +422,14 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
   })
 
   test('labels community case-study cards as community work', async () => {
-    const communityCard = (await collectCards()).find(card => card.route?.pathname === '/portfolio/react-js-colombia/')
+    const cards = await collectCards()
 
-    expect(communityCard?.data.badge).toBe('Community work')
+    for (const slug of ['el-culto', 'react-js-colombia']) {
+      const card = cards.find(item => item.route?.pathname === `/portfolio/${slug}/`)
+
+      expect(card?.data.badge).toBe('Community work')
+      expect(cards.some(item => item.route?.pathname === `/es/portfolio/${slug}/`)).toBe(true)
+    }
   })
 
   test('resolves cover art for blog posts and landscape covers for projects', async () => {

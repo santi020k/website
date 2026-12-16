@@ -1,4 +1,5 @@
 ---
+import Icon from '@santi020k/lumen-astro/components/Icon'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 /**
  * Archive pagination in the studio language: page numbers set as a quiet index on the left,
@@ -48,13 +49,15 @@ const nextUrl = currentPage < lastPage ? localizePath(getArchivePageUrl(baseUrl,
             >{item}</a>
           ))}
       </div>
+      <!-- A disabled placeholder needs one static glyph. WebKit can leave the page blank when
+           the second, transformed arrow is clipped inside a translucent placeholder. -->
       <div data-pager-actions>
         {previousUrl ?
           <a aria-label={t('collection.previousPage')} data-pager-previous href={previousUrl} rel="prev"><ArrowExchange direction="left" /></a> :
-          <span aria-hidden="true" data-pager-previous data-pagination-placeholder="previous"><ArrowExchange direction="left" /></span>}
+          <span aria-hidden="true" data-pager-previous data-pagination-placeholder="previous"><Icon name="arrow-left" class="size-4" /></span>}
         {nextUrl ?
           <a class="mono-pill" data-pager-next href={nextUrl} rel="next"><RollText>{t('collection.nextPage')}</RollText> <ArrowExchange direction="right" /></a> :
-          <span aria-hidden="true" class="mono-pill" data-pager-next data-pagination-placeholder="next">{t('collection.nextPage')} <ArrowExchange direction="right" /></span>}
+          <span aria-hidden="true" class="mono-pill" data-pager-next data-pagination-placeholder="next">{t('collection.nextPage')} <Icon name="arrow-right" class="size-4" /></span>}
       </div>
     </nav>
   </ScrollReveal>

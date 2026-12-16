@@ -127,10 +127,9 @@ export const pageMessages = {
     es: 'Un comando y una GitHub Action que coordinan analizadores nativos en repositorios Rust, Swift, Kotlin, JavaScript y Astro.'
   },
   'uses.quality.link': { en: 'Explore quality', es: 'Explorar quality' },
-  'uses.eslint.category': { en: 'Standards', es: 'Estándares' },
-  'uses.eslint.body': {
-    en: 'Composable ESLint standards for my JavaScript and TypeScript repositories, including this one.',
-    es: 'Estándares de ESLint componibles para mis repositorios de JavaScript y TypeScript, incluido este.'
+  'uses.pawl.body': {
+    en: 'Shared lint and formatting standards for my JavaScript and TypeScript repositories, including this site.',
+    es: 'Estándares compartidos de lint y formato para mis repositorios de JavaScript y TypeScript, incluido este sitio.'
   },
   'uses.og.category': { en: 'Social images', es: 'Imágenes sociales' },
   'uses.og.body': {
@@ -412,6 +411,12 @@ export const pageMessages = {
   },
   'about.mono.approach': { en: 'Approach', es: 'Enfoque' },
   'about.mono.numbers': { en: 'In numbers', es: 'En cifras' },
+  'about.photo.meetZero': { en: 'Meet Zero', es: 'Conoce a Zero' },
+  'about.photo.backToSanti': { en: 'Back to Santi', es: 'Volver a Santi' },
+  'about.photo.zeroAlt': {
+    en: 'Zero, a felt ferret wearing black headphones and holding a violet underscore.',
+    es: 'Zero, un hurón de fieltro con audífonos negros y un guion bajo violeta entre las patas.'
+  },
   'about.photo.cloudsAlt': {
     en: 'A tower rising above a sea of morning fog under a clear sky.',
     es: 'Una torre que se eleva sobre un mar de niebla matutina bajo un cielo despejado.'
@@ -873,10 +878,6 @@ export const pageMessages = {
     en: 'Complex ideas, explained clearly.',
     es: 'Ideas complejas, explicadas con claridad.'
   },
-  'page.composableStandardsDesignedToReduceConfiguration': {
-    en: 'Composable standards designed to reduce configuration work while keeping framework and monorepo decisions explicit.',
-    es: 'Estándares componibles que reducen la configuración y mantienen explícitas las decisiones de framework y monorepo.'
-  },
   'page.conferenceAndMeetupTalks': { en: 'Conference and meetup talks', es: 'Charlas en conferencias y encuentros' },
   'page.connectedWebBrokerAndMobileWorkflows': {
     en: 'Connected web, broker, and mobile workflows',
@@ -1027,9 +1028,9 @@ export const pageMessages = {
     en: 'Explore Santiago Molina’s engineering work across commerce, SaaS, gaming, and platforms, including architecture, delivery systems, and technical leadership.',
     es: 'Explora el trabajo de ingeniería de Santiago Molina en comercio, SaaS, videojuegos y plataformas: arquitectura, sistemas de entrega y liderazgo técnico.'
   },
+  'page.explorePawl': { en: 'Explore Pawl', es: 'Explorar Pawl' },
   'page.exploreSpeaking': { en: 'Explore speaking', es: 'Explorar charlas' },
   'page.exploreTheCurrentWebsite': { en: 'Explore the current website', es: 'Explorar el sitio actual' },
-  'page.exploreTheEslintToolkit': { en: 'Explore the ESLint toolkit', es: 'Explorar las herramientas de ESLint' },
   'page.exploreTheFullToolkit': { en: 'Explore the full toolkit', es: 'Explorar herramientas' },
   'page.exploreThePlacesIHaveVisited': {
     en: 'Explore the places I have visited across the Americas, Europe, and Asia, from my roots in Colombia to life abroad as a resident of Paraguay.',
@@ -1718,6 +1719,10 @@ export const pageMessages = {
     es: 'La velocidad importa a las personas que usan el producto. Cada kilobyte y cada recurso que bloquea la página afectan a personas reales con conexiones reales.'
   },
   'page.standards': { en: 'Standards', es: 'Estándares' },
+  'page.sharedLintPolicy': {
+    en: 'A shared lint policy that works across engines and tracks existing findings with a baseline.',
+    es: 'Una política de lint compartida que funciona con distintos motores y registra los hallazgos existentes en una línea base.'
+  },
   'page.standardsThatScale': { en: 'Standards that scale', es: 'Estándares que escalan' },
   'page.startAConversation': { en: 'Start a conversation', es: 'Iniciar una conversación' },
   'page.startWithABrief': { en: 'Start with a brief.', es: 'Empieza con el contexto.' },
@@ -2029,6 +2034,8 @@ export const pageMessages = {
   'page.voidGgKeyOutcomes': { en: 'Void.GG · Key outcomes', es: 'Void.GG · Resultados principales' },
   'page.voidGgWhatILed': { en: 'Void.GG · What I led', es: 'Void.GG · Lo que lideré' },
   'page.wantTheFullerPicture': { en: 'Want the fuller picture?', es: '¿Quieres conocer la historia completa?' },
+  'page.talkSource': { en: 'Source', es: 'Código' },
+  'page.viewTalkSource': { en: 'View source', es: 'Ver código' },
   'page.watchTalk': { en: 'Watch talk', es: 'Ver charla' },
   'page.waysICanHelp': { en: 'Ways I can help', es: 'Cómo puedo ayudarte' },
   'page.waysToWork': { en: 'Ways to work', es: 'Formas de trabajar' },
@@ -2139,6 +2146,8 @@ export const pageMessages = {
   'v6.portfolio.ideasInPublic': { en: 'Ideas in public', es: 'Ideas en público' },
   // v6 studio pages: blog index, series, tags, and technologies (keys: v6.blog.*)
   'v6.blog.label': { en: 'Blog', es: 'Blog' },
+  'v6.blog.elsewhere': { en: 'Writing elsewhere', es: 'Artículos en otros sitios' },
+  'v6.blog.projectBlogs': { en: 'Project blogs', es: 'Blogs de proyectos' },
   'v6.blog.newsletter': { en: 'Newsletter', es: 'Boletín' },
   'v6.blog.topic': { en: 'Topic', es: 'Tema' },
   'v6.blog.since': { en: 'Since {year}', es: 'Desde {year}' },

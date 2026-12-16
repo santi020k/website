@@ -5,25 +5,24 @@ const publishedGroups = [
   {
     id: 'developer-tools',
     title: 'Developer tools',
-    projects: [
-      'lumen-ui',
-      'astro-doctor',
-      'dep-beacon',
-      'eslint-config-basic',
-      'eslint-config-santi020k',
-      'og',
-      'pawl',
-      'quality',
-      'santi020k-theme'
-    ]
+    projects: ['lumen-ui', 'astro-doctor', 'auth', 'dep-beacon', 'og', 'pawl', 'quality', 'santi020k-theme']
   },
   {
     id: 'apps',
     title: 'Apps',
-    projects: ['postlens', 'between-contractions', 'roadscore', 'coolstead', 'aaronmgz']
-  },
-  { id: 'experiments', title: 'Experiments', projects: ['auth'] }
+    projects: ['postlens', 'between-contractions', 'roadscore', 'coolstead', 'aaronmgz', 'doppel', 'stickers']
+  }
 ] as const
+
+const archivedSlugs = [
+  'unsaid',
+  'file-manager',
+  'eslint-config-basic',
+  'nomad-counter',
+  'snake',
+  'eslint-config-santi020k'
+]
+const showcaseCount = publishedGroups.reduce((total, group) => total + group.projects.length, 0)
 
 const collectionSchema = z.object({
   '@type': z.literal('CollectionPage'),
@@ -33,11 +32,11 @@ const collectionSchema = z.object({
   })
 })
 
-test('purpose groups show every published personal project once and match structured data', async ({ page }) => {
+test('purpose groups and the archive show each personal project once and match structured data', async ({ page }) => {
   await page.goto('/projects/')
   const navigation = page.locator('[data-mono-stage]').getByRole('navigation', { name: 'Browse projects by purpose' })
-  await expect(navigation.getByRole('link')).toHaveCount(3)
-  await expect(page.locator('[data-project-purpose-group]')).toHaveCount(3)
+  await expect(navigation.getByRole('link')).toHaveCount(publishedGroups.length)
+  await expect(page.locator('[data-project-purpose-group]')).toHaveCount(publishedGroups.length)
 
   for (const group of publishedGroups) {
     const section = page.getByRole('region', { name: group.title, exact: true })
@@ -53,26 +52,31 @@ test('purpose groups show every published personal project once and match struct
   }
 
   const cards = page.locator('[data-project-stack-item]')
-  await expect(cards).toHaveCount(15)
+  await expect(cards).toHaveCount(showcaseCount)
   await expect(cards.first().getByRole('heading')).toHaveText('Lumen UI')
   await expect(page.getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(0)
-  await expect(page.locator('[data-mono-stage-meta]')).toContainText('15 personal projects')
+  await expect(page.locator('[data-mono-stage-meta]')).toContainText(`${showcaseCount} personal projects`)
 
   const visibleDestinations = await cards
     .locator('[data-project-card]')
     .evaluateAll(links => links.map(link => (link instanceof HTMLAnchorElement ? link.pathname : '')))
-  expect(new Set(visibleDestinations).size).toBe(15)
+  const archivedDestinations = await page
+    .locator('#archive [data-portfolio-row]')
+    .evaluateAll(links => links.map(link => link.getAttribute('href')))
+  expect(archivedDestinations).toEqual(archivedSlugs.map(id => `/portfolio/${id}/`))
+  const listedDestinations = [...visibleDestinations, ...archivedDestinations]
+  expect(new Set(listedDestinations).size).toBe(showcaseCount + archivedSlugs.length)
   const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
   const values = scripts.map((script): unknown => JSON.parse(script))
   const parsed = collectionSchema.parse(values.find(value => collectionSchema.safeParse(value).success))
 
-  expect(parsed.mainEntity.numberOfItems).toBe(15)
-  expect(parsed.mainEntity.itemListElement.map(item => new URL(item.url).pathname)).toEqual(visibleDestinations)
+  expect(parsed.mainEntity.numberOfItems).toBe(listedDestinations.length)
+  expect(parsed.mainEntity.itemListElement.map(item => new URL(item.url).pathname)).toEqual(listedDestinations)
   expect(parsed.mainEntity.itemListElement.every(item => new URL(item.url).origin === 'https://santi020k.com')).toBe(
     true
   )
   expect(parsed.mainEntity.itemListElement.map(item => item.position)).toEqual(
-    Array.from({ length: 15 }, (_, index) => index + 1)
+    Array.from({ length: listedDestinations.length }, (_, index) => index + 1)
   )
 })
 
@@ -88,38 +92,52 @@ test('purpose links support keyboard navigation and retain all projects', async 
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/projects\/#apps$/u)
   await expect(page.getByRole('region', { name: 'Apps', exact: true })).toBeFocused()
-  await expect(page.locator('[data-project-stack-item]')).toHaveCount(15)
+  await expect(page.locator('[data-project-stack-item]')).toHaveCount(showcaseCount)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' })
 
-  for (const { prefix, navigationLabel, experimentLabel, caseStudyLabel } of [
+  for (const { archiveLabel, prefix, navigationLabel, toolsLabel, caseStudyLabel } of [
     {
       prefix: '',
+      archiveLabel: 'Archived projects',
       navigationLabel: 'Browse projects by purpose',
-      experimentLabel: 'Experiments',
+      toolsLabel: 'Developer tools',
       caseStudyLabel: 'View case study'
     },
     {
       prefix: '/es',
+      archiveLabel: 'Proyectos archivados',
       navigationLabel: 'Explorar proyectos por propósito',
-      experimentLabel: 'Experimentos',
+      toolsLabel: 'Herramientas de desarrollo',
       caseStudyLabel: 'Ver caso de estudio'
     }
   ]) {
     test(`purpose links and every project remain available with localized accessible names at ${prefix || '/'}`, async ({
       page
     }) => {
+      await page.goto(`${prefix}/portfolio/`)
+      await page.getByRole('link', { name: archiveLabel, exact: true }).click()
+      await expect(page).toHaveURL(`${prefix}/projects/#archive`)
+      const archive = page.getByRole('region', { name: archiveLabel, exact: true })
+      await expect(archive.getByRole('link')).toHaveCount(archivedSlugs.length)
+      await expect(archive.getByRole('link', { name: /ESLint Config Basic/u })).toHaveAttribute(
+        'href',
+        `${prefix}/portfolio/eslint-config-basic/`
+      )
+
       await page.goto(`${prefix}/projects/`)
+      await page.getByRole('link', { name: archiveLabel, exact: true }).press('Enter')
+      await expect(archive).toBeFocused()
       const navigation = page.locator('[data-mono-stage]').getByRole('navigation', { name: navigationLabel })
-      await navigation.getByRole('link', { name: new RegExp(experimentLabel, 'u') }).click()
-      await expect(page).toHaveURL(`${prefix}/projects/#experiments`)
-      const experiment = page.getByRole('region', { name: experimentLabel, exact: true })
-      await expect(experiment.getByRole('heading', { name: 'Santi020k Auth', level: 3 })).toBeVisible()
+      await navigation.getByRole('link', { name: new RegExp(toolsLabel, 'u') }).click()
+      await expect(page).toHaveURL(`${prefix}/projects/#developer-tools`)
+      const tools = page.getByRole('region', { name: toolsLabel, exact: true })
+      await expect(tools.getByRole('heading', { name: 'Santi020k Auth', level: 3 })).toBeVisible()
       const cards = page.locator('[data-project-stack-item]')
-      await expect(cards).toHaveCount(15)
+      await expect(cards).toHaveCount(showcaseCount)
       // Each card is one link named by its title, year, and description; the pointer label
       // ("View case study") is localized with the page.
       for (const card of await cards.all()) {
@@ -128,7 +146,7 @@ test.describe('without JavaScript', () => {
         await expect(link).toHaveAttribute('data-mono-cursor', caseStudyLabel)
         await expect(link).toHaveAccessibleName(new RegExp(`^${title} \\d{4} \\S`, 'u'))
       }
-      await experiment.getByRole('link', { name: /^Santi020k Auth \d{4} /u }).click()
+      await tools.getByRole('link', { name: /^Santi020k Auth \d{4} /u }).click()
       await expect(page).toHaveURL(`${prefix}/portfolio/auth/`)
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Santi020k Auth')
     })

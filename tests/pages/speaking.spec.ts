@@ -320,16 +320,21 @@ test.describe('Speaking page', () => {
     const rows = page.locator('[data-speaking-row]')
     const interview = rows.filter({ hasText: 'Surviving Technical Interviews in React' })
     const links = interview.getByRole('link')
-    await expect(interview.locator('[data-session-link-kind]')).toHaveText(['Event', 'Slides', 'Recording'])
-    await expect(links).toHaveText(['View record', 'Open deck', 'Watch talk'])
+    await expect(interview.locator('[data-session-link-kind]')).toHaveText(['Event', 'Slides', 'Recording', 'Source'])
+    await expect(links).toHaveText(['View record', 'Open deck', 'Watch talk', 'View source'])
     await expect(links.nth(0)).toHaveAttribute('href', 'https://www.meetup.com/react-js-medellin/events/298624910/')
     await expect(links.nth(1)).toHaveAttribute('href', 'https://interviews.santi020k.com/1')
     await expect(links.nth(2)).toHaveAttribute('href', 'https://www.youtube.com/watch?v=UtBZP93cOUs')
 
+    await expect(links.nth(3)).toHaveAttribute('href', 'https://github.com/santi020k/interviews')
+
     await expect(rows.first().locator('[data-session-link-kind]')).toHaveText(['Event', 'Slides'])
-    await expect(
-      rows.filter({ hasText: 'Styling Server-Side Rendered Next.js Applications' }).locator('[data-session-link-kind]')
-    ).toHaveText(['Event', 'Recording'])
+    const nextTalk = rows.filter({ hasText: 'Styling Server-Side Rendered Next.js Applications' })
+    await expect(nextTalk.locator('[data-session-link-kind]')).toHaveText(['Event', 'Recording', 'Source'])
+    await expect(nextTalk.getByRole('link', { name: 'View source', exact: true })).toHaveAttribute(
+      'href',
+      'https://github.com/santi020k/next-meetup'
+    )
     await expect(
       rows
         .filter({ has: page.getByRole('heading', { name: 'React Hooks', exact: true }) })

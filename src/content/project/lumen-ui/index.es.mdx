@@ -5,14 +5,14 @@ description: "Creé Lumen UI: bases de diseño compartidas para Astro, React, We
 cardDescription: "Bases de diseño compartidas para aplicaciones web y nativas. Componentes accesibles, composiciones de producto e interfaces consistentes."
 closingLinkLabels: ["Probar los entornos de demostración"]
 previews:
-  description: "Interfaces reales construidas con Lumen: un espacio de trabajo web y el entorno de demostración de SwiftUI. Las pantallas usan datos ilustrativos."
+  description: "El panel de Atlas y la demo de SwiftUI muestran Lumen 6 en la web y en el iPhone. Ambos usan datos de ejemplo."
   images:
-    - alt: "Espacio de trabajo web de Lumen con navegación lateral, gráfico de ingresos, actividad reciente y formulario de tareas con datos ilustrativos."
-      title: "Un espacio de trabajo con piezas compartidas"
-      caption: "La navegación, los gráficos, las métricas y los controles de formulario funcionan juntos en una composición. Las aplicaciones aportan sus propios datos y decisiones."
+    - alt: "Panel de Atlas con un gráfico de ingresos de seis meses, actividad reciente y un formulario para añadir una tarea."
+      title: "El espacio de trabajo de Atlas"
+      caption: "El gráfico usa el violeta para trazar los ingresos mensuales. Ese mismo color destaca la sección activa de la barra lateral y un botón de color sólido señala el siguiente paso."
     - alt: "Demostración SwiftUI de Lumen con una lista de publicación, selector de fecha, casilla de accesibilidad, progreso y acciones de revisión."
       title: "Las mismas bases en iPhone"
-      caption: "La demostración nativa presenta una lista de publicación mediante controles SwiftUI. Los tokens compartidos conectan el lenguaje visual y la plataforma define la interacción."
+      caption: "Elige una fecha, confirma la revisión de accesibilidad y luego solicita la revisión final o guarda un borrador. Los controles de SwiftUI siguen las mismas reglas de color y espaciado que el panel web."
 impactMetrics: ["Conecta interfaces web y nativas mediante tokens compartidos y contratos explícitos de componentes", "Combina controles accesibles, gráficos, mapas y composiciones operativas con desarrollo nativo de cada plataforma", "Apoya flujos de diseño e IA con recursos de Figma, una habilidad para agentes, MCP y un registro legible por máquinas"]
 coverImage:
   alt: "Logotipo de Lumen UI sobre una portada oscura con detalles ámbar"
@@ -24,7 +24,7 @@ focusAreas:
   - label: "Flujo de diseño"
     description: "Composiciones de producto, Figma y herramientas de IA"
 relatedWritingLabels: ["Diseño del sistema", "Ecosistema de herramientas"]
-sourceHash: "fb1915be425a"
+sourceHash: "496328a2ae38"
 ---
 
 import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
@@ -53,6 +53,8 @@ import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
 
 ## Un lenguaje compartido para interfaces web y nativas
 
+[Gelato UI](https://github.com/santi020k/gelato-ui) fue mi primer intento de crear una biblioteca basada en Web Components. Con Lumen continué esa exploración con bases compartidas para distintos frameworks y plataformas.
+
 Creé Lumen UI para llevar un lenguaje visual consistente a distintos productos, respetando la forma
 de construir de cada plataforma. Astro, React y Web Components basados en estándares comparten contratos web;
 React Native, SwiftUI y Jetpack Compose extienden esas bases a interfaces nativas.
@@ -72,7 +74,7 @@ Las aplicaciones conservan sus reglas de negocio, datos, enrutamiento y polític
 
 <ProjectOutcomesCard
   contextLinks={[
-    { label: 'Funciones', href: '#what-lumen-4-brings-together' },
+    { label: 'Funciones', href: '#what-lumen-brings-together' },
     { label: 'Aspectos técnicos', href: '#technical-highlights' },
     { label: 'Uso en este sitio', href: '#used-in-this-website' }
   ]}
@@ -103,11 +105,11 @@ Las aplicaciones conservan sus reglas de negocio, datos, enrutamiento y polític
 
 <ProjectSectionHeading>
 
-### Qué reúne Lumen 4
+### Qué reúne Lumen
 
 </ProjectSectionHeading>
 
-<ProjectCapabilitySpread labelledBy="what-lumen-4-brings-together">
+<ProjectCapabilitySpread labelledBy="what-lumen-brings-together">
 
 <ProjectCapabilityEntry number={1} title="Controles accesibles y respuestas de estado">
 
@@ -205,7 +207,7 @@ Una compilación local, un paquete publicado, una compilación de tienda y la ac
 </ProjectSectionHeading>
 
 <ProjectConsumerTrail
-  introduction="Este sitio consume los paquetes publicados de Astro, core y principal de Lumen 4."
+  introduction="En este sitio uso el adaptador de Astro, el paquete base y la CLI de Lumen 6."
   responsibility="Las composiciones de lectura combinan primitivas compartidas de progreso, copia y navegación. El sitio conserva sus estilos editoriales, búsqueda, orden del contenido y datos de viajes."
   examples={[
     { label: 'Cuaderno de viajes', href: '/es/travel/', description: 'El cuaderno de viajes utiliza', component: 'WorldMap' },
@@ -213,10 +215,8 @@ Una compilación local, un paquete publicado, una compilación de tienda y la ac
   ]}
 >
 
-Este trabajo como consumidor ayuda a identificar mejoras de la biblioteca a partir de interfaces reales: valores claros,
-puntos públicos de extensión de estilos, respuestas accesibles del portapapeles y movimiento predecible. La
-[guía de migración de v3 a v4](https://github.com/santi020k/lumen/blob/main/docs/migrating-v3-to-v4.md)
-documenta el contrato de actualización para otros consumidores.
+La [guía de migración de v5 a v6](https://github.com/santi020k/lumen/blob/main/docs/migrating-v5-to-v6.md)
+explica la nueva paleta neutra, los cambios de comportamiento de los componentes y qué revisar al actualizar un sitio existente.
 
 </ProjectConsumerTrail>
 

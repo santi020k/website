@@ -1,14 +1,14 @@
 ---
 title: "Santi020k Auth"
 description: "Creé una política de autenticación de código abierto para aplicaciones Hono de un propietario o múltiples usuarios en Cloudflare Workers y D1, con códigos por correo, passkeys, identidad aislada y controles explícitos de preparación para producción."
-cardDescription: "Bases de autenticación para Hono en Cloudflare: códigos por correo, passkeys y datos de identidad aislados, con controles de preparación explícitos."
+cardDescription: "Añade códigos por correo y passkeys a Hono en Cloudflare. Cada aplicación conserva sus propias cuentas y sesiones."
 coverImage:
-  alt: "Símbolo de candado que representa autenticación aislada para aplicaciones Cloudflare"
-impactMetrics: ["Publiqué @santi020k/auth-cloudflare como paquete experimental de código abierto para aplicaciones Cloudflare de un propietario o múltiples usuarios", "Combina autenticación por códigos de correo y passkeys con controles de origen exacto, límites persistentes en D1 y cookies seguras en producción", "Mantiene aislados los usuarios, sesiones, secretos, migraciones, passkeys, políticas de recuperación y despliegues de cada consumidor"]
+  alt: "Logo de Auth con dos arcos de color crema alrededor de un punto coral sobre un fondo verde azulado oscuro"
+impactMetrics: ["Publiqué @santi020k/auth-cloudflare como paquete de código abierto para aplicaciones Cloudflare de un propietario o múltiples usuarios", "Combina autenticación por códigos de correo y passkeys con controles de origen exacto, límites persistentes en D1 y cookies seguras en producción", "Mantiene aislados los usuarios, sesiones, secretos, migraciones, passkeys, políticas de recuperación y despliegues de cada consumidor"]
 caseStudy:
   problem: "Varias aplicaciones necesitaban la misma política de autenticación cuidadosamente revisada sin compartir cuentas, credenciales ni responsabilidad operativa."
   approach: "Extraer la política del protocolo a un adaptador acotado de Better Auth y mantener los datos, migraciones, secretos, orígenes, cookies, envío de correos, autorización y recuperación dentro de cada consumidor."
-  outcome: "Un paquete público experimental ofrece ahora una base consistente de autenticación para aplicaciones de un propietario o múltiples usuarios, con verificaciones explícitas de adopción y preparación para producción."
+  outcome: "Un paquete público ofrece ahora una base consistente de autenticación para aplicaciones de un propietario o múltiples usuarios, con verificaciones explícitas de adopción y preparación para producción."
 focusAreas:
   - label: "Política de acceso"
     description: "Códigos por correo y passkeys para aplicaciones Hono"
@@ -17,8 +17,8 @@ focusAreas:
   - label: "Controles de adopción"
     description: "Pruebas y verificaciones de recuperación antes de producción"
 closingLinkLabels: ["instalar el paquete desde npm"]
-relatedWritingLabels: ["Publicación de código abierto", "Ecosistema de herramientas"]
-sourceHash: "4773a081a33a"
+relatedWritingLabels: ["Notas de diseño de Auth", "Publicación de código abierto"]
+sourceHash: "f9d2a218817e"
 ---
 
 import ProjectCapabilityEntry from '@/components/project/ProjectCapabilityEntry.astro'
@@ -35,7 +35,7 @@ import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.as
 
 Creé `santi020k auth` para resolver un problema recurrente en mis aplicaciones Cloudflare: el trabajo del protocolo sensible para la seguridad era similar, pero los datos de identidad y las responsabilidades del producto debían mantenerse separados.
 
-El primer adaptador público, [`@santi020k/auth-cloudflare`](https://www.npmjs.com/package/@santi020k/auth-cloudflare), proporciona autenticación por códigos de correo y passkeys para aplicaciones Hono de un propietario o múltiples usuarios que se ejecutan en Cloudflare Workers y D1. El [repositorio del código](https://github.com/santi020k/auth) es abierto bajo la licencia MIT y el paquete está disponible como versión experimental `0.x`.
+El primer adaptador público, [`@santi020k/auth-cloudflare`](https://www.npmjs.com/package/@santi020k/auth-cloudflare), proporciona autenticación por códigos de correo y passkeys para aplicaciones Hono de un propietario o múltiples usuarios que se ejecutan en Cloudflare Workers y D1. El [repositorio del código](https://github.com/santi020k/auth) es abierto bajo la licencia MIT y el paquete está disponible como versión `0.x`.
 
 </ProjectContextLead>
 
@@ -167,4 +167,4 @@ El límite más sólido es más acotado: estandarizar las decisiones del protoco
 
 </ProjectPrincipleClose>
 
-Eso es lo que ofrece `santi020k auth`. Es público para que la política y la implementación se puedan inspeccionar, probar y mejorar de forma abierta. Sigue siendo explícitamente experimental mientras los consumidores reales producen la evidencia necesaria para un contrato estable.
+Eso es lo que ofrece `santi020k auth`. Es público para que la política y la implementación se puedan inspeccionar, probar y mejorar de forma abierta. El próximo hito es la v1. Cada aplicación debe verificar sus migraciones y el inicio de sesión con passkeys antes de adoptar Auth.

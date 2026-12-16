@@ -1,11 +1,11 @@
 ---
-title: "Quality"
-seoTitle: "Quality: una CLI para verificar repositorios"
+title: "Quality by santi020k"
+seoTitle: "Quality by santi020k: una CLI para verificar repositorios"
 description: "Creé una CLI de calidad de código rápida y predecible y una GitHub Action que detecta y coordina analizadores nativos en repositorios Rust, Swift, Android, Kotlin, JavaScript y Astro."
 cardDescription: "Un comando para coordinar verificaciones de calidad. Ejecuta los analizadores nativos adecuados en proyectos web, móviles y de sistemas."
-impactMetrics: ["Coordina 13 analizadores nativos para Rust, Swift, Android, Kotlin, JavaScript, TypeScript y Astro", "Admite archivos modificados, líneas base, adaptadores externos, ejecución concurrente y auditorías entre repositorios", "Distribuye binarios nativos y una GitHub Action con anotaciones, resúmenes, verificación de sumas de comprobación y salida SARIF"]
+impactMetrics: ["Coordina 18 adaptadores integrados para código, ortografía, flujos de trabajo y metadatos web", "Admite archivos modificados, líneas base, adaptadores externos, ejecución concurrente y auditorías entre repositorios", "Distribuye binarios nativos y una GitHub Action con anotaciones, resúmenes, verificación de sumas de comprobación y salida SARIF"]
 coverImage:
-  alt: "Logotipo de Quality sobre una portada oscura con detalles azules"
+  alt: "Quality en marfil entre llaves lilas, con un asterisco sobre la i y fondo ciruela"
 focusAreas:
   - label: "Coordinación de herramientas"
     description: "Analizadores nativos detrás de una CLI predecible"
@@ -14,7 +14,7 @@ focusAreas:
   - label: "Información para revisión"
     description: "Líneas base, anotaciones de CI e informes accionables"
 relatedWritingLabels: ["Notas de ingeniería", "Ecosistema de herramientas"]
-sourceHash: "b458d8f81ad4"
+sourceHash: "97e24bf5d315"
 ---
 
 import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
@@ -36,7 +36,7 @@ Creé `quality` para repositorios donde “ejecuta las verificaciones” deja de
 
 Un producto moderno puede contener servicios Rust, una aplicación Swift, módulos Android, paquetes TypeScript y un sitio Astro. Cada ecosistema ya tiene buenos analizadores. Lo que falta es una forma predecible de detectarlos, ejecutarlos juntos, normalizar sus resultados y explicar qué espera un repositorio.
 
-`quality` es esa capa. Coordina las herramientas nativas en lugar de reemplazarlas.
+El logo de Quality 3 representa esa idea. Las llaves reúnen las herramientas y el asterisco sobre la i representa cualquier herramienta que necesite el repositorio.
 
 </ProjectContextLead>
 
@@ -103,9 +103,9 @@ con `init`, `doctor`, `check`, `format`, `fix`, `baseline`, `repositories`, `ins
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={2} title={"Trece adaptadores integrados"}>
+<ProjectCapabilityEntry number={2} title={"Dieciocho adaptadores integrados"}>
 
-que cubren Cargo fmt, Clippy, SwiftLint, SwiftFormat, Android Lint, detekt, ktlint, ESLint, Astro Check, Prettier, CSpell, Knip y Actionlint.
+cubren código, formato, ortografía, flujos de GitHub y metadatos de Open Graph. Si un repositorio usa Pawl, puede ejecutarlo como tarea y enviar los hallazgos a Quality.
 
 </ProjectCapabilityEntry>
 

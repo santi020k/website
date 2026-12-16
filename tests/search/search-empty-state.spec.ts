@@ -1,17 +1,21 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const entries = [{ title: 'Astro guide', description: 'Practical Astro notes.', path: '/blog/', tags: ['Astro'], type: 'post' }]
-const layouts = [
-  ...[320, 390, 768, 1440].map(width => ({ width, height: 1000 })),
-  { width: 667, height: 375 }
+import { waitForImages } from '../helpers/rendering'
+
+const entries = [
+  { title: 'Astro guide', description: 'Practical Astro notes.', path: '/blog/', tags: ['Astro'], type: 'post' }
 ]
+const layouts = [...[320, 390, 768, 1440].map(width => ({ width, height: 1000 })), { width: 667, height: 375 }]
 
 for (const theme of ['light', 'dark'] as const) {
   for (const idle of [false, true]) {
-    const title = idle ? 'Start typing to search' : 'No results found'
+    const title = idle ? 'Start typing to search' : 'Zero results'
 
-    test(`Recovery folio supports ${idle ? 'an empty index' : 'no matches'} in ${theme}`, async ({ page, browserName }) => {
+    test(`Recovery folio supports ${idle ? 'an empty index' : 'no matches'} in ${theme}`, async ({
+      page,
+      browserName
+    }) => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.route('**/search-index.json', route => route.fulfill({ json: idle ? [] : entries }))
       await page.goto('/')
@@ -21,9 +25,20 @@ for (const theme of ['light', 'dark'] as const) {
 
       await input.fill(idle ? 'a' : 'nothing-matches')
       await expect(card.getByRole('heading', { name: title })).toBeVisible()
-      await expect(page.locator('#site-search-status')).toHaveText(idle ?
-        'Type at least two characters to search.' :
-        'No matching results for nothing-matches. Try different keywords.')
+      if (idle) {
+        await expect(card.locator('img')).toHaveCount(0)
+      } else {
+        const zero = card.locator('img')
+
+        await expect(zero).toBeVisible()
+        await expect(zero).toHaveAttribute('alt', '')
+        await waitForImages(zero)
+      }
+      await expect(page.locator('#site-search-status')).toHaveText(
+        idle
+          ? 'Type at least two characters to search.'
+          : 'No matching results for nothing-matches. Try different keywords.'
+      )
       for (const layout of layouts) {
         for (const size of [100, 200]) {
           await page.setViewportSize(layout)
@@ -70,10 +85,17 @@ for (const theme of ['light', 'dark'] as const) {
 
               previousTextBottom = Math.max(...rects.map(rect => rect.bottom))
 
-              return rects.length === 0 || overlaps || rects.some(rect => (
-                rect.left < clipping.left - 1 || rect.right > clipping.right + 1 ||
-                rect.top < clipping.top - 1 || rect.bottom > clipping.bottom + 1
-              ))
+              return (
+                rects.length === 0 ||
+                overlaps ||
+                rects.some(
+                  rect =>
+                    rect.left < clipping.left - 1 ||
+                    rect.right > clipping.right + 1 ||
+                    rect.top < clipping.top - 1 ||
+                    rect.bottom > clipping.bottom + 1
+                )
+              )
             })
           })
 
@@ -94,7 +116,7 @@ for (const theme of ['light', 'dark'] as const) {
       expect((await new AxeBuilder({ page }).include('#site-search-dialog').analyze()).violations).toEqual([])
 
       await input.fill('nothing-matches')
-      await expect(card.getByRole('heading', { name: 'No results found' })).toBeVisible()
+      await expect(card.getByRole('heading', { name: 'Zero results' })).toBeVisible()
       await input.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
       await expect(page.locator('[data-site-search-input-clear]')).toBeFocused()
       await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
@@ -103,9 +125,29 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(input).toBeFocused()
       await expect(input).toHaveValue('')
       await expect(page).toHaveURL(/\/$/u)
-      await expect(page.locator('#site-search-results')).toContainText(idle ? 'Start typing to search' : 'Popular topics')
+      await expect(page.locator('#site-search-results')).toContainText(
+        idle ? 'Start typing to search' : 'Popular topics'
+      )
       await page.keyboard.press('Escape')
       await expect(page.locator('#site-search-dialog')).toBeHidden()
     })
   }
 }
+
+test('Spanish search shows Zero only until the unmatched query is cleared', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.route('**/search-index.json', route => route.fulfill({ json: entries }))
+  await page.goto('/es/?q=sin-coincidencias')
+
+  const card = page.locator('[data-site-search-recovery="empty"]')
+
+  await expect(card.getByRole('heading', { name: 'Cero resultados' })).toBeVisible()
+  await expect(card.locator('img')).toBeInViewport()
+  await expect(page.locator('#site-search-status')).toHaveText(
+    'No se encontraron resultados para sin-coincidencias. Prueba otras palabras.'
+  )
+  await card.getByRole('button', { name: 'Borrar búsqueda' }).click()
+  await expect(card).toHaveCount(0)
+  await expect(page.locator('#site-search-input')).toBeFocused()
+})

@@ -1,20 +1,20 @@
 ---
 title: "Santi020k Auth"
 description: "Built an open-source authentication policy for single-owner and multi-user Hono applications on Cloudflare Workers and D1, with email codes, passkeys, isolated identity state, and explicit production-readiness gates."
-cardDescription: "Authentication foundations for Hono on Cloudflare. Combine email codes, passkeys, and isolated identity data with explicit readiness gates."
+cardDescription: "Add email codes and passkeys to Hono on Cloudflare. Each app keeps its own accounts and sessions."
 brand:
-  primary: "#4d9272"
-  secondary: "#dc8b37"
-  surface: "#10291f"
+  primary: "#14665c"
+  secondary: "#ff9f80"
+  surface: "#103b3e"
 role: "Creator"
 startingDate: "24 Sep 2026"
 githubUrl: "https://github.com/santi020k/auth"
 liveDemoUrl: "https://auth.santi020k.com/"
 kind: "project"
-purpose: "experiments"
-relevanceWeight: 20
+purpose: "developer-tools"
+relevanceWeight: 82
 impactMetrics: [
-  "Published @santi020k/auth-cloudflare as an experimental open-source package for single-owner and multi-user Cloudflare applications",
+  "Published @santi020k/auth-cloudflare as an open-source package for single-owner and multi-user Cloudflare applications",
   "Combines email-code and passkey authentication with exact-origin checks, durable D1 rate limits, and secure production cookies",
   "Keeps every consumer's users, sessions, secrets, migrations, passkeys, recovery policy, and deployment isolated"
   ]
@@ -30,12 +30,12 @@ coverImage:
   logo: "./logo.svg"
   logoAspect: "square"
   logoSurface: "dark"
-  alt: "Lock mark representing isolated authentication for Cloudflare applications"
+  alt: "Auth logo with two cream arcs around a coral dot on dark teal"
   ogImage: "./cover.webp"
 caseStudy:
   problem: "Several applications needed the same carefully reviewed authentication policy without sharing accounts, credentials, or operational ownership."
   approach: "Extract the protocol policy into a narrow Better Auth adapter while keeping data, migrations, secrets, origins, cookies, email delivery, authorization, and recovery inside each consumer."
-  outcome: "A public experimental package now provides a consistent authentication foundation for single-owner and multi-user applications, with explicit adoption and production-readiness checks."
+  outcome: "A public package now provides a consistent authentication foundation for single-owner and multi-user applications, with explicit adoption and production-readiness checks."
 focusAreas:
   - label: "Sign-in policy"
     description: "Email codes and passkeys for Hono applications"
@@ -48,10 +48,14 @@ closingLinks:
   - label: "install the package from npm"
     href: "https://www.npmjs.com/package/@santi020k/auth-cloudflare"
 relatedWriting:
+  - url: "https://auth.santi020k.com/blog/shared-auth-separate-identities"
+    label: "Auth design notes"
+    title: "Shared auth, separate identities"
+    description:
+      en: "How Auth shares email-code and passkey sign-in while each app owns its accounts and sessions."
+      es: "Cómo Auth reutiliza el inicio de sesión con códigos por correo y passkeys mientras cada aplicación controla sus cuentas y sesiones."
   - post: "2026/open-sourcing-santi020k-auth-cloudflare"
     label: "Open-source release"
-  - post: "2026/building-santi020k-developer-tool-ecosystem"
-    label: "Tool ecosystem"
 ---
 
 import ProjectCapabilityEntry from '@/components/project/ProjectCapabilityEntry.astro'
@@ -68,7 +72,7 @@ import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.as
 
 I built `santi020k auth` for a recurring problem across my Cloudflare applications: the security-sensitive protocol work was similar, but the identity state and product responsibilities needed to stay separate.
 
-The first public adapter, [`@santi020k/auth-cloudflare`](https://www.npmjs.com/package/@santi020k/auth-cloudflare), provides email-code and passkey authentication for single-owner and multi-user Hono applications running on Cloudflare Workers and D1. The [source repository](https://github.com/santi020k/auth) is open under the MIT license, and the package is available as an experimental `0.x` release.
+The first public adapter, [`@santi020k/auth-cloudflare`](https://www.npmjs.com/package/@santi020k/auth-cloudflare), provides email-code and passkey authentication for single-owner and multi-user Hono applications running on Cloudflare Workers and D1. The [source repository](https://github.com/santi020k/auth) is open under the MIT license, and the package is available as a `0.x` release.
 
 </ProjectContextLead>
 
@@ -200,4 +204,4 @@ The stronger boundary is narrower: standardize the protocol decisions that shoul
 
 </ProjectPrincipleClose>
 
-That is what `santi020k auth` provides. It is public so the policy and implementation can be inspected, tested, and improved in the open. It remains explicitly experimental while real consumers produce the evidence needed for a stable contract.
+That is what `santi020k auth` provides. It is public so the policy and implementation can be inspected, tested, and improved in the open. The next milestone is v1. Each app must verify its migrations and passkey sign-in before switching to Auth.

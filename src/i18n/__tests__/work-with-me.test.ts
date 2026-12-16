@@ -1,11 +1,9 @@
-import { getPortfolioMetricDisplay } from '@/utils/portfolio-metric'
-
 import { describe, expect, test } from 'vitest'
-
 import { createFaqSchema, workProcess, workTopics, workWithMeFaq, workWithMeServices } from '@/data/work-with-me'
 import { createIntakeIntroduction, getDirectContactMessage, getIntakeStatus } from '@/i18n/intake'
 import { getLocalizedContactMetric, getLocalizedWorkWithMe } from '@/i18n/work-with-me'
 import { siteConfig } from '@/site.config'
+import { getPortfolioMetricDisplay } from '@/utils/portfolio-metric'
 
 describe('localized contact content', () => {
   test('preserves all English contact content and identifiers', () => {
@@ -17,8 +15,9 @@ describe('localized contact content', () => {
     const localized = getLocalizedWorkWithMe('es')
 
     expect(localized.workTopics.map(topic => topic.id)).toEqual(workTopics.map(topic => topic.id))
-    expect(localized.workWithMeServices.map(service => service.id))
-      .toEqual(workWithMeServices.map(service => service.id))
+    expect(localized.workWithMeServices.map(service => service.id)).toEqual(
+      workWithMeServices.map(service => service.id)
+    )
 
     for (const [index, service] of localized.workWithMeServices.entries()) {
       const original = workWithMeServices[index]
@@ -51,8 +50,9 @@ describe('localized contact content', () => {
 
     const schema = createFaqSchema(localized.workWithMeFaq, 'https://santi020k.com/es/work-with-me/')
 
-    expect(schema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text })))
-      .toEqual(localized.workWithMeFaq.map(({ question, answer }) => ({ question, answer })))
+    expect(schema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text }))).toEqual(
+      localized.workWithMeFaq.map(({ question, answer }) => ({ question, answer }))
+    )
   })
 })
 
@@ -77,6 +77,13 @@ describe('contact draft introductions', () => {
 })
 
 describe('localized contact metric displays', () => {
+  test('keeps the launch time limit with the figure in both languages', () => {
+    const metric = 'Launched within 6 months'
+
+    expect(getLocalizedContactMetric(metric, 'en')).toEqual({ value: '6', label: 'Months or less to launch' })
+    expect(getLocalizedContactMetric(metric, 'es')).toEqual({ value: '6', label: 'Meses o menos hasta el lanzamiento' })
+  })
+
   const examples = [
     ['35% better system performance', '35%', 'Mejor rendimiento del sistema'],
     ['Marcone: Lighthouse score improved from 35 to 98', '35 → 98', 'Marcone: puntuación de Lighthouse'],

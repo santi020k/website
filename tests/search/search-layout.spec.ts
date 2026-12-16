@@ -14,7 +14,7 @@ const viewports = [
   { width: 667, height: 375, fontSize: 16 }
 ]
 
-const invalidIndexes: { name: string, response: unknown }[] = [
+const invalidIndexes: { name: string; response: unknown }[] = [
   { name: 'an invalid response root', response: { entries: searchEntries } },
   { name: 'a non-string title', response: [{ ...searchEntries[0], title: 42 }] },
   { name: 'a non-string tag', response: [{ ...searchEntries[0], tags: [42] }] },
@@ -164,7 +164,7 @@ test('search recovery controls restore results and clear empty queries', async (
   await page.locator('[data-site-search-retry]').click()
   await expect(page.locator('[data-site-search-suggestion]')).toHaveCount(8)
   await page.locator('#site-search-input').fill('unmatched-query')
-  await expect(page.locator('#site-search-results')).toContainText('No results found')
+  await expect(page.locator('#site-search-results')).toContainText('Zero results')
   await page.locator('[data-site-search-clear]').click()
   await expect(page.locator('#site-search-input')).toBeFocused()
   await expect(page.locator('[data-site-search-suggestion]')).toHaveCount(8)

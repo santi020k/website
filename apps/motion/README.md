@@ -78,8 +78,9 @@ required by the [GSAP authoring contract](https://hyperframes.app/docs/3-guides/
 The preview uses Lumen buttons, badges, and links.
 
 `src/components/BrandBookend.astro` shares the opening and ending structure across
-all three formats. The official Theme mark, animated signature, and four nested
-frames connect the identity to the five eras. Square and portrait layouts have
+all three formats. Both films use the same Parallel mark from
+`@santi020k/theme/assets/logos/logo-square.svg`. The animated signature
+and four nested frames connect the identity to the five eras. Square and portrait layouts have
 their own type sizes, spacing, and safe margins; they are not cropped exports.
 The decorative frame group intentionally continues beyond the canvas edge; only
 that group declares HyperFrames' `data-layout-allow-overflow` contract. Text and
@@ -137,6 +138,8 @@ PostLens interaction was accelerated for the eight-second scene. These captures
 demonstrate interfaces; they do not establish store or provider availability.
 The native Lumen scene is a still capture, identified separately from recordings. Its desktop image is eager-loaded and match-cuts directly from the recording, without a delayed image start or opacity fade. The recorded workspace uses its actual first frame as a poster while decoding. Both Lumen scenes use direct cuts with a continuously visible workspace.
 
+The December 15, 2026 exports pair those recordings with the Lumen 6 Atlas and SwiftUI stills, the new PostLens icon and the updated Quality and OG marks. The original interactions still show the October builds.
+
 The PostLens film uses the three original, AI-generated PostLens website demo assets from `apps/website/src/assets/demo/` (September 13, 2026). The gallery strip uses separate, fully visible photo tiles with no screenshot borders, score badges, or clipped third image; each crop keeps its subject visible beside the real editor recording. The film and homepage previews have one rounded screen edge. The ESLint
 logo is copied unchanged from the library’s active `apps/docs/src/assets/logo-square.svg` (the hexagon with two sliders); the stale public checkmark SVG is not the project mark. Shared project
 assets are imported directly from the main site's content directory. Commitprompt replaces the unreleased Workspace Organizer in the ecosystem shot; its icon is copied unchanged from the active Commitprompt docs `public/icon.svg`. Its documentation site and published npm package were verified on October 28, 2026.
@@ -148,8 +151,14 @@ HYPERFRAMES_NO_TELEMETRY=1 pnpm --filter @santi020k/website-motion exec hyperfra
 ```
 
 Render the phone cut with `--composition products-portrait/index.html` and
-`--output renders/santi020k-products-portrait.mp4`. Copy both finished exports into `public/media/products/` at the repository root before building the website. Render outside `public/` so temporary render files cannot enter a concurrent site build.
-Run the strict composition check against `dist/products-portrait` as well.
+`--output renders/santi020k-products-portrait.mp4`. Run the strict composition
+check against `dist/products-portrait` as well.
+
+When the mark changes, refresh both cuts and the silent home preview. Encode
+`santi020k-products-loop.mp4` from the landscape render at 1280 × 720, 30 fps,
+using two-pass H.264 at 85,000 bits per second without audio. Check the opening, the Theme tile
+and the ending in all three exports. Render outside `public/` and copy the three
+finished files into `public/media/products/` before building the website.
 
 The shipped posters and localized WebVTT tracks live beside the MP4 files. Keep their
 timing aligned when changing the composition. Review desktop and mobile playback,

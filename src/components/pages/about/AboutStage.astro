@@ -50,20 +50,6 @@ const longestWord = Math.max(...titleText.flatMap(line => line.split(' ')).map(w
 
 <section data-about-stage aria-labelledby="about-heading" data-about-hero>
   <div data-about-stage-grid>
-    <nav data-about-stage-index aria-labelledby="about-index-label">
-      <p id="about-index-label" class="mono-kicker"><span class="mono-label">{t('page.exploreThisProfile')}</span></p>
-      <ol>
-        {chapters.map(({ id, label }, index) => (
-          <li>
-            <a href={`#${id}`}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <RollText>{label}</RollText>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-
     <div data-about-stage-intro>
       <p data-about-stage-statement>{t('about.hero.introduction')}</p>
       <div data-about-stage-actions>
@@ -128,5 +114,19 @@ const longestWord = Math.max(...titleText.flatMap(line => line.split(' ')).map(w
         </span>
       ))}
     </h1>
+
+    <nav data-about-stage-index aria-labelledby="about-index-label">
+      <p id="about-index-label" class="mono-kicker"><span class="mono-label">{t('page.exploreThisProfile')}</span></p>
+      <ol>
+        {chapters.map(({ id, label }, index) => (
+          <li>
+            <a href={`#${id}`}>
+              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <RollText>{label}</RollText>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   </div>
 </section>

@@ -46,7 +46,7 @@ Montserrat stays as the fallback for other scripts. Social images use static Int
 
 | Role | Size | Weight | Tracking |
 | --- | --- | --- | --- |
-| Home name | `min(13.5rem, 11.5cqi)` | 600 | −0.06em, line height 0.8 |
+| Home name (wide) | `min(12.25 × --mono-rem, 11.5cqi)` | 600 | −0.06em, line height 0.8 |
 | Display titles (`mono-title`) | 3–7.5rem | 600 | −0.05em, line height 0.92 |
 | Statements (`mono-statement`) | 1.75–3.25rem | 500 | −0.035em |
 | Labels (`mono-kicker`) | 0.8125rem | 500 | −0.005em |
@@ -93,9 +93,11 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   On hover a small dot slides in from the left and pushes the link along; the current
   section keeps a brand dot. Links show collection counts for Work, Projects, and Blog. Utilities are round; contact is a black pill. The menu
   toggle draws two rules. Without JavaScript the bar stays opaque.
-- **Logo**: the `>_` mark (32px, 30px on phones) and "santi020k." as one line of type: the
-  name's cap height equals the prompt's height (0.55 of the tile in font size), so the digits
-  top out with the `>` and the baseline sits on the caret. It takes a studio title's tones:
+- **Logo**: the Parallel `>_` mark (32px, 30px on phones) and "santi020k." in Inter.
+  The prompt fills half the tile vertically. Its cursor follows the angle of the lower
+  chevron arm. The name stays at 0.55 of the tile in font size.
+  The prompt and caret use whitesmoke
+  in light mode and white in dark mode on the solid violet tile. The name takes a studio title's tones:
   ink, soft ink for "020k", and the violet stop (light violet in the dark theme); the footer
   wordmark matches. The bar's contents sit on the page gutter, so the mark starts on the first
   column line and the last control ends on the last; the scrolled surface and the open menu
@@ -140,12 +142,24 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   sections. Reduced motion, no JavaScript, and short pages whose footer is visible on load
   get the settled footer; keyboard focus inside it settles the content, so a focused link
   is never clipped.
+- **Zero** is the felt ferret holding the violet underscore from the terminal mark.
+  On the 404 page he peeks through the zero. The numerals are charcoal in the light
+  theme and neutral gray in the dark theme. The heading keeps the complete number
+  for screen readers, print, and forced colors. In the
+  footer he sleeps beside the résumé link. He appears beside “Zero results” only
+  when a search returns no matches. These appearances are decorative. On About,
+  “Meet Zero” swaps Santiago's portrait for Zero wearing matching headphones.
+  Each portrait has its own description. All poses use responsive images from
+  `src/assets/brand/zero/`.
 
 ## Home
 
 1. **Stage**: disciplines (left), statement, introduction, and actions (right), a row of
    column marks on the four-column grid, the portrait with location and career span, and the
-   name across the two halves. The marks are the `_` of the `>_` mark rather than the
+   name across the two halves. The scroll link sits opposite the portrait. Below 56rem
+   the name stacks and the link sits beside the surname. Below 36rem the introduction
+   and actions lead, the disciplines follow, and the scroll link disappears.
+   The marks are the `_` of the `>_` mark rather than the
    reference's dots: they type in from the left, and the last one, in brand violet, blinks
    four times as a caret before holding still (the same rhythm as the crosshair at rest).
    /about/ and the shared studio and article stages use the same marks. Each letter rises once in under a second at full opacity; the
@@ -161,11 +175,13 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    X Games). At rest there are no tiles: every mark is drawn from its alpha in one soft ink
    (paper in dark mode); on hover or focus it lifts onto its own brand surface in full color
    (marks authored for a light surface get their paper tile). Then client work as a sticky
-   index beside large frames; a statement with four counters whose figures sit a fixed
-   distance below their labels, so captions of any length keep them on one line; independent
-   builds in a two-column grid; the showreel (`MonoReel.astro`): the product film as one wide
-   16:9 frame that plays a silent 1280px loop of itself on wide screens with motion allowed,
-   under a glass "Watch the film" control. It opens the full film with sound and captions in
+   index beside large frames. The heading and count fit the width of the index in both
+   languages. On very narrow screens captions move below the artwork. Four counters follow
+   the statement and share a baseline in each row even when their labels wrap. Independent
+   builds appear in a two-column grid above the showreel (`MonoReel.astro`). On wide screens
+   with motion allowed, a silent 1280px loop plays in a 16:9 frame under a glass
+   "Watch the film" control. The control moves below the poster when enlarged type needs
+   more space. It opens the full film with sound and captions in
    a night panel: the "(Showreel)" label and duration, the title at display size with the
    violet period, a glass close button, the film sized to fit one screen, numbered chapters
    that jump to Lumen UI, PostLens, and the tools (the playing one is marked), the file link
@@ -232,14 +248,16 @@ two-column grid. The rest of the sheet speaks the studio voice:
 ## About
 
 1. **Stage**: the same four-column grid as the home stage. The profile index (numbered
-   links to each section) sits at the left. The introduction, actions, a live availability
+   links to each section) sits at the left in two columns, or one on tablets. The introduction, actions, a live availability
    line, and LinkedIn and GitHub sit at the right. Below come the dot row and a meta row
    (portrait, name and handle, role, place, and the coding and professional years, as on
    the home stage). "Engineer. Maker. / Always curious." runs across the grid at poster
    scale, with the second line in soft ink and a violet period. The size follows the
    longest line and word (`--title-line`, `--title-word`), so the longer Spanish line
    still fits. Letters are grouped into words, so narrow stages wrap between words, and
-   each word is its own rising mask.
+   each word is its own rising mask. Below 36rem the portrait and title lead, followed by
+   the introduction and actions. The four marks separate the introduction from the profile
+   index, which stacks below 22rem.
 2. **Chapters** (`#about-organizations`): a night band that rises over the stage on its own
    arc and flattens. The organizations appear in chronological order as large panels. Each
    panel shows the project's cover (the landscape cover from 64rem, the portrait cover
@@ -263,8 +281,8 @@ two-column grid. The rest of the sheet speaks the studio voice:
      one row per counter: the figure, its label, meaning, and source), beside a column of
      three photographs (the headphones portrait, the portrait with Santiago's son, the tower
      above the fog) under curtain reveals. On desktop the column drifts up a fifth of its
-     height while the section crosses the viewport. Narrow screens keep only the portrait
-     with his son, above the copy
+     height while the section crosses the viewport. Narrow screens keep the two
+     portraits above the copy. They sit side by side on tablets and stack on phones
    - three collaboration lanes
    - six principles beside a sticky heading
    - talks (`#about-speaking`): a sticky "Talks (n)" heading with the year span and a pill
@@ -315,6 +333,8 @@ and `/work/`:
   Layouts are `split` (default) and `center`. Sizes are `poster` and `display` (for long
   titles). The size follows the longest word, so Spanish titles still fit.
 - `MonoHeading`: a section label, a display title with a count, and an aside on the baseline.
+  The longest word fits the space left after the gutters and the aside. Below 52rem the
+  aside moves underneath and the full column becomes available to the title.
 - `src/styles/components/mono-page.css`: the main reset, the stage, the white sheet that rises
   on the shared arc (`[data-mono-page-sheet]`), and a night band (`[data-mono-page-band]`).
 - Every studio stage opens in CSS (`openings.css`) with home's and `/about/`'s rhythm: the title
@@ -339,6 +359,10 @@ and `/work/`:
 - Route styles live in `src/styles/pages/` (`portfolio*.css`, `case-study.css`,
   `projects.css`, `blog-indexes.css`, `post.css`, `contact*.css`, `profile.css`, `uses.css`,
   `history.css`, `travel.css`). Route components live in `src/components/pages/<area>/`.
+- `IndexHeader` and `IndexRow` share the date, title, summary, and arrow columns across the
+  blog, portfolio, and work timeline. Keep the title first in the link name. At tablet widths
+  the summary follows the title. On phones the date and arrow share the first line. A cover
+  preview opens outside the active row on hover or keyboard focus. Escape dismisses it.
 - Ideas taken from the Mōno reference's internal pages, using only real data:
   - text-first index rows with year marks and covers on hover (portfolio, blog archive,
     travel)
@@ -369,14 +393,23 @@ foot on the shared one, so the cover reads as a window between two curves.
 - The stage carries the sheet-end hooks only to get the lower arc's flattening; its own top
   stays square under the bar. Without a cover, leave all three hang attributes off and the
   sheet rises over the stage as on every other studio page.
-- The cover keeps its own 16:9 at full width, centred in the visible window, and fades into
-  the band's field (`--mono-cover-surface`, a project's `brand.surface`). `data-mono-cover-fit="art"`
-  (case studies) holds the artwork at `64 × --mono-rem` so a mark keeps a studio scale; articles
-  run their scene across the full width. Dark themes give both curves the footer's faint rim.
-- **Case study** (`layouts/Projects.astro`, `styles/pages/case-study.css`): the way back, the
-  title across three columns with the type and years, the introduction, and the destinations
-  in the fourth; the focus areas as a large numbered list beside the facts as ruled rows; the
-  case-study ledger; then the story in the right half beside a large sticky index of its
+- Articles run their 16:9 scene across the full width and fade its edges into the band.
+  Case studies place a small identity mark above the name. `CaseCover` uses a 16:9 desktop
+  viewport, a phone, or a pair of screens for product captures. The screens drift together
+  with sharp edges and no zoom. Only the primary image gets high loading priority.
+- When a product capture is unavailable, use a full-bleed illustration of the work.
+  Store the 1600 × 900 WebP in `src/assets/project-illustrations/` and add English and
+  Spanish descriptions to `src/data/project-illustrations.ts`. Keep the subject near the
+  centre for phone crops and the two curves. `getProjectDetailCover` gives real captures
+  precedence if they become available. Index and sharing artwork stay independent.
+  Dark themes give both curves the footer's faint rim.
+- `DetailStage` puts the way back and the type above a rule, then centres the title and
+  introduction. Articles keep their punctuation. Projects and professional work share
+  a coloured full stop, a year range, and links to their destinations. At 96rem and up
+  the case-study title spans three columns and the introduction occupies the fourth.
+- **Case study** (`layouts/Projects.astro`, `styles/pages/case-study.css`) opens the sheet
+  with numbered focus areas beside the facts in ruled rows. The case-study ledger follows,
+  then the story in the right half beside a large sticky index of its
   chapters in the left, on the page's centre axis; the related case studies as covers
   (`CaseRelated`) with the year mark. The project components the story uses speak the same
   voice: (Labels), ink rules, (nn) indexes, figures at display size, no cards.

@@ -105,7 +105,8 @@
   color: hsl(var(--ink));
 }
 
-[data-contact-resume] svg {
+[data-contact-resume] [data-arrow-exchange] {
+  flex: none;
   width: 1rem;
   height: 1rem;
 }
@@ -113,6 +114,14 @@
 @container mono-stage (width < 52rem) {
   [data-contact-languages] {
     display: none;
+  }
+}
+
+@container mono-stage (width < 18rem) {
+  [data-contact-identity] {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.5rem;
   }
 }
 
@@ -158,7 +167,8 @@
 
 /* The address is the heading: sized by the sheet so all sixteen characters stay on one line. */
 [data-contact-email] a {
-  --email-size: min(calc(9.5 * var(--u)), 9.6cqi);
+  /* Reserve the arrow's minimum width even when the visitor enlarges the text. */
+  --email-size: min(calc(9.5 * var(--u)), 9.6cqi, calc((100cqi - 2 * var(--mono-gutter) - 1.75rem) / 8.2));
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -284,6 +294,11 @@
 
 [data-contact-details] dt {
   color: hsl(var(--ink-soft));
+}
+
+[data-contact-details] .mono-label {
+  display: inline-flex;
+  align-items: baseline;
 }
 
 [data-contact-details] dd {
@@ -412,7 +427,7 @@
 
 [data-service-detail] li {
   display: flex;
-  gap: 0.75rem;
+  gap: min(0.75rem, 3cqi);
   color: hsl(var(--ink));
   font-size: calc(0.9375 * var(--u));
   font-weight: 500;
@@ -488,10 +503,12 @@
 
 [data-results] > li {
   min-width: 0;
+  container-type: inline-size;
 }
 
 [data-result] {
   display: grid;
+  grid-template-rows: auto 1fr auto;
   align-content: start;
   justify-items: start;
   position: relative;
@@ -514,7 +531,8 @@
 [data-result-value] {
   max-width: 100%;
   color: #fff;
-  font-size: clamp(3.5rem, 7.5vw, calc(7.5 * var(--u)));
+  /* Keep the complete Lighthouse score change on one line at enlarged text sizes. */
+  font-size: min(clamp(3.5rem, 7.5vw, calc(7.5 * var(--u))), 29cqi);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 0.9;
@@ -644,6 +662,7 @@
   margin: 0;
   color: hsl(var(--ink));
   font-size: clamp(1.125rem, 1.5vw, calc(1.375 * var(--u)));
+  hyphens: manual;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.025em;
@@ -686,7 +705,8 @@
 [data-intake-header] h3 {
   margin: 0;
   color: hsl(var(--ink));
-  font-size: clamp(1.75rem, 3vw, calc(3 * var(--u)));
+  font-size: min(clamp(1.75rem, 3vw, calc(3 * var(--u))), 14cqi);
+  hyphens: manual;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -911,7 +931,7 @@
 
 [data-intake-actions] [data-intake-submit] {
   min-height: 3.25rem;
-  padding-inline: 1.75rem;
+  padding-inline: min(1.75rem, 6cqi);
   font-family: inherit;
   cursor: pointer;
 }
@@ -990,6 +1010,37 @@
   }
 }
 
+/* Give the form and the next steps a full line when the step number would
+   squeeze each question into a few characters. */
+@container mono-page (width < 18rem) {
+  [data-contact-portrait] .mono-chip {
+    font-size: 5.5cqi;
+    padding: 0.3rem 0.5rem;
+  }
+  [data-contact-process] li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-contact-process] li > span {
+    grid-row: auto;
+    line-height: 1.5;
+  }
+  [data-contact-intake] legend {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  [data-intake-topic] {
+    width: 100%;
+  }
+  [data-intake-topic] span {
+    width: 100%;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-mono);
+  }
+  [data-intake-field] textarea {
+    min-height: calc(6lh + 1rem);
+  }
+}
+
 /* ─── Questions: a sticky heading beside the numbered list ──────────────── */
 [data-contact-faq] {
   display: grid;
@@ -1061,7 +1112,8 @@
 [data-sent-heading] h2 {
   margin: 0;
   color: hsl(var(--ink));
-  font-size: clamp(2.25rem, 4.2vw, calc(4.25 * var(--u)));
+  font-size: min(clamp(2.25rem, 4.2vw, calc(4.25 * var(--u))), 14cqi);
+  hyphens: manual;
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.05em;

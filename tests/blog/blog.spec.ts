@@ -361,6 +361,7 @@ test.describe('Blog page', () => {
 
     await expect(pagination.locator('a[rel="prev"]')).toHaveCount(0)
     await expect(pagination.locator('[data-pagination-placeholder="previous"]')).toHaveAttribute('aria-hidden', 'true')
+    await expect(pagination.locator('[data-pagination-placeholder] svg')).toHaveCount(1)
     await expect(pagination.locator('[data-pagination-placeholder]:not([aria-hidden="true"])')).toHaveCount(0)
     await expect(pagination.locator('[data-pagination-placeholder][aria-label]')).toHaveCount(0)
     await expect(pagination.locator('a[rel="next"]')).toHaveAccessibleName('Next page')
@@ -371,6 +372,7 @@ test.describe('Blog page', () => {
 
     await expect(pagination.locator('a[rel="next"]')).toHaveCount(0)
     await expect(pagination.locator('[data-pagination-placeholder="next"]')).toHaveAttribute('aria-hidden', 'true')
+    await expect(pagination.locator('[data-pagination-placeholder] svg')).toHaveCount(1)
     await expect(pagination.locator('[data-pagination-placeholder][aria-label]')).toHaveCount(0)
     await expect(pagination.locator('a[rel="prev"]')).toHaveAttribute('aria-label', 'Previous page')
     await expect(pagination.getByRole('link', { exact: true, name: `Page ${archivePages.length}` })).toHaveAttribute(
@@ -482,6 +484,8 @@ test.describe('Blog page', () => {
       // The entrance motion renders at rest, so the capture never lands mid-rise.
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/blog/')
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
       await expect(page).toHaveScreenshot('blog-index.png')
     })
   }

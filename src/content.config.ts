@@ -112,6 +112,7 @@ const project = defineCollection({
         seoDescription: z.string().optional(),
         githubUrl: z.url().optional(),
         liveDemoUrl: z.url().optional(),
+        liveDemoUrlEs: z.url().optional(),
         liveDemoName: z.string().trim().min(1).max(100).optional(),
         // Client work for more than one client: the case facts list each one instead of the link name.
         clients: z.array(z.string().trim().min(1).max(60)).min(2).max(4).optional(),
@@ -128,10 +129,18 @@ const project = defineCollection({
         notesLayout: z.enum(['preface', 'context-lead']).optional(),
         relatedWriting: z
           .array(
-            z.object({
-              post: reference('post'),
-              label: z.string().trim().min(1).max(40)
-            })
+            z.union([
+              z.object({
+                post: reference('post'),
+                label: z.string().trim().min(1).max(40)
+              }),
+              z.object({
+                url: z.url({ protocol: /^https$/u }),
+                title: z.string().trim().min(1).max(100),
+                description: z.object({ en: z.string().trim().min(1), es: z.string().trim().min(1) }),
+                label: z.string().trim().min(1).max(40)
+              })
+            ])
           )
           .min(1)
           .max(2)
@@ -172,6 +181,7 @@ const project = defineCollection({
           })
           .optional(),
         relevanceWeight: z.number().int().min(0).max(100).default(0),
+        status: z.enum(['active', 'archived']).default('active'),
         // Where the entry lives: /work/ (roles and client work), /projects/ (independent builds), or community.
         kind: z.enum(['work', 'project', 'community']),
         purpose: z.enum(projectPurposeIds).optional()
@@ -201,6 +211,7 @@ const talk = defineCollection({
       .object({
         event: z.url().optional(),
         slides: z.url().optional(),
+        source: z.url().optional(),
         video: z.url().optional()
       })
       .default({}),

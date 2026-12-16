@@ -431,6 +431,24 @@ for (const width of [375, 1440]) {
       expect(bounds.x).toBeCloseTo(introduction.x, 0)
       expect(bounds.width).toBeCloseTo(introduction.width, 0)
     }
+    const totals = await page
+      .locator('[data-travel-counts] dd')
+      .evaluateAll(values => values.map(value => Math.round(value.getBoundingClientRect().top)))
+    expect(new Set(totals).size).toBe(1)
+
+    const photos = page.locator('[data-travel-photo] .mono-frame')
+    const wide = requireValue(await photos.nth(0).boundingBox())
+    const clouds = requireValue(await photos.nth(1).boundingBox())
+    const night = requireValue(await photos.nth(2).boundingBox())
+    expect(night.y).toBeCloseTo(clouds.y, 0)
+    expect(night.height).toBeCloseTo(clouds.height, 0)
+    if (width === 375) {
+      expect(clouds.y).toBeGreaterThan(wide.y + wide.height)
+      expect(night.x).toBeGreaterThan(clouds.x + clouds.width)
+    } else {
+      expect(wide.height).toBeCloseTo(clouds.height, 0)
+    }
+
     const notebook = page.locator('#travel-countries')
     await expect(notebook.getByRole('heading', { level: 2 })).toHaveAccessibleName('Places I’ve kept along the way.')
     await expect(page.locator('#country-jp')).toBeVisible()
@@ -525,6 +543,7 @@ for (const width of [390, 1440]) {
   test(`travel country picker stays visible and lists only notebook destinations at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/travel/')
+    await expect(travelPicker(page)).toBeVisible()
     const chooser = page.getByRole('combobox', { name: 'Explore a country', exact: true })
     await expect(chooser).toBeEnabled()
     await expect(chooser).toBeVisible()

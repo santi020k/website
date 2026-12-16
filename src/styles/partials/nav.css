@@ -915,10 +915,8 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
 }
 
 /* ─── Logo ──────────────────────────────────────────────────────────────────
- * The `>_` mark and the name as one line of type: the name's cap height equals the prompt's
- * height (0.4 of the tile, so the font size is 0.55 of it), and with both centred the digits top
- * out with the `>` and the baseline sits on the caret. The name takes a studio title's tones:
- * ink, soft ink for the number, and the violet stop.
+ * Parallel fills half the tile vertically. Keep the existing Inter size and violet stop.
+ * The prompt draws through the shared outline. Its dash leaves room for both round caps.
  * ─────────────────────────────────────────────────────────────────────────── */
 .site-header-brand {
   --logo-size: 1.875rem;
@@ -977,7 +975,7 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
 
 @keyframes site-logo-draw {
   from {
-    stroke-dashoffset: 1.1;
+    stroke-dashoffset: 1.16;
   }
 }
 
@@ -994,7 +992,7 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
 }
 
 [data-site-logo-prompt] {
-  stroke-dasharray: 1 1.2;
+  stroke-dasharray: 1 1.35;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {

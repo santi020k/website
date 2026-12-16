@@ -9,7 +9,7 @@ brand:
   surface: "#111827"
 role: "Creator"
 startingDate: "3 Jul 2026"
-updatedDate: "20 Oct 2026"
+updatedDate: "15 Dec 2026"
 githubUrl: "https://github.com/santi020k/lumen"
 liveDemoUrl: "https://lumen.santi020k.com/"
 closingLinks:
@@ -20,16 +20,16 @@ notesLayout: "context-lead"
 purpose: "developer-tools"
 relevanceWeight: 100
 previews:
-  description: "Real interfaces built with Lumen: a web workspace and the SwiftUI playground. The screens use illustrative data."
+  description: "The Atlas dashboard and the SwiftUI playground show Lumen 6 on the web and on iPhone. Both use sample data."
   images:
     - src: "./preview-web.webp"
-      alt: "Lumen web workspace with sidebar navigation, a revenue chart, recent activity, and a task form using illustrative data."
-      title: "A workspace from shared parts"
-      caption: "Navigation, charts, metrics, and form controls work together in one composition. Applications supply their own data and decisions."
+      alt: "Atlas dashboard with a six-month revenue chart, recent activity, and a form for adding a task."
+      title: "The Atlas workspace"
+      caption: "The chart uses violet to trace monthly revenue. The same color marks the active section in the sidebar, while a solid button draws attention to the next action."
     - src: "./preview-apple.webp"
       alt: "Lumen SwiftUI playground showing a release checklist with a date picker, accessibility checkbox, progress, and review actions."
       title: "The same foundations on iPhone"
-      caption: "The native playground expresses a release checklist through SwiftUI controls. Shared tokens connect the visual language while the platform owns the interaction."
+      caption: "Choose a target date, confirm the accessibility review, then request a final review or save a draft. SwiftUI controls follow the same color and spacing rules as the web dashboard."
 impactMetrics: ["Connects web and native interfaces through shared tokens and explicit component contracts", "Combines accessible controls, charts, maps, and operational layouts with platform-native authoring", "Supports design and AI workflows through Figma resources, an agent skill, MCP, and a machine-readable registry"]
 technologies: ["Astro", "React.js", "Web Components", "TypeScript", "CSS", "Tailwind CSS", "Accessibility", "Design Systems", "Figma", "Model Context Protocol", "AI-assisted Development", "Vitest", "Playwright", "Turborepo", "pnpm", "NPM", "Developer Documentation", "Open Source"]
 coverImage:
@@ -81,6 +81,8 @@ import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
 
 ## A shared language for web and native interfaces
 
+[Gelato UI](https://github.com/santi020k/gelato-ui) was my first attempt at building a component library around Web Components. Lumen continued that exploration with shared foundations for multiple frameworks and platforms.
+
 I built Lumen UI to carry a consistent visual language across products while preserving each
 platform's way of building. Astro, React, and standards-based Web Components share web contracts;
 React Native, SwiftUI, and Jetpack Compose extend the foundations into native interfaces.
@@ -100,7 +102,7 @@ Applications keep their business rules, data, routing, and recovery policy.
 
 <ProjectOutcomesCard
   contextLinks={[
-    { label: 'Capabilities', href: '#what-lumen-4-brings-together' },
+    { label: 'Capabilities', href: '#what-lumen-brings-together' },
     { label: 'Technical highlights', href: '#technical-highlights' },
     { label: 'Used in this website', href: '#used-in-this-website' }
   ]}
@@ -131,11 +133,11 @@ Applications keep their business rules, data, routing, and recovery policy.
 
 <ProjectSectionHeading>
 
-### What Lumen 4 brings together
+### What Lumen brings together
 
 </ProjectSectionHeading>
 
-<ProjectCapabilitySpread labelledBy="what-lumen-4-brings-together">
+<ProjectCapabilitySpread labelledBy="what-lumen-brings-together">
 
 <ProjectCapabilityEntry number={1} title="Accessible controls and feedback">
 
@@ -233,7 +235,7 @@ A local build, a published package, a store build, and physical-device accessibi
 </ProjectSectionHeading>
 
 <ProjectConsumerTrail
-  introduction="This site consumes the published Lumen 4 Astro, core, and umbrella packages."
+  introduction="I use Lumen 6 on this site through its Astro adapter, core package, and CLI."
   responsibility="Reading layouts compose shared progress, copy actions, and navigation primitives. The website keeps its editorial styling, search, content ordering, and travel data."
   examples={[
     { label: 'Travel notebook', href: '/travel/', description: 'The travel notebook uses', component: 'WorldMap' },
@@ -241,10 +243,8 @@ A local build, a published package, a store build, and physical-device accessibi
   ]}
 >
 
-This consumer work helps identify library improvements from real interfaces: clear defaults,
-public styling hooks, accessible clipboard feedback, and predictable motion. The
-[v3 to v4 migration guide](https://github.com/santi020k/lumen/blob/main/docs/migrating-v3-to-v4.md)
-records the upgrade contract for other consumers.
+The [v5 to v6 migration guide](https://github.com/santi020k/lumen/blob/main/docs/migrating-v5-to-v6.md)
+covers the new neutral palette, changes to component behavior, and what to check when upgrading an existing site.
 
 </ProjectConsumerTrail>
 

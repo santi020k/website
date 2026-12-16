@@ -4,6 +4,7 @@ import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import type { GetStaticPaths, Page } from 'astro'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import FormattedDate from '@/components/atoms/FormattedDate.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
@@ -24,6 +25,7 @@ import { getAllTags, getBlogBrowseTags } from '@/utils/tags'
 
 import '@/styles/pages/blog-indexes.css'
 
+import { publishedProjectWriting } from '@/data/project-writing'
 import { getSeriesSummaries } from '@/data/series'
 import { getFeedPath, getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
@@ -71,6 +73,7 @@ const stageLabel = `${p('v6.blog.label')} ${oldestYear === currentYear ? current
 const stageIndex = [
   ...(latestPost ? [{ href: '#blog-latest', label: t('collection.latestPost') }] : []),
   { href: '#posts', label: t('collection.archive') },
+  { href: '#writing-elsewhere', label: p('v6.blog.elsewhere') },
   ...(activeSeries.length ? [{ href: '#blog-series', label: t('collection.series') }] : []),
   ...(siteConfig.newsletter?.formAction ? [{ href: '#blog-newsletter', label: p('v6.blog.newsletter') }] : [])
 ]
@@ -182,6 +185,28 @@ const blogListSchema = {
 
       <BlogPager page={page} />
     </section>
+
+    {isFirstPage && (
+      <section id="writing-elsewhere" aria-labelledby="writing-elsewhere-heading" class="mono-shell">
+        <MonoHeading count={publishedProjectWriting.length} headingId="writing-elsewhere-heading" label={p('v6.blog.projectBlogs')} title={p('v6.blog.elsewhere')} />
+        <ul class="divide-y divide-line border-y border-line">
+          {publishedProjectWriting.map(article => (
+            <li class="grid gap-3 py-6 md:grid-cols-[1fr_3fr]">
+              <div class="text-sm">
+                <p>{article.project}</p>
+                <FormattedDate date={new Date(article.date)} />
+              </div>
+              <div>
+                <a class="text-xl font-semibold underline underline-offset-4 hover:text-brand" href={article.url} hreflang="en" lang="en" rel="noopener noreferrer" target="_blank">
+                  {article.title} <ArrowExchange direction="up-right" />
+                </a>
+                <p class="mt-2 max-w-prose">{article.description[locale]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {isFirstPage && !!activeSeries.length && (
       <section

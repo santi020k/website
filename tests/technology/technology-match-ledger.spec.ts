@@ -19,7 +19,7 @@ test('Search presents one evidence list and restores every catalog row on clear'
   await expect(results.getByRole('list')).toHaveAccessibleName('Matching technologies')
   await expect(results.getByRole('listitem')).toHaveCount(6)
   await expect(results.getByRole('link')).toHaveText([
-    'React.js Core 12 projects 9 posts Since 2017',
+    'React.js Core 14 projects 9 posts Since 2017',
     // Posts count writing tagged with the technology itself; React Native posts now sit under the mobile topic.
     'React Native Core 5 projects – 0 posts Since 2017',
     'React Hook Form Core 4 projects – 0 posts Since 2020',
@@ -33,7 +33,7 @@ test('Search presents one evidence list and restores every catalog row on clear'
 
   await input.fill('  typescript  ')
   await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName(
-    /^TypeScript Core 21 projects \d+ posts Since \d{4}$/u
+    /^TypeScript Core 26 projects \d+ posts Since \d{4}$/u
   )
   await expect(page.locator('[data-technology-item]')).toHaveCount(total)
   await input.fill('not-a-technology')
@@ -52,7 +52,7 @@ test('Search presents one evidence list and restores every catalog row on clear'
       )
     )
   ).toEqual(originalOrder)
-  await expect(groups.getByRole('link').first()).toHaveAccessibleName('React.js 12 projects 9 posts Since 2017')
+  await expect(groups.getByRole('link').first()).toHaveAccessibleName('React.js 14 projects 9 posts Since 2017')
 })
 
 for (const theme of ['light', 'dark'] as const) {

@@ -4,11 +4,12 @@ seoTitle: "@santi020k/og: Open Graph Image Generation"
 description: "Built a renderer-agnostic Open Graph image pipeline with deterministic caching, safe cleanup, parallel generation, and CI verification while leaving every project's visual system in its own hands."
 cardDescription: "Generate Open Graph images with your own visual system. Keep builds predictable with caching, parallel generation, and CI checks."
 brand:
-  primary: "#65f7bc"
-  secondary: "#14b8a6"
-  surface: "#071b17"
+  primary: "#6df7bf"
+  secondary: "#18bd96"
+  surface: "#071815"
 role: "Creator"
 startingDate: "22 Aug 2026"
+updatedDate: "15 Dec 2026"
 githubUrl: "https://github.com/santi020k/og"
 liveDemoUrl: "https://og.santi020k.com/"
 kind: "project"
@@ -31,11 +32,11 @@ coverImage:
   logo: "./logo.png"
   logoAspect: "square"
   logoSurface: "dark"
-  alt: "OG logo on a dark green cover"
+  alt: "Two mint and teal peaks and a lime sun inside the dark green OG icon"
   ogImage: "./cover.webp"
 focusAreas:
   - label: "Image generation"
-    description: "Typed configuration with Sharp and Satori renderers"
+    description: "Four presets and custom Sharp or Satori renderers"
   - label: "Build efficiency"
     description: "Content-aware caching and bounded parallel work"
   - label: "Output safety"
@@ -63,7 +64,7 @@ import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.as
 
 I built `@santi020k/og` to separate two concerns that are often bundled together: the mechanics of generating social images and the visual decisions that make those images belong to a product.
 
-The package handles paths, output formats, caching, concurrency, cleanup, and verification. The consuming project supplies its content, assets, fonts, card composition, and renderer. That boundary makes the pipeline reusable without turning every brand into a preset.
+The redesign preview above shows the product preset. The card on the right is an actual image generated from the same package the page introduces. A project can start with one of four presets, change the colors and type, or supply a custom renderer. The pipeline handles caching, parallel work, cleanup, and verification either way.
 
 </ProjectContextLead>
 

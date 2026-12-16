@@ -225,7 +225,7 @@ const staticSocialPages = [
   },
   {
     description:
-      'A curated showcase of professional engineering projects, open-source contributions, and technical experiments across headless commerce, gaming, and SaaS.',
+      'Selected client work, independent products, open-source tools, and community projects by Santiago Molina.',
     pathname: '/portfolio/',
     title: 'Engineering Portfolio - Santiago Molina',
     badge: 'Portfolio'
@@ -779,7 +779,9 @@ const collectDisplayContext = async () => {
   return {
     firstPostYear: Math.min(...years(published, 'publishDate'), CURRENT_YEAR),
     firstSideProjectYear: Math.min(...years(ofType('project'), 'startingDate'), CURRENT_YEAR),
-    portfolioCount: ofType('work').length + ofType('project').length,
+    portfolioCount: listed.filter(
+      entry => entry.frontmatter.kind !== 'project' || entry.frontmatter.status !== 'archived'
+    ).length,
     postCount: published.length,
     // Aligned with the blog's order, so a page's slice is that page's posts.
     postCovers: published.map(coverOf),
@@ -1228,9 +1230,10 @@ export const collectSpecs = async () =>
 export default defineConfig({
   cache: {
     key: 'santi020k-studio-cards-v6',
-    // The renderer module is traced automatically; its fonts and the portraits are declared here.
+    // The renderer module is traced automatically; the logo, fonts and portraits are declared here.
     sources: [
       'scripts/js/render-og-card.mjs',
+      'node_modules/@santi020k/theme/assets/logos/logo-square.svg',
       'src/assets/fonts/inter-variable-font-opsz-wght.latin.woff2',
       'public/fonts/montserrat-variable-font-wght.ttf',
       PORTRAIT

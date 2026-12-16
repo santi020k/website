@@ -356,7 +356,8 @@ export const getLogoCoverage = async (logoPath, bounds) => {
   return Math.min(1, mass / (bounds.width * bounds.height))
 }
 
-export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
+/** @param {string} [projectsRoot] @param {string[]} [slugs] */
+export const discoverProjects = async (projectsRoot = PROJECTS_ROOT, slugs = []) => {
   const entries = await fs.readdir(projectsRoot, { withFileTypes: true })
 
   const directories = entries
@@ -364,8 +365,11 @@ export const discoverProjects = async (projectsRoot = PROJECTS_ROOT) => {
     .map(entry => entry.name)
     .sort()
 
+  // A targeted render should not require logos for unrelated, hand-authored covers.
+  const selected = slugs.length > 0 ? directories.filter(slug => slugs.includes(slug)) : directories
+
   return Promise.all(
-    directories.map(async slug => {
+    selected.map(async slug => {
       const directory = path.join(projectsRoot, slug)
       const files = await fs.readdir(directory)
       const entry = files.find(file => /^index\.mdx?$/u.test(file))
@@ -795,18 +799,16 @@ export const getProjectImageVariants = project =>
  * @param {{ projectsRoot?: string, slugs?: string[] }} [options]
  */
 export const generateProjectImages = async ({ projectsRoot = PROJECTS_ROOT, slugs = [] } = {}) => {
-  const projects = await discoverProjects(projectsRoot)
+  const projects = await discoverProjects(projectsRoot, slugs)
   const unknownSlugs = slugs.filter(slug => !projects.some(project => project.slug === slug))
 
   if (unknownSlugs.length > 0) {
     throw new Error(`Unknown project slug(s): ${unknownSlugs.join(', ')}`)
   }
 
-  const selected = slugs.length > 0 ? projects.filter(project => slugs.includes(project.slug)) : projects
-
   const outputs = []
 
-  for (const project of selected) {
+  for (const project of projects) {
     for (const variant of getProjectImageVariants(project)) {
       outputs.push(await renderProjectImage(project, variant))
     }

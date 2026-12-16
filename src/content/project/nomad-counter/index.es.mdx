@@ -1,0 +1,72 @@
+---
+title: "Nomad Counter"
+description: "Un contador de días de viaje que compara tus estancias por país con los límites que definas."
+coverImage:
+  alt: "Logotipo de Nomad Counter sobre un fondo morado"
+previews:
+  description: "El contador en el navegador con dos viajes de ejemplo."
+  images:
+    - alt: "Contador de días de viaje con un formulario y totales para Colombia y Portugal"
+      title: "Registro y totales por país"
+      caption: "El mismo espacio reúne las fechas de entrada y salida, los totales anuales y las herramientas CSV."
+impactMetrics:
+  - "Registra viajes terminados y en curso en el navegador"
+  - "Cuenta los días de entrada y salida y compara los totales por país con límites configurables"
+focusAreas:
+  - label: "Registro de viajes"
+    description: "Estancias terminadas y en curso guardadas en el navegador"
+  - label: "Totales por país"
+    description: "Conteos inclusivos con límites configurables"
+sourceHash: "68648bfa5312"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="nomad-counter" headingId="counting-days-spent-abroad">
+
+## Contar los días que pasaba en el extranjero
+
+Creé Nomad Counter cuando era nómada digital. Quería una forma sencilla de registrar mis estancias y saber cuántos días había pasado en cada país.
+
+</ProjectContextLead>
+
+<ProjectPreviews projectId="nomad-counter">
+
+### Dentro del producto
+
+</ProjectPreviews>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Qué puedes probar", href: "#what-you-can-try" },
+    { label: "Por qué lo archivé", href: "#why-i-archived-it" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="nomad-counter"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Qué puedes probar
+
+</ProjectSectionHeading>
+
+Registra una estancia, elige entre el año calendario y los últimos 365 días, y define un límite para un país. El contador incluye los días de llegada y salida. Los viajes y los límites se guardan en tu navegador. Puedes importar y exportar los registros en CSV para trasladarlos a otro navegador.
+
+Usé Lumen React para renovar los controles y paneles. El formulario aparece primero en el móvil y queda junto a los totales por país en pantallas más anchas.
+
+<ProjectSectionHeading>
+
+### Por qué lo archivé
+
+</ProjectSectionHeading>
+
+Dejé la vida de nómada y ahora tengo una familia. Como ya no necesitaba la herramienta en mi vida diaria, archivé el proyecto y dejé disponible el contador para que cualquiera pueda probarlo.

@@ -1,0 +1,88 @@
+---
+title: "Nomad Counter"
+description: "A travel-day counter for tracking stays by country against thresholds you set."
+brand:
+  primary: "#471aa0"
+  secondary: "#b579e6"
+  surface: "#211439"
+role: "Creator"
+startingDate: "26 Sep 2023"
+endingDate: "7 Oct 2026"
+updatedDate: "12 Dec 2026"
+githubUrl: "https://github.com/santi020k/nomad-counter"
+liveDemoUrl: "https://nomad.santi020k.com/"
+kind: "project"
+purpose: "apps"
+status: "archived"
+technologies: ["Astro", "React.js", "TypeScript", "Lumen UI", "Cloudflare Workers"]
+notesLayout: "context-lead"
+coverImage:
+  src: "./cover.webp"
+  alt: "Nomad Counter wordmark on a purple background"
+previews:
+  description: "The browser counter with two example trips."
+  images:
+    - src: "./demo.webp"
+      alt: "Travel-day counter with an add-trip form and country totals for Colombia and Portugal"
+      title: "Trip log and country totals"
+      caption: "The same workspace holds entry and exit dates, annual totals, and CSV tools."
+impactMetrics:
+  - "Logs completed and ongoing trips in the browser"
+  - "Counts entry and exit days and compares country totals with configurable thresholds"
+focusAreas:
+  - label: "Trip log"
+    description: "Completed and ongoing stays saved locally"
+  - label: "Country totals"
+    description: "Inclusive day counts with configurable thresholds"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="nomad-counter" headingId="counting-days-spent-abroad">
+
+## Counting days spent abroad
+
+I built Nomad Counter while living as a digital nomad. I wanted a simple way to log my stays and see how many days I had spent in each country.
+
+</ProjectContextLead>
+
+<ProjectPreviews projectId="nomad-counter">
+
+### Inside the product
+
+</ProjectPreviews>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "What you can try", href: "#what-you-can-try" },
+    { label: "Why I archived it", href: "#why-i-archived-it" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="nomad-counter"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### What you can try
+
+</ProjectSectionHeading>
+
+Add a stay, choose a calendar-year or rolling 365-day view, and set a threshold for a country. The counter includes both arrival and departure dates. Trips and threshold settings stay in your browser. CSV import and export give you a way to move trip records between browsers.
+
+I used Lumen React for the refreshed controls and panels. The trip form comes first on a phone and sits beside the country totals on wider screens.
+
+<ProjectSectionHeading>
+
+### Why I archived it
+
+</ProjectSectionHeading>
+
+I moved on from the nomad life and now have a family. I no longer needed the tool in my day-to-day life, so I archived the project and kept its core counter available to try.

@@ -32,6 +32,60 @@ export const pickCoverSide = (row: Element, cover: HTMLElement): CoverSide => {
 export const placeWithoutGlide = (cover: HTMLElement, place: () => void) => {
   cover.style.setProperty('--cover-glide', '0ms')
   place()
-  void cover.offsetWidth
+  // Commit the new position before restoring the transition.
+  cover.getBoundingClientRect()
   cover.style.removeProperty('--cover-glide')
+}
+
+const boundRows = new WeakSet<HTMLElement>()
+
+// A floating cover may overlap a neighbouring row. Let Escape clear it without moving
+// focus, and keep the mouse and keyboard from opening two previews at the same time.
+const dismissCover = () => {
+  document.querySelector('[data-cover-side]:not([data-cover-dismissed])')?.setAttribute('data-cover-dismissed', '')
+}
+
+const handleEscape = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') dismissCover()
+}
+
+/** The writing and case study indexes share one preview interaction. CSS decides when a
+ * cover floats, and keeps it centered for keyboard users and people who prefer less motion. */
+export const bindRowCovers = (rowSelector: string, coverSelector: string) => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+  document.addEventListener('keydown', handleEscape)
+
+  for (const row of document.querySelectorAll<HTMLElement>(rowSelector)) {
+    const cover = row.querySelector<HTMLElement>(coverSelector)
+    if (!cover || boundRows.has(row)) continue
+    boundRows.add(row)
+
+    const floating = () => getComputedStyle(cover).position === 'absolute'
+    const show = () => {
+      dismissCover()
+      row.removeAttribute('data-cover-dismissed')
+      row.dataset.coverSide = pickCoverSide(row, cover)
+    }
+    const follow = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || reduce.matches || !floating()) return
+
+      const box = row.getBoundingClientRect()
+      const width = cover.offsetWidth
+      const left = Math.max(0, Math.min(event.clientX - box.left - width / 2, box.width - width))
+
+      row.style.setProperty('--cover-x', `${Math.round(left)}px`)
+    }
+
+    row.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || !floating()) return
+      show()
+      if (!reduce.matches) placeWithoutGlide(cover, () => follow(event))
+    })
+    row.addEventListener('pointermove', follow, { passive: true })
+    row.addEventListener('focus', () => {
+      if (!row.matches(':focus-visible') || !floating()) return
+      show()
+      placeWithoutGlide(cover, () => row.style.removeProperty('--cover-x'))
+    })
+  }
 }

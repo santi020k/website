@@ -3,9 +3,9 @@ title: "Pawl"
 seoTitle: "Pawl: barreras de calidad para código escrito con IA"
 description: "Creé una CLI en TypeScript sin dependencias que compila un mismo estándar de código para Biome, Oxlint o ESLint y hace que la calidad solo avance, para que los agentes de programación no puedan sumar hallazgos, debilitar pruebas ni desactivar verificaciones."
 cardDescription: "Barreras rápidas para código escrito con IA. Un estándar para el linter que elijas y un trinquete que solo deja avanzar la calidad."
-impactMetrics: ["Compila un catálogo de 201 reglas para Biome, Oxlint o ESLint, con Biome o Prettier como formateador", "Registra una vez los hallazgos existentes y luego falla ante hallazgos nuevos, nuevos comentarios que desactivan reglas y pruebas que pierden aserciones", "Incluye 20 guardas para librerías, 17 verificaciones de Docker, 50 paquetes opcionales de plugins y hooks para cuatro agentes de programación"]
+impactMetrics: ["Compila un catálogo de 207 reglas para Biome, Oxlint o ESLint, con Biome o Prettier como formateador", "Registra una vez los hallazgos existentes y luego falla ante hallazgos nuevos, nuevos comentarios que desactivan reglas y pruebas que pierden aserciones", "Incluye 20 guardas para librerías, 17 verificaciones de Docker, 51 paquetes opcionales de plugins y hooks para cuatro agentes de programación"]
 coverImage:
-  alt: "Logotipo de Pawl sobre una portada oscura con detalles verde lima"
+  alt: "Rueda Index de Pawl con seis dientes verde lima sobre una esfera verde bosque"
 focusAreas:
   - label: "Un estándar"
     description: "Reglas con un solo nombre, compiladas para el motor en uso"
@@ -13,7 +13,7 @@ focusAreas:
     description: "Hallazgos existentes registrados una vez; los nuevos fallan la verificación"
   - label: "Retroalimentación para agentes"
     description: "Hooks que corrigen cada edición y hacen que el agente termine el trabajo"
-sourceHash: "a9a048f0b1ef"
+sourceHash: "32d87c9e2f67"
 ---
 
 import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
@@ -104,7 +104,7 @@ Un *pawl* es la pieza del trinquete que impide que gire hacia atrás. La herrami
 
 <ProjectCapabilityEntry number={2} title={"Un catálogo de reglas para todos los motores"}>
 
-con 201 reglas nombradas una sola vez, con los nombres de ESLint, y compiladas para Biome, Oxlint o ESLint.
+con 207 reglas nombradas una sola vez, con los nombres de ESLint, y compiladas para Biome, Oxlint o ESLint.
 
 </ProjectCapabilityEntry>
 
@@ -146,7 +146,7 @@ que un equipo publica una vez. Los repositorios extienden la política y las reg
   <dt>Sin dependencias</dt>
   <dd>
 
-la librería y la CLI están escritas en TypeScript sin dependencias en tiempo de ejecución. Los motores, los formateadores y los 50 paquetes opcionales de plugins son dependencias que instala el propio proyecto.
+la librería y la CLI están escritas en TypeScript sin dependencias en tiempo de ejecución. Los motores, los formateadores y los 51 paquetes opcionales de plugins son dependencias que instala el propio proyecto.
 
   </dd>
 </div>

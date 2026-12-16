@@ -232,14 +232,14 @@ catalogs:
       version: 5.3.0
   lumen6:
     '@santi020k/lumen':
-      specifier: 6.0.0
-      version: 6.0.0
+      specifier: 6.1.0
+      version: 6.1.0
     '@santi020k/lumen-astro':
-      specifier: 6.0.0
-      version: 6.0.0
+      specifier: 6.1.0
+      version: 6.1.0
     '@santi020k/lumen-core':
-      specifier: 6.0.0
-      version: 6.0.0
+      specifier: 6.1.0
+      version: 6.1.0
 
 overrides:
   '@lhci/cli>chrome-launcher': 0.15.2
@@ -253,6 +253,7 @@ overrides:
 patchedDependencies:
   '@santi020k/lumen-astro@4.4.0': ea0370e7893a566055e487a46302fece0a866c99703ba39cb6a0a48d854a26f9
   '@santi020k/lumen-core@5.3.0': e2320f9dda415a09a4e4ceb5bd4d6daf7ebff7f4042d8488f5b8cebf96fa96d0
+  '@santi020k/theme@3.0.0': 18dcf0b71a529b874152579f8e40b82fa1802e5e2f251039626e5915c3ae63d9
 
 importers:
 
@@ -269,13 +270,13 @@ importers:
         version: 3.7.5
       '@santi020k/lumen-astro':
         specifier: catalog:lumen6
-        version: 6.0.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 6.1.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@santi020k/lumen-core':
         specifier: catalog:lumen6
-        version: 6.0.0
+        version: 6.1.0
       '@santi020k/theme':
         specifier: 'catalog:'
-        version: 3.0.0
+        version: 3.0.0(patch_hash=18dcf0b71a529b874152579f8e40b82fa1802e5e2f251039626e5915c3ae63d9)
       '@santi020k/website-history':
         specifier: workspace:*
         version: link:packages/website-history
@@ -375,7 +376,7 @@ importers:
         version: 1.1.0(typescript@6.0.3)
       '@santi020k/lumen':
         specifier: catalog:lumen6
-        version: 6.0.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 6.1.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@santi020k/og':
         specifier: 'catalog:'
         version: 1.2.2(@types/node@24.19.2)
@@ -483,7 +484,7 @@ importers:
         version: 4.4.0(patch_hash=ea0370e7893a566055e487a46302fece0a866c99703ba39cb6a0a48d854a26f9)(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@santi020k/theme':
         specifier: 'catalog:'
-        version: 3.0.0
+        version: 3.0.0(patch_hash=18dcf0b71a529b874152579f8e40b82fa1802e5e2f251039626e5915c3ae63d9)
       '@santi020k/website-history':
         specifier: workspace:*
         version: link:../../packages/website-history
@@ -2284,8 +2285,8 @@ packages:
     peerDependencies:
       astro: '>=5'
 
-  '@santi020k/lumen-astro@6.0.0':
-    resolution: {integrity: sha512-Hpcrwv2YnSWVSk/L2kTHRSxdge5t3B26TRdQPAR3XbaCNr/zAkRd6GRSKpnfaaEcZLdTmvBiJR2r5E1zUCrBeQ==}
+  '@santi020k/lumen-astro@6.1.0':
+    resolution: {integrity: sha512-S6TGEeAq5Wmo904b2b9yqt3VLdo70Uk7Q6qmNm2+wF7IyZihNjEx8rE33yQUmBXRhPBdjLP6anaAa+ApDiNtdQ==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       astro: '>=5'
@@ -2308,8 +2309,8 @@ packages:
       '@rive-app/canvas':
         optional: true
 
-  '@santi020k/lumen-core@6.0.0':
-    resolution: {integrity: sha512-l7wo2lCLR6HzPYIqjRFwP/MJ7S96JqpXiqpvYl1PBvMQ/PYI3/RComVTRCiPyM0/ZxYTqzs9YKVu0R/SWvfWsA==}
+  '@santi020k/lumen-core@6.1.0':
+    resolution: {integrity: sha512-63t2jahGSF9m6np7P4o7MJwUCM2Lx9uyKbvYuBFtxwegV1kSwvyJVnFieoRvnInhvZI9RQMSchjaZHI7Ub3r6g==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@rive-app/canvas': ^2.44.0
@@ -2340,8 +2341,8 @@ packages:
       vite:
         optional: true
 
-  '@santi020k/lumen@6.0.0':
-    resolution: {integrity: sha512-EpWk/Ru4+XPsj9yjI4PeBpr4irywkxy23+cFpSlP0Xy/283eHFxQUrsUgVwtgUKkBE4bNhKBLcrp25xm0J9q0A==}
+  '@santi020k/lumen@6.1.0':
+    resolution: {integrity: sha512-25QjHD/3gt6tUIxo3PFnaL3y7bGmz7X4MCEeQa2DyTNRyvGqxqpQ98mMwPShE4kdei8ouyw2GxKYFOKdMXWOOw==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -7407,9 +7408,9 @@ snapshots:
     transitivePeerDependencies:
       - '@rive-app/canvas'
 
-  '@santi020k/lumen-astro@6.0.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@santi020k/lumen-astro@6.1.0(astro@7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@santi020k/lumen-core': 6.0.0
+      '@santi020k/lumen-core': 6.1.0
       astro: 7.4.12(@astrojs/markdown-remark@7.3.9(supports-color@7.2.0))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       uqr: 0.1.3
     transitivePeerDependencies:
@@ -7425,7 +7426,7 @@ snapshots:
       '@lucide/icons': 1.75.0
       libphonenumber-js: 1.13.16
 
-  '@santi020k/lumen-core@6.0.0':
+  '@santi020k/lumen-core@6.1.0':
     dependencies:
       '@lucide/icons': 1.84.0
       libphonenumber-js: 1.13.17
@@ -7448,9 +7449,9 @@ snapshots:
     transitivePeerDependencies:
       - '@rive-app/canvas'
 
-  '@santi020k/lumen@6.0.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@santi020k/lumen@6.1.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@santi020k/lumen-core': 6.0.0
+      '@santi020k/lumen-core': 6.1.0
       semver: 7.8.6
       typescript: 6.0.3
     optionalDependencies:
@@ -7485,7 +7486,7 @@ snapshots:
     dependencies:
       '@santi020k/theme-core': 2.0.1
 
-  '@santi020k/theme@3.0.0':
+  '@santi020k/theme@3.0.0(patch_hash=18dcf0b71a529b874152579f8e40b82fa1802e5e2f251039626e5915c3ae63d9)':
     dependencies:
       '@santi020k/theme-core': 3.0.0
 

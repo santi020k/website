@@ -1,0 +1,25 @@
+---
+title: "Reading a heat spike with Coolstead 2"
+description: "Follow a video export from its temperature peak to the apps using CPU, then choose whether to adjust cooling from the Mac menu bar."
+publishDate: "2026-12-11"
+tags: ["macos", "product-engineering"]
+coverImage:
+  src: "./cover.webp"
+  alt: "An ivory strip rises to a rounded peak over a small persimmon on a lilac base"
+---
+
+A video export finishes, the fans settle down, and by the time you check your Mac, the temperature looks ordinary again. In Coolstead 2, you can go back to that moment. The dashboard has three views for working out what happened and deciding whether to change anything before the next export.
+
+## Find the peak in Overview
+
+Open **Overview** and select the hour that includes the export. Follow the temperature curve and fan speeds through the peak and into the cooldown. The sensor details show where the readings came from. If you want to compare the next export with this one, save the selected range as a CSV.
+
+## See which apps were busy
+
+In **CPU Activity**, select the same period. Apps are ranked by average CPU use over that range, so narrowing it to the export can reveal work that disappears in a full-session average. You can search for your editor by name. A gap means Coolstead missed a sample, and a high CPU reading is a clue about the workload, not a temperature measurement for that app.
+
+## Choose how to cool the next run
+
+You can leave macOS in charge and use both views again on the next run. On a supported Mac with fan control enabled, **Fan Control** and the menu bar also let you choose a profile or start a timed Boost. For a short export, a five-minute Boost gives you a way to try extra cooling and have the previous profile return automatically.
+
+The new icon is an ivory three-blade impeller with a persimmon hub on plum. You can find the app and its monitoring and cooling guides on the [Coolstead website](https://coolstead.santi020k.com/).

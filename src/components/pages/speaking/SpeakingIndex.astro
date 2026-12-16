@@ -3,7 +3,7 @@
  * The talks as a studio index, after the reference's awards table: labelled columns (Event,
  * Talk, Place, Year) over one large row per session, newest first. Each row keeps everything
  * the timeline showed: the date or period, audience, evidence, description, topics, and the
- * event record, slides, and recording links. Each row's rule draws in and the row rises as it
+ * event record, slides, recording, and source links. Each row's rule draws in and the row rises as it
  * enters (Lumen's ScrollReveal); on a fine pointer (or keyboard focus on one of its links) the
  * shared ink fill rises under the row and its year spins (`data-mono-row-fill`, speaking.css).
  */
@@ -41,7 +41,10 @@ const rows = talks.map((talk, index) => {
   const links = [
     talk.links.event ? { href: talk.links.event, kind: t('page.event'), label: t('page.viewRecord') } : undefined,
     talk.links.slides ? { href: talk.links.slides, kind: t('page.slides'), label: t('page.openDeck') } : undefined,
-    talk.links.video ? { href: talk.links.video, kind: t('page.recording'), label: t('page.watchTalk') } : undefined
+    talk.links.video ? { href: talk.links.video, kind: t('page.recording'), label: t('page.watchTalk') } : undefined,
+    talk.links.source
+      ? { href: talk.links.source, kind: t('page.talkSource'), label: t('page.viewTalkSource') }
+      : undefined
   ].filter(link => link !== undefined)
 
   return {

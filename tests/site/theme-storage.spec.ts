@@ -53,9 +53,16 @@ for (const blockedMethod of ['getItem', 'setItem'] as const) {
 test('follows system theme changes when no explicit choice exists', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/')
+  const glyph = page.locator('[data-site-logo-glyph]')
+  const cursor = glyph.locator('path[data-site-logo-caret]')
+
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'santi020k-light')
+  await expect(glyph).toHaveCSS('stroke', 'rgb(245, 245, 245)')
+  await expect(cursor).toHaveCSS('fill', 'rgb(245, 245, 245)')
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'santi020k-dark')
+  await expect(glyph).toHaveCSS('stroke', 'rgb(255, 255, 255)')
+  await expect(cursor).toHaveCSS('fill', 'rgb(255, 255, 255)')
 })
 
 for (const { mode, next, colors: expectedColors } of [

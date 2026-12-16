@@ -296,7 +296,14 @@ coverImage:
     expect(solid?.logoCoverage).toBeGreaterThan(0.99)
     expect(ring?.logoCoverage).toBeLessThan(0.7)
 
+    const custom = path.join(root, 'custom')
+    await fs.mkdir(custom)
+    await fs.writeFile(
+      path.join(custom, 'index.mdx'),
+      '---\ntitle: Custom\ndescription: Hand-drawn.\ncoverImage:\n  src: ./cover.webp\n---\n'
+    )
     const outputs = await generateProjectImages({ projectsRoot: root, slugs: ['ring', 'solid'] })
+    expect(await fs.readdir(custom)).toEqual(['index.mdx'])
     const heroes = outputs.filter(output => output.endsWith('cover-horizontal.webp'))
     const widths = await Promise.all(
       heroes.map(async output => {

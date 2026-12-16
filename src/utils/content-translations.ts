@@ -85,6 +85,7 @@ export const mergeProjectTranslation = (project: Project, translation: ProjectTr
       ...project.data,
       ...copy,
       contentLocale: 'es',
+      ...(project.data.liveDemoUrlEs ? { liveDemoUrl: project.data.liveDemoUrlEs } : {}),
       ...(project.data.coverImage && coverImage ? { coverImage: { ...project.data.coverImage, ...coverImage } } : {}),
       ...(closingLinkLabels
         ? {

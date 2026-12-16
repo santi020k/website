@@ -3,6 +3,7 @@ import current from '@santi020k/website-history/current'
 import versions from '@santi020k/website-history/versions'
 import { describe, expect, test } from 'vitest'
 
+import { speakingCommunityId } from '@/data/profile'
 import { resumeProjectIds } from '@/data/resume'
 import { travelPageDescription } from '@/data/travel'
 import { contactResultProjectIds } from '@/data/work-with-me'
@@ -78,10 +79,8 @@ const collectSources = async () => {
       add(`résumé ${id} ${field}`, project(id).frontmatter[field])
   }
 
-  for (const entry of projects.values()) {
-    if (entry.frontmatter.kind !== 'community' || entry.frontmatter.draft === true) continue
-
-    for (const field of ['role', 'impactMetrics']) add(`speaking ${entryId(entry)} ${field}`, entry.frontmatter[field])
+  for (const field of ['role', 'impactMetrics']) {
+    add(`speaking ${speakingCommunityId} ${field}`, project(speakingCommunityId).frontmatter[field])
   }
 
   for (const id of contactResultProjectIds) {

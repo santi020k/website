@@ -51,6 +51,10 @@
   --color-logo-paper: #f7f5fb;
   --shadow-nav: 0 4px 16px hsl(var(--ink) / 0.04);
   --shadow-nav-scrolled: 0 8px 24px hsl(var(--ink) / 0.08);
+  --shadow-case-display:
+    0 0 0 1px hsl(0 0% 100% / 0.4), 0 0 0 0.65cqi hsl(0 0% 100% / 0.1), 0 3cqi 7cqi -1cqi hsl(0 0% 0% / 0.5);
+  --shadow-case-phone:
+    0 0 0 0.55cqi var(--color-mono-night), 0 0 0 0.72cqi hsl(0 0% 65%), 0 2cqi 5cqi hsl(0 0% 0% / 0.35);
   --shadow-history-sheet: 0.375rem 0.375rem 0 hsl(var(--brand-soft));
   --shadow-quote-sleeve: 0 0.5rem 0 -0.1875rem color-mix(in srgb, hsl(var(--brand)) 11%, hsl(var(--canvas)));
 

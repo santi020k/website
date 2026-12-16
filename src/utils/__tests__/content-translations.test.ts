@@ -50,6 +50,7 @@ const project: CollectionEntry<'project'> = {
     brand: { primary: '#000000', secondary: '#111111', surface: '#ffffff' },
     draft: false,
     kind: 'work',
+    status: 'active',
     technologies: ['Astro'],
     startingDate: new Date('2026-01-01'),
     endingDate: undefined,
@@ -109,6 +110,13 @@ describe('translated content ownership', () => {
         liveDemoUrl: 'https://example.com/'
       }).success
     ).toBe(false)
+  })
+
+  test('uses the Spanish destination from the original project when available', () => {
+    const data = { ...project.data, liveDemoUrl: 'https://example.com/en/', liveDemoUrlEs: 'https://example.com/' }
+
+    expect(mergeProjectTranslation({ ...project, data }, translated).data.liveDemoUrl).toBe(data.liveDemoUrlEs)
+    expect(data.liveDemoUrl).toBe('https://example.com/en/')
   })
 
   test('keeps project destinations and assets while translating their labels', () => {

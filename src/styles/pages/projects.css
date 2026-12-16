@@ -62,7 +62,10 @@
 }
 
 [data-projects-path-title] .mono-count {
+  top: auto;
   font-size: calc(0.75 * var(--u));
+  line-height: 1;
+  vertical-align: 0.5em;
 }
 
 [data-projects-path-description] {
@@ -90,6 +93,10 @@
   height: 0.875rem;
 }
 
+:root[data-theme="santi020k-dark"] [data-projects-path-arrow] {
+  background: hsl(var(--surface-strong));
+}
+
 [data-projects-paths] a:is(:hover, :focus-visible) [data-projects-path-arrow] {
   background: hsl(var(--brand-solid));
   color: #fff;
@@ -99,10 +106,6 @@
 [data-projects-paths] a:focus-visible {
   outline: 2px solid hsl(var(--ink));
   outline-offset: 3px;
-}
-
-:root[data-theme="santi020k-dark"] [data-projects-path-arrow] {
-  background: hsl(var(--surface-strong));
 }
 
 /* ─── Chapters ────────────────────────────────────────────────────────────── */
@@ -161,6 +164,7 @@
 /* Wide covers are 16:9, capped to the room under the bar; the cover crops around its
    centred mark, so a cap never loses it. */
 [data-project-card-frame] {
+  --card-inset: min(clamp(1rem, 2vw, 1.5rem), 5cqi);
   height: min(56.25cqi, var(--stack-room));
   min-height: 16rem;
   /* Clip, not mono-frame's hidden: a hidden box is a scroll container, which would become the
@@ -203,10 +207,10 @@
 [data-project-card-index] {
   position: absolute;
   z-index: 2;
-  top: clamp(1rem, 2vw, 1.5rem);
-  left: clamp(1rem, 2vw, 1.5rem);
+  top: var(--card-inset);
+  left: var(--card-inset);
   color: rgb(255 255 255 / 0.72);
-  font-size: 0.8125rem;
+  font-size: min(0.8125rem, 7.5cqi);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
@@ -224,7 +228,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem 2.5rem;
-  padding: clamp(1rem, 2vw, 1.5rem);
+  padding: var(--card-inset);
 }
 
 [data-project-card-chip] {
@@ -243,39 +247,54 @@
   line-height: 1.45;
   letter-spacing: -0.01em;
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
-/* Narrow cards stand portrait: the cover sits at the top and fades into its own dark field,
-   where the chip and the description stack clear of the mark. */
-@container project-stack (width < 40rem) {
-  [data-project-card-frame] {
-    height: min(125cqi, var(--stack-room));
-  }
-  [data-project-card-media] img {
-    height: 58%;
-    mask-image: linear-gradient(to bottom, #000 72%, transparent);
-  }
-  [data-project-card-foot] {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-  [data-project-card-chip] {
-    max-width: 100%;
-  }
-}
-
-/* On short screens there is no room for a card under the bar, and print needs every card:
-   the stack becomes a plain column. */
+/* On short screens and in print the stack becomes a plain column. */
 @media (max-height: 32rem), print {
   [data-project-stack-item] {
     position: relative;
     top: auto;
   }
   [data-project-card-frame] {
-    height: auto;
-    aspect-ratio: 16 / 9;
+    height: 56.25cqi;
     min-height: 0;
+  }
+}
+
+/* Let the caption set the minimum space it needs below the faded artwork. The cover
+   keeps its portrait crop on tall screens and its full 16:9 composition on short ones. */
+@container project-stack (width < 40rem) {
+  [data-project-card-frame] {
+    --cover-height: clamp(56.25cqi, calc(0.58 * var(--stack-room)), 72.5cqi);
+    display: grid;
+    align-items: end;
+    height: auto;
+    min-height: min(125cqi, var(--stack-room));
+    padding-top: calc(0.8 * var(--cover-height));
+  }
+  [data-project-card-media] img {
+    height: var(--cover-height);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  }
+  [data-project-card-foot] {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  [data-project-card-chip] {
+    max-width: 100%;
+    font-size: min(0.9375rem, 11cqi);
+  }
+}
+
+/* Scroll the whole card when enlarged captions wrap heavily or the space below the bar
+   and above the controls is too short for a portrait stack. */
+@container project-stack (width < 17rem) or ((width < 40rem) and (width > calc(100svh - 11rem))) {
+  [data-project-stack-item] {
+    position: relative;
+    top: auto;
   }
 }
 

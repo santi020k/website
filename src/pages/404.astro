@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets'
+import ZeroDark from '@/assets/brand/zero/404-dark.png'
+import ZeroLight from '@/assets/brand/zero/404-light.png'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
@@ -15,6 +18,7 @@ import { pageTranslator } from '@/i18n/page-copy'
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const shared = sharedTranslator(pageLocale)
+const artwork = { light: ZeroLight, dark: ZeroDark }
 
 const recoveryRows = [
   { href: localizePath('/', pageLocale), kicker: t('v6.utility.homeDescription'), label: t('nav.home') },
@@ -45,10 +49,6 @@ const recoveryRows = [
   }
 ]
 
-// MonoStage sets the subtitle right after the title; the trailing space keeps the heading's
-// accessible name readable ("404 Page not found.", not the two lines run together).
-const stageTitle = '404 '
-
 const meta = {
   description: t('page.thePageYouAreLookingFor'),
   noindex: true,
@@ -63,11 +63,29 @@ const meta = {
   meta={meta}
 >
   <MonoStage
+    class="not-found-stage"
     headingId="error-heading"
     label={t('v6.utility.notFoundLabel')}
     subtitle={`${t('page.pageNotFound')}.`}
-    title={stageTitle}
+    title="404"
   >
+    <div slot="aside" aria-hidden="true" data-not-found-number>
+      {/* Lazy loading lets the browser skip the variant hidden by the site's theme. */}
+      {Object.entries(artwork).map(([theme, image]) => (
+        <Image
+          src={image}
+          alt=""
+          data-artwork={theme}
+          widths={[336, 440, 672, 880, 1374]}
+          sizes="auto, (max-width: 52rem) min(77vw, 21rem), 27.5rem"
+          format="webp"
+          quality={86}
+          loading="lazy"
+          fetchpriority="high"
+        />
+      ))}
+    </div>
+
     <p>{t('page.thisPageDriftedOutOfOrbit')}</p>
     <p>{t('page.theRouteMayHaveChangedOr')}</p>
 

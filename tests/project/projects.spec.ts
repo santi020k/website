@@ -6,8 +6,7 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 // grouped into purpose chapters that the stage's aside links to.
 const categories = [
   { id: 'developer-tools', title: 'Developer tools', kicker: 'For builders' },
-  { id: 'apps', title: 'Apps', kicker: 'For everyday life' },
-  { id: 'experiments', title: 'Experiments', kicker: 'Ideas in public' }
+  { id: 'apps', title: 'Apps', kicker: 'For everyday life' }
 ] as const
 
 for (const width of [320, 375, 768, 1440]) {
@@ -77,7 +76,7 @@ for (const javaScriptEnabled of [true, false]) {
         await expect(page.locator(`#${category.id} h2 .mono-count`)).toHaveText(`(${count})`)
       }
 
-      for (const to of ['apps', 'experiments', 'developer-tools'] as const) {
+      for (const to of ['apps', 'developer-tools'] as const) {
         const link = navigation.locator(`a[href="#${to}"]`)
         await link.focus()
         await expect(link).toBeFocused()

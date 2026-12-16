@@ -1,0 +1,47 @@
+---
+title: "Doppel"
+seoTitle: "Doppel | App profiles for macOS"
+description: "A personal Mac utility for using work, client, and personal accounts side by side. Give each copy of an app its own name and Dock badge."
+brand:
+  primary: "#6329d9"
+  secondary: "#aa83ed"
+  surface: "#211733"
+role: "Creator"
+startingDate: "2026-12-10"
+liveDemoUrl: "https://github.com/santi020k/doppel-releases/releases"
+liveDemoName: "Doppel releases"
+kind: "project"
+purpose: "apps"
+technologies: ["Swift", "SwiftUI", "AppKit", "macOS"]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  alt: "Doppel’s overlapping white D shapes on a violet tile"
+focusAreas:
+
+- label: "Account switching"
+  description: "Recognize each copy by its name and Dock badge"
+- label: "Profile data"
+  description: "Keep a supported app’s files in a separate folder"
+relatedWriting:
+- post: "2026/one-mac-app-two-accounts"
+  label: "Why I built Doppel"
+
+---
+
+## A separate Dock icon for work
+
+I built Doppel for people who use the same Mac app in more than one role. Pick an installed app, name a copy for a client or account, and choose its badge. You can open either copy from the Dock. For Chrome, you can also create a named browser profile and use its Dock tile to focus its windows.
+
+## Check how your app handles sign-in
+
+Each copy has a distinct bundle identifier. Doppel can give supported Electron apps and Chromium and Firefox browsers separate profile folders. Sign-in behavior depends on the app, especially when a browser redirects you back after login. The detail view lets you record what worked and consult it the next time you create a copy.
+
+## Use it from Terminal
+
+With the CLI installed, run `doppel apps` to see installed apps, then `doppel inspect "App Name"` to review one before creating a copy. The graphical app and CLI share a library, so a copy created in one appears in the other.
+
+The free app and CLI target Apple silicon Macs running macOS 14 or later. [Find Doppel releases on GitHub](https://github.com/santi020k/doppel-releases/releases).

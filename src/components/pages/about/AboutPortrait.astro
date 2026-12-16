@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import Zero from '@/assets/brand/zero/headphones.png'
+import Santi from '@/assets/photos/home/santiago-smiling.webp'
+import { getLocale } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+
+const t = pageTranslator(getLocale(Astro.url.pathname))
+const sizes = '(min-width: 52rem) 26rem, (min-width: 34rem) 51vw, min(22rem, 90vw)'
+const widths = [320, 480, 640, 800]
+---
+
+<figure data-about-intro-photo="square">
+  <ScrollReveal animation="curtain" duration="scene">
+    <div class="mono-frame" aria-live="polite" aria-atomic="true">
+      <Image src={Santi} alt={t('page.portraitOfSantiagoMolinaSmiling')} data-about-santi widths={widths} sizes={sizes} format="webp" quality={82} loading="lazy" />
+      <Image src={Zero} alt={t('about.photo.zeroAlt')} data-about-zero aria-hidden="true" widths={widths} sizes={sizes} format="webp" quality={82} loading="lazy" />
+    </div>
+    <button class="mono-pill" data-about-switch data-tone="paper" type="button" hidden>
+      <span data-return-label={t('about.photo.backToSanti')}>{t('about.photo.meetZero')}</span>
+      <Icon name="arrow-right-left" size="sm" />
+    </button>
+  </ScrollReveal>
+</figure>
+
+<script>
+  const setupPortrait = () => {
+    const frame = document.querySelector('[data-about-intro-photo="square"]')
+    const santi = frame?.querySelector<HTMLImageElement>('[data-about-santi]')
+    const zero = frame?.querySelector<HTMLImageElement>('[data-about-zero]')
+    const button = frame?.querySelector<HTMLButtonElement>('[data-about-switch]')
+    const label = button?.querySelector<HTMLElement>('[data-return-label]')
+    const back = label?.dataset.returnLabel
+    if (!santi || !zero || !button || !button.hidden || !label || !back) return
+    const meet = label.textContent
+
+    // Keep the original photo usable if the alternate portrait never loads.
+    const enableSwitch = () => {
+      button.hidden = false
+      button.addEventListener('click', () => {
+        const showZero = zero.ariaHidden === 'true'
+        zero.ariaHidden = String(!showZero)
+        santi.ariaHidden = String(showZero)
+        label.textContent = showZero ? back : meet
+      })
+    }
+
+    if (zero.naturalWidth) enableSwitch()
+    else zero.addEventListener('load', enableSwitch, { once: true })
+  }
+
+  document.addEventListener('astro:page-load', setupPortrait)
+</script>

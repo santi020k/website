@@ -93,6 +93,15 @@
 }
 
 @container mono-stage (width < 40rem) {
+  [data-speaking-guide] ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    margin-top: 0;
+  }
+  [data-speaking-guide] a {
+    align-items: center;
+    min-height: 2.75rem;
+  }
   [data-speaking-profile] {
     grid-template-columns: calc(3.25 * var(--u)) minmax(0, 1fr);
   }
@@ -100,6 +109,13 @@
     grid-column: 1 / -1;
     justify-content: start;
     text-align: left;
+  }
+}
+
+@container mono-stage (width < 18rem) {
+  [data-speaking-guide] ol,
+  [data-speaking-profile] {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -715,7 +731,8 @@
   min-width: 0;
   margin: 0;
   color: #fff;
-  font-size: clamp(1.75rem, 3vw, calc(3 * var(--u)));
+  font-size: min(clamp(1.75rem, 3vw, calc(3 * var(--u))), 12cqi);
+  hyphens: manual;
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -786,6 +803,28 @@
   [data-speaking-band-heading],
   [data-speaking-band-row] {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Keep the caption clear of the community mark and let each fact use the
+   full line when the visitor increases text size on a narrow screen. */
+@container mono-band (width < 24rem) {
+  [data-speaking-band-cover] .mono-chip {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    max-width: 100%;
+    padding: 0;
+    margin-top: 0.875rem;
+    background: transparent;
+    color: #fff;
+  }
+  [data-speaking-band-cover] [data-year-mark-period] {
+    color: var(--color-mono-violet);
+  }
+  [data-speaking-band-impact] li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
   }
 }
 

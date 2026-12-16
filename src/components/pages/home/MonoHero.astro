@@ -142,7 +142,9 @@ const nameLines = ['Santiago', 'Molina'].map(line => {
     </ul>
 
     <div data-mono-hero-intro data-home-hero-intro>
-      <p data-mono-hero-statement>{t('home.hero.title')} {t('home.hero.connective')} {t('home.hero.emphasis')} {t('home.hero.ending')}</p>
+      <p data-mono-hero-statement>
+        {t('home.hero.title')} <span>{t('home.hero.connective')} {t('home.hero.emphasis')} {t('home.hero.ending')}</span>
+      </p>
       <p data-mono-hero-description>{t('home.hero.description')}</p>
       <div data-mono-hero-actions>
         <a class="mono-pill" href={localizePath(siteConfig.contact.workWithMe, pageLocale)}><RollText>{t('shared.letSTalk')}</RollText></a>
@@ -189,12 +191,12 @@ const nameLines = ['Santiago', 'Molina'].map(line => {
         </span>
       ))}
     </h1>
-  </div>
 
-  <a data-mono-hero-scroll href="#home-work">
-    <span>{t('home.mono.hero.scroll')}</span>
-    <ArrowExchange direction="down" />
-  </a>
+    <a data-mono-hero-scroll data-text-link href="#home-work">
+      <span data-mono-hero-arrow><ArrowExchange direction="down" /></span>
+      <span data-text-link-label>{t('home.mono.hero.scroll')}</span>
+    </a>
+  </div>
 </section>
 </div>
 

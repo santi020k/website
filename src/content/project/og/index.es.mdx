@@ -5,16 +5,16 @@ description: "Creé un proceso de imágenes Open Graph independiente del renderi
 cardDescription: "Genera imágenes Open Graph con tu propio sistema visual. Compilaciones predecibles con caché, generación paralela y verificaciones en CI."
 impactMetrics: ["Genera SVG, PNG, WebP, JPEG y AVIF mediante renderizadores propios de cada proyecto", "Admite Astro, Next.js, Node.js, monorepos, colecciones Markdown y datos de CMS sin un runtime de framework", "Incluye huellas deterministas, concurrencia limitada, limpieza registrada y verificación de CI de solo lectura"]
 coverImage:
-  alt: "Logotipo de OG sobre una portada verde oscura"
+  alt: "Dos montañas en tonos menta y turquesa y un sol verde lima en el icono verde oscuro de OG"
 focusAreas:
   - label: "Generación de imágenes"
-    description: "Configuración tipada con renderizadores Sharp y Satori"
+    description: "Cuatro plantillas y renderizadores propios con Sharp o Satori"
   - label: "Eficiencia de compilación"
     description: "Caché basada en contenido y trabajo paralelo limitado"
   - label: "Seguridad de los resultados"
     description: "Limpieza registrada y verificación repetible en CI"
 relatedWritingLabels: ["Notas de ingeniería", "Ecosistema de herramientas"]
-sourceHash: "8526120845b0"
+sourceHash: "350723f32ef8"
 ---
 
 import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
@@ -32,7 +32,7 @@ import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.as
 
 Creé `@santi020k/og` para separar dos responsabilidades que suelen venir juntas: la mecánica de generar imágenes sociales y las decisiones visuales que hacen que esas imágenes pertenezcan a un producto.
 
-El paquete gestiona rutas, formatos de salida, caché, concurrencia, limpieza y verificación. El proyecto consumidor aporta su contenido, recursos, fuentes, composición de tarjetas y renderizador. Ese límite hace reutilizable el proceso sin convertir cada marca en una plantilla predeterminada.
+El adelanto del rediseño muestra la plantilla de producto. La tarjeta de la derecha es una imagen generada por el mismo paquete que presenta la página. Cada proyecto puede empezar con una de las cuatro plantillas, cambiar los colores y la tipografía o usar su propio renderizador. En todos los casos, el paquete gestiona la caché, el trabajo en paralelo, la limpieza y la verificación.
 
 </ProjectContextLead>
 

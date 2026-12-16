@@ -89,7 +89,7 @@ test('PostLens uses the shared opening and retains its release qualifications', 
 })
 
 for (const theme of ['light', 'dark']) {
-  test(`Lumen context lead preserves both opening paragraphs in ${theme}`, async ({ page }) => {
+  test(`Lumen context lead preserves the library history and platform details in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.addInitScript(value => {
       localStorage.setItem('theme', value)
@@ -106,8 +106,12 @@ for (const theme of ['light', 'dark']) {
     await expect(opening.getByText('Project notes', { exact: true })).toBeVisible()
     await expect(opening.getByText('Active project', { exact: true })).toBeVisible()
     await expect(page.locator('[data-content-notes]')).toHaveCount(0)
-    await expect(paragraphs).toHaveCount(2)
-    await expect(paragraphs.first()).toContainText(
+    await expect(paragraphs).toHaveCount(3)
+    await expect(paragraphs.first().getByRole('link', { name: 'Gelato UI' })).toHaveAttribute(
+      'href',
+      'https://github.com/santi020k/gelato-ui'
+    )
+    await expect(paragraphs.nth(1)).toContainText(
       'React Native, SwiftUI, and Jetpack Compose extend the foundations into native interfaces.'
     )
     await expect(paragraphs.last()).toContainText(

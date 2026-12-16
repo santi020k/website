@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"
+     role="img" aria-labelledby="title desc">
+  <title id="title">RoadScore · Cruise</title>
+  <desc id="desc">A winding road draws an S between the legs of a winged R.</desc>
+  <path fill="#382BFA" fill-rule="evenodd"
+        transform="translate(60 60) scale(0.834) skewX(-14) translate(-37 -23.5)"
+        d="M-40 -34C-8 -12 24 -26 50 -26C78 -26 94 -13 94 12Q94 35 70 45Q80 65 101 81H59C88 58 20 53 56 34C1 47 51 65 19 81H-9Q0 63 0 49V10Q-36 11 -40 -34ZM24.65 1.3499999999999996a9.35 9.35 0 1 1 18.7 0v16.3a9.35 9.35 0 1 1 -18.7 0ZM52.65 -1.6500000000000004a9.35 9.35 0 1 1 18.7 0v16.3a9.35 9.35 0 1 1 -18.7 0Z"/>
+</svg>

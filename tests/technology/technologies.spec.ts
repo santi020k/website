@@ -22,11 +22,18 @@ test.describe('Technologies index page', () => {
     })
 
     await expect(counters.first().locator('[data-blog-counter-value]')).toHaveText(String(total))
-    await expect(mostRecurring.locator('[data-blog-counter-value]')).toHaveText('21entries')
-    await expect(mostRecurring.locator('[data-blog-counter-description]')).toHaveText('Listed in 21 entries')
+    const count = await page
+      .locator('a[href="/technologies/typescript/"] [data-technology-project-count]')
+      .textContent()
+    const entries = Number.parseInt(count ?? '', 10)
+
+    expect(entries).toBeGreaterThan(0)
+    await expect(mostRecurring.locator('[data-blog-counter-value]')).toHaveText(`${entries}entries`)
+    await expect(mostRecurring.locator('[data-blog-counter-description]')).toHaveText(`Listed in ${entries} entries`)
     await mostRecurring.getByRole('link', { name: 'Explore the evidence', exact: true }).click()
     await expect(page).toHaveURL(/\/technologies\/typescript\/$/u)
-    await expect(page.locator('[data-technology-project]')).toHaveCount(21)
+    await expect(page.locator('[data-technology-project]')).toHaveCount(entries)
+    await expect(page.locator('[data-technology-project][href="/portfolio/el-culto/"]')).toBeVisible()
   })
 
   test('should render technology group labels', async ({ page }) => {

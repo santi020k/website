@@ -152,18 +152,21 @@
 }
 
 [data-mono-stage-title] {
+  /* The opening's container includes both gutters. Leave room for them when
+     the reader enlarges text and a single word fills the available width. */
+  --stage-word-limit: calc((100cqi - 2 * var(--mono-gutter)) / (var(--title-word) * 0.56));
   grid-column: 1 / -1;
   max-width: 100%;
   margin: 0;
   /* The longest word sets the ceiling, so "Desarrollador" still fits (MonoStage --title-word). */
-  font-size: min(calc(9 * var(--u)), 12.5cqi, calc(100cqi / (var(--title-word) * 0.6)));
-  line-height: 0.9;
+  font-size: min(calc(9 * var(--u)), 12.5cqi, var(--stage-word-limit));
+  line-height: 0.97;
   letter-spacing: -0.055em;
   overflow-wrap: break-word;
 }
 
 [data-mono-stage][data-size="display"] [data-mono-stage-title] {
-  font-size: min(calc(6 * var(--u)), 9cqi, calc(100cqi / (var(--title-word) * 0.6)));
+  font-size: min(calc(6 * var(--u)), 9cqi, var(--stage-word-limit));
   line-height: 0.96;
   letter-spacing: -0.05em;
 }
@@ -249,7 +252,7 @@
     margin-block: 0.5rem 0;
   }
   [data-mono-stage-title] {
-    font-size: min(calc(9 * var(--u)), 15cqi, calc(100cqi / (var(--title-word) * 0.6)));
+    font-size: min(calc(9 * var(--u)), 15cqi, var(--stage-word-limit));
   }
 }
 
@@ -401,6 +404,7 @@
 /* ─── Section heading ───────────────────────────────────────────────────────── */
 [data-mono-head] {
   --u: var(--mono-rem);
+  --head-width: calc(100cqi - 2 * var(--mono-gutter));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: end;
@@ -409,7 +413,9 @@
 }
 
 [data-mono-head][data-has-aside] {
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, calc(24 * var(--u)));
+  --aside-width: calc(24 * var(--u));
+  --head-width: calc(100cqi - 3 * var(--mono-gutter) - var(--aside-width));
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, var(--aside-width));
 }
 
 [data-mono-head] > .mono-kicker {
@@ -421,19 +427,18 @@
   margin: 0;
 }
 
-/* The display size yields to the longest word (MonoHeading --title-word), as on the stage:
-   the sheet's width less its gutters, shared by that many letters. Zero specificity beyond the
-   class, so a page that sets its own title size keeps it. */
+/* SplitText keeps each word together. Reserve the aside before sizing the
+   longest word, including at the point where the two columns first fit. */
 :where([data-mono-head][data-size="title"]) > .mono-title {
   font-size: min(
     clamp(3rem, 7.5vw, calc(7.5 * var(--mono-rem))),
-    calc((100cqi - 2 * var(--mono-gutter)) / (var(--title-word, 1) * 0.55))
+    calc(var(--head-width) / (var(--title-word, 1) * 0.55))
   );
 }
 
 [data-mono-head][data-size="statement"] > :is(h2, h3) {
   color: hsl(var(--ink));
-  font-size: clamp(1.75rem, 3.4vw, calc(3.25 * var(--u)));
+  font-size: min(clamp(1.75rem, 3.4vw, calc(3.25 * var(--u))), calc(var(--head-width) / 5.5));
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -466,6 +471,7 @@
 
 @container (width < 52rem) {
   [data-mono-head][data-has-aside] {
+    --head-width: calc(100cqi - 2 * var(--mono-gutter));
     grid-template-columns: minmax(0, 1fr);
   }
 }

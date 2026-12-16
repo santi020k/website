@@ -1,0 +1,63 @@
+---
+title: "Snake"
+description: "Un ejercicio de entrevista técnica de 2023 que volví a diseñar para jugar en el navegador con teclado o controles táctiles."
+cardDescription: "Un ejercicio de entrevista de 2023 que vuelve como un arcade de bolsillo."
+coverImage:
+  alt: "El arcade de Snake con una serpiente verde lima y un diamante violeta sobre una cuadrícula oscura"
+impactMetrics:
+  - "Admite teclado, gestos y botones de dirección en pantalla"
+  - "Guarda un récord personal para cada una de las tres velocidades"
+focusAreas:
+- label: "Diseño del arcade"
+  description: "Un logotipo original, un tablero de alto contraste y un marcador"
+- label: "Controles"
+  description: "Teclado, gestos táctiles y botones de dirección en pantalla"
+- label: "Récords"
+  description: "Tres velocidades y un récord personal para cada una"
+
+sourceHash: "b71927bc54ed"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="snake" headingId="from-interview-exercise-to-arcade">
+
+## De ejercicio de entrevista a arcade
+
+Hice el primer Snake para una entrevista técnica en febrero de 2023. Empecé con JavaScript puro y luego hice una versión con Next.js para ver hasta dónde podía llevar el ejercicio.
+
+En 2026 retomé el ejercicio como un pequeño arcade para móviles y ordenadores. Pude trabajar en aspectos que rara vez caben en una entrevista, como los controles para distintos dispositivos, un marcador claro y las ganas de volver a jugar.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Cómo se juega", href: "#playing-the-arcade" },
+    { label: "Por qué lo conservé", href: "#why-i-kept-it" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="snake"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Cómo se juega
+
+</ProjectSectionHeading>
+
+El juego usa un tablero dibujado en Canvas y admite teclado, gestos y botones en pantalla. Cada diamante suma diez puntos y añade un segmento. Puedes pausar la partida, elegir entre tres velocidades e intentar mejorar el récord local de cada una.
+
+<ProjectSectionHeading>
+
+### Por qué lo conservé
+
+</ProjectSectionHeading>
+
+Las dos versiones muestran etapas distintas de la misma idea. La [revisión de 2023](https://github.com/santi020k/snake/tree/47977c9) conserva el código y las capturas de la entrevista. El archivo jugable muestra qué cambié al diseñarlo para jugar varias partidas.

@@ -1,41 +1,39 @@
-const ICO_DIRECTORY_SIZE = 22
+const HEADER_BYTES = 6
+const ENTRY_BYTES = 16
 
 /**
- * @param {Buffer} png
- * @param {number} size
+ * Store each PNG at its native resolution so a browser can choose its tab size.
+ * @param {{ png: Buffer, size: number }[]} images
  * @returns {Buffer}
  */
-export const encodePngIco = (png, size) => {
-  if (!Buffer.isBuffer(png)) throw new TypeError('ICO source must be a PNG buffer')
+export const encodePngIco = images => {
+  if (!images.length) throw new RangeError('An ICO needs at least one image')
 
-  if (!Number.isInteger(size) || size < 1 || size > 256) {
-    throw new RangeError('ICO size must be an integer between 1 and 256')
-  }
-
-  const directory = Buffer.alloc(ICO_DIRECTORY_SIZE)
-  const encodedSize = size === 256 ? 0 : size
-
-  directory.writeUInt16LE(0, 0)
+  const directory = Buffer.alloc(HEADER_BYTES + ENTRY_BYTES * images.length)
+  let offset = directory.length
 
   directory.writeUInt16LE(1, 2)
+  directory.writeUInt16LE(images.length, 4)
 
-  directory.writeUInt16LE(1, 4)
+  for (const [index, { png, size }] of images.entries()) {
+    if (!Buffer.isBuffer(png)) throw new TypeError('ICO source must be a PNG buffer')
 
-  directory.writeUInt8(encodedSize, 6)
+    if (!Number.isInteger(size) || size < 1 || size > 256) {
+      throw new RangeError('ICO size must be an integer between 1 and 256')
+    }
 
-  directory.writeUInt8(encodedSize, 7)
+    const entry = HEADER_BYTES + index * ENTRY_BYTES
+    const encodedSize = size === 256 ? 0 : size
 
-  directory.writeUInt8(0, 8)
+    directory.writeUInt8(encodedSize, entry)
+    directory.writeUInt8(encodedSize, entry + 1)
+    directory.writeUInt16LE(1, entry + 4)
+    directory.writeUInt16LE(32, entry + 6)
+    directory.writeUInt32LE(png.length, entry + 8)
+    directory.writeUInt32LE(offset, entry + 12)
 
-  directory.writeUInt8(0, 9)
+    offset += png.length
+  }
 
-  directory.writeUInt16LE(1, 10)
-
-  directory.writeUInt16LE(32, 12)
-
-  directory.writeUInt32LE(png.length, 14)
-
-  directory.writeUInt32LE(ICO_DIRECTORY_SIZE, 18)
-
-  return Buffer.concat([directory, png])
+  return Buffer.concat([directory, ...images.map(image => image.png)])
 }

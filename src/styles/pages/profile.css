@@ -522,6 +522,10 @@
   [data-profile-manifesto-line] {
     grid-template-columns: minmax(0, 1fr);
   }
+  [data-profile-manifesto-line] h3 {
+    /* “Retroalimentación” is a single masked word on the Spanish page. */
+    font-size: min(2rem, calc((100cqi - 2 * var(--mono-gutter)) / 7.3));
+  }
   [data-profile-manifesto-line] p {
     grid-column: 1;
   }
@@ -549,6 +553,7 @@
 
 [data-profile-pair] > li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 1rem;
   padding-top: 1.25rem;

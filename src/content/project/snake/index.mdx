@@ -1,0 +1,82 @@
+---
+title: "Snake"
+description: "A technical interview exercise from 2023, redesigned as a browser arcade with keyboard and touch controls."
+cardDescription: "An interview exercise from 2023, brought back as a pocket arcade."
+brand:
+  primary: "#58408b"
+  secondary: "#d9ff54"
+  surface: "#191b18"
+role: "Creator"
+startingDate: "2023-02-28"
+endingDate: "2023-02-28"
+updatedDate: "2026-12-12"
+githubUrl: "https://github.com/santi020k/snake"
+liveDemoUrl: "https://snake.santi020k.com/"
+kind: "project"
+purpose: "experiments"
+status: "archived"
+notesLayout: "context-lead"
+impactMetrics:
+  - "Supports keyboard, swipe, and on-screen direction controls"
+  - "Saves a separate personal best for each of the three speeds"
+technologies: ["JavaScript", "CSS", "HTML", "Canvas API", "Cloudflare Workers"]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  logoSurface: "dark"
+  alt: "The Snake arcade with a lime-green snake and a violet diamond on a dark grid"
+focusAreas:
+- label: "Arcade design"
+  description: "An original snake mark, a high-contrast game board, and a running score"
+- label: "Game controls"
+  description: "Keyboard, swipe, and on-screen direction controls"
+- label: "Replay"
+  description: "Three speeds and a personal best for each"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="snake" headingId="from-interview-exercise-to-arcade">
+
+## From interview exercise to arcade
+
+I built the original Snake for a technical interview in February 2023. I started in vanilla JavaScript and then made a Next.js version to see how far I could take the exercise.
+
+In 2026, I returned to the exercise as a small arcade game for phones and desktops. The remake gave me a chance to work on the parts an interview rarely has time for, including input across devices, a clear score display, and replay.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Playing the arcade", href: "#playing-the-arcade" },
+    { label: "Why I kept it", href: "#why-i-kept-it" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="snake"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Playing the arcade
+
+</ProjectSectionHeading>
+
+The game runs in a Canvas board with keyboard, swipe, and on-screen controls. Each diamond earns ten points and adds a segment. You can pause a round, choose from three speeds, and try to beat the best score saved for that speed in your browser.
+
+<ProjectSectionHeading>
+
+### Why I kept it
+
+</ProjectSectionHeading>
+
+The two versions show different stages of the same idea. The [2023 revision](https://github.com/santi020k/snake/tree/47977c9) preserves the interview implementation and screenshots. The playable archive shows what I changed when I built it for repeat play.

@@ -1,0 +1,72 @@
+---
+title: "Unsaid"
+description: "Un experimento para aprender sobre IA a través de una aplicación bilingüe de escritura anónima."
+coverImage:
+  alt: "Logotipo de Unsaid con un acento amarillo sobre fondo negro"
+previews:
+  description: "El archivo en vivo con una vista previa privada de ejemplo."
+  images:
+    - alt: "Formulario de Unsaid con botón de vista previa y una publicación de ejemplo"
+      title: "Vista previa en el navegador"
+      caption: "La vista previa aparece junto a las publicaciones de ejemplo y se borra al salir."
+impactMetrics:
+  - "Exploré la validación automatizada y la traducción en una aplicación bilingüe"
+  - "Conservé la experiencia de lectura y escritura en una vista previa privada"
+focusAreas:
+  - label: "Experimentos con IA"
+    description: "Validación y traducción de contenido en la aplicación original"
+  - label: "Escritura anónima"
+    description: "Publicaciones bilingües de ejemplo y una vista previa privada"
+sourceHash: "bcaaa8a2538d"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="unsaid" headingId="learning-through-an-anonymous-writing-app">
+
+## Aprender con una aplicación de escritura anónima
+
+Creé Unsaid como un experimento de IA. Una aplicación sencilla para compartir observaciones breves de forma anónima me permitió probar el desarrollo asistido por IA, la validación de contenido y la traducción.
+
+</ProjectContextLead>
+
+<ProjectPreviews projectId="unsaid">
+
+### Dentro del producto
+
+</ProjectPreviews>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Qué puedes probar", href: "#what-you-can-try" },
+    { label: "Por qué lo archivé", href: "#why-i-archived-it" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="unsaid"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Qué puedes probar
+
+</ProjectSectionHeading>
+
+Lee las publicaciones de ejemplo en inglés o español y escribe una observación breve para ver cómo quedaría publicada. La vista previa se queda en la página hasta que sales.
+
+El experimento original combinaba una interfaz en Astro con una API de Hono en Cloudflare Workers. El archivo usa páginas estáticas para las publicaciones y una vista previa que funciona en el navegador. Así se puede probar la interacción sin operar un servicio de publicaciones públicas.
+
+<ProjectSectionHeading>
+
+### Por qué lo archivé
+
+</ProjectSectionHeading>
+
+Unsaid fue un espacio para aprender y probar ideas. Cuando terminé de explorar lo que me interesaba, archivé el proyecto y dejé una demo de la experiencia.

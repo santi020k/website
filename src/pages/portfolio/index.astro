@@ -22,10 +22,12 @@ const t = collectionTranslator(locale)
 const allProjects = (await getCachedProjects()).sort(collectionRelevanceSortProjects)
 const localize = (projects: typeof allProjects) =>
   Promise.all(projects.map(project => localizeProject(project, locale)))
-// Every case study, strongest first: client work, then independent builds.
+// Each collection keeps the relevance order. Archived builds live on /projects/.
 const selectedWork = await localize(allProjects.filter(project => project.data.kind === 'work'))
-const selectedProjects = await localize(allProjects.filter(project => project.data.kind === 'project'))
-const caseStudyCount = selectedWork.length + selectedProjects.length
+const independentProjects = allProjects.filter(project => project.data.kind === 'project')
+const selectedProjects = await localize(independentProjects.filter(project => project.data.status === 'active'))
+const community = await localize(allProjects.filter(project => project.data.kind === 'community'))
+const hasArchive = independentProjects.some(project => project.data.status === 'archived')
 const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
 
 const collections = [
@@ -52,9 +54,22 @@ const collections = [
     linkLabel: t('collection.allIndependentProjects'),
     projects: selectedProjects,
     summary: t('collection.openSourceAndSelfDirectedWork')
+  },
+  {
+    count: community.length,
+    description: t('portfolio.communityDescription'),
+    href: localizePath('/speaking/', locale),
+    id: 'community',
+    label: t('shared.community'),
+    kicker: t('portfolio.communityLocation'),
+    lead: t('portfolio.communityLead'),
+    linkLabel: t('collection.speakingAndCommunity'),
+    projects: community,
+    summary: t('portfolio.communitySummary')
   }
 ].filter(collection => collection.count > 0)
 
+const caseStudyCount = collections.reduce((total, collection) => total + collection.count, 0)
 const caseStudyLabel = (count: number) => (count === 1 ? t('collection.caseStudy8') : t('collection.caseStudies'))
 
 const breadcrumbs = [
@@ -126,6 +141,9 @@ const breadcrumbs = [
           <p data-portfolio-group-lead>{collection.lead}</p>
           <p>{collection.summary}</p>
           <a class="mono-text-link" href={collection.href}><RollText>{collection.linkLabel}</RollText> <ArrowExchange direction="right" /></a>
+          {collection.id === 'independent-builds' && hasArchive && (
+            <a class="mono-text-link" href={localizePath('/projects/#archive', locale)}><RollText>{t('collection.archivedProjects')}</RollText> <ArrowExchange direction="right" /></a>
+          )}
         </MonoHeading>
         <PortfolioRows labelledBy={`${collection.id}-heading`} projects={collection.projects} />
       </section>

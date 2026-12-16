@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
-for (const slug of ['lumen-ui', 'postlens', 'smith-commerce']) {
+for (const slug of ['lumen-ui', 'postlens', 'smith-commerce', 'stickers']) {
   for (const theme of ['light', 'dark']) {
     test(`${slug} previews keep complete images and captions readable in ${theme}`, async ({ page }) => {
       await page.addInitScript(value => {
@@ -66,6 +66,12 @@ for (const slug of ['lumen-ui', 'postlens', 'smith-commerce']) {
 
 for (const { slug, chapter, nextSection, introParagraphs } of [
   {
+    slug: 'stickers',
+    chapter: 'A reply for the group chat',
+    nextSection: 'Outcomes',
+    introParagraphs: 2
+  },
+  {
     slug: 'smith-commerce',
     chapter: 'F.W. Webb: building the purchasing experience',
     nextSection: 'The purchasing challenge',
@@ -81,7 +87,7 @@ for (const { slug, chapter, nextSection, introParagraphs } of [
     slug: 'lumen-ui',
     chapter: 'A shared language for web and native interfaces',
     nextSection: 'Outcomes',
-    introParagraphs: 2
+    introParagraphs: 3
   }
 ]) {
   test(`${slug} introduces its gallery within the relevant chapter`, async ({ page }) => {
@@ -149,7 +155,7 @@ test('Smith identifies Webb screenshots as development previews', async ({ page 
 test('PostLens distinguishes development screens and generated samples from the store release', async ({ page }) => {
   await page.goto('/portfolio/postlens/')
   const previews = page.getByRole('region', { name: 'Inside the product' })
-  await expect(previews).toContainText('PostLens 2 workflow previews captured during development')
+  await expect(previews).toContainText('PostLens redesign previews captured during development')
   await expect(previews).toContainText('Sample photos are AI-generated')
   await expect(previews).toContainText('gallery scores are illustrative')
   await expect(previews).toContainText('appearance may vary from the released app')
@@ -158,7 +164,7 @@ test('PostLens distinguishes development screens and generated samples from the 
 test.describe('Product previews without client JavaScript', () => {
   test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' })
 
-  for (const slug of ['lumen-ui', 'postlens', 'smith-commerce']) {
+  for (const slug of ['lumen-ui', 'postlens', 'smith-commerce', 'stickers']) {
     test(`${slug} retains its screenshots and captions`, async ({ page }) => {
       await page.goto(`/portfolio/${slug}/#product-previews`)
       const previews = page.getByRole('region', { name: 'Inside the product' })

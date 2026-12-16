@@ -1,9 +1,9 @@
 @reference "../global.css";
 
 /* ─── /portfolio/ (and /es/portfolio/) ────────────────────────────────────────
- * A MonoStage with the two collections as a numbered index, then one white sheet with
+ * A MonoStage with the collections as a numbered index, then one white sheet with
  * every case study as a text-first index (PortfolioRows), client work first, and the
- * shared contact panel. The rows have their own stylesheet (portfolio-rows.css).
+ * shared contact panel. The rows have their own stylesheet (components/index-row.css).
  * ─────────────────────────────────────────────────────────────────────────── */
 
 /* Stage index: the collections, numbered, with counts and a line each. /projects/ imports this

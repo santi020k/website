@@ -9,6 +9,7 @@ description: 'Common React interview questions decoded: what they really test, h
 links:
   event: https://www.meetup.com/react-js-medellin/events/298624910/
   slides: https://interviews.santi020k.com/1
+  source: https://github.com/santi020k/interviews
   video: https://www.youtube.com/watch?v=UtBZP93cOUs
 tags:
   - React

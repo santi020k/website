@@ -28,6 +28,21 @@ test('the stage names Santiago and keeps the statement, disciplines, and actions
   await expect(hero.getByRole('link', { name: 'Scroll down' })).toHaveAttribute('href', '#home-work')
 })
 
+for (const [width, height] of [
+  [768, 1024],
+  [1280, 720]
+] as const) {
+  test(`the scroll link clears the curved sheet and reaches Work at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+
+    await page.getByRole('link', { name: 'Scroll down' }).click()
+    await expect(page).toHaveURL('/#home-work')
+    await expect(page.locator('#work-heading')).toBeInViewport()
+  })
+}
+
 test('the sheet connects real work, writing, and contact destinations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
@@ -99,35 +114,65 @@ test('section counts and labels stay out of accessible names', async ({ page }) 
   await expect(mainMenuWork).toBeVisible()
 })
 
+const measureHomeLayout = (page: Page, textSize: number) =>
+  page.evaluate(async size => {
+    document.documentElement.style.fontSize = `${size}%`
+    await document.fonts.ready
+
+    const displayText = document.querySelectorAll(
+      '[data-mono-hero-line], [data-mono-home] :is(.mono-title, .mono-statement)'
+    )
+    const overflow = [...displayText]
+      .filter(title => title.scrollWidth > Math.min(title.clientWidth, title.parentElement?.clientWidth ?? 0) + 1)
+      .map(heading => heading.id || heading.textContent)
+    const work = document.getElementById('work-heading')
+
+    if (!work?.querySelector('.mono-count')) throw new Error('Missing Work heading or count')
+
+    const workLines = work.clientHeight / Number.parseFloat(getComputedStyle(work).lineHeight)
+    const rowTops = new Map<number, number>()
+    const misplaced = [...document.querySelectorAll('#home-stats [data-ui-animated-number-output]')].flatMap(value => {
+      const card = value.closest('li')?.getBoundingClientRect()
+      const number = value.getBoundingClientRect()
+
+      if (!card) throw new Error('Missing impact card')
+
+      // Labels may wrap, but the numbers in each row should still line up.
+      const top = rowTops.get(card.top) ?? number.top
+
+      rowTops.set(card.top, top)
+
+      return value.getClientRects().length !== 1 || number.right > card.right + 1 || Math.abs(number.top - top) > 1
+        ? [value.textContent]
+        : []
+    })
+
+    return { width: document.documentElement.scrollWidth, overflow, workLines, misplaced }
+  }, textSize)
+
 for (const locale of ['en', 'es'] as const) {
   for (const theme of ['light', 'dark'] as const) {
-    test(`the home reflows without overflow or clipped names in ${locale}, ${theme}`, async ({ page }) => {
+    test(`home headings and figures reflow without clipping in ${locale}, ${theme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.goto(`${prefixes[locale]}/`)
 
       for (const [width, textSize] of [
         [320, 100],
+        [320, 200],
         [390, 200],
         [768, 100],
+        [1024, 100],
         [1024, 200],
         [1440, 100]
       ] as const) {
         await page.setViewportSize({ width, height: 900 })
-        await page.evaluate(async size => {
-          document.documentElement.style.fontSize = `${size}%`
-          await document.fonts.ready
-        }, textSize)
+        const layout = await measureHomeLayout(page, textSize)
+        const size = `${width}px at ${textSize}%`
 
-        expect(
-          await page.evaluate(() => document.documentElement.scrollWidth),
-          `${width}px at ${textSize}%`
-        ).toBeLessThanOrEqual(width)
-
-        const clipped = await page
-          .locator('[data-mono-hero-line]')
-          .evaluateAll(lines => lines.some(line => line.scrollWidth > line.clientWidth + 1))
-
-        expect(clipped, `name lines at ${width}px and ${textSize}%`).toBe(false)
+        expect(layout.width, size).toBeLessThanOrEqual(width)
+        expect(layout.overflow, `overflowing display text at ${size}`).toEqual([])
+        expect(layout.workLines, `work title and count at ${size}`).toBeCloseTo(1, 1)
+        expect(layout.misplaced, `wrapped or misaligned impact figures at ${size}`).toEqual([])
       }
 
       await page.setViewportSize({ width: 1280, height: 900 })

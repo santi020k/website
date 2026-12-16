@@ -164,12 +164,31 @@ test.describe('Portfolio page', () => {
     await expect(page).toHaveTitle(/Portfolio/)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
-    // Ensure the two sections (Work and Projects) are listed
     const sections = page.locator('[data-portfolio-group]')
-    await expect(sections).toHaveCount(2)
+    await expect(sections).toHaveCount(3)
     await expect(sections.first().getByRole('link', { name: /Full work history/i })).toBeVisible()
-    await expect(sections.last().getByRole('link', { name: /All independent projects/i })).toBeVisible()
+    await expect(sections.nth(1).getByRole('link', { name: /All independent projects/i })).toBeVisible()
+    await expect(sections.last()).toHaveAccessibleName('Community')
   })
+
+  for (const { prefix, label } of [
+    { prefix: '', label: 'Community' },
+    { prefix: '/es', label: 'Comunidad' }
+  ]) {
+    test(`${prefix}/portfolio/ links to both community stories in the selected language`, async ({ page }) => {
+      await page.goto(`${prefix}/portfolio/`)
+      const section = page.getByRole('region', { name: label, exact: true })
+      const elCulto = section.getByRole('link', { name: /^El Culto /u })
+      const react = section.getByRole('link', { name: /^ReactJS Colombia /u })
+
+      await expect(section.locator('[data-portfolio-row]')).toHaveCount(2)
+      await expect(react).toHaveAttribute('href', `${prefix}/portfolio/react-js-colombia/`)
+      await expect(elCulto).toHaveAttribute('href', `${prefix}/portfolio/el-culto/`)
+      await elCulto.press('Enter')
+      await expect(page).toHaveURL(`${prefix}/portfolio/el-culto/`)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('El Culto.')
+    })
+  }
 
   test('technology index link should open the full toolkit', async ({ page }) => {
     await page.goto('/work/')
@@ -350,11 +369,14 @@ test.describe('Portfolio page', () => {
     await page.setViewportSize({ height: 720, width: 1280 })
     await page.goto('/portfolio/smith-commerce/')
 
-    const projectHero = page.locator('[data-case-cover] img')
+    const projectHero = page.locator('[data-case-cover] [data-case-screen="desktop"]')
+    const phone = page.locator('[data-case-cover] [data-case-screen="phone"]')
 
     await expectImageLoaded(projectHero)
+    await expectImageLoaded(phone)
 
     await expectImageAspectRatio(projectHero, 16 / 9)
+    await expectImageAspectRatio(phone, 780 / 1688)
 
     // Related case studies (CaseRelated) frame their 16:9 covers at 4:3 on every width.
     const relatedImage = page.locator('[data-case-related-card] img').first()

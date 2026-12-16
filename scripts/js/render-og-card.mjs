@@ -37,7 +37,6 @@ export const palette = {
   inkSoft: 'hsl(260, 18%, 27%)',
   brand: 'hsl(267, 77%, 42%)',
   brandSolid: 'hsl(267, 80%, 38%)',
-  logo: '#5a0fdb',
   night: 'hsl(258, 41%, 8%)',
   nightInk: 'hsl(262, 44%, 95%)',
   nightSoft: 'hsl(262, 12%, 68%)',
@@ -316,22 +315,10 @@ export const fitDisplay = (paragraphs, { height, leading = 0.92, lines, max, min
 // ---------------------------------------------------------------------------
 // Pieces
 // ---------------------------------------------------------------------------
-/** The `>_` mark, drawn rather than embedded so it stays crisp at any size. */
-const logoMark = (size = 44) =>
-  h(
-    'svg',
-    { width: size, height: size, viewBox: '0 0 128 128' },
-    h('rect', { width: 128, height: 128, rx: 28, fill: palette.logo }),
-    h('path', {
-      d: 'M40 44L64 64L40 84',
-      fill: 'none',
-      stroke: '#fff',
-      'stroke-width': 12,
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
-    }),
-    h('path', { d: 'M74 84H96', stroke: '#fff', 'stroke-width': 12, 'stroke-linecap': 'round' })
-  )
+// Each worker loads the same vector as the header once for all its social cards.
+const logoSvg = await readFile(new URL(import.meta.resolve('@santi020k/theme/assets/logos/logo-square.svg')))
+const logoSrc = `data:image/svg+xml;base64,${logoSvg.toString('base64')}`
+const logoMark = (size = 44) => h('img', { src: logoSrc, width: size, height: size })
 
 /**
  * (Label), with the drawn parentheses in brand violet.

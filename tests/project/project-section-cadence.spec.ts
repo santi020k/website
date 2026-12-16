@@ -12,7 +12,7 @@ const sections = [
 
 const lumenSections = [
   { id: 'goals', title: 'Goals' },
-  { id: 'what-lumen-4-brings-together', title: 'What Lumen 4 brings together' },
+  { id: 'what-lumen-brings-together', title: 'What Lumen brings together' },
   { id: 'technical-highlights', title: 'Technical highlights' },
   { id: 'used-in-this-website', title: 'Used in this website' },
   { id: 'why-it-matters', title: 'Why it matters' }

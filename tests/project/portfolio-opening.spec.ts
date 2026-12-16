@@ -3,6 +3,12 @@ import { expect, test } from '@playwright/test'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
 const collections = {
+  community: {
+    label: 'Community',
+    lead: 'There’s always room for one more.',
+    link: 'Speaking & Community',
+    href: '/speaking/'
+  },
   'independent-builds': {
     label: 'Independent builds',
     lead: 'Ideas turned into useful tools.',
@@ -44,7 +50,7 @@ for (const width of [320, 390, 768, 1440]) {
         'Work that shipped. Built to hold up.'
       )
       await expect(opening.locator('[data-mono-stage-meta]')).toContainText(`${rowCount} selected case studies`)
-      await expect(navigation.getByRole('link')).toHaveCount(2)
+      await expect(navigation.getByRole('link')).toHaveCount(Object.keys(collections).length)
       await expect(opening.getByRole('link', { name: 'View work history', exact: true })).toHaveAttribute(
         'href',
         '/work/'
@@ -54,8 +60,7 @@ for (const width of [320, 390, 768, 1440]) {
         await page.evaluate(size => {
           document.documentElement.style.fontSize = size
         }, fontSize)
-        for (const id of ['selected-work', 'independent-builds'] as const) {
-          const collection = collections[id]
+        for (const [id, collection] of Object.entries(collections)) {
           const section = page.locator(`#${id}`)
           const path = navigation.locator(`a[href="#${id}"]`)
           const count = await section.locator('[data-portfolio-row]').count()
@@ -119,7 +124,7 @@ test.describe('Portfolio paths without JavaScript', () => {
     })
   }
 
-  test('opens both collections with native keyboard navigation at narrow enlarged text', async ({ page }) => {
+  test('opens all collections with native keyboard navigation at narrow enlarged text', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/portfolio/')
@@ -128,14 +133,14 @@ test.describe('Portfolio paths without JavaScript', () => {
     })
     const navigation = page.getByRole('navigation', { name: 'Choose a case study collection' })
 
-    for (const id of ['independent-builds', 'selected-work']) {
+    for (const id of Object.keys(collections)) {
       await navigation.locator(`a[href="#${id}"]`).focus()
       await page.keyboard.press('Enter')
       await expect(page.locator(`#${id}`)).toBeFocused()
       await expect(page).toHaveURL(new RegExp(`/portfolio/#${id}$`, 'u'))
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
-    await expect(page.locator('[data-portfolio-row]')).toHaveCount(24)
+    await expect(page.locator('[data-portfolio-row][href^="/portfolio/eslint-config-"]')).toHaveCount(0)
     await page.getByRole('link', { name: 'Full work history', exact: true }).focus()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/work\/$/u)

@@ -68,6 +68,11 @@ metric attribution; these captures do not establish the current production state
   The captures use desktop and mobile layouts, with no customer account data.
   Sharp encodes the complete captures as WebP at quality 88; Astro creates delivery
   variants. The visible gallery description identifies the design as work in progress.
+- Stickers by Santi020k uses the local Astro build of `stickers.santi020k.com`.
+  Capture the Spanish home page at 1536 × 864 and the English preview at
+  `/en/#sticker-emma-yo-no-fui` at 390 × 844 with the dark chat background selected.
+  Both captures use a 2× device scale. Sharp resizes the desktop image to 1920 pixels
+  wide and encodes both complete screens as WebP at quality 88.
 
 PostLens captions deliberately identify version 2.0 as a development preview and
 disclose generated samples and illustrative scores. Recheck the public store

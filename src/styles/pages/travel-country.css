@@ -78,13 +78,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   [data-country-cover] {
-    width: min(100%, calc(10 * var(--u)));
+    width: min(42cqi, calc(10 * var(--u)));
     margin-top: 0.25rem;
-    padding: calc(1.25 * var(--u));
+    padding: min(5cqi, calc(1.25 * var(--u)));
   }
 }
 
-@container mono-stage (width < 22rem) {
+@container mono-stage (width < 20rem) {
   [data-country-facts] {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -244,6 +244,29 @@
   line-height: 1.6;
 }
 
+/* The fixed number column would leave only a few letters per line at enlarged text sizes. */
+@container mono-page (width < 24rem) {
+  [data-country-place-list] li,
+  [data-country-highlights] li {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@container mono-page (width < 18rem) {
+  [data-country-place-list] li,
+  [data-country-highlights] li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+  }
+  [data-country-empty] {
+    padding: 0.75rem;
+  }
+  [data-country-empty] h3 {
+    font-size: min(1.5rem, 10cqi);
+  }
+}
+
 /* Keep exploring: the next and previous countries as large rows. */
 [data-country-next] {
   container: country-next / inline-size;
@@ -395,6 +418,7 @@
 @container country-next (width < 18rem) {
   [data-country-next-link] {
     grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.375rem 0.75rem;
   }
   [data-country-next-tile] {
     display: none;
@@ -405,6 +429,8 @@
   }
   [data-country-next-arrow] {
     grid-column: 2;
+    width: min(3rem, 18cqi);
+    height: min(3rem, 18cqi);
   }
 }
 

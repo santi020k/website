@@ -1,0 +1,37 @@
+---
+title: "Why my WhatsApp stickers still speak Spanish"
+description: "I built a bilingual sticker gallery. A dog named Noah helped me decide what to translate, what to leave on the artwork and how to make both versions searchable."
+publishDate: "2026-12-15"
+tags: ["product-engineering", "astro"]
+coverImage:
+  src: "./cover.webp"
+  alt: "A white sticker with a lilac paw print peels away from a violet chat bubble"
+---
+
+“We ate the last empanada.”
+
+Noah is already licking his lips. There’s a little drool hanging from his tongue and an empanada just out of reach. Under his chin, in big yellow letters, he asks *¿Y mi parte?*
+
+“Where’s my share?” was easy enough to translate. A few stickers later, I got to *¡Qué oso!*
+
+## The message that comes first
+
+Here’s the message I wrote for the chat preview. “You sent that voice note to the family chat.”
+
+![Noah covers one eye with his paw above the words “¡Qué oso!”](./noah-que-oso.webp "That voice note was meant for one person.")
+
+In Colombia, *¡Qué oso!* is what you might say when you’re embarrassed. Translate it word for word and you get “What a bear!” Now you’ve got a dog, a bear and no idea who else heard the voice note.
+
+So I kept the Spanish lettering on the sticker. In the English gallery, the caption underneath reads “So embarrassing!” The line above it does most of the work. You know exactly why Noah has his paw over his face.
+
+## Finding a sticker in either language
+
+That decision gave me a useful test for the search box. A friend who remembers the yellow letters might type `que oso` without the accent. Someone who saw the English preview might type `embarrassing`. Both should get the same dog, whichever language the site is in.
+
+I put both captions, the pack name and a few keywords on each sticker’s card when Astro builds the page. The browser strips accents and punctuation from the search terms and the card text before comparing them. Try `Noah` and you’ll also find him in *La manada*, alongside Emma and Kloeh.
+
+## What goes into WhatsApp
+
+The download comes straight from the pack. At build time I take the individual WebP files out of the same `.wastickers` archive you can download as a whole. That gives me one copy of the drawing to keep up to date. I can rewrite a clumsy translation without having to touch a single pixel.
+
+You can [see the gallery and its chat previews](/portfolio/stickers/) or [get Noah’s pack on Sticker Maker](https://getstickerpack.com/stickers/santi020k-noah). If you do send that voice note to the wrong group, at least you know which sticker to send next.

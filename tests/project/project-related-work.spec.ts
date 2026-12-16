@@ -161,10 +161,21 @@ test('continuation shelf links navigate by pointer and keyboard without JavaScri
   }
 })
 
-test('a project without related entries has no empty shelf', async ({ page }) => {
-  await page.goto('/portfolio/react-js-colombia/')
-  await expect(page.locator('#related-work')).toHaveCount(0)
-  await expect(page.locator('[data-case-related]')).toHaveCount(0)
-  await expect(page.locator('[data-case-back]')).toHaveAccessibleName('Back to Speaking & Community')
-  await expect(page.locator('[data-case-back]')).toHaveAttribute('href', '/speaking/')
-})
+for (const prefix of ['', '/es']) {
+  test(`community stories link to one another and back to ${prefix}/portfolio/#community`, async ({ page }) => {
+    await page.goto(`${prefix}/portfolio/react-js-colombia/`)
+    const related = page.locator('[data-case-related-card]')
+    const back = page.locator('[data-case-back]')
+
+    await expect(related).toHaveAttribute('href', `${prefix}/portfolio/el-culto/`)
+    await expect(back).toHaveAttribute('href', `${prefix}/portfolio/#community`)
+    await related.press('Enter')
+    await expect(page).toHaveURL(`${prefix}/portfolio/el-culto/`)
+    await expect(related).toHaveAttribute('href', `${prefix}/portfolio/react-js-colombia/`)
+    await expect(back).toHaveAccessibleName(prefix ? 'Volver a Comunidad' : 'Back to Community')
+    await expect(page.locator('[data-case-close-back]')).toHaveAttribute('href', `${prefix}/portfolio/#community`)
+    await back.press('Enter')
+    await expect(page).toHaveURL(`${prefix}/portfolio/#community`)
+    await expect(page.locator('#community-heading')).toBeInViewport()
+  })
+}
