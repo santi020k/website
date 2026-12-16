@@ -62,7 +62,7 @@ const photographs = [
               widths={[...new Set([320, 480, 640, image.width].filter(width => width <= image.width))]}
               sizes="(min-width: 64rem) 26rem, 90vw"
               format="webp"
-              quality={82}
+              {...(shape === 'wide' ? { quality: 82 } : {})}
               loading="lazy"
             />
           </ScrollReveal>

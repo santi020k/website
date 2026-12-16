@@ -255,7 +255,7 @@ test.describe('SEO — meta tags', () => {
       },
       {
         path: '/portfolio/quality/',
-        title: 'Quality: One CLI for Repository Checks | santi020k'
+        title: 'Quality by santi020k: One CLI for Repository Checks | santi020k'
       },
       {
         path: '/portfolio/og/',

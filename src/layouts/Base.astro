@@ -493,9 +493,13 @@ const cloudflareBeacon =
         for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-warm-prefetch]')) prefetch(link.href)
       }
 
+      // An idle callback can run between load and the first paint. Give the opening
+      // images time to decode and paint before using the connection for other pages.
+      const scheduleWarmNavigation = () => setTimeout(() => whenIdle(warmNavigation), 300)
+
       document.addEventListener('astro:page-load', () => {
-        if (document.readyState === 'complete') whenIdle(warmNavigation)
-        else window.addEventListener('load', () => whenIdle(warmNavigation), { once: true })
+        if (document.readyState === 'complete') scheduleWarmNavigation()
+        else window.addEventListener('load', scheduleWarmNavigation, { once: true })
       })
     </script>
 

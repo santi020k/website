@@ -47,7 +47,7 @@ const rows = outcomes.map(summary => ({ ...getProjectOutcomeDisplay(summary), su
             <>
               <span class="sr-only">{row.summary}</span>
               <span data-outcome-value aria-hidden="true">
-                {row.previous && <span data-outcome-previous>{row.previous} →</span>}
+                {row.previous && <span data-outcome-previous>{row.previous} <span>→</span></span>}
                 {row.value}
               </span>
               <p aria-hidden="true">{getProjectOutcomeLabel(row.label, attribution?.client)}</p>
@@ -101,6 +101,8 @@ const rows = outcomes.map(summary => ({ ...getProjectOutcomeDisplay(summary), su
   [data-outcome-attribution] strong { color: hsl(var(--ink)); font-weight: 600; }
   [data-outcome-value] { display: block; color: hsl(var(--ink)); font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 0.95; font-weight: 600; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
   [data-outcome-previous] { display: block; margin-bottom: 0.25rem; color: hsl(var(--ink-soft)); font-size: 0.8125rem; line-height: 1.5; font-weight: 400; letter-spacing: normal; }
+  /* Inter's Latin subset lacks the arrow. Avoid loading a second face for one glyph. */
+  [data-outcome-previous] > span { font-family: system-ui, sans-serif; }
   [data-project-outcomes] [data-outcome-kind='written'] { grid-template-columns: 1.25rem minmax(0, 1fr); align-items: start; gap: 0.75rem; }
   [data-outcome-dot] { width: 0.5rem; height: 0.5rem; margin-top: 0.5625rem; border-radius: 50%; background: hsl(var(--brand-solid)); }
   [data-project-outcomes] [data-outcome-kind='written'] p { color: hsl(var(--ink)); font-size: 1.0625rem; font-weight: 500; line-height: 1.5; letter-spacing: -0.015em; }

@@ -310,6 +310,13 @@
   }
 }
 
+/* Keep wrapped headlines clear of the next line on the narrowest blog rows. */
+@container index-list (width < 20rem) {
+  [data-blog-row] [data-index-title] {
+    line-height: 1.25;
+  }
+}
+
 @container index-list (width < 18rem) {
   [data-index-row] {
     grid-template-areas:

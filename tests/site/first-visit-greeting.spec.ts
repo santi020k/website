@@ -76,13 +76,20 @@ test.describe('the first-visit greeting', () => {
     await expect(preloader).toBeHidden()
   })
 
-  test('greets a first visit on every kind of page, then uncovers it', async ({ browser, request }) => {
+  test('greets a first visit on every kind of page, then uncovers it', async ({ browser, page: index }) => {
     // One of each layout: stages with and without an opening, archives, an article, a case
     // study, and a Spanish page.
-    const blog = await (await request.get('/blog/')).text()
-    const portfolio = await (await request.get('/work/')).text()
-    const article = /data-blog-row[^>]*href="([^"]+)"/u.exec(blog)?.[1]
-    const caseStudy = /href="(\/portfolio\/[^"/]+\/)"/u.exec(portfolio)?.[1]
+    await index.goto('/blog/')
+
+    const article = (await index.locator('a[data-blog-row]').first().getAttribute('href')) ?? ''
+
+    expect(article).toMatch(/^\/blog\/[^/]+\/$/u)
+    await index.goto('/work/')
+
+    const caseStudy = (await index.locator('a[data-work-gallery-card]').first().getAttribute('href')) ?? ''
+
+    expect(caseStudy).toMatch(/^\/portfolio\/[^/]+\/$/u)
+
     const paths = [
       '/',
       '/about/',
@@ -98,13 +105,11 @@ test.describe('the first-visit greeting', () => {
     ]
 
     for (const path of paths) {
-      expect(path, 'every kind of page has a sample').toBeDefined()
-
       const context = await browser.newContext()
       const page = await context.newPage()
 
       await asVisitor(page)
-      await page.goto(path ?? '/', { waitUntil: 'domcontentloaded' })
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
 
       const root = page.locator('html')
 

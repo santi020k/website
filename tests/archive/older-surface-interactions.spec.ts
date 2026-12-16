@@ -67,8 +67,9 @@ const coverAppearance = (cover: Locator) =>
       const rect = node.getBoundingClientRect()
 
       return {
-        width: rect.width,
-        height: rect.height,
+        // WebKit can shift transformed bounds by 0.00006px when the pointer enters.
+        width: rect.width.toFixed(3),
+        height: rect.height.toFixed(3),
         scale: style.scale,
         transform: style.transform,
         shadow: style.boxShadow,
@@ -192,9 +193,9 @@ for (const width of [390, 1440]) {
 
         test('passive article and project covers remain still on hover', async ({ page }) => {
           await setTextSize(page, textSize)
-          for (const [route, selector] of [
-            [article, '[data-post-cover]'],
-            ['/portfolio/lumen-ui/', '[data-case-cover]']
+          for (const [route, selector, imageCount] of [
+            [article, '[data-post-cover]', 1],
+            ['/portfolio/lumen-ui/', '[data-case-cover]', 2]
           ] as const) {
             await page.goto(route)
             await page.evaluate(() => document.fonts.ready)
@@ -204,6 +205,14 @@ for (const width of [390, 1440]) {
               await page.emulateMedia({ reducedMotion })
               await cover.scrollIntoViewIfNeeded()
               await page.mouse.move(0, 0)
+              // Lumen pairs an eager dashboard with a lazy phone capture. Measure both once loaded.
+              await expect
+                .poll(() =>
+                  cover.evaluate(element =>
+                    Array.from(element.querySelectorAll('img'), image => image.complete && image.naturalWidth > 0)
+                  )
+                )
+                .toEqual(Array.from({ length: imageCount }, () => true))
               await finishAnimations(cover)
               const before = await settledAppearance(cover)
 
@@ -211,13 +220,6 @@ for (const width of [390, 1440]) {
               await finishAnimations(cover)
               expect(await settledAppearance(cover)).toEqual(before)
               await expectInsideViewport(cover)
-              await expect
-                .poll(() =>
-                  cover
-                    .locator('img')
-                    .evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
-                )
-                .toBe(true)
             }
           }
         })

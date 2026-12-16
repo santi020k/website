@@ -13,18 +13,48 @@ focusAreas:
 - label: "Datos del perfil"
   description: "Guarda los archivos de una app compatible en una carpeta aparte"
 relatedWritingLabels: ["Por qué creé Doppel"]
-sourceHash: "f236e62babea"
+sourceHash: "7a6e0f50d323"
 ---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="doppel" headingId="a-separate-dock-icon-for-work">
 
 ## Un icono en el Dock para el trabajo
 
 Creé Doppel para quienes usan una misma app de Mac en distintos ámbitos. Elige una app instalada, dale a la copia el nombre de un cliente o de una cuenta y escoge su insignia. Puedes abrir cualquiera de las dos desde el Dock. En Chrome también puedes crear un perfil con nombre y usar su icono en el Dock para traer sus ventanas al frente.
 
-## Comprueba cómo inicia sesión tu app
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Inicio de sesión", href: "#check-how-your-app-handles-sign-in" },
+    { label: "Uso de la terminal", href: "#use-it-from-terminal" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="doppel"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Comprueba cómo inicia sesión tu app
+
+</ProjectSectionHeading>
 
 Cada copia tiene un identificador de aplicación distinto. Doppel puede asignar carpetas de perfil separadas a las apps de Electron y a los navegadores de las familias Chromium y Firefox que reconoce. El inicio de sesión depende de la app, sobre todo cuando un navegador te redirige a ella después de identificarte. En la vista de detalle puedes registrar qué funcionó y consultarlo la próxima vez que crees una copia.
 
-## Úsalo desde la terminal
+<ProjectSectionHeading>
+
+### Úsalo desde la terminal
+
+</ProjectSectionHeading>
 
 Con la herramienta de línea de comandos instalada, ejecuta `doppel apps` para ver las apps instaladas y luego `doppel inspect "App Name"` para revisar una antes de crear una copia. La app gráfica y la herramienta de terminal comparten una biblioteca, así que las copias que crees en una aparecerán en la otra.
 

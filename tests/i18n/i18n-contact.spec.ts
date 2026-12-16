@@ -25,8 +25,12 @@ test('Spanish contact intake composes and retries a localized draft without send
   await expect(page.locator('[data-contact-index]')).toContainText('Formas de trabajar')
   await expect(page.locator('[data-contact-index] a[href="#ways-to-work"]')).toBeVisible()
   await expect(page.locator('[data-contact-resume]')).toHaveAttribute('href', '/es/resume/')
-  await expect(page.locator('[data-result-label]').first()).toHaveText('Lanzamiento en 6 meses')
-  await expect(page.locator('[data-result-value]')).toHaveText(['35 → 98', '40%'])
+  await expect(page.locator('[data-result-label]')).toHaveText([
+    'Meses o menos hasta el lanzamiento',
+    'Marcone: puntuación de Lighthouse',
+    'Mejor rendimiento de las API'
+  ])
+  await expect(page.locator('[data-result-value]')).toHaveText(['6', '35 → 98', '40%'])
 
   const form = page.locator('[data-whatsapp-intake]')
 
