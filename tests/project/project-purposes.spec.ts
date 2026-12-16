@@ -17,6 +17,7 @@ const publishedGroups = [
 
 const archivedSlugs = [
   'eslint-config-basic',
+  'workscene',
   'unsaid',
   'nomad-counter',
   'snake',
@@ -57,7 +58,9 @@ test('purpose groups and the archive show each personal project once and match s
   const cards = page.locator('[data-project-stack-item]')
   await expect(cards).toHaveCount(showcaseCount)
   await expect(cards.first().getByRole('heading')).toHaveText('Lumen UI')
-  await expect(page.getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(0)
+  // An archived project leaves the posters for the archive list.
+  await expect(cards.getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(0)
+  await expect(page.locator('#archive').getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(1)
   await expect(page.locator('[data-mono-stage-meta]')).toContainText(`${showcaseCount} personal projects`)
 
   const visibleDestinations = await cards

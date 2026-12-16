@@ -90,6 +90,38 @@ for (const [route, width, height, size] of [
   })
 }
 
+// Each poster pairs the website with a phone. Beside the window, the phone covers no more of it
+// than a site's own margin, so the headline in the capture stays whole.
+for (const { width, height } of [
+  { width: 390, height: 844 },
+  { width: 820, height: 1180 },
+  { width: 1440, height: 900 },
+  { width: 1600, height: 1300 }
+]) {
+  test(`every poster shows a website and a phone at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/projects/')
+    const cards = page.locator('[data-project-stack-item]')
+    const scenes = await cards.evaluateAll(items =>
+      items.map(item => {
+        const screen = item.querySelector('[data-project-card-window]')?.getBoundingClientRect()
+        const phone = item.querySelector('[data-project-card-phone]')?.getBoundingClientRect()
+        const card = item.getBoundingClientRect()
+
+        return {
+          covered: screen && phone ? (screen.right - phone.left) / screen.width : 1,
+          whole: Boolean(screen && phone && screen.bottom <= card.bottom && phone.bottom <= card.bottom)
+        }
+      })
+    )
+
+    expect(scenes.length).toBeGreaterThan(1)
+    expect(scenes.filter(scene => !scene.whole)).toEqual([])
+    expect(Math.max(...scenes.map(scene => scene.covered))).toBeLessThan(width < 640 ? 0.3 : 0.06)
+  })
+}
+
 for (const gallery of galleryRoutes) {
   for (const { width, fontSize } of [
     { width: 375, fontSize: '100%' },

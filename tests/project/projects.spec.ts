@@ -109,8 +109,9 @@ test('product-first cards keep concise copy and lead to the case study', async (
   await expect(postlens.locator('[data-project-card-index]')).toHaveAttribute('aria-hidden', 'true')
   await expect(postlens).toHaveAttribute('style', /--poster: #[\da-f]{6}; --poster-ink: #/u)
   // Keep titles and descriptions in accessible HTML, outside the artwork.
-  // The poster shows the app itself: PostLens on two phones.
-  await expect(postlens.locator('[data-project-card-phone] img[alt=""]')).toHaveCount(2)
+  // The poster shows the website in a window and the app on a phone.
+  await expect(postlens.locator('[data-project-card-window] img[alt=""]')).toHaveCount(1)
+  await expect(postlens.locator('[data-project-card-phone] img[alt=""]')).toHaveCount(1)
   await expect(postlens.locator('img:not([alt=""])')).toHaveCount(0)
 
   // Keep the complete case-study description independent of its short card copy.

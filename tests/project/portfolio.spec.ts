@@ -375,7 +375,7 @@ test.describe('Portfolio page', () => {
     await expectImageLoaded(projectHero)
     await expectImageLoaded(phone)
 
-    await expectImageAspectRatio(projectHero, 16 / 9)
+    await expectImageAspectRatio(projectHero, 16 / 10)
     await expectImageAspectRatio(phone, 780 / 1688)
 
     // Related case studies (CaseRelated) frame their 16:9 covers at 4:3 on every width.

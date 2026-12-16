@@ -2463,8 +2463,8 @@
           "height": 630,
           "output": "portfolio/stickers-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/stickers-logo.webp?v=7e8a98c88efd",
-          "version": "7e8a98c88efd",
+          "url": "/og/portfolio/stickers-logo.webp?v=7ef383dc6730",
+          "version": "7ef383dc6730",
           "width": 1200
         },
         {
@@ -2472,8 +2472,8 @@
           "height": 630,
           "output": "portfolio/stickers.webp",
           "primary": false,
-          "url": "/og/portfolio/stickers.webp?v=7e8a98c88efd",
-          "version": "7e8a98c88efd",
+          "url": "/og/portfolio/stickers.webp?v=7ef383dc6730",
+          "version": "7ef383dc6730",
           "width": 1200
         }
       ],
@@ -2557,6 +2557,32 @@
       ],
       "pathname": "/portfolio/void/",
       "title": "Void.GG"
+    },
+    "/portfolio/workscene/": {
+      "alt": "Workscene — Santiago Molina",
+      "description": "Built a native macOS app that organizes individual windows into project workspaces and focused scenes, then restores the right windows, apps, and layouts on every switch.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/workscene-logo.webp",
+          "primary": true,
+          "url": "/og/portfolio/workscene-logo.webp?v=2eed09c330ed",
+          "version": "2eed09c330ed",
+          "width": 1200
+        },
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/workscene.webp",
+          "primary": false,
+          "url": "/og/portfolio/workscene.webp?v=2eed09c330ed",
+          "version": "2eed09c330ed",
+          "width": 1200
+        }
+      ],
+      "pathname": "/portfolio/workscene/",
+      "title": "Workscene"
     },
     "/portfolio/xgames/": {
       "alt": "X Games — Santiago Molina",
@@ -2644,8 +2670,8 @@
           "height": 630,
           "output": "pages/technologies--Astro.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Astro.webp?v=616deffa8432",
-          "version": "616deffa8432",
+          "url": "/og/pages/technologies--Astro.webp?v=6bd6f0131f14",
+          "version": "6bd6f0131f14",
           "width": 1200
         }
       ],
@@ -2695,8 +2721,8 @@
           "height": 630,
           "output": "pages/technologies--TypeScript.webp",
           "primary": true,
-          "url": "/og/pages/technologies--TypeScript.webp?v=dd9702e8beec",
-          "version": "dd9702e8beec",
+          "url": "/og/pages/technologies--TypeScript.webp?v=ba87ba68d96a",
+          "version": "ba87ba68d96a",
           "width": 1200
         }
       ],
@@ -2746,8 +2772,8 @@
           "height": 630,
           "output": "pages/technologies--Cloudflare~20Workers.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Cloudflare~20Workers.webp?v=b41908a8cabf",
-          "version": "b41908a8cabf",
+          "url": "/og/pages/technologies--Cloudflare~20Workers.webp?v=d2a946c9ef1b",
+          "version": "d2a946c9ef1b",
           "width": 1200
         }
       ],
@@ -2848,8 +2874,8 @@
           "height": 630,
           "output": "pages/technologies--Accessibility.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Accessibility.webp?v=384360c2b87c",
-          "version": "384360c2b87c",
+          "url": "/og/pages/technologies--Accessibility.webp?v=9d4a5b022671",
+          "version": "9d4a5b022671",
           "width": 1200
         }
       ],
@@ -2865,8 +2891,8 @@
           "height": 630,
           "output": "pages/technologies--Testing.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Testing.webp?v=a2a0a3f99704",
-          "version": "a2a0a3f99704",
+          "url": "/og/pages/technologies--Testing.webp?v=4c3096cc66c3",
+          "version": "4c3096cc66c3",
           "width": 1200
         }
       ],
@@ -2882,8 +2908,8 @@
           "height": 630,
           "output": "pages/technologies--CI~2FCD.webp",
           "primary": true,
-          "url": "/og/pages/technologies--CI~2FCD.webp?v=9150abcc7532",
-          "version": "9150abcc7532",
+          "url": "/og/pages/technologies--CI~2FCD.webp?v=b36987fc29c8",
+          "version": "b36987fc29c8",
           "width": 1200
         }
       ],
@@ -3120,8 +3146,8 @@
           "height": 630,
           "output": "pages/technologies--Swift.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Swift.webp?v=075818b5a0c8",
-          "version": "075818b5a0c8",
+          "url": "/og/pages/technologies--Swift.webp?v=59a177b5edd5",
+          "version": "59a177b5edd5",
           "width": 1200
         }
       ],
@@ -3137,13 +3163,47 @@
           "height": 630,
           "output": "pages/technologies--SwiftUI.webp",
           "primary": true,
-          "url": "/og/pages/technologies--SwiftUI.webp?v=c985c0ef99d7",
-          "version": "c985c0ef99d7",
+          "url": "/og/pages/technologies--SwiftUI.webp?v=e9d6cc148960",
+          "version": "e9d6cc148960",
           "width": 1200
         }
       ],
       "pathname": "/technologies/swiftui/",
       "title": "SwiftUI · Technology"
+    },
+    "/technologies/macos/": {
+      "alt": "macOS · Technology — Santiago Molina",
+      "description": "Projects and case studies where macOS shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/technologies--macOS.webp",
+          "primary": true,
+          "url": "/og/pages/technologies--macOS.webp?v=a7fec8ededf1",
+          "version": "a7fec8ededf1",
+          "width": 1200
+        }
+      ],
+      "pathname": "/technologies/macos/",
+      "title": "macOS · Technology"
+    },
+    "/technologies/appkit/": {
+      "alt": "AppKit · Technology — Santiago Molina",
+      "description": "Projects and case studies where AppKit shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/technologies--AppKit.webp",
+          "primary": true,
+          "url": "/og/pages/technologies--AppKit.webp?v=0e2bd25f4191",
+          "version": "0e2bd25f4191",
+          "width": 1200
+        }
+      ],
+      "pathname": "/technologies/appkit/",
+      "title": "AppKit · Technology"
     },
     "/technologies/redux/": {
       "alt": "Redux · Technology — Santiago Molina",
@@ -5942,8 +6002,8 @@
           "height": 630,
           "output": "pages/es--portfolio--stickers.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--stickers.webp?v=476e17257e55",
-          "version": "476e17257e55",
+          "url": "/og/pages/es--portfolio--stickers.webp?v=9a4b8a53830d",
+          "version": "9a4b8a53830d",
           "width": 1200
         }
       ],
@@ -6000,6 +6060,23 @@
       ],
       "pathname": "/es/portfolio/void/",
       "title": "Void.GG · Español"
+    },
+    "/es/portfolio/workscene/": {
+      "alt": "Workscene · Español — Santiago Molina",
+      "description": "Creé una aplicación nativa para macOS que organiza ventanas individuales en espacios de trabajo por proyecto y escenas enfocadas, y recupera las ventanas, aplicaciones y distribuciones correctas en cada cambio.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--portfolio--workscene.webp",
+          "primary": true,
+          "url": "/og/pages/es--portfolio--workscene.webp?v=2e478ecbf85c",
+          "version": "2e478ecbf85c",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/portfolio/workscene/",
+      "title": "Workscene · Español"
     },
     "/es/portfolio/xgames/": {
       "alt": "X Games · Español — Santiago Molina",
@@ -6078,8 +6155,8 @@
           "height": 630,
           "output": "pages/es--technologies--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--astro.webp?v=76f616f7b7d1",
-          "version": "76f616f7b7d1",
+          "url": "/og/pages/es--technologies--astro.webp?v=1ba174b45187",
+          "version": "1ba174b45187",
           "width": 1200
         }
       ],
@@ -6129,8 +6206,8 @@
           "height": 630,
           "output": "pages/es--technologies--typescript.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--typescript.webp?v=f08008dc6a95",
-          "version": "f08008dc6a95",
+          "url": "/og/pages/es--technologies--typescript.webp?v=b6bbd5961d88",
+          "version": "b6bbd5961d88",
           "width": 1200
         }
       ],
@@ -6180,8 +6257,8 @@
           "height": 630,
           "output": "pages/es--technologies--cloudflare-workers.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--cloudflare-workers.webp?v=623320b45cda",
-          "version": "623320b45cda",
+          "url": "/og/pages/es--technologies--cloudflare-workers.webp?v=15b12afedc78",
+          "version": "15b12afedc78",
           "width": 1200
         }
       ],
@@ -6282,8 +6359,8 @@
           "height": 630,
           "output": "pages/es--technologies--accessibility.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--accessibility.webp?v=fd53e57931aa",
-          "version": "fd53e57931aa",
+          "url": "/og/pages/es--technologies--accessibility.webp?v=9bcafe1ec163",
+          "version": "9bcafe1ec163",
           "width": 1200
         }
       ],
@@ -6299,8 +6376,8 @@
           "height": 630,
           "output": "pages/es--technologies--testing.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--testing.webp?v=de8b86b5ae3f",
-          "version": "de8b86b5ae3f",
+          "url": "/og/pages/es--technologies--testing.webp?v=696e597449e3",
+          "version": "696e597449e3",
           "width": 1200
         }
       ],
@@ -6316,8 +6393,8 @@
           "height": 630,
           "output": "pages/es--technologies--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--ci-cd.webp?v=4832956fa8d9",
-          "version": "4832956fa8d9",
+          "url": "/og/pages/es--technologies--ci-cd.webp?v=91027b5743af",
+          "version": "91027b5743af",
           "width": 1200
         }
       ],
@@ -6554,8 +6631,8 @@
           "height": 630,
           "output": "pages/es--technologies--swift.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--swift.webp?v=913324031723",
-          "version": "913324031723",
+          "url": "/og/pages/es--technologies--swift.webp?v=4a8b2975283c",
+          "version": "4a8b2975283c",
           "width": 1200
         }
       ],
@@ -6571,13 +6648,47 @@
           "height": 630,
           "output": "pages/es--technologies--swiftui.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--swiftui.webp?v=bd2e54bc7a2f",
-          "version": "bd2e54bc7a2f",
+          "url": "/og/pages/es--technologies--swiftui.webp?v=ee73dec6cc4c",
+          "version": "ee73dec6cc4c",
           "width": 1200
         }
       ],
       "pathname": "/es/technologies/swiftui/",
       "title": "SwiftUI · Tecnología · Español"
+    },
+    "/es/technologies/macos/": {
+      "alt": "macOS · Tecnología · Español — Santiago Molina",
+      "description": "Projects and case studies where macOS shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--technologies--macos.webp",
+          "primary": true,
+          "url": "/og/pages/es--technologies--macos.webp?v=c06cf9f59ef1",
+          "version": "c06cf9f59ef1",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/technologies/macos/",
+      "title": "macOS · Tecnología · Español"
+    },
+    "/es/technologies/appkit/": {
+      "alt": "AppKit · Tecnología · Español — Santiago Molina",
+      "description": "Projects and case studies where AppKit shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--technologies--appkit.webp",
+          "primary": true,
+          "url": "/og/pages/es--technologies--appkit.webp?v=7513a54d8735",
+          "version": "7513a54d8735",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/technologies/appkit/",
+      "title": "AppKit · Tecnología · Español"
     },
     "/es/technologies/redux/": {
       "alt": "Redux · Tecnología · Español — Santiago Molina",
