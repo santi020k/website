@@ -33,7 +33,7 @@ test('Search presents one evidence list and restores every catalog row on clear'
 
   await input.fill('  typescript  ')
   await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName(
-    /^TypeScript Core 28 projects \d+ posts Since \d{4}$/u
+    /^TypeScript Core 29 projects \d+ posts Since \d{4}$/u
   )
   await expect(page.locator('[data-technology-item]')).toHaveCount(total)
   await input.fill('not-a-technology')

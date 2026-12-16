@@ -92,6 +92,7 @@ test.describe('Zero behind the back-to-top button', () => {
     const button = page.locator('#back-to-top')
 
     await expect(button).toHaveAttribute('data-zero-away', '')
+    await expect(button).toBeVisible()
     await expect(page.locator('[data-back-to-top-zero]')).toHaveAttribute('data-ready', '')
     await page.keyboard.press('Shift')
     await button.focus()

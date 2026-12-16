@@ -970,13 +970,13 @@
     "portfolio/stickers-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "a6b565b23db8c103fd823ac5892057a60d6b2e6e20a1a58e38547a6bf579f55b",
-      "fingerprint": "cfff260b7011c20f178569c641c14676f7bb5d2ea63a8600064024c1f6b7bcfb",
+      "fingerprint": "00d701a21492e1adc86f8b059a0b4b34554d0f9d28b01b1fd850a16455b5c200",
       "output": "portfolio/stickers-logo.webp"
     },
     "portfolio/stickers.webp": {
       "baseDirectory": "public/og",
       "digest": "a6b565b23db8c103fd823ac5892057a60d6b2e6e20a1a58e38547a6bf579f55b",
-      "fingerprint": "cfff260b7011c20f178569c641c14676f7bb5d2ea63a8600064024c1f6b7bcfb",
+      "fingerprint": "00d701a21492e1adc86f8b059a0b4b34554d0f9d28b01b1fd850a16455b5c200",
       "output": "portfolio/stickers.webp"
     },
     "portfolio/tedx-medellin-logo.webp": {
@@ -1015,6 +1015,18 @@
       "fingerprint": "7e6d2b878bb3566880041342714b6e766c511c689ac1d4d18714eb25477d6194",
       "output": "portfolio/void.webp"
     },
+    "portfolio/workscene-logo.webp": {
+      "baseDirectory": "public/og",
+      "digest": "e0f07700d6953e6dcf1d6cd42e0e2d8487e69e7ea34288c4045a452d10f8c85c",
+      "fingerprint": "2eed09c330edcd5ba2bfa6dd73eaf1090f89ece63972e2d17acff288d361e7ee",
+      "output": "portfolio/workscene-logo.webp"
+    },
+    "portfolio/workscene.webp": {
+      "baseDirectory": "public/og",
+      "digest": "e0f07700d6953e6dcf1d6cd42e0e2d8487e69e7ea34288c4045a452d10f8c85c",
+      "fingerprint": "2eed09c330edcd5ba2bfa6dd73eaf1090f89ece63972e2d17acff288d361e7ee",
+      "output": "portfolio/workscene.webp"
+    },
     "portfolio/xgames-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "e877914f629d3c321ba3efa542bd9caed5c8b20dfd9b3ab0749ed70a351614b3",
@@ -1047,8 +1059,8 @@
     },
     "pages/technologies--Astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "6fa3cbfb57e77d2a20f50aa3ddbbff448978e457c4b3a95426f9ca0f87280640",
-      "fingerprint": "63ee9836be7a053c2555aa2508dcacd1d700ecbe5b8b7b89a18fbf60a38317f8",
+      "digest": "bffa151ef5d6b210763987715ed9b048bfb7f2a2ca08f5fabc8c13bae4ae4008",
+      "fingerprint": "fe4abca989c2e96a66bb61fdb458f04c64d99bc41356e2b2e72e9602a06e671b",
       "output": "pages/technologies--Astro.webp"
     },
     "pages/technologies--Next.js.webp": {
@@ -1065,8 +1077,8 @@
     },
     "pages/technologies--TypeScript.webp": {
       "baseDirectory": "public/og",
-      "digest": "2c57114cfea5b08e8f3d0908703155361277eb86432db953a7acc4d37c93fa1b",
-      "fingerprint": "86c27274dd3e8a530a7648552c980224ce9eb337ae107b343d4bc9af8ac53667",
+      "digest": "1e9f9a8dab480356254c674d83e7487a7e5d46af4489577dabd2c14fd4d781de",
+      "fingerprint": "4fa1d392c05df58c884ae87a9b8bc0d56a452d4efbd0b0cad752f32ea9d432f8",
       "output": "pages/technologies--TypeScript.webp"
     },
     "pages/technologies--Tailwind~20CSS.webp": {
@@ -1083,8 +1095,8 @@
     },
     "pages/technologies--Cloudflare~20Workers.webp": {
       "baseDirectory": "public/og",
-      "digest": "b2605f65b516bfd9a01a91b5406f08a1cefd13ff23fdd2fbba10e433a8d2a869",
-      "fingerprint": "f120e9327518bcf7363db79391de6f9bc67fa362aff30da0d65d79ca65c52858",
+      "digest": "b2e24b5439544834e4a67635fe00d63a7a105a4dc0e2b5677e3e23989c087337",
+      "fingerprint": "a9ae4541969b8298f546daad4e258d984d3456af9b4d1ee6690ae270c41fd994",
       "output": "pages/technologies--Cloudflare~20Workers.webp"
     },
     "pages/technologies--Cloudflare~20D1.webp": {
@@ -1113,20 +1125,20 @@
     },
     "pages/technologies--Accessibility.webp": {
       "baseDirectory": "public/og",
-      "digest": "e5613aa9d755153ab13b9ef4b7306d4f6aca00e4aa839a4be8b00742873875fc",
-      "fingerprint": "384360c2b87c8bd99307114bab67dcbd3129a13b8ef780a421aa6552f9789236",
+      "digest": "df347649999796a2607182b9a58adf54c7fb4a036a226c6f92eec1813b7bc2b8",
+      "fingerprint": "9d4a5b022671d45b9fef7cad2c362e8935d760e6254d9b06010483ca0ab4c0fb",
       "output": "pages/technologies--Accessibility.webp"
     },
     "pages/technologies--Testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "be89725aa8c429ff0843666b285f37e95b59bbfab9576963e301524a8d5e2786",
-      "fingerprint": "4c3096cc66c3a9c80a6f4eec450dc48419791c1176e2325c1ad65e8c2984be7a",
+      "digest": "d864beb3f460fcc0f7be5975bc18ffd0f8fcdc93a4201e0252486317fd060f7d",
+      "fingerprint": "7691475fe9d81cef437feb1b445ea46d70f541e3cd8560c6fbecdda48eadb461",
       "output": "pages/technologies--Testing.webp"
     },
     "pages/technologies--CI~2FCD.webp": {
       "baseDirectory": "public/og",
-      "digest": "2e2d6ae0568cb7c4c6b1f96a1e32af506d6f3a44fa9b995ae62023274cbc1d2d",
-      "fingerprint": "9150abcc7532ec9e7fb826fadcf008fb3e9cf99b0a30388b3191fd0a7c8e51dc",
+      "digest": "32973a97411d85e6ec87f6b2da566a8f051c0fbcccc512ef931e52fefa5afad3",
+      "fingerprint": "b36987fc29c81af52eb917fc6630122f77601be8f3ba4289b2fbf86802982e80",
       "output": "pages/technologies--CI~2FCD.webp"
     },
     "pages/technologies--Monorepo.webp": {
@@ -1239,14 +1251,14 @@
     },
     "pages/technologies--Swift.webp": {
       "baseDirectory": "public/og",
-      "digest": "5302d9f2c17309ae59856a4997dcbd123664fb2fff6ba008e8273be63ea2e6cd",
-      "fingerprint": "59a177b5edd510e75c1b9d71cb5aff1ab17648376b344afff2995ce0b0117b7c",
+      "digest": "497e3618071a89fd89e52517dfcfb359c4239460c2116a023704994d859918c4",
+      "fingerprint": "d254040d51b2727c7b8f2620424858528da0ea82bd33eeaff66b8229d1bfc2a7",
       "output": "pages/technologies--Swift.webp"
     },
     "pages/technologies--SwiftUI.webp": {
       "baseDirectory": "public/og",
-      "digest": "e5f2fdf9447ee915c54734c50a913e3eb3fbb4f20dd8606fb417db299752b1ad",
-      "fingerprint": "e9d6cc1489600d842514e6faedaa57c23c56e675d2083e7b880f329d401d8e74",
+      "digest": "97125aed24d17ca0ca1e4059b5a8492e20f5be4e9313ddf8cc7a2420d5d2b84c",
+      "fingerprint": "dbe72385ccc2becd9dadf0fd3201bbc9ebc09ada002bc527e9e46ae485dacb9c",
       "output": "pages/technologies--SwiftUI.webp"
     },
     "pages/technologies--iOS.webp": {
@@ -1263,8 +1275,8 @@
     },
     "pages/technologies--macOS.webp": {
       "baseDirectory": "public/og",
-      "digest": "015b13d57f4252f6fb13f3b033ac6ee4b543206ca6319838ddcb1612b9700914",
-      "fingerprint": "a7fec8ededf140875410736405ed2b1eba16bddcd9813af18cb90893d3bccde8",
+      "digest": "051c63956a250d708c3880ff649b5970e0b8372886a251d2e7e4a7643116f693",
+      "fingerprint": "53e24463427a00384c209036636fd74fdff852ad67c90f871ebb5b2541da8c49",
       "output": "pages/technologies--macOS.webp"
     },
     "pages/technologies--StoreKit.webp": {
@@ -1273,10 +1285,16 @@
       "fingerprint": "959f8c51e004a34cab9b4b287e65d460b9812cb27601852913a2cf3fc198d5eb",
       "output": "pages/technologies--StoreKit.webp"
     },
+    "pages/technologies--AppKit.webp": {
+      "baseDirectory": "public/og",
+      "digest": "3bceb241da7693394f25d56106c9ded39de96eb2f62fb4919391d050219f94bc",
+      "fingerprint": "0e2bd25f41914a1d5ae2b7e1718bac1eea87ed4cd2767940eddbf4e0012ae02f",
+      "output": "pages/technologies--AppKit.webp"
+    },
     "pages/technologies--Homebrew.webp": {
       "baseDirectory": "public/og",
-      "digest": "0487e3426043b67dcb3a840d9a8dc68c57f39ecc13b6f3528ac2e5dadfde0caf",
-      "fingerprint": "43699ab980e942d049fc6b05e600f9dc4357e6199444dfc1ab1afec2a694a9b1",
+      "digest": "cff7fc1d5fec7cdc3991b60c9c447b1609556918576309b280b8df52e55605ee",
+      "fingerprint": "b515b0e777a277093da2bb0f2ef5e8e0f502b79bb3949b0f79e211d115697804",
       "output": "pages/technologies--Homebrew.webp"
     },
     "pages/technologies--Redux.webp": {
@@ -2254,7 +2272,7 @@
     "pages/es--portfolio--stickers.webp": {
       "baseDirectory": "public/og",
       "digest": "b15c0b3ed71d3a849b224bf37852c2e8d33f12a866423a8b43d8c9fe1b74007e",
-      "fingerprint": "7694a8f520fb3545ee264d7970bf5895e4176a62a935a6ea83c67a20a50e0ee7",
+      "fingerprint": "8dde54900b3d44b6dacadfd730cfdae9741204fe8a25e48e4847059affc22a8e",
       "output": "pages/es--portfolio--stickers.webp"
     },
     "pages/es--portfolio--tedx-medellin.webp": {
@@ -2274,6 +2292,12 @@
       "digest": "121cbaa9d019188d2d416a8f3a5376dba04dc4278e96a7b1c1ae43f53e1359ce",
       "fingerprint": "0ddbbdc38a6a16574e952452a59c64104141c01ef905fac9c229c4a70a0859ac",
       "output": "pages/es--portfolio--void.webp"
+    },
+    "pages/es--portfolio--workscene.webp": {
+      "baseDirectory": "public/og",
+      "digest": "ffbd71c3ab460effb514970a8ca4c49f203f1242fa2aa1d4e5a67c8a62a04bed",
+      "fingerprint": "2e478ecbf85c4e03499c6583d1ada00b4da3b3b5854bb050f3b3c465e52984e7",
+      "output": "pages/es--portfolio--workscene.webp"
     },
     "pages/es--portfolio--xgames.webp": {
       "baseDirectory": "public/og",
@@ -2301,8 +2325,8 @@
     },
     "pages/es--technologies--astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "ca5bc0fc3011d34f77396b9b12a194ae618873e952ca5e2453026a67e9d7d55f",
-      "fingerprint": "8fa008fa946c6b8fb2445445fe46a3de597083fd88f6724f7603961cca3be716",
+      "digest": "63a1294cfe96326ad8fbb1d869ba26883e0f88b0fcb18a093b40bd69319f6e2e",
+      "fingerprint": "b9d983bd2d25cf4995eec12d1f2f77c2a549d5262ad143487ecdef02d032f02c",
       "output": "pages/es--technologies--astro.webp"
     },
     "pages/es--technologies--next-js.webp": {
@@ -2319,8 +2343,8 @@
     },
     "pages/es--technologies--typescript.webp": {
       "baseDirectory": "public/og",
-      "digest": "d4eb8cc2941a4d8b69d9a05a1eab7cda6d820e34ee611b0a1cbeef9f18a4f73b",
-      "fingerprint": "cc9d5e5d2c22b883d9ea49786d4448037933725b04037dd0ba47c760a71aef29",
+      "digest": "5a0c39b10c86e54a5bb19f65d1a801b6b54f1bb348b34ca4f1a96f7051f3b4dc",
+      "fingerprint": "f503e5b9e70d836759f32089f7f5fac7ea74dc0fd2624a5fb863c121544765b7",
       "output": "pages/es--technologies--typescript.webp"
     },
     "pages/es--technologies--tailwind-css.webp": {
@@ -2337,8 +2361,8 @@
     },
     "pages/es--technologies--cloudflare-workers.webp": {
       "baseDirectory": "public/og",
-      "digest": "964ae29d81e2eb3c5d241a8fb8a46e5cab06a0f79c67a84a6ca0edb820c8622b",
-      "fingerprint": "67102e2e1dc314a4c2071cd27f6bf9e4bfb968dc7037a7906bc0d33f76092b86",
+      "digest": "adeca17b79a7cc165354906881a5ef3899063906d6331d667fc0a1e3ee9a6955",
+      "fingerprint": "3bd4c5c51f4091c4d78468041a758b3c88ebc07a8cbcaf563137c63b8c447b53",
       "output": "pages/es--technologies--cloudflare-workers.webp"
     },
     "pages/es--technologies--cloudflare-d1.webp": {
@@ -2367,20 +2391,20 @@
     },
     "pages/es--technologies--accessibility.webp": {
       "baseDirectory": "public/og",
-      "digest": "f11d83682b6e90bf71caecbb1bbbc101c4edee0b8006d3e696b85cc58e13c6ef",
-      "fingerprint": "fd53e57931aac6e1ea8e70daa7d714034bf0c0df152cde4f3303d87785cd5f0c",
+      "digest": "aec9f0a3fcc6e50040f70d1dad32207da158c68f105ee637b75bbfc7964d1a35",
+      "fingerprint": "9bcafe1ec163e3cee24f2fad906052359c746510998d563737eb87e727cd5dca",
       "output": "pages/es--technologies--accessibility.webp"
     },
     "pages/es--technologies--testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "d2b400dbdc86bef0a912575225527d3ca0ad963186449db9da78de9ba7169530",
-      "fingerprint": "696e597449e36c12decdcc689b1b5f931c309993ed1930100a9b15f4f1ae1375",
+      "digest": "9449aec2adcdcc12cb702b9e13b39e8a13900f217d02756edb9b5d8494f26498",
+      "fingerprint": "cf4e9d59f7d49b5c70786d1947f9eeb5e61ce7b18d23c8fc30e55bc089754eaa",
       "output": "pages/es--technologies--testing.webp"
     },
     "pages/es--technologies--ci-cd.webp": {
       "baseDirectory": "public/og",
-      "digest": "0ee5a9532cbb2dfe169b18fe959df8ceb48b4e5d194e486e58d1d24e96d8b238",
-      "fingerprint": "4832956fa8d9419beb5de5c711acc86b03f24732e6cf2c3172172f86873655fd",
+      "digest": "9474ca1b9044e9145fea88925c5ab72749e7baa60d931de2ce5557d6a98e115c",
+      "fingerprint": "91027b5743af051b32573848ad5ffb56179e24a9c87103e3eaf138341bfd5fdf",
       "output": "pages/es--technologies--ci-cd.webp"
     },
     "pages/es--technologies--monorepo.webp": {
@@ -2493,14 +2517,14 @@
     },
     "pages/es--technologies--swift.webp": {
       "baseDirectory": "public/og",
-      "digest": "fb3c890dc3220ea505ce96a547625b3065ff2df7732bf8f5251a723d91e213b7",
-      "fingerprint": "4a8b2975283c849fe49b9f45cab7b8e2f1049958a72beedbaee5994f87e9c4e6",
+      "digest": "8e55cdc67f80398a614ac5563f79e7b9b8492f14da408bb806102b5336e1206e",
+      "fingerprint": "2a1b36bec0d389e7d8cb64bdcad56dc4f4843b966c707bd731ed8562af305775",
       "output": "pages/es--technologies--swift.webp"
     },
     "pages/es--technologies--swiftui.webp": {
       "baseDirectory": "public/og",
-      "digest": "1be2bd1e739c51bdc2f8bdc72b55ab027f32e41b9c8d1235b1fa7aa4173254f5",
-      "fingerprint": "ee73dec6cc4cf8afc3cb79eb6a796bdf449d1155cab72c8ed6be0c07d6238946",
+      "digest": "6aa6a8f2ce8225456e91d56c8890da739a6bc3396f3aade728b7ecdba805a321",
+      "fingerprint": "4e706acb36bf79aabd96e3089e2be1b02b13c85ca70c5c9b405fa31ee73292e4",
       "output": "pages/es--technologies--swiftui.webp"
     },
     "pages/es--technologies--ios.webp": {
@@ -2517,8 +2541,8 @@
     },
     "pages/es--technologies--macos.webp": {
       "baseDirectory": "public/og",
-      "digest": "4dac307db1f310ef48419f53a9c30574df477b31cc4ca44cbd74ee7d786fecae",
-      "fingerprint": "c06cf9f59ef15e6e1ef5194308eb739590d95017075339e0ab67420fb16ea7f4",
+      "digest": "d0d6c203087bcb98199bd5b5156f1c2508e91d4f22b99ced915c01f3dc9087d8",
+      "fingerprint": "c3f57aeafdb613e409a67881783193ec1316727c74f3fd89ab29e02740e0939f",
       "output": "pages/es--technologies--macos.webp"
     },
     "pages/es--technologies--storekit.webp": {
@@ -2527,10 +2551,16 @@
       "fingerprint": "3df5da53e3f6b2f0acb85e30e1994c41dc2f23e474c84baf4f086cbbd024b433",
       "output": "pages/es--technologies--storekit.webp"
     },
+    "pages/es--technologies--appkit.webp": {
+      "baseDirectory": "public/og",
+      "digest": "2fd039f7466c6edd79f866fa4d412eb97a7b58ca6422460b9e0a2e7e091afdd8",
+      "fingerprint": "7513a54d8735ba15551e40168ba2763be1c33e2b9dd8d1140d752e1ca3f026b3",
+      "output": "pages/es--technologies--appkit.webp"
+    },
     "pages/es--technologies--homebrew.webp": {
       "baseDirectory": "public/og",
-      "digest": "d20b177448bc173fb17c1ac8d466a68043bf3d058a86351987ecb8329af589ee",
-      "fingerprint": "8fde935abce9c343474fff720d923f4d2913ab412855b0e4b996f3f08e8d9f6b",
+      "digest": "15166e4aef2b841eb143969063bd9295099b5e52ba0270f726bb8f529d79ae34",
+      "fingerprint": "33040a6e0f78fdb8c45a41d4db4bae91767cf25046f0d955c6112c93d5582345",
       "output": "pages/es--technologies--homebrew.webp"
     },
     "pages/es--technologies--redux.webp": {

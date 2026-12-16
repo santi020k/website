@@ -410,8 +410,10 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   - a stack of product posters (projects, after "Work I"). Each card takes the project's
     `brand.primary`, with night or white text, whichever reads better
     (`getProjectPosterInk`), sets the name at display size, and shows the real product from
-    `project-detail-cover.ts` in a browser window, on phones, or both. The cards stick under the
-    bar while the next one slides over; a covered card folds into a colored tab with its name
+    `project-detail-cover.ts`: its website in a window beside its app, or the same site, on a
+    phone. The phone covers no more than the site's own margin, and from 40rem up neither screen
+    is cropped in a tall card. Every project needs both captures, at the sizes in
+    `src/assets/screens/README.md`. The cards stick under the bar while the next one slides over; a covered card folds into a colored tab with its name
     and year, so a chapter ends with every project on one screen. The motion is one CSS view
     timeline in `projects.css`. Browsers without it, and reduced motion, keep the plain stack;
     short screens, enlarged text, and print get a column.

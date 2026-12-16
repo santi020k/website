@@ -99,13 +99,14 @@ figure[data-case-cover][data-mono-cover-fit] [data-mono-cover-media] {
   box-shadow: none;
 }
 
+/* The phone covers no more of the site than its own margin, so the headline stays whole. */
 [data-case-cover="responsive"] [data-case-screens] img:first-child {
-  width: 91%;
+  width: 83%;
 }
 
 [data-case-cover="responsive"] [data-case-screens] img[data-case-screen="phone"] {
   right: 0;
-  bottom: -1.5cqi;
+  bottom: 1.5cqi;
   width: 21%;
 }
 

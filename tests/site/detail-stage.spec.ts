@@ -63,16 +63,16 @@ for (const { route, title, summary, collection, destination } of details) {
 
 for (const [slug, screens] of [
   ['aaronmgz', ['desktop', 'phone']],
-  ['auth', ['desktop']],
+  ['auth', ['desktop', 'phone']],
   ['between-contractions', ['desktop', 'phone']],
-  ['coolstead', ['desktop']],
-  ['dep-beacon', ['desktop']],
-  ['doppel', ['desktop']],
+  ['coolstead', ['desktop', 'phone']],
+  ['dep-beacon', ['desktop', 'phone']],
+  ['doppel', ['desktop', 'phone']],
   ['el-culto', ['desktop', 'phone']],
   ['lumen-ui', ['desktop', 'phone']],
   ['og', ['desktop', 'phone']],
-  ['pawl', ['desktop']],
-  ['postlens', ['phone', 'phone']],
+  ['pawl', ['desktop', 'phone']],
+  ['postlens', ['desktop', 'phone']],
   ['quality', ['desktop', 'phone']],
   ['roadscore', ['desktop', 'phone']],
   ['stickers', ['desktop', 'phone']]

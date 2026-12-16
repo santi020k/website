@@ -14,10 +14,11 @@ const {
 const { src, alt } = primary
 const phone = layout === 'mobile'
 const illustration = layout === 'illustration'
-const desktopSize = companion ? 'min(81vw, 117svh, 62rem)' : 'min(89vw, 129svh, 68rem)'
+const desktopSize = companion ? 'min(74vw, 107svh, 57rem)' : 'min(89vw, 129svh, 68rem)'
 const phoneSize = 'min(38vw, 33svh, 17.75rem)'
-// A landscape viewport shows the top of the site. Phone captures stay whole.
-const height = phone ? src.height : Math.round((src.width * 9) / 16)
+// A landscape viewport shows the top of the site: whole 16:10 captures beside a phone, where the
+// screen is narrower, and the band's 16:9 on its own. Phone captures stay whole.
+const height = phone ? src.height : Math.min(src.height, Math.round(src.width * (companion ? 10 / 16 : 9 / 16)))
 ---
 
 <figure data-case-cover={layout} data-mono-cover-band data-mono-cover-fit={illustration ? undefined : 'art'}>

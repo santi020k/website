@@ -3,27 +3,27 @@ import sharp from 'sharp'
 
 const measureLogo = async (screenshot: Buffer) => {
   const { data, info } = await sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true })
-  // The current OG mark sits on a dark square tile. Trace the tile across its
-  // middle axes, inside the halo and clear of the rounded corners of the frame.
+  // The Dep Beacon mark sits on a bright blue square tile over a dark cover. Trace the tile across
+  // its middle axes, inside the halo and clear of the rounded corners of the frame.
   const middleX = Math.floor(info.width / 2)
   const middleY = Math.floor(info.height / 2)
-  const greenAt = (x: number, y: number) => data[(y * info.width + x) * info.channels + 1] ?? 255
-  const measureAxis = (length: number, green: (position: number) => number) => {
+  const blueAt = (x: number, y: number) => data[(y * info.width + x) * info.channels + 2] ?? 0
+  const measureAxis = (length: number, blue: (position: number) => number) => {
     const start = Math.floor(length / 5)
     const end = length - start
     let first = end
     let last = start
 
     for (let position = start; position < end; position++) {
-      if (green(position) >= 31) continue
+      if (blue(position) < 150) continue
       first = Math.min(first, position)
       last = position
     }
 
     return { size: last - first + 1, offset: Math.abs(first + last + 1 - length) / 2 }
   }
-  const xAxis = measureAxis(info.width, x => greenAt(x, middleY))
-  const yAxis = measureAxis(info.height, y => greenAt(middleX, y))
+  const xAxis = measureAxis(info.width, x => blueAt(x, middleY))
+  const yAxis = measureAxis(info.height, y => blueAt(middleX, y))
 
   return {
     height: yAxis.size,
@@ -46,7 +46,7 @@ for (const width of [375, 1440]) {
 
       const card = page
         .locator('[data-case-related-card]')
-        .filter({ has: page.getByRole('heading', { name: 'Santi020k OG', exact: true }) })
+        .filter({ has: page.getByRole('heading', { name: 'Dep Beacon', exact: true }) })
       // CaseRelated crops the 16:9 cover to a 4:3 frame around its centre.
       const artwork = card.locator('[data-case-related-frame]')
 

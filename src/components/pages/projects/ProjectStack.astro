@@ -2,7 +2,7 @@
 /**
  * Independent projects as a stack of product posters, after the reference studio's work list:
  * each card takes its project's own color, sets the name at display size, and carries the real
- * product in a browser window or on phones. The cards stick under the bar while the next one
+ * product: its website in a browser window beside its app, or the same site, on a phone. The cards stick under the bar while the next one
  * slides over, and every covered card leaves its name and year in view as a colored tab, so a
  * chapter ends with all of its projects on one screen.
  *
@@ -39,17 +39,16 @@ const t = pageTranslator(locale)
 const cards = projects.map((project, index) => {
   const { brand, cardDescription, contentLocale, coverImage, description, startingDate, title } = project.data
   const scene = getProjectDetailCover(project)
-  const onPhones = scene?.layout === 'mobile'
-  const phones = [onPhones ? scene.primary.src : undefined, scene?.companion?.src].filter(image => image !== undefined)
+  const onPhone = scene?.layout === 'mobile'
 
   return {
     description: cardDescription ?? description,
     href: localizePath(getPortfolioPath(project.id), locale),
     index: String(start + index + 1).padStart(2, '0'),
     lang: contentLocale,
-    phones,
-    // A project without a capture shows its cover in the window instead.
-    screen: onPhones ? undefined : (scene?.primary.src ?? getProjectCoverForUsage(coverImage, 'hero')),
+    phone: onPhone ? scene.primary.src : scene?.companion?.src,
+    // A project without a desktop capture shows its cover in the window instead.
+    screen: scene && !onPhone ? scene.primary.src : getProjectCoverForUsage(coverImage, 'hero'),
     style: [
       `--i: ${index}`,
       `--chars: ${title.length}`,
@@ -59,6 +58,7 @@ const cards = projects.map((project, index) => {
       `--poster-surface: ${brand.surface}`
     ].join('; '),
     title,
+    watch: scene?.layout === 'responsive' ? scene.watch : undefined,
     year: startingDate.getUTCFullYear()
   }
 })
@@ -76,24 +76,31 @@ const cards = projects.map((project, index) => {
             <p data-project-card-description lang={card.lang}>{card.description}</p>
             <span aria-hidden="true" data-project-card-arrow><ArrowExchange direction="right" /></span>
           </div>
-          <div data-project-card-media data-phones={card.phones.length} data-window={card.screen ? '' : undefined}>
-            {card.screen && (
-              <div data-project-card-window>
-                <span data-project-card-bar><span /><span /><span /></span>
-                <Image
-                  alt=""
-                  src={card.screen}
-                  widths={[480, 720, 960, 1280, 1920]}
-                  sizes="(min-width: 60rem) 56vw, 150vw"
-                  loading="lazy"
-                />
-              </div>
-            )}
-            {card.phones.map(phone => (
-              <div data-project-card-phone>
-                <Image alt="" src={phone} widths={[240, 360, 480, 720]} sizes="(min-width: 60rem) 20vw, 38vw" loading="lazy" />
-              </div>
-            ))}
+          <div data-project-card-media>
+            <div data-project-card-scene data-phone={card.phone ? '' : undefined}>
+              {card.screen && (
+                <div data-project-card-window>
+                  <span data-project-card-bar><span /><span /><span /></span>
+                  <Image
+                    alt=""
+                    src={card.screen}
+                    widths={[480, 720, 960, 1280, 1920]}
+                    sizes="(min-width: 60rem) 50vw, 150vw"
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              {card.phone && (
+                <div data-project-card-phone>
+                  <Image alt="" src={card.phone} widths={[240, 360, 480, 720]} sizes="(min-width: 60rem) 16vw, 38vw" loading="lazy" />
+                </div>
+              )}
+              {card.watch && (
+                <div data-project-card-watch>
+                  <Image alt="" src={card.watch} widths={[160, 320, 416]} sizes="(min-width: 60rem) 8vw, 18vw" loading="lazy" />
+                </div>
+              )}
+            </div>
           </div>
         </a>
       </li>
