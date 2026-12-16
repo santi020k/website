@@ -241,6 +241,7 @@
   align-items: center;
   gap: calc(0.5 * var(--u));
   min-height: 2.75rem;
+  scroll-margin-block: 0.5rem;
   color: hsl(var(--ink));
   font-size: calc(0.875 * var(--u));
   font-weight: 500;
@@ -549,7 +550,9 @@
     margin-bottom: 0.5rem;
   }
   [data-mono-hero-name] {
-    font-size: 20cqi;
+    /* At 200% text the gutters take a quarter of a 320px viewport. Allow for
+       the wider Inter glyphs when the browser keeps the text optical size. */
+    font-size: min(20cqi, calc((100cqi - 2 * var(--mono-gutter)) / 3.9));
   }
 }
 

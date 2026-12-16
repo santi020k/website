@@ -333,7 +333,8 @@
     grid-column: 2;
   }
   [data-about-stage-title] {
-    font-size: min(13cqi, calc(210cqi / var(--title-line)));
+    /* Size both lines against the space inside the tablet gutters. */
+    font-size: min(13cqi, calc((100cqi - 2 * var(--mono-gutter)) * 2.1 / var(--title-line)));
   }
 }
 

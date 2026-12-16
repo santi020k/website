@@ -440,9 +440,9 @@ test('enlarged Projects content stacks before its columns become cramped', async
     const copy = first?.querySelector('[data-project-card-chip]')?.getBoundingClientRect()
     const secondBox = second?.getBoundingClientRect()
     const thirdBox = third?.getBoundingClientRect()
-    const paths = [...document.querySelectorAll('[data-projects-paths] a')].map(element =>
-      element.getBoundingClientRect()
-    )
+    const groups = document.querySelectorAll('[data-project-purpose-group]')
+    const paths = [...document.querySelectorAll<HTMLAnchorElement>('[data-projects-paths] a')]
+    const pathBoxes = paths.map(element => element.getBoundingClientRect())
     // Narrow cards fade the cover out over its lower part (the mask's last 28%); the chip sits
     // below the opaque cover, clear of the mark.
     const opaqueBottom = imageBox ? imageBox.top + imageBox.height * 0.72 : Number.POSITIVE_INFINITY
@@ -452,8 +452,10 @@ test('enlarged Projects content stacks before its columns become cramped', async
         !!secondBox && !!thirdBox && secondBox.bottom <= thirdBox.top && Math.abs(secondBox.left - thirdBox.left) < 1,
       featured: !!image && !!copy && opaqueBottom <= copy.top + 1 && getComputedStyle(image).maskImage !== 'none',
       paths:
-        paths.length === 3 &&
-        paths.every((item, index) => index === 0 || (paths[index - 1]?.bottom ?? Number.POSITIVE_INFINITY) <= item.top)
+        paths.length > 1 &&
+        paths.length === groups.length &&
+        paths.every((link, index) => link.hash === `#${groups[index]?.id}`) &&
+        pathBoxes.every((box, index) => box.height > 0 && (pathBoxes[index - 1]?.bottom ?? 0) <= box.top)
     }
   })
 

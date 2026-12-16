@@ -6,15 +6,17 @@ class ReadingContentsElement extends HTMLElement {
 
   #revealFocus = (event: FocusEvent) => {
     const control = event.target
-    const rail = this.closest('[data-reading-rail]')
+    // The mobile companion scrolls inside this element. WebKit can focus a link
+    // before the newly opened menu has scrolled to reveal it.
+    const scroller = this.closest('[data-companion-ready]') ? this : this.closest('[data-reading-rail]')
 
-    if (!(control instanceof HTMLElement) || !rail || !control.matches(':focus-visible')) return
+    if (!(control instanceof HTMLElement) || !scroller || !control.matches(':focus-visible')) return
 
     requestAnimationFrame(() => {
       if (document.activeElement !== control) return
 
       const bounds = control.getBoundingClientRect()
-      const viewport = rail.getBoundingClientRect()
+      const viewport = scroller.getBoundingClientRect()
 
       if (bounds.top < Math.max(0, viewport.top) || bounds.bottom > Math.min(innerHeight, viewport.bottom)) {
         control.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' })

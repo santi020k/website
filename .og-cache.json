@@ -730,13 +730,13 @@
     "portfolio/doppel-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "6958bbac9054746dc1c1ef688c7a6bf3f79d32d375046acbd94ef4a1ba3f2197",
-      "fingerprint": "ad58cc9ec93a7eb2427a52654ab567a9d15a681258495ec2b11c84ffb2e4a4ff",
+      "fingerprint": "d914673efc769e9134f7df024e99d3d82f76cb04e78411560f1c5ef357b07372",
       "output": "portfolio/doppel-logo.webp"
     },
     "portfolio/doppel.webp": {
       "baseDirectory": "public/og",
       "digest": "6958bbac9054746dc1c1ef688c7a6bf3f79d32d375046acbd94ef4a1ba3f2197",
-      "fingerprint": "ad58cc9ec93a7eb2427a52654ab567a9d15a681258495ec2b11c84ffb2e4a4ff",
+      "fingerprint": "d914673efc769e9134f7df024e99d3d82f76cb04e78411560f1c5ef357b07372",
       "output": "portfolio/doppel.webp"
     },
     "portfolio/el-culto-logo.webp": {
@@ -2092,7 +2092,7 @@
     "pages/es--portfolio--doppel.webp": {
       "baseDirectory": "public/og",
       "digest": "42a8ef045aac0b95ac3cc3668c4107154301bb03161eea0bcae32ebc70004a3b",
-      "fingerprint": "3a86e1e9c8ed1f925f0ece1fd1cd17745e631afc32bc7e1345a4ac279c694e4c",
+      "fingerprint": "1570e5c3e8d7a3a150638a8b39a66eb550f12ba15ebd5bedd5f80fe90b1acef8",
       "output": "pages/es--portfolio--doppel.webp"
     },
     "pages/es--portfolio--el-culto.webp": {
