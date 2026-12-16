@@ -10,7 +10,8 @@ shell (palette, Inter typography, header, footer, and fixed guides) that every r
 v6.1.0 (tag `v6.1.0` on `4a20e6f2`, December 6, 2026) added the Paraguayan residency guide and the
 post-launch search fixes. v6.2.0 (tag `v6.2.0` on `1fe83713`, December 7, 2026) moved the site to
 Lumen 6 with the neutral palette, refreshed the work history, and added Lumen's Open light artwork.
-The active patch release branch is `release/v6.2.1`, based on v6.2.0. Follow
+The active release branch is `release/v6.3.0`. It includes the v6.2.1 fixes and the Pawl and Snake
+changes on `main`. Follow
 [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
 The v5 design is frozen into `apps/v5` and `/history/` lists v6 as the current chapter. Preserve
 the v5 design in `apps/v5`; v1–v4 are frozen builds in `packages/website-history/archives/`

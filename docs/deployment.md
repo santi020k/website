@@ -257,7 +257,8 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 ## Current release integration
 
-The active branch is `release/v6.2.1`, based on published v6.2.0 (`1fe83713`). The
+The active branch is `release/v6.3.0`. It combines the v6.2.1 fixes with the Pawl and Snake
+changes on `main` (`e91fdadc`). The
 [release checklist](release-checklist.md) records its scope and gates. The current site uses
 published Lumen 6 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the

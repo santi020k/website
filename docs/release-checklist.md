@@ -4,22 +4,20 @@ One page for the release in flight. The [deployment runbook](deployment.md) expl
 evidence from earlier releases lives in [`docs/archive/`](archive/README.md). Record new evidence in the
 pull request rather than growing a log here.
 
-## Current release: v6.2.1
+## Current release: v6.3.0
 
-`release/v6.2.1` builds on [v6.2.0](archive/v6.2-release-readiness.md) at `1fe83713`.
-It integrates Lumen 6 reading and navigation controls, studio layout refinements, the updated
-family portrait and cross-browser fixes.
+`release/v6.3.0` builds on [v6.2.0](archive/v6.2-release-readiness.md). It includes the reading,
+navigation and browser fixes from [#180](https://github.com/santi020k/website/pull/180) and
+the Pawl announcement and Snake archive already on `main`. It brings the Parallel identity,
+new bilingual articles and projects, a community collection and responsive layouts to the site.
+Keep the [Changesets version PR](https://github.com/santi020k/website/pull/183) open until
+the release branch lands and the version PR includes the full set of changes.
 
 ### Carried forward
 
-- [ ] Fix the Firefox, WebKit and mobile Playwright failures. On v6.2.0,
-  [E2E Matrix run 47743801796](https://github.com/santi020k/website/actions/runs/47743801796)
-  failed 29 of 40 shards; Chromium passed.
 - [ ] Retire `src/utils/reveal-press.ts` once Lumen stops snapping a reveal to rest when a pointer
   press focuses inside it, and drop the reduced-motion Parallax override in `partials/mono.css`
   once Lumen's Parallax rests without its zoom.
-- [ ] Update the 18 Spanish project translations that `pnpm run lint:content` reports as behind
-  their English source.
 - [ ] Add the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret so scheduled publishing can deploy
   due posts (see [deployment](deployment.md#future-dated-content)).
 - [ ] Install the Renovate GitHub app for the repository (see
