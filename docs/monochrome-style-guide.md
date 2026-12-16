@@ -186,7 +186,8 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    assigned in `data/home-work-scenes.ts`; only roles with a drawing stand on the shelf), with the
    result set large inside it on odometer reels (`utils/result-figure.ts` reads it from the
    sentence). Marks at half strength were there before the work; full ones are what it added, and
-   they light up with the scroll. Redraw the scene when its result changes. On narrow screens the
+   they light up with the scroll. Redraw the scene when its result changes. X Games draws a full
+   arena instead of a count, because a number of pull requests says little on its own. On narrow screens the
    spines lie across the screen and the panels rise. Four counters follow
    the statement and share a baseline in each row even when their labels wrap. Independent
    builds are a flight (`MonoBuilds.astro`, `components/home-flight.css`): the title fills the

@@ -338,6 +338,11 @@ export const pageMessages = {
   },
   'home.mono.work.action': { en: 'View all work', es: 'Ver todo el trabajo' },
   'home.mono.work.cursor': { en: 'View case study', es: 'Ver caso de estudio' },
+  'home.mono.work.crowd.figure': { en: 'Millions', es: 'Millones' },
+  'home.mono.work.crowd.result': {
+    en: 'Live stream access by region, on a platform for millions of fans',
+    es: 'Transmisiones en vivo según la región, en una plataforma para millones de fans'
+  },
   'home.mono.about.label': { en: 'Who I am', es: 'Quién soy' },
   'home.mono.about.statement': {
     en: 'I lead engineering teams and build the systems they ship on: commerce platforms, native apps, and the tools that make good work repeatable.',

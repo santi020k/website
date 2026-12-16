@@ -42,15 +42,18 @@ const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
 
 const roles = projects.map((project, index) => {
   const { brand, contentLocale, coverImage, impactMetrics, role, startingDate, title } = project.data
+  const scene = getWorkScene(project.id)
+  const isCrowd = scene === 'crowd'
 
   return {
     href: localizePath(getPortfolioPath(project.id), pageLocale),
-    figure: getResultFigure(impactMetrics[0]),
+    figure: isCrowd ? undefined : getResultFigure(impactMetrics[0]),
     lang: contentLocale,
     mark: getProjectIdentityMark(coverImage),
-    metric: impactMetrics[0],
+    metric: isCrowd ? t('home.mono.work.crowd.result') : impactMetrics[0],
+    metricLang: isCrowd ? pageLocale : contentLocale,
     role,
-    scene: getWorkScene(project.id),
+    scene,
     style: [
       `--i: ${index}`,
       `--chars: ${title.length}`,
@@ -58,6 +61,7 @@ const roles = projects.map((project, index) => {
       `--spine-ink: ${getProjectPosterInk(brand.primary)}`
     ].join('; '),
     title,
+    word: isCrowd ? t('home.mono.work.crowd.figure') : undefined,
     year: startingDate.getUTCFullYear()
   }
 })
@@ -91,6 +95,7 @@ const roles = projects.map((project, index) => {
                 <div data-mono-shelf-media data-scene={role.scene}>
                   <div data-mono-shelf-scene>
                     {role.scene && <MonoWorkScene scene={role.scene} />}
+                    {role.word && <span aria-hidden="true" data-mono-shelf-figure data-pagefind-ignore>{role.word}</span>}
                     {role.figure && (
                       <span aria-hidden="true" data-mono-shelf-figure data-pagefind-ignore>
                         {getFigureReels(role.figure).map(reel => (
@@ -105,7 +110,7 @@ const roles = projects.map((project, index) => {
                   <h3 lang={role.lang}>{role.title}</h3>
                   <p lang={role.lang}>{role.role}</p>
                 </div>
-                {role.metric && <p data-mono-shelf-result lang={role.lang}>{role.metric}</p>}
+                {role.metric && <p data-mono-shelf-result lang={role.metricLang}>{role.metric}</p>}
               </div>
             </a>
           </li>

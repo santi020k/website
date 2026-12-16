@@ -39,16 +39,20 @@ const months = [0.5, 0.62, 0.73, 0.83, 0.92, 1].map(t => {
   return { x: on(-280, 260, 440, 560), y: on(585, 585, 440, 70) }
 })
 
-/** One wall of the ramp, from the lip down to the middle: straight, curve, flat. */
-const wall = Array.from({ length: 28 }, (_, index) => {
-  const curve = (Math.PI / 2) * 220
-  const distance = ((index + 0.5) / 28) * (220 + curve + 80)
+/**
+ * Rows of fans, from the back of the arena to the front. Each row is one dashed line: a dash of
+ * no length with round caps draws a dot, so a whole row of heads costs a single path.
+ */
+const rows = Array.from({ length: 12 }, (_, index) => {
+  const size = 7 + index * 1.25
 
-  if (distance < 220) return { x: 0, y: round(120 + distance) }
-  if (distance > 220 + curve) return { x: round(220 + distance - 220 - curve), y: 560 }
-  const angle = (distance - 220) / 220
-
-  return { x: round(220 - Math.cos(angle) * 220), y: round(340 + Math.sin(angle) * 220) }
+  return {
+    d: `M-700 ${round(150 + index * 17 + index ** 2 * 1.35)}Q300 ${round(270 + index * 17 + index ** 2 * 1.35)} 1300 ${round(150 + index * 17 + index ** 2 * 1.35)}`,
+    gap: round(size * 1.62),
+    group: Math.floor((index * GROUPS) / 12),
+    offset: round(index * size * 0.81),
+    size: round(size)
+  }
 })
 
 const BASE = 580
@@ -91,17 +95,16 @@ const neighbors = [4, 2, 5, 3, 6].flatMap((floors, index) => [
       </g>
     </Fragment>
   )}
-  {scene === 'ramp' && (
+  {scene === 'crowd' && (
     <Fragment>
-      <path d="M-700 100H-22V340A242 242 0 0 0 220 582H380A242 242 0 0 0 622 340V100H1300" data-before stroke="currentColor" stroke-width="5" />
-      {inGroups(wall).map((group, index) => (
-        <g data-lit style={`--g: ${index}`}>
-          {group.map(({ x, y }) => <circle cx={x} cy={y} fill="currentColor" r="9" />)}
-          {group.map(({ x, y }) => <circle cx={600 - x} cy={y} r="7" stroke="currentColor" stroke-width="4" />)}
-        </g>
+      {rows.map(({ d, gap, group, offset, size }) => (
+        <path d={d} data-lit stroke="currentColor" stroke-dasharray={`0 ${gap}`} stroke-dashoffset={offset} stroke-linecap="round" stroke-width={size} style={`--g: ${group}`} />
       ))}
-      <path d="M600 96C596 20 548 -10 500 30" data-before stroke="currentColor" stroke-dasharray="2 12" stroke-linecap="round" stroke-width="5" />
-      <circle cx="488" cy="52" data-lead fill="currentColor" r="24" />
+      <path d="M76 350H524V610H76Z" fill="var(--spine)" />
+      <path d="M62 350H120V410A150 150 0 0 0 270 560H330A150 150 0 0 0 480 410V350H538" stroke="var(--spine)" stroke-width="34" />
+      <path d="M62 350H120V410A150 150 0 0 0 270 560H330A150 150 0 0 0 480 410V350H538" stroke="currentColor" stroke-linejoin="round" stroke-width="10" />
+      <path d="M150 410A120 120 0 0 0 270 530H330A120 120 0 0 0 450 410V350" data-before stroke="currentColor" stroke-dasharray="1 15" stroke-linecap="round" stroke-width="6" />
+      <circle cx="438" cy="270" data-lead fill="currentColor" r="32" stroke="var(--spine)" stroke-width="20" style="--from: -160px, 230px" />
     </Fragment>
   )}
   {scene === 'skyline' && (

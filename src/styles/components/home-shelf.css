@@ -147,9 +147,9 @@
   --size: 0.8;
 }
 
-[data-scene="ramp"] [data-mono-shelf-figure] {
-  --y: 0.52;
-  --size: 0.38;
+[data-scene="crowd"] [data-mono-shelf-figure] {
+  --y: 0.13;
+  --size: 0.3;
 }
 
 [data-scene="skyline"] [data-mono-shelf-figure] {
@@ -216,6 +216,9 @@
   }
   [data-mono-shelf-title] h3 {
     font-size: min(calc(84cqi / (var(--chars) * 0.56)), 14cqi);
+  }
+  [data-mono-shelf-body] [data-mono-shelf-result] {
+    max-width: 18em;
   }
 }
 
@@ -450,7 +453,7 @@
 
 @keyframes shelf-lead {
   from {
-    transform: translate(60px, 260px);
+    transform: translate(var(--from, 60px, 260px));
   }
   to {
     transform: translate(0, 0);
