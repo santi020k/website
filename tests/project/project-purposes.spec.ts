@@ -38,18 +38,20 @@ test('purpose groups and the archive show each personal project once and match s
   await expect(navigation.getByRole('link')).toHaveCount(publishedGroups.length)
   await expect(page.locator('[data-project-purpose-group]')).toHaveCount(publishedGroups.length)
 
-  for (const group of publishedGroups) {
-    const section = page.getByRole('region', { name: group.title, exact: true })
-    const link = navigation.locator(`a[href="#${group.id}"]`)
-    await expect(link).toContainText(group.title)
-    await expect(link).toContainText(String(group.projects.length))
-    await expect(section.getByRole('heading', { name: group.title, level: 2 })).toBeVisible()
-    await expect(section.getByRole('heading', { level: 3 })).toHaveCount(group.projects.length)
-    const destinations = await section
-      .locator('a[data-project-card]')
-      .evaluateAll(links => links.map(item => item.getAttribute('href')).sort())
-    expect(destinations).toEqual(group.projects.map(id => `/portfolio/${id}/`).sort())
-  }
+  await Promise.all(
+    publishedGroups.map(async group => {
+      const section = page.getByRole('region', { name: group.title, exact: true })
+      const link = navigation.locator(`a[href="#${group.id}"]`)
+      await expect(link).toContainText(group.title)
+      await expect(link).toContainText(String(group.projects.length))
+      await expect(section.getByRole('heading', { name: group.title, level: 2 })).toBeVisible()
+      await expect(section.getByRole('heading', { level: 3 })).toHaveCount(group.projects.length)
+      const destinations = await section
+        .locator('a[data-project-card]')
+        .evaluateAll(links => links.map(item => item.getAttribute('href')).sort())
+      expect(destinations).toEqual(group.projects.map(id => `/portfolio/${id}/`).sort())
+    })
+  )
 
   const cards = page.locator('[data-project-stack-item]')
   await expect(cards).toHaveCount(showcaseCount)
@@ -64,6 +66,8 @@ test('purpose groups and the archive show each personal project once and match s
     .locator('#archive [data-portfolio-row]')
     .evaluateAll(links => links.map(link => link.getAttribute('href')))
   expect(archivedDestinations).toEqual(archivedSlugs.map(id => `/portfolio/${id}/`))
+  const archive = page.getByRole('region', { name: 'Archived projects', exact: true })
+  await expect(archive.getByRole('link', { name: /Snake/u })).toHaveAttribute('href', '/portfolio/snake/')
   const listedDestinations = [...visibleDestinations, ...archivedDestinations]
   expect(new Set(listedDestinations).size).toBe(showcaseCount + archivedSlugs.length)
   const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
@@ -79,6 +83,29 @@ test('purpose groups and the archive show each personal project once and match s
     Array.from({ length: listedDestinations.length }, (_, index) => index + 1)
   )
 })
+
+for (const prefix of ['', '/es']) {
+  test(`the archived game links to the arcade from ${prefix}/portfolio/`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(`${prefix}/portfolio/`)
+    await page.locator(`a[href="${prefix}/projects/#archive"]`).click()
+    await expect(page).toHaveURL(`${prefix}/projects/#archive`)
+    const snake = page.locator(`#archive [data-portfolio-row][href="${prefix}/portfolio/snake/"]`)
+    await expect(snake.locator('[data-archive-mark]')).toBeVisible()
+    await snake.click()
+    await expect(page).toHaveURL(`${prefix}/portfolio/snake/`)
+    await expect(page.locator('[data-case-mark]')).toBeVisible()
+    await expect(page.locator('[data-case-back]')).toHaveAttribute('href', `${prefix}/projects/#archive`)
+    await expect(page.locator('[data-case-back]')).toHaveAccessibleName(
+      prefix ? 'Volver a Proyectos archivados' : 'Back to Archived projects'
+    )
+    await expect(page.locator('[data-case-close-back]')).toHaveAttribute('href', `${prefix}/projects/#archive`)
+    await expect(page.locator('[data-case-fact="status"] dd')).toHaveText(prefix ? 'Archivado' : 'Archived')
+    const game = page.locator('[data-case-actions] a[href="https://snake.santi020k.com/"]')
+    await expect(game).toBeVisible()
+    await expect(game).toHaveAttribute('target', '_blank')
+  })
+}
 
 test('purpose links support keyboard navigation and retain all projects', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -131,6 +158,7 @@ test.describe('without JavaScript', () => {
       await page.goto(`${prefix}/projects/`)
       await page.getByRole('link', { name: archiveLabel, exact: true }).press('Enter')
       await expect(archive).toBeFocused()
+      await expect(archive.getByRole('link', { name: /Snake/u })).toHaveAttribute('href', `${prefix}/portfolio/snake/`)
       const navigation = page.locator('[data-mono-stage]').getByRole('navigation', { name: navigationLabel })
       await navigation.getByRole('link', { name: new RegExp(toolsLabel, 'u') }).click()
       await expect(page).toHaveURL(`${prefix}/projects/#developer-tools`)
@@ -140,12 +168,14 @@ test.describe('without JavaScript', () => {
       await expect(cards).toHaveCount(showcaseCount)
       // Each card is one link named by its title, year, and description; the pointer label
       // ("View case study") is localized with the page.
-      for (const card of await cards.all()) {
-        const title = await card.getByRole('heading', { level: 3 }).innerText()
-        const link = card.locator('[data-project-card]')
-        await expect(link).toHaveAttribute('data-mono-cursor', caseStudyLabel)
-        await expect(link).toHaveAccessibleName(new RegExp(`^${title} \\d{4} \\S`, 'u'))
-      }
+      await Promise.all(
+        (await cards.all()).map(async card => {
+          const title = await card.getByRole('heading', { level: 3 }).textContent()
+          const link = card.locator('[data-project-card]')
+          await expect(link).toHaveAttribute('data-mono-cursor', caseStudyLabel)
+          await expect(link).toHaveAccessibleName(new RegExp(`^${title} \\d{4} \\S`, 'u'))
+        })
+      )
       await tools.getByRole('link', { name: /^Santi020k Auth \d{4} /u }).click()
       await expect(page).toHaveURL(`${prefix}/portfolio/auth/`)
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Santi020k Auth')

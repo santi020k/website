@@ -299,6 +299,17 @@
   }
 }
 
+/* The archive mark takes the thumbnail's place while the date and artwork share a column. */
+@container index-list (18rem <= width < 52rem) {
+  [data-portfolio-row]:has([data-archive-mark]) [data-portfolio-row-thumb] {
+    display: none;
+  }
+
+  [data-portfolio-row]:has([data-archive-mark]) [data-index-stamp] {
+    padding-left: 0;
+  }
+}
+
 @container index-list (width < 18rem) {
   [data-index-row] {
     grid-template-areas:

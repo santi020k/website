@@ -272,9 +272,10 @@ for (const theme of ['light', 'dark'] as const) {
             '/'
           )
           await expect(page).toHaveURL(/\/$/u)
+          await navigateWithClientRouter(page, page.locator('[data-home-writing] a[href="/blog/"]'), '/blog/')
           await navigateWithClientRouter(
             page,
-            page.locator(`[data-mono-writing-row][href="${ECOSYSTEM_ARTICLE}"]`),
+            page.locator(`[data-blog-row][href="${ECOSYSTEM_ARTICLE}"]`),
             ECOSYSTEM_ARTICLE
           )
           await expect(page).toHaveURL(new RegExp(`${ECOSYSTEM_ARTICLE}$`, 'u'))

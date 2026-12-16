@@ -52,7 +52,10 @@ const clients = clientNames ?? [liveDemoName ?? title]
 const destination = getProjectPrimaryDestination(project.data)
 // Only technologies with their own archive link out; the rest belong to this project alone.
 const technologyLinks = createTechnologyLinks(await getCachedProjects())
-const status = localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate))
+const archived = project.data.status === 'archived'
+const status = archived
+  ? t('collection.archived')
+  : localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate))
 // Month and year in the page language; the span in whole years and months.
 const monthOptions: Intl.DateTimeFormatOptions = { day: undefined, month: 'short', year: 'numeric' }
 const toTime = (date: Date) => ({
@@ -124,7 +127,7 @@ aria-hidden="true"
     </div>
     <div data-case-fact="status">
       <dt class="mono-kicker"><span class="mono-label">{tp('v6.portfolio.status')}</span></dt>
-      <dd><span data-case-status={endingDate ? 'done' : 'live'}>{status}</span></dd>
+      <dd><span data-case-status={archived || endingDate ? 'done' : 'live'}>{status}</span></dd>
     </div>
     <div data-case-fact="stack" id="technologies">
       <dt class="mono-kicker"><span class="mono-label">{t('collection.stack')}</span><sup

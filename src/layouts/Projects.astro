@@ -139,6 +139,11 @@ const parentPage = (() => {
   return { name: t('nav.work'), url: localizePath('/work/', locale) }
 })()
 
+const archived = project.data.kind === 'project' && project.data.status === 'archived'
+const returnPage = archived
+  ? { name: t('collection.archivedProjects'), url: localizePath('/projects/#archive', locale) }
+  : parentPage
+
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
   parentPage,
@@ -165,7 +170,7 @@ const breadcrumbs = [
   <article data-case data-project-brand style={getProjectBrandStyle(project.data.brand)}>
     <DetailStage
       kind="case"
-      back={{ href: parentPage.url, label: `${t('collection.backTo')} ${localizeCollectionSource(locale, parentPage.name)}` }}
+      back={{ href: returnPage.url, label: `${t('collection.backTo')} ${localizeCollectionSource(locale, returnPage.name)}` }}
       description={project.data.description}
       hasCover={hasCover}
       label={`${localizeCollectionSource(locale, projectTypeLabel)} ${span}`}
@@ -225,7 +230,7 @@ const breadcrumbs = [
           <div data-case-closing>
             <ProjectStoryPair stories={relatedWriting} />
             <ShareButtons title={project.data.title} url={canonicalURL.href} variant="colophon" />
-            <CaseClose hasProductPreviews={hasProductPreviews} parentPage={parentPage} project={project} />
+            <CaseClose hasProductPreviews={hasProductPreviews} parentPage={returnPage} project={project} />
           </div>
         </div>
       </section>

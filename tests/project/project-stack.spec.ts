@@ -85,15 +85,17 @@ test('hero stack retains legacy fragments and its disclosure without JavaScript'
   const hero = page.locator('[data-case-fact="stack"]')
   await expect(hero.getByRole('term')).toBeInViewport()
   const heroTrigger = hero.locator('summary')
-  // Web Components and CSS belong to this project alone, so they are listed without a link.
+  // Lumen and Snake share a CSS archive. Web Components still belongs to Lumen alone.
   await expect(hero.locator('[data-case-stack-link]:visible')).toHaveCount(6)
-  await expect(hero.getByRole('link')).toHaveCount(4)
+  await expect(hero.getByRole('link')).toHaveCount(5)
+  await expect(hero.getByRole('link', { name: 'CSS', exact: true })).toHaveAttribute('href', '/technologies/css/')
+  await expect(hero.getByRole('link', { name: 'Web Components', exact: true })).toHaveCount(0)
   await heroTrigger.scrollIntoViewIfNeeded()
   await expect(heroTrigger).toBeInViewport({ ratio: 1 })
   await heroTrigger.click()
   await expect(hero.getByRole('link', { name: 'Accessibility', exact: true })).toBeVisible()
   await expect(hero.locator('[data-case-stack-link]:visible')).toHaveCount(18)
-  await expect(hero.getByRole('link')).toHaveCount(15)
+  await expect(hero.getByRole('link')).toHaveCount(16)
 
   await expect(hero.getByRole('link', { name: 'AI-assisted Development', exact: true })).toBeVisible()
   await expect(page.locator('[data-case-stack-more]')).toHaveCount(1)

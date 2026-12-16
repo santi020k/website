@@ -42,6 +42,7 @@ const rows = projects.map((project, index) => {
     href: localizePath(getPortfolioPath(project.id), locale),
     index: String(index + 1).padStart(2, '0'),
     lang: project.data.contentLocale,
+    mark: variant === 'index' && project.data.status === 'archived' ? project.data.coverImage?.logo : undefined,
     outcome: project.data.impactMetrics[0],
     role: project.data.role ? localizeCollectionSource(locale, project.data.role) : t('collection.engineering'),
     title: project.data.title,
@@ -73,7 +74,9 @@ const rows = projects.map((project, index) => {
               <span data-portfolio-row-role>{row.role}</span>
             )}
             <Fragment slot="stamp">
-              <span aria-hidden="true" data-portfolio-row-index>({row.index})</span>
+              {row.mark
+                ? <Image alt="" class="size-14 object-contain" data-archive-mark data-portfolio-row-index src={row.mark} />
+                : <span aria-hidden="true" data-portfolio-row-index>({row.index})</span>}
               <span data-portfolio-row-year><YearMark year={row.year} /></span>
             </Fragment>
             <Fragment slot="cover">
