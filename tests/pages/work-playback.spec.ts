@@ -22,12 +22,13 @@ const counterOf = (replay: Locator) => replay.locator('[data-work-playback-curre
 const spotlightOf = (replay: Locator) =>
   replay.locator('[data-work-playback-card][data-active] [data-work-playback-company]')
 
-/** Scrolls so `share` of the replay's scroll stretch has passed under the viewport's top. */
+/** Scrolls so `share` of the roles' stretch has passed under the viewport's top. The replay then
+ * rests for a quarter of a screen and holds for one more while the toolkit climbs over it. */
 const scrubTo = (replay: Locator, share: number) =>
   replay.evaluate((element, value) => {
     const bounds = element.getBoundingClientRect()
 
-    window.scrollTo({ behavior: 'instant', top: bounds.top + scrollY + (bounds.height - innerHeight) * value })
+    window.scrollTo({ behavior: 'instant', top: bounds.top + scrollY + (bounds.height - innerHeight * 2.25) * value })
   }, share)
 
 for (const theme of ['light', 'dark'] as const) {
@@ -83,19 +84,62 @@ test('the replay scrubs with the page while the board holds still', async ({ pag
   await expect.poll(() => playheadOf(replay)).toBe(1)
 })
 
-test('the skip link moves past the replay to the rows', async ({ page }) => {
+test('the toolkit climbs over the finished replay', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/work/')
   const replay = replayOf(page)
-  const skip = replay.getByRole('link', { name: 'Skip to the list' })
+  const topOf = (selector: string) =>
+    page.locator(selector).evaluate(element => Math.round(element.getBoundingClientRect().top))
+
+  await expect(replay).toHaveAttribute('data-mode', 'scrub')
+  // The last role finishes in full view, before the sheet arrives.
+  await scrubTo(replay, 1)
+  await expect.poll(() => playheadOf(replay)).toBe(1)
+  expect(await topOf('[data-work-sheet]')).toBeGreaterThanOrEqual(900)
+
+  // Halfway up, the sheet covers the replay, which has not moved.
+  await page.evaluate(() => window.scrollBy({ behavior: 'instant', top: innerHeight * 0.75 }))
+  await expect.poll(() => topOf('[data-work-sheet]')).toBeLessThan(500)
+  expect(await topOf('[data-work-playback-sticky]')).toBe(0)
+  await expect(spotlightOf(replay)).toHaveText('Smith Commerce')
+})
+
+test('the rows come before the replay, which starts where they end', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/work/')
+  const replay = replayOf(page)
+
+  await expect(replay).toHaveAttribute('data-mode', 'scrub')
+  // A visitor reaches the first role within two screens, without passing the replay.
+  const firstRow = await page
+    .locator('[data-work-row]')
+    .first()
+    .evaluate(row => row.getBoundingClientRect().top + scrollY)
+
+  expect(firstRow).toBeLessThan(900 * 2)
+  const lastRow = page.locator('[data-work-row]').last()
+  const lastRowEnd = await lastRow.evaluate(row => row.getBoundingClientRect().bottom)
+
+  expect(lastRowEnd).toBeLessThan(await replay.evaluate(element => element.getBoundingClientRect().top))
+  await expect(lastRow.locator('[data-work-row-title]')).toHaveText('Nebular')
+  await expect(spotlightOf(replay)).toHaveText('Nebular')
+})
+
+test('the skip link moves past the replay to the toolkit', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/work/')
+  const replay = replayOf(page)
+  const skip = replay.getByRole('link', { name: 'Skip to the toolkit' })
 
   await expect(replay).toHaveAttribute('data-mode', 'scrub')
   await scrubTo(replay, 0.1)
   await expect(skip).toBeVisible()
   await skip.click()
-  await expect(page).toHaveURL(/#experience-list$/u)
-  await expect(page.locator('[data-work-row]').first()).toBeInViewport()
+  await expect(page).toHaveURL(/#toolkit$/u)
+  await expect(page.locator('#tools-heading')).toBeInViewport()
 })
 
 test('phones play the replay once in view and can play it again', async ({ page }) => {
@@ -128,7 +172,7 @@ test('the Spanish replay speaks Spanish', async ({ page }) => {
   await expect(replay.locator('[data-work-playback-card][data-active] [data-work-playback-span]')).toContainText(
     /Actualidad.*(año|mes)/u
   )
-  await expect(replay.locator('[data-work-playback-skip]')).toHaveAttribute('href', '#experience-list')
+  await expect(replay.locator('[data-work-playback-skip]')).toHaveAttribute('href', '#toolkit')
 })
 
 for (const width of [320, 768]) {

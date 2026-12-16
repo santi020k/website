@@ -51,11 +51,11 @@
   initial-value: 0px;
 }
 
-:is(.mono-title, [data-mono-stage-title], [data-mono-head] > :is(h2, h3), .work-heading) {
+:is(.mono-title, [data-mono-stage-title], [data-mono-head] > :is(h2, h3)) {
   --mono-head-size: 1em;
 }
 
-:is(.mono-title, [data-mono-stage-title], [data-mono-head] > :is(h2, h3), .work-heading) > .mono-count {
+:is(.mono-title, [data-mono-stage-title], [data-mono-head] > :is(h2, h3)) > .mono-count {
   line-height: 1;
   vertical-align: calc(0.55 * var(--mono-head-size) - 0.73em);
 }
@@ -408,7 +408,7 @@
   --mono-arc-flat: clamp(1.5rem, 3vw, 3rem);
   --mono-arc-deep: clamp(4rem, 16vw, calc(15 * var(--mono-rem)));
   /* The bar scales in steps alongside (nav.css); openings that slide under it read the
-     same value to keep their top edge flush. --hero-header on home and /work/ is the bar's
+     same value to keep their top edge flush. --hero-header on home and the studio stages is the bar's
      top padding (0.75rem; framed bars drop the bottom one) plus its 4rem height. */
   --mono-bar-zoom: 1;
 }

@@ -86,7 +86,7 @@ test.describe('the first-visit greeting', () => {
     expect(article).toMatch(/^\/blog\/[^/]+\/$/u)
     await index.goto('/work/')
 
-    const caseStudy = (await index.locator('a[data-work-gallery-card]').first().getAttribute('href')) ?? ''
+    const caseStudy = (await index.locator('a[data-work-row]').first().getAttribute('href')) ?? ''
 
     expect(caseStudy).toMatch(/^\/portfolio\/[^/]+\/$/u)
 

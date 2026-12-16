@@ -1,6 +1,6 @@
 ---
 /**
- * The v6 opening for studio pages that are not home, /about/, or /work/: a whitesmoke stage
+ * The v6 opening for studio pages other than home and /about/: a whitesmoke stage
  * that slides under the transparent bar, with a parenthetical label, a poster-scale title with
  * a violet period and an optional superscript count, an introduction and actions, the row of
  * column marks (the `_` of the `>_` mark) on the four-column grid, and an optional meta row. The next section rises over it as a
@@ -28,7 +28,7 @@ interface Props {
   count?: number | undefined
   /** The heading id; pages that link to the stage keep their existing one. */
   headingId?: string
-  /** `split` (default): label left, introduction right, title across the bottom. `center`: one centred column, like /work/. */
+  /** `split` (default): label left, introduction right, title across the bottom. `center`: one centred column. */
   layout?: 'center' | 'split'
   /** `poster` (default) for short titles; `display` for longer ones, such as a post or case study title. */
   size?: 'display' | 'poster'

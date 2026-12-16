@@ -1,12 +1,14 @@
 ---
+import { Image } from 'astro:assets'
 import BackToTop from '@santi020k/lumen-astro/components/BackToTop'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+
+import Zero from '@/assets/brand/zero/portrait.png'
 
 import { getLocale, sharedTranslator } from '@/i18n'
 
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
-
 ---
 
 <BackToTop
@@ -19,6 +21,10 @@ const t = sharedTranslator(locale)
     max-sm:pr-2.5
   "
 >
+  {/* Zero hides behind the pill and peeks over its edge (nav.css). The script loads him. */}
+  <span aria-hidden="true" class="back-to-top-zero" data-back-to-top-zero>
+    <Image src={Zero} alt="" width={142} densities={[1, 2]} loading="lazy" />
+  </span>
   <span aria-hidden="true" class="back-to-top-icon">
     <Icon name="arrow-up" size="sm" />
   </span>
@@ -31,11 +37,112 @@ const t = sharedTranslator(locale)
 </BackToTop>
 
 <script>
+  // Zero greets once per visit: client navigation keeps this module, so he never repeats himself.
+  const GREETING_MS = 1400
+  let hasGreeted = false
+
+  // Zero's poses live on the button as data-zero: "greet" peeks on his own, "hop" leaves with the
+  // reader. Hover and keyboard focus are plain CSS, and data-zero-away keeps him down while the
+  // footer, where he already sleeps, is on screen.
+  const setupZero = (btn: HTMLButtonElement) => {
+    const zero = btn.querySelector<HTMLElement>('[data-back-to-top-zero]')
+    const image = zero?.querySelector('img')
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const controller = new AbortController()
+    const { signal } = controller
+    let greeting = 0
+    let isLoading = false
+
+    const rest = () => {
+      window.clearTimeout(greeting)
+
+      delete btn.dataset.zero
+    }
+
+    const greet = () => {
+      if (hasGreeted || signal.aborted || !btn.classList.contains('is-visible') || 'zeroAway' in btn.dataset) return
+
+      hasGreeted = true
+
+      btn.dataset.zero = 'greet'
+
+      greeting = window.setTimeout(rest, GREETING_MS)
+    }
+
+    const load = async () => {
+      if (!zero || !image || isLoading || still.matches) return
+
+      isLoading = true
+
+      image.loading = 'eager'
+
+      try {
+        await image.decode()
+      } catch {
+        // Without his picture the button simply stays a plain pill.
+        return
+      }
+
+      zero.dataset.ready = ''
+
+      // Commit the hidden pose first, so the greeting rises from it.
+      zero.getBoundingClientRect()
+
+      greet()
+    }
+
+    const footer = document.querySelector('[data-site-footer]')
+
+    const observer = typeof IntersectionObserver === 'function' ?
+      new IntersectionObserver(entries => {
+        btn.toggleAttribute('data-zero-away', entries.at(-1)?.isIntersecting ?? false)
+      }) :
+      undefined
+
+    if (footer) observer?.observe(footer)
+
+    btn.addEventListener('click', () => {
+      window.clearTimeout(greeting)
+
+      btn.dataset.zero = 'hop'
+    }, { signal })
+
+    // The page often reaches the top before he lands; he finishes the hop, then the pill fades.
+    image?.addEventListener('animationend', () => {
+      if (!btn.classList.contains('is-visible')) rest()
+    }, { signal })
+
+    btn.addEventListener('pointerleave', () => {
+      if (btn.dataset.zero === 'hop' && btn.classList.contains('is-visible')) rest()
+    }, { signal })
+
+    return {
+      cleanup: () => {
+        controller.abort()
+
+        observer?.disconnect()
+
+        rest()
+      },
+      onVisibilityChange: (isVisible: boolean) => {
+        const isHopping = btn.dataset.zero === 'hop' &&
+          image?.getAnimations().some(animation => animation.playState === 'running')
+
+        if (!isVisible) {
+          if (!isHopping) rest()
+        } else if (zero && 'ready' in zero.dataset) greet()
+        else void load()
+      }
+    }
+  }
+
   const setup = function () {
     const btn = document.getElementById('back-to-top')
 
     if (!(btn instanceof HTMLButtonElement)) return () => undefined
 
+    const zero = setupZero(btn)
+    let wasVisible = false
     const closingReturn = document.querySelector<HTMLElement>('[data-return-top]')
 
     const isClosingReturnInView = () => {
@@ -66,6 +173,10 @@ const t = sharedTranslator(locale)
       if (btn.inert === isVisible) btn.inert = !isVisible
 
       btn.classList.toggle('is-visible', isVisible)
+
+      if (wasVisible !== isVisible) zero.onVisibilityChange(isVisible)
+
+      wasVisible = isVisible
     }
 
     observer = closingReturn && typeof IntersectionObserver === 'function' ?
@@ -95,6 +206,8 @@ undefined
       disposed = true
 
       observer?.disconnect()
+
+      zero.cleanup()
 
       window.removeEventListener('scroll', onScroll)
 

@@ -215,8 +215,9 @@ test.describe('Portfolio page', () => {
     expect(timelineRowCount).toBeGreaterThan(0)
     await expect(timelineRows.first()).toHaveAttribute('data-work-row-item', 'current')
     await expect(timelineRows.first()).toContainText('May 2025 – Present')
-    // The rows are text-first: the covers live in the gallery above them.
-    await expect(timelineRows.locator('img')).toHaveCount(0)
+    // Each row has its mark and its cover preview, both decorative beside the company's name.
+    await expect(timelineRows.locator('[data-work-row-mark] img[alt=""]')).toHaveCount(await timelineRows.count())
+    await expect(timelineRows.locator('[data-work-row-thumb] img[alt=""]')).toHaveCount(await timelineRows.count())
 
     const activeRowGeometry = await timelineRows.first().evaluate(row => {
       const link = row.querySelector('a')

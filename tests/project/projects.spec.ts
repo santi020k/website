@@ -204,3 +204,30 @@ test('cards stay single internal links and the GitHub destination opens a protec
   await popup.close()
   await expect(page).toHaveURL(/\/projects\/$/u)
 })
+
+for (const { prefix, label } of [
+  { prefix: '', label: 'Community' },
+  { prefix: '/es', label: 'Comunidad' }
+]) {
+  test(`${prefix}/projects/ leads from the stage to both community stories`, async ({ page }) => {
+    await page.goto(`${prefix}/projects/`)
+    const jump = page.locator('[data-mono-stage]').getByRole('link', { name: label, exact: true })
+    await jump.focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(`${prefix}/projects/#community`)
+
+    const section = page.getByRole('region', { name: label, exact: true })
+    await expect(section).toBeFocused()
+    await expect(section.locator('[data-portfolio-row]')).toHaveCount(2)
+    await expect(section.getByRole('link', { name: /^ReactJS Colombia /u })).toHaveAttribute(
+      'href',
+      `${prefix}/portfolio/react-js-colombia/`
+    )
+
+    const elCulto = section.getByRole('link', { name: /^El Culto /u })
+    await expect(elCulto).toHaveAttribute('href', `${prefix}/portfolio/el-culto/`)
+    await elCulto.press('Enter')
+    await expect(page).toHaveURL(`${prefix}/portfolio/el-culto/`)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('El Culto.')
+  })
+}

@@ -161,6 +161,27 @@ test.describe('Related writing without JavaScript', () => {
   }
 })
 
+for (const prefix of ['', '/es']) {
+  test(`an article links back to its project on ${prefix}/blog/`, async ({ page }) => {
+    await page.goto(`${prefix}/blog/coolstead-v2/`)
+    const projects = page.getByRole('list', {
+      name: prefix ? 'Detrás de este artículo' : 'Behind this article',
+      exact: true
+    })
+    const link = projects.getByRole('link', { name: 'Coolstead', exact: true })
+
+    await expect(projects.getByRole('link')).toHaveCount(1)
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+    // The other article about the same project leads the recommendations.
+    await expect(page.locator('[data-post-related-link]').first()).toHaveAttribute(
+      'href',
+      `${prefix}/blog/coolstead-safety-first-mac-cooling/`
+    )
+    await link.press('Enter')
+    await expect(page).toHaveURL(`${prefix}/portfolio/coolstead/`)
+  })
+}
+
 test('topic context explains the displayed articles and follows its archive links', async ({ page }) => {
   await page.goto('/blog/playwright-accessibility-checks-that-teams-keep-running/')
   const topics = page

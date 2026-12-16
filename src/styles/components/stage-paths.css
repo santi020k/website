@@ -1,0 +1,121 @@
+@reference "../global.css";
+
+/* The numbered chapter index in a stage's left column (molecules/StagePaths.astro), sized in
+   --mono-rem like the rest of the stage. */
+[data-stage-paths] {
+  --u: var(--mono-rem);
+  max-width: calc(30 * var(--u));
+  margin-top: calc(0.75 * var(--u));
+}
+
+[data-stage-paths] ol {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--line));
+  list-style: none;
+}
+
+[data-stage-paths] a {
+  display: grid;
+  grid-template-columns: calc(2.5 * var(--u)) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.25rem calc(0.75 * var(--u));
+  min-height: 2.75rem;
+  padding-block: calc(0.875 * var(--u));
+  border-bottom: 1px solid hsl(var(--line));
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-stage-path-index] {
+  padding-top: 0.3em;
+  color: hsl(var(--brand));
+  font-size: calc(0.75 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+[data-stage-path-copy] {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-stage-path-title] {
+  font-size: calc(1.25 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+[data-stage-path-title] .mono-count {
+  top: auto;
+  font-size: calc(0.75 * var(--u));
+  line-height: 1;
+  vertical-align: 0.5em;
+}
+
+[data-stage-path-description] {
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
+}
+
+[data-stage-path-arrow] {
+  display: grid;
+  place-items: center;
+  width: calc(2 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: hsl(var(--canvas));
+  color: hsl(var(--ink));
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    translate 420ms var(--ease-mono);
+}
+
+[data-stage-path-arrow] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+:root[data-theme="santi020k-dark"] [data-stage-path-arrow] {
+  background: hsl(var(--surface-strong));
+}
+
+[data-stage-paths] a:is(:hover, :focus-visible) [data-stage-path-arrow] {
+  background: hsl(var(--brand-solid));
+  color: #fff;
+  translate: 0 0.125rem;
+}
+
+[data-stage-paths] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* Enlarged text on a phone: the index and the arrow give their columns to the words. */
+@container mono-stage (width < 18rem) {
+  [data-stage-paths] a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-stage-path-arrow] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-stage-path-arrow] {
+    transition: none;
+  }
+  [data-stage-paths] a:is(:hover, :focus-visible) [data-stage-path-arrow] {
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-stage-path-arrow] {
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
-// /work/ opens on the full-bleed Monochrome stage instead (tests/pages/work-gallery.spec.ts).
+// /work/ opens on the full-bleed Monochrome stage instead (tests/pages/work-stage.spec.ts).
 // In v6 each landing opens on a studio stage that runs under the transparent bar: the
 // About stage on /about/ and the shared MonoStage elsewhere.
 const routes = ['/about/', '/projects/', '/blog/']

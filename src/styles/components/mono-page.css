@@ -1,7 +1,7 @@
 @reference "../global.css";
 
 /* ─── v6 studio pages ─────────────────────────────────────────────────────────
- * Shared by every v6 route that is not home, /about/, or /work/: the opening stage
+ * Shared by every v6 route other than home and /about/: the opening stage
  * (MonoStage.astro), section headings (MonoHeading.astro), and the white sheet that rises
  * over the stage on the shared arc. Imported by those components, so it loads only on the
  * routes that use them. docs/monochrome-style-guide.md ("Studio pages") records the pattern.
@@ -192,7 +192,7 @@
 
 /* Counts beside titles: see the `.mono-count` alignment in partials/mono.css. */
 
-/* Centre: one column, like the /work/ stage. */
+/* Centre: one column. */
 [data-mono-stage][data-layout="center"] {
   text-align: center;
 }

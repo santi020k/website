@@ -40,6 +40,9 @@ words:
   - Vitest
   # Native-binding runtime named in docs/dependency-security.md.
   - emnapi
+  # Rust interface frameworks named in the Lumen UI case study.
+  - Dioxus
+  - GPUI
   # Firefox preference names used by Playwright.
   - prefs
   - typeaheadfind

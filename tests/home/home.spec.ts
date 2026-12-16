@@ -229,14 +229,17 @@ test('homepage project imagery has usable sources and readable titles', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
-  const frames = page.locator('[data-showcase-row] .mono-frame')
+  const cards = page.locator('[data-showcase-row] a')
 
-  await expect(frames).toHaveCount(8)
+  await expect(cards).toHaveCount(8)
+  // Every card shows its art, and the product screens or the app tile over it.
+  expect(await cards.evaluateAll(links => links.filter(link => !link.querySelector('img')).length)).toBe(0)
 
-  for (const frame of await frames.all()) {
-    await frame.scrollIntoViewIfNeeded()
-    const image = frame.locator('img')
+  // The grid leaves out the shelf's spines, and the small marks on them.
+  const artwork = page.locator('[data-showcase-row] a img:not([data-mono-shelf-spine] img)')
 
+  for (const image of await artwork.all()) {
+    await image.scrollIntoViewIfNeeded()
     await expect(image).toBeVisible()
     await expect
       .poll(() =>

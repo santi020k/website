@@ -1,5 +1,10 @@
 ---
-/** Professional experience in reverse chronological order, linked to the full case studies. */
+import { Image } from 'astro:assets'
+/**
+ * Professional experience in reverse chronological order, linked to the full case studies.
+ * Each row carries the brand mark its role has in the career replay below, and its cover as
+ * the hover preview the writing and case study indexes share.
+ */
 import type { CollectionEntry } from 'astro:content'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
@@ -14,13 +19,11 @@ import { getPortfolioPath } from '@/utils/links'
 import { sortTechnologiesByInterest } from '@/utils/technologies'
 
 interface Props {
-  /** The list's id, for links that skip to it. */
-  id?: string
   /** Professional entries already localized for the page, newest first. */
   projects: CollectionEntry<'project'>[]
 }
 
-const { id, projects } = Astro.props
+const { projects } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const tp = pageTranslator(locale)
@@ -33,11 +36,13 @@ const rows = projects.map(project => {
 
   return {
     company: title,
+    cover: project.data.coverImage?.horizontal ?? project.data.coverImage?.src,
     description: project.data.description,
     end: endingDate ? { iso: endingDate.toISOString().slice(0, 10), label: monthYear(endingDate) } : undefined,
     href: localizePath(getPortfolioPath(project.id), locale),
     isCurrent: !endingDate,
     lang: project.data.contentLocale,
+    mark: project.data.coverImage?.mark,
     role: role ? localizeCollectionSource(locale, role) : t('collection.engineer'),
     start: { iso: startingDate.toISOString().slice(0, 10), label: monthYear(startingDate) },
     technologies: sortTechnologiesByInterest(technologies).slice(0, 4),
@@ -46,7 +51,7 @@ const rows = projects.map(project => {
 })
 ---
 
-<div data-index-list data-work-timeline-wrap id={id}>
+<div data-index-list data-work-timeline-wrap>
   <IndexHeader
     kind="work"
     date={tp('v6.profile.resume.years')}
@@ -65,6 +70,9 @@ const rows = projects.map(project => {
                 </ul>
               )}
             </Fragment>
+            <Fragment slot="mark">
+              {row.mark && <Image alt="" height={96} loading="lazy" src={row.mark} width={96} />}
+            </Fragment>
             <p data-work-row-role>{row.role}</p>
             <p data-work-row-description lang={row.lang}>{row.description}</p>
             <span data-work-row-action>{t('collection.readCaseStudy')}</span>
@@ -75,6 +83,9 @@ const rows = projects.map(project => {
                 {' – '}
                 {row.end ? <time datetime={row.end.iso}>{row.end.label}</time> : <span data-work-row-present>{t('collection.present')}</span>}
               </span>
+            </Fragment>
+            <Fragment slot="cover">
+              {row.cover && <Image alt="" loading="lazy" sizes="20rem" src={row.cover} widths={[320, 480, 640]} />}
             </Fragment>
           </IndexRow>
         </ScrollReveal>

@@ -125,7 +125,7 @@ for (const width of [320, 390, 1440]) {
 
           await expect(snapshot.getByRole('heading', { name: 'Follow the stack', level: 2 })).toBeVisible()
           await expect(snapshot.locator('[data-mono-head-aside] p')).toHaveText(
-            /^18 selected technologies from \d+ personal projects\. Each count shows how many of those projects use the tool\.$/u
+            /^24 selected technologies from \d+ personal projects\. Each count shows how many of those projects use the tool\.$/u
           )
           await expect(snapshot.locator('h2 .mono-count')).toHaveAttribute('aria-hidden', 'true')
           await expect(snapshot.locator('h2 .mono-count')).toHaveText(/^\(\d+\)$/u)
@@ -133,10 +133,10 @@ for (const width of [320, 390, 1440]) {
           await expectReadingWords(snapshot.locator('[data-toolkit-lane-head] h3'), width)
           await expectInside(snapshot.locator('[data-toolkit-lane-tags] > li, [data-tool-chip]'))
           await expectReadingWords(tools, width)
-          await expect(tools).toHaveCount(18)
+          await expect(tools).toHaveCount(24)
           await expect(snapshot.getByRole('list', { name: 'Top of mind' }).getByRole('link')).toHaveCount(6)
-          await expect(snapshot.getByRole('list', { name: 'In rotation' }).getByRole('link')).toHaveCount(12)
-          await expect(snapshot.getByRole('link', { name: 'React Native 1', exact: true })).toBeVisible()
+          await expect(snapshot.getByRole('list', { name: 'In rotation' }).getByRole('link')).toHaveCount(18)
+          await expect(snapshot.getByRole('link', { name: 'React Native 2', exact: true })).toBeVisible()
           await expect(snapshot.getByRole('link', { name: 'All technologies', exact: true })).toHaveAttribute(
             'href',
             '/technologies/'

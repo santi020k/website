@@ -23,7 +23,7 @@ test.describe('largest text paints with the first frame', () => {
     { route: '/projects/', selector: '[data-mono-stage-copy] > p' },
     { route: '/blog/playwright-accessibility-checks-that-teams-keep-running/', selector: '[data-mono-stage-title]' },
     { route: '/work/', selector: '#work-heading' },
-    { route: '/work/', selector: '[data-work-stage-summary] > p' }
+    { route: '/work/', selector: '[data-mono-stage-copy] > p' }
   ]) {
     test(`${selector} on ${route} rises whole and visible on phones`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 })

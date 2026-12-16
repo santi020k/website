@@ -2,24 +2,37 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const lanes = [
-  { name: 'Web foundations', technologies: ['React.js', 'Next.js', 'TypeScript'] },
-  { name: 'Mobile', technologies: ['React Native', 'Expo'] },
+  { name: 'Web foundations', technologies: ['React.js', 'Next.js', 'Astro', 'TypeScript'] },
   {
-    name: 'Data & state',
+    name: 'Native & mobile',
+    technologies: ['React Native', 'Expo', 'SwiftUI', 'Swift', 'Jetpack Compose', 'Kotlin']
+  },
+  {
+    name: 'Backend & edge',
     technologies: [
       'Node.js',
-      'GraphQL',
-      'Apollo Client',
-      'TanStack Query',
-      'OpenAPI',
-      'Zustand',
-      'Redux Toolkit',
-      'Redux Sagas',
-      'Redux'
+      'NestJS',
+      'Hono',
+      'Cloudflare Workers',
+      'Cloudflare D1',
+      'PostgreSQL',
+      'AWS',
+      'Docker',
+      'Rust'
     ]
   },
-  { name: 'UI systems', technologies: ['Storybook', 'Tailwind CSS', 'Radix UI', 'Mantine UI'] }
+  {
+    name: 'Data & state',
+    technologies: ['GraphQL', 'Apollo Client', 'TanStack Query', 'OpenAPI', 'Zustand', 'Redux Toolkit']
+  },
+  { name: 'UI systems', technologies: ['Lumen UI', 'Storybook', 'Tailwind CSS', 'Radix UI', 'Mantine UI'] },
+  {
+    name: 'Quality & delivery',
+    technologies: ['Playwright', 'Vitest', 'ESLint', 'Biome', 'GitHub Actions', 'Turborepo']
+  }
 ]
+
+const toolkitSize = lanes.reduce((total, lane) => total + lane.technologies.length, 0)
 
 for (const theme of ['light', 'dark'] as const) {
   test(`toolkit lanes preserve readable groups and technology links in ${theme}`, async ({ page, browserName }) => {
@@ -45,7 +58,7 @@ for (const theme of ['light', 'dark'] as const) {
     }
     const links = toolkit.locator('[data-tool-chip]')
 
-    await expect(links).toHaveCount(18)
+    await expect(links).toHaveCount(toolkitSize)
     const closing = page.getByRole('navigation', { name: 'Keep exploring' })
 
     await expect(closing.getByRole('link')).toHaveCount(2)
@@ -130,7 +143,7 @@ test('toolkit links reach their technology archive without JavaScript', async ({
   await page.goto('/work/')
   const links = page.locator('[data-work-toolkit] [data-tool-chip]')
 
-  await expect(links).toHaveCount(18)
+  await expect(links).toHaveCount(toolkitSize)
   await links.first().focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/technologies\/react-js\/$/u)

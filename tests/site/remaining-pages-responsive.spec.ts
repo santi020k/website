@@ -316,7 +316,7 @@ for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/work/')
-    const broken = await page.locator('.work-heading, [data-work-row-title]').evaluateAll(headings => {
+    const broken = await page.locator('#work-heading, [data-work-row-title]').evaluateAll(headings => {
       const words = ['Selected', 'work', 'Smith', 'Commerce']
       return headings.flatMap(heading => {
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)

@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets'
 /**
- * The career replay above the experience rows: a night board with every role as a bar on one
- * time axis, a playhead, a year on odometer reels, and a spotlight on the role in play. On
- * larger screens with motion allowed, the board holds still while the page scrolls and the
- * scroll plays the career forward, one role at a time (work-playback.ts). Phones play it once
+ * The career replay on /work/'s night band: every role as a bar on one time axis, a playhead, a
+ * year on odometer reels, and a spotlight on the role in play. On larger screens with motion
+ * allowed, it fills the screen and holds still while the scroll plays the career forward, one
+ * role at a time (work-playback.ts); then the sheet with the toolkit climbs over it. Phones play it once
  * when it comes into view; reduced motion and no JavaScript show the finished chart with the
- * current role in the spotlight. The board repeats what the rows below say, so assistive
+ * current role in the spotlight. The board repeats what the rows above say, so assistive
  * technology hears one caption and reads the rows instead.
  */
 import type { CollectionEntry } from 'astro:content'
@@ -31,11 +31,11 @@ import '@/styles/components/work-playback.css'
 interface Props {
   /** Professional entries already localized for the page. */
   projects: CollectionEntry<'project'>[]
-  /** The id of the list the skip link moves to. */
-  listId: string
+  /** The id of the section the skip link moves to. */
+  skipTo: string
 }
 
-const { listId, projects } = Astro.props
+const { projects, skipTo } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = pageTranslator(locale)
 const tc = collectionTranslator(locale)
@@ -87,13 +87,13 @@ const month = new Intl.DateTimeFormat(dateLocale, { month: 'long', timeZone: 'UT
     data-axis-start={axis.start}
     data-locale={dateLocale}
     data-work-playback
-    style={`--roles: ${roles.length}`}
+    style={`--roles: ${roles.length}; --playback-tint: ${last.accent}`}
   >
     <figcaption id="work-playback-caption" class="sr-only">
       {t('work.playback.caption', { count: roles.length, start: firstYear })}
     </figcaption>
     <div data-work-playback-sticky>
-      <div data-work-playback-board style={`--t: 1; --playback-tint: ${last.accent}`}>
+      <div class="mono-shell" data-work-playback-board style="--t: 1">
         <div data-work-playback-head>
           <p class="mono-kicker" aria-hidden="true"><span class="mono-label">{t('work.playback.label')}</span></p>
           <span data-work-playback-hint aria-hidden="true">
@@ -101,7 +101,7 @@ const month = new Intl.DateTimeFormat(dateLocale, { month: 'long', timeZone: 'UT
             {t('work.playback.hint')}
           </span>
           <span data-work-playback-count aria-hidden="true"><span data-work-playback-current>{total}</span> / {total}</span>
-          <a class="mono-text-link" data-text-link data-work-playback-skip href={`#${listId}`}>
+          <a class="mono-text-link" data-text-link data-work-playback-skip href={`#${skipTo}`}>
             <span data-text-link-label><RollText>{t('work.playback.skip')}</RollText></span>
             <ArrowExchange direction="down" />
           </a>

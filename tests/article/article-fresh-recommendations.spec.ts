@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test'
 const supabase = '/blog/authentication-and-authorization-in-next-js-applications-with-supabase/'
 const migration = '/blog/migrate-eslint-8-or-less-to-eslint-9/'
 const freshDestinations = [
-  '/blog/postlens-2-is-live/',
+  '/blog/dep-beacon-vscode-extension/',
   '/blog/open-sourcing-santi020k-auth-cloudflare/',
-  '/blog/deterministic-open-graph-images-without-design-lock-in/'
+  '/blog/why-i-built-between-contractions/'
 ] as const
 
 test.use({ reducedMotion: 'reduce' })

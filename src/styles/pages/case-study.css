@@ -808,6 +808,13 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 
+/* Section names carry long words ("professional", "herramientas"): the last limit fits the longest
+   one on a narrow page with enlarged text, so it never needs a hyphen. */
+[data-case-related] [data-mono-head][data-size="statement"] > h2 {
+  font-size: min(clamp(1.75rem, 3.4vw, calc(3.25 * var(--u))), calc(var(--head-width) / 6.8));
+  hyphens: manual;
+}
+
 [data-case-related-list] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -864,6 +871,18 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 [data-case-related-role] {
   color: hsl(var(--ink-soft));
   font-size: calc(0.875 * var(--u));
+  line-height: 1.5;
+}
+
+[data-case-related-role] {
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+[data-case-related-shared] {
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
   line-height: 1.5;
 }
 

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 
 for (const theme of ['light', 'dark']) {
   // CaseRelated sets the two related case studies side by side, each a 4:3 cover with the title
-  // and year mark under it and the role below; narrow pages (under 40rem) stack them.
+  // and year mark under it, then the role or summary and the shared technologies; narrow pages (under 40rem) stack them.
   for (const { width, textSize, layout } of [
     { width: 320, textSize: 100, layout: 'stacked' },
     { width: 320, textSize: 200, layout: 'stacked' },
@@ -68,7 +68,9 @@ for (const theme of ['light', 'dark']) {
           const clipped = await card.evaluate(element => {
             const bounds = element.getBoundingClientRect()
 
-            return [...element.querySelectorAll('h3, [data-year-mark], [data-case-related-role]')].some(child => {
+            return [
+              ...element.querySelectorAll('h3, [data-year-mark], [data-case-related-role], [data-case-related-shared]')
+            ].some(child => {
               const rect = child.getBoundingClientRect()
 
               return (
@@ -111,7 +113,7 @@ for (const theme of ['light', 'dark']) {
         localStorage.setItem('theme', value)
       }, theme)
       await page.goto('/portfolio/smith-commerce/')
-      await expect(page.locator('[data-case-related-card] h3')).toHaveText(['Void.GG', 'Optic Power'])
+      await expect(page.locator('[data-case-related-card] h3')).toHaveText([/\S/u, /\S/u])
       for (const card of await page.locator('[data-case-related-list] > li').all()) {
         await card.scrollIntoViewIfNeeded()
         await page.mouse.move(0, 0)
@@ -150,16 +152,53 @@ test('continuation shelf links navigate by pointer and keyboard without JavaScri
 
   try {
     await page.goto('/portfolio/smith-commerce/')
-    await page.getByRole('link', { name: 'Void.GG 2023 Technical Lead', exact: true }).click()
-    await expect(page).toHaveURL('/portfolio/void/')
+    // Professional work introduces itself by role, then by what it shares with this project.
+    const cards = page.getByRole('region', { name: 'More professional work.' }).getByRole('link', {
+      name: /^.+ \d{4} .+ In common: \S/u
+    })
+    const [first, second] = await cards.evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''))
+
+    expect([first, second]).toEqual([
+      expect.stringMatching(/^\/portfolio\//u),
+      expect.stringMatching(/^\/portfolio\//u)
+    ])
+    await cards.first().click()
+    await expect(page).toHaveURL(first ?? '')
     await page.goto('/portfolio/smith-commerce/')
-    await page.getByRole('link', { name: 'Optic Power 2021 Senior Full Stack Engineer', exact: true }).focus()
+    await cards.nth(1).focus()
     await page.keyboard.press('Enter')
-    await expect(page).toHaveURL('/portfolio/optic-power/')
+    await expect(page).toHaveURL(second ?? '')
   } finally {
     await context.close()
   }
 })
+
+for (const { prefix, heading, browse } of [
+  { prefix: '', heading: 'More from the archive.', browse: 'Browse the archive' },
+  { prefix: '/es', heading: 'Más del archivo.', browse: 'Ver el archivo' }
+]) {
+  for (const slug of ['unsaid', 'nomad-counter', 'eslint-config-santi020k']) {
+    test(`${prefix}/portfolio/${slug}/ continues through the archive`, async ({ page }) => {
+      const path = `${prefix}/portfolio/${slug}/`
+
+      await page.goto(path)
+      const region = page.getByRole('region', { name: heading })
+      const related = await region
+        .locator('[data-case-related-card]')
+        .evaluateAll(links => links.map(link => link.getAttribute('href')))
+
+      expect(related).toHaveLength(2)
+      expect(related).not.toContain(path)
+      await region.getByRole('link', { name: browse, exact: true }).press('Enter')
+      await expect(page).toHaveURL(`${prefix}/projects/#archive`)
+      const archive = await page
+        .locator('#archive [data-portfolio-row]')
+        .evaluateAll(links => links.map(link => link.getAttribute('href')))
+
+      expect(archive).toEqual(expect.arrayContaining([path, ...related]))
+    })
+  }
+}
 
 for (const prefix of ['', '/es']) {
   test(`community stories link to one another and back to ${prefix}/portfolio/#community`, async ({ page }) => {

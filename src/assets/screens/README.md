@@ -37,7 +37,7 @@ uses the gallery and editor from the local iOS simulator with generated sample p
 | --- | --- |
 | `astro-doctor-home.webp` | <https://doctor.santi020k.com/> from the local Pulse build on Dec 13, 2026. |
 | `pads-home.webp` | <https://pads.com.co/> on Nov 25, 2026 at 1440×900 in dark mode, WebP quality 80. |
-| `santi020k-theme-home.webp` | <https://theme.santi020k.com/> from the local Parallel build on Dec 15, 2026. |
+| `santi020k-theme-home.webp` | <https://theme.santi020k.com/> (v5.0.1) on Dec 16, 2026 at 1440×900 in dark mode. |
 
 The wall reuses the Void and X Games screenshots from their project folders. Void.GG
 opens behind an age confirmation, and the archived X Games site was unreachable from the

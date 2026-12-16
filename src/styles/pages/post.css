@@ -1064,11 +1064,12 @@ main:has([data-article-skip]:focus) {
   outline-offset: 4px;
 }
 
-[data-post-related] [data-related-topic-context] p {
+[data-post-related] :is([data-related-topic-context], [data-related-projects]) p {
   margin: 0;
 }
 
-[data-related-topic-list] {
+[data-related-topic-list],
+[data-related-project-list] {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
@@ -1086,6 +1087,39 @@ main:has([data-article-skip]:focus) {
   text-decoration: underline;
   text-decoration-color: hsl(var(--line));
   text-underline-offset: 0.3em;
+}
+
+[data-related-project-list] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  color: hsl(var(--ink));
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-related-project-list] a {
+    transition: color 200ms ease;
+  }
+}
+
+[data-related-project-list] img {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+[data-related-project-list] a:is(:hover, :focus-visible) {
+  color: hsl(var(--brand));
+}
+
+[data-related-project-list] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
+  border-radius: var(--radius-mono);
 }
 
 [data-post-stage-byline] a:is(:hover, :focus-visible) {

@@ -1,10 +1,10 @@
 @reference "../global.css";
 
-/* The /work/ career replay (components/pages/work/WorkPlayback.astro): a night board, like
- * /about/'s talks board, with the role in play beside a year on odometer reels, and below them
- * every role as a bar on one time axis. The script only writes --t (the playhead, 0 to 1) and
- * marks the role in play; everything here reads them. Without the script, and with reduced
- * motion, --t rests at 1: the finished chart, with the current role in the spotlight. */
+/* The /work/ career replay (components/pages/work/WorkPlayback.astro) and the night band it
+ * plays on: the role in play beside a year on odometer reels, and below them every role as a bar
+ * on one time axis. The script only writes --t (the playhead, 0 to 1), marks the role in play,
+ * and leans the band toward its color; everything here reads them. Without the script, and with
+ * reduced motion, --t rests at 1: the finished chart, with the current role in the spotlight. */
 
 @property --playback-tint {
   syntax: "<color>";
@@ -12,34 +12,8 @@
   initial-value: transparent;
 }
 
-[data-work-playback] {
-  --u: var(--mono-rem);
-  --playback-ink: hsl(0 0% 100% / 0.94);
-  --playback-soft: hsl(0 0% 100% / 0.66);
-  --playback-faint: hsl(0 0% 100% / 0.14);
-  --playback-row: clamp(1.5rem, 3.4svh, 2.125rem);
-  position: relative;
-  margin: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem);
-  container: work-playback / inline-size;
-}
-
-/* Scrubbed with the page: every role adds a stretch of scroll while the board holds still
-   under the header. */
-[data-work-playback][data-mode="scrub"] {
-  height: calc(100svh + var(--roles) * 40svh);
-}
-
-[data-work-playback][data-mode="scrub"] [data-work-playback-sticky] {
-  position: sticky;
-  top: 0;
-  display: grid;
-  align-content: center;
-  min-height: 100svh;
-  padding-block: calc(1.5rem + 4rem * var(--mono-bar-zoom)) 1rem;
-}
-
-/* The night tokens, as in the footer, so shared text rules render light on the board. */
-[data-work-playback-board] {
+/* The night tokens, as in the footer, so shared text rules render light on the band. */
+[data-work-band] {
   --canvas: 0 0% 4%;
   --surface: 0 0% 4%;
   --ink: 0 0% 95%;
@@ -47,20 +21,96 @@
   --ink-muted: 0 0% 64%;
   --line: 0 0% 22%;
   --brand: 262 87% 76%;
+  color-scheme: dark;
+}
+
+[data-work-playback] {
+  --u: var(--mono-rem);
+  --playback-ink: hsl(0 0% 100% / 0.94);
+  --playback-soft: hsl(0 0% 100% / 0.66);
+  --playback-faint: hsl(0 0% 100% / 0.14);
+  --playback-row: clamp(1.5rem, 3.6svh, calc(2.5 * var(--u)));
+  position: relative;
+  margin-top: clamp(2rem, 5vw, calc(4 * var(--u)));
+  container: work-playback / inline-size;
+  transition: --playback-tint 900ms ease;
+}
+
+/* Scrubbed with the page: every role adds a stretch of scroll while the replay fills the screen
+   and holds still. The tail is a beat on the finished chart, then one screen in which the next
+   sheet climbs over it (TAIL in work-playback.ts). */
+[data-work-playback][data-mode="scrub"] {
+  --playback-tail: 125svh;
+  height: calc(100svh + var(--roles) * 22svh + var(--playback-tail));
+  /* The pinned screen already clears the header; take that back under the band's arc. */
+  margin-top: calc(-5rem * var(--mono-bar-zoom));
+}
+
+/* The next sheet starts a screen early, over the pinned replay (it brings its own arc's
+   overlap, so this adds the rest). */
+[data-work-band]:has([data-work-playback][data-mode="scrub"]) {
+  margin-bottom: calc(var(--mono-arc-max) - 100svh);
+  padding-bottom: 0;
+}
+
+[data-work-playback-sticky] {
   position: relative;
   isolation: isolate;
-  overflow: clip;
+}
+
+[data-work-playback][data-mode="scrub"] [data-work-playback-sticky] {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  height: 100svh;
+  min-height: min-content;
+  /* Clear of the bar above and the floating back-to-top button below. */
+  padding-block: calc(1rem + 4rem * var(--mono-bar-zoom)) 4.75rem;
+}
+
+/* The band leans toward the color of the role in play, as /about/'s chapters do. The light
+   fades out inside its own box, so it never draws an edge on the night. */
+[data-work-playback-sticky]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    58% 46% at 24% 47%,
+    color-mix(in oklab, var(--playback-tint) 34%, transparent),
+    transparent
+  );
+  pointer-events: none;
+  content: "";
+}
+
+[data-work-playback-board] {
   display: grid;
   gap: clamp(1rem, 3svh, 2.5rem);
-  padding: clamp(1.25rem, 3vw, calc(2.25 * var(--u)));
-  border-radius: calc(1.2 * var(--radius-mono));
-  background:
-    radial-gradient(70% 90% at 10% 0%, color-mix(in oklab, var(--playback-tint) 26%, transparent), transparent 72%),
-    var(--color-mono-night);
   color: var(--playback-ink);
-  color-scheme: dark;
-  box-shadow: 0 2.5rem 5rem -2.5rem hsl(258 60% 4% / 0.55);
-  transition: --playback-tint 900ms ease;
+}
+
+/* As the sheet climbs, the replay sinks back under it, like home's stage under its sheet. */
+@keyframes work-playback-recede {
+  to {
+    opacity: 0.35;
+    scale: 0.94;
+    translate: 0 -4svh;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-work-playback][data-mode="scrub"] {
+      view-timeline: --work-playback block;
+    }
+
+    [data-work-playback][data-mode="scrub"] [data-work-playback-board] {
+      animation: work-playback-recede linear both;
+      animation-timeline: --work-playback;
+      animation-range: contain calc(100% - 100svh) contain 100%;
+    }
+  }
 }
 
 /* ─── Head: the label, the scroll hint, the counter, and the way past ───────── */
@@ -190,7 +240,7 @@
 [data-work-playback-year] {
   display: inline-flex;
   align-items: baseline;
-  font-size: clamp(4rem, min(10cqi, 16svh), 10rem);
+  font-size: clamp(4rem, min(15cqi, 21svh), calc(16 * var(--u)));
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 1;
@@ -273,7 +323,7 @@
   place-items: center;
   align-self: center;
   overflow: clip;
-  width: clamp(3rem, 5cqi, 4.25rem);
+  width: clamp(3rem, 5cqi, calc(5 * var(--u)));
   aspect-ratio: 1;
   border-radius: 22%;
   background: var(--accent);
@@ -293,7 +343,7 @@
   margin: 0;
   color: #fff;
   overflow-wrap: anywhere;
-  font-size: clamp(1.5rem, 4cqi, 2.75rem);
+  font-size: clamp(1.5rem, 4cqi, calc(3.75 * var(--u)));
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -511,14 +561,7 @@
   content: "";
 }
 
-/* ─── Themes, sizes, and preferences ───────────────────────────────────────── */
-:root[data-theme="santi020k-dark"] [data-work-playback-board] {
-  background:
-    radial-gradient(70% 90% at 10% 0%, color-mix(in oklab, var(--playback-tint) 22%, transparent), transparent 72%),
-    hsl(var(--canvas));
-  box-shadow: inset 0 0 0 1px hsl(var(--line));
-}
-
+/* ─── Sizes and preferences ───────────────────────────────────────── */
 @container work-playback (width < 44rem) {
   [data-work-playback-spotlight] {
     grid-template-columns: minmax(0, 1fr);
@@ -604,7 +647,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-work-playback-board],
+  [data-work-playback],
   [data-work-playback-reel] > span,
   [data-work-playback-card],
   [data-work-playback-card][data-active],
@@ -624,8 +667,11 @@
   }
   [data-work-playback][data-mode] [data-work-playback-sticky] {
     position: static;
-    min-height: 0;
+    height: auto;
     padding: 0;
+  }
+  [data-work-band]:has([data-work-playback][data-mode]) {
+    margin-bottom: 0;
   }
   [data-work-playback-board] {
     break-inside: avoid;
@@ -633,9 +679,6 @@
 }
 
 @media (forced-colors: active) {
-  [data-work-playback-board] {
-    border: 1px solid CanvasText;
-  }
   [data-work-playback-track] {
     forced-color-adjust: none;
     background: GrayText;

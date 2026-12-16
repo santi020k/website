@@ -94,11 +94,10 @@
   aspect-ratio: var(--shot-ratio, 3 / 2);
 }
 
-/* A quiet browser chrome: three dots and an empty address pill, no text. */
+/* A quiet browser chrome: three dots and an empty address pill, no text. The screen keeps its own
+   proportions, so a capture with narrow margins never loses the edge of its logo. */
 [data-shot="browser"] img {
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-position: top center;
 }
 
 [data-hero-shot-bar] {
@@ -765,141 +764,6 @@
   }
 }
 
-/* ─── Client work: a sticky index beside large frames ─────────────────────── */
-[data-mono-work] {
-  display: grid;
-  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.6fr);
-  gap: 2rem var(--mono-gutter);
-}
-
-[data-mono-work-aside] {
-  container-type: inline-size;
-  min-width: 0;
-}
-
-[data-mono-work-sticky] {
-  position: sticky;
-  top: 7rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  gap: 1.25rem;
-}
-
-[data-mono-work-sticky] .mono-title {
-  /* Reserve the superscript's width inside this column, including when its
-     minimum font size grows independently of the title at 200% text. */
-  font-size: min(clamp(3.5rem, 7vw, 7.5rem), 35cqi);
-}
-
-[data-mono-work-sticky]:where(:lang(es)) .mono-title {
-  font-size: min(clamp(3.5rem, 7vw, 7.5rem), 18cqi, calc((100cqi - 1.25rem) / 4.9));
-}
-
-[data-mono-work-description] {
-  max-width: 22rem;
-  color: hsl(var(--ink-soft));
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-[data-mono-work-list] {
-  display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-mono-work-card] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  color: hsl(var(--ink));
-  text-decoration: none;
-}
-
-[data-mono-work-frame] {
-  aspect-ratio: 16 / 10;
-}
-
-[data-mono-work-meta] {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  color: hsl(var(--ink-muted));
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-
-[data-mono-work-arrow] {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 50%;
-  background: hsl(var(--surface));
-  color: hsl(var(--ink));
-  transition:
-    background-color 280ms ease,
-    color 280ms ease,
-    transform 420ms var(--ease-mono);
-}
-
-[data-mono-work-arrow] svg {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-[data-mono-work-card]:is(:hover, :focus-visible) [data-mono-work-arrow] {
-  background: hsl(var(--brand-solid));
-  color: #fff;
-  transform: rotate(45deg);
-}
-
-/* One complete keyboard ring around the whole card; pointer focus shows none. */
-:is([data-mono-work-card], [data-mono-grid-card]):focus-visible {
-  border-radius: var(--radius-mono);
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 6px;
-}
-
-@container home-content (width < 52rem) {
-  [data-mono-work] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [data-mono-work-sticky] {
-    position: static;
-  }
-}
-
-/* On small frames move the caption below the artwork before it covers the logo. */
-@container home-content (width < 22rem) {
-  [data-mono-work-frame] {
-    aspect-ratio: auto;
-    background: transparent;
-    border-radius: 0;
-  }
-  [data-mono-work-frame] img {
-    height: auto;
-    aspect-ratio: 16 / 10;
-    border-radius: var(--radius-mono);
-  }
-  [data-mono-work-frame] .mono-chip {
-    position: static;
-    display: flex;
-    justify-content: space-between;
-    max-width: none;
-    margin-top: 0.875rem;
-    padding: 0;
-    background: transparent;
-    color: hsl(var(--ink));
-    font-size: 0.9375rem;
-  }
-}
-
 /* ─── About: statement and counters ────────────────────────────────────────── */
 [data-mono-about-intro] {
   display: grid;
@@ -919,11 +783,7 @@
   }
 
   /* Allow for Inter's wider text optical size on enlarged Spanish pages.
-     “Experiencia” shares its column with a count. “Herramientas” and
-     “Curiosidad” each need the full space between the page gutters. */
-  [data-mono-work-sticky]:lang(es) .mono-title {
-    font-size: min(18cqi, calc((100cqi - 1.25rem) / 5.25));
-  }
+     “Herramientas” and “Curiosidad” each need the full space between the page gutters. */
 
   [data-mono-about-intro]:lang(es) .mono-statement {
     font-size: min(1.75rem, calc((100cqi - 2 * var(--mono-gutter)) / 6.1));
@@ -1031,50 +891,7 @@
   }
 }
 
-/* ─── Independent builds: the two-column work grid and the showreel ───────── */
-[data-mono-grid] {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 3.5rem) var(--mono-gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-mono-grid-card] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.875rem;
-  color: hsl(var(--ink));
-  text-decoration: none;
-}
-
-[data-mono-grid-frame] {
-  aspect-ratio: 4 / 3;
-}
-
-[data-mono-grid-caption] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-[data-mono-grid-caption] h3 {
-  margin: 0;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-}
-
-[data-mono-grid-caption] > span:last-child {
-  font-variant-numeric: tabular-nums;
-}
-
+/* ─── Independent builds: the showreel after the flight ───────────────────── */
 /* The showreel (MonoReel): a label row, then the film itself as one wide frame. The film is
    always night, in both themes, so its frame keeps the film's own ground while it loads. */
 [data-mono-reel] {
@@ -1122,9 +939,6 @@
 }
 
 @container home-content (width < 48rem) {
-  [data-mono-grid] {
-    grid-template-columns: minmax(0, 1fr);
-  }
   [data-mono-reel-head] {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1422,7 +1236,7 @@
   background: hsl(var(--surface));
 }
 
-:root[data-theme="santi020k-dark"] :is([data-mono-stat], [data-mono-work-arrow]) {
+:root[data-theme="santi020k-dark"] [data-mono-stat] {
   background: hsl(var(--surface-strong));
 }
 
@@ -1450,7 +1264,6 @@
 @media (prefers-reduced-motion: reduce) {
   [data-mono-partners] [data-logo-tile],
   [data-mono-partners] [data-logo-tile] img,
-  [data-mono-work-arrow],
   [data-mono-service-title],
   [data-mono-service-arrow],
   [data-mono-writing-arrow] {

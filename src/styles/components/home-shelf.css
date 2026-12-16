@@ -1,0 +1,563 @@
+@reference "../global.css";
+
+/* The home work shelf (components/pages/home/MonoWork.astro). By default the roles are a grid of
+ * cards. On screens with room for it and motion allowed, the shelf holds still while the page
+ * scrolls: every panel is as wide as the open space, and each one slides over the panel before
+ * it until only that panel's spine is left. Panels move with `translate` only, so nothing on the
+ * page shifts. The last panel rests for a moment before the page moves on. */
+
+/* “Experiencia” shares its line with the count, so both fit between the gutters. */
+[data-mono-work] [data-mono-section-heading] > .mono-title {
+  font-size: min(clamp(3.5rem, 9vw, 9rem), calc((100cqi - 2 * var(--mono-gutter) - 1.5rem) / 5.4));
+}
+
+[data-mono-shelf] {
+  --inset: clamp(1.25rem, 3cqi, calc(2.75 * var(--mono-rem)));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-mono-shelf-item] {
+  container: shelf-panel / inline-size;
+  min-width: 0;
+}
+
+[data-mono-work-card] {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  height: 100%;
+  border-radius: var(--radius-mono);
+  background: var(--panel);
+  color: var(--color-mono-paper);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+/* The ring sits inside the panel, where the next one cannot cover it. */
+[data-mono-work-card]:focus-visible {
+  outline: 3px solid var(--color-mono-paper);
+  outline-offset: -0.625rem;
+}
+
+[data-mono-shelf-art] {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: none;
+}
+
+[data-mono-shelf-spine] {
+  display: none;
+}
+
+/* Year and arrow, the product, then the name beside its result. */
+[data-mono-shelf-body] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1.25rem 1.5rem;
+  min-width: 0;
+  padding: var(--inset);
+}
+
+[data-mono-shelf-year] {
+  --year-mark-soft: 0.7;
+  align-self: center;
+  justify-self: start;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+[data-mono-shelf-year] [data-year-mark-period] {
+  color: inherit;
+}
+
+[data-mono-shelf-arrow] {
+  display: grid;
+  justify-self: end;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-mono-paper);
+  color: var(--color-mono-night);
+  transition:
+    background-color 280ms ease,
+    color 280ms ease;
+}
+
+[data-mono-work-card]:is(:hover, :focus-visible) [data-mono-shelf-arrow] {
+  background: var(--spine);
+  color: var(--spine-ink);
+}
+
+/* ─── The product: one or two browser windows, or the app tile ────────────── */
+[data-mono-shelf-media] {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 8.5;
+  container: shelf-media / size;
+}
+
+[data-mono-shelf-window] {
+  --window: min(100cqw, 100cqh * 1.62);
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  width: var(--window);
+  aspect-ratio: 1.62;
+  border-radius: clamp(0.375rem, 1.2cqw, 0.75rem);
+  background: var(--panel);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.75);
+}
+
+[data-screens="1"] [data-mono-shelf-window] {
+  left: 0;
+  margin-inline: auto;
+}
+
+[data-mono-shelf-window] img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+/* The page behind stands to the left, in the shade of the one in front. */
+[data-screens="2"] [data-mono-shelf-window] {
+  --window: min(84cqw, 100cqh * 1.62);
+}
+
+[data-screens="2"] [data-mono-shelf-window]:first-child {
+  top: 9cqh;
+  right: auto;
+  left: 0;
+  width: calc(var(--window) * 0.82);
+  filter: brightness(0.55);
+}
+
+/* Tall panels (phones): the windows grow and step down the space instead of sharing a line. */
+@container shelf-media (aspect-ratio < 1.3) {
+  [data-mono-shelf-window],
+  [data-screens="2"] [data-mono-shelf-window] {
+    --window: min(100cqw, 72cqh * 1.25);
+    top: auto;
+    bottom: 4cqh;
+    aspect-ratio: 1.25;
+  }
+  [data-screens="2"] [data-mono-shelf-window]:first-child {
+    top: 0;
+    bottom: auto;
+    width: calc(var(--window) * 0.86);
+  }
+}
+
+[data-mono-shelf-bar] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  height: clamp(1rem, 3.4cqw, 1.625rem);
+  padding-inline: 0.75rem;
+  background: color-mix(in oklab, var(--panel) 86%, #fff);
+}
+
+[data-mono-shelf-bar] > span {
+  width: 0.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.28);
+}
+
+[data-mono-shelf-mark] {
+  position: absolute;
+  inset: 4cqh auto auto 50%;
+  width: min(80cqh, 60cqw);
+  margin-left: calc(min(80cqh, 60cqw) / -2);
+}
+
+[data-mono-shelf-mark] img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22%;
+  box-shadow: 0 2rem 4rem -1.5rem rgb(0 0 0 / 0.7);
+}
+
+/* ─── The name and its result ─────────────────────────────────────────────── */
+[data-mono-shelf-title],
+[data-mono-shelf-result] {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+[data-mono-shelf-title] h3 {
+  margin: 0;
+  color: inherit;
+  font-size: min(calc(58cqi / (var(--chars) * 0.56)), 10cqi, 8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+[data-mono-shelf-body] p {
+  margin: 0;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+[data-mono-shelf-result] p {
+  max-width: 15rem;
+}
+
+[data-mono-shelf-figure] {
+  color: var(--accent);
+  font-size: min(13cqi, 10rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 0.9em;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+[data-mono-shelf-figure] {
+  display: flex;
+}
+
+/* An odometer: each reel is a column of digits that rests on its last one. */
+[data-mono-shelf-reel] {
+  display: block;
+  overflow: clip;
+  height: 0.9em;
+  margin-right: -0.06em;
+  padding-right: 0.06em;
+}
+
+[data-mono-shelf-reel] > span {
+  display: block;
+  transform: translateY(calc(-100% + 100% / var(--cells)));
+}
+
+[data-mono-shelf-reel] > span > span {
+  display: block;
+  height: 0.9em;
+  line-height: 0.9em;
+}
+
+[data-mono-shelf-result] p {
+  color: var(--color-mono-paper);
+  font-weight: 500;
+}
+
+/* Narrow cards stack the name over the result. */
+@container shelf-panel (width < 34rem) {
+  [data-mono-shelf-title],
+  [data-mono-shelf-result] {
+    grid-column: 1 / -1;
+  }
+  [data-mono-shelf-title] h3 {
+    font-size: min(calc(84cqi / (var(--chars) * 0.56)), 14cqi);
+  }
+  [data-mono-shelf-result] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  [data-mono-shelf-figure] {
+    flex: none;
+    font-size: min(17cqi, 5rem);
+  }
+}
+
+/* Enlarged text: the figure sits above its sentence again. */
+@container shelf-panel (width < 18rem) {
+  [data-mono-shelf-result] {
+    display: grid;
+  }
+}
+
+@container home-content (width < 52rem) {
+  [data-mono-shelf] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* ─── The shelf: screens with room, at a regular text size ────────────────── */
+@supports (animation-timeline: view()) {
+  @media screen and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+    @container home-content (width >= 20rem) and (
+      not (((width < 30rem) and (width > calc(100svh - 17rem))) or ((width < 64rem) and (width > 100svh)))
+    ) {
+      [data-mono-shelf-track] {
+        --shelf-top: calc(1.25rem + 4rem * var(--mono-bar-zoom));
+        --shelf-height: calc(100svh - var(--shelf-top) - 1.25rem);
+        /* One share of the scroll per panel that slides in, and a beat on the last one. */
+        --shares: calc(var(--count) - 0.5);
+        --spine-size: clamp(4rem, 6.25vw, calc(6 * var(--mono-rem)));
+        --spines: calc((var(--count) - 1) * var(--spine-size));
+        height: calc(var(--shelf-height) + var(--shares) * 70svh);
+        view-timeline: --home-shelf block;
+        view-timeline-inset: 0;
+      }
+      [data-mono-shelf] {
+        position: sticky;
+        top: var(--shelf-top);
+        display: block;
+        overflow: clip;
+        height: var(--shelf-height);
+        border-radius: var(--radius-mono);
+        container: home-shelf / inline-size;
+      }
+      [data-mono-shelf-item] {
+        --share: calc(100% / var(--shares));
+        --opens: calc((var(--i) - 0.8) * var(--share));
+        --opened: calc(var(--i) * var(--share));
+        --closes: calc((var(--i) + 0.2) * var(--share));
+        --closed: calc((var(--i) + 1) * var(--share));
+        --rest: calc(var(--i) * var(--spine-size)) 0;
+        --shut: calc(100cqi - (var(--count) - var(--i)) * var(--spine-size)) 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: calc(100cqi - var(--spines));
+        height: 100%;
+        translate: var(--rest);
+        animation: shelf-slide cubic-bezier(0.5, 0, 0.2, 1) both;
+        animation-timeline: --home-shelf;
+        animation-range: contain var(--opens) contain var(--opened);
+      }
+      [data-mono-shelf-item]:first-child {
+        animation: none;
+      }
+      [data-mono-work-card] {
+        grid-template-columns: var(--spine-size) minmax(0, 1fr);
+        min-height: 0;
+        border-radius: var(--radius-mono) 0 0 var(--radius-mono);
+        box-shadow: -1.5rem 0 3rem -1rem rgb(0 0 0 / 0.55);
+      }
+      [data-mono-shelf-spine] {
+        display: flex;
+        z-index: 1;
+        align-items: center;
+        gap: 1rem;
+        padding: var(--inset) 0;
+        background: var(--spine);
+        color: var(--spine-ink);
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        writing-mode: vertical-rl;
+      }
+      [data-mono-shelf-spine] img {
+        width: calc(var(--spine-size) * 0.5);
+        height: auto;
+        border-radius: 22%;
+      }
+      [data-mono-shelf-spine-name] {
+        font-size: min(calc(var(--spine-size) * 0.42), 2.5rem);
+        font-weight: 600;
+        letter-spacing: -0.045em;
+        rotate: 180deg;
+        white-space: nowrap;
+      }
+      /* A veil falls on the panel as the next one covers it. It is a layer of its own: WebKit stops
+         painting the page when a scroll timeline animates the body itself. */
+      [data-mono-work-card]::after {
+        position: absolute;
+        inset: 0;
+        background: var(--color-mono-night);
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+        animation: shelf-veil linear both;
+        animation-timeline: --home-shelf;
+        animation-range: contain var(--closes) contain var(--closed);
+      }
+      [data-mono-shelf-item]:last-child [data-mono-work-card]::after {
+        animation: none;
+      }
+      [data-mono-shelf-body] {
+        height: 100%;
+        min-height: 0;
+      }
+      [data-mono-shelf-media] {
+        aspect-ratio: auto;
+      }
+      /* Clear of the back-to-top button in the corner of the screen. */
+      [data-mono-shelf-item]:last-child [data-mono-shelf-result] {
+        margin-right: 3.5rem;
+      }
+      [data-mono-shelf-title] h3 {
+        white-space: nowrap;
+      }
+      [data-mono-shelf-body] p {
+        font-size: clamp(0.9375rem, 1.5cqi, calc(1.125 * var(--mono-rem)));
+      }
+      [data-mono-shelf-arrow] {
+        width: calc(3 * var(--mono-rem));
+      }
+      /* The first panel is open from the start, so its product settles as the shelf arrives. */
+      [data-mono-shelf-item]:first-child {
+        --arrives: entry 30%;
+        --arrived: contain 0%;
+      }
+      [data-mono-shelf-item]:not(:first-child) {
+        --arrives: contain calc((var(--i) - 0.6) * var(--share));
+        --arrived: contain calc((var(--i) - 0.04) * var(--share));
+      }
+      [data-mono-shelf-window],
+      [data-mono-shelf-mark] {
+        animation: shelf-screen-in cubic-bezier(0.2, 0.7, 0.3, 1) both;
+        animation-timeline: --home-shelf;
+        animation-range: var(--arrives) var(--arrived);
+      }
+      [data-screens="2"] [data-mono-shelf-window]:first-child {
+        animation-name: shelf-screen-back;
+      }
+      [data-mono-shelf-mark] {
+        animation-name: shelf-mark-in;
+      }
+      /* The reels roll to the result as the panel opens. */
+      [data-mono-shelf-reel] > span {
+        animation: shelf-count cubic-bezier(0.3, 0, 0.3, 1) both;
+        animation-timeline: --home-shelf;
+        animation-range: var(--arrives) var(--arrived);
+      }
+      /* Keyboard focus opens its panel over the others, wherever the scroll is. */
+      [data-mono-shelf-item]:has(:focus-visible) {
+        z-index: 1;
+        animation: none;
+      }
+      [data-mono-shelf-item]:has(:focus-visible)
+        :is([data-mono-shelf-mark], [data-mono-shelf-window], [data-mono-shelf-reel] > span),
+      [data-mono-shelf-item]:has(:focus-visible) [data-mono-work-card]::after {
+        animation: none;
+      }
+    }
+
+    /* Phones and narrow windows: the spines lie across the screen and the panels rise. */
+    @container home-content (width >= 20rem) and (width < 52rem) and (
+      not (((width < 30rem) and (width > calc(100svh - 17rem))) or (width > 100svh))
+    ) {
+      [data-mono-shelf-track] {
+        --spine-size: 3.25rem;
+      }
+      [data-mono-shelf-item] {
+        --rest: 0 calc(var(--i) * var(--spine-size));
+        --shut: 0 calc(var(--shelf-height) - (var(--count) - var(--i)) * var(--spine-size));
+        width: 100%;
+        height: calc(100% - var(--spines));
+      }
+      [data-mono-work-card] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: var(--spine-size) minmax(0, 1fr);
+        border-radius: var(--radius-mono) var(--radius-mono) 0 0;
+        box-shadow: 0 -1.5rem 3rem -1rem rgb(0 0 0 / 0.55);
+      }
+      [data-mono-shelf-spine] {
+        justify-content: space-between;
+        flex-direction: row-reverse;
+        padding: 0 var(--inset);
+        writing-mode: horizontal-tb;
+      }
+      [data-mono-shelf-spine-name] {
+        font-size: 1.125rem;
+        rotate: none;
+      }
+      [data-mono-shelf-body] {
+        gap: 0.875rem;
+        padding-block: 1rem 1.25rem;
+      }
+      [data-mono-shelf-arrow] {
+        width: 2.5rem;
+      }
+    }
+  }
+}
+
+@keyframes shelf-slide {
+  from {
+    translate: var(--shut);
+  }
+  to {
+    translate: var(--rest);
+  }
+}
+
+@keyframes shelf-veil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes shelf-screen-in {
+  from {
+    transform: translate(24%, 34%) scale(0.86);
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes shelf-screen-back {
+  from {
+    transform: translate(16%, 0) scale(1.1);
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes shelf-mark-in {
+  from {
+    transform: translate(60%, 0) rotate(50deg) scale(0.6);
+  }
+  to {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes shelf-count {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% + 100% / var(--cells)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mono-shelf-arrow] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-mono-work-card],
+  [data-mono-shelf-arrow] {
+    border: 1px solid CanvasText;
+  }
+  [data-mono-work-card]:focus-visible {
+    outline-color: Highlight;
+  }
+}

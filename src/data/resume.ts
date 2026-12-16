@@ -10,7 +10,38 @@ export const resumeProjectIds = {
  * shows `name` but links `technology`'s archive; `{ labelKey }` is translated copy.
  */
 export const resumeSkillGroups = [
-  { title: 'page.frontEnd', skills: ['React.js', 'Next.js', 'React Native', 'Astro', 'TypeScript', 'Tailwind CSS', 'Redux', 'TanStack Query', 'Radix UI'] },
-  { title: 'page.backEnd', skills: ['Node.js', 'Express.js', 'NestJS', { name: 'REST', technology: 'REST APIs' }, 'GraphQL', 'PostgreSQL', 'MongoDB', 'PHP', 'Ruby on Rails'] },
-  { title: 'page.devopsAndArchitecture', skills: ['AWS', 'Docker', 'CI/CD', 'GitHub Actions', { labelKey: 'page.systemDesign' }, 'Microservices', 'Turborepo'] }
+  {
+    title: 'page.frontEnd',
+    skills: ['React.js', 'Next.js', 'Astro', 'TypeScript', 'Tailwind CSS', 'Redux', 'TanStack Query', 'Radix UI']
+  },
+  { title: 'page.nativeAndMobile', skills: ['React Native', 'Expo', 'SwiftUI', 'Swift', 'Jetpack Compose', 'Kotlin'] },
+  {
+    title: 'page.backEnd',
+    skills: [
+      'Node.js',
+      'Express.js',
+      'NestJS',
+      'Hono',
+      { name: 'REST', technology: 'REST APIs' },
+      'GraphQL',
+      'PostgreSQL',
+      'MongoDB',
+      'PHP',
+      'Ruby on Rails'
+    ]
+  },
+  {
+    title: 'page.devopsAndArchitecture',
+    skills: [
+      'AWS',
+      'Cloudflare Workers',
+      'Cloudflare D1',
+      'Docker',
+      'CI/CD',
+      'GitHub Actions',
+      { labelKey: 'page.systemDesign' },
+      'Microservices',
+      'Turborepo'
+    ]
+  }
 ] as const

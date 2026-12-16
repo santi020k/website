@@ -15,6 +15,9 @@ const publishedGroups = [
   }
 ] as const
 
+// Community work sits between the purpose chapters and the archive, by the same relevance order.
+const communitySlugs = ['el-culto', 'react-js-colombia']
+
 const archivedSlugs = [
   'eslint-config-basic',
   'unsaid',
@@ -33,7 +36,9 @@ const collectionSchema = z.object({
   })
 })
 
-test('purpose groups and the archive show each personal project once and match structured data', async ({ page }) => {
+test('purpose groups, community work and the archive show each entry once and match structured data', async ({
+  page
+}) => {
   await page.goto('/projects/')
   const navigation = page.locator('[data-mono-stage]').getByRole('navigation', { name: 'Browse projects by purpose' })
   await expect(navigation.getByRole('link')).toHaveCount(publishedGroups.length)
@@ -63,6 +68,10 @@ test('purpose groups and the archive show each personal project once and match s
   const visibleDestinations = await cards
     .locator('[data-project-card]')
     .evaluateAll(links => links.map(link => (link instanceof HTMLAnchorElement ? link.pathname : '')))
+  const communityDestinations = await page
+    .locator('#community [data-portfolio-row]')
+    .evaluateAll(links => links.map(link => link.getAttribute('href')))
+  expect(communityDestinations).toEqual(communitySlugs.map(id => `/portfolio/${id}/`))
   const archivedDestinations = await page
     .locator('#archive [data-portfolio-row]')
     .evaluateAll(links => links.map(link => link.getAttribute('href')))
@@ -71,8 +80,8 @@ test('purpose groups and the archive show each personal project once and match s
   await expect(page.locator('#archive [data-portfolio-row] [data-archive-mark]')).toHaveCount(archivedSlugs.length)
   const archive = page.getByRole('region', { name: 'Archived projects', exact: true })
   await expect(archive.getByRole('link', { name: /Snake/u })).toHaveAttribute('href', '/portfolio/snake/')
-  const listedDestinations = [...visibleDestinations, ...archivedDestinations]
-  expect(new Set(listedDestinations).size).toBe(showcaseCount + archivedSlugs.length)
+  const listedDestinations = [...visibleDestinations, ...communityDestinations, ...archivedDestinations]
+  expect(new Set(listedDestinations).size).toBe(showcaseCount + communitySlugs.length + archivedSlugs.length)
   const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
   const values = scripts.map((script): unknown => JSON.parse(script))
   const parsed = collectionSchema.parse(values.find(value => collectionSchema.safeParse(value).success))

@@ -1,16 +1,28 @@
 ---
+/**
+ * Independent builds as a flight: the title fills the screen, the scroll carries the camera
+ * through it, and the real products come up out of the distance one at a time, stop to be read,
+ * and pass by. The last one stays until the page moves on to the showreel.
+ *
+ * The motion is CSS alone (styles/components/home-flight.css): one view timeline on the track
+ * moves each card along the depth axis. Without scroll-driven animations, with reduced motion, on
+ * short screens, or with enlarged text, the heading sits above a plain grid of the same cards.
+ */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
-import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import RollText from '@/components/atoms/RollText.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
 import MonoReel from '@/components/pages/home/MonoReel.astro'
+import { getProjectDetailCover } from '@/data/project-detail-cover'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { getPortfolioPath } from '@/utils/links'
+import { getProjectCoverForUsage } from '@/utils/project-cover'
+
+import '@/styles/components/home-flight.css'
 
 interface Props {
   projects: CollectionEntry<'project'>[]
@@ -20,39 +32,72 @@ interface Props {
 const { projects, total } = Astro.props
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
+
+const builds = projects.map((project, index) => {
+  const { brand, cardDescription, contentLocale, coverImage, description, startingDate, title } = project.data
+  const scene = getProjectDetailCover(project)
+  const onPhones = scene?.layout === 'mobile'
+
+  return {
+    description: cardDescription ?? description,
+    href: localizePath(getPortfolioPath(project.id), pageLocale),
+    lang: contentLocale,
+    phones: [onPhones ? scene.primary.src : undefined, scene?.companion?.src].filter(image => image !== undefined),
+    // A project without a capture shows its cover in the window instead.
+    screen: onPhones ? undefined : (scene?.primary.src ?? getProjectCoverForUsage(coverImage, 'hero')),
+    style: `--i: ${index}; --side: ${index % 2 === 0 ? -1 : 1}; --build: ${brand.primary}; --build-surface: ${brand.surface}`,
+    title,
+    year: startingDate.getUTCFullYear()
+  }
+})
 ---
 
-{projects.length > 0 && (
-  <section data-nav-section="/projects/" class="mono-shell" data-mono-builds aria-labelledby="projects-heading" data-home-showcase="projects">
-    <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
-      <p class="mono-kicker"><span class="mono-label">{t('home.mono.builds.label')}</span></p>
-      <h2 id="projects-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.builds.title')} trigger="visible" /><sup class="mono-count" aria-hidden="true">({total})</sup></h2>
-      <div data-mono-section-aside>
-        <p>{t('home.mono.builds.description')}</p>
-        <a class="mono-pill" data-tone="outline" href={localizePath('/projects/', pageLocale)}><RollText>{t('page.allProjects')}</RollText></a>
+{builds.length > 0 && (
+  <section data-nav-section="/projects/" data-mono-builds aria-labelledby="projects-heading" data-home-showcase="projects">
+    <div data-mono-flight-track style={`--count: ${builds.length}`}>
+      <div class="mono-shell" data-mono-flight>
+        <div data-mono-flight-title>
+          <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
+            <p class="mono-kicker"><span class="mono-label">{t('home.mono.builds.label')}</span></p>
+            <h2 id="projects-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.builds.title')} trigger="visible" /><sup class="mono-count" aria-hidden="true">({total})</sup></h2>
+            <div data-mono-section-aside>
+              <p>{t('home.mono.builds.description')}</p>
+              <a class="mono-pill" data-tone="outline" href={localizePath('/projects/', pageLocale)}><RollText>{t('page.allProjects')}</RollText></a>
+            </div>
+          </RevealGroup>
+        </div>
+
+        <ul data-mono-grid>
+          {builds.map(build => (
+            <li data-mono-flight-item data-showcase-row style={build.style}>
+              <a data-mono-grid-card data-mono-cursor={t('home.mono.builds.cursor')} href={build.href}>
+                <div data-mono-flight-media data-phones={build.phones.length} data-window={build.screen ? '' : undefined}>
+                  <div class="mono-frame" data-mono-grid-frame>
+                    {build.screen && (
+                      <>
+                        <span data-mono-flight-bar><span /><span /><span /></span>
+                        <Image alt="" src={build.screen} widths={[480, 720, 960, 1280, 1920]} sizes="(min-width: 52rem) 64vw, 90vw" loading="lazy" />
+                      </>
+                    )}
+                  </div>
+                  {build.phones.map(phone => (
+                    <span data-mono-flight-phone>
+                      <Image alt="" src={phone} widths={[240, 360, 480, 720]} sizes="(min-width: 52rem) 18vw, 32vw" loading="lazy" />
+                    </span>
+                  ))}
+                </div>
+                <div data-mono-grid-caption>
+                  <h3 lang={build.lang}>{build.title}</h3>
+                  <YearMark year={build.year} />
+                  <p lang={build.lang}>{build.description}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </RevealGroup>
+    </div>
 
-    <ul data-mono-grid>
-      {projects.map(project => {
-        const cover = project.data.coverImage?.horizontal ?? project.data.coverImage?.src
-
-        return (
-          <li data-showcase-row>
-            <a data-mono-grid-card data-mono-cursor={t('home.mono.builds.cursor')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
-              <ScrollReveal animation="curtain" class="mono-frame" data-mono-grid-frame duration="scene">
-                {cover && <Image alt="" src={cover} widths={[480, 720, 960, 1280]} sizes="(min-width: 48rem) 48vw, 100vw" loading="lazy" />}
-              </ScrollReveal>
-              <div data-mono-grid-caption>
-                <h3>{project.data.title}</h3>
-                <YearMark year={project.data.startingDate.getUTCFullYear()} />
-              </div>
-            </a>
-          </li>
-        )
-      })}
-    </ul>
-
-    <MonoReel />
+    <div class="mono-shell"><MonoReel /></div>
   </section>
 )}

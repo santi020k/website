@@ -80,7 +80,7 @@ All live in `src/styles/partials/mono.css` as Tailwind utilities:
 `--mono-rem` equals `1rem` up to a 1920px viewport and grows with the viewport beyond it
 (`clamp(1rem, 0.8334vw, 1.5625rem)`). `--mono-measure` is `96 × --mono-rem`, so the
 measure is 96rem up to 1920px and widens to 150rem on ultrawide screens. The home and
-`/work/` stages size their grid, type, pills, portrait, and name cap in it, so they scale
+studio stages size their grid, type, pills, portrait, and name cap in it, so they scale
 as one piece rather than leaving a narrow column and a small name. The header follows the same measure on every route
 and zooms in steps (`--mono-bar-zoom`: 1.125 from 135rem, 1.25 from 150rem,
 1.375 from 170rem, and 1.5 from 187.5rem). The footer follows the studio measure on pages with guides and uses 96rem elsewhere.
@@ -147,7 +147,11 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   theme and neutral gray in the dark theme. The heading keeps the complete number
   for screen readers, print, and forced colors. In the
   footer he sleeps beside the résumé link. He appears beside “Zero results” only
-  when a search returns no matches. These appearances are decorative. On About,
+  when a search returns no matches. He also hides behind the back-to-top button: he peeks
+  over its edge once per visit, rises on hover and keyboard focus, and hops away on
+  activation. At rest the button stays a plain pill, so he never covers the text
+  beside it. He stays down while the footer is on screen, where he already sleeps, and
+  with reduced motion or forced colors. These appearances are decorative. On About,
   “Meet Zero” swaps Santiago's portrait for Zero wearing matching headphones.
   Each portrait has its own description. All poses use responsive images from
   `src/assets/brand/zero/`.
@@ -174,11 +178,21 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    `logoScale` override in `profile.ts` for marks that still read loud or quiet (VOID, PADS,
    X Games). At rest there are no tiles: every mark is drawn from its alpha in one soft ink
    (paper in dark mode); on hover or focus it lifts onto its own brand surface in full color
-   (marks authored for a light surface get their paper tile). Then client work as a sticky
-   index beside large frames. The heading and count fit the width of the index in both
-   languages. On very narrow screens captions move below the artwork. Four counters follow
+   (marks authored for a light surface get their paper tile). Then client work as a shelf
+   (`MonoWork.astro`, `components/home-shelf.css`): each role is a panel with a spine in its
+   brand color carrying its mark and name, and the scroll slides the panels open one at a time.
+   The open panel shows the real product in browser windows (`data/home-work-screens.ts`, with
+   the page it replaced standing behind, or the app tile when there is no capture), the company
+   and role, and the first result as a large figure on odometer reels that roll with the scroll
+   (`utils/result-figure.ts` reads it from the sentence). On narrow screens the spines lie across
+   the screen and the panels rise. Four counters follow
    the statement and share a baseline in each row even when their labels wrap. Independent
-   builds appear in a two-column grid above the showreel (`MonoReel.astro`). On wide screens
+   builds are a flight (`MonoBuilds.astro`, `components/home-flight.css`): the title fills the
+   screen, the scroll carries the camera through it, and the real product screens come up out of
+   the distance one at a time, stop to be read, and pass by; the last one stays. Both scenes are
+   CSS view timelines that need 40rem of height and a regular text size; keyboard focus brings
+   its card to the front; reduced motion and browsers without scroll-driven animations get a
+   plain grid of the same cards. The showreel (`MonoReel.astro`) follows. On wide screens
    with motion allowed, a silent 1280px loop plays in a 16:9 frame under a glass
    "Watch the film" control. The control moves below the poster when enlarged type needs
    more space. It opens the full film with sound and captions in
@@ -230,34 +244,41 @@ lifts is cleared by its failsafe.
 
 ## Work
 
-A centered stage with the career span, `Selected work (n)`, the summary, and the three
-existing actions; then a white sheet with every client role that has cover art in a
-two-column grid. The rest of the sheet speaks the studio voice:
+The studio page shape in four moves: the `MonoStage` opening (`Selected work.`, the career span,
+and a numbered index of the two chapters, `molecules/StagePaths.astro`); a white sheet with the
+numbers and the experience rows; a night band where the career replays; and a second sheet that
+climbs over the finished replay with the toolkit and the ways on. The rows come first, so a
+visitor reaches roles and case studies within two screens, and they end on the first role, where
+the replay starts. Each role appears once as a link, in the rows; the replay is a picture of the
+same career:
 
 - **Numbers:** home's counter tiles (label, `(00n)` index, the figure counting up, a caption,
   and its source as a text link).
-- **The work, over time:** `MonoHeading`, then the career replay and the rows.
+- **The work, over time:** `MonoHeading` and the experience rows, on the sheet with the numbers.
 - **Career replay** (`pages/work/WorkPlayback.astro`, styles in
   `src/styles/components/work-playback.css`, data from `src/loaders/career-playback.ts`): a
-  night board like `/about/`'s talks board. The head carries `(Replay)`, a counter, and the way
-  past it. Below, a year on odometer reels (century soft, violet period) and the month sit
-  beside the role in play: its brand mark, name, role, dates and length, and its first impact
-  metric on a brand rule. Below them, every role is a bar on one axis from 1 January of the
-  first year to today, in the order the roles began, each named beside it with its years. A
-  violet line marks the moment in play; bars behind it fill in their brand color (the primary,
-  else the secondary, else the primary lifted until it reaches 3:1 on night), the role in play
-  at full strength with a glow and a white leading dot, and the board's corner leans toward
-  its color. From 48rem wide and 40rem tall with motion allowed, the board holds still under
-  the header while the page scrolls, and each role gets an equal stretch of scroll, so a
-  six-month contract holds the spotlight as long as a long tenure; a "Skip to the list" link
-  moves past it. Smaller screens play it once in under five seconds when it comes into view,
-  with a replay button. Reduced motion and no JavaScript show the finished chart with the
+  `data-mono-page-band` that rises on the shared arc, with no card around the board. The head
+  carries `(Replay)`, a counter, and the way past it. Below, a year on odometer reels (century
+  soft, violet period) and the month sit beside the role in play: its brand mark, name, role,
+  dates and length, and its first impact metric on a brand rule. Below them, every role is a bar
+  on one axis from 1 January of the first year to today, in the order the roles began, each named
+  beside it with its years. A violet line marks the moment in play; bars behind it fill in their
+  brand color (the primary, else the secondary, else the primary lifted until it reaches 3:1 on
+  night), the role in play at full strength with a glow and a white leading dot, and the whole
+  band leans toward its color, as `/about/`'s chapters do. From 48rem wide and 40rem tall with
+  motion allowed, the replay fills the screen and holds still while the page scrolls, and each
+  role gets an equal stretch of scroll (22svh), so a six-month contract holds the spotlight as
+  long as a long tenure; a "Skip to the toolkit" link moves past it. The finished chart rests for
+  a quarter of a screen, then sinks back while the sheet with the toolkit climbs over it. Smaller
+  screens play it once in under five seconds when it comes into view, with a replay button. Reduced motion and no JavaScript show the finished chart with the
   current role in the spotlight. The board repeats the rows, so it is hidden from assistive
-  technology behind one caption. Narrow boards stack the spotlight, and under 20rem each
-  name takes its own line above its bar.
+  technology behind one caption. Narrow boards stack the spotlight, and under 20rem each name
+  takes its own line above its bar.
 - **Experience rows:** `pages/work/WorkTimeline.astro`: the résumé's
   (Years) / (Company) / (Role) columns as linked rows: the year mark and dates, the company
-  with its main technologies, the role and summary, and a round arrow. Hover and focus
+  with its main technologies, the role and summary, and a round arrow. The brand mark from the
+  replay's spotlight closes the company column, and the role's cover floats as the hover
+  preview, so the rows and the board read as one career. Hover and focus
   follow `/portfolio/`'s rows (the company turns violet, the arrow fills and turns, the other
   rows step back); the crosshair opens "View case study". Under 60rem the copy moves under
   the company; under 36rem the row is one column.
@@ -335,8 +356,8 @@ The `©` sign appears only in the footer copyright.
 
 ## Studio pages
 
-Every other v6 route uses one shared shape, so pages read as one family with home, `/about/`,
-and `/work/`:
+Every other v6 route uses one shared shape, so pages read as one family with home and
+`/about/`:
 
 ```astro
 <PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main">
@@ -362,8 +383,7 @@ and `/work/`:
   rises letter by letter (Lumen's `SplitText`), the introduction rises whole, the label, aside,
   actions, and meta follow, and the column marks type in before the last one blinks as the
   caret. It covers `MonoStage`, the article stage, the case-study stage, and the series stage.
-  Below 64rem the title rises whole too (`mono-copy-rise`, as `/work/`'s heading and summary
-  do): it is the largest text on a phone, so it paints with the first frame. Below 52rem the
+  Below 64rem the title rises whole too (`mono-copy-rise`): it is the largest text on a phone, so it paints with the first frame. Below 52rem the
   marks stay as four across, like home on phones; the article stage swaps them for its meta
   hairline there.
 - `/resume/` is the PDF source: its stage has the same column
@@ -436,12 +456,15 @@ foot on the shared one, so the cover reads as a window between two curves.
   with numbered focus areas beside the facts in ruled rows. The case-study ledger follows,
   then the story in the right half beside a large sticky index of its
   chapters in the left, on the page's centre axis; the related case studies as covers
-  (`CaseRelated`) with the year mark. The project components the story uses speak the same
+  (`CaseRelated`) with the year mark. They continue the section the reader came from
+  (`utils/project-section.ts`): archived projects lead to the archive, apps to apps, and the
+  heading and link name that section. The project components the story uses speak the same
   voice: (Labels), ink rules, (nn) indexes, figures at display size, no cards.
 - **Article** (`layouts/Post.astro`, `PostStage`, `styles/pages/post.css`): one centred column
   (breadcrumb, label, title, summary, byline, a row of publication facts, topic chips), the
   cover band, the prose between the quiet index and an open margin, and related writing as
-  story cards that stick under the bar and stack over one another.
+  story cards that stick under the bar and stack over one another. Posts about the same project
+  come first, then the closest topics; the heading links back to the project with its icon.
 
 ## Social cards
 

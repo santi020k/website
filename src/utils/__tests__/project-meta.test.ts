@@ -1,15 +1,17 @@
 import { describe, expect, test } from 'vitest'
 
+import { collectionTranslator } from '@/i18n/collection-copy'
+
 import {
   getProjectDateRangeLabel,
   getProjectDurationLabel,
   getProjectNotesLabel,
-  getProjectRelatedHeading,
   getProjectStageLabel,
   getProjectStatusLabel,
   getProjectTimelineLabel,
   getProjectTypeLabel
 } from '../project-meta'
+import { getProjectSection, projectSections } from '../project-section'
 
 // ─── getProjectTypeLabel ──────────────────────────────────────────────────────
 
@@ -96,19 +98,22 @@ describe('getProjectNotesLabel', () => {
   })
 })
 
-// ─── getProjectRelatedHeading ─────────────────────────────────────────────────
+// ─── related work heading ─────────────────────────────────────────────────────
 
-describe('getProjectRelatedHeading', () => {
-  test('returns personal heading for personal', () => {
-    expect(getProjectRelatedHeading('project')).toBe('More projects in a similar lane.')
+describe('related work heading', () => {
+  const heading = (data: Parameters<typeof getProjectSection>[0]) =>
+    collectionTranslator('en')(projectSections[getProjectSection(data)].heading)
+
+  test('names the purpose of a current personal project', () => {
+    expect(heading({ kind: 'project', purpose: 'developer-tools', status: 'active' })).toBe('More developer tools.')
   })
 
-  test('returns work heading for professional', () => {
-    expect(getProjectRelatedHeading('work')).toBe('More work in a similar lane.')
+  test('names the archive for a retired project', () => {
+    expect(heading({ kind: 'project', purpose: 'developer-tools', status: 'archived' })).toBe('More from the archive.')
   })
 
-  test('returns work heading for undefined', () => {
-    expect(getProjectRelatedHeading(undefined)).toBe('More work in a similar lane.')
+  test('names professional work', () => {
+    expect(heading({ kind: 'work', purpose: undefined, status: 'active' })).toBe('More professional work.')
   })
 })
 

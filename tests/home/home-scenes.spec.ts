@@ -1,0 +1,94 @@
+import { expect, type Locator, type Page, test } from '@playwright/test'
+
+// The two scroll scenes on home: the client work shelf (MonoWork.astro) and the builds flight
+// (MonoBuilds.astro). Both run on CSS view timelines; browsers without them get the plain grid.
+const scenes = [
+  { name: 'work shelf', track: '[data-mono-shelf-track]', list: '[data-mono-shelf]', stops: [0, 0.32, 0.6, 1] },
+  { name: 'builds flight', track: '[data-mono-flight-track]', list: '[data-mono-grid]', stops: [0.3, 0.48, 0.68, 1] }
+] as const
+
+const supportsTimelines = (page: Page) => page.evaluate(() => CSS.supports('animation-timeline: view()'))
+
+const scrollThrough = (track: Locator, progress: number) =>
+  track.evaluate((element, share) => {
+    const bounds = element.getBoundingClientRect()
+
+    window.scrollTo({
+      behavior: 'instant',
+      top: bounds.top + window.scrollY + (bounds.height - window.innerHeight) * share
+    })
+  }, progress)
+
+/** The showcase card under the middle of the screen, where a reader would press. */
+const cardAtCentre = (page: Page) =>
+  page.evaluate(
+    () =>
+      document
+        .elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)
+        ?.closest('[data-showcase-row] a')
+        ?.getAttribute('href') ?? null
+  )
+
+for (const { list, name, stops, track: trackSelector } of scenes) {
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844]
+  ] as const) {
+    test.describe(`the ${name} at ${width}px`, () => {
+      test.use({ reducedMotion: 'no-preference', viewport: { width, height } })
+
+      for (const [index, stop] of stops.entries()) {
+        test(`brings card ${index + 1} to the middle`, async ({ page }) => {
+          await page.goto('/')
+          const track = page.locator(trackSelector)
+          const cards = track.locator('[data-showcase-row] a')
+
+          await expect(cards).toHaveCount(stops.length)
+          if (!(await supportsTimelines(page))) {
+            await expect(page.locator(list)).toHaveCSS('display', 'grid')
+            return
+          }
+
+          // Images and fonts above can still move the track, so aim again until it settles.
+          await expect
+            .poll(async () => {
+              await scrollThrough(track, stop)
+              return cardAtCentre(page)
+            })
+            .toBe(await cards.nth(index).getAttribute('href'))
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        })
+      }
+
+      test('keyboard focus brings a waiting card to the front', async ({ page }) => {
+        await page.goto('/')
+        const track = page.locator(trackSelector)
+        const last = track.locator('[data-showcase-row] a').last()
+
+        await scrollThrough(track, 0.02)
+        // A key press puts the page in keyboard modality, so focus shows its ring.
+        await page.keyboard.press('Shift')
+        await last.focus()
+        await expect(last).toHaveCSS('outline-style', 'solid')
+        if (await supportsTimelines(page)) {
+          await expect.poll(() => cardAtCentre(page)).toBe(await last.getAttribute('href'))
+        }
+      })
+    })
+  }
+
+  test(`reduced motion shows the ${name} as a plain grid in reading order`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+
+    await expect(page.locator(list)).toHaveCSS('display', 'grid')
+    const tops = await page
+      .locator(`${list} [data-showcase-row]`)
+      .evaluateAll(rows => rows.map(row => Math.round(row.getBoundingClientRect().top)))
+
+    expect(tops[0]).toBe(tops[1])
+    expect(tops[2]).toBe(tops[3])
+    expect(tops[2]).toBeGreaterThan(tops[0] ?? 0)
+  })
+}

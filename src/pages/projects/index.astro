@@ -33,6 +33,10 @@ const independentProjects = await Promise.all(
 )
 const archivedProjects = independentProjects.filter(project => project.data.status === 'archived')
 const sideProjects = independentProjects.filter(project => project.data.status === 'active')
+// Community work sits beside the software: its own rows, outside the poster count and the toolkit.
+const communityProjects = await Promise.all(
+  allProjects.filter(p => p.data.kind === 'community').map(project => localizeProject(project, locale))
+)
 
 const purposeKickers: Record<ProjectPurpose, string> = {
   'developer-tools': tp('v6.portfolio.forBuilders'),
@@ -66,9 +70,9 @@ const firstYear = Math.min(
   new Date().getFullYear()
 )
 const span = `${firstYear}–${new Date().getFullYear()}`
-// The toolkit: the six tools most in reach, then the rest of the top eighteen.
+// The toolkit: the six tools most in reach, then the rest of the top twenty-four.
 const allTechnologies = getUniqueTechnologiesWithCount(sideProjects)
-const technologies = sortTechnologyCountsByInterest(allTechnologies).slice(0, 18)
+const technologies = sortTechnologyCountsByInterest(allTechnologies).slice(0, 24)
 
 const toolkitLanes = [
   {
@@ -101,7 +105,7 @@ const breadcrumbs = [
 const projectsListSchema = createProjectCollectionSchema(
   t('collection.sideProjectsSantiagoMolina'),
   '/projects/',
-  [...showcaseProjects, ...archivedProjects],
+  [...showcaseProjects, ...communityProjects, ...archivedProjects],
   Astro.site,
   locale
 )
@@ -131,6 +135,9 @@ const projectsListSchema = createProjectCollectionSchema(
     <Fragment slot="actions">
       <a class="mono-pill" href={siteConfig.contact.github} rel="noopener noreferrer" target="_blank"><RollText>{t('collection.viewGithub')}</RollText> <ArrowExchange /></a>
       <a class="mono-text-link" href={localizePath('/work/', locale)}><RollText>{t('collection.clientWork')}</RollText> <ArrowExchange direction="right" /></a>
+      {communityProjects.length > 0 && (
+        <a class="mono-text-link" href="#community"><RollText>{t('shared.community')}</RollText> <ArrowExchange direction="down" /></a>
+      )}
       {archivedProjects.length > 0 && (
         <a class="mono-text-link" href="#archive"><RollText>{t('collection.archivedProjects')}</RollText> <ArrowExchange direction="down" /></a>
       )}
@@ -177,6 +184,16 @@ const projectsListSchema = createProjectCollectionSchema(
         <ProjectStack labelledBy={`${group.id}-heading`} projects={group.projects} start={group.start} />
       </section>
     ))}
+
+    {communityProjects.length > 0 && (
+      <section aria-labelledby="community-heading" class="mono-shell" data-projects-group id="community" tabindex="-1">
+        <MonoHeading count={communityProjects.length} headingId="community-heading" label={t('portfolio.communityLocation')} title={t('shared.community')}>
+          <p>{t('portfolio.communitySummary')}</p>
+          <a class="mono-text-link" href={localizePath('/speaking/', locale)}><RollText>{t('collection.speakingAndCommunity')}</RollText> <ArrowExchange direction="right" /></a>
+        </MonoHeading>
+        <PortfolioRows labelledBy="community-heading" projects={communityProjects} />
+      </section>
+    )}
 
     {toolkitLanes.length > 0 && (
       <section aria-labelledby="technology-snapshot-heading" class="mono-shell" data-projects-toolkit id="technology-snapshot">

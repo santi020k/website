@@ -1,0 +1,35 @@
+---
+/**
+ * The chapters of a page as a numbered index in a MonoStage's `aside` slot: ruled rows that
+ * jump to each section, like the purpose index that opens /projects/.
+ * Styles live in styles/components/stage-paths.css.
+ */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+
+import '@/styles/components/stage-paths.css'
+
+interface Props {
+  /** Accessible name of the navigation. */
+  label: string
+  paths: readonly { count: number; description: string; href: string; title: string }[]
+}
+
+const { label, paths } = Astro.props
+---
+
+<nav aria-label={label} data-stage-paths>
+  <ol>
+    {paths.map(({ count, description, href, title }, index) => (
+      <li>
+        <a href={href}>
+          <span aria-hidden="true" data-stage-path-index>({String(index + 1).padStart(2, '0')})</span>
+          <span data-stage-path-copy>
+            <span data-stage-path-title>{title}<sup class="mono-count" aria-hidden="true">({count})</sup></span>
+            <span data-stage-path-description>{description}</span>
+          </span>
+          <span data-stage-path-arrow><ArrowExchange direction="down" /></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

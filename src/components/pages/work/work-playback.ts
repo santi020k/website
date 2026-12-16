@@ -6,7 +6,8 @@
  * role in play, and the bars fill from `--t` in work-playback.css.
  *
  * Larger screens with motion allowed scrub the replay with the page while the board holds
- * still (GSAP's ScrollTrigger, without a pin: the board is sticky). Smaller screens play it
+ * still (GSAP's ScrollTrigger, without a pin: the board is sticky), then keep the finished chart
+ * in place while the sheet with the toolkit climbs over it. Smaller screens play it
  * once, in under five seconds, when the board comes into view, and keep a replay button.
  * Reduced motion and no JavaScript leave the finished chart that the server rendered.
  */
@@ -17,6 +18,10 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SCRUB = '(min-width: 48rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)'
 const AUTOPLAY = '(not ((min-width: 48rem) and (min-height: 40rem))) and (prefers-reduced-motion: no-preference)'
+
+/** Viewports of scroll after the last role: a beat on the finished chart, then the sheet's climb
+ * (`--playback-tail` in work-playback.css). */
+const TAIL = 1.25
 
 /** Slow in and out of each role, so the playhead settles on every start date. */
 const settle = (value: number) => value * value * (3 - 2 * value)
@@ -55,7 +60,7 @@ const createScene = (root: HTMLElement): Scene | undefined => {
 
     const accent = cards[index]?.style.getPropertyValue('--accent')
 
-    if (accent) board.style.setProperty('--playback-tint', accent)
+    if (accent) root.style.setProperty('--playback-tint', accent)
     if (current) current.textContent = String(index + 1).padStart(2, '0')
   }
 
@@ -102,7 +107,8 @@ const scrub = ({ render, root }: Scene) => {
     scrollTrigger: {
       trigger: root,
       start: 'top top',
-      end: 'bottom bottom',
+      // The last stretch holds the finished chart while the next sheet climbs over it.
+      end: () => `+=${root.offsetHeight - innerHeight * (1 + TAIL)}`,
       scrub: 0.6,
       invalidateOnRefresh: true
     }

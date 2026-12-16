@@ -57,7 +57,7 @@ describe('résumé skill groups', () => {
     const groups = getResumeSkillGroups(pageTranslator('es'), technology => evidence.get(getTechnologySlug(technology)))
     const skills = new Map(groups.flatMap(group => group.skills).map(skill => [skill.label, skill.href]))
 
-    expect(groups).toHaveLength(3)
+    expect(groups).toHaveLength(4)
     expect(skills.get('React.js')).toBe('/technologies/react-js/')
     expect(skills.get('REST')).toBe('/portfolio/xgames/')
     expect(skills.get('Next.js')).toBeUndefined()

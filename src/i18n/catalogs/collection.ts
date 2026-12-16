@@ -109,14 +109,18 @@ export const collectionMessages = {
   'collection.blogTopics': { en: 'Blog Topics', es: 'Temas del blog' },
   'collection.browseAllPosts': { en: 'Browse all posts', es: 'Ver todos los artículos' },
   'collection.browseAllSeries': { en: 'Browse all series', es: 'Ver todas las series' },
-  'collection.browseAll': { en: 'Browse all {collection}', es: 'Explorar todos los {collection}' },
+  'collection.browseAllWork': { en: 'Browse all work', es: 'Ver todo el trabajo' },
   'collection.browseAllWriting': { en: 'Browse all writing', es: 'Ver todos los artículos' },
+  'collection.browseApps': { en: 'Browse apps', es: 'Ver las aplicaciones' },
+  'collection.browseArchive': { en: 'Browse the archive', es: 'Ver el archivo' },
   'collection.browseByTopic': { en: 'Browse by topic', es: 'Explorar por tema' },
   'collection.browseByTopic7': { en: 'Browse by topic.', es: 'Explora por tema.' },
   'topic.earlierPosts': {
     en: 'Browse earlier posts about {topic}.',
     es: 'Explora artículos anteriores sobre {topic}.'
   },
+  'collection.browseDeveloperTools': { en: 'Browse developer tools', es: 'Ver las herramientas de desarrollo' },
+  'collection.browseExperiments': { en: 'Browse experiments', es: 'Ver los experimentos' },
   'collection.browsePortfolio': { en: 'Browse portfolio', es: 'Explorar el portafolio' },
   'collection.browsePostsAboutSoftwareReadingGaming': {
     en: 'Browse posts about software, reading, gaming, and everyday discoveries by topic.',
@@ -267,6 +271,7 @@ export const collectionMessages = {
     en: 'Includes professional work, independent projects, and community.',
     es: 'Incluye trabajo profesional, proyectos independientes y comunidad.'
   },
+  'collection.inCommon': { en: 'In common: {technologies}', es: 'En común: {technologies}' },
   'collection.independentAppsDeveloperToolsAndExperiments': {
     en: 'Independent apps, developer tools, and experiments — explore the projects I build beyond client work by what they help people do.',
     es: 'Aplicaciones independientes, herramientas de desarrollo y experimentos: explora mis proyectos según lo que ayudan a hacer.'
@@ -299,17 +304,13 @@ export const collectionMessages = {
     es: 'Grupos para conocernos, compartir lo que sabemos y hacer planes juntos.'
   },
   'collection.metrics': { en: 'Metrics', es: 'Métricas' },
+  'collection.moreApps': { en: 'More apps.', es: 'Más aplicaciones.' },
   'collection.moreCommunityWork': { en: 'More community work.', es: 'Más trabajo comunitario.' },
-  'collection.moreExperimentsInASimilarLane': {
-    en: 'More experiments in a similar lane.',
-    es: 'Más experimentos relacionados.'
-  },
-  'collection.moreProjectsInASimilarLane': {
-    en: 'More projects in a similar lane.',
-    es: 'Más proyectos relacionados.'
-  },
+  'collection.moreDeveloperTools': { en: 'More developer tools.', es: 'Más herramientas de desarrollo.' },
+  'collection.moreExperiments': { en: 'More experiments.', es: 'Más experimentos.' },
+  'collection.moreFromTheArchive': { en: 'More from the archive.', es: 'Más del archivo.' },
+  'collection.moreProfessionalWork': { en: 'More professional work.', es: 'Más trabajo profesional.' },
   'collection.moreTechnologies': { en: 'More technologies', es: 'Más tecnologías' },
-  'collection.moreWorkInASimilarLane': { en: 'More work in a similar lane.', es: 'Más trabajo relacionado.' },
   'collection.mostRecurring': { en: 'Most recurring', es: 'Más recurrente' },
   'collection.mostWrittenAbout': { en: 'Most written about', es: 'El tema más explorado' },
   'collection.nextInSeries': { en: 'Next in series', es: 'Siguiente en la serie' },
@@ -347,6 +348,14 @@ export const collectionMessages = {
     es: 'Proyectos propios y de código abierto donde la curiosidad se convierte en algo útil para otras personas.'
   },
   'collection.opinion': { en: 'Opinion', es: 'Opinión' },
+  'collection.otherRetiredProjects': {
+    en: 'Other projects I have retired and kept on record.',
+    es: 'Otros proyectos que retiré y conservo como registro.'
+  },
+  'collection.otherTeamsAndProducts': {
+    en: 'Other teams and products I have worked with.',
+    es: 'Otros equipos y productos con los que he trabajado.'
+  },
   'collection.outcome': { en: 'Outcome', es: 'Resultado' },
   'collection.page': { en: 'Page', es: 'Página' },
   'collection.pageEndNavigation': { en: 'Page-end navigation', es: 'Navegación al final de la página' },
@@ -418,6 +427,7 @@ export const collectionMessages = {
     es: 'Notas y descubrimientos recientes.'
   },
   'collection.regular': { en: 'Regular', es: 'Habituales' },
+  'collection.projectsBehindThisArticle': { en: 'Behind this article', es: 'Detrás de este artículo' },
   'collection.relatedWork': { en: 'Related work', es: 'Trabajo relacionado' },
   'collection.relatedWriting': { en: 'Related writing', es: 'Artículos relacionados' },
   'collection.reliableCompanionToolsThatHelpTeams': {
@@ -449,10 +459,6 @@ export const collectionMessages = {
   'collection.selectedPortfolioSantiagoMolina': {
     en: 'Selected Portfolio — Santiago Molina',
     es: 'Portafolio seleccionado — Santiago Molina'
-  },
-  'collection.selectedWorkConnectedBySharedTechnologies': {
-    en: 'Selected work connected by shared technologies and ideas.',
-    es: 'Trabajo seleccionado conectado por tecnologías e ideas compartidas.'
   },
   'collection.selective': { en: 'Selective', es: 'Específicas' },
   'collection.series': { en: 'Series', es: 'Series' },

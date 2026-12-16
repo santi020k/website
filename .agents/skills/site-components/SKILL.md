@@ -33,8 +33,8 @@ Data a page needs is loaded and shaped in `src/loaders/`, not in the page's fron
 | Need | Existing component |
 | --- | --- |
 | Homepage stage: name, statement, portrait | `pages/home/MonoHero.astro` |
-| Homepage client work beside a sticky index | `pages/home/MonoWork.astro` |
-| Homepage independent builds grid and showreel | `pages/home/MonoBuilds.astro` |
+| Homepage client work shelf that opens with the scroll | `pages/home/MonoWork.astro` |
+| Homepage independent builds flight and showreel | `pages/home/MonoBuilds.astro` |
 | Homepage numbered services | `pages/home/MonoServices.astro` |
 | Homepage writing index | `pages/home/MonoWriting.astro` |
 | Night contact panel closing a studio page (home, About) | `pages/home/MonoContact.astro` (styles in `styles/components/mono-contact.css`) |
@@ -46,6 +46,7 @@ Data a page needs is loaded and shaped in `src/loaders/`, not in the page's fron
 | Article and project contents | `article/ReadingContents.astro` |
 | Mobile reading contents wrapper | `article/ReadingChapterOpener.astro` |
 | Supporting page opening (stage) | `molecules/MonoStage.astro` |
+| Chapter index in a stage's `aside` | `molecules/StagePaths.astro` |
 | Article listings | `pages/blog/BlogPostIndex.astro` (newest post: `pages/blog/BlogLatest.astro`) |
 | Case study index | `pages/portfolio/PortfolioRows.astro` |
 | Independent project covers | `pages/projects/ProjectStack.astro` |
