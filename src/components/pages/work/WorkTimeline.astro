@@ -14,11 +14,13 @@ import { getPortfolioPath } from '@/utils/links'
 import { sortTechnologiesByInterest } from '@/utils/technologies'
 
 interface Props {
+  /** The list's id, for links that skip to it. */
+  id?: string
   /** Professional entries already localized for the page, newest first. */
   projects: CollectionEntry<'project'>[]
 }
 
-const { projects } = Astro.props
+const { id, projects } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const tp = pageTranslator(locale)
@@ -44,7 +46,7 @@ const rows = projects.map(project => {
 })
 ---
 
-<div data-index-list data-work-timeline-wrap>
+<div data-index-list data-work-timeline-wrap id={id}>
   <IndexHeader
     kind="work"
     date={tp('v6.profile.resume.years')}

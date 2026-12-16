@@ -168,7 +168,7 @@
   margin-top: clamp(5rem, 10vw, calc(9 * var(--mono-rem)));
 }
 
-[data-work-sheet] :is([data-work-experience], [data-work-toolkit], [data-work-close]) {
+[data-work-sheet] :is([data-work-experience], [data-work-toolkit], [data-work-close], [data-work-timeline-wrap]) {
   scroll-margin-top: 6rem;
 }
 

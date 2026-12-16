@@ -438,6 +438,15 @@ export const pageMessages = {
   'nav.work': sharedMessages['nav.work'],
   'work.chapterExperience': { en: 'Experience', es: 'Experiencia' },
   'work.chapterToolkit': { en: 'Toolkit', es: 'Herramientas' },
+  'work.playback.label': { en: 'Replay', es: 'Recorrido' },
+  'work.playback.caption': {
+    en: 'A replay of {count} roles from {start} to today, drawn as bars on one time axis. The list after it has every role with its dates and case study.',
+    es: 'Un recorrido por {count} roles desde {start} hasta hoy, dibujados como barras sobre una misma línea de tiempo. La lista siguiente tiene cada rol con sus fechas y su caso de estudio.'
+  },
+  'work.playback.hint': { en: 'Scroll to replay', es: 'Desplázate para reproducir' },
+  'work.playback.skip': { en: 'Skip to the list', es: 'Ir a la lista' },
+  'work.playback.replay': { en: 'Replay the timeline', es: 'Repetir el recorrido' },
+  'work.playback.today': { en: 'Today', es: 'Hoy' },
   'metrics.marconeAccessibility': {
     en: "100% accessibility score on Marcone's rebuilt storefront",
     es: '100% de accesibilidad en la tienda reconstruida de Marcone'

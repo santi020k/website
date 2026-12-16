@@ -5,7 +5,7 @@ type ProjectType = 'community' | 'project' | 'work' | undefined
 export type ProjectStatus = 'Active' | 'Completed' | 'Draft'
 
 // Content dates are UTC calendar dates, so local getters would shift them in negative offsets.
-const getMonthDifference = (startDate: Date, endDate: Date): number => {
+export const getMonthDifference = (startDate: Date, endDate: Date): number => {
   const years = endDate.getUTCFullYear() - startDate.getUTCFullYear()
   const months = endDate.getUTCMonth() - startDate.getUTCMonth()
   const totalMonths = years * 12 + months

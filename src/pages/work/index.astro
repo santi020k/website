@@ -8,6 +8,7 @@ import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import ToolkitLanes, { type ToolkitLane } from '@/components/molecules/ToolkitLanes.astro'
 import ContactRows from '@/components/pages/contact/ContactRows.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
+import WorkPlayback from '@/components/pages/work/WorkPlayback.astro'
 import WorkTimeline from '@/components/pages/work/WorkTimeline.astro'
 import PageLayout from '@/layouts/Base.astro'
 
@@ -232,7 +233,8 @@ const workListSchema = createProjectCollectionSchema(
         <MonoHeading count={workProjects.length} headingId="experience-heading" label={t('work.chapterExperience')} title={withoutStop(t('page.theWorkOverTime'))}>
           <p>{t('page.clientAndProductWorkWhereArchitecture')}</p>
         </MonoHeading>
-        <WorkTimeline projects={workProjects} />
+        <WorkPlayback listId="experience-list" projects={workProjects} />
+        <WorkTimeline id="experience-list" projects={workProjects} />
       </section>
 
       <section id="toolkit" aria-labelledby="tools-heading" class="mono-shell" data-work-toolkit>

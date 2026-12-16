@@ -200,10 +200,12 @@ a slight zoom; covers drift with `Parallax`; year marks roll on the `AnimatedNum
 the marquee speeds up with scroll velocity (`Marquee`) and keeps Lumen's pause control, since it
 moves for longer than five seconds (WCAG 2.2.2); buttons stay still. Sheets flatten on CSS
 scroll timelines, and keyboard focus that finishes the page openings leaves them, and Lumen's
-Parallax, following the scroll. GSAP's ScrollTrigger runs only for the two pinned scenes that
+Parallax, following the scroll. GSAP's ScrollTrigger runs only for the three scroll scenes that
 Lumen does not cover: the home stage that shrinks into a card over the
-drifting mosaic (`home-stage.ts`) and the `/about/` chapters rail (`about-rail.ts`), each
-loaded only by the component that renders it, on desktop with motion allowed.
+drifting mosaic (`home-stage.ts`), the `/about/` chapters rail (`about-rail.ts`), and the
+`/work/` career replay (`work-playback.ts`), each loaded only by the component that renders
+it. The first two run on desktop with motion allowed; the replay scrubs from 48rem wide and
+40rem tall with motion allowed, and plays once on smaller screens.
 
 Every page opening runs in CSS (`src/styles/partials/openings.css`): home's and `/about/`'s
 letters are server-rendered spans numbered with `--i`; other stage titles use `SplitText` with
@@ -234,7 +236,26 @@ two-column grid. The rest of the sheet speaks the studio voice:
 
 - **Numbers:** home's counter tiles (label, `(00n)` index, the figure counting up, a caption,
   and its source as a text link).
-- **The work, over time:** `MonoHeading`, then `pages/work/WorkTimeline.astro`: the résumé's
+- **The work, over time:** `MonoHeading`, then the career replay and the rows.
+- **Career replay** (`pages/work/WorkPlayback.astro`, styles in
+  `src/styles/components/work-playback.css`, data from `src/loaders/career-playback.ts`): a
+  night board like `/about/`'s talks board. The head carries `(Replay)`, a counter, and the way
+  past it. Below, a year on odometer reels (century soft, violet period) and the month sit
+  beside the role in play: its brand mark, name, role, dates and length, and its first impact
+  metric on a brand rule. Below them, every role is a bar on one axis from 1 January of the
+  first year to today, in the order the roles began, each named beside it with its years. A
+  violet line marks the moment in play; bars behind it fill in their brand color (the primary,
+  else the secondary, else the primary lifted until it reaches 3:1 on night), the role in play
+  at full strength with a glow and a white leading dot, and the board's corner leans toward
+  its color. From 48rem wide and 40rem tall with motion allowed, the board holds still under
+  the header while the page scrolls, and each role gets an equal stretch of scroll, so a
+  six-month contract holds the spotlight as long as a long tenure; a "Skip to the list" link
+  moves past it. Smaller screens play it once in under five seconds when it comes into view,
+  with a replay button. Reduced motion and no JavaScript show the finished chart with the
+  current role in the spotlight. The board repeats the rows, so it is hidden from assistive
+  technology behind one caption. Narrow boards stack the spotlight, and under 20rem each
+  name takes its own line above its bar.
+- **Experience rows:** `pages/work/WorkTimeline.astro`: the résumé's
   (Years) / (Company) / (Role) columns as linked rows: the year mark and dates, the company
   with its main technologies, the role and summary, and a round arrow. Hover and focus
   follow `/portfolio/`'s rows (the company turns violet, the arrow fills and turns, the other
