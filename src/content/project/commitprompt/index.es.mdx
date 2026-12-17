@@ -1,0 +1,205 @@
+---
+title: "Commitprompt"
+seoTitle: "Commitprompt: una guía para Conventional Commits"
+description: "Creé una CLI y una API de TypeScript que guían la escritura de Conventional Commits con las reglas de Commitlint de cada repositorio, para personas, editores y agentes de código."
+cardDescription: "Escribe el commit, no la sintaxis. Una guía interactiva que sigue las reglas que tu repositorio ya tiene."
+impactMetrics: ["Ofrece los tipos y alcances definidos en la configuración de Commitlint de cada repositorio", "Funciona con un solo comando en npm, pnpm o Yarn e incluye las reglas de Conventional Commits", "Ofrece a los agentes de código comandos JSON para consultar reglas, dar formato y validar, con aprobación explícita para crear commits"]
+coverImage:
+  alt: "El icono de Commitprompt: un anillo de commit amarillo que se abre en un símbolo de terminal color crema"
+focusAreas:
+  - label: "Reglas del repositorio"
+    description: "Preguntas creadas a partir de la configuración de Commitlint"
+  - label: "Commits guiados"
+    description: "Validación y vista previa antes de crear el commit"
+  - label: "Flujos para agentes"
+    description: "Comandos estructurados con autorización explícita"
+relatedWritingLabels: ["Ecosistema de herramientas"]
+sourceHash: "21b8796cb00f"
+---
+
+import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
+import ProjectCapabilityEntry from '@/components/project/ProjectCapabilityEntry.astro'
+import ProjectCapabilitySpread from '@/components/project/ProjectCapabilitySpread.astro'
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="commitprompt" headingId="write-the-commit-not-the-syntax">
+
+## Escribe el commit, no la sintaxis
+
+Creé Commitprompt porque mis repositorios hacían la misma pregunta de formas ligeramente distintas: ¿cómo se debe escribir este commit?
+
+Commitlint puede rechazar un mensaje, pero para entonces ya está escrito. Las herramientas interactivas ayudan antes, aunque muchas mantienen su propia lista de tipos y alcances, separada de las reglas que deciden si el commit es válido. Commitprompt lee primero la configuración de Commitlint del repositorio y luego pide solo lo que esas reglas permiten.
+
+El logo cuenta la misma historia. El anillo es un nodo de commit que se abre y se convierte en el símbolo de una terminal.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Funciones", href: "#what-i-built" },
+    { label: "Aspectos técnicos", href: "#technical-highlights" },
+    { label: "Resultados", href: "#results" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="commitprompt"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Objetivos
+
+</ProjectSectionHeading>
+
+<ProjectIntentBrief labelledBy="goals">
+
+<li>
+
+**Mantener una sola fuente de reglas** con los tipos y alcances que el repositorio ya define.
+
+</li>
+
+<li>
+
+**Funcionar con cualquier gestor de paquetes** mediante el mismo comando en proyectos con npm, pnpm y Yarn.
+
+</li>
+
+<li>
+
+**Ofrecer el mismo camino a personas y agentes de código**, desde las preguntas guiadas hasta el JSON estructurado.
+
+</li>
+
+<li>
+
+**Dejar la decisión en manos del autor**: no se crea ningún commit sin cambios preparados y una confirmación explícita.
+
+</li>
+
+</ProjectIntentBrief>
+
+<ProjectSectionHeading>
+
+### Qué construí
+
+</ProjectSectionHeading>
+
+<ProjectCapabilitySpread labelledBy="what-i-built">
+
+<ProjectCapabilityEntry number={1} title={"Preguntas guiadas"}>
+
+que comprueban si hay cambios preparados, piden cada parte del mensaje, lo validan, muestran una vista previa y crean el commit después de confirmar. Un mensaje inválido se puede corregir sin empezar de nuevo.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={2} title={"Reglas del repositorio"}>
+
+cargadas desde la configuración de Commitlint en JavaScript, TypeScript, JSON o YAML. Incluye las reglas de Conventional Commits para los repositorios que no tienen ninguna.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={3} title={"Configuración del proyecto"}>
+
+con `commitprompt setup project`, que añade la dependencia, el script, un hook `commit-msg` e instrucciones para agentes de código.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={4} title={"Instrucciones para editores"}>
+
+que enseñan los mismos tipos y alcances a los generadores de commits de VS Code y Zed, sin perder la configuración ni los comentarios existentes.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={5} title={"Comandos para automatizar"}>
+
+que muestran los tipos y alcances permitidos, dan formato a datos estructurados y validan un mensaje exacto con salida JSON.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={6} title={"Una API con tipos"}>
+
+para herramientas propias que necesitan el formateador, el validador, el cliente de Git o el flujo completo.
+
+</ProjectCapabilityEntry>
+
+</ProjectCapabilitySpread>
+
+<ProjectSectionHeading>
+
+### Aspectos técnicos
+
+</ProjectSectionHeading>
+
+<ProjectArchitectureBrief>
+
+<div>
+  <dt>Responsabilidades separadas</dt>
+  <dd>
+
+la interacción en la terminal, las operaciones de Git, la validación y el formato viven en módulos distintos, así que cada parte se puede probar por separado.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Segura por defecto</dt>
+  <dd>
+
+la configuración muestra los cambios con `--dry-run`, detecta diferencias en CI con `--check` y conserva lo que el autor escribió alrededor de sus secciones.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Autorización explícita</dt>
+  <dd>
+
+un agente puede preparar un mensaje en cualquier momento, pero un commit no interactivo requiere la opción `--yes` y sigue ejecutando los hooks de Git del repositorio.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Probada como consumidor</dt>
+  <dd>
+
+las verificaciones de cada versión instalan el paquete final con npm, pnpm y Yarn antes de probar sus comandos y su API.
+
+  </dd>
+</div>
+
+</ProjectArchitectureBrief>
+
+<ProjectSectionHeading>
+
+### Resultados
+
+</ProjectSectionHeading>
+
+- **Las preguntas y el hook coinciden**, porque ambos leen las mismas reglas del repositorio.
+- **Un solo comando para todos los repositorios**, sin importar el gestor de paquetes.
+- **Un camino más seguro para los agentes de código**, con datos estructurados, validación y permiso explícito para crear commits.
+- **Menos configuración repetida** cuando un repositorio nuevo adopta Conventional Commits.
+
+<ProjectSectionHeading>
+
+### Por qué importa
+
+</ProjectSectionHeading>
+
+<ProjectPrincipleClose lead={"Un mensaje de commit es una nota breve para quien lea el historial después."}>
+
+El formato debería ayudar a encontrarla, no distraer a quien la escribe.
+
+</ProjectPrincipleClose>
+
+Commitprompt se encarga de la sintaxis y deja al autor la parte importante: explicar qué cambió.

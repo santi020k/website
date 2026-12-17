@@ -10,6 +10,8 @@ import AuthPhone from '@/assets/screens/auth-phone.webp'
 import BetweenContractions from '@/assets/screens/between-contractions-home.webp'
 import BetweenContractionsPhone from '@/assets/screens/between-contractions-phone.webp'
 import BetweenContractionsWatch from '@/assets/screens/between-contractions-watch.webp'
+import Commitprompt from '@/assets/screens/commitprompt-home.webp'
+import CommitpromptPhone from '@/assets/screens/commitprompt-phone.webp'
 import Coolstead from '@/assets/screens/coolstead-home.webp'
 import CoolsteadPhone from '@/assets/screens/coolstead-phone.webp'
 import DepBeacon from '@/assets/screens/dep-beacon-home.webp'
@@ -120,6 +122,19 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
         es: 'La aplicación para iPhone en modo claro, lista para iniciar en 00:00 y sin contracciones registradas.'
       },
       watch: BetweenContractionsWatch
+    }
+  ],
+  [
+    'commitprompt',
+    {
+      src: Commitprompt,
+      en: 'Commitprompt’s home page reads “Write the commit. Not the syntax.” beside a yellow commit ring that opens into prompt chevrons.',
+      es: 'La portada de Commitprompt con el lema «Write the commit. Not the syntax.» junto a un anillo de commit amarillo que se abre en símbolos de terminal.',
+      companion: {
+        src: CommitpromptPhone,
+        en: 'The bright yellow mobile page puts the install command above the first choices of the sample prompt.',
+        es: 'La versión móvil, en amarillo intenso, sitúa el comando de instalación sobre las primeras opciones del ejemplo.'
+      }
     }
   ],
   [

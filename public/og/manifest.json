@@ -146,8 +146,8 @@
           "height": 630,
           "output": "pages/portfolio.webp",
           "primary": true,
-          "url": "/og/pages/portfolio.webp?v=3886578c7652",
-          "version": "3886578c7652",
+          "url": "/og/pages/portfolio.webp?v=22998d0f7d02",
+          "version": "22998d0f7d02",
           "width": 1200
         }
       ],
@@ -809,8 +809,8 @@
           "height": 630,
           "output": "blog/building-santi020k-developer-tool-ecosystem.webp",
           "primary": true,
-          "url": "/og/blog/building-santi020k-developer-tool-ecosystem.webp?v=363713552663",
-          "version": "363713552663",
+          "url": "/og/blog/building-santi020k-developer-tool-ecosystem.webp?v=0bfaaa0c2648",
+          "version": "0bfaaa0c2648",
           "width": 1200
         }
       ],
@@ -1268,8 +1268,8 @@
           "height": 630,
           "output": "pages/blog--3.webp",
           "primary": true,
-          "url": "/og/pages/blog--3.webp?v=d26a190bd981",
-          "version": "d26a190bd981",
+          "url": "/og/pages/blog--3.webp?v=86803b51b53c",
+          "version": "86803b51b53c",
           "width": 1200
         }
       ],
@@ -1455,8 +1455,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools.webp?v=e695cf0f9f52",
-          "version": "e695cf0f9f52",
+          "url": "/og/pages/blog--tags--developer-tools.webp?v=dbf8dfd84a60",
+          "version": "dbf8dfd84a60",
           "width": 1200
         }
       ],
@@ -1489,8 +1489,8 @@
           "height": 630,
           "output": "pages/blog--tags--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--ci-cd.webp?v=1b5c310e89bc",
-          "version": "1b5c310e89bc",
+          "url": "/og/pages/blog--tags--ci-cd.webp?v=bc40e757c081",
+          "version": "bc40e757c081",
           "width": 1200
         }
       ],
@@ -1557,8 +1557,8 @@
           "height": 630,
           "output": "pages/blog--tags--design-systems.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--design-systems.webp?v=3bd12a076e84",
-          "version": "3bd12a076e84",
+          "url": "/og/pages/blog--tags--design-systems.webp?v=81478df58bf5",
+          "version": "81478df58bf5",
           "width": 1200
         }
       ],
@@ -1625,8 +1625,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-experience.webp?v=c9c2f055c107",
-          "version": "c9c2f055c107",
+          "url": "/og/pages/blog--tags--developer-experience.webp?v=e9f0aef95092",
+          "version": "e9f0aef95092",
           "width": 1200
         }
       ],
@@ -1710,8 +1710,8 @@
           "height": 630,
           "output": "pages/blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--open-source.webp?v=f197b3c4c302",
-          "version": "f197b3c4c302",
+          "url": "/og/pages/blog--tags--open-source.webp?v=8cd50f35adde",
+          "version": "8cd50f35adde",
           "width": 1200
         }
       ],
@@ -1855,6 +1855,32 @@
       ],
       "pathname": "/portfolio/between-contractions/",
       "title": "Between Contractions"
+    },
+    "/portfolio/commitprompt/": {
+      "alt": "Commitprompt — Santiago Molina",
+      "description": "Built a CLI and TypeScript API that guides Conventional Commits with each repository’s own Commitlint rules, for people, editors, and coding agents using npm, pnpm, or Yarn.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/commitprompt-logo.webp",
+          "primary": true,
+          "url": "/og/portfolio/commitprompt-logo.webp?v=fb66d72cce8c",
+          "version": "fb66d72cce8c",
+          "width": 1200
+        },
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/commitprompt.webp",
+          "primary": false,
+          "url": "/og/portfolio/commitprompt.webp?v=fb66d72cce8c",
+          "version": "fb66d72cce8c",
+          "width": 1200
+        }
+      ],
+      "pathname": "/portfolio/commitprompt/",
+      "title": "Commitprompt"
     },
     "/portfolio/coolstead/": {
       "alt": "Coolstead — Santiago Molina",
@@ -2721,8 +2747,8 @@
           "height": 630,
           "output": "pages/technologies--TypeScript.webp",
           "primary": true,
-          "url": "/og/pages/technologies--TypeScript.webp?v=4fa1d392c05d",
-          "version": "4fa1d392c05d",
+          "url": "/og/pages/technologies--TypeScript.webp?v=be618c805913",
+          "version": "be618c805913",
           "width": 1200
         }
       ],
@@ -2840,8 +2866,8 @@
           "height": 630,
           "output": "pages/technologies--pnpm.webp",
           "primary": true,
-          "url": "/og/pages/technologies--pnpm.webp?v=86f8bdfe9c51",
-          "version": "86f8bdfe9c51",
+          "url": "/og/pages/technologies--pnpm.webp?v=bbceed75583e",
+          "version": "bbceed75583e",
           "width": 1200
         }
       ],
@@ -2908,8 +2934,8 @@
           "height": 630,
           "output": "pages/technologies--Monorepo.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Monorepo.webp?v=de869b4937a9",
-          "version": "de869b4937a9",
+          "url": "/og/pages/technologies--Monorepo.webp?v=9de4bd7bd5b4",
+          "version": "9de4bd7bd5b4",
           "width": 1200
         }
       ],
@@ -2942,8 +2968,8 @@
           "height": 630,
           "output": "pages/technologies--Vitest.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Vitest.webp?v=5a137c967f2a",
-          "version": "5a137c967f2a",
+          "url": "/og/pages/technologies--Vitest.webp?v=6e850203869a",
+          "version": "6e850203869a",
           "width": 1200
         }
       ],
@@ -2976,8 +3002,8 @@
           "height": 630,
           "output": "pages/technologies--Node.js.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Node.js.webp?v=9ba8fd9e8266",
-          "version": "9ba8fd9e8266",
+          "url": "/og/pages/technologies--Node.js.webp?v=5242c65b6263",
+          "version": "5242c65b6263",
           "width": 1200
         }
       ],
@@ -3061,8 +3087,8 @@
           "height": 630,
           "output": "pages/technologies--Developer~20Experience~20(DX).webp",
           "primary": true,
-          "url": "/og/pages/technologies--Developer~20Experience~20(DX).webp?v=616ca3f93425",
-          "version": "616ca3f93425",
+          "url": "/og/pages/technologies--Developer~20Experience~20(DX).webp?v=f00ea1e5c7cf",
+          "version": "f00ea1e5c7cf",
           "width": 1200
         }
       ],
@@ -3095,8 +3121,8 @@
           "height": 630,
           "output": "pages/technologies--Open~20Source.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Open~20Source.webp?v=397d45779058",
-          "version": "397d45779058",
+          "url": "/og/pages/technologies--Open~20Source.webp?v=733ce603fb46",
+          "version": "733ce603fb46",
           "width": 1200
         }
       ],
@@ -3163,8 +3189,8 @@
           "height": 630,
           "output": "pages/technologies--NPM.webp",
           "primary": true,
-          "url": "/og/pages/technologies--NPM.webp?v=3b2d0a4f7012",
-          "version": "3b2d0a4f7012",
+          "url": "/og/pages/technologies--NPM.webp?v=8c7b16c40821",
+          "version": "8c7b16c40821",
           "width": 1200
         }
       ],
@@ -3306,6 +3332,23 @@
       ],
       "pathname": "/technologies/storekit/",
       "title": "StoreKit · Technology"
+    },
+    "/technologies/ai-assisted-development/": {
+      "alt": "AI-assisted Development · Technology — Santiago Molina",
+      "description": "Projects and case studies where AI-assisted Development shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/technologies--AI-assisted~20Development.webp",
+          "primary": true,
+          "url": "/og/pages/technologies--AI-assisted~20Development.webp?v=34e6cb5fee54",
+          "version": "34e6cb5fee54",
+          "width": 1200
+        }
+      ],
+      "pathname": "/technologies/ai-assisted-development/",
+      "title": "AI-assisted Development · Technology"
     },
     "/technologies/appkit/": {
       "alt": "AppKit · Technology — Santiago Molina",
@@ -4030,8 +4073,8 @@
           "height": 630,
           "output": "pages/es--portfolio.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio.webp?v=52d10026a05f",
-          "version": "52d10026a05f",
+          "url": "/og/pages/es--portfolio.webp?v=b3643b18cf65",
+          "version": "b3643b18cf65",
           "width": 1200
         }
       ],
@@ -4693,8 +4736,8 @@
           "height": 630,
           "output": "pages/es--blog--building-santi020k-developer-tool-ecosystem.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--building-santi020k-developer-tool-ecosystem.webp?v=2ac8a5f44ff1",
-          "version": "2ac8a5f44ff1",
+          "url": "/og/pages/es--blog--building-santi020k-developer-tool-ecosystem.webp?v=3fbb93a12768",
+          "version": "3fbb93a12768",
           "width": 1200
         }
       ],
@@ -5152,8 +5195,8 @@
           "height": 630,
           "output": "pages/es--blog--3.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--3.webp?v=b822bd7c286e",
-          "version": "b822bd7c286e",
+          "url": "/og/pages/es--blog--3.webp?v=8811f4ebef9f",
+          "version": "8811f4ebef9f",
           "width": 1200
         }
       ],
@@ -5339,8 +5382,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=1946d0858c23",
-          "version": "1946d0858c23",
+          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=e92e1126ad74",
+          "version": "e92e1126ad74",
           "width": 1200
         }
       ],
@@ -5373,8 +5416,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--ci-cd.webp?v=77167d2403de",
-          "version": "77167d2403de",
+          "url": "/og/pages/es--blog--tags--ci-cd.webp?v=443742bc684a",
+          "version": "443742bc684a",
           "width": 1200
         }
       ],
@@ -5441,8 +5484,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--design-systems.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--design-systems.webp?v=14fc01222924",
-          "version": "14fc01222924",
+          "url": "/og/pages/es--blog--tags--design-systems.webp?v=a2cd8f538c71",
+          "version": "a2cd8f538c71",
           "width": 1200
         }
       ],
@@ -5509,8 +5552,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=f5cb262b45f2",
-          "version": "f5cb262b45f2",
+          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=e8235dc5cd70",
+          "version": "e8235dc5cd70",
           "width": 1200
         }
       ],
@@ -5594,8 +5637,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--open-source.webp?v=09eb95377754",
-          "version": "09eb95377754",
+          "url": "/og/pages/es--blog--tags--open-source.webp?v=c0cddd7b6a62",
+          "version": "c0cddd7b6a62",
           "width": 1200
         }
       ],
@@ -5703,6 +5746,23 @@
       ],
       "pathname": "/es/portfolio/between-contractions/",
       "title": "Between Contractions · Español"
+    },
+    "/es/portfolio/commitprompt/": {
+      "alt": "Commitprompt · Español — Santiago Molina",
+      "description": "Creé una CLI y una API de TypeScript que guían la escritura de Conventional Commits con las reglas de Commitlint de cada repositorio, para personas, editores y agentes de código.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--portfolio--commitprompt.webp",
+          "primary": true,
+          "url": "/og/pages/es--portfolio--commitprompt.webp?v=6c741f8f3d63",
+          "version": "6c741f8f3d63",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/portfolio/commitprompt/",
+      "title": "Commitprompt · Español"
     },
     "/es/portfolio/coolstead/": {
       "alt": "Coolstead · Español — Santiago Molina",
@@ -6308,8 +6368,8 @@
           "height": 630,
           "output": "pages/es--technologies--typescript.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--typescript.webp?v=f503e5b9e70d",
-          "version": "f503e5b9e70d",
+          "url": "/og/pages/es--technologies--typescript.webp?v=2166c8830fb7",
+          "version": "2166c8830fb7",
           "width": 1200
         }
       ],
@@ -6427,8 +6487,8 @@
           "height": 630,
           "output": "pages/es--technologies--pnpm.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--pnpm.webp?v=2892ba1664d5",
-          "version": "2892ba1664d5",
+          "url": "/og/pages/es--technologies--pnpm.webp?v=44e199232ec3",
+          "version": "44e199232ec3",
           "width": 1200
         }
       ],
@@ -6495,8 +6555,8 @@
           "height": 630,
           "output": "pages/es--technologies--monorepo.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--monorepo.webp?v=bd2be508a9b2",
-          "version": "bd2be508a9b2",
+          "url": "/og/pages/es--technologies--monorepo.webp?v=e4a3f459761b",
+          "version": "e4a3f459761b",
           "width": 1200
         }
       ],
@@ -6529,8 +6589,8 @@
           "height": 630,
           "output": "pages/es--technologies--vitest.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--vitest.webp?v=119c5e2c1b47",
-          "version": "119c5e2c1b47",
+          "url": "/og/pages/es--technologies--vitest.webp?v=71766a7e314d",
+          "version": "71766a7e314d",
           "width": 1200
         }
       ],
@@ -6563,8 +6623,8 @@
           "height": 630,
           "output": "pages/es--technologies--node-js.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--node-js.webp?v=b4d1483506a5",
-          "version": "b4d1483506a5",
+          "url": "/og/pages/es--technologies--node-js.webp?v=c2282379953b",
+          "version": "c2282379953b",
           "width": 1200
         }
       ],
@@ -6648,8 +6708,8 @@
           "height": 630,
           "output": "pages/es--technologies--developer-experience-dx.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--developer-experience-dx.webp?v=f41308ea1a61",
-          "version": "f41308ea1a61",
+          "url": "/og/pages/es--technologies--developer-experience-dx.webp?v=825cf1c44cab",
+          "version": "825cf1c44cab",
           "width": 1200
         }
       ],
@@ -6682,8 +6742,8 @@
           "height": 630,
           "output": "pages/es--technologies--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--open-source.webp?v=3d1925fda0ab",
-          "version": "3d1925fda0ab",
+          "url": "/og/pages/es--technologies--open-source.webp?v=d17d5164fe30",
+          "version": "d17d5164fe30",
           "width": 1200
         }
       ],
@@ -6750,8 +6810,8 @@
           "height": 630,
           "output": "pages/es--technologies--npm.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--npm.webp?v=8bc8db069d64",
-          "version": "8bc8db069d64",
+          "url": "/og/pages/es--technologies--npm.webp?v=ba663f39ff5d",
+          "version": "ba663f39ff5d",
           "width": 1200
         }
       ],
@@ -6893,6 +6953,23 @@
       ],
       "pathname": "/es/technologies/storekit/",
       "title": "StoreKit · Tecnología · Español"
+    },
+    "/es/technologies/ai-assisted-development/": {
+      "alt": "AI-assisted Development · Tecnología · Español — Santiago Molina",
+      "description": "Projects and case studies where AI-assisted Development shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--technologies--ai-assisted-development.webp",
+          "primary": true,
+          "url": "/og/pages/es--technologies--ai-assisted-development.webp?v=5da79880023e",
+          "version": "5da79880023e",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/technologies/ai-assisted-development/",
+      "title": "AI-assisted Development · Tecnología · Español"
     },
     "/es/technologies/appkit/": {
       "alt": "AppKit · Tecnología · Español — Santiago Molina",
