@@ -1,0 +1,234 @@
+---
+title: "Commitprompt"
+seoTitle: "Commitprompt: Conventional Commits, Guided"
+description: "Built a CLI and TypeScript API that guides Conventional Commits with each repository’s own Commitlint rules, for people, editors, and coding agents using npm, pnpm, or Yarn."
+cardDescription: "Write the commit, not the syntax. A guided prompt that follows the rules your repository already has."
+brand:
+  primary: "#ffd51f"
+  secondary: "#fffbea"
+  surface: "#17140a"
+role: "Creator"
+startingDate: "28 Jul 2026"
+updatedDate: "16 Dec 2026"
+githubUrl: "https://github.com/santi020k/commitprompt"
+liveDemoUrl: "https://commitprompt.santi020k.com/"
+kind: "project"
+purpose: "developer-tools"
+relevanceWeight: 65
+impactMetrics: [
+  "Offers the types and scopes defined in each repository’s Commitlint configuration",
+  "Runs through one command with npm, pnpm, or Yarn and includes Conventional Commits defaults",
+  "Gives coding agents JSON commands to discover rules, format, and validate, with explicit approval to commit"
+  ]
+technologies: [
+  "TypeScript", "Node.js", "NPM", "pnpm", "Vitest", "AI-assisted Development", "Developer Tooling",
+  "Developer Experience (DX)", "Monorepo", "Open Source"
+  ]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  logoSurface: "dark"
+  alt: "The Commitprompt icon: a yellow commit ring that opens into a cream prompt chevron"
+  ogImage: "./cover.webp"
+focusAreas:
+  - label: "Repository rules"
+    description: "Prompts built from existing Commitlint configuration"
+  - label: "Guided commits"
+    description: "Validation and a preview before anything is committed"
+  - label: "Agent workflows"
+    description: "Structured commands with explicit authorization"
+notesLayout: "context-lead"
+relatedWriting:
+  - post: "2026/building-santi020k-developer-tool-ecosystem"
+    label: "Tool ecosystem"
+---
+
+import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
+import ProjectCapabilityEntry from '@/components/project/ProjectCapabilityEntry.astro'
+import ProjectCapabilitySpread from '@/components/project/ProjectCapabilitySpread.astro'
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="commitprompt" headingId="write-the-commit-not-the-syntax">
+
+## Write the commit. Not the syntax.
+
+I built Commitprompt because my repositories kept asking the same small question in slightly different ways: how should this commit be written?
+
+Commitlint can reject a message, but by then the author has already written it. Prompt tools help earlier, yet they often keep their own list of types and scopes, separate from the rules that decide whether the commit passes. Commitprompt reads the repository’s Commitlint configuration first, then asks only for what those rules allow.
+
+The logo tells the same story. The ring is a commit node, and it opens into the chevron of a terminal prompt.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Capabilities", href: "#what-i-built" },
+    { label: "Technical highlights", href: "#technical-highlights" },
+    { label: "Results", href: "#results" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="commitprompt"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Goals
+
+</ProjectSectionHeading>
+
+<ProjectIntentBrief labelledBy="goals">
+
+<li>
+
+**Keep one source of rules** by offering the types and scopes the repository already defines.
+
+</li>
+
+<li>
+
+**Work with any package manager** through the same command in npm, pnpm, and Yarn projects.
+
+</li>
+
+<li>
+
+**Let people and coding agents follow the same path**, from a guided prompt to structured JSON.
+
+</li>
+
+<li>
+
+**Leave the decision with the author**: nothing is committed without staged changes and an explicit confirmation.
+
+</li>
+
+</ProjectIntentBrief>
+
+<ProjectSectionHeading>
+
+### What I built
+
+</ProjectSectionHeading>
+
+<ProjectCapabilitySpread labelledBy="what-i-built">
+
+<ProjectCapabilityEntry number={1} title={"A guided prompt"}>
+
+that checks for staged changes, asks for each part of the message, validates it, shows a preview, and commits after confirmation. An invalid message can be corrected without starting again.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={2} title={"Repository-aware rules"}>
+
+loaded from Commitlint configuration in JavaScript, TypeScript, JSON, or YAML. Conventional Commits rules are included for repositories that have none.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={3} title={"Project setup"}>
+
+with `commitprompt setup project`, which adds the dependency, the commit script, a `commit-msg` hook, and instructions for coding agents.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={4} title={"Editor instructions"}>
+
+that teach the commit generators in VS Code and Zed the same types and scopes while keeping existing settings and comments.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={5} title={"Commands for automation"}>
+
+that list the allowed types and scopes, format structured input, and validate an exact message with JSON output.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={6} title={"A typed API"}>
+
+for custom tools that need the formatter, the validator, the Git client, or the complete commit flow.
+
+</ProjectCapabilityEntry>
+
+</ProjectCapabilitySpread>
+
+<ProjectSectionHeading>
+
+### Technical highlights
+
+</ProjectSectionHeading>
+
+<ProjectArchitectureBrief>
+
+<div>
+  <dt>Separate responsibilities</dt>
+  <dd>
+
+terminal interaction, Git operations, validation, and message formatting live in separate modules, so each one can be tested on its own.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Safe by default</dt>
+  <dd>
+
+setup previews changes with `--dry-run`, detects drift in CI with `--check`, and keeps what the author wrote around its managed sections.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Explicit authorization</dt>
+  <dd>
+
+an agent can prepare a message at any time, but a non-interactive commit requires the `--yes` flag and still runs the repository’s Git hooks.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Tested as a consumer</dt>
+  <dd>
+
+release checks install the packed artifact with npm, pnpm, and Yarn before trying its commands and API.
+
+  </dd>
+</div>
+
+</ProjectArchitectureBrief>
+
+<ProjectSectionHeading>
+
+### Results
+
+</ProjectSectionHeading>
+
+- **The prompt and the hook agree**, because both read the same repository rules.
+- **One commit command across repositories**, whichever package manager they use.
+- **A safer path for coding agents**, with structured input, validation, and explicit permission to commit.
+- **Less setup to repeat** when a new repository adopts Conventional Commits.
+
+<ProjectSectionHeading>
+
+### Why it matters
+
+</ProjectSectionHeading>
+
+<ProjectPrincipleClose lead={"A commit message is a small note to whoever reads the history next."}>
+
+The format should help them find it, not distract the person writing it.
+
+</ProjectPrincipleClose>
+
+Commitprompt takes care of the syntax and leaves the author with the part that matters: explaining what changed.

@@ -65,6 +65,7 @@ for (const [slug, screens] of [
   ['aaronmgz', ['desktop', 'phone']],
   ['auth', ['desktop', 'phone']],
   ['between-contractions', ['desktop', 'phone']],
+  ['commitprompt', ['desktop', 'phone']],
   ['coolstead', ['desktop', 'phone']],
   ['dep-beacon', ['desktop', 'phone']],
   ['doppel', ['desktop', 'phone']],

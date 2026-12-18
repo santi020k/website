@@ -23,6 +23,7 @@ The build paths start in the parent folder.
 | `astro-doctor` | `astro-doctor/apps/docs/dist` | Home. |
 | `auth` | `auth/apps/website/dist` | Home with the two app identities. |
 | `between-contractions` | `betweencontractions/apps/website/dist` | Orbit home. The phone is the iPhone app in the simulator, in light mode with no contractions. The watch is the Apple Watch app at 416×496. |
+| `commitprompt` | <https://commitprompt.santi020k.com/> | Home of the released 2.0.0 site. |
 | `coolstead` | `coolstead/apps/website/dist/client` | Home with the cooling module. |
 | `dep-beacon` | `dep-beacon/apps/docs/dist` | Home with the lighthouse. |
 | `doppel` | `doppel/website/dist` | Home with the two badged Chrome icons. Build with `DOPPEL_PUBLISHED_VERSION` set. |
