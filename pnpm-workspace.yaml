@@ -6,7 +6,6 @@ allowBuilds:
   esbuild: true
   sharp: true
 catalog:
-  "@cspell/dict-es-es": 3.0.10
   pagefind: 1.6.0
   gsap: 3.15.1
   hyperframes: 0.10.46
@@ -35,6 +34,7 @@ catalog:
   "@santi020k/pawl-policy": 1.0.0
   "@santi020k/og": 1.2.2
   "@santi020k/theme": ^5.0.1
+  "@santi020k/tilde": 1.1.0
   "@shikijs/transformers": ^4.6.1
   "@tailwindcss/typography": ^0.5.20
   "@tailwindcss/vite": ^4.3.5
@@ -51,7 +51,6 @@ catalog:
   "@vitest/ui": ^5.1.2
   astro: 7.5.1
   astro-icon: ^1.2.0
-  cspell: ^10.7.0
   fast-xml-parser: ^5.12.1
   fast-xml-validator: ^1.4.4
   hastscript: ^9.0.3
@@ -105,6 +104,9 @@ minimumReleaseAgeExclude:
   - "@santi020k/og@1.2.2"
   - "@santi020k/theme@5.0.1"
   - "@santi020k/theme-core@5.0.1"
+  # First-party developer tools, released together with this repository's tooling updates.
+  - "@santi020k/tilde"
+  - "@santi020k/tilde-*"
   # Firefox 162 fixes page crashes during keyboard navigation and accessibility scans.
   - "@playwright/test@1.66.0"
   - "playwright@1.66.0"

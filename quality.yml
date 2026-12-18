@@ -8,7 +8,8 @@ tools:
     enabled: true
     check: false
     required: true
-  cspell:
+  # verify:quality runs `pnpm run spellcheck`, so Quality leaves Tilde to it.
+  tilde:
     enabled: true
     check: false
     required: true

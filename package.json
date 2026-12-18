@@ -57,7 +57,7 @@
     "prebuild:clean": "node -e \"const fs = require('node:fs'); fs.rmSync('dist', { recursive: true, force: true }); for (const file of ['.astro/data-store.json', 'node_modules/.astro/data-store.json']) fs.rmSync(file, { force: true })\"",
     "prepare": "pnpm run hooks:install",
     "preview": "ASTRO_PREVIEW_BACKGROUND=0 astro preview",
-    "spellcheck": "cspell --quiet \"**/*.{md,mdx}\"",
+    "spellcheck": "tilde install && tilde check",
     "test": "vitest run",
     "test:ci": "node --test scripts/js/ci-scope.node-test.mjs",
     "test:coverage": "vitest run --coverage --reporter=dot",
@@ -86,7 +86,7 @@
     ],
     "*.{md,mdx}": [
       "pawl check",
-      "cspell --quiet --no-must-find-files"
+      "tilde check"
     ]
   },
   "dependencies": {
@@ -125,7 +125,6 @@
     "@changesets/cli": "catalog:",
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
-    "@cspell/dict-es-es": "catalog:",
     "@iconify-json/tabler": "catalog:",
     "@lhci/cli": "catalog:",
     "@playwright/test": "catalog:",
@@ -134,6 +133,7 @@
     "@santi020k/og": "catalog:",
     "@santi020k/pawl": "catalog:",
     "@santi020k/pawl-policy": "catalog:",
+    "@santi020k/tilde": "catalog:",
     "@tailwindcss/typography": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/hast": "catalog:",
@@ -146,7 +146,6 @@
     "@types/wawoff2": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "@vitest/ui": "catalog:",
-    "cspell": "catalog:",
     "js-yaml": "catalog:",
     "jsdom": "catalog:",
     "lint-staged": "catalog:",
