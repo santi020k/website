@@ -459,6 +459,8 @@ a[data-pager-previous]:hover {
   color: hsl(var(--ink));
   text-decoration: none;
   transition: color 280ms ease;
+  /* Titles wrap between words; automatic hyphenation split "Production" in Safari. */
+  hyphens: manual;
 }
 
 [data-blog-series-link]::after {
