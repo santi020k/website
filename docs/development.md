@@ -146,15 +146,18 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 
 ## Git hooks
 
-[Quality CLI](https://github.com/santi020k/quality) v3.0.0 powers repository Git hooks. Install it
-with the checksum-verifying installer, then mount the hooks:
+[Quality CLI](https://github.com/santi020k/quality) 4.0.1, the version in `.quality-version`, powers
+repository Git hooks. Install it with the checksum-verifying installer, then mount the hooks:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/0a63ab1801cb6f777dfc8d9cfc673eb2494279a4/install.sh \
-  | sh -s -- santi020k/quality v3.0.0
+  https://raw.githubusercontent.com/santi020k/quality/v4.0.1/install.sh \
+  | sh -s -- santi020k/quality v4.0.1
 pnpm run hooks:install
 ```
+
+Quality refuses to run when `.quality-version` names another release, so upgrade it whenever that
+file changes. Workflows install the same release through `.github/actions/setup-quality`.
 
 Dependency installation remains non-blocking when Quality is absent and prints recovery instructions.
 Normal commands use published Lumen packages.

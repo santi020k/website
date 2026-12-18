@@ -197,10 +197,10 @@ and corrupted outputs; run it with `pnpm run test` and `pnpm run check:og` after
 
 ## Quality impact rollout
 
-`.quality-version` pins CLI 3.0.0, which reads pawl 1's JSON report through the `pawl` task in
-`quality.yml`; shared workflow setup and the installer stay pinned to the immutable v3.0.0
-release commit. Quality 3 verifies only impact plans it made, so regenerate stored plans after
-changing the pin. `quality-impact.json` describes the
+`.quality-version` pins CLI 4.0.1, which reads pawl 1's JSON report through the `pawl` task in
+`quality.yml`. Workflows install that release with `.github/actions/setup-quality`, and the shared
+`setup-pnpm` action stays pinned to the immutable v4.0.1 release commit. Quality verifies only
+impact plans it made, so regenerate stored plans after changing the pin. `quality-impact.json` describes the
 current site, historical sites, motion studio, assembled build, browser checks,
 Lighthouse, documentation and fresh dependency audit. Shared or unknown paths select the
 full graph. Build consumers follow their prerequisites. Quality plans commands;

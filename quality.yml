@@ -18,7 +18,7 @@ tools:
     check: false
     required: true
 tasks:
-  # Quality 3 detects pawl and leaves Biome, ESLint and Prettier to it. This task reports pawl's
+  # Quality detects pawl and leaves Biome, ESLint and Prettier to it. This task reports pawl's
   # findings by file and line; verify:quality, which CI and pre-push call directly, runs it too.
   pawl:
     name: Pawl
