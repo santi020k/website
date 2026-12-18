@@ -32,6 +32,7 @@ The build paths start in the parent folder.
 | `quality` | `quality/apps/site/.astro-dist` | Home with the example run. |
 | `roadscore` | `roadscore/apps/web/.browser-test-dist` | Home. The phone is the game's start screen at `/app/`, from December 15. |
 | `santi020k-theme` | <https://theme.santi020k.com/> | Phone only. |
+| `tilde` | `tilde/site/dist` | Home with the v0.5.0 install command and live `src/cache.rs` report. |
 
 The Stickers gallery in `src/content/project/stickers/` follows the same two sizes. Its phone
 shows Noah's “¡Al parque!” sticker.

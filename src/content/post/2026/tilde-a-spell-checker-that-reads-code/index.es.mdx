@@ -1,0 +1,118 @@
+---
+title: "Tilde 0.5: un corrector ortográfico que lee código"
+description: "Por qué creé tilde en Rust, qué trae la versión 0.5.0 con 33 idiomas instalables, cómo revisa código en 0.05 segundos sin Node y cómo migrar desde cspell."
+coverImage:
+  alt: "Tres bloques de arcilla sin texto sobre un riel lila: dos bloques blancos alineados en marcos de vidrio esmerilado flanquean un bloque violeta inclinado con una pequeña onda roja coral debajo"
+sourceHash: "eb701a4a4df3"
+---
+
+{/* cspell:words c2patool col·lecció cspell FST kwargs lecció LOCALAPPDATA Prefrences Reqest */}
+
+Cuando empecé a ejecutar [Quality](/es/portfolio/quality/) en repositorios de Rust, Swift, Kotlin y web, la revisión ortográfica se volvió el paso más lento de todo el flujo. Los linters y formateadores nativos terminaban en milisegundos. Después, la ortografía arrancaba Node y tardaba casi dos segundos.
+
+En el repositorio de `quality` — 129 archivos y cerca de 45 000 líneas, medidos con la configuración por defecto y sin caché en un Apple M5 Pro — `cspell` tuvo una mediana de 1.85 segundos. [`tilde`](https://tilde.santi020k.com/) revisa el mismo repositorio en 0.05 segundos.
+
+[tilde 0.5.0](https://github.com/santi020k/tilde/releases/tag/v0.5.0) ya está disponible. Se distribuye como un solo binario nativo en Rust para macOS, Linux y Windows, con diccionarios para código integrados y 33 idiomas instalables para repositorios multilingües.
+
+## Revisar código no es revisar prosa
+
+Los errores en el código rara vez descansan entre dos espacios. Se esconden dentro de `getUserPrefrences` y `HTTPReqestError`, justo al lado de URLs, UUIDs, colores hexadecimales, resúmenes SHA, cadenas base64 y secuencias de escape.
+
+`tilde` lee los archivos de la misma forma en que un desarrollador los recorre:
+
+- **Los identificadores se dividen por mayúsculas y acrónimos.** `parseHTMLNode` se separa en `parse`, `HTML` y `Node`; `HTTPReqestError` señala directo a `Reqest`.
+- **Las formas propias del código no generan ruido.** Plurales de acrónimos (`URLs`), compuestos comunes (`pageerror`) y apóstrofos escapados pasan sin necesidad de reglas extra.
+- **El texto de máquina queda fuera.** URLs, correos, literales hexadecimales, hashes, bloques PEM y tokens de alta entropía se omiten. En archivos limpios esas expresiones regulares ni siquiera corren: solo se activan cuando un archivo produce alguna palabra candidata desconocida.
+
+Los diccionarios siguen la extensión del archivo. Diez conjuntos compilados con transductores de estados finitos (`fst`) viven dentro del binario: `en`, `en-gb`, `software`, `web`, `npm`, `rust`, `swift`, `kotlin`, `python` y `shell`. `software` se aplica siempre, mientras que los diccionarios por lenguaje se activan según la extensión para que `kwargs` pase en Python sin relajar la revisión en Markdown.
+
+## 35 idiomas sin llevar Node al repositorio
+
+El inglés cubre la mayoría del código fuente, pero la documentación, las páginas de producto y los sitios bilingües como este necesitan soporte real para otros idiomas. Empaquetar decenas de diccionarios grandes dentro del binario inflaría cada descarga y mezclaría licencias copyleft dentro de una herramienta MIT.
+
+En `0.5.0`, `tilde` añade 33 idiomas instalables junto con `en` y `en-gb` integrados: desde vasco, catalán y checo hasta alemán (`de`, `de-at`, `de-ch`), noruego (`nb`, `nn`), portugués (`pt`, `pt-br`), español (`es`) y vietnamita (`vi`). Agrega un idioma para instalarlo y actualizar `tilde.toml`, instala lo que lista la configuración en CI o consulta el catálogo completo y sus licencias:
+
+```sh
+tilde add es
+tilde install
+tilde languages
+```
+
+Cada versión de `tilde` fija una versión exacta de `@cspell/dict-*` y su suma SHA-512 por idioma. `tilde install` descarga el paquete directo desde el registro de npm sin Node, verifica su suma de comprobación, compila el `trie` en conjuntos `.fst` por lotes comprimidos — para que incluso diccionarios de más de cien millones de formas quepan en memoria — y los guarda en caché en `~/.cache/tilde` (`%LOCALAPPDATA%\tilde` en Windows) para todos tus repositorios.
+
+`tilde check` nunca usa la red. Si falta un idioma configurado, termina con código de salida `2` y te indica ejecutar `tilde install`.
+
+Como un error en un idioma suele ser una palabra válida en otro, `0.5.0` permite que una sobrescritura reemplace la lista de idiomas activa en rutas específicas:
+
+```toml
+languages = ["en"]
+words = ["frontmatter", "c2patool"]
+
+[files]
+exclude = ["packages/*/generated/"]
+
+[[overrides]]
+files = ["docs/es/", "*.es.mdx"]
+languages = ["es"]
+```
+
+También puedes nombrar idiomas por su código local o alias de `cspell` (`de_DE`, `no`, `sr-Latn-RS`), activar `require-accents = false` cuando quieras aceptar formas sin tilde, y contar con sugerencias acentuadas y lectura completa del punto volado catalán en palabras como `col·lecció`.
+
+## Instala 0.5.0 y agrégalo a CI
+
+El instalador descarga el binario para macOS, Linux o Windows (en Git Bash), verifica su suma SHA-256 y lo instala en `~/.local/bin`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/santi020k/tilde/v0.5.0/install.sh | sh -s -- santi020k/tilde v0.5.0
+```
+
+Con Rust 1.85 o posterior, puedes compilar la misma etiqueta desde el código fuente:
+
+```sh
+cargo install --git https://github.com/santi020k/tilde --tag v0.5.0 --locked
+```
+
+Una vez instalado, los comandos del día a día son breves: revisa todo el repositorio (respetando `.gitignore`), apunta a rutas concretas o lista cada palabra desconocida una sola vez por frecuencia:
+
+```sh
+tilde check
+tilde check README.md src
+tilde words
+```
+
+`tilde check` devuelve `0` cuando todas las palabras son conocidas, `1` cuando encuentra palabras desconocidas y `2` cuando no pudo ejecutarse. Para automatización, `--format github` imprime anotaciones para pull requests y `--format json` emite un objeto JSON por hallazgo seguido de un registro de resumen con el total, de modo que un lector puede rechazar un informe cortado a la mitad.
+
+`tilde` nació para vivir dentro de [Quality](/es/portfolio/quality/). Quality 4 detecta `tilde.toml` de forma automática y ejecuta `tilde` por su cuenta. En Quality 3, puedes declararlo directamente en `quality.yml`:
+
+```yaml
+tasks:
+  spelling:
+    name: Tilde
+    command: tilde
+    args: [check, --format, github]
+    parser: github-annotations
+    required: true
+    inputs: ["."]
+```
+
+## Migrar desde cspell
+
+Si un repositorio ya usa `cspell`, no hace falta traducir su configuración a mano:
+
+```sh
+tilde import cspell.config.yaml
+```
+
+En `0.5.0`, `tilde import` conserva palabras, patrones ignorados, sobrescrituras, políticas de acentos y la configuración de idiomas, apuntando los idiomas conocidos al catálogo instalable de `tilde` en lugar de rutas en `node_modules`. Cuando la configuración no declara `files`, lee el script de `cspell` en el `package.json` vecino, incluidas las opciones `--dot` y `--exclude`, e informa cada ajuste que no pudo trasladar.
+
+Los comentarios en línea que ya existen en el código siguen funcionando: `cspell:ignore`, `cspell:words`, `cspell:disable-line`, `cspell:disable-next-line`, `cspell:disable` y `cspell:enable` se respetan junto con sus equivalentes `tilde:`.
+
+## Qué esperar de 0.5.0
+
+`tilde` sigue siendo una versión `0.x`, así que algunas claves de configuración y detalles de salida todavía pueden cambiar antes de `1.0`. Algunos límites son intencionales:
+
+- **Listas de palabras distintas a `cspell`.** Es normal ver un grupo pequeño de hallazgos nuevos en la primera ejecución después de importar. `tilde words` los agrupa por frecuencia para que puedas añadir los términos legítimos del proyecto a `words` en un minuto.
+- **Diccionarios en alfabeto latino por ahora.** Las secuencias en otros alfabetos se omiten en lugar de marcarse como error. Si necesitas un idioma fuera de los 35 integrados e instalables, puedes adjuntar una lista de palabras o un `trie` de `cspell` en `[[dictionaries]]`.
+- **Solo informes por diseño.** `tilde` sugiere correcciones en su reporte, pero nunca modifica archivos fuente por su cuenta.
+
+Lee [la documentación](https://tilde.santi020k.com/), revisa el [lanzamiento de tilde 0.5.0 en GitHub](https://github.com/santi020k/tilde/releases/tag/v0.5.0) o explora el [caso de estudio de tilde](/es/portfolio/tilde/).

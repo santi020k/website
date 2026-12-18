@@ -1,0 +1,121 @@
+---
+title: "Tilde 0.5: A Spell Checker That Reads Code"
+description: "Why I built tilde in Rust, what version 0.5.0 brings with 33 installable languages, how it checks code in 0.05 seconds without Node, and how to migrate from cspell."
+publishDate: "2026-12-16"
+coverImage:
+  src: "./cover.webp"
+  alt: "Three blank clay blocks along a lilac rail: two aligned off-white blocks in frosted glass frames flanking a tilted violet block underscored by a small coral-red wave"
+tags: ["code-quality", "developer-tools", "developer-experience", "ci-cd", "open-source"]
+postType: "Article"
+---
+
+{/* cspell:words c2patool col·lecció cspell FST kwargs lecció LOCALAPPDATA Prefrences Reqest */}
+
+When I started running [Quality](/portfolio/quality/) across Rust, Swift, Kotlin, and web repositories, spell checking became the slowest step in the whole pipeline. Native linters and formatters finished in milliseconds. Then spell checking booted Node and took nearly two seconds.
+
+On the `quality` repository — 129 files and roughly 45,000 lines, measured with default settings and no cache on an Apple M5 Pro — `cspell` took a median of 1.85 seconds. [`tilde`](https://tilde.santi020k.com/) checks the same repository in 0.05 seconds.
+
+[tilde 0.5.0](https://github.com/santi020k/tilde/releases/tag/v0.5.0) is out now. It ships as a single native Rust binary for macOS, Linux, and Windows, with code-aware dictionaries built in and 33 installable languages for multilingual repositories.
+
+## Spell checking code is not prose
+
+Typos in code rarely sit quietly between two spaces. They hide inside `getUserPrefrences` and `HTTPReqestError`, right next to URLs, UUIDs, hex colors, SHA digests, base64 strings, and escape sequences.
+
+`tilde` reads files the way a developer scans them:
+
+- **Identifiers split on case and acronym boundaries.** `parseHTMLNode` breaks into `parse`, `HTML`, and `Node`; `HTTPReqestError` points directly at `Reqest`.
+- **Code idioms stay quiet.** Inflected acronyms (`URLs`), common compounds (`pageerror`), and escaped apostrophes pass without needing custom rules.
+- **Machine text stays out of the way.** URLs, emails, hex literals, hashes, PEM blocks, and high-entropy tokens are skipped. On clean files, those regex filters never even run — they trigger only when a file actually produces an unknown candidate word.
+
+Dictionaries follow the file extension. Ten finite-state transducer (`fst`) word sets are embedded directly in the binary: `en`, `en-gb`, `software`, `web`, `npm`, `rust`, `swift`, `kotlin`, `python`, and `shell`. `software` always applies, while the language-specific sets activate by extension so `kwargs` passes in Python without relaxing checks in Markdown.
+
+## 35 languages without shipping Node
+
+English covers most source code, but documentation, marketing pages, and bilingual sites like this one need real language support. Bundling dozens of large dictionaries directly into the binary would bloat every download and mix copyleft licenses into an MIT tool.
+
+In `0.5.0`, `tilde` adds 33 installable languages alongside built-in `en` and `en-gb` — from Basque, Catalan, and Czech to German (`de`, `de-at`, `de-ch`), Norwegian (`nb`, `nn`), Portuguese (`pt`, `pt-br`), Spanish (`es`), and Vietnamese (`vi`). Add a language to install it and update `tilde.toml`, install whatever the config lists in CI, or inspect the full catalog and its licenses:
+
+```sh
+tilde add es
+tilde install
+tilde languages
+```
+
+Every `tilde` release pins one exact `@cspell/dict-*` package version and SHA-512 checksum per language. `tilde install` downloads the tarball directly from the npm registry without Node, verifies its checksum, compiles the trie into `.fst` sets in compressed batches so even dictionaries with over a hundred million forms fit comfortably in memory, and caches them in `~/.cache/tilde` (`%LOCALAPPDATA%\tilde` on Windows) across all your repositories.
+
+`tilde check` itself never uses the network. If a configured language has not been installed, it exits with code `2` and tells you to run `tilde install`.
+
+Because a typo in one language is often a valid word in another, `0.5.0` lets an override replace the active language list for specific paths:
+
+```toml
+languages = ["en"]
+words = ["frontmatter", "c2patool"]
+
+[files]
+exclude = ["packages/*/generated/"]
+
+[[overrides]]
+files = ["docs/es/", "*.es.mdx"]
+languages = ["es"]
+```
+
+You can also name languages by locale or `cspell` alias (`de_DE`, `no`, `sr-Latn-RS`), set `require-accents = false` when unaccented forms should pass, and count on accented suggestions and whole-word Catalan middle dots like `col·lecció`.
+
+## Install 0.5.0 and put it in CI
+
+The installer downloads a release binary for macOS, Linux, or Windows (in Git Bash), verifies its SHA-256 checksum, and places it in `~/.local/bin`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/santi020k/tilde/v0.5.0/install.sh | sh -s -- santi020k/tilde v0.5.0
+```
+
+With Rust 1.85 or later, you can build the same tag from source:
+
+```sh
+cargo install --git https://github.com/santi020k/tilde --tag v0.5.0 --locked
+```
+
+Once installed, the everyday commands stay small — check the whole repository (respecting `.gitignore`), target specific paths, or list each unknown word once by frequency:
+
+```sh
+tilde check
+tilde check README.md src
+tilde words
+```
+
+`tilde check` exits with `0` when every word is known, `1` when it finds unknown words, and `2` when it could not run. For automation, `--format github` emits pull-request annotations, and `--format json` prints one JSON object per finding followed by a final summary record with the total count so a consumer can reject a truncated report.
+
+`tilde` was designed to sit inside [Quality](/portfolio/quality/). Quality 4 detects `tilde.toml` automatically and runs `tilde` on its own. In Quality 3, you can wire it directly in `quality.yml`:
+
+```yaml
+tasks:
+  spelling:
+    name: Tilde
+    command: tilde
+    args: [check, --format, github]
+    parser: github-annotations
+    required: true
+    inputs: ["."]
+```
+
+## Moving from cspell
+
+If a repository already uses `cspell`, you do not have to translate its configuration by hand:
+
+```sh
+tilde import cspell.config.yaml
+```
+
+In `0.5.0`, `tilde import` carries over words, ignore patterns, overrides, accent policies, and language setup — mapping known languages to `tilde`'s installable catalog instead of paths inside `node_modules`. When the config does not list `files`, it reads the `cspell` script in the `package.json` beside it, including `--dot` and `--exclude` flags, and prints a note for every setting it could not translate.
+
+Inline comments already in your codebase keep working too: `cspell:ignore`, `cspell:words`, `cspell:disable-line`, `cspell:disable-next-line`, `cspell:disable`, and `cspell:enable` are all honored alongside the `tilde:` equivalents.
+
+## What to expect from 0.5.0
+
+`tilde` is still a `0.x` release, so configuration keys and output details may still evolve before `1.0`. A few boundaries are deliberate:
+
+- **Different word lists than `cspell`.** Expect a small batch of new findings on the first run after importing. Running `tilde words` groups them by frequency so you can add legitimate project terms to `words` in a minute.
+- **Latin-script dictionaries for now.** Runs in other scripts are skipped rather than flagged. If you need a language outside the 35 built-in and installable options, attach a plain word list or a `cspell` trie under `[[dictionaries]]`.
+- **Report-only by design.** `tilde` suggests fixes in its report, and never edits source files behind your back.
+
+Read [the documentation](https://tilde.santi020k.com/), inspect the [tilde 0.5.0 release on GitHub](https://github.com/santi020k/tilde/releases/tag/v0.5.0), or browse the [tilde case study](/portfolio/tilde/).

@@ -75,7 +75,8 @@ for (const [slug, screens] of [
   ['postlens', ['desktop', 'phone']],
   ['quality', ['desktop', 'phone']],
   ['roadscore', ['desktop', 'phone']],
-  ['stickers', ['desktop', 'phone']]
+  ['stickers', ['desktop', 'phone']],
+  ['tilde', ['desktop', 'phone']]
 ] as const) {
   for (const width of [320, 1440]) {
     test(`case study uses the available product screens on ${slug} at ${width}px`, async ({ page }) => {

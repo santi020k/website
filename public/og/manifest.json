@@ -78,8 +78,8 @@
           "height": 630,
           "output": "pages/blog.webp",
           "primary": true,
-          "url": "/og/pages/blog.webp?v=2b4d2be4b23e",
-          "version": "2b4d2be4b23e",
+          "url": "/og/pages/blog.webp?v=38601c6d7655",
+          "version": "38601c6d7655",
           "width": 1200
         }
       ],
@@ -146,8 +146,8 @@
           "height": 630,
           "output": "pages/portfolio.webp",
           "primary": true,
-          "url": "/og/pages/portfolio.webp?v=3886578c7652",
-          "version": "3886578c7652",
+          "url": "/og/pages/portfolio.webp?v=22998d0f7d02",
+          "version": "22998d0f7d02",
           "width": 1200
         }
       ],
@@ -1157,6 +1157,23 @@
       "pathname": "/blog/shipping-macos-tools-with-a-homebrew-tap/",
       "title": "Shipping macOS tools with a personal Homebrew tap"
     },
+    "/blog/tilde-a-spell-checker-that-reads-code/": {
+      "alt": "Tilde 0.5: A Spell Checker That Reads Code — Santiago Molina",
+      "description": "Why I built tilde in Rust, what version 0.5.0 brings with 33 installable languages, how it checks code in 0.05 seconds without Node, and how to migrate from cspell.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "blog/tilde-a-spell-checker-that-reads-code.webp",
+          "primary": true,
+          "url": "/og/blog/tilde-a-spell-checker-that-reads-code.webp?v=8e082d4f74f8",
+          "version": "8e082d4f74f8",
+          "width": 1200
+        }
+      ],
+      "pathname": "/blog/tilde-a-spell-checker-that-reads-code/",
+      "title": "Tilde 0.5: A Spell Checker That Reads Code"
+    },
     "/blog/what-changed-when-i-started-writing-architecture-notes-every-month/": {
       "alt": "What Changed When I Started Writing Architecture Notes Every Month — Santiago Molina",
       "description": "A year of monthly architecture notes changed how I review systems, how I catch drift, and how I explain decisions to the people who inherit them.",
@@ -1251,8 +1268,8 @@
           "height": 630,
           "output": "pages/blog--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--2.webp?v=0651f9158c75",
-          "version": "0651f9158c75",
+          "url": "/og/pages/blog--2.webp?v=5371245306dc",
+          "version": "5371245306dc",
           "width": 1200
         }
       ],
@@ -1268,8 +1285,8 @@
           "height": 630,
           "output": "pages/blog--3.webp",
           "primary": true,
-          "url": "/og/pages/blog--3.webp?v=d26a190bd981",
-          "version": "d26a190bd981",
+          "url": "/og/pages/blog--3.webp?v=43573a8e2315",
+          "version": "43573a8e2315",
           "width": 1200
         }
       ],
@@ -1285,8 +1302,8 @@
           "height": 630,
           "output": "pages/blog--4.webp",
           "primary": true,
-          "url": "/og/pages/blog--4.webp?v=71aa2bc6b4c1",
-          "version": "71aa2bc6b4c1",
+          "url": "/og/pages/blog--4.webp?v=b8dc51bb26f4",
+          "version": "b8dc51bb26f4",
           "width": 1200
         }
       ],
@@ -1302,8 +1319,8 @@
           "height": 630,
           "output": "pages/blog--5.webp",
           "primary": true,
-          "url": "/og/pages/blog--5.webp?v=83ee3f82d3f9",
-          "version": "83ee3f82d3f9",
+          "url": "/og/pages/blog--5.webp?v=54f5cf5d8542",
+          "version": "54f5cf5d8542",
           "width": 1200
         }
       ],
@@ -1438,8 +1455,8 @@
           "height": 630,
           "output": "pages/blog--tags--code-quality.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--code-quality.webp?v=3588803847ec",
-          "version": "3588803847ec",
+          "url": "/og/pages/blog--tags--code-quality.webp?v=044801a1a844",
+          "version": "044801a1a844",
           "width": 1200
         }
       ],
@@ -1455,8 +1472,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools.webp?v=e695cf0f9f52",
-          "version": "e695cf0f9f52",
+          "url": "/og/pages/blog--tags--developer-tools.webp?v=e6b3b275f764",
+          "version": "e6b3b275f764",
           "width": 1200
         }
       ],
@@ -1489,8 +1506,8 @@
           "height": 630,
           "output": "pages/blog--tags--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--ci-cd.webp?v=1b5c310e89bc",
-          "version": "1b5c310e89bc",
+          "url": "/og/pages/blog--tags--ci-cd.webp?v=60f3c0316dea",
+          "version": "60f3c0316dea",
           "width": 1200
         }
       ],
@@ -1625,8 +1642,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-experience.webp?v=c9c2f055c107",
-          "version": "c9c2f055c107",
+          "url": "/og/pages/blog--tags--developer-experience.webp?v=b96067f70163",
+          "version": "b96067f70163",
           "width": 1200
         }
       ],
@@ -1642,8 +1659,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-experience--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-experience--2.webp?v=bc57d2be29a8",
-          "version": "bc57d2be29a8",
+          "url": "/og/pages/blog--tags--developer-experience--2.webp?v=ae5ce19c17f4",
+          "version": "ae5ce19c17f4",
           "width": 1200
         }
       ],
@@ -1710,8 +1727,8 @@
           "height": 630,
           "output": "pages/blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--open-source.webp?v=f197b3c4c302",
-          "version": "f197b3c4c302",
+          "url": "/og/pages/blog--tags--open-source.webp?v=c24d6018f2ac",
+          "version": "c24d6018f2ac",
           "width": 1200
         }
       ],
@@ -2506,6 +2523,32 @@
       "pathname": "/portfolio/tedx-medellin/",
       "title": "TEDx Medellín"
     },
+    "/portfolio/tilde/": {
+      "alt": "Tilde — Santiago Molina",
+      "description": "Built a native Rust spell checker for source code and documentation. tilde 0.5.0 ships as one binary with 10 built-in code dictionaries, 33 installable languages, and a cspell importer for terminal and CI workflows.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/tilde-logo.webp",
+          "primary": true,
+          "url": "/og/portfolio/tilde-logo.webp?v=093342d4c506",
+          "version": "093342d4c506",
+          "width": 1200
+        },
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/tilde.webp",
+          "primary": false,
+          "url": "/og/portfolio/tilde.webp?v=093342d4c506",
+          "version": "093342d4c506",
+          "width": 1200
+        }
+      ],
+      "pathname": "/portfolio/tilde/",
+      "title": "Tilde"
+    },
     "/portfolio/unsaid/": {
       "alt": "Unsaid — Santiago Molina",
       "description": "An AI learning experiment built around a bilingual, anonymous writing app.",
@@ -2670,8 +2713,8 @@
           "height": 630,
           "output": "pages/technologies--Astro.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Astro.webp?v=fe4abca989c2",
-          "version": "fe4abca989c2",
+          "url": "/og/pages/technologies--Astro.webp?v=fe2d6f0c585e",
+          "version": "fe2d6f0c585e",
           "width": 1200
         }
       ],
@@ -2772,8 +2815,8 @@
           "height": 630,
           "output": "pages/technologies--Cloudflare~20Workers.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Cloudflare~20Workers.webp?v=a9ae4541969b",
-          "version": "a9ae4541969b",
+          "url": "/og/pages/technologies--Cloudflare~20Workers.webp?v=efb421307afe",
+          "version": "efb421307afe",
           "width": 1200
         }
       ],
@@ -2874,8 +2917,8 @@
           "height": 630,
           "output": "pages/technologies--Testing.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Testing.webp?v=7691475fe9d8",
-          "version": "7691475fe9d8",
+          "url": "/og/pages/technologies--Testing.webp?v=07e2f998879b",
+          "version": "07e2f998879b",
           "width": 1200
         }
       ],
@@ -2891,8 +2934,8 @@
           "height": 630,
           "output": "pages/technologies--CI~2FCD.webp",
           "primary": true,
-          "url": "/og/pages/technologies--CI~2FCD.webp?v=b36987fc29c8",
-          "version": "b36987fc29c8",
+          "url": "/og/pages/technologies--CI~2FCD.webp?v=e8052ff38ee5",
+          "version": "e8052ff38ee5",
           "width": 1200
         }
       ],
@@ -2925,8 +2968,8 @@
           "height": 630,
           "output": "pages/technologies--Lumen~20UI.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Lumen~20UI.webp?v=34a0c8f49f23",
-          "version": "34a0c8f49f23",
+          "url": "/og/pages/technologies--Lumen~20UI.webp?v=1d47a6f5f1d1",
+          "version": "1d47a6f5f1d1",
           "width": 1200
         }
       ],
@@ -3027,8 +3070,8 @@
           "height": 630,
           "output": "pages/technologies--GitHub~20Actions.webp",
           "primary": true,
-          "url": "/og/pages/technologies--GitHub~20Actions.webp?v=e8e984c811ef",
-          "version": "e8e984c811ef",
+          "url": "/og/pages/technologies--GitHub~20Actions.webp?v=d8e310519325",
+          "version": "d8e310519325",
           "width": 1200
         }
       ],
@@ -3044,8 +3087,8 @@
           "height": 630,
           "output": "pages/technologies--Code~20Quality.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Code~20Quality.webp?v=9583d00618a0",
-          "version": "9583d00618a0",
+          "url": "/og/pages/technologies--Code~20Quality.webp?v=a6259840f490",
+          "version": "a6259840f490",
           "width": 1200
         }
       ],
@@ -3061,8 +3104,8 @@
           "height": 630,
           "output": "pages/technologies--Developer~20Experience~20(DX).webp",
           "primary": true,
-          "url": "/og/pages/technologies--Developer~20Experience~20(DX).webp?v=616ca3f93425",
-          "version": "616ca3f93425",
+          "url": "/og/pages/technologies--Developer~20Experience~20(DX).webp?v=f00ea1e5c7cf",
+          "version": "f00ea1e5c7cf",
           "width": 1200
         }
       ],
@@ -3095,8 +3138,8 @@
           "height": 630,
           "output": "pages/technologies--Open~20Source.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Open~20Source.webp?v=397d45779058",
-          "version": "397d45779058",
+          "url": "/og/pages/technologies--Open~20Source.webp?v=733ce603fb46",
+          "version": "733ce603fb46",
           "width": 1200
         }
       ],
@@ -3588,8 +3631,8 @@
           "height": 630,
           "output": "pages/technologies--Rust.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Rust.webp?v=f3cd44d753ac",
-          "version": "f3cd44d753ac",
+          "url": "/og/pages/technologies--Rust.webp?v=89914cd381bf",
+          "version": "89914cd381bf",
           "width": 1200
         }
       ],
@@ -3605,8 +3648,8 @@
           "height": 630,
           "output": "pages/technologies--Localization.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Localization.webp?v=0c78dadd7ba0",
-          "version": "0c78dadd7ba0",
+          "url": "/og/pages/technologies--Localization.webp?v=50ac92962f6e",
+          "version": "50ac92962f6e",
           "width": 1200
         }
       ],
@@ -3962,8 +4005,8 @@
           "height": 630,
           "output": "pages/es--blog.webp",
           "primary": true,
-          "url": "/og/pages/es--blog.webp?v=d4815eba2ca9",
-          "version": "d4815eba2ca9",
+          "url": "/og/pages/es--blog.webp?v=f7384505a220",
+          "version": "f7384505a220",
           "width": 1200
         }
       ],
@@ -4030,8 +4073,8 @@
           "height": 630,
           "output": "pages/es--portfolio.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio.webp?v=52d10026a05f",
-          "version": "52d10026a05f",
+          "url": "/og/pages/es--portfolio.webp?v=b3643b18cf65",
+          "version": "b3643b18cf65",
           "width": 1200
         }
       ],
@@ -5041,6 +5084,23 @@
       "pathname": "/es/blog/shipping-macos-tools-with-a-homebrew-tap/",
       "title": "Distribuir herramientas para macOS con un tap personal de Homebrew · Español"
     },
+    "/es/blog/tilde-a-spell-checker-that-reads-code/": {
+      "alt": "Tilde 0.5: un corrector ortográfico que lee código · Español — Santiago Molina",
+      "description": "Por qué creé tilde en Rust, qué trae la versión 0.5.0 con 33 idiomas instalables, cómo revisa código en 0.05 segundos sin Node y cómo migrar desde cspell.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--blog--tilde-a-spell-checker-that-reads-code.webp",
+          "primary": true,
+          "url": "/og/pages/es--blog--tilde-a-spell-checker-that-reads-code.webp?v=a343334de052",
+          "version": "a343334de052",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/blog/tilde-a-spell-checker-that-reads-code/",
+      "title": "Tilde 0.5: un corrector ortográfico que lee código · Español"
+    },
     "/es/blog/what-changed-when-i-started-writing-architecture-notes-every-month/": {
       "alt": "Qué cambió cuando empecé a escribir notas de arquitectura cada mes · Español — Santiago Molina",
       "description": "Un año de notas mensuales de arquitectura cambió cómo reviso sistemas, detecto desviaciones y explico decisiones a quienes las heredan.",
@@ -5135,8 +5195,8 @@
           "height": 630,
           "output": "pages/es--blog--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--2.webp?v=2f2a680a8e85",
-          "version": "2f2a680a8e85",
+          "url": "/og/pages/es--blog--2.webp?v=15af4b9c09dc",
+          "version": "15af4b9c09dc",
           "width": 1200
         }
       ],
@@ -5152,8 +5212,8 @@
           "height": 630,
           "output": "pages/es--blog--3.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--3.webp?v=b822bd7c286e",
-          "version": "b822bd7c286e",
+          "url": "/og/pages/es--blog--3.webp?v=e994e94b4c00",
+          "version": "e994e94b4c00",
           "width": 1200
         }
       ],
@@ -5169,8 +5229,8 @@
           "height": 630,
           "output": "pages/es--blog--4.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--4.webp?v=3dc165ee242c",
-          "version": "3dc165ee242c",
+          "url": "/og/pages/es--blog--4.webp?v=605e07516ba5",
+          "version": "605e07516ba5",
           "width": 1200
         }
       ],
@@ -5186,8 +5246,8 @@
           "height": 630,
           "output": "pages/es--blog--5.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--5.webp?v=fe560780a1f7",
-          "version": "fe560780a1f7",
+          "url": "/og/pages/es--blog--5.webp?v=5d1481d799cc",
+          "version": "5d1481d799cc",
           "width": 1200
         }
       ],
@@ -5322,8 +5382,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--code-quality.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--code-quality.webp?v=36f0b83dd679",
-          "version": "36f0b83dd679",
+          "url": "/og/pages/es--blog--tags--code-quality.webp?v=806f971dde8b",
+          "version": "806f971dde8b",
           "width": 1200
         }
       ],
@@ -5339,8 +5399,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=1946d0858c23",
-          "version": "1946d0858c23",
+          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=4540b9be7287",
+          "version": "4540b9be7287",
           "width": 1200
         }
       ],
@@ -5373,8 +5433,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--ci-cd.webp?v=77167d2403de",
-          "version": "77167d2403de",
+          "url": "/og/pages/es--blog--tags--ci-cd.webp?v=5342deeee6cc",
+          "version": "5342deeee6cc",
           "width": 1200
         }
       ],
@@ -5509,8 +5569,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=f5cb262b45f2",
-          "version": "f5cb262b45f2",
+          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=6383a144995b",
+          "version": "6383a144995b",
           "width": 1200
         }
       ],
@@ -5526,8 +5586,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-experience--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-experience--2.webp?v=f3b07e2de215",
-          "version": "f3b07e2de215",
+          "url": "/og/pages/es--blog--tags--developer-experience--2.webp?v=ddbe5793077e",
+          "version": "ddbe5793077e",
           "width": 1200
         }
       ],
@@ -5594,8 +5654,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--open-source.webp?v=09eb95377754",
-          "version": "09eb95377754",
+          "url": "/og/pages/es--blog--tags--open-source.webp?v=d9a2da77e570",
+          "version": "d9a2da77e570",
           "width": 1200
         }
       ],
@@ -6129,6 +6189,23 @@
       "pathname": "/es/portfolio/tedx-medellin/",
       "title": "TEDx Medellín · Español"
     },
+    "/es/portfolio/tilde/": {
+      "alt": "Tilde · Español — Santiago Molina",
+      "description": "Creé un corrector ortográfico nativo en Rust para código fuente y documentación. tilde 0.5.0 se distribuye como un solo binario con 10 diccionarios de código integrados, 33 idiomas instalables y un importador de cspell para la terminal y CI.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--portfolio--tilde.webp",
+          "primary": true,
+          "url": "/og/pages/es--portfolio--tilde.webp?v=887346e84b04",
+          "version": "887346e84b04",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/portfolio/tilde/",
+      "title": "Tilde · Español"
+    },
     "/es/portfolio/unsaid/": {
       "alt": "Unsaid · Español — Santiago Molina",
       "description": "Un experimento para aprender sobre IA a través de una aplicación bilingüe de escritura anónima.",
@@ -6257,8 +6334,8 @@
           "height": 630,
           "output": "pages/es--technologies--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--astro.webp?v=b9d983bd2d25",
-          "version": "b9d983bd2d25",
+          "url": "/og/pages/es--technologies--astro.webp?v=ceaf9c633150",
+          "version": "ceaf9c633150",
           "width": 1200
         }
       ],
@@ -6359,8 +6436,8 @@
           "height": 630,
           "output": "pages/es--technologies--cloudflare-workers.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--cloudflare-workers.webp?v=3bd4c5c51f40",
-          "version": "3bd4c5c51f40",
+          "url": "/og/pages/es--technologies--cloudflare-workers.webp?v=beaa2e75be28",
+          "version": "beaa2e75be28",
           "width": 1200
         }
       ],
@@ -6461,8 +6538,8 @@
           "height": 630,
           "output": "pages/es--technologies--testing.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--testing.webp?v=cf4e9d59f7d4",
-          "version": "cf4e9d59f7d4",
+          "url": "/og/pages/es--technologies--testing.webp?v=f9e0d7b93187",
+          "version": "f9e0d7b93187",
           "width": 1200
         }
       ],
@@ -6478,8 +6555,8 @@
           "height": 630,
           "output": "pages/es--technologies--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--ci-cd.webp?v=91027b5743af",
-          "version": "91027b5743af",
+          "url": "/og/pages/es--technologies--ci-cd.webp?v=42688152563f",
+          "version": "42688152563f",
           "width": 1200
         }
       ],
@@ -6512,8 +6589,8 @@
           "height": 630,
           "output": "pages/es--technologies--lumen-ui.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--lumen-ui.webp?v=1c90709827a5",
-          "version": "1c90709827a5",
+          "url": "/og/pages/es--technologies--lumen-ui.webp?v=057e8bed60cf",
+          "version": "057e8bed60cf",
           "width": 1200
         }
       ],
@@ -6614,8 +6691,8 @@
           "height": 630,
           "output": "pages/es--technologies--github-actions.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--github-actions.webp?v=6083874f3466",
-          "version": "6083874f3466",
+          "url": "/og/pages/es--technologies--github-actions.webp?v=cc76ff65e717",
+          "version": "cc76ff65e717",
           "width": 1200
         }
       ],
@@ -6631,8 +6708,8 @@
           "height": 630,
           "output": "pages/es--technologies--code-quality.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--code-quality.webp?v=fb75e576b878",
-          "version": "fb75e576b878",
+          "url": "/og/pages/es--technologies--code-quality.webp?v=b7b4b348a20b",
+          "version": "b7b4b348a20b",
           "width": 1200
         }
       ],
@@ -6648,8 +6725,8 @@
           "height": 630,
           "output": "pages/es--technologies--developer-experience-dx.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--developer-experience-dx.webp?v=f41308ea1a61",
-          "version": "f41308ea1a61",
+          "url": "/og/pages/es--technologies--developer-experience-dx.webp?v=825cf1c44cab",
+          "version": "825cf1c44cab",
           "width": 1200
         }
       ],
@@ -6682,8 +6759,8 @@
           "height": 630,
           "output": "pages/es--technologies--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--open-source.webp?v=3d1925fda0ab",
-          "version": "3d1925fda0ab",
+          "url": "/og/pages/es--technologies--open-source.webp?v=d17d5164fe30",
+          "version": "d17d5164fe30",
           "width": 1200
         }
       ],
@@ -7175,8 +7252,8 @@
           "height": 630,
           "output": "pages/es--technologies--rust.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--rust.webp?v=e91483420092",
-          "version": "e91483420092",
+          "url": "/og/pages/es--technologies--rust.webp?v=c7b4db645679",
+          "version": "c7b4db645679",
           "width": 1200
         }
       ],
@@ -7192,8 +7269,8 @@
           "height": 630,
           "output": "pages/es--technologies--localization.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--localization.webp?v=862453778a9f",
-          "version": "862453778a9f",
+          "url": "/og/pages/es--technologies--localization.webp?v=a39c270a4cd1",
+          "version": "a39c270a4cd1",
           "width": 1200
         }
       ],

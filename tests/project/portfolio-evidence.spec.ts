@@ -15,7 +15,7 @@ for (const width of [320, 768, 1440]) {
       const postlensRow = rows.filter({ has: page.getByRole('heading', { name: 'PostLens', exact: true }) })
       const xgamesRow = rows.filter({ has: page.getByRole('heading', { name: 'X Games', exact: true }) })
 
-      await expect(rows).toHaveCount(26)
+      await expect(rows).toHaveCount(27)
       await expect(rows.filter({ hasText: /ESLint Config (Basic|Santi020k)/u })).toHaveCount(0)
       await expect(voidRow.locator('[data-portfolio-row-outcome]')).toHaveText('Launched within 6 months')
       await expect(voidRow.locator('[data-portfolio-row-role]')).toHaveText('Technical Lead')

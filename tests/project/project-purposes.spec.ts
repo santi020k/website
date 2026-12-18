@@ -6,7 +6,7 @@ const publishedGroups = [
   {
     id: 'developer-tools',
     title: 'Developer tools',
-    projects: ['lumen-ui', 'astro-doctor', 'auth', 'og', 'pawl', 'quality', 'santi020k-theme', 'dep-beacon']
+    projects: ['lumen-ui', 'astro-doctor', 'auth', 'og', 'pawl', 'quality', 'tilde', 'santi020k-theme', 'dep-beacon']
   },
   {
     id: 'apps',

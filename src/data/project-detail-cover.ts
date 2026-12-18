@@ -33,6 +33,8 @@ import RoadScorePhone from '@/assets/screens/roadscore-phone.webp'
 import Theme from '@/assets/screens/santi020k-theme-home.webp'
 import ThemePhone from '@/assets/screens/santi020k-theme-phone.webp'
 import Snake from '@/assets/screens/snake-home.webp'
+import Tilde from '@/assets/screens/tilde-home.webp'
+import TildePhone from '@/assets/screens/tilde-phone.webp'
 import EslintBasic from '@/content/project/eslint-config-basic/npm.webp'
 import EslintConfig from '@/content/project/eslint-config-santi020k/npm.webp'
 import PostLensEditor from '@/content/project/postlens/preview-editor.webp'
@@ -291,6 +293,19 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
       src: Snake,
       en: 'The Snake arcade with a lime-green snake and a violet diamond on a dark grid.',
       es: 'El arcade de Snake con una serpiente verde lima y un diamante violeta sobre una cuadrícula oscura.'
+    }
+  ],
+  [
+    'tilde',
+    {
+      src: Tilde,
+      en: 'tilde’s cobalt hero reads “A spell checker that reads code.” above a dark sample of src/cache.rs and live suggestions.',
+      es: 'La portada azul cobalto de tilde muestra «A spell checker that reads code.» sobre un ejemplo oscuro de src/cache.rs y sus sugerencias.',
+      companion: {
+        src: TildePhone,
+        en: 'The mobile page stacks the cobalt introduction and install command above the light code preview.',
+        es: 'La versión móvil sitúa la presentación azul cobalto y el comando de instalación sobre la vista clara del código.'
+      }
     }
   ],
   [
