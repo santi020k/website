@@ -83,6 +83,13 @@ Node 24 runtime, and the archived v1 to v4 sites keep Lumen 4.4.0. The v3 and v4
 Theme 2.0.1 through the `archive` catalog, because Theme 3 changes the monospace font and bundles its
 own Montserrat faces.
 
+## December 18, 2026 review
+
+Astro moved to 7.5.2, Turbo to 2.11.17, `@iconify-json/tabler` to 1.2.52 and the workspace to
+pnpm 12.30.1. Playwright 1.66.1 was published less than a day earlier, inside pnpm's minimum release
+age, so `@playwright/test` stays on 1.66.0 for now. Biome stays on 2.6.10, the version pawl 1.0.0
+declares. The holds below still apply.
+
 ## December 16, 2026 review
 
 Every catalog entry moved to its newest release, and the workspace moved from pnpm 11.28.13 to

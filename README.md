@@ -96,7 +96,7 @@ Architecture notes, content authoring rules, search, and date handling are colle
 
 ## Run it locally
 
-Use **Node.js 24+** and **pnpm 12.29.0**, as declared in `package.json`.
+Use **Node.js 24+** and **pnpm 12.30.1**, as declared in `package.json`.
 
 ```bash
 git clone https://github.com/santi020k/website.git
