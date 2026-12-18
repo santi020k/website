@@ -1,5 +1,5 @@
 {
-  "generatorVersion": "1.2.2",
+  "generatorVersion": "2.0.1",
   "routes": {
     "/history/": {
       "alt": "Website History — Santiago Molina",
@@ -10,8 +10,8 @@
           "height": 630,
           "output": "pages/history.webp",
           "primary": true,
-          "url": "/og/pages/history.webp?v=660396d8e640",
-          "version": "660396d8e640",
+          "url": "/og/pages/history.webp?v=70ff425b1799",
+          "version": "70ff425b1799",
           "width": 1200
         }
       ],
@@ -27,8 +27,8 @@
           "height": 630,
           "output": "pages/travel.webp",
           "primary": true,
-          "url": "/og/pages/travel.webp?v=160e1f8d0ccf",
-          "version": "160e1f8d0ccf",
+          "url": "/og/pages/travel.webp?v=d61637410bad",
+          "version": "d61637410bad",
           "width": 1200
         }
       ],
@@ -44,8 +44,8 @@
           "height": 630,
           "output": "pages/index.webp",
           "primary": true,
-          "url": "/og/pages/index.webp?v=e138705ab90e",
-          "version": "e138705ab90e",
+          "url": "/og/pages/index.webp?v=303fe24dd4ec",
+          "version": "303fe24dd4ec",
           "width": 1200
         }
       ],
@@ -61,8 +61,8 @@
           "height": 630,
           "output": "pages/about.webp",
           "primary": true,
-          "url": "/og/pages/about.webp?v=da8692798547",
-          "version": "da8692798547",
+          "url": "/og/pages/about.webp?v=036238036a53",
+          "version": "036238036a53",
           "width": 1200
         }
       ],
@@ -78,8 +78,8 @@
           "height": 630,
           "output": "pages/blog.webp",
           "primary": true,
-          "url": "/og/pages/blog.webp?v=38601c6d7655",
-          "version": "38601c6d7655",
+          "url": "/og/pages/blog.webp?v=ab70d7362229",
+          "version": "ab70d7362229",
           "width": 1200
         }
       ],
@@ -95,8 +95,8 @@
           "height": 630,
           "output": "pages/developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/developer-experience.webp?v=f64e5c38fece",
-          "version": "f64e5c38fece",
+          "url": "/og/pages/developer-experience.webp?v=726dfc1c2af6",
+          "version": "726dfc1c2af6",
           "width": 1200
         }
       ],
@@ -112,8 +112,8 @@
           "height": 630,
           "output": "pages/blog--series.webp",
           "primary": true,
-          "url": "/og/pages/blog--series.webp?v=d33acd07abb9",
-          "version": "d33acd07abb9",
+          "url": "/og/pages/blog--series.webp?v=3ca01bc7bda8",
+          "version": "3ca01bc7bda8",
           "width": 1200
         }
       ],
@@ -129,8 +129,8 @@
           "height": 630,
           "output": "pages/blog--tags.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags.webp?v=655103269bbe",
-          "version": "655103269bbe",
+          "url": "/og/pages/blog--tags.webp?v=55c79de01b5f",
+          "version": "55c79de01b5f",
           "width": 1200
         }
       ],
@@ -146,8 +146,8 @@
           "height": 630,
           "output": "pages/portfolio.webp",
           "primary": true,
-          "url": "/og/pages/portfolio.webp?v=9c255397d42b",
-          "version": "9c255397d42b",
+          "url": "/og/pages/portfolio.webp?v=db6050195dc0",
+          "version": "db6050195dc0",
           "width": 1200
         }
       ],
@@ -163,8 +163,8 @@
           "height": 630,
           "output": "pages/work.webp",
           "primary": true,
-          "url": "/og/pages/work.webp?v=fb3ba84b6a53",
-          "version": "fb3ba84b6a53",
+          "url": "/og/pages/work.webp?v=7a89876adb9a",
+          "version": "7a89876adb9a",
           "width": 1200
         }
       ],
@@ -180,8 +180,8 @@
           "height": 630,
           "output": "pages/projects.webp",
           "primary": true,
-          "url": "/og/pages/projects.webp?v=5f6855ac2fc4",
-          "version": "5f6855ac2fc4",
+          "url": "/og/pages/projects.webp?v=fec0decb7140",
+          "version": "fec0decb7140",
           "width": 1200
         }
       ],
@@ -197,8 +197,8 @@
           "height": 630,
           "output": "pages/resume.webp",
           "primary": true,
-          "url": "/og/pages/resume.webp?v=0d85b28dbb9f",
-          "version": "0d85b28dbb9f",
+          "url": "/og/pages/resume.webp?v=7aa101805902",
+          "version": "7aa101805902",
           "width": 1200
         }
       ],
@@ -214,8 +214,8 @@
           "height": 630,
           "output": "pages/speaking.webp",
           "primary": true,
-          "url": "/og/pages/speaking.webp?v=a69579e2a179",
-          "version": "a69579e2a179",
+          "url": "/og/pages/speaking.webp?v=5745d4829790",
+          "version": "5745d4829790",
           "width": 1200
         }
       ],
@@ -231,8 +231,8 @@
           "height": 630,
           "output": "pages/technologies.webp",
           "primary": true,
-          "url": "/og/pages/technologies.webp?v=50b028c23186",
-          "version": "50b028c23186",
+          "url": "/og/pages/technologies.webp?v=125b98e17119",
+          "version": "125b98e17119",
           "width": 1200
         }
       ],
@@ -248,8 +248,8 @@
           "height": 630,
           "output": "pages/accessibility.webp",
           "primary": true,
-          "url": "/og/pages/accessibility.webp?v=fd69c5b82340",
-          "version": "fd69c5b82340",
+          "url": "/og/pages/accessibility.webp?v=7ac8513df4d3",
+          "version": "7ac8513df4d3",
           "width": 1200
         }
       ],
@@ -265,8 +265,8 @@
           "height": 630,
           "output": "pages/now.webp",
           "primary": true,
-          "url": "/og/pages/now.webp?v=f9008278826d",
-          "version": "f9008278826d",
+          "url": "/og/pages/now.webp?v=c98ea0dc19d3",
+          "version": "c98ea0dc19d3",
           "width": 1200
         }
       ],
@@ -282,8 +282,8 @@
           "height": 630,
           "output": "pages/uses.webp",
           "primary": true,
-          "url": "/og/pages/uses.webp?v=c6e8046e7090",
-          "version": "c6e8046e7090",
+          "url": "/og/pages/uses.webp?v=e6d98fe65032",
+          "version": "e6d98fe65032",
           "width": 1200
         }
       ],
@@ -299,8 +299,8 @@
           "height": 630,
           "output": "pages/privacy.webp",
           "primary": true,
-          "url": "/og/pages/privacy.webp?v=83c100d47e17",
-          "version": "83c100d47e17",
+          "url": "/og/pages/privacy.webp?v=ae14106d9d99",
+          "version": "ae14106d9d99",
           "width": 1200
         }
       ],
@@ -316,8 +316,8 @@
           "height": 630,
           "output": "pages/terms.webp",
           "primary": true,
-          "url": "/og/pages/terms.webp?v=f189dbbfe8e8",
-          "version": "f189dbbfe8e8",
+          "url": "/og/pages/terms.webp?v=01995dd7e27b",
+          "version": "01995dd7e27b",
           "width": 1200
         }
       ],
@@ -333,8 +333,8 @@
           "height": 630,
           "output": "pages/work-with-me.webp",
           "primary": true,
-          "url": "/og/pages/work-with-me.webp?v=404ffd5fcae6",
-          "version": "404ffd5fcae6",
+          "url": "/og/pages/work-with-me.webp?v=ebff2672f25b",
+          "version": "ebff2672f25b",
           "width": 1200
         }
       ],
@@ -350,8 +350,8 @@
           "height": 630,
           "output": "blog/atomic-module-component-structure-for-react.webp",
           "primary": true,
-          "url": "/og/blog/atomic-module-component-structure-for-react.webp?v=1e0b839083e2",
-          "version": "1e0b839083e2",
+          "url": "/og/blog/atomic-module-component-structure-for-react.webp?v=9efeeba5b02d",
+          "version": "9efeeba5b02d",
           "width": 1200
         }
       ],
@@ -367,8 +367,8 @@
           "height": 630,
           "output": "blog/authentication-and-authorization-in-next-js-applications-with-supabase.webp",
           "primary": true,
-          "url": "/og/blog/authentication-and-authorization-in-next-js-applications-with-supabase.webp?v=c3e87dc567f4",
-          "version": "c3e87dc567f4",
+          "url": "/og/blog/authentication-and-authorization-in-next-js-applications-with-supabase.webp?v=c7afcd52392c",
+          "version": "c7afcd52392c",
           "width": 1200
         }
       ],
@@ -384,8 +384,8 @@
           "height": 630,
           "output": "blog/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp",
           "primary": true,
-          "url": "/og/blog/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp?v=fb143f267b7c",
-          "version": "fb143f267b7c",
+          "url": "/og/blog/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp?v=0e65c077f94d",
+          "version": "0e65c077f94d",
           "width": 1200
         }
       ],
@@ -401,8 +401,8 @@
           "height": 630,
           "output": "blog/building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp",
           "primary": true,
-          "url": "/og/blog/building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp?v=499ac132cb28",
-          "version": "499ac132cb28",
+          "url": "/og/blog/building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp?v=c6fb37f58e4c",
+          "version": "c6fb37f58e4c",
           "width": 1200
         }
       ],
@@ -418,8 +418,8 @@
           "height": 630,
           "output": "blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp",
           "primary": true,
-          "url": "/og/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp?v=713e9018a7eb",
-          "version": "713e9018a7eb",
+          "url": "/og/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp?v=98565cc6b8f2",
+          "version": "98565cc6b8f2",
           "width": 1200
         }
       ],
@@ -435,8 +435,8 @@
           "height": 630,
           "output": "blog/continuous-integration-and-deployment-for-next-js-projects.webp",
           "primary": true,
-          "url": "/og/blog/continuous-integration-and-deployment-for-next-js-projects.webp?v=8f5a7ffaf4f2",
-          "version": "8f5a7ffaf4f2",
+          "url": "/og/blog/continuous-integration-and-deployment-for-next-js-projects.webp?v=687b48aeb323",
+          "version": "687b48aeb323",
           "width": 1200
         }
       ],
@@ -452,8 +452,8 @@
           "height": 630,
           "output": "blog/development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp",
           "primary": true,
-          "url": "/og/blog/development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp?v=c43b694789a1",
-          "version": "c43b694789a1",
+          "url": "/og/blog/development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp?v=a0101bc29d14",
+          "version": "a0101bc29d14",
           "width": 1200
         }
       ],
@@ -469,8 +469,8 @@
           "height": 630,
           "output": "blog/migrate-eslint-8-or-less-to-eslint-9.webp",
           "primary": true,
-          "url": "/og/blog/migrate-eslint-8-or-less-to-eslint-9.webp?v=540e148f0843",
-          "version": "540e148f0843",
+          "url": "/og/blog/migrate-eslint-8-or-less-to-eslint-9.webp?v=ea322151f955",
+          "version": "ea322151f955",
           "width": 1200
         }
       ],
@@ -486,8 +486,8 @@
           "height": 630,
           "output": "blog/skin-in-the-game-for-software-teams.webp",
           "primary": true,
-          "url": "/og/blog/skin-in-the-game-for-software-teams.webp?v=d189994da689",
-          "version": "d189994da689",
+          "url": "/og/blog/skin-in-the-game-for-software-teams.webp?v=4b28f530e3c2",
+          "version": "4b28f530e3c2",
           "width": 1200
         }
       ],
@@ -503,8 +503,8 @@
           "height": 630,
           "output": "blog/storybook-in-action-with-next-js-tailwind-and-typescript.webp",
           "primary": true,
-          "url": "/og/blog/storybook-in-action-with-next-js-tailwind-and-typescript.webp?v=570c4bbe93d1",
-          "version": "570c4bbe93d1",
+          "url": "/og/blog/storybook-in-action-with-next-js-tailwind-and-typescript.webp?v=709bf0ee8a69",
+          "version": "709bf0ee8a69",
           "width": 1200
         }
       ],
@@ -520,8 +520,8 @@
           "height": 630,
           "output": "blog/testing-react-components-with-vitest-and-react-testing-library.webp",
           "primary": true,
-          "url": "/og/blog/testing-react-components-with-vitest-and-react-testing-library.webp?v=e1a7014fc3f4",
-          "version": "e1a7014fc3f4",
+          "url": "/og/blog/testing-react-components-with-vitest-and-react-testing-library.webp?v=970c7def6cb1",
+          "version": "970c7def6cb1",
           "width": 1200
         }
       ],
@@ -537,8 +537,8 @@
           "height": 630,
           "output": "blog/a-release-process-that-reduces-drama.webp",
           "primary": true,
-          "url": "/og/blog/a-release-process-that-reduces-drama.webp?v=b0b86da976a2",
-          "version": "b0b86da976a2",
+          "url": "/og/blog/a-release-process-that-reduces-drama.webp?v=40bf61d406d8",
+          "version": "40bf61d406d8",
           "width": 1200
         }
       ],
@@ -554,8 +554,8 @@
           "height": 630,
           "output": "blog/avoid-inverted-conditionals-when-clarity-matters.webp",
           "primary": true,
-          "url": "/og/blog/avoid-inverted-conditionals-when-clarity-matters.webp?v=0d67446efa04",
-          "version": "0d67446efa04",
+          "url": "/og/blog/avoid-inverted-conditionals-when-clarity-matters.webp?v=ac6d02962d21",
+          "version": "ac6d02962d21",
           "width": 1200
         }
       ],
@@ -571,8 +571,8 @@
           "height": 630,
           "output": "blog/avoid-magic-strings-in-typescript-and-javascript.webp",
           "primary": true,
-          "url": "/og/blog/avoid-magic-strings-in-typescript-and-javascript.webp?v=35ddd3d5b16a",
-          "version": "35ddd3d5b16a",
+          "url": "/og/blog/avoid-magic-strings-in-typescript-and-javascript.webp?v=95d6720c89c3",
+          "version": "95d6720c89c3",
           "width": 1200
         }
       ],
@@ -588,8 +588,8 @@
           "height": 630,
           "output": "blog/code-standards-that-scale-with-a-team.webp",
           "primary": true,
-          "url": "/og/blog/code-standards-that-scale-with-a-team.webp?v=016aa6276171",
-          "version": "016aa6276171",
+          "url": "/og/blog/code-standards-that-scale-with-a-team.webp?v=c8980e594ca8",
+          "version": "c8980e594ca8",
           "width": 1200
         }
       ],
@@ -605,8 +605,8 @@
           "height": 630,
           "output": "blog/common-code-pitfalls-that-signal-maintenance-risk.webp",
           "primary": true,
-          "url": "/og/blog/common-code-pitfalls-that-signal-maintenance-risk.webp?v=9ab01badee88",
-          "version": "9ab01badee88",
+          "url": "/og/blog/common-code-pitfalls-that-signal-maintenance-risk.webp?v=f7b7c396cb9b",
+          "version": "f7b7c396cb9b",
           "width": 1200
         }
       ],
@@ -622,8 +622,8 @@
           "height": 630,
           "output": "blog/git-best-practices-for-calm-collaboration.webp",
           "primary": true,
-          "url": "/og/blog/git-best-practices-for-calm-collaboration.webp?v=29930c6bd49a",
-          "version": "29930c6bd49a",
+          "url": "/og/blog/git-best-practices-for-calm-collaboration.webp?v=9c84dca6b3ba",
+          "version": "9c84dca6b3ba",
           "width": 1200
         }
       ],
@@ -639,8 +639,8 @@
           "height": 630,
           "output": "blog/responsive-design-standards-that-scale-across-components.webp",
           "primary": true,
-          "url": "/og/blog/responsive-design-standards-that-scale-across-components.webp?v=b4f00b42ad50",
-          "version": "b4f00b42ad50",
+          "url": "/og/blog/responsive-design-standards-that-scale-across-components.webp?v=c414ecd52049",
+          "version": "c414ecd52049",
           "width": 1200
         }
       ],
@@ -656,8 +656,8 @@
           "height": 630,
           "output": "blog/write-better-review-feedback-with-conventional-comments.webp",
           "primary": true,
-          "url": "/og/blog/write-better-review-feedback-with-conventional-comments.webp?v=40ca66ff9b59",
-          "version": "40ca66ff9b59",
+          "url": "/og/blog/write-better-review-feedback-with-conventional-comments.webp?v=6cbee3836246",
+          "version": "6cbee3836246",
           "width": 1200
         }
       ],
@@ -673,8 +673,8 @@
           "height": 630,
           "output": "blog/a-successful-astro-build-can-still-miss-alt-text.webp",
           "primary": true,
-          "url": "/og/blog/a-successful-astro-build-can-still-miss-alt-text.webp?v=cce5b22a53b6",
-          "version": "cce5b22a53b6",
+          "url": "/og/blog/a-successful-astro-build-can-still-miss-alt-text.webp?v=e4a58aca37da",
+          "version": "e4a58aca37da",
           "width": 1200
         }
       ],
@@ -690,8 +690,8 @@
           "height": 630,
           "output": "blog/ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp",
           "primary": true,
-          "url": "/og/blog/ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp?v=8c2e7968a55a",
-          "version": "8c2e7968a55a",
+          "url": "/og/blog/ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp?v=ba63969c545c",
+          "version": "ba63969c545c",
           "width": 1200
         }
       ],
@@ -707,8 +707,8 @@
           "height": 630,
           "output": "blog/astro-and-alpine-patterns-for-fast-content-heavy-sites.webp",
           "primary": true,
-          "url": "/og/blog/astro-and-alpine-patterns-for-fast-content-heavy-sites.webp?v=bafc88b0306f",
-          "version": "bafc88b0306f",
+          "url": "/og/blog/astro-and-alpine-patterns-for-fast-content-heavy-sites.webp?v=67716c293a2c",
+          "version": "67716c293a2c",
           "width": 1200
         }
       ],
@@ -724,8 +724,8 @@
           "height": 630,
           "output": "blog/astro-doctor-announcement.webp",
           "primary": true,
-          "url": "/og/blog/astro-doctor-announcement.webp?v=d0d48ea8f0c3",
-          "version": "d0d48ea8f0c3",
+          "url": "/og/blog/astro-doctor-announcement.webp?v=8e0c9e00de2e",
+          "version": "8e0c9e00de2e",
           "width": 1200
         }
       ],
@@ -741,8 +741,8 @@
           "height": 630,
           "output": "blog/between-contractions-sync-critical-path.webp",
           "primary": true,
-          "url": "/og/blog/between-contractions-sync-critical-path.webp?v=78c1dcac4576",
-          "version": "78c1dcac4576",
+          "url": "/og/blog/between-contractions-sync-critical-path.webp?v=0e5d3e8716a4",
+          "version": "0e5d3e8716a4",
           "width": 1200
         }
       ],
@@ -758,8 +758,8 @@
           "height": 630,
           "output": "blog/building-a-whatsapp-sticker-gallery.webp",
           "primary": true,
-          "url": "/og/blog/building-a-whatsapp-sticker-gallery.webp?v=86589e27180c",
-          "version": "86589e27180c",
+          "url": "/og/blog/building-a-whatsapp-sticker-gallery.webp?v=666f19b92766",
+          "version": "666f19b92766",
           "width": 1200
         }
       ],
@@ -775,8 +775,8 @@
           "height": 630,
           "output": "blog/building-aaronmgz-as-a-family-platform.webp",
           "primary": true,
-          "url": "/og/blog/building-aaronmgz-as-a-family-platform.webp?v=f6b84a7bbc58",
-          "version": "f6b84a7bbc58",
+          "url": "/og/blog/building-aaronmgz-as-a-family-platform.webp?v=3707081aa3f8",
+          "version": "3707081aa3f8",
           "width": 1200
         }
       ],
@@ -792,8 +792,8 @@
           "height": 630,
           "output": "blog/building-roadscore-offline-road-trip-game.webp",
           "primary": true,
-          "url": "/og/blog/building-roadscore-offline-road-trip-game.webp?v=13bb6d2e51e3",
-          "version": "13bb6d2e51e3",
+          "url": "/og/blog/building-roadscore-offline-road-trip-game.webp?v=59769a23b16c",
+          "version": "59769a23b16c",
           "width": 1200
         }
       ],
@@ -809,8 +809,8 @@
           "height": 630,
           "output": "blog/building-santi020k-developer-tool-ecosystem.webp",
           "primary": true,
-          "url": "/og/blog/building-santi020k-developer-tool-ecosystem.webp?v=0bfaaa0c2648",
-          "version": "0bfaaa0c2648",
+          "url": "/og/blog/building-santi020k-developer-tool-ecosystem.webp?v=60a77ffaff64",
+          "version": "60a77ffaff64",
           "width": 1200
         }
       ],
@@ -826,8 +826,8 @@
           "height": 630,
           "output": "blog/coolstead-safety-first-mac-cooling.webp",
           "primary": true,
-          "url": "/og/blog/coolstead-safety-first-mac-cooling.webp?v=0e956d198dbb",
-          "version": "0e956d198dbb",
+          "url": "/og/blog/coolstead-safety-first-mac-cooling.webp?v=87762362da0b",
+          "version": "87762362da0b",
           "width": 1200
         }
       ],
@@ -843,8 +843,8 @@
           "height": 630,
           "output": "blog/coolstead-v2.webp",
           "primary": true,
-          "url": "/og/blog/coolstead-v2.webp?v=b088c5feee7f",
-          "version": "b088c5feee7f",
+          "url": "/og/blog/coolstead-v2.webp?v=4a73cc9e13d4",
+          "version": "4a73cc9e13d4",
           "width": 1200
         }
       ],
@@ -860,8 +860,8 @@
           "height": 630,
           "output": "blog/dep-beacon-vscode-extension.webp",
           "primary": true,
-          "url": "/og/blog/dep-beacon-vscode-extension.webp?v=7f9af45e2040",
-          "version": "7f9af45e2040",
+          "url": "/og/blog/dep-beacon-vscode-extension.webp?v=a4b258f9237d",
+          "version": "a4b258f9237d",
           "width": 1200
         }
       ],
@@ -877,8 +877,8 @@
           "height": 630,
           "output": "blog/designing-eslint-packages-teams-actually-adopt.webp",
           "primary": true,
-          "url": "/og/blog/designing-eslint-packages-teams-actually-adopt.webp?v=f91e6441662f",
-          "version": "f91e6441662f",
+          "url": "/og/blog/designing-eslint-packages-teams-actually-adopt.webp?v=f5b87b687753",
+          "version": "f5b87b687753",
           "width": 1200
         }
       ],
@@ -894,8 +894,8 @@
           "height": 630,
           "output": "blog/deterministic-open-graph-images-without-design-lock-in.webp",
           "primary": true,
-          "url": "/og/blog/deterministic-open-graph-images-without-design-lock-in.webp?v=269d7c93feab",
-          "version": "269d7c93feab",
+          "url": "/og/blog/deterministic-open-graph-images-without-design-lock-in.webp?v=c9411012f42e",
+          "version": "c9411012f42e",
           "width": 1200
         }
       ],
@@ -911,8 +911,8 @@
           "height": 630,
           "output": "blog/eslint-config-basic-version-2.webp",
           "primary": true,
-          "url": "/og/blog/eslint-config-basic-version-2.webp?v=c978a1203d39",
-          "version": "c978a1203d39",
+          "url": "/og/blog/eslint-config-basic-version-2.webp?v=338556ee811f",
+          "version": "338556ee811f",
           "width": 1200
         }
       ],
@@ -928,8 +928,8 @@
           "height": 630,
           "output": "blog/expanding-santi020k-theme-to-the-terminal.webp",
           "primary": true,
-          "url": "/og/blog/expanding-santi020k-theme-to-the-terminal.webp?v=e6827f804190",
-          "version": "e6827f804190",
+          "url": "/og/blog/expanding-santi020k-theme-to-the-terminal.webp?v=933caca91276",
+          "version": "933caca91276",
           "width": 1200
         }
       ],
@@ -945,8 +945,8 @@
           "height": 630,
           "output": "blog/flash-xteink-x4-international-firmware.webp",
           "primary": true,
-          "url": "/og/blog/flash-xteink-x4-international-firmware.webp?v=0100c90a5a88",
-          "version": "0100c90a5a88",
+          "url": "/og/blog/flash-xteink-x4-international-firmware.webp?v=92a735f37870",
+          "version": "92a735f37870",
           "width": 1200
         }
       ],
@@ -962,8 +962,8 @@
           "height": 630,
           "output": "blog/from-eslint-config-basic-to-pawl.webp",
           "primary": true,
-          "url": "/og/blog/from-eslint-config-basic-to-pawl.webp?v=79e7c1bc76b6",
-          "version": "79e7c1bc76b6",
+          "url": "/og/blog/from-eslint-config-basic-to-pawl.webp?v=b325322cd823",
+          "version": "b325322cd823",
           "width": 1200
         }
       ],
@@ -979,8 +979,8 @@
           "height": 630,
           "output": "blog/how-i-got-my-paraguayan-residency.webp",
           "primary": true,
-          "url": "/og/blog/how-i-got-my-paraguayan-residency.webp?v=2cf652be7b0d",
-          "version": "2cf652be7b0d",
+          "url": "/og/blog/how-i-got-my-paraguayan-residency.webp?v=1c998de604d5",
+          "version": "1c998de604d5",
           "width": 1200
         }
       ],
@@ -996,8 +996,8 @@
           "height": 630,
           "output": "blog/lumen-ui-one-system-three-frameworks.webp",
           "primary": true,
-          "url": "/og/blog/lumen-ui-one-system-three-frameworks.webp?v=dc77e131a197",
-          "version": "dc77e131a197",
+          "url": "/og/blog/lumen-ui-one-system-three-frameworks.webp?v=1e431ddf0d1e",
+          "version": "1e431ddf0d1e",
           "width": 1200
         }
       ],
@@ -1013,8 +1013,8 @@
           "height": 630,
           "output": "blog/muted-commands-make-ai-automation-faster-and-cheaper.webp",
           "primary": true,
-          "url": "/og/blog/muted-commands-make-ai-automation-faster-and-cheaper.webp?v=46faa178976e",
-          "version": "46faa178976e",
+          "url": "/og/blog/muted-commands-make-ai-automation-faster-and-cheaper.webp?v=8b3d7b82b71a",
+          "version": "8b3d7b82b71a",
           "width": 1200
         }
       ],
@@ -1030,8 +1030,8 @@
           "height": 630,
           "output": "blog/one-mac-app-two-accounts.webp",
           "primary": true,
-          "url": "/og/blog/one-mac-app-two-accounts.webp?v=be1ab47a2b60",
-          "version": "be1ab47a2b60",
+          "url": "/og/blog/one-mac-app-two-accounts.webp?v=f5069008675d",
+          "version": "f5069008675d",
           "width": 1200
         }
       ],
@@ -1047,8 +1047,8 @@
           "height": 630,
           "output": "blog/one-quality-command-across-polyglot-repositories.webp",
           "primary": true,
-          "url": "/og/blog/one-quality-command-across-polyglot-repositories.webp?v=04fc2e7eb161",
-          "version": "04fc2e7eb161",
+          "url": "/og/blog/one-quality-command-across-polyglot-repositories.webp?v=0cb8ec7058e5",
+          "version": "0cb8ec7058e5",
           "width": 1200
         }
       ],
@@ -1064,8 +1064,8 @@
           "height": 630,
           "output": "blog/open-sourcing-santi020k-auth-cloudflare.webp",
           "primary": true,
-          "url": "/og/blog/open-sourcing-santi020k-auth-cloudflare.webp?v=7c7d3a708820",
-          "version": "7c7d3a708820",
+          "url": "/og/blog/open-sourcing-santi020k-auth-cloudflare.webp?v=c35a38575acd",
+          "version": "c35a38575acd",
           "width": 1200
         }
       ],
@@ -1081,8 +1081,8 @@
           "height": 630,
           "output": "blog/playwright-accessibility-checks-that-teams-keep-running.webp",
           "primary": true,
-          "url": "/og/blog/playwright-accessibility-checks-that-teams-keep-running.webp?v=0f2b8773c1fc",
-          "version": "0f2b8773c1fc",
+          "url": "/og/blog/playwright-accessibility-checks-that-teams-keep-running.webp?v=ebb665851d66",
+          "version": "ebb665851d66",
           "width": 1200
         }
       ],
@@ -1098,8 +1098,8 @@
           "height": 630,
           "output": "blog/postlens-2-is-live.webp",
           "primary": true,
-          "url": "/og/blog/postlens-2-is-live.webp?v=4201f32a7303",
-          "version": "4201f32a7303",
+          "url": "/og/blog/postlens-2-is-live.webp?v=4f903b68da3a",
+          "version": "4f903b68da3a",
           "width": 1200
         }
       ],
@@ -1115,8 +1115,8 @@
           "height": 630,
           "output": "blog/postlens-private-on-device-content-studio.webp",
           "primary": true,
-          "url": "/og/blog/postlens-private-on-device-content-studio.webp?v=11368e7b7f11",
-          "version": "11368e7b7f11",
+          "url": "/og/blog/postlens-private-on-device-content-studio.webp?v=3525315c1e09",
+          "version": "3525315c1e09",
           "width": 1200
         }
       ],
@@ -1132,8 +1132,8 @@
           "height": 630,
           "output": "blog/run-repo-on-mac-with-silo-dxmt.webp",
           "primary": true,
-          "url": "/og/blog/run-repo-on-mac-with-silo-dxmt.webp?v=e9c6b0b65d98",
-          "version": "e9c6b0b65d98",
+          "url": "/og/blog/run-repo-on-mac-with-silo-dxmt.webp?v=5ac8e607af25",
+          "version": "5ac8e607af25",
           "width": 1200
         }
       ],
@@ -1149,8 +1149,8 @@
           "height": 630,
           "output": "blog/shipping-macos-tools-with-a-homebrew-tap.webp",
           "primary": true,
-          "url": "/og/blog/shipping-macos-tools-with-a-homebrew-tap.webp?v=de47330966cb",
-          "version": "de47330966cb",
+          "url": "/og/blog/shipping-macos-tools-with-a-homebrew-tap.webp?v=67384df3455f",
+          "version": "67384df3455f",
           "width": 1200
         }
       ],
@@ -1166,8 +1166,8 @@
           "height": 630,
           "output": "blog/tilde-a-spell-checker-that-reads-code.webp",
           "primary": true,
-          "url": "/og/blog/tilde-a-spell-checker-that-reads-code.webp?v=8e082d4f74f8",
-          "version": "8e082d4f74f8",
+          "url": "/og/blog/tilde-a-spell-checker-that-reads-code.webp?v=f1f7bbc7fa49",
+          "version": "f1f7bbc7fa49",
           "width": 1200
         }
       ],
@@ -1183,8 +1183,8 @@
           "height": 630,
           "output": "blog/what-changed-when-i-started-writing-architecture-notes-every-month.webp",
           "primary": true,
-          "url": "/og/blog/what-changed-when-i-started-writing-architecture-notes-every-month.webp?v=2729f7312117",
-          "version": "2729f7312117",
+          "url": "/og/blog/what-changed-when-i-started-writing-architecture-notes-every-month.webp?v=f3bf831827db",
+          "version": "f3bf831827db",
           "width": 1200
         }
       ],
@@ -1200,8 +1200,8 @@
           "height": 630,
           "output": "blog/why-developer-experience-work-should-be-measured-like-product-work.webp",
           "primary": true,
-          "url": "/og/blog/why-developer-experience-work-should-be-measured-like-product-work.webp?v=f68b46ee48e7",
-          "version": "f68b46ee48e7",
+          "url": "/og/blog/why-developer-experience-work-should-be-measured-like-product-work.webp?v=d72e598ea810",
+          "version": "d72e598ea810",
           "width": 1200
         }
       ],
@@ -1217,8 +1217,8 @@
           "height": 630,
           "output": "blog/why-i-built-between-contractions.webp",
           "primary": true,
-          "url": "/og/blog/why-i-built-between-contractions.webp?v=d19af360bbf2",
-          "version": "d19af360bbf2",
+          "url": "/og/blog/why-i-built-between-contractions.webp?v=1c5694452087",
+          "version": "1c5694452087",
           "width": 1200
         }
       ],
@@ -1234,8 +1234,8 @@
           "height": 630,
           "output": "blog/why-i-moved-my-eslint-library-to-eslint-config-basic.webp",
           "primary": true,
-          "url": "/og/blog/why-i-moved-my-eslint-library-to-eslint-config-basic.webp?v=ab5ab0f57a6f",
-          "version": "ab5ab0f57a6f",
+          "url": "/og/blog/why-i-moved-my-eslint-library-to-eslint-config-basic.webp?v=8b0f2f50d431",
+          "version": "8b0f2f50d431",
           "width": 1200
         }
       ],
@@ -1251,8 +1251,8 @@
           "height": 630,
           "output": "blog/why-i-moved-to-zed.webp",
           "primary": true,
-          "url": "/og/blog/why-i-moved-to-zed.webp?v=50a725ae07a2",
-          "version": "50a725ae07a2",
+          "url": "/og/blog/why-i-moved-to-zed.webp?v=63b3f1f1eec7",
+          "version": "63b3f1f1eec7",
           "width": 1200
         }
       ],
@@ -1268,8 +1268,8 @@
           "height": 630,
           "output": "pages/blog--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--2.webp?v=5371245306dc",
-          "version": "5371245306dc",
+          "url": "/og/pages/blog--2.webp?v=79134016e381",
+          "version": "79134016e381",
           "width": 1200
         }
       ],
@@ -1285,8 +1285,8 @@
           "height": 630,
           "output": "pages/blog--3.webp",
           "primary": true,
-          "url": "/og/pages/blog--3.webp?v=de219b64fb3c",
-          "version": "de219b64fb3c",
+          "url": "/og/pages/blog--3.webp?v=651d785ca493",
+          "version": "651d785ca493",
           "width": 1200
         }
       ],
@@ -1302,8 +1302,8 @@
           "height": 630,
           "output": "pages/blog--4.webp",
           "primary": true,
-          "url": "/og/pages/blog--4.webp?v=b8dc51bb26f4",
-          "version": "b8dc51bb26f4",
+          "url": "/og/pages/blog--4.webp?v=014477888e6a",
+          "version": "014477888e6a",
           "width": 1200
         }
       ],
@@ -1319,8 +1319,8 @@
           "height": 630,
           "output": "pages/blog--5.webp",
           "primary": true,
-          "url": "/og/pages/blog--5.webp?v=54f5cf5d8542",
-          "version": "54f5cf5d8542",
+          "url": "/og/pages/blog--5.webp?v=9d5dcbd2a530",
+          "version": "9d5dcbd2a530",
           "width": 1200
         }
       ],
@@ -1336,8 +1336,8 @@
           "height": 630,
           "output": "pages/blog--tags--react.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--react.webp?v=9621a2e01029",
-          "version": "9621a2e01029",
+          "url": "/og/pages/blog--tags--react.webp?v=af48671403be",
+          "version": "af48671403be",
           "width": 1200
         }
       ],
@@ -1353,8 +1353,8 @@
           "height": 630,
           "output": "pages/blog--tags--nextjs.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--nextjs.webp?v=317d81c75b5d",
-          "version": "317d81c75b5d",
+          "url": "/og/pages/blog--tags--nextjs.webp?v=3802dd7adb50",
+          "version": "3802dd7adb50",
           "width": 1200
         }
       ],
@@ -1370,8 +1370,8 @@
           "height": 630,
           "output": "pages/blog--tags--typescript.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--typescript.webp?v=ad656fbee80c",
-          "version": "ad656fbee80c",
+          "url": "/og/pages/blog--tags--typescript.webp?v=94e1af8b31bf",
+          "version": "94e1af8b31bf",
           "width": 1200
         }
       ],
@@ -1387,8 +1387,8 @@
           "height": 630,
           "output": "pages/blog--tags--typescript--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--typescript--2.webp?v=ad9e4405c3dc",
-          "version": "ad9e4405c3dc",
+          "url": "/og/pages/blog--tags--typescript--2.webp?v=7bd422f500ea",
+          "version": "7bd422f500ea",
           "width": 1200
         }
       ],
@@ -1404,8 +1404,8 @@
           "height": 630,
           "output": "pages/blog--tags--security.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--security.webp?v=7c3846c50cc7",
-          "version": "7c3846c50cc7",
+          "url": "/og/pages/blog--tags--security.webp?v=17025f783036",
+          "version": "17025f783036",
           "width": 1200
         }
       ],
@@ -1421,8 +1421,8 @@
           "height": 630,
           "output": "pages/blog--tags--eslint.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--eslint.webp?v=51ae62e8cf3e",
-          "version": "51ae62e8cf3e",
+          "url": "/og/pages/blog--tags--eslint.webp?v=b70f086c8e74",
+          "version": "b70f086c8e74",
           "width": 1200
         }
       ],
@@ -1438,8 +1438,8 @@
           "height": 630,
           "output": "pages/blog--tags--testing.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--testing.webp?v=63607ff64794",
-          "version": "63607ff64794",
+          "url": "/og/pages/blog--tags--testing.webp?v=d94a13e48484",
+          "version": "d94a13e48484",
           "width": 1200
         }
       ],
@@ -1455,8 +1455,8 @@
           "height": 630,
           "output": "pages/blog--tags--code-quality.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--code-quality.webp?v=044801a1a844",
-          "version": "044801a1a844",
+          "url": "/og/pages/blog--tags--code-quality.webp?v=0a85792de595",
+          "version": "0a85792de595",
           "width": 1200
         }
       ],
@@ -1472,8 +1472,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools.webp?v=e2a94cb29e64",
-          "version": "e2a94cb29e64",
+          "url": "/og/pages/blog--tags--developer-tools.webp?v=c6203935fe14",
+          "version": "c6203935fe14",
           "width": 1200
         }
       ],
@@ -1489,8 +1489,8 @@
           "height": 630,
           "output": "pages/blog--tags--macos.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--macos.webp?v=35e88d435a02",
-          "version": "35e88d435a02",
+          "url": "/og/pages/blog--tags--macos.webp?v=40cdc8e4bb89",
+          "version": "40cdc8e4bb89",
           "width": 1200
         }
       ],
@@ -1506,8 +1506,8 @@
           "height": 630,
           "output": "pages/blog--tags--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--ci-cd.webp?v=28d540ca5de3",
-          "version": "28d540ca5de3",
+          "url": "/og/pages/blog--tags--ci-cd.webp?v=e70e9edd2930",
+          "version": "e70e9edd2930",
           "width": 1200
         }
       ],
@@ -1523,8 +1523,8 @@
           "height": 630,
           "output": "pages/blog--tags--engineering-culture.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--engineering-culture.webp?v=e7eb29082647",
-          "version": "e7eb29082647",
+          "url": "/og/pages/blog--tags--engineering-culture.webp?v=a9278382bc8a",
+          "version": "a9278382bc8a",
           "width": 1200
         }
       ],
@@ -1540,8 +1540,8 @@
           "height": 630,
           "output": "pages/blog--tags--product-engineering.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--product-engineering.webp?v=b1ae2671d2d6",
-          "version": "b1ae2671d2d6",
+          "url": "/og/pages/blog--tags--product-engineering.webp?v=885920730c84",
+          "version": "885920730c84",
           "width": 1200
         }
       ],
@@ -1557,8 +1557,8 @@
           "height": 630,
           "output": "pages/blog--tags--frontend.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--frontend.webp?v=b4f6aa0b2b10",
-          "version": "b4f6aa0b2b10",
+          "url": "/og/pages/blog--tags--frontend.webp?v=fc06f7d4c181",
+          "version": "fc06f7d4c181",
           "width": 1200
         }
       ],
@@ -1574,8 +1574,8 @@
           "height": 630,
           "output": "pages/blog--tags--design-systems.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--design-systems.webp?v=81478df58bf5",
-          "version": "81478df58bf5",
+          "url": "/og/pages/blog--tags--design-systems.webp?v=34eab8a00877",
+          "version": "34eab8a00877",
           "width": 1200
         }
       ],
@@ -1591,8 +1591,8 @@
           "height": 630,
           "output": "pages/blog--tags--git.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--git.webp?v=d6a991a1af50",
-          "version": "d6a991a1af50",
+          "url": "/og/pages/blog--tags--git.webp?v=b4fd111e6d6d",
+          "version": "b4fd111e6d6d",
           "width": 1200
         }
       ],
@@ -1608,8 +1608,8 @@
           "height": 630,
           "output": "pages/blog--tags--javascript.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--javascript.webp?v=7f7f65575603",
-          "version": "7f7f65575603",
+          "url": "/og/pages/blog--tags--javascript.webp?v=16872586484f",
+          "version": "16872586484f",
           "width": 1200
         }
       ],
@@ -1625,8 +1625,8 @@
           "height": 630,
           "output": "pages/blog--tags--architecture.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--architecture.webp?v=c65a1da96730",
-          "version": "c65a1da96730",
+          "url": "/og/pages/blog--tags--architecture.webp?v=fb875659155f",
+          "version": "fb875659155f",
           "width": 1200
         }
       ],
@@ -1642,8 +1642,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-experience.webp?v=b902b3c8c29e",
-          "version": "b902b3c8c29e",
+          "url": "/og/pages/blog--tags--developer-experience.webp?v=03910a1074cf",
+          "version": "03910a1074cf",
           "width": 1200
         }
       ],
@@ -1659,8 +1659,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-experience--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-experience--2.webp?v=ae5ce19c17f4",
-          "version": "ae5ce19c17f4",
+          "url": "/og/pages/blog--tags--developer-experience--2.webp?v=fa58a645e877",
+          "version": "fa58a645e877",
           "width": 1200
         }
       ],
@@ -1676,8 +1676,8 @@
           "height": 630,
           "output": "pages/blog--tags--astro.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--astro.webp?v=d79794c33a30",
-          "version": "d79794c33a30",
+          "url": "/og/pages/blog--tags--astro.webp?v=bf696f569872",
+          "version": "bf696f569872",
           "width": 1200
         }
       ],
@@ -1693,8 +1693,8 @@
           "height": 630,
           "output": "pages/blog--tags--accessibility.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--accessibility.webp?v=dc16e8099af6",
-          "version": "dc16e8099af6",
+          "url": "/og/pages/blog--tags--accessibility.webp?v=2f786f8ecc0c",
+          "version": "2f786f8ecc0c",
           "width": 1200
         }
       ],
@@ -1710,8 +1710,8 @@
           "height": 630,
           "output": "pages/blog--tags--ai.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--ai.webp?v=3f0d27388217",
-          "version": "3f0d27388217",
+          "url": "/og/pages/blog--tags--ai.webp?v=4f42f44e3fe7",
+          "version": "4f42f44e3fe7",
           "width": 1200
         }
       ],
@@ -1727,8 +1727,8 @@
           "height": 630,
           "output": "pages/blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--open-source.webp?v=99ee7f513407",
-          "version": "99ee7f513407",
+          "url": "/og/pages/blog--tags--open-source.webp?v=aad5d96637e7",
+          "version": "aad5d96637e7",
           "width": 1200
         }
       ],
@@ -1744,8 +1744,8 @@
           "height": 630,
           "output": "pages/blog--tags--cloudflare.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--cloudflare.webp?v=b8b313522436",
-          "version": "b8b313522436",
+          "url": "/og/pages/blog--tags--cloudflare.webp?v=e20d4598d9f5",
+          "version": "e20d4598d9f5",
           "width": 1200
         }
       ],
@@ -1761,8 +1761,8 @@
           "height": 630,
           "output": "pages/blog--tags--mobile.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--mobile.webp?v=eef231367dd3",
-          "version": "eef231367dd3",
+          "url": "/og/pages/blog--tags--mobile.webp?v=43efc0a06da8",
+          "version": "43efc0a06da8",
           "width": 1200
         }
       ],
@@ -1778,8 +1778,8 @@
           "height": 630,
           "output": "portfolio/aaronmgz-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/aaronmgz-logo.webp?v=4be305863ef2",
-          "version": "4be305863ef2",
+          "url": "/og/portfolio/aaronmgz-logo.webp?v=8079cc32a4af",
+          "version": "8079cc32a4af",
           "width": 1200
         },
         {
@@ -1787,8 +1787,8 @@
           "height": 630,
           "output": "portfolio/aaronmgz.webp",
           "primary": false,
-          "url": "/og/portfolio/aaronmgz.webp?v=4be305863ef2",
-          "version": "4be305863ef2",
+          "url": "/og/portfolio/aaronmgz.webp?v=8079cc32a4af",
+          "version": "8079cc32a4af",
           "width": 1200
         }
       ],
@@ -1804,8 +1804,8 @@
           "height": 630,
           "output": "portfolio/astro-doctor-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/astro-doctor-logo.webp?v=9c5c492f3fe7",
-          "version": "9c5c492f3fe7",
+          "url": "/og/portfolio/astro-doctor-logo.webp?v=bc73fdcaf7f1",
+          "version": "bc73fdcaf7f1",
           "width": 1200
         },
         {
@@ -1813,8 +1813,8 @@
           "height": 630,
           "output": "portfolio/astro-doctor.webp",
           "primary": false,
-          "url": "/og/portfolio/astro-doctor.webp?v=9c5c492f3fe7",
-          "version": "9c5c492f3fe7",
+          "url": "/og/portfolio/astro-doctor.webp?v=bc73fdcaf7f1",
+          "version": "bc73fdcaf7f1",
           "width": 1200
         }
       ],
@@ -1830,8 +1830,8 @@
           "height": 630,
           "output": "portfolio/auth-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/auth-logo.webp?v=92b03861ea62",
-          "version": "92b03861ea62",
+          "url": "/og/portfolio/auth-logo.webp?v=175e40c21a7b",
+          "version": "175e40c21a7b",
           "width": 1200
         },
         {
@@ -1839,8 +1839,8 @@
           "height": 630,
           "output": "portfolio/auth.webp",
           "primary": false,
-          "url": "/og/portfolio/auth.webp?v=92b03861ea62",
-          "version": "92b03861ea62",
+          "url": "/og/portfolio/auth.webp?v=175e40c21a7b",
+          "version": "175e40c21a7b",
           "width": 1200
         }
       ],
@@ -1856,8 +1856,8 @@
           "height": 630,
           "output": "portfolio/between-contractions-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/between-contractions-logo.webp?v=802a3f3104aa",
-          "version": "802a3f3104aa",
+          "url": "/og/portfolio/between-contractions-logo.webp?v=0bbe5c55d149",
+          "version": "0bbe5c55d149",
           "width": 1200
         },
         {
@@ -1865,8 +1865,8 @@
           "height": 630,
           "output": "portfolio/between-contractions.webp",
           "primary": false,
-          "url": "/og/portfolio/between-contractions.webp?v=802a3f3104aa",
-          "version": "802a3f3104aa",
+          "url": "/og/portfolio/between-contractions.webp?v=0bbe5c55d149",
+          "version": "0bbe5c55d149",
           "width": 1200
         }
       ],
@@ -1882,8 +1882,8 @@
           "height": 630,
           "output": "portfolio/commitprompt-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/commitprompt-logo.webp?v=fb66d72cce8c",
-          "version": "fb66d72cce8c",
+          "url": "/og/portfolio/commitprompt-logo.webp?v=93aa23fecd01",
+          "version": "93aa23fecd01",
           "width": 1200
         },
         {
@@ -1891,8 +1891,8 @@
           "height": 630,
           "output": "portfolio/commitprompt.webp",
           "primary": false,
-          "url": "/og/portfolio/commitprompt.webp?v=fb66d72cce8c",
-          "version": "fb66d72cce8c",
+          "url": "/og/portfolio/commitprompt.webp?v=93aa23fecd01",
+          "version": "93aa23fecd01",
           "width": 1200
         }
       ],
@@ -1908,8 +1908,8 @@
           "height": 630,
           "output": "portfolio/coolstead-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/coolstead-logo.webp?v=441b435d0a61",
-          "version": "441b435d0a61",
+          "url": "/og/portfolio/coolstead-logo.webp?v=8c1e574f1e84",
+          "version": "8c1e574f1e84",
           "width": 1200
         },
         {
@@ -1917,8 +1917,8 @@
           "height": 630,
           "output": "portfolio/coolstead.webp",
           "primary": false,
-          "url": "/og/portfolio/coolstead.webp?v=441b435d0a61",
-          "version": "441b435d0a61",
+          "url": "/og/portfolio/coolstead.webp?v=8c1e574f1e84",
+          "version": "8c1e574f1e84",
           "width": 1200
         }
       ],
@@ -1934,8 +1934,8 @@
           "height": 630,
           "output": "portfolio/datagran-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/datagran-logo.webp?v=b23dcbdca800",
-          "version": "b23dcbdca800",
+          "url": "/og/portfolio/datagran-logo.webp?v=e2bbea9b6c54",
+          "version": "e2bbea9b6c54",
           "width": 1200
         },
         {
@@ -1943,8 +1943,8 @@
           "height": 630,
           "output": "portfolio/datagran.webp",
           "primary": false,
-          "url": "/og/portfolio/datagran.webp?v=b23dcbdca800",
-          "version": "b23dcbdca800",
+          "url": "/og/portfolio/datagran.webp?v=e2bbea9b6c54",
+          "version": "e2bbea9b6c54",
           "width": 1200
         }
       ],
@@ -1960,8 +1960,8 @@
           "height": 630,
           "output": "portfolio/dep-beacon-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/dep-beacon-logo.webp?v=7c0b311f8645",
-          "version": "7c0b311f8645",
+          "url": "/og/portfolio/dep-beacon-logo.webp?v=cedda5b3c72b",
+          "version": "cedda5b3c72b",
           "width": 1200
         },
         {
@@ -1969,8 +1969,8 @@
           "height": 630,
           "output": "portfolio/dep-beacon.webp",
           "primary": false,
-          "url": "/og/portfolio/dep-beacon.webp?v=7c0b311f8645",
-          "version": "7c0b311f8645",
+          "url": "/og/portfolio/dep-beacon.webp?v=cedda5b3c72b",
+          "version": "cedda5b3c72b",
           "width": 1200
         }
       ],
@@ -1986,8 +1986,8 @@
           "height": 630,
           "output": "portfolio/doppel-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/doppel-logo.webp?v=6f90f250a3b0",
-          "version": "6f90f250a3b0",
+          "url": "/og/portfolio/doppel-logo.webp?v=515e67fd2b62",
+          "version": "515e67fd2b62",
           "width": 1200
         },
         {
@@ -1995,8 +1995,8 @@
           "height": 630,
           "output": "portfolio/doppel.webp",
           "primary": false,
-          "url": "/og/portfolio/doppel.webp?v=6f90f250a3b0",
-          "version": "6f90f250a3b0",
+          "url": "/og/portfolio/doppel.webp?v=515e67fd2b62",
+          "version": "515e67fd2b62",
           "width": 1200
         }
       ],
@@ -2012,8 +2012,8 @@
           "height": 630,
           "output": "portfolio/el-culto-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/el-culto-logo.webp?v=3901a09b6b58",
-          "version": "3901a09b6b58",
+          "url": "/og/portfolio/el-culto-logo.webp?v=cd159e0e6cad",
+          "version": "cd159e0e6cad",
           "width": 1200
         },
         {
@@ -2021,8 +2021,8 @@
           "height": 630,
           "output": "portfolio/el-culto.webp",
           "primary": false,
-          "url": "/og/portfolio/el-culto.webp?v=3901a09b6b58",
-          "version": "3901a09b6b58",
+          "url": "/og/portfolio/el-culto.webp?v=cd159e0e6cad",
+          "version": "cd159e0e6cad",
           "width": 1200
         }
       ],
@@ -2038,8 +2038,8 @@
           "height": 630,
           "output": "portfolio/eslint-config-basic-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/eslint-config-basic-logo.webp?v=a3d6cce76e2b",
-          "version": "a3d6cce76e2b",
+          "url": "/og/portfolio/eslint-config-basic-logo.webp?v=85f7e6665374",
+          "version": "85f7e6665374",
           "width": 1200
         },
         {
@@ -2047,8 +2047,8 @@
           "height": 630,
           "output": "portfolio/eslint-config-basic.webp",
           "primary": false,
-          "url": "/og/portfolio/eslint-config-basic.webp?v=a3d6cce76e2b",
-          "version": "a3d6cce76e2b",
+          "url": "/og/portfolio/eslint-config-basic.webp?v=85f7e6665374",
+          "version": "85f7e6665374",
           "width": 1200
         }
       ],
@@ -2064,8 +2064,8 @@
           "height": 630,
           "output": "portfolio/eslint-config-santi020k-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/eslint-config-santi020k-logo.webp?v=8f13e61e59ef",
-          "version": "8f13e61e59ef",
+          "url": "/og/portfolio/eslint-config-santi020k-logo.webp?v=662245518b06",
+          "version": "662245518b06",
           "width": 1200
         },
         {
@@ -2073,8 +2073,8 @@
           "height": 630,
           "output": "portfolio/eslint-config-santi020k.webp",
           "primary": false,
-          "url": "/og/portfolio/eslint-config-santi020k.webp?v=8f13e61e59ef",
-          "version": "8f13e61e59ef",
+          "url": "/og/portfolio/eslint-config-santi020k.webp?v=662245518b06",
+          "version": "662245518b06",
           "width": 1200
         }
       ],
@@ -2090,8 +2090,8 @@
           "height": 630,
           "output": "portfolio/file-manager-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/file-manager-logo.webp?v=2b051797d3c6",
-          "version": "2b051797d3c6",
+          "url": "/og/portfolio/file-manager-logo.webp?v=fa996d7960e7",
+          "version": "fa996d7960e7",
           "width": 1200
         },
         {
@@ -2099,8 +2099,8 @@
           "height": 630,
           "output": "portfolio/file-manager.webp",
           "primary": false,
-          "url": "/og/portfolio/file-manager.webp?v=2b051797d3c6",
-          "version": "2b051797d3c6",
+          "url": "/og/portfolio/file-manager.webp?v=fa996d7960e7",
+          "version": "fa996d7960e7",
           "width": 1200
         }
       ],
@@ -2116,8 +2116,8 @@
           "height": 630,
           "output": "portfolio/justbit-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/justbit-logo.webp?v=fab3e1697916",
-          "version": "fab3e1697916",
+          "url": "/og/portfolio/justbit-logo.webp?v=79cde79d62e6",
+          "version": "79cde79d62e6",
           "width": 1200
         },
         {
@@ -2125,8 +2125,8 @@
           "height": 630,
           "output": "portfolio/justbit.webp",
           "primary": false,
-          "url": "/og/portfolio/justbit.webp?v=fab3e1697916",
-          "version": "fab3e1697916",
+          "url": "/og/portfolio/justbit.webp?v=79cde79d62e6",
+          "version": "79cde79d62e6",
           "width": 1200
         }
       ],
@@ -2142,8 +2142,8 @@
           "height": 630,
           "output": "portfolio/lumen-ui-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/lumen-ui-logo.webp?v=d9949391fae0",
-          "version": "d9949391fae0",
+          "url": "/og/portfolio/lumen-ui-logo.webp?v=811a31e1bc29",
+          "version": "811a31e1bc29",
           "width": 1200
         },
         {
@@ -2151,8 +2151,8 @@
           "height": 630,
           "output": "portfolio/lumen-ui.webp",
           "primary": false,
-          "url": "/og/portfolio/lumen-ui.webp?v=d9949391fae0",
-          "version": "d9949391fae0",
+          "url": "/og/portfolio/lumen-ui.webp?v=811a31e1bc29",
+          "version": "811a31e1bc29",
           "width": 1200
         }
       ],
@@ -2168,8 +2168,8 @@
           "height": 630,
           "output": "portfolio/nebular-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/nebular-logo.webp?v=ed84e8d7c759",
-          "version": "ed84e8d7c759",
+          "url": "/og/portfolio/nebular-logo.webp?v=e1887cd2b4de",
+          "version": "e1887cd2b4de",
           "width": 1200
         },
         {
@@ -2177,8 +2177,8 @@
           "height": 630,
           "output": "portfolio/nebular.webp",
           "primary": false,
-          "url": "/og/portfolio/nebular.webp?v=ed84e8d7c759",
-          "version": "ed84e8d7c759",
+          "url": "/og/portfolio/nebular.webp?v=e1887cd2b4de",
+          "version": "e1887cd2b4de",
           "width": 1200
         }
       ],
@@ -2194,8 +2194,8 @@
           "height": 630,
           "output": "portfolio/nomad-counter-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/nomad-counter-logo.webp?v=8f7320c60701",
-          "version": "8f7320c60701",
+          "url": "/og/portfolio/nomad-counter-logo.webp?v=e7e9368af301",
+          "version": "e7e9368af301",
           "width": 1200
         },
         {
@@ -2203,8 +2203,8 @@
           "height": 630,
           "output": "portfolio/nomad-counter.webp",
           "primary": false,
-          "url": "/og/portfolio/nomad-counter.webp?v=8f7320c60701",
-          "version": "8f7320c60701",
+          "url": "/og/portfolio/nomad-counter.webp?v=e7e9368af301",
+          "version": "e7e9368af301",
           "width": 1200
         }
       ],
@@ -2220,8 +2220,8 @@
           "height": 630,
           "output": "portfolio/og-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/og-logo.webp?v=ce70f619b65f",
-          "version": "ce70f619b65f",
+          "url": "/og/portfolio/og-logo.webp?v=546a182579a9",
+          "version": "546a182579a9",
           "width": 1200
         },
         {
@@ -2229,8 +2229,8 @@
           "height": 630,
           "output": "portfolio/og.webp",
           "primary": false,
-          "url": "/og/portfolio/og.webp?v=ce70f619b65f",
-          "version": "ce70f619b65f",
+          "url": "/og/portfolio/og.webp?v=546a182579a9",
+          "version": "546a182579a9",
           "width": 1200
         }
       ],
@@ -2246,8 +2246,8 @@
           "height": 630,
           "output": "portfolio/optic-power-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/optic-power-logo.webp?v=04f9d3f6cfdd",
-          "version": "04f9d3f6cfdd",
+          "url": "/og/portfolio/optic-power-logo.webp?v=bd5248a25532",
+          "version": "bd5248a25532",
           "width": 1200
         },
         {
@@ -2255,8 +2255,8 @@
           "height": 630,
           "output": "portfolio/optic-power.webp",
           "primary": false,
-          "url": "/og/portfolio/optic-power.webp?v=04f9d3f6cfdd",
-          "version": "04f9d3f6cfdd",
+          "url": "/og/portfolio/optic-power.webp?v=bd5248a25532",
+          "version": "bd5248a25532",
           "width": 1200
         }
       ],
@@ -2272,8 +2272,8 @@
           "height": 630,
           "output": "portfolio/pads-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/pads-logo.webp?v=d5f6f9e1f9d9",
-          "version": "d5f6f9e1f9d9",
+          "url": "/og/portfolio/pads-logo.webp?v=2c1a6819ec7d",
+          "version": "2c1a6819ec7d",
           "width": 1200
         },
         {
@@ -2281,8 +2281,8 @@
           "height": 630,
           "output": "portfolio/pads.webp",
           "primary": false,
-          "url": "/og/portfolio/pads.webp?v=d5f6f9e1f9d9",
-          "version": "d5f6f9e1f9d9",
+          "url": "/og/portfolio/pads.webp?v=2c1a6819ec7d",
+          "version": "2c1a6819ec7d",
           "width": 1200
         }
       ],
@@ -2298,8 +2298,8 @@
           "height": 630,
           "output": "portfolio/pawl-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/pawl-logo.webp?v=b3fce45c7b73",
-          "version": "b3fce45c7b73",
+          "url": "/og/portfolio/pawl-logo.webp?v=781968550ad8",
+          "version": "781968550ad8",
           "width": 1200
         },
         {
@@ -2307,8 +2307,8 @@
           "height": 630,
           "output": "portfolio/pawl.webp",
           "primary": false,
-          "url": "/og/portfolio/pawl.webp?v=b3fce45c7b73",
-          "version": "b3fce45c7b73",
+          "url": "/og/portfolio/pawl.webp?v=781968550ad8",
+          "version": "781968550ad8",
           "width": 1200
         }
       ],
@@ -2324,8 +2324,8 @@
           "height": 630,
           "output": "portfolio/postlens-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/postlens-logo.webp?v=be8b27174822",
-          "version": "be8b27174822",
+          "url": "/og/portfolio/postlens-logo.webp?v=e08553f06d0e",
+          "version": "e08553f06d0e",
           "width": 1200
         },
         {
@@ -2333,8 +2333,8 @@
           "height": 630,
           "output": "portfolio/postlens.webp",
           "primary": false,
-          "url": "/og/portfolio/postlens.webp?v=be8b27174822",
-          "version": "be8b27174822",
+          "url": "/og/portfolio/postlens.webp?v=e08553f06d0e",
+          "version": "e08553f06d0e",
           "width": 1200
         }
       ],
@@ -2350,8 +2350,8 @@
           "height": 630,
           "output": "portfolio/quality-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/quality-logo.webp?v=fef97cbee95a",
-          "version": "fef97cbee95a",
+          "url": "/og/portfolio/quality-logo.webp?v=6e498251998a",
+          "version": "6e498251998a",
           "width": 1200
         },
         {
@@ -2359,8 +2359,8 @@
           "height": 630,
           "output": "portfolio/quality.webp",
           "primary": false,
-          "url": "/og/portfolio/quality.webp?v=fef97cbee95a",
-          "version": "fef97cbee95a",
+          "url": "/og/portfolio/quality.webp?v=6e498251998a",
+          "version": "6e498251998a",
           "width": 1200
         }
       ],
@@ -2376,8 +2376,8 @@
           "height": 630,
           "output": "portfolio/react-js-colombia-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/react-js-colombia-logo.webp?v=1bd6886953b5",
-          "version": "1bd6886953b5",
+          "url": "/og/portfolio/react-js-colombia-logo.webp?v=eae33d5a7c03",
+          "version": "eae33d5a7c03",
           "width": 1200
         },
         {
@@ -2385,8 +2385,8 @@
           "height": 630,
           "output": "portfolio/react-js-colombia.webp",
           "primary": false,
-          "url": "/og/portfolio/react-js-colombia.webp?v=1bd6886953b5",
-          "version": "1bd6886953b5",
+          "url": "/og/portfolio/react-js-colombia.webp?v=eae33d5a7c03",
+          "version": "eae33d5a7c03",
           "width": 1200
         }
       ],
@@ -2402,8 +2402,8 @@
           "height": 630,
           "output": "portfolio/roadscore-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/roadscore-logo.webp?v=65c7a5573780",
-          "version": "65c7a5573780",
+          "url": "/og/portfolio/roadscore-logo.webp?v=ee76b8a8eed7",
+          "version": "ee76b8a8eed7",
           "width": 1200
         },
         {
@@ -2411,8 +2411,8 @@
           "height": 630,
           "output": "portfolio/roadscore.webp",
           "primary": false,
-          "url": "/og/portfolio/roadscore.webp?v=65c7a5573780",
-          "version": "65c7a5573780",
+          "url": "/og/portfolio/roadscore.webp?v=ee76b8a8eed7",
+          "version": "ee76b8a8eed7",
           "width": 1200
         }
       ],
@@ -2428,8 +2428,8 @@
           "height": 630,
           "output": "portfolio/santi020k-theme-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/santi020k-theme-logo.webp?v=2be682d7d77d",
-          "version": "2be682d7d77d",
+          "url": "/og/portfolio/santi020k-theme-logo.webp?v=be8841538588",
+          "version": "be8841538588",
           "width": 1200
         },
         {
@@ -2437,8 +2437,8 @@
           "height": 630,
           "output": "portfolio/santi020k-theme.webp",
           "primary": false,
-          "url": "/og/portfolio/santi020k-theme.webp?v=2be682d7d77d",
-          "version": "2be682d7d77d",
+          "url": "/og/portfolio/santi020k-theme.webp?v=be8841538588",
+          "version": "be8841538588",
           "width": 1200
         }
       ],
@@ -2454,8 +2454,8 @@
           "height": 630,
           "output": "portfolio/smith-commerce-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/smith-commerce-logo.webp?v=aa10512ba750",
-          "version": "aa10512ba750",
+          "url": "/og/portfolio/smith-commerce-logo.webp?v=313f68246f90",
+          "version": "313f68246f90",
           "width": 1200
         },
         {
@@ -2463,8 +2463,8 @@
           "height": 630,
           "output": "portfolio/smith-commerce.webp",
           "primary": false,
-          "url": "/og/portfolio/smith-commerce.webp?v=aa10512ba750",
-          "version": "aa10512ba750",
+          "url": "/og/portfolio/smith-commerce.webp?v=313f68246f90",
+          "version": "313f68246f90",
           "width": 1200
         }
       ],
@@ -2480,8 +2480,8 @@
           "height": 630,
           "output": "portfolio/snake-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/snake-logo.webp?v=25d6b3e0457a",
-          "version": "25d6b3e0457a",
+          "url": "/og/portfolio/snake-logo.webp?v=d5f67bb020ba",
+          "version": "d5f67bb020ba",
           "width": 1200
         },
         {
@@ -2489,8 +2489,8 @@
           "height": 630,
           "output": "portfolio/snake.webp",
           "primary": false,
-          "url": "/og/portfolio/snake.webp?v=25d6b3e0457a",
-          "version": "25d6b3e0457a",
+          "url": "/og/portfolio/snake.webp?v=d5f67bb020ba",
+          "version": "d5f67bb020ba",
           "width": 1200
         }
       ],
@@ -2506,8 +2506,8 @@
           "height": 630,
           "output": "portfolio/stickers-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/stickers-logo.webp?v=00d701a21492",
-          "version": "00d701a21492",
+          "url": "/og/portfolio/stickers-logo.webp?v=abff6157c351",
+          "version": "abff6157c351",
           "width": 1200
         },
         {
@@ -2515,8 +2515,8 @@
           "height": 630,
           "output": "portfolio/stickers.webp",
           "primary": false,
-          "url": "/og/portfolio/stickers.webp?v=00d701a21492",
-          "version": "00d701a21492",
+          "url": "/og/portfolio/stickers.webp?v=abff6157c351",
+          "version": "abff6157c351",
           "width": 1200
         }
       ],
@@ -2532,8 +2532,8 @@
           "height": 630,
           "output": "portfolio/tedx-medellin-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/tedx-medellin-logo.webp?v=62d4fc693ba6",
-          "version": "62d4fc693ba6",
+          "url": "/og/portfolio/tedx-medellin-logo.webp?v=8f7a776d76f6",
+          "version": "8f7a776d76f6",
           "width": 1200
         },
         {
@@ -2541,8 +2541,8 @@
           "height": 630,
           "output": "portfolio/tedx-medellin.webp",
           "primary": false,
-          "url": "/og/portfolio/tedx-medellin.webp?v=62d4fc693ba6",
-          "version": "62d4fc693ba6",
+          "url": "/og/portfolio/tedx-medellin.webp?v=8f7a776d76f6",
+          "version": "8f7a776d76f6",
           "width": 1200
         }
       ],
@@ -2558,8 +2558,8 @@
           "height": 630,
           "output": "portfolio/tilde-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/tilde-logo.webp?v=093342d4c506",
-          "version": "093342d4c506",
+          "url": "/og/portfolio/tilde-logo.webp?v=388a3f2acd5f",
+          "version": "388a3f2acd5f",
           "width": 1200
         },
         {
@@ -2567,8 +2567,8 @@
           "height": 630,
           "output": "portfolio/tilde.webp",
           "primary": false,
-          "url": "/og/portfolio/tilde.webp?v=093342d4c506",
-          "version": "093342d4c506",
+          "url": "/og/portfolio/tilde.webp?v=388a3f2acd5f",
+          "version": "388a3f2acd5f",
           "width": 1200
         }
       ],
@@ -2584,8 +2584,8 @@
           "height": 630,
           "output": "portfolio/unsaid-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/unsaid-logo.webp?v=2c5808bed145",
-          "version": "2c5808bed145",
+          "url": "/og/portfolio/unsaid-logo.webp?v=a2b7895a6361",
+          "version": "a2b7895a6361",
           "width": 1200
         },
         {
@@ -2593,8 +2593,8 @@
           "height": 630,
           "output": "portfolio/unsaid.webp",
           "primary": false,
-          "url": "/og/portfolio/unsaid.webp?v=2c5808bed145",
-          "version": "2c5808bed145",
+          "url": "/og/portfolio/unsaid.webp?v=a2b7895a6361",
+          "version": "a2b7895a6361",
           "width": 1200
         }
       ],
@@ -2610,8 +2610,8 @@
           "height": 630,
           "output": "portfolio/void-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/void-logo.webp?v=7e6d2b878bb3",
-          "version": "7e6d2b878bb3",
+          "url": "/og/portfolio/void-logo.webp?v=c6d10495c170",
+          "version": "c6d10495c170",
           "width": 1200
         },
         {
@@ -2619,8 +2619,8 @@
           "height": 630,
           "output": "portfolio/void.webp",
           "primary": false,
-          "url": "/og/portfolio/void.webp?v=7e6d2b878bb3",
-          "version": "7e6d2b878bb3",
+          "url": "/og/portfolio/void.webp?v=c6d10495c170",
+          "version": "c6d10495c170",
           "width": 1200
         }
       ],
@@ -2636,8 +2636,8 @@
           "height": 630,
           "output": "portfolio/workscene-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/workscene-logo.webp?v=2eed09c330ed",
-          "version": "2eed09c330ed",
+          "url": "/og/portfolio/workscene-logo.webp?v=03782781e97c",
+          "version": "03782781e97c",
           "width": 1200
         },
         {
@@ -2645,8 +2645,8 @@
           "height": 630,
           "output": "portfolio/workscene.webp",
           "primary": false,
-          "url": "/og/portfolio/workscene.webp?v=2eed09c330ed",
-          "version": "2eed09c330ed",
+          "url": "/og/portfolio/workscene.webp?v=03782781e97c",
+          "version": "03782781e97c",
           "width": 1200
         }
       ],
@@ -2662,8 +2662,8 @@
           "height": 630,
           "output": "portfolio/xgames-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/xgames-logo.webp?v=bdeda4f9fca5",
-          "version": "bdeda4f9fca5",
+          "url": "/og/portfolio/xgames-logo.webp?v=0d585f7e09e1",
+          "version": "0d585f7e09e1",
           "width": 1200
         },
         {
@@ -2671,8 +2671,8 @@
           "height": 630,
           "output": "portfolio/xgames.webp",
           "primary": false,
-          "url": "/og/portfolio/xgames.webp?v=bdeda4f9fca5",
-          "version": "bdeda4f9fca5",
+          "url": "/og/portfolio/xgames.webp?v=0d585f7e09e1",
+          "version": "0d585f7e09e1",
           "width": 1200
         }
       ],
@@ -2688,8 +2688,8 @@
           "height": 630,
           "output": "pages/blog--series--building-a-production-nextjs-app.webp",
           "primary": true,
-          "url": "/og/pages/blog--series--building-a-production-nextjs-app.webp?v=5918a63f3b4c",
-          "version": "5918a63f3b4c",
+          "url": "/og/pages/blog--series--building-a-production-nextjs-app.webp?v=d5ef54bf15b6",
+          "version": "d5ef54bf15b6",
           "width": 1200
         }
       ],
@@ -2705,8 +2705,8 @@
           "height": 630,
           "output": "pages/blog--series--eslint-in-practice.webp",
           "primary": true,
-          "url": "/og/pages/blog--series--eslint-in-practice.webp?v=10835c6bc2fe",
-          "version": "10835c6bc2fe",
+          "url": "/og/pages/blog--series--eslint-in-practice.webp?v=5a7e065f3530",
+          "version": "5a7e065f3530",
           "width": 1200
         }
       ],
@@ -2722,8 +2722,8 @@
           "height": 630,
           "output": "pages/blog--series--the-santi020k-way.webp",
           "primary": true,
-          "url": "/og/pages/blog--series--the-santi020k-way.webp?v=6eadcb2aeae7",
-          "version": "6eadcb2aeae7",
+          "url": "/og/pages/blog--series--the-santi020k-way.webp?v=d1b9691e8c6f",
+          "version": "d1b9691e8c6f",
           "width": 1200
         }
       ],
@@ -2739,8 +2739,8 @@
           "height": 630,
           "output": "pages/technologies--Astro.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Astro.webp?v=fe2d6f0c585e",
-          "version": "fe2d6f0c585e",
+          "url": "/og/pages/technologies--Astro.webp?v=d0f663b8ba8a",
+          "version": "d0f663b8ba8a",
           "width": 1200
         }
       ],
@@ -2756,8 +2756,8 @@
           "height": 630,
           "output": "pages/technologies--Next.js.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Next.js.webp?v=6ff5a9f742e1",
-          "version": "6ff5a9f742e1",
+          "url": "/og/pages/technologies--Next.js.webp?v=dfb7b6718ae5",
+          "version": "dfb7b6718ae5",
           "width": 1200
         }
       ],
@@ -2773,8 +2773,8 @@
           "height": 630,
           "output": "pages/technologies--React.js.webp",
           "primary": true,
-          "url": "/og/pages/technologies--React.js.webp?v=6a8030082d2a",
-          "version": "6a8030082d2a",
+          "url": "/og/pages/technologies--React.js.webp?v=e8131e1f9bac",
+          "version": "e8131e1f9bac",
           "width": 1200
         }
       ],
@@ -2790,8 +2790,8 @@
           "height": 630,
           "output": "pages/technologies--TypeScript.webp",
           "primary": true,
-          "url": "/og/pages/technologies--TypeScript.webp?v=be618c805913",
-          "version": "be618c805913",
+          "url": "/og/pages/technologies--TypeScript.webp?v=01b12468228c",
+          "version": "01b12468228c",
           "width": 1200
         }
       ],
@@ -2807,8 +2807,8 @@
           "height": 630,
           "output": "pages/technologies--Tailwind~20CSS.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Tailwind~20CSS.webp?v=433e94e8c1d2",
-          "version": "433e94e8c1d2",
+          "url": "/og/pages/technologies--Tailwind~20CSS.webp?v=00011723028d",
+          "version": "00011723028d",
           "width": 1200
         }
       ],
@@ -2824,8 +2824,8 @@
           "height": 630,
           "output": "pages/technologies--Hono.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Hono.webp?v=3c3e6ad95345",
-          "version": "3c3e6ad95345",
+          "url": "/og/pages/technologies--Hono.webp?v=457e0d8bdbd2",
+          "version": "457e0d8bdbd2",
           "width": 1200
         }
       ],
@@ -2841,8 +2841,8 @@
           "height": 630,
           "output": "pages/technologies--Cloudflare~20Workers.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Cloudflare~20Workers.webp?v=efb421307afe",
-          "version": "efb421307afe",
+          "url": "/og/pages/technologies--Cloudflare~20Workers.webp?v=9690d6da3f9b",
+          "version": "9690d6da3f9b",
           "width": 1200
         }
       ],
@@ -2858,8 +2858,8 @@
           "height": 630,
           "output": "pages/technologies--Cloudflare~20D1.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Cloudflare~20D1.webp?v=b1fa7708b26a",
-          "version": "b1fa7708b26a",
+          "url": "/og/pages/technologies--Cloudflare~20D1.webp?v=8edebc26ca84",
+          "version": "8edebc26ca84",
           "width": 1200
         }
       ],
@@ -2875,8 +2875,8 @@
           "height": 630,
           "output": "pages/technologies--Zod.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Zod.webp?v=c5658ad2c791",
-          "version": "c5658ad2c791",
+          "url": "/og/pages/technologies--Zod.webp?v=ddd91e23548f",
+          "version": "ddd91e23548f",
           "width": 1200
         }
       ],
@@ -2892,8 +2892,8 @@
           "height": 630,
           "output": "pages/technologies--Turborepo.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Turborepo.webp?v=e148e70f6b8b",
-          "version": "e148e70f6b8b",
+          "url": "/og/pages/technologies--Turborepo.webp?v=6d900883fc95",
+          "version": "6d900883fc95",
           "width": 1200
         }
       ],
@@ -2909,8 +2909,8 @@
           "height": 630,
           "output": "pages/technologies--pnpm.webp",
           "primary": true,
-          "url": "/og/pages/technologies--pnpm.webp?v=bbceed75583e",
-          "version": "bbceed75583e",
+          "url": "/og/pages/technologies--pnpm.webp?v=55cc8e288c6d",
+          "version": "55cc8e288c6d",
           "width": 1200
         }
       ],
@@ -2926,8 +2926,8 @@
           "height": 630,
           "output": "pages/technologies--Accessibility.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Accessibility.webp?v=9d4a5b022671",
-          "version": "9d4a5b022671",
+          "url": "/og/pages/technologies--Accessibility.webp?v=b252ecec195a",
+          "version": "b252ecec195a",
           "width": 1200
         }
       ],
@@ -2943,8 +2943,8 @@
           "height": 630,
           "output": "pages/technologies--Testing.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Testing.webp?v=07e2f998879b",
-          "version": "07e2f998879b",
+          "url": "/og/pages/technologies--Testing.webp?v=147a5de556bb",
+          "version": "147a5de556bb",
           "width": 1200
         }
       ],
@@ -2960,8 +2960,8 @@
           "height": 630,
           "output": "pages/technologies--CI~2FCD.webp",
           "primary": true,
-          "url": "/og/pages/technologies--CI~2FCD.webp?v=e8052ff38ee5",
-          "version": "e8052ff38ee5",
+          "url": "/og/pages/technologies--CI~2FCD.webp?v=4c7f4ce785e9",
+          "version": "4c7f4ce785e9",
           "width": 1200
         }
       ],
@@ -2977,8 +2977,8 @@
           "height": 630,
           "output": "pages/technologies--Monorepo.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Monorepo.webp?v=9de4bd7bd5b4",
-          "version": "9de4bd7bd5b4",
+          "url": "/og/pages/technologies--Monorepo.webp?v=f54720b138ff",
+          "version": "f54720b138ff",
           "width": 1200
         }
       ],
@@ -2994,8 +2994,8 @@
           "height": 630,
           "output": "pages/technologies--Lumen~20UI.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Lumen~20UI.webp?v=1d47a6f5f1d1",
-          "version": "1d47a6f5f1d1",
+          "url": "/og/pages/technologies--Lumen~20UI.webp?v=ede6355e6487",
+          "version": "ede6355e6487",
           "width": 1200
         }
       ],
@@ -3011,8 +3011,8 @@
           "height": 630,
           "output": "pages/technologies--Vitest.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Vitest.webp?v=6e850203869a",
-          "version": "6e850203869a",
+          "url": "/og/pages/technologies--Vitest.webp?v=33c9cdd2b4b2",
+          "version": "33c9cdd2b4b2",
           "width": 1200
         }
       ],
@@ -3028,8 +3028,8 @@
           "height": 630,
           "output": "pages/technologies--Playwright.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Playwright.webp?v=9fe062a49359",
-          "version": "9fe062a49359",
+          "url": "/og/pages/technologies--Playwright.webp?v=fc5a924e75e8",
+          "version": "fc5a924e75e8",
           "width": 1200
         }
       ],
@@ -3045,8 +3045,8 @@
           "height": 630,
           "output": "pages/technologies--Node.js.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Node.js.webp?v=5242c65b6263",
-          "version": "5242c65b6263",
+          "url": "/og/pages/technologies--Node.js.webp?v=a7656c5be41a",
+          "version": "a7656c5be41a",
           "width": 1200
         }
       ],
@@ -3062,8 +3062,8 @@
           "height": 630,
           "output": "pages/technologies--ESLint.webp",
           "primary": true,
-          "url": "/og/pages/technologies--ESLint.webp?v=dae1f063c6b5",
-          "version": "dae1f063c6b5",
+          "url": "/og/pages/technologies--ESLint.webp?v=b26b570fc3f4",
+          "version": "b26b570fc3f4",
           "width": 1200
         }
       ],
@@ -3079,8 +3079,8 @@
           "height": 630,
           "output": "pages/technologies--VS~20Code~20Extension.webp",
           "primary": true,
-          "url": "/og/pages/technologies--VS~20Code~20Extension.webp?v=f2bd6d49007f",
-          "version": "f2bd6d49007f",
+          "url": "/og/pages/technologies--VS~20Code~20Extension.webp?v=7843649bb8d4",
+          "version": "7843649bb8d4",
           "width": 1200
         }
       ],
@@ -3096,8 +3096,8 @@
           "height": 630,
           "output": "pages/technologies--GitHub~20Actions.webp",
           "primary": true,
-          "url": "/og/pages/technologies--GitHub~20Actions.webp?v=d8e310519325",
-          "version": "d8e310519325",
+          "url": "/og/pages/technologies--GitHub~20Actions.webp?v=378b2ea317f3",
+          "version": "378b2ea317f3",
           "width": 1200
         }
       ],
@@ -3113,8 +3113,8 @@
           "height": 630,
           "output": "pages/technologies--Code~20Quality.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Code~20Quality.webp?v=a6259840f490",
-          "version": "a6259840f490",
+          "url": "/og/pages/technologies--Code~20Quality.webp?v=bfbf12b064e7",
+          "version": "bfbf12b064e7",
           "width": 1200
         }
       ],
@@ -3130,8 +3130,8 @@
           "height": 630,
           "output": "pages/technologies--Developer~20Experience~20(DX).webp",
           "primary": true,
-          "url": "/og/pages/technologies--Developer~20Experience~20(DX).webp?v=aa3de0e19502",
-          "version": "aa3de0e19502",
+          "url": "/og/pages/technologies--Developer~20Experience~20(DX).webp?v=d16bc06cafa0",
+          "version": "d16bc06cafa0",
           "width": 1200
         }
       ],
@@ -3147,8 +3147,8 @@
           "height": 630,
           "output": "pages/technologies--Developer~20Documentation.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Developer~20Documentation.webp?v=240bcb99b091",
-          "version": "240bcb99b091",
+          "url": "/og/pages/technologies--Developer~20Documentation.webp?v=d05bf4e9a290",
+          "version": "d05bf4e9a290",
           "width": 1200
         }
       ],
@@ -3164,8 +3164,8 @@
           "height": 630,
           "output": "pages/technologies--Open~20Source.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Open~20Source.webp?v=7d619e7944bd",
-          "version": "7d619e7944bd",
+          "url": "/og/pages/technologies--Open~20Source.webp?v=c60ef39d8cb3",
+          "version": "c60ef39d8cb3",
           "width": 1200
         }
       ],
@@ -3181,8 +3181,8 @@
           "height": 630,
           "output": "pages/technologies--Performance~20Optimization.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Performance~20Optimization.webp?v=96bef0f71253",
-          "version": "96bef0f71253",
+          "url": "/og/pages/technologies--Performance~20Optimization.webp?v=545646bc3847",
+          "version": "545646bc3847",
           "width": 1200
         }
       ],
@@ -3198,8 +3198,8 @@
           "height": 630,
           "output": "pages/technologies--Pawl.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Pawl.webp?v=d7304c08ba1f",
-          "version": "d7304c08ba1f",
+          "url": "/og/pages/technologies--Pawl.webp?v=00a04dff74f7",
+          "version": "00a04dff74f7",
           "width": 1200
         }
       ],
@@ -3215,8 +3215,8 @@
           "height": 630,
           "output": "pages/technologies--Biome.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Biome.webp?v=51dcaa1ffc65",
-          "version": "51dcaa1ffc65",
+          "url": "/og/pages/technologies--Biome.webp?v=5cfd3df33e7b",
+          "version": "5cfd3df33e7b",
           "width": 1200
         }
       ],
@@ -3232,8 +3232,8 @@
           "height": 630,
           "output": "pages/technologies--NPM.webp",
           "primary": true,
-          "url": "/og/pages/technologies--NPM.webp?v=8c7b16c40821",
-          "version": "8c7b16c40821",
+          "url": "/og/pages/technologies--NPM.webp?v=f5733cf26f2b",
+          "version": "f5733cf26f2b",
           "width": 1200
         }
       ],
@@ -3249,8 +3249,8 @@
           "height": 630,
           "output": "pages/technologies--OAuth.webp",
           "primary": true,
-          "url": "/og/pages/technologies--OAuth.webp?v=5636caf56901",
-          "version": "5636caf56901",
+          "url": "/og/pages/technologies--OAuth.webp?v=519e808a9276",
+          "version": "519e808a9276",
           "width": 1200
         }
       ],
@@ -3266,8 +3266,8 @@
           "height": 630,
           "output": "pages/technologies--Model~20Context~20Protocol.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Model~20Context~20Protocol.webp?v=1d458a13730e",
-          "version": "1d458a13730e",
+          "url": "/og/pages/technologies--Model~20Context~20Protocol.webp?v=43255b685363",
+          "version": "43255b685363",
           "width": 1200
         }
       ],
@@ -3283,8 +3283,8 @@
           "height": 630,
           "output": "pages/technologies--Swift.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Swift.webp?v=d254040d51b2",
-          "version": "d254040d51b2",
+          "url": "/og/pages/technologies--Swift.webp?v=d7cba8835f15",
+          "version": "d7cba8835f15",
           "width": 1200
         }
       ],
@@ -3300,8 +3300,8 @@
           "height": 630,
           "output": "pages/technologies--SwiftUI.webp",
           "primary": true,
-          "url": "/og/pages/technologies--SwiftUI.webp?v=dbe72385ccc2",
-          "version": "dbe72385ccc2",
+          "url": "/og/pages/technologies--SwiftUI.webp?v=34e90b827514",
+          "version": "34e90b827514",
           "width": 1200
         }
       ],
@@ -3317,8 +3317,8 @@
           "height": 630,
           "output": "pages/technologies--iOS.webp",
           "primary": true,
-          "url": "/og/pages/technologies--iOS.webp?v=c4a9a0abc3c8",
-          "version": "c4a9a0abc3c8",
+          "url": "/og/pages/technologies--iOS.webp?v=aeaa55ef4ca5",
+          "version": "aeaa55ef4ca5",
           "width": 1200
         }
       ],
@@ -3334,8 +3334,8 @@
           "height": 630,
           "output": "pages/technologies--Android.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Android.webp?v=b9ec40ff8872",
-          "version": "b9ec40ff8872",
+          "url": "/og/pages/technologies--Android.webp?v=a236e921df1d",
+          "version": "a236e921df1d",
           "width": 1200
         }
       ],
@@ -3351,8 +3351,8 @@
           "height": 630,
           "output": "pages/technologies--macOS.webp",
           "primary": true,
-          "url": "/og/pages/technologies--macOS.webp?v=53e24463427a",
-          "version": "53e24463427a",
+          "url": "/og/pages/technologies--macOS.webp?v=5feef613c0f7",
+          "version": "5feef613c0f7",
           "width": 1200
         }
       ],
@@ -3368,8 +3368,8 @@
           "height": 630,
           "output": "pages/technologies--StoreKit.webp",
           "primary": true,
-          "url": "/og/pages/technologies--StoreKit.webp?v=959f8c51e004",
-          "version": "959f8c51e004",
+          "url": "/og/pages/technologies--StoreKit.webp?v=1f571ba4a306",
+          "version": "1f571ba4a306",
           "width": 1200
         }
       ],
@@ -3385,8 +3385,8 @@
           "height": 630,
           "output": "pages/technologies--AI-assisted~20Development.webp",
           "primary": true,
-          "url": "/og/pages/technologies--AI-assisted~20Development.webp?v=34e6cb5fee54",
-          "version": "34e6cb5fee54",
+          "url": "/og/pages/technologies--AI-assisted~20Development.webp?v=f77aee515b04",
+          "version": "f77aee515b04",
           "width": 1200
         }
       ],
@@ -3402,8 +3402,8 @@
           "height": 630,
           "output": "pages/technologies--AppKit.webp",
           "primary": true,
-          "url": "/og/pages/technologies--AppKit.webp?v=0e2bd25f4191",
-          "version": "0e2bd25f4191",
+          "url": "/og/pages/technologies--AppKit.webp?v=de609ac56d4b",
+          "version": "de609ac56d4b",
           "width": 1200
         }
       ],
@@ -3419,8 +3419,8 @@
           "height": 630,
           "output": "pages/technologies--Homebrew.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Homebrew.webp?v=b515b0e777a2",
-          "version": "b515b0e777a2",
+          "url": "/og/pages/technologies--Homebrew.webp?v=bb80d7747e04",
+          "version": "bb80d7747e04",
           "width": 1200
         }
       ],
@@ -3436,8 +3436,8 @@
           "height": 630,
           "output": "pages/technologies--Redux.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Redux.webp?v=a90453a70965",
-          "version": "a90453a70965",
+          "url": "/og/pages/technologies--Redux.webp?v=87f9aabe4e18",
+          "version": "87f9aabe4e18",
           "width": 1200
         }
       ],
@@ -3453,8 +3453,8 @@
           "height": 630,
           "output": "pages/technologies--Redux~20Sagas.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Redux~20Sagas.webp?v=194beefb9589",
-          "version": "194beefb9589",
+          "url": "/og/pages/technologies--Redux~20Sagas.webp?v=35c310a96d00",
+          "version": "35c310a96d00",
           "width": 1200
         }
       ],
@@ -3470,8 +3470,8 @@
           "height": 630,
           "output": "pages/technologies--Styled~20Components.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Styled~20Components.webp?v=92ea6fe5a8b9",
-          "version": "92ea6fe5a8b9",
+          "url": "/og/pages/technologies--Styled~20Components.webp?v=c795e940ea88",
+          "version": "c795e940ea88",
           "width": 1200
         }
       ],
@@ -3487,8 +3487,8 @@
           "height": 630,
           "output": "pages/technologies--JavaScript.webp",
           "primary": true,
-          "url": "/og/pages/technologies--JavaScript.webp?v=249283111b24",
-          "version": "249283111b24",
+          "url": "/og/pages/technologies--JavaScript.webp?v=89ea4fa4da0e",
+          "version": "89ea4fa4da0e",
           "width": 1200
         }
       ],
@@ -3504,8 +3504,8 @@
           "height": 630,
           "output": "pages/technologies--Semantic~20HTML~20~26~20CSS.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Semantic~20HTML~20~26~20CSS.webp?v=7feeac62e406",
-          "version": "7feeac62e406",
+          "url": "/og/pages/technologies--Semantic~20HTML~20~26~20CSS.webp?v=6275908653bd",
+          "version": "6275908653bd",
           "width": 1200
         }
       ],
@@ -3521,8 +3521,8 @@
           "height": 630,
           "output": "pages/technologies--SASS.webp",
           "primary": true,
-          "url": "/og/pages/technologies--SASS.webp?v=3726f94538ca",
-          "version": "3726f94538ca",
+          "url": "/og/pages/technologies--SASS.webp?v=37ffc55aef27",
+          "version": "37ffc55aef27",
           "width": 1200
         }
       ],
@@ -3538,8 +3538,8 @@
           "height": 630,
           "output": "pages/technologies--Git.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Git.webp?v=a10202454786",
-          "version": "a10202454786",
+          "url": "/og/pages/technologies--Git.webp?v=8643c9249b0a",
+          "version": "8643c9249b0a",
           "width": 1200
         }
       ],
@@ -3555,8 +3555,8 @@
           "height": 630,
           "output": "pages/technologies--GitHub.webp",
           "primary": true,
-          "url": "/og/pages/technologies--GitHub.webp?v=eb7af6e4243b",
-          "version": "eb7af6e4243b",
+          "url": "/og/pages/technologies--GitHub.webp?v=83826b827f64",
+          "version": "83826b827f64",
           "width": 1200
         }
       ],
@@ -3572,8 +3572,8 @@
           "height": 630,
           "output": "pages/technologies--Scrum.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Scrum.webp?v=17b01c165357",
-          "version": "17b01c165357",
+          "url": "/og/pages/technologies--Scrum.webp?v=bef7b6917753",
+          "version": "bef7b6917753",
           "width": 1200
         }
       ],
@@ -3589,8 +3589,8 @@
           "height": 630,
           "output": "pages/technologies--Team~20Leadership.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Team~20Leadership.webp?v=4501fcdadc6e",
-          "version": "4501fcdadc6e",
+          "url": "/og/pages/technologies--Team~20Leadership.webp?v=47037796897e",
+          "version": "47037796897e",
           "width": 1200
         }
       ],
@@ -3606,8 +3606,8 @@
           "height": 630,
           "output": "pages/technologies--Jest.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Jest.webp?v=1fe0a60b0c71",
-          "version": "1fe0a60b0c71",
+          "url": "/og/pages/technologies--Jest.webp?v=5561113bf9e5",
+          "version": "5561113bf9e5",
           "width": 1200
         }
       ],
@@ -3623,8 +3623,8 @@
           "height": 630,
           "output": "pages/technologies--Storybook.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Storybook.webp?v=450ede14ee5e",
-          "version": "450ede14ee5e",
+          "url": "/og/pages/technologies--Storybook.webp?v=596c8ccc1c2f",
+          "version": "596c8ccc1c2f",
           "width": 1200
         }
       ],
@@ -3640,8 +3640,8 @@
           "height": 630,
           "output": "pages/technologies--Yup.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Yup.webp?v=82505c7b99ac",
-          "version": "82505c7b99ac",
+          "url": "/og/pages/technologies--Yup.webp?v=525dcf3a2eb1",
+          "version": "525dcf3a2eb1",
           "width": 1200
         }
       ],
@@ -3657,8 +3657,8 @@
           "height": 630,
           "output": "pages/technologies--Sentry.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Sentry.webp?v=f286da8b323a",
-          "version": "f286da8b323a",
+          "url": "/og/pages/technologies--Sentry.webp?v=4d094bcfe4ca",
+          "version": "4d094bcfe4ca",
           "width": 1200
         }
       ],
@@ -3674,8 +3674,8 @@
           "height": 630,
           "output": "pages/technologies--Rust.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Rust.webp?v=89914cd381bf",
-          "version": "89914cd381bf",
+          "url": "/og/pages/technologies--Rust.webp?v=cbc7e4ea162c",
+          "version": "cbc7e4ea162c",
           "width": 1200
         }
       ],
@@ -3691,8 +3691,8 @@
           "height": 630,
           "output": "pages/technologies--Localization.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Localization.webp?v=50ac92962f6e",
-          "version": "50ac92962f6e",
+          "url": "/og/pages/technologies--Localization.webp?v=4cfddc4005b8",
+          "version": "4cfddc4005b8",
           "width": 1200
         }
       ],
@@ -3708,8 +3708,8 @@
           "height": 630,
           "output": "pages/technologies--Expo.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Expo.webp?v=373a5252271d",
-          "version": "373a5252271d",
+          "url": "/og/pages/technologies--Expo.webp?v=daf1bc4ede7d",
+          "version": "daf1bc4ede7d",
           "width": 1200
         }
       ],
@@ -3725,8 +3725,8 @@
           "height": 630,
           "output": "pages/technologies--i18next.webp",
           "primary": true,
-          "url": "/og/pages/technologies--i18next.webp?v=5a53c4d2ce32",
-          "version": "5a53c4d2ce32",
+          "url": "/og/pages/technologies--i18next.webp?v=bda6323bb65e",
+          "version": "bda6323bb65e",
           "width": 1200
         }
       ],
@@ -3742,8 +3742,8 @@
           "height": 630,
           "output": "pages/technologies--WordPress.webp",
           "primary": true,
-          "url": "/og/pages/technologies--WordPress.webp?v=9e2923cc90b6",
-          "version": "9e2923cc90b6",
+          "url": "/og/pages/technologies--WordPress.webp?v=4f48c4f67e07",
+          "version": "4f48c4f67e07",
           "width": 1200
         }
       ],
@@ -3759,8 +3759,8 @@
           "height": 630,
           "output": "pages/technologies--PHP.webp",
           "primary": true,
-          "url": "/og/pages/technologies--PHP.webp?v=eaf5c2ad7ce5",
-          "version": "eaf5c2ad7ce5",
+          "url": "/og/pages/technologies--PHP.webp?v=73c849052a6b",
+          "version": "73c849052a6b",
           "width": 1200
         }
       ],
@@ -3776,8 +3776,8 @@
           "height": 630,
           "output": "pages/technologies--PostgreSQL.webp",
           "primary": true,
-          "url": "/og/pages/technologies--PostgreSQL.webp?v=a08ea94a9afa",
-          "version": "a08ea94a9afa",
+          "url": "/og/pages/technologies--PostgreSQL.webp?v=4a97399de5f6",
+          "version": "4a97399de5f6",
           "width": 1200
         }
       ],
@@ -3793,8 +3793,8 @@
           "height": 630,
           "output": "pages/technologies--Linux.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Linux.webp?v=d70cfaafd6a4",
-          "version": "d70cfaafd6a4",
+          "url": "/og/pages/technologies--Linux.webp?v=c5820ece8396",
+          "version": "c5820ece8396",
           "width": 1200
         }
       ],
@@ -3810,8 +3810,8 @@
           "height": 630,
           "output": "pages/technologies--SEO.webp",
           "primary": true,
-          "url": "/og/pages/technologies--SEO.webp?v=6fae6cf4b37b",
-          "version": "6fae6cf4b37b",
+          "url": "/og/pages/technologies--SEO.webp?v=dc3d53194c00",
+          "version": "dc3d53194c00",
           "width": 1200
         }
       ],
@@ -3827,8 +3827,8 @@
           "height": 630,
           "output": "pages/technologies--Figma.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Figma.webp?v=c3f5114a165d",
-          "version": "c3f5114a165d",
+          "url": "/og/pages/technologies--Figma.webp?v=de10ea7d6f21",
+          "version": "de10ea7d6f21",
           "width": 1200
         }
       ],
@@ -3844,8 +3844,8 @@
           "height": 630,
           "output": "pages/technologies--React~20Native.webp",
           "primary": true,
-          "url": "/og/pages/technologies--React~20Native.webp?v=a6ee1e3cac27",
-          "version": "a6ee1e3cac27",
+          "url": "/og/pages/technologies--React~20Native.webp?v=7eec9d3701b3",
+          "version": "7eec9d3701b3",
           "width": 1200
         }
       ],
@@ -3861,8 +3861,8 @@
           "height": 630,
           "output": "pages/technologies--AWS.webp",
           "primary": true,
-          "url": "/og/pages/technologies--AWS.webp?v=7d64898b05c0",
-          "version": "7d64898b05c0",
+          "url": "/og/pages/technologies--AWS.webp?v=d4b007bb95f0",
+          "version": "d4b007bb95f0",
           "width": 1200
         }
       ],
@@ -3878,8 +3878,8 @@
           "height": 630,
           "output": "pages/technologies--Socket.io.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Socket.io.webp?v=3e7d14e4a619",
-          "version": "3e7d14e4a619",
+          "url": "/og/pages/technologies--Socket.io.webp?v=3d07e3c9aac6",
+          "version": "3d07e3c9aac6",
           "width": 1200
         }
       ],
@@ -3895,8 +3895,8 @@
           "height": 630,
           "output": "pages/technologies--Docker.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Docker.webp?v=fec89bb0bdf0",
-          "version": "fec89bb0bdf0",
+          "url": "/og/pages/technologies--Docker.webp?v=3fbd2c7119ae",
+          "version": "3fbd2c7119ae",
           "width": 1200
         }
       ],
@@ -3912,8 +3912,8 @@
           "height": 630,
           "output": "pages/technologies--Lighthouse.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Lighthouse.webp?v=93b3944a5a05",
-          "version": "93b3944a5a05",
+          "url": "/og/pages/technologies--Lighthouse.webp?v=0667a85ad862",
+          "version": "0667a85ad862",
           "width": 1200
         }
       ],
@@ -3929,8 +3929,8 @@
           "height": 630,
           "output": "pages/technologies--Web~20Vitals.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Web~20Vitals.webp?v=02e5d5bc7a29",
-          "version": "02e5d5bc7a29",
+          "url": "/og/pages/technologies--Web~20Vitals.webp?v=58e789bf9b9c",
+          "version": "58e789bf9b9c",
           "width": 1200
         }
       ],
@@ -3946,8 +3946,8 @@
           "height": 630,
           "output": "pages/technologies--React~20Hook~20Form.webp",
           "primary": true,
-          "url": "/og/pages/technologies--React~20Hook~20Form.webp?v=f3d3af1cdf9b",
-          "version": "f3d3af1cdf9b",
+          "url": "/og/pages/technologies--React~20Hook~20Form.webp?v=07251b57e0f6",
+          "version": "07251b57e0f6",
           "width": 1200
         }
       ],
@@ -3963,8 +3963,8 @@
           "height": 630,
           "output": "pages/technologies--Prettier.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Prettier.webp?v=97b0581640f6",
-          "version": "97b0581640f6",
+          "url": "/og/pages/technologies--Prettier.webp?v=c90b1e536138",
+          "version": "c90b1e536138",
           "width": 1200
         }
       ],
@@ -3980,8 +3980,8 @@
           "height": 630,
           "output": "pages/es--history.webp",
           "primary": true,
-          "url": "/og/pages/es--history.webp?v=1202c013b3bf",
-          "version": "1202c013b3bf",
+          "url": "/og/pages/es--history.webp?v=bef2e3364b33",
+          "version": "bef2e3364b33",
           "width": 1200
         }
       ],
@@ -3997,8 +3997,8 @@
           "height": 630,
           "output": "pages/es--travel.webp",
           "primary": true,
-          "url": "/og/pages/es--travel.webp?v=6bb60cb418b8",
-          "version": "6bb60cb418b8",
+          "url": "/og/pages/es--travel.webp?v=3c5b93fcf75e",
+          "version": "3c5b93fcf75e",
           "width": 1200
         }
       ],
@@ -4014,8 +4014,8 @@
           "height": 630,
           "output": "pages/es.webp",
           "primary": true,
-          "url": "/og/pages/es.webp?v=f9cc32d250a2",
-          "version": "f9cc32d250a2",
+          "url": "/og/pages/es.webp?v=eca46ecd7165",
+          "version": "eca46ecd7165",
           "width": 1200
         }
       ],
@@ -4031,8 +4031,8 @@
           "height": 630,
           "output": "pages/es--about.webp",
           "primary": true,
-          "url": "/og/pages/es--about.webp?v=c9eb9c14a170",
-          "version": "c9eb9c14a170",
+          "url": "/og/pages/es--about.webp?v=e8ed89a865e9",
+          "version": "e8ed89a865e9",
           "width": 1200
         }
       ],
@@ -4048,8 +4048,8 @@
           "height": 630,
           "output": "pages/es--blog.webp",
           "primary": true,
-          "url": "/og/pages/es--blog.webp?v=f7384505a220",
-          "version": "f7384505a220",
+          "url": "/og/pages/es--blog.webp?v=2dd9863ace4d",
+          "version": "2dd9863ace4d",
           "width": 1200
         }
       ],
@@ -4065,8 +4065,8 @@
           "height": 630,
           "output": "pages/es--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/es--developer-experience.webp?v=879d04369656",
-          "version": "879d04369656",
+          "url": "/og/pages/es--developer-experience.webp?v=d70c1984c35b",
+          "version": "d70c1984c35b",
           "width": 1200
         }
       ],
@@ -4082,8 +4082,8 @@
           "height": 630,
           "output": "pages/es--blog--series.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--series.webp?v=fb8cf96cf79c",
-          "version": "fb8cf96cf79c",
+          "url": "/og/pages/es--blog--series.webp?v=21db001f81aa",
+          "version": "21db001f81aa",
           "width": 1200
         }
       ],
@@ -4099,8 +4099,8 @@
           "height": 630,
           "output": "pages/es--blog--tags.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags.webp?v=a8f86e3b1e89",
-          "version": "a8f86e3b1e89",
+          "url": "/og/pages/es--blog--tags.webp?v=dc74fbb172b3",
+          "version": "dc74fbb172b3",
           "width": 1200
         }
       ],
@@ -4116,8 +4116,8 @@
           "height": 630,
           "output": "pages/es--portfolio.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio.webp?v=fca1b69b7a6f",
-          "version": "fca1b69b7a6f",
+          "url": "/og/pages/es--portfolio.webp?v=c72abb094f52",
+          "version": "c72abb094f52",
           "width": 1200
         }
       ],
@@ -4133,8 +4133,8 @@
           "height": 630,
           "output": "pages/es--work.webp",
           "primary": true,
-          "url": "/og/pages/es--work.webp?v=f1baefff4927",
-          "version": "f1baefff4927",
+          "url": "/og/pages/es--work.webp?v=c8acd6d38ae0",
+          "version": "c8acd6d38ae0",
           "width": 1200
         }
       ],
@@ -4150,8 +4150,8 @@
           "height": 630,
           "output": "pages/es--projects.webp",
           "primary": true,
-          "url": "/og/pages/es--projects.webp?v=af39211b5c6a",
-          "version": "af39211b5c6a",
+          "url": "/og/pages/es--projects.webp?v=ad33667e0a8d",
+          "version": "ad33667e0a8d",
           "width": 1200
         }
       ],
@@ -4167,8 +4167,8 @@
           "height": 630,
           "output": "pages/es--resume.webp",
           "primary": true,
-          "url": "/og/pages/es--resume.webp?v=438a4f2d6548",
-          "version": "438a4f2d6548",
+          "url": "/og/pages/es--resume.webp?v=ab055e40fc5f",
+          "version": "ab055e40fc5f",
           "width": 1200
         }
       ],
@@ -4184,8 +4184,8 @@
           "height": 630,
           "output": "pages/es--speaking.webp",
           "primary": true,
-          "url": "/og/pages/es--speaking.webp?v=936e8f9c6e7c",
-          "version": "936e8f9c6e7c",
+          "url": "/og/pages/es--speaking.webp?v=b53e89ff6c7a",
+          "version": "b53e89ff6c7a",
           "width": 1200
         }
       ],
@@ -4201,8 +4201,8 @@
           "height": 630,
           "output": "pages/es--technologies.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies.webp?v=15310304d844",
-          "version": "15310304d844",
+          "url": "/og/pages/es--technologies.webp?v=4b90b74507b4",
+          "version": "4b90b74507b4",
           "width": 1200
         }
       ],
@@ -4218,8 +4218,8 @@
           "height": 630,
           "output": "pages/es--accessibility.webp",
           "primary": true,
-          "url": "/og/pages/es--accessibility.webp?v=45ce7d448b91",
-          "version": "45ce7d448b91",
+          "url": "/og/pages/es--accessibility.webp?v=7b013cbb404e",
+          "version": "7b013cbb404e",
           "width": 1200
         }
       ],
@@ -4235,8 +4235,8 @@
           "height": 630,
           "output": "pages/es--now.webp",
           "primary": true,
-          "url": "/og/pages/es--now.webp?v=5a60527b422e",
-          "version": "5a60527b422e",
+          "url": "/og/pages/es--now.webp?v=a25f15aee0f1",
+          "version": "a25f15aee0f1",
           "width": 1200
         }
       ],
@@ -4252,8 +4252,8 @@
           "height": 630,
           "output": "pages/es--uses.webp",
           "primary": true,
-          "url": "/og/pages/es--uses.webp?v=37f1e542f175",
-          "version": "37f1e542f175",
+          "url": "/og/pages/es--uses.webp?v=3ac44fa63d2c",
+          "version": "3ac44fa63d2c",
           "width": 1200
         }
       ],
@@ -4269,8 +4269,8 @@
           "height": 630,
           "output": "pages/es--privacy.webp",
           "primary": true,
-          "url": "/og/pages/es--privacy.webp?v=c20ba8cccfca",
-          "version": "c20ba8cccfca",
+          "url": "/og/pages/es--privacy.webp?v=91034dfe26fa",
+          "version": "91034dfe26fa",
           "width": 1200
         }
       ],
@@ -4286,8 +4286,8 @@
           "height": 630,
           "output": "pages/es--terms.webp",
           "primary": true,
-          "url": "/og/pages/es--terms.webp?v=c6144f03d7a9",
-          "version": "c6144f03d7a9",
+          "url": "/og/pages/es--terms.webp?v=5efdca55ad83",
+          "version": "5efdca55ad83",
           "width": 1200
         }
       ],
@@ -4303,8 +4303,8 @@
           "height": 630,
           "output": "pages/es--work-with-me.webp",
           "primary": true,
-          "url": "/og/pages/es--work-with-me.webp?v=dce528f4c4f6",
-          "version": "dce528f4c4f6",
+          "url": "/og/pages/es--work-with-me.webp?v=a3ce0f5ceaa7",
+          "version": "a3ce0f5ceaa7",
           "width": 1200
         }
       ],
@@ -4320,8 +4320,8 @@
           "height": 630,
           "output": "pages/es--blog--atomic-module-component-structure-for-react.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--atomic-module-component-structure-for-react.webp?v=4ae1806da07d",
-          "version": "4ae1806da07d",
+          "url": "/og/pages/es--blog--atomic-module-component-structure-for-react.webp?v=9896ce1319b6",
+          "version": "9896ce1319b6",
           "width": 1200
         }
       ],
@@ -4337,8 +4337,8 @@
           "height": 630,
           "output": "pages/es--blog--authentication-and-authorization-in-next-js-applications-with-supabase.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--authentication-and-authorization-in-next-js-applications-with-supabase.webp?v=c739aadd82ef",
-          "version": "c739aadd82ef",
+          "url": "/og/pages/es--blog--authentication-and-authorization-in-next-js-applications-with-supabase.webp?v=60f93006c14a",
+          "version": "60f93006c14a",
           "width": 1200
         }
       ],
@@ -4354,8 +4354,8 @@
           "height": 630,
           "output": "pages/es--blog--boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp?v=e8a1fa987356",
-          "version": "e8a1fa987356",
+          "url": "/og/pages/es--blog--boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp?v=48f475c13371",
+          "version": "48f475c13371",
           "width": 1200
         }
       ],
@@ -4371,8 +4371,8 @@
           "height": 630,
           "output": "pages/es--blog--building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp?v=783a923b60da",
-          "version": "783a923b60da",
+          "url": "/og/pages/es--blog--building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp?v=53fc12ab2766",
+          "version": "53fc12ab2766",
           "width": 1200
         }
       ],
@@ -4388,8 +4388,8 @@
           "height": 630,
           "output": "pages/es--blog--configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp?v=c22e33cea071",
-          "version": "c22e33cea071",
+          "url": "/og/pages/es--blog--configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp?v=a6d91e5455cc",
+          "version": "a6d91e5455cc",
           "width": 1200
         }
       ],
@@ -4405,8 +4405,8 @@
           "height": 630,
           "output": "pages/es--blog--continuous-integration-and-deployment-for-next-js-projects.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--continuous-integration-and-deployment-for-next-js-projects.webp?v=17d5f3fb3ed2",
-          "version": "17d5f3fb3ed2",
+          "url": "/og/pages/es--blog--continuous-integration-and-deployment-for-next-js-projects.webp?v=c49f1f452ea0",
+          "version": "c49f1f452ea0",
           "width": 1200
         }
       ],
@@ -4422,8 +4422,8 @@
           "height": 630,
           "output": "pages/es--blog--development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp?v=0be7116ba3a2",
-          "version": "0be7116ba3a2",
+          "url": "/og/pages/es--blog--development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp?v=a3922fe363f4",
+          "version": "a3922fe363f4",
           "width": 1200
         }
       ],
@@ -4439,8 +4439,8 @@
           "height": 630,
           "output": "pages/es--blog--migrate-eslint-8-or-less-to-eslint-9.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--migrate-eslint-8-or-less-to-eslint-9.webp?v=dc4a302c9c34",
-          "version": "dc4a302c9c34",
+          "url": "/og/pages/es--blog--migrate-eslint-8-or-less-to-eslint-9.webp?v=72f04553e0fa",
+          "version": "72f04553e0fa",
           "width": 1200
         }
       ],
@@ -4456,8 +4456,8 @@
           "height": 630,
           "output": "pages/es--blog--skin-in-the-game-for-software-teams.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--skin-in-the-game-for-software-teams.webp?v=2f07dcee6fda",
-          "version": "2f07dcee6fda",
+          "url": "/og/pages/es--blog--skin-in-the-game-for-software-teams.webp?v=ea90303ca58b",
+          "version": "ea90303ca58b",
           "width": 1200
         }
       ],
@@ -4473,8 +4473,8 @@
           "height": 630,
           "output": "pages/es--blog--storybook-in-action-with-next-js-tailwind-and-typescript.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--storybook-in-action-with-next-js-tailwind-and-typescript.webp?v=d3caf4514e80",
-          "version": "d3caf4514e80",
+          "url": "/og/pages/es--blog--storybook-in-action-with-next-js-tailwind-and-typescript.webp?v=412e6f74185c",
+          "version": "412e6f74185c",
           "width": 1200
         }
       ],
@@ -4490,8 +4490,8 @@
           "height": 630,
           "output": "pages/es--blog--testing-react-components-with-vitest-and-react-testing-library.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--testing-react-components-with-vitest-and-react-testing-library.webp?v=fdc7fe552d22",
-          "version": "fdc7fe552d22",
+          "url": "/og/pages/es--blog--testing-react-components-with-vitest-and-react-testing-library.webp?v=343b293b669b",
+          "version": "343b293b669b",
           "width": 1200
         }
       ],
@@ -4507,8 +4507,8 @@
           "height": 630,
           "output": "pages/es--blog--a-release-process-that-reduces-drama.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--a-release-process-that-reduces-drama.webp?v=c846db53de61",
-          "version": "c846db53de61",
+          "url": "/og/pages/es--blog--a-release-process-that-reduces-drama.webp?v=52689289a675",
+          "version": "52689289a675",
           "width": 1200
         }
       ],
@@ -4524,8 +4524,8 @@
           "height": 630,
           "output": "pages/es--blog--avoid-inverted-conditionals-when-clarity-matters.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--avoid-inverted-conditionals-when-clarity-matters.webp?v=e7cd83b768f3",
-          "version": "e7cd83b768f3",
+          "url": "/og/pages/es--blog--avoid-inverted-conditionals-when-clarity-matters.webp?v=0eade54a0412",
+          "version": "0eade54a0412",
           "width": 1200
         }
       ],
@@ -4541,8 +4541,8 @@
           "height": 630,
           "output": "pages/es--blog--avoid-magic-strings-in-typescript-and-javascript.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--avoid-magic-strings-in-typescript-and-javascript.webp?v=579f4d70acc0",
-          "version": "579f4d70acc0",
+          "url": "/og/pages/es--blog--avoid-magic-strings-in-typescript-and-javascript.webp?v=a5cae8111b4a",
+          "version": "a5cae8111b4a",
           "width": 1200
         }
       ],
@@ -4558,8 +4558,8 @@
           "height": 630,
           "output": "pages/es--blog--code-standards-that-scale-with-a-team.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--code-standards-that-scale-with-a-team.webp?v=400e75f30b22",
-          "version": "400e75f30b22",
+          "url": "/og/pages/es--blog--code-standards-that-scale-with-a-team.webp?v=dd75dc193b7a",
+          "version": "dd75dc193b7a",
           "width": 1200
         }
       ],
@@ -4575,8 +4575,8 @@
           "height": 630,
           "output": "pages/es--blog--common-code-pitfalls-that-signal-maintenance-risk.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--common-code-pitfalls-that-signal-maintenance-risk.webp?v=da91a00e9ee6",
-          "version": "da91a00e9ee6",
+          "url": "/og/pages/es--blog--common-code-pitfalls-that-signal-maintenance-risk.webp?v=d283ffae62a7",
+          "version": "d283ffae62a7",
           "width": 1200
         }
       ],
@@ -4592,8 +4592,8 @@
           "height": 630,
           "output": "pages/es--blog--git-best-practices-for-calm-collaboration.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--git-best-practices-for-calm-collaboration.webp?v=2f4fe2081d04",
-          "version": "2f4fe2081d04",
+          "url": "/og/pages/es--blog--git-best-practices-for-calm-collaboration.webp?v=8a1d88bb733e",
+          "version": "8a1d88bb733e",
           "width": 1200
         }
       ],
@@ -4609,8 +4609,8 @@
           "height": 630,
           "output": "pages/es--blog--responsive-design-standards-that-scale-across-components.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--responsive-design-standards-that-scale-across-components.webp?v=e8df2d019c06",
-          "version": "e8df2d019c06",
+          "url": "/og/pages/es--blog--responsive-design-standards-that-scale-across-components.webp?v=b234bc4d9387",
+          "version": "b234bc4d9387",
           "width": 1200
         }
       ],
@@ -4626,8 +4626,8 @@
           "height": 630,
           "output": "pages/es--blog--write-better-review-feedback-with-conventional-comments.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--write-better-review-feedback-with-conventional-comments.webp?v=04173aea923d",
-          "version": "04173aea923d",
+          "url": "/og/pages/es--blog--write-better-review-feedback-with-conventional-comments.webp?v=bdc8d9e69557",
+          "version": "bdc8d9e69557",
           "width": 1200
         }
       ],
@@ -4643,8 +4643,8 @@
           "height": 630,
           "output": "pages/es--blog--a-successful-astro-build-can-still-miss-alt-text.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--a-successful-astro-build-can-still-miss-alt-text.webp?v=f64076fed938",
-          "version": "f64076fed938",
+          "url": "/og/pages/es--blog--a-successful-astro-build-can-still-miss-alt-text.webp?v=3f736ea790d8",
+          "version": "3f736ea790d8",
           "width": 1200
         }
       ],
@@ -4660,8 +4660,8 @@
           "height": 630,
           "output": "pages/es--blog--ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp?v=f644f5bab2e5",
-          "version": "f644f5bab2e5",
+          "url": "/og/pages/es--blog--ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp?v=826799a613ef",
+          "version": "826799a613ef",
           "width": 1200
         }
       ],
@@ -4677,8 +4677,8 @@
           "height": 630,
           "output": "pages/es--blog--astro-and-alpine-patterns-for-fast-content-heavy-sites.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--astro-and-alpine-patterns-for-fast-content-heavy-sites.webp?v=3e0717d3ae87",
-          "version": "3e0717d3ae87",
+          "url": "/og/pages/es--blog--astro-and-alpine-patterns-for-fast-content-heavy-sites.webp?v=e93f8801d812",
+          "version": "e93f8801d812",
           "width": 1200
         }
       ],
@@ -4694,8 +4694,8 @@
           "height": 630,
           "output": "pages/es--blog--astro-doctor-announcement.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--astro-doctor-announcement.webp?v=3e7f493c94fd",
-          "version": "3e7f493c94fd",
+          "url": "/og/pages/es--blog--astro-doctor-announcement.webp?v=aad9a9601a7c",
+          "version": "aad9a9601a7c",
           "width": 1200
         }
       ],
@@ -4711,8 +4711,8 @@
           "height": 630,
           "output": "pages/es--blog--between-contractions-sync-critical-path.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--between-contractions-sync-critical-path.webp?v=8693d3aa53de",
-          "version": "8693d3aa53de",
+          "url": "/og/pages/es--blog--between-contractions-sync-critical-path.webp?v=f3b7646e8ef7",
+          "version": "f3b7646e8ef7",
           "width": 1200
         }
       ],
@@ -4728,8 +4728,8 @@
           "height": 630,
           "output": "pages/es--blog--building-a-whatsapp-sticker-gallery.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--building-a-whatsapp-sticker-gallery.webp?v=fbaa17d3d0b8",
-          "version": "fbaa17d3d0b8",
+          "url": "/og/pages/es--blog--building-a-whatsapp-sticker-gallery.webp?v=e6b553dbcf34",
+          "version": "e6b553dbcf34",
           "width": 1200
         }
       ],
@@ -4745,8 +4745,8 @@
           "height": 630,
           "output": "pages/es--blog--building-aaronmgz-as-a-family-platform.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--building-aaronmgz-as-a-family-platform.webp?v=8efe823a2b45",
-          "version": "8efe823a2b45",
+          "url": "/og/pages/es--blog--building-aaronmgz-as-a-family-platform.webp?v=8e3791bf814d",
+          "version": "8e3791bf814d",
           "width": 1200
         }
       ],
@@ -4762,8 +4762,8 @@
           "height": 630,
           "output": "pages/es--blog--building-roadscore-offline-road-trip-game.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--building-roadscore-offline-road-trip-game.webp?v=1042a376fdc6",
-          "version": "1042a376fdc6",
+          "url": "/og/pages/es--blog--building-roadscore-offline-road-trip-game.webp?v=04f8e5dcd555",
+          "version": "04f8e5dcd555",
           "width": 1200
         }
       ],
@@ -4779,8 +4779,8 @@
           "height": 630,
           "output": "pages/es--blog--building-santi020k-developer-tool-ecosystem.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--building-santi020k-developer-tool-ecosystem.webp?v=3fbb93a12768",
-          "version": "3fbb93a12768",
+          "url": "/og/pages/es--blog--building-santi020k-developer-tool-ecosystem.webp?v=b4c828a5b3f7",
+          "version": "b4c828a5b3f7",
           "width": 1200
         }
       ],
@@ -4796,8 +4796,8 @@
           "height": 630,
           "output": "pages/es--blog--coolstead-safety-first-mac-cooling.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--coolstead-safety-first-mac-cooling.webp?v=e5fb3ca8f3e4",
-          "version": "e5fb3ca8f3e4",
+          "url": "/og/pages/es--blog--coolstead-safety-first-mac-cooling.webp?v=b3ced0fe3ba6",
+          "version": "b3ced0fe3ba6",
           "width": 1200
         }
       ],
@@ -4813,8 +4813,8 @@
           "height": 630,
           "output": "pages/es--blog--coolstead-v2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--coolstead-v2.webp?v=26cc23ebdb1f",
-          "version": "26cc23ebdb1f",
+          "url": "/og/pages/es--blog--coolstead-v2.webp?v=cbc33905071c",
+          "version": "cbc33905071c",
           "width": 1200
         }
       ],
@@ -4830,8 +4830,8 @@
           "height": 630,
           "output": "pages/es--blog--dep-beacon-vscode-extension.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--dep-beacon-vscode-extension.webp?v=f5c44960803f",
-          "version": "f5c44960803f",
+          "url": "/og/pages/es--blog--dep-beacon-vscode-extension.webp?v=7a51eee3ecf0",
+          "version": "7a51eee3ecf0",
           "width": 1200
         }
       ],
@@ -4847,8 +4847,8 @@
           "height": 630,
           "output": "pages/es--blog--designing-eslint-packages-teams-actually-adopt.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--designing-eslint-packages-teams-actually-adopt.webp?v=3d1ce19981b2",
-          "version": "3d1ce19981b2",
+          "url": "/og/pages/es--blog--designing-eslint-packages-teams-actually-adopt.webp?v=45259a291407",
+          "version": "45259a291407",
           "width": 1200
         }
       ],
@@ -4864,8 +4864,8 @@
           "height": 630,
           "output": "pages/es--blog--deterministic-open-graph-images-without-design-lock-in.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--deterministic-open-graph-images-without-design-lock-in.webp?v=a75a23c97e4f",
-          "version": "a75a23c97e4f",
+          "url": "/og/pages/es--blog--deterministic-open-graph-images-without-design-lock-in.webp?v=0a5c431191b9",
+          "version": "0a5c431191b9",
           "width": 1200
         }
       ],
@@ -4881,8 +4881,8 @@
           "height": 630,
           "output": "pages/es--blog--eslint-config-basic-version-2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--eslint-config-basic-version-2.webp?v=85686627526c",
-          "version": "85686627526c",
+          "url": "/og/pages/es--blog--eslint-config-basic-version-2.webp?v=16e6b8f9a29c",
+          "version": "16e6b8f9a29c",
           "width": 1200
         }
       ],
@@ -4898,8 +4898,8 @@
           "height": 630,
           "output": "pages/es--blog--expanding-santi020k-theme-to-the-terminal.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--expanding-santi020k-theme-to-the-terminal.webp?v=a0ab98f0ed53",
-          "version": "a0ab98f0ed53",
+          "url": "/og/pages/es--blog--expanding-santi020k-theme-to-the-terminal.webp?v=aaa8927dc858",
+          "version": "aaa8927dc858",
           "width": 1200
         }
       ],
@@ -4915,8 +4915,8 @@
           "height": 630,
           "output": "pages/es--blog--flash-xteink-x4-international-firmware.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--flash-xteink-x4-international-firmware.webp?v=0c34bb7b23b6",
-          "version": "0c34bb7b23b6",
+          "url": "/og/pages/es--blog--flash-xteink-x4-international-firmware.webp?v=66935620ead1",
+          "version": "66935620ead1",
           "width": 1200
         }
       ],
@@ -4932,8 +4932,8 @@
           "height": 630,
           "output": "pages/es--blog--from-eslint-config-basic-to-pawl.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--from-eslint-config-basic-to-pawl.webp?v=17f285d1ee93",
-          "version": "17f285d1ee93",
+          "url": "/og/pages/es--blog--from-eslint-config-basic-to-pawl.webp?v=fc8ca3d7cc9c",
+          "version": "fc8ca3d7cc9c",
           "width": 1200
         }
       ],
@@ -4949,8 +4949,8 @@
           "height": 630,
           "output": "pages/es--blog--how-i-got-my-paraguayan-residency.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--how-i-got-my-paraguayan-residency.webp?v=b07277cb2e2e",
-          "version": "b07277cb2e2e",
+          "url": "/og/pages/es--blog--how-i-got-my-paraguayan-residency.webp?v=fece4acc2930",
+          "version": "fece4acc2930",
           "width": 1200
         }
       ],
@@ -4966,8 +4966,8 @@
           "height": 630,
           "output": "pages/es--blog--lumen-ui-one-system-three-frameworks.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--lumen-ui-one-system-three-frameworks.webp?v=adc6402fb1bb",
-          "version": "adc6402fb1bb",
+          "url": "/og/pages/es--blog--lumen-ui-one-system-three-frameworks.webp?v=b8e25de4082c",
+          "version": "b8e25de4082c",
           "width": 1200
         }
       ],
@@ -4983,8 +4983,8 @@
           "height": 630,
           "output": "pages/es--blog--muted-commands-make-ai-automation-faster-and-cheaper.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--muted-commands-make-ai-automation-faster-and-cheaper.webp?v=5e3af5201fd8",
-          "version": "5e3af5201fd8",
+          "url": "/og/pages/es--blog--muted-commands-make-ai-automation-faster-and-cheaper.webp?v=05785aface47",
+          "version": "05785aface47",
           "width": 1200
         }
       ],
@@ -5000,8 +5000,8 @@
           "height": 630,
           "output": "pages/es--blog--one-mac-app-two-accounts.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--one-mac-app-two-accounts.webp?v=4d913898477a",
-          "version": "4d913898477a",
+          "url": "/og/pages/es--blog--one-mac-app-two-accounts.webp?v=3ee71150ae0f",
+          "version": "3ee71150ae0f",
           "width": 1200
         }
       ],
@@ -5017,8 +5017,8 @@
           "height": 630,
           "output": "pages/es--blog--one-quality-command-across-polyglot-repositories.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--one-quality-command-across-polyglot-repositories.webp?v=fb8a474eaba4",
-          "version": "fb8a474eaba4",
+          "url": "/og/pages/es--blog--one-quality-command-across-polyglot-repositories.webp?v=c37c37bac560",
+          "version": "c37c37bac560",
           "width": 1200
         }
       ],
@@ -5034,8 +5034,8 @@
           "height": 630,
           "output": "pages/es--blog--open-sourcing-santi020k-auth-cloudflare.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--open-sourcing-santi020k-auth-cloudflare.webp?v=299e9cdd1d0d",
-          "version": "299e9cdd1d0d",
+          "url": "/og/pages/es--blog--open-sourcing-santi020k-auth-cloudflare.webp?v=4883e0442a5c",
+          "version": "4883e0442a5c",
           "width": 1200
         }
       ],
@@ -5051,8 +5051,8 @@
           "height": 630,
           "output": "pages/es--blog--playwright-accessibility-checks-that-teams-keep-running.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--playwright-accessibility-checks-that-teams-keep-running.webp?v=63728c63ced5",
-          "version": "63728c63ced5",
+          "url": "/og/pages/es--blog--playwright-accessibility-checks-that-teams-keep-running.webp?v=0551a28e980d",
+          "version": "0551a28e980d",
           "width": 1200
         }
       ],
@@ -5068,8 +5068,8 @@
           "height": 630,
           "output": "pages/es--blog--postlens-2-is-live.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--postlens-2-is-live.webp?v=54f04bc88e66",
-          "version": "54f04bc88e66",
+          "url": "/og/pages/es--blog--postlens-2-is-live.webp?v=020918574515",
+          "version": "020918574515",
           "width": 1200
         }
       ],
@@ -5085,8 +5085,8 @@
           "height": 630,
           "output": "pages/es--blog--postlens-private-on-device-content-studio.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--postlens-private-on-device-content-studio.webp?v=4539e6e65262",
-          "version": "4539e6e65262",
+          "url": "/og/pages/es--blog--postlens-private-on-device-content-studio.webp?v=afc00a2c260c",
+          "version": "afc00a2c260c",
           "width": 1200
         }
       ],
@@ -5102,8 +5102,8 @@
           "height": 630,
           "output": "pages/es--blog--run-repo-on-mac-with-silo-dxmt.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--run-repo-on-mac-with-silo-dxmt.webp?v=fce0cb37c72e",
-          "version": "fce0cb37c72e",
+          "url": "/og/pages/es--blog--run-repo-on-mac-with-silo-dxmt.webp?v=38bda4e71298",
+          "version": "38bda4e71298",
           "width": 1200
         }
       ],
@@ -5119,8 +5119,8 @@
           "height": 630,
           "output": "pages/es--blog--shipping-macos-tools-with-a-homebrew-tap.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--shipping-macos-tools-with-a-homebrew-tap.webp?v=1b2780ea88a9",
-          "version": "1b2780ea88a9",
+          "url": "/og/pages/es--blog--shipping-macos-tools-with-a-homebrew-tap.webp?v=b641f65cf2ef",
+          "version": "b641f65cf2ef",
           "width": 1200
         }
       ],
@@ -5136,8 +5136,8 @@
           "height": 630,
           "output": "pages/es--blog--tilde-a-spell-checker-that-reads-code.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tilde-a-spell-checker-that-reads-code.webp?v=a343334de052",
-          "version": "a343334de052",
+          "url": "/og/pages/es--blog--tilde-a-spell-checker-that-reads-code.webp?v=3a18bcda7f5c",
+          "version": "3a18bcda7f5c",
           "width": 1200
         }
       ],
@@ -5153,8 +5153,8 @@
           "height": 630,
           "output": "pages/es--blog--what-changed-when-i-started-writing-architecture-notes-every-month.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--what-changed-when-i-started-writing-architecture-notes-every-month.webp?v=b995bd415ef7",
-          "version": "b995bd415ef7",
+          "url": "/og/pages/es--blog--what-changed-when-i-started-writing-architecture-notes-every-month.webp?v=e36f038f6817",
+          "version": "e36f038f6817",
           "width": 1200
         }
       ],
@@ -5170,8 +5170,8 @@
           "height": 630,
           "output": "pages/es--blog--why-developer-experience-work-should-be-measured-like-product-work.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--why-developer-experience-work-should-be-measured-like-product-work.webp?v=e75675c63e2a",
-          "version": "e75675c63e2a",
+          "url": "/og/pages/es--blog--why-developer-experience-work-should-be-measured-like-product-work.webp?v=1ada6c057323",
+          "version": "1ada6c057323",
           "width": 1200
         }
       ],
@@ -5187,8 +5187,8 @@
           "height": 630,
           "output": "pages/es--blog--why-i-built-between-contractions.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--why-i-built-between-contractions.webp?v=9fd1e8a88844",
-          "version": "9fd1e8a88844",
+          "url": "/og/pages/es--blog--why-i-built-between-contractions.webp?v=1225bd031f20",
+          "version": "1225bd031f20",
           "width": 1200
         }
       ],
@@ -5204,8 +5204,8 @@
           "height": 630,
           "output": "pages/es--blog--why-i-moved-my-eslint-library-to-eslint-config-basic.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--why-i-moved-my-eslint-library-to-eslint-config-basic.webp?v=706acb724771",
-          "version": "706acb724771",
+          "url": "/og/pages/es--blog--why-i-moved-my-eslint-library-to-eslint-config-basic.webp?v=3b29eb8f8965",
+          "version": "3b29eb8f8965",
           "width": 1200
         }
       ],
@@ -5221,8 +5221,8 @@
           "height": 630,
           "output": "pages/es--blog--why-i-moved-to-zed.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--why-i-moved-to-zed.webp?v=54226e53fa87",
-          "version": "54226e53fa87",
+          "url": "/og/pages/es--blog--why-i-moved-to-zed.webp?v=e8dd3dc657ee",
+          "version": "e8dd3dc657ee",
           "width": 1200
         }
       ],
@@ -5238,8 +5238,8 @@
           "height": 630,
           "output": "pages/es--blog--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--2.webp?v=15af4b9c09dc",
-          "version": "15af4b9c09dc",
+          "url": "/og/pages/es--blog--2.webp?v=4662422adea3",
+          "version": "4662422adea3",
           "width": 1200
         }
       ],
@@ -5255,8 +5255,8 @@
           "height": 630,
           "output": "pages/es--blog--3.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--3.webp?v=914573d6d0c8",
-          "version": "914573d6d0c8",
+          "url": "/og/pages/es--blog--3.webp?v=1a82509155b9",
+          "version": "1a82509155b9",
           "width": 1200
         }
       ],
@@ -5272,8 +5272,8 @@
           "height": 630,
           "output": "pages/es--blog--4.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--4.webp?v=605e07516ba5",
-          "version": "605e07516ba5",
+          "url": "/og/pages/es--blog--4.webp?v=1a8d571cdda4",
+          "version": "1a8d571cdda4",
           "width": 1200
         }
       ],
@@ -5289,8 +5289,8 @@
           "height": 630,
           "output": "pages/es--blog--5.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--5.webp?v=5d1481d799cc",
-          "version": "5d1481d799cc",
+          "url": "/og/pages/es--blog--5.webp?v=08aaa9ed5341",
+          "version": "08aaa9ed5341",
           "width": 1200
         }
       ],
@@ -5306,8 +5306,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--react.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--react.webp?v=f177ecac8137",
-          "version": "f177ecac8137",
+          "url": "/og/pages/es--blog--tags--react.webp?v=7db16ae0126a",
+          "version": "7db16ae0126a",
           "width": 1200
         }
       ],
@@ -5323,8 +5323,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--nextjs.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--nextjs.webp?v=74a1e3214d55",
-          "version": "74a1e3214d55",
+          "url": "/og/pages/es--blog--tags--nextjs.webp?v=14e284d755f5",
+          "version": "14e284d755f5",
           "width": 1200
         }
       ],
@@ -5340,8 +5340,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--typescript.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--typescript.webp?v=d9fe2d6abe56",
-          "version": "d9fe2d6abe56",
+          "url": "/og/pages/es--blog--tags--typescript.webp?v=875a502632ea",
+          "version": "875a502632ea",
           "width": 1200
         }
       ],
@@ -5357,8 +5357,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--typescript--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--typescript--2.webp?v=0c0583499bcd",
-          "version": "0c0583499bcd",
+          "url": "/og/pages/es--blog--tags--typescript--2.webp?v=4600499753d4",
+          "version": "4600499753d4",
           "width": 1200
         }
       ],
@@ -5374,8 +5374,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--security.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--security.webp?v=880aead662a7",
-          "version": "880aead662a7",
+          "url": "/og/pages/es--blog--tags--security.webp?v=d6f82790cabd",
+          "version": "d6f82790cabd",
           "width": 1200
         }
       ],
@@ -5391,8 +5391,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--eslint.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--eslint.webp?v=5ac098ff147d",
-          "version": "5ac098ff147d",
+          "url": "/og/pages/es--blog--tags--eslint.webp?v=09d451f4195e",
+          "version": "09d451f4195e",
           "width": 1200
         }
       ],
@@ -5408,8 +5408,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--testing.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--testing.webp?v=7e9207cd74e4",
-          "version": "7e9207cd74e4",
+          "url": "/og/pages/es--blog--tags--testing.webp?v=b9aefca6b700",
+          "version": "b9aefca6b700",
           "width": 1200
         }
       ],
@@ -5425,8 +5425,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--code-quality.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--code-quality.webp?v=806f971dde8b",
-          "version": "806f971dde8b",
+          "url": "/og/pages/es--blog--tags--code-quality.webp?v=5e7af0161bb2",
+          "version": "5e7af0161bb2",
           "width": 1200
         }
       ],
@@ -5442,8 +5442,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=1bf00a90f7ee",
-          "version": "1bf00a90f7ee",
+          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=45b7c45368dd",
+          "version": "45b7c45368dd",
           "width": 1200
         }
       ],
@@ -5459,8 +5459,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--macos.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--macos.webp?v=6a932e66cdec",
-          "version": "6a932e66cdec",
+          "url": "/og/pages/es--blog--tags--macos.webp?v=a7c82a0b767f",
+          "version": "a7c82a0b767f",
           "width": 1200
         }
       ],
@@ -5476,8 +5476,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--ci-cd.webp?v=7dc49dcb9048",
-          "version": "7dc49dcb9048",
+          "url": "/og/pages/es--blog--tags--ci-cd.webp?v=82334b6d532b",
+          "version": "82334b6d532b",
           "width": 1200
         }
       ],
@@ -5493,8 +5493,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--engineering-culture.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--engineering-culture.webp?v=badeecdd4bf4",
-          "version": "badeecdd4bf4",
+          "url": "/og/pages/es--blog--tags--engineering-culture.webp?v=16f639b1a8b9",
+          "version": "16f639b1a8b9",
           "width": 1200
         }
       ],
@@ -5510,8 +5510,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--product-engineering.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--product-engineering.webp?v=896d1bcaf4c9",
-          "version": "896d1bcaf4c9",
+          "url": "/og/pages/es--blog--tags--product-engineering.webp?v=6122d0af970f",
+          "version": "6122d0af970f",
           "width": 1200
         }
       ],
@@ -5527,8 +5527,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--frontend.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--frontend.webp?v=0f60393220d1",
-          "version": "0f60393220d1",
+          "url": "/og/pages/es--blog--tags--frontend.webp?v=5e070d42c468",
+          "version": "5e070d42c468",
           "width": 1200
         }
       ],
@@ -5544,8 +5544,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--design-systems.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--design-systems.webp?v=a2cd8f538c71",
-          "version": "a2cd8f538c71",
+          "url": "/og/pages/es--blog--tags--design-systems.webp?v=1f7c34d3816b",
+          "version": "1f7c34d3816b",
           "width": 1200
         }
       ],
@@ -5561,8 +5561,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--git.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--git.webp?v=3804bd7077c3",
-          "version": "3804bd7077c3",
+          "url": "/og/pages/es--blog--tags--git.webp?v=580c9174cbf7",
+          "version": "580c9174cbf7",
           "width": 1200
         }
       ],
@@ -5578,8 +5578,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--javascript.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--javascript.webp?v=213e36abeb5e",
-          "version": "213e36abeb5e",
+          "url": "/og/pages/es--blog--tags--javascript.webp?v=f7363a609482",
+          "version": "f7363a609482",
           "width": 1200
         }
       ],
@@ -5595,8 +5595,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--architecture.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--architecture.webp?v=045fbaa1c4e0",
-          "version": "045fbaa1c4e0",
+          "url": "/og/pages/es--blog--tags--architecture.webp?v=90f2efbba9a1",
+          "version": "90f2efbba9a1",
           "width": 1200
         }
       ],
@@ -5612,8 +5612,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=033c99b8731f",
-          "version": "033c99b8731f",
+          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=f3731b90f365",
+          "version": "f3731b90f365",
           "width": 1200
         }
       ],
@@ -5629,8 +5629,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-experience--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-experience--2.webp?v=ddbe5793077e",
-          "version": "ddbe5793077e",
+          "url": "/og/pages/es--blog--tags--developer-experience--2.webp?v=3a902af2dbbc",
+          "version": "3a902af2dbbc",
           "width": 1200
         }
       ],
@@ -5646,8 +5646,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--astro.webp?v=5f2599eb4a52",
-          "version": "5f2599eb4a52",
+          "url": "/og/pages/es--blog--tags--astro.webp?v=aa21ca710f74",
+          "version": "aa21ca710f74",
           "width": 1200
         }
       ],
@@ -5663,8 +5663,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--accessibility.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--accessibility.webp?v=cdd71ae0b2ee",
-          "version": "cdd71ae0b2ee",
+          "url": "/og/pages/es--blog--tags--accessibility.webp?v=fdb059540044",
+          "version": "fdb059540044",
           "width": 1200
         }
       ],
@@ -5680,8 +5680,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--ai.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--ai.webp?v=b81d23daa308",
-          "version": "b81d23daa308",
+          "url": "/og/pages/es--blog--tags--ai.webp?v=3884dc508922",
+          "version": "3884dc508922",
           "width": 1200
         }
       ],
@@ -5697,8 +5697,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--open-source.webp?v=efcdfa9a5e41",
-          "version": "efcdfa9a5e41",
+          "url": "/og/pages/es--blog--tags--open-source.webp?v=0d1495c9dbf8",
+          "version": "0d1495c9dbf8",
           "width": 1200
         }
       ],
@@ -5714,8 +5714,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--cloudflare.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--cloudflare.webp?v=bcef8f5e2f44",
-          "version": "bcef8f5e2f44",
+          "url": "/og/pages/es--blog--tags--cloudflare.webp?v=a2e5a69065bd",
+          "version": "a2e5a69065bd",
           "width": 1200
         }
       ],
@@ -5731,8 +5731,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--mobile.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--mobile.webp?v=4cb9f57784e0",
-          "version": "4cb9f57784e0",
+          "url": "/og/pages/es--blog--tags--mobile.webp?v=1c94b062c08d",
+          "version": "1c94b062c08d",
           "width": 1200
         }
       ],
@@ -5748,8 +5748,8 @@
           "height": 630,
           "output": "pages/es--portfolio--aaronmgz.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--aaronmgz.webp?v=d27cccd7a12c",
-          "version": "d27cccd7a12c",
+          "url": "/og/pages/es--portfolio--aaronmgz.webp?v=050cf7af6b2d",
+          "version": "050cf7af6b2d",
           "width": 1200
         }
       ],
@@ -5765,8 +5765,8 @@
           "height": 630,
           "output": "pages/es--portfolio--astro-doctor.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--astro-doctor.webp?v=1c02e6a1904d",
-          "version": "1c02e6a1904d",
+          "url": "/og/pages/es--portfolio--astro-doctor.webp?v=8c0f9d851bf3",
+          "version": "8c0f9d851bf3",
           "width": 1200
         }
       ],
@@ -5782,8 +5782,8 @@
           "height": 630,
           "output": "pages/es--portfolio--auth.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--auth.webp?v=46c17a714fba",
-          "version": "46c17a714fba",
+          "url": "/og/pages/es--portfolio--auth.webp?v=3edc2ce3d906",
+          "version": "3edc2ce3d906",
           "width": 1200
         }
       ],
@@ -5799,8 +5799,8 @@
           "height": 630,
           "output": "pages/es--portfolio--between-contractions.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--between-contractions.webp?v=530609738dc8",
-          "version": "530609738dc8",
+          "url": "/og/pages/es--portfolio--between-contractions.webp?v=e916ce829e37",
+          "version": "e916ce829e37",
           "width": 1200
         }
       ],
@@ -5816,8 +5816,8 @@
           "height": 630,
           "output": "pages/es--portfolio--commitprompt.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--commitprompt.webp?v=6c741f8f3d63",
-          "version": "6c741f8f3d63",
+          "url": "/og/pages/es--portfolio--commitprompt.webp?v=6035bafb1d8e",
+          "version": "6035bafb1d8e",
           "width": 1200
         }
       ],
@@ -5833,8 +5833,8 @@
           "height": 630,
           "output": "pages/es--portfolio--coolstead.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--coolstead.webp?v=93c794fee2fe",
-          "version": "93c794fee2fe",
+          "url": "/og/pages/es--portfolio--coolstead.webp?v=453035db82b5",
+          "version": "453035db82b5",
           "width": 1200
         }
       ],
@@ -5850,8 +5850,8 @@
           "height": 630,
           "output": "pages/es--portfolio--datagran.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--datagran.webp?v=9dafb327ba90",
-          "version": "9dafb327ba90",
+          "url": "/og/pages/es--portfolio--datagran.webp?v=1e08ccf6a310",
+          "version": "1e08ccf6a310",
           "width": 1200
         }
       ],
@@ -5867,8 +5867,8 @@
           "height": 630,
           "output": "pages/es--portfolio--dep-beacon.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--dep-beacon.webp?v=b85b4bae9de5",
-          "version": "b85b4bae9de5",
+          "url": "/og/pages/es--portfolio--dep-beacon.webp?v=add99b5dab51",
+          "version": "add99b5dab51",
           "width": 1200
         }
       ],
@@ -5884,8 +5884,8 @@
           "height": 630,
           "output": "pages/es--portfolio--doppel.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--doppel.webp?v=a3a2073a57d5",
-          "version": "a3a2073a57d5",
+          "url": "/og/pages/es--portfolio--doppel.webp?v=ffcca1964f1d",
+          "version": "ffcca1964f1d",
           "width": 1200
         }
       ],
@@ -5901,8 +5901,8 @@
           "height": 630,
           "output": "pages/es--portfolio--el-culto.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--el-culto.webp?v=0cd84fade2d6",
-          "version": "0cd84fade2d6",
+          "url": "/og/pages/es--portfolio--el-culto.webp?v=3b830881cb10",
+          "version": "3b830881cb10",
           "width": 1200
         }
       ],
@@ -5918,8 +5918,8 @@
           "height": 630,
           "output": "pages/es--portfolio--eslint-config-basic.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--eslint-config-basic.webp?v=6b5d3aa6a43f",
-          "version": "6b5d3aa6a43f",
+          "url": "/og/pages/es--portfolio--eslint-config-basic.webp?v=3a792b7f4999",
+          "version": "3a792b7f4999",
           "width": 1200
         }
       ],
@@ -5935,8 +5935,8 @@
           "height": 630,
           "output": "pages/es--portfolio--eslint-config-santi020k.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--eslint-config-santi020k.webp?v=c93a9631bc1e",
-          "version": "c93a9631bc1e",
+          "url": "/og/pages/es--portfolio--eslint-config-santi020k.webp?v=59fc01328374",
+          "version": "59fc01328374",
           "width": 1200
         }
       ],
@@ -5952,8 +5952,8 @@
           "height": 630,
           "output": "pages/es--portfolio--file-manager.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--file-manager.webp?v=11321d3fb0a4",
-          "version": "11321d3fb0a4",
+          "url": "/og/pages/es--portfolio--file-manager.webp?v=c4e3f284361f",
+          "version": "c4e3f284361f",
           "width": 1200
         }
       ],
@@ -5969,8 +5969,8 @@
           "height": 630,
           "output": "pages/es--portfolio--justbit.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--justbit.webp?v=2cd27fd53145",
-          "version": "2cd27fd53145",
+          "url": "/og/pages/es--portfolio--justbit.webp?v=cf8f7b5f0b8b",
+          "version": "cf8f7b5f0b8b",
           "width": 1200
         }
       ],
@@ -5986,8 +5986,8 @@
           "height": 630,
           "output": "pages/es--portfolio--lumen-ui.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--lumen-ui.webp?v=ceeb88ec0583",
-          "version": "ceeb88ec0583",
+          "url": "/og/pages/es--portfolio--lumen-ui.webp?v=a661e8c414e2",
+          "version": "a661e8c414e2",
           "width": 1200
         }
       ],
@@ -6003,8 +6003,8 @@
           "height": 630,
           "output": "pages/es--portfolio--nebular.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--nebular.webp?v=f05f0c13c7aa",
-          "version": "f05f0c13c7aa",
+          "url": "/og/pages/es--portfolio--nebular.webp?v=f50be48ef7ad",
+          "version": "f50be48ef7ad",
           "width": 1200
         }
       ],
@@ -6020,8 +6020,8 @@
           "height": 630,
           "output": "pages/es--portfolio--nomad-counter.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--nomad-counter.webp?v=03528ee6c07d",
-          "version": "03528ee6c07d",
+          "url": "/og/pages/es--portfolio--nomad-counter.webp?v=73febf3e1174",
+          "version": "73febf3e1174",
           "width": 1200
         }
       ],
@@ -6037,8 +6037,8 @@
           "height": 630,
           "output": "pages/es--portfolio--og.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--og.webp?v=a9d76d0b1e17",
-          "version": "a9d76d0b1e17",
+          "url": "/og/pages/es--portfolio--og.webp?v=82a65fce9ebd",
+          "version": "82a65fce9ebd",
           "width": 1200
         }
       ],
@@ -6054,8 +6054,8 @@
           "height": 630,
           "output": "pages/es--portfolio--optic-power.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--optic-power.webp?v=95942016d306",
-          "version": "95942016d306",
+          "url": "/og/pages/es--portfolio--optic-power.webp?v=271a376ee296",
+          "version": "271a376ee296",
           "width": 1200
         }
       ],
@@ -6071,8 +6071,8 @@
           "height": 630,
           "output": "pages/es--portfolio--pads.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--pads.webp?v=2c90932544b4",
-          "version": "2c90932544b4",
+          "url": "/og/pages/es--portfolio--pads.webp?v=089243e3ea3e",
+          "version": "089243e3ea3e",
           "width": 1200
         }
       ],
@@ -6088,8 +6088,8 @@
           "height": 630,
           "output": "pages/es--portfolio--pawl.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--pawl.webp?v=80f204b40414",
-          "version": "80f204b40414",
+          "url": "/og/pages/es--portfolio--pawl.webp?v=3771512895ed",
+          "version": "3771512895ed",
           "width": 1200
         }
       ],
@@ -6105,8 +6105,8 @@
           "height": 630,
           "output": "pages/es--portfolio--postlens.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--postlens.webp?v=b219b381f826",
-          "version": "b219b381f826",
+          "url": "/og/pages/es--portfolio--postlens.webp?v=9224f29933c1",
+          "version": "9224f29933c1",
           "width": 1200
         }
       ],
@@ -6122,8 +6122,8 @@
           "height": 630,
           "output": "pages/es--portfolio--quality.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--quality.webp?v=9280ef742620",
-          "version": "9280ef742620",
+          "url": "/og/pages/es--portfolio--quality.webp?v=cc45ac4747f2",
+          "version": "cc45ac4747f2",
           "width": 1200
         }
       ],
@@ -6139,8 +6139,8 @@
           "height": 630,
           "output": "pages/es--portfolio--react-js-colombia.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--react-js-colombia.webp?v=4a7b33d710d5",
-          "version": "4a7b33d710d5",
+          "url": "/og/pages/es--portfolio--react-js-colombia.webp?v=b64d9e693665",
+          "version": "b64d9e693665",
           "width": 1200
         }
       ],
@@ -6156,8 +6156,8 @@
           "height": 630,
           "output": "pages/es--portfolio--roadscore.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--roadscore.webp?v=6f340451af25",
-          "version": "6f340451af25",
+          "url": "/og/pages/es--portfolio--roadscore.webp?v=08f742ccf164",
+          "version": "08f742ccf164",
           "width": 1200
         }
       ],
@@ -6173,8 +6173,8 @@
           "height": 630,
           "output": "pages/es--portfolio--santi020k-theme.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--santi020k-theme.webp?v=49fb2b8a8889",
-          "version": "49fb2b8a8889",
+          "url": "/og/pages/es--portfolio--santi020k-theme.webp?v=f44ff5cc495c",
+          "version": "f44ff5cc495c",
           "width": 1200
         }
       ],
@@ -6190,8 +6190,8 @@
           "height": 630,
           "output": "pages/es--portfolio--smith-commerce.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--smith-commerce.webp?v=db1472a905da",
-          "version": "db1472a905da",
+          "url": "/og/pages/es--portfolio--smith-commerce.webp?v=0ad107cfec3b",
+          "version": "0ad107cfec3b",
           "width": 1200
         }
       ],
@@ -6207,8 +6207,8 @@
           "height": 630,
           "output": "pages/es--portfolio--snake.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--snake.webp?v=23d77488b9c0",
-          "version": "23d77488b9c0",
+          "url": "/og/pages/es--portfolio--snake.webp?v=fdef0cccd57a",
+          "version": "fdef0cccd57a",
           "width": 1200
         }
       ],
@@ -6224,8 +6224,8 @@
           "height": 630,
           "output": "pages/es--portfolio--stickers.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--stickers.webp?v=8dde54900b3d",
-          "version": "8dde54900b3d",
+          "url": "/og/pages/es--portfolio--stickers.webp?v=481b4ceca97c",
+          "version": "481b4ceca97c",
           "width": 1200
         }
       ],
@@ -6241,8 +6241,8 @@
           "height": 630,
           "output": "pages/es--portfolio--tedx-medellin.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--tedx-medellin.webp?v=25e114012c74",
-          "version": "25e114012c74",
+          "url": "/og/pages/es--portfolio--tedx-medellin.webp?v=1a1986b92c07",
+          "version": "1a1986b92c07",
           "width": 1200
         }
       ],
@@ -6258,8 +6258,8 @@
           "height": 630,
           "output": "pages/es--portfolio--tilde.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--tilde.webp?v=887346e84b04",
-          "version": "887346e84b04",
+          "url": "/og/pages/es--portfolio--tilde.webp?v=b172a3b55fb0",
+          "version": "b172a3b55fb0",
           "width": 1200
         }
       ],
@@ -6275,8 +6275,8 @@
           "height": 630,
           "output": "pages/es--portfolio--unsaid.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--unsaid.webp?v=79bf2b38713c",
-          "version": "79bf2b38713c",
+          "url": "/og/pages/es--portfolio--unsaid.webp?v=e1eb8157c751",
+          "version": "e1eb8157c751",
           "width": 1200
         }
       ],
@@ -6292,8 +6292,8 @@
           "height": 630,
           "output": "pages/es--portfolio--void.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--void.webp?v=0ddbbdc38a6a",
-          "version": "0ddbbdc38a6a",
+          "url": "/og/pages/es--portfolio--void.webp?v=bab66bf59c08",
+          "version": "bab66bf59c08",
           "width": 1200
         }
       ],
@@ -6309,8 +6309,8 @@
           "height": 630,
           "output": "pages/es--portfolio--workscene.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--workscene.webp?v=2e478ecbf85c",
-          "version": "2e478ecbf85c",
+          "url": "/og/pages/es--portfolio--workscene.webp?v=4a0e29880d9e",
+          "version": "4a0e29880d9e",
           "width": 1200
         }
       ],
@@ -6326,8 +6326,8 @@
           "height": 630,
           "output": "pages/es--portfolio--xgames.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--xgames.webp?v=73b5870bdfe4",
-          "version": "73b5870bdfe4",
+          "url": "/og/pages/es--portfolio--xgames.webp?v=71cab285eea6",
+          "version": "71cab285eea6",
           "width": 1200
         }
       ],
@@ -6343,8 +6343,8 @@
           "height": 630,
           "output": "pages/es--blog--series--building-a-production-nextjs-app.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--series--building-a-production-nextjs-app.webp?v=b80be736d96a",
-          "version": "b80be736d96a",
+          "url": "/og/pages/es--blog--series--building-a-production-nextjs-app.webp?v=f0956c5406a6",
+          "version": "f0956c5406a6",
           "width": 1200
         }
       ],
@@ -6360,8 +6360,8 @@
           "height": 630,
           "output": "pages/es--blog--series--eslint-in-practice.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--series--eslint-in-practice.webp?v=e7efa24e75cf",
-          "version": "e7efa24e75cf",
+          "url": "/og/pages/es--blog--series--eslint-in-practice.webp?v=eb072d8cac4c",
+          "version": "eb072d8cac4c",
           "width": 1200
         }
       ],
@@ -6377,8 +6377,8 @@
           "height": 630,
           "output": "pages/es--blog--series--the-santi020k-way.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--series--the-santi020k-way.webp?v=57d417a86e18",
-          "version": "57d417a86e18",
+          "url": "/og/pages/es--blog--series--the-santi020k-way.webp?v=6431843cfebf",
+          "version": "6431843cfebf",
           "width": 1200
         }
       ],
@@ -6394,8 +6394,8 @@
           "height": 630,
           "output": "pages/es--technologies--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--astro.webp?v=ceaf9c633150",
-          "version": "ceaf9c633150",
+          "url": "/og/pages/es--technologies--astro.webp?v=f6865279b5a4",
+          "version": "f6865279b5a4",
           "width": 1200
         }
       ],
@@ -6411,8 +6411,8 @@
           "height": 630,
           "output": "pages/es--technologies--next-js.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--next-js.webp?v=05812c7be6bb",
-          "version": "05812c7be6bb",
+          "url": "/og/pages/es--technologies--next-js.webp?v=02e586316277",
+          "version": "02e586316277",
           "width": 1200
         }
       ],
@@ -6428,8 +6428,8 @@
           "height": 630,
           "output": "pages/es--technologies--react-js.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--react-js.webp?v=0e2be2112ec9",
-          "version": "0e2be2112ec9",
+          "url": "/og/pages/es--technologies--react-js.webp?v=0203582b44c0",
+          "version": "0203582b44c0",
           "width": 1200
         }
       ],
@@ -6445,8 +6445,8 @@
           "height": 630,
           "output": "pages/es--technologies--typescript.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--typescript.webp?v=2166c8830fb7",
-          "version": "2166c8830fb7",
+          "url": "/og/pages/es--technologies--typescript.webp?v=05e447379683",
+          "version": "05e447379683",
           "width": 1200
         }
       ],
@@ -6462,8 +6462,8 @@
           "height": 630,
           "output": "pages/es--technologies--tailwind-css.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--tailwind-css.webp?v=21165284ae57",
-          "version": "21165284ae57",
+          "url": "/og/pages/es--technologies--tailwind-css.webp?v=a4f01b715e86",
+          "version": "a4f01b715e86",
           "width": 1200
         }
       ],
@@ -6479,8 +6479,8 @@
           "height": 630,
           "output": "pages/es--technologies--hono.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--hono.webp?v=594e7bce1e68",
-          "version": "594e7bce1e68",
+          "url": "/og/pages/es--technologies--hono.webp?v=221b6f767693",
+          "version": "221b6f767693",
           "width": 1200
         }
       ],
@@ -6496,8 +6496,8 @@
           "height": 630,
           "output": "pages/es--technologies--cloudflare-workers.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--cloudflare-workers.webp?v=beaa2e75be28",
-          "version": "beaa2e75be28",
+          "url": "/og/pages/es--technologies--cloudflare-workers.webp?v=f000cf9ab2c6",
+          "version": "f000cf9ab2c6",
           "width": 1200
         }
       ],
@@ -6513,8 +6513,8 @@
           "height": 630,
           "output": "pages/es--technologies--cloudflare-d1.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--cloudflare-d1.webp?v=d801d27fdb01",
-          "version": "d801d27fdb01",
+          "url": "/og/pages/es--technologies--cloudflare-d1.webp?v=bc3bc56f2d90",
+          "version": "bc3bc56f2d90",
           "width": 1200
         }
       ],
@@ -6530,8 +6530,8 @@
           "height": 630,
           "output": "pages/es--technologies--zod.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--zod.webp?v=baeda384cddb",
-          "version": "baeda384cddb",
+          "url": "/og/pages/es--technologies--zod.webp?v=2e4573ce2d80",
+          "version": "2e4573ce2d80",
           "width": 1200
         }
       ],
@@ -6547,8 +6547,8 @@
           "height": 630,
           "output": "pages/es--technologies--turborepo.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--turborepo.webp?v=d4abef7c6802",
-          "version": "d4abef7c6802",
+          "url": "/og/pages/es--technologies--turborepo.webp?v=01cdbaf126bb",
+          "version": "01cdbaf126bb",
           "width": 1200
         }
       ],
@@ -6564,8 +6564,8 @@
           "height": 630,
           "output": "pages/es--technologies--pnpm.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--pnpm.webp?v=44e199232ec3",
-          "version": "44e199232ec3",
+          "url": "/og/pages/es--technologies--pnpm.webp?v=e9045ae9ac1e",
+          "version": "e9045ae9ac1e",
           "width": 1200
         }
       ],
@@ -6581,8 +6581,8 @@
           "height": 630,
           "output": "pages/es--technologies--accessibility.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--accessibility.webp?v=9bcafe1ec163",
-          "version": "9bcafe1ec163",
+          "url": "/og/pages/es--technologies--accessibility.webp?v=7297324477c7",
+          "version": "7297324477c7",
           "width": 1200
         }
       ],
@@ -6598,8 +6598,8 @@
           "height": 630,
           "output": "pages/es--technologies--testing.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--testing.webp?v=f9e0d7b93187",
-          "version": "f9e0d7b93187",
+          "url": "/og/pages/es--technologies--testing.webp?v=bf859f3b44d3",
+          "version": "bf859f3b44d3",
           "width": 1200
         }
       ],
@@ -6615,8 +6615,8 @@
           "height": 630,
           "output": "pages/es--technologies--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--ci-cd.webp?v=42688152563f",
-          "version": "42688152563f",
+          "url": "/og/pages/es--technologies--ci-cd.webp?v=9354b48090a0",
+          "version": "9354b48090a0",
           "width": 1200
         }
       ],
@@ -6632,8 +6632,8 @@
           "height": 630,
           "output": "pages/es--technologies--monorepo.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--monorepo.webp?v=e4a3f459761b",
-          "version": "e4a3f459761b",
+          "url": "/og/pages/es--technologies--monorepo.webp?v=a8a59dc466b3",
+          "version": "a8a59dc466b3",
           "width": 1200
         }
       ],
@@ -6649,8 +6649,8 @@
           "height": 630,
           "output": "pages/es--technologies--lumen-ui.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--lumen-ui.webp?v=057e8bed60cf",
-          "version": "057e8bed60cf",
+          "url": "/og/pages/es--technologies--lumen-ui.webp?v=e88b9a7b6479",
+          "version": "e88b9a7b6479",
           "width": 1200
         }
       ],
@@ -6666,8 +6666,8 @@
           "height": 630,
           "output": "pages/es--technologies--vitest.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--vitest.webp?v=71766a7e314d",
-          "version": "71766a7e314d",
+          "url": "/og/pages/es--technologies--vitest.webp?v=143ba5f8387c",
+          "version": "143ba5f8387c",
           "width": 1200
         }
       ],
@@ -6683,8 +6683,8 @@
           "height": 630,
           "output": "pages/es--technologies--playwright.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--playwright.webp?v=08356ef2ce43",
-          "version": "08356ef2ce43",
+          "url": "/og/pages/es--technologies--playwright.webp?v=52c70a2603be",
+          "version": "52c70a2603be",
           "width": 1200
         }
       ],
@@ -6700,8 +6700,8 @@
           "height": 630,
           "output": "pages/es--technologies--node-js.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--node-js.webp?v=c2282379953b",
-          "version": "c2282379953b",
+          "url": "/og/pages/es--technologies--node-js.webp?v=3a1ea63b1bb5",
+          "version": "3a1ea63b1bb5",
           "width": 1200
         }
       ],
@@ -6717,8 +6717,8 @@
           "height": 630,
           "output": "pages/es--technologies--eslint.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--eslint.webp?v=603e4d046de7",
-          "version": "603e4d046de7",
+          "url": "/og/pages/es--technologies--eslint.webp?v=ff0e1e8b75b9",
+          "version": "ff0e1e8b75b9",
           "width": 1200
         }
       ],
@@ -6734,8 +6734,8 @@
           "height": 630,
           "output": "pages/es--technologies--vs-code-extension.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--vs-code-extension.webp?v=404c5b8d97c8",
-          "version": "404c5b8d97c8",
+          "url": "/og/pages/es--technologies--vs-code-extension.webp?v=2b00f646421c",
+          "version": "2b00f646421c",
           "width": 1200
         }
       ],
@@ -6751,8 +6751,8 @@
           "height": 630,
           "output": "pages/es--technologies--github-actions.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--github-actions.webp?v=cc76ff65e717",
-          "version": "cc76ff65e717",
+          "url": "/og/pages/es--technologies--github-actions.webp?v=ccb9a195bd3e",
+          "version": "ccb9a195bd3e",
           "width": 1200
         }
       ],
@@ -6768,8 +6768,8 @@
           "height": 630,
           "output": "pages/es--technologies--code-quality.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--code-quality.webp?v=b7b4b348a20b",
-          "version": "b7b4b348a20b",
+          "url": "/og/pages/es--technologies--code-quality.webp?v=3ca2fe51c2a7",
+          "version": "3ca2fe51c2a7",
           "width": 1200
         }
       ],
@@ -6785,8 +6785,8 @@
           "height": 630,
           "output": "pages/es--technologies--developer-experience-dx.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--developer-experience-dx.webp?v=b6e3e5e4b523",
-          "version": "b6e3e5e4b523",
+          "url": "/og/pages/es--technologies--developer-experience-dx.webp?v=1ae9dedd20c8",
+          "version": "1ae9dedd20c8",
           "width": 1200
         }
       ],
@@ -6802,8 +6802,8 @@
           "height": 630,
           "output": "pages/es--technologies--developer-documentation.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--developer-documentation.webp?v=639705a19e9f",
-          "version": "639705a19e9f",
+          "url": "/og/pages/es--technologies--developer-documentation.webp?v=de49eebe3fd7",
+          "version": "de49eebe3fd7",
           "width": 1200
         }
       ],
@@ -6819,8 +6819,8 @@
           "height": 630,
           "output": "pages/es--technologies--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--open-source.webp?v=c9af58e9fdfd",
-          "version": "c9af58e9fdfd",
+          "url": "/og/pages/es--technologies--open-source.webp?v=14e1cf997fdc",
+          "version": "14e1cf997fdc",
           "width": 1200
         }
       ],
@@ -6836,8 +6836,8 @@
           "height": 630,
           "output": "pages/es--technologies--performance-optimization.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--performance-optimization.webp?v=5d482656dcd9",
-          "version": "5d482656dcd9",
+          "url": "/og/pages/es--technologies--performance-optimization.webp?v=bb5fba956ee4",
+          "version": "bb5fba956ee4",
           "width": 1200
         }
       ],
@@ -6853,8 +6853,8 @@
           "height": 630,
           "output": "pages/es--technologies--pawl.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--pawl.webp?v=21b6d4a1a5ab",
-          "version": "21b6d4a1a5ab",
+          "url": "/og/pages/es--technologies--pawl.webp?v=06aeb34a4530",
+          "version": "06aeb34a4530",
           "width": 1200
         }
       ],
@@ -6870,8 +6870,8 @@
           "height": 630,
           "output": "pages/es--technologies--biome.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--biome.webp?v=19ba71469c2e",
-          "version": "19ba71469c2e",
+          "url": "/og/pages/es--technologies--biome.webp?v=dbe80d618d60",
+          "version": "dbe80d618d60",
           "width": 1200
         }
       ],
@@ -6887,8 +6887,8 @@
           "height": 630,
           "output": "pages/es--technologies--npm.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--npm.webp?v=ba663f39ff5d",
-          "version": "ba663f39ff5d",
+          "url": "/og/pages/es--technologies--npm.webp?v=116fc19a3547",
+          "version": "116fc19a3547",
           "width": 1200
         }
       ],
@@ -6904,8 +6904,8 @@
           "height": 630,
           "output": "pages/es--technologies--oauth.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--oauth.webp?v=450ab3bef9b7",
-          "version": "450ab3bef9b7",
+          "url": "/og/pages/es--technologies--oauth.webp?v=e0ca0e18444a",
+          "version": "e0ca0e18444a",
           "width": 1200
         }
       ],
@@ -6921,8 +6921,8 @@
           "height": 630,
           "output": "pages/es--technologies--model-context-protocol.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--model-context-protocol.webp?v=b6a4d42c6da6",
-          "version": "b6a4d42c6da6",
+          "url": "/og/pages/es--technologies--model-context-protocol.webp?v=bfe95a24a0b5",
+          "version": "bfe95a24a0b5",
           "width": 1200
         }
       ],
@@ -6938,8 +6938,8 @@
           "height": 630,
           "output": "pages/es--technologies--swift.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--swift.webp?v=2a1b36bec0d3",
-          "version": "2a1b36bec0d3",
+          "url": "/og/pages/es--technologies--swift.webp?v=cf6abcb1411e",
+          "version": "cf6abcb1411e",
           "width": 1200
         }
       ],
@@ -6955,8 +6955,8 @@
           "height": 630,
           "output": "pages/es--technologies--swiftui.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--swiftui.webp?v=4e706acb36bf",
-          "version": "4e706acb36bf",
+          "url": "/og/pages/es--technologies--swiftui.webp?v=399adb4cb8c9",
+          "version": "399adb4cb8c9",
           "width": 1200
         }
       ],
@@ -6972,8 +6972,8 @@
           "height": 630,
           "output": "pages/es--technologies--ios.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--ios.webp?v=e8014d065660",
-          "version": "e8014d065660",
+          "url": "/og/pages/es--technologies--ios.webp?v=08cb33bd7ca1",
+          "version": "08cb33bd7ca1",
           "width": 1200
         }
       ],
@@ -6989,8 +6989,8 @@
           "height": 630,
           "output": "pages/es--technologies--android.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--android.webp?v=13039fa7cc84",
-          "version": "13039fa7cc84",
+          "url": "/og/pages/es--technologies--android.webp?v=e2f9053e67b9",
+          "version": "e2f9053e67b9",
           "width": 1200
         }
       ],
@@ -7006,8 +7006,8 @@
           "height": 630,
           "output": "pages/es--technologies--macos.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--macos.webp?v=c3f57aeafdb6",
-          "version": "c3f57aeafdb6",
+          "url": "/og/pages/es--technologies--macos.webp?v=807038225397",
+          "version": "807038225397",
           "width": 1200
         }
       ],
@@ -7023,8 +7023,8 @@
           "height": 630,
           "output": "pages/es--technologies--storekit.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--storekit.webp?v=3df5da53e3f6",
-          "version": "3df5da53e3f6",
+          "url": "/og/pages/es--technologies--storekit.webp?v=4a9a8859f806",
+          "version": "4a9a8859f806",
           "width": 1200
         }
       ],
@@ -7040,8 +7040,8 @@
           "height": 630,
           "output": "pages/es--technologies--ai-assisted-development.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--ai-assisted-development.webp?v=5da79880023e",
-          "version": "5da79880023e",
+          "url": "/og/pages/es--technologies--ai-assisted-development.webp?v=159d5edf50b4",
+          "version": "159d5edf50b4",
           "width": 1200
         }
       ],
@@ -7057,8 +7057,8 @@
           "height": 630,
           "output": "pages/es--technologies--appkit.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--appkit.webp?v=7513a54d8735",
-          "version": "7513a54d8735",
+          "url": "/og/pages/es--technologies--appkit.webp?v=e4fa41351a62",
+          "version": "e4fa41351a62",
           "width": 1200
         }
       ],
@@ -7074,8 +7074,8 @@
           "height": 630,
           "output": "pages/es--technologies--homebrew.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--homebrew.webp?v=33040a6e0f78",
-          "version": "33040a6e0f78",
+          "url": "/og/pages/es--technologies--homebrew.webp?v=6e39a4b10122",
+          "version": "6e39a4b10122",
           "width": 1200
         }
       ],
@@ -7091,8 +7091,8 @@
           "height": 630,
           "output": "pages/es--technologies--redux.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--redux.webp?v=9205fa2b4445",
-          "version": "9205fa2b4445",
+          "url": "/og/pages/es--technologies--redux.webp?v=3fed28d8160a",
+          "version": "3fed28d8160a",
           "width": 1200
         }
       ],
@@ -7108,8 +7108,8 @@
           "height": 630,
           "output": "pages/es--technologies--redux-sagas.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--redux-sagas.webp?v=574734f38727",
-          "version": "574734f38727",
+          "url": "/og/pages/es--technologies--redux-sagas.webp?v=c0f20681a020",
+          "version": "c0f20681a020",
           "width": 1200
         }
       ],
@@ -7125,8 +7125,8 @@
           "height": 630,
           "output": "pages/es--technologies--styled-components.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--styled-components.webp?v=114c39a60ad2",
-          "version": "114c39a60ad2",
+          "url": "/og/pages/es--technologies--styled-components.webp?v=02770473db9e",
+          "version": "02770473db9e",
           "width": 1200
         }
       ],
@@ -7142,8 +7142,8 @@
           "height": 630,
           "output": "pages/es--technologies--javascript.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--javascript.webp?v=311b05988230",
-          "version": "311b05988230",
+          "url": "/og/pages/es--technologies--javascript.webp?v=889eb176236c",
+          "version": "889eb176236c",
           "width": 1200
         }
       ],
@@ -7159,8 +7159,8 @@
           "height": 630,
           "output": "pages/es--technologies--semantic-html-and-css.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--semantic-html-and-css.webp?v=bf1dca934fd4",
-          "version": "bf1dca934fd4",
+          "url": "/og/pages/es--technologies--semantic-html-and-css.webp?v=8c3a1a18a7ce",
+          "version": "8c3a1a18a7ce",
           "width": 1200
         }
       ],
@@ -7176,8 +7176,8 @@
           "height": 630,
           "output": "pages/es--technologies--sass.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--sass.webp?v=5a11db435258",
-          "version": "5a11db435258",
+          "url": "/og/pages/es--technologies--sass.webp?v=f0081f89ddbf",
+          "version": "f0081f89ddbf",
           "width": 1200
         }
       ],
@@ -7193,8 +7193,8 @@
           "height": 630,
           "output": "pages/es--technologies--git.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--git.webp?v=347f46090c5a",
-          "version": "347f46090c5a",
+          "url": "/og/pages/es--technologies--git.webp?v=962f0ea34444",
+          "version": "962f0ea34444",
           "width": 1200
         }
       ],
@@ -7210,8 +7210,8 @@
           "height": 630,
           "output": "pages/es--technologies--github.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--github.webp?v=cc09bcad0972",
-          "version": "cc09bcad0972",
+          "url": "/og/pages/es--technologies--github.webp?v=6cdc2561bfac",
+          "version": "6cdc2561bfac",
           "width": 1200
         }
       ],
@@ -7227,8 +7227,8 @@
           "height": 630,
           "output": "pages/es--technologies--scrum.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--scrum.webp?v=f1e39fbce8ef",
-          "version": "f1e39fbce8ef",
+          "url": "/og/pages/es--technologies--scrum.webp?v=3d4421bfbe68",
+          "version": "3d4421bfbe68",
           "width": 1200
         }
       ],
@@ -7244,8 +7244,8 @@
           "height": 630,
           "output": "pages/es--technologies--team-leadership.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--team-leadership.webp?v=09d178eb3712",
-          "version": "09d178eb3712",
+          "url": "/og/pages/es--technologies--team-leadership.webp?v=64ef48bc693a",
+          "version": "64ef48bc693a",
           "width": 1200
         }
       ],
@@ -7261,8 +7261,8 @@
           "height": 630,
           "output": "pages/es--technologies--jest.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--jest.webp?v=c1b8864ac5c0",
-          "version": "c1b8864ac5c0",
+          "url": "/og/pages/es--technologies--jest.webp?v=08bd82349c3e",
+          "version": "08bd82349c3e",
           "width": 1200
         }
       ],
@@ -7278,8 +7278,8 @@
           "height": 630,
           "output": "pages/es--technologies--storybook.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--storybook.webp?v=cdd69d2ae822",
-          "version": "cdd69d2ae822",
+          "url": "/og/pages/es--technologies--storybook.webp?v=506d9f92cd41",
+          "version": "506d9f92cd41",
           "width": 1200
         }
       ],
@@ -7295,8 +7295,8 @@
           "height": 630,
           "output": "pages/es--technologies--yup.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--yup.webp?v=60f638639e6c",
-          "version": "60f638639e6c",
+          "url": "/og/pages/es--technologies--yup.webp?v=2e09a9a45cde",
+          "version": "2e09a9a45cde",
           "width": 1200
         }
       ],
@@ -7312,8 +7312,8 @@
           "height": 630,
           "output": "pages/es--technologies--sentry.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--sentry.webp?v=3823beb0ee6a",
-          "version": "3823beb0ee6a",
+          "url": "/og/pages/es--technologies--sentry.webp?v=036ac3685104",
+          "version": "036ac3685104",
           "width": 1200
         }
       ],
@@ -7329,8 +7329,8 @@
           "height": 630,
           "output": "pages/es--technologies--rust.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--rust.webp?v=c7b4db645679",
-          "version": "c7b4db645679",
+          "url": "/og/pages/es--technologies--rust.webp?v=72be2894dd5a",
+          "version": "72be2894dd5a",
           "width": 1200
         }
       ],
@@ -7346,8 +7346,8 @@
           "height": 630,
           "output": "pages/es--technologies--localization.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--localization.webp?v=a39c270a4cd1",
-          "version": "a39c270a4cd1",
+          "url": "/og/pages/es--technologies--localization.webp?v=df9a50e3d0e0",
+          "version": "df9a50e3d0e0",
           "width": 1200
         }
       ],
@@ -7363,8 +7363,8 @@
           "height": 630,
           "output": "pages/es--technologies--expo.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--expo.webp?v=e4bc95b2ebcf",
-          "version": "e4bc95b2ebcf",
+          "url": "/og/pages/es--technologies--expo.webp?v=c729adabc075",
+          "version": "c729adabc075",
           "width": 1200
         }
       ],
@@ -7380,8 +7380,8 @@
           "height": 630,
           "output": "pages/es--technologies--i18next.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--i18next.webp?v=f26a0594c6ab",
-          "version": "f26a0594c6ab",
+          "url": "/og/pages/es--technologies--i18next.webp?v=50f4a9793246",
+          "version": "50f4a9793246",
           "width": 1200
         }
       ],
@@ -7397,8 +7397,8 @@
           "height": 630,
           "output": "pages/es--technologies--wordpress.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--wordpress.webp?v=fa63e6bca67a",
-          "version": "fa63e6bca67a",
+          "url": "/og/pages/es--technologies--wordpress.webp?v=2196cc4e188d",
+          "version": "2196cc4e188d",
           "width": 1200
         }
       ],
@@ -7414,8 +7414,8 @@
           "height": 630,
           "output": "pages/es--technologies--php.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--php.webp?v=0a2c70f6d634",
-          "version": "0a2c70f6d634",
+          "url": "/og/pages/es--technologies--php.webp?v=07de7b24cfce",
+          "version": "07de7b24cfce",
           "width": 1200
         }
       ],
@@ -7431,8 +7431,8 @@
           "height": 630,
           "output": "pages/es--technologies--postgresql.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--postgresql.webp?v=9671b06566b0",
-          "version": "9671b06566b0",
+          "url": "/og/pages/es--technologies--postgresql.webp?v=308b2695c771",
+          "version": "308b2695c771",
           "width": 1200
         }
       ],
@@ -7448,8 +7448,8 @@
           "height": 630,
           "output": "pages/es--technologies--linux.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--linux.webp?v=17882ad3c819",
-          "version": "17882ad3c819",
+          "url": "/og/pages/es--technologies--linux.webp?v=39910cb762c3",
+          "version": "39910cb762c3",
           "width": 1200
         }
       ],
@@ -7465,8 +7465,8 @@
           "height": 630,
           "output": "pages/es--technologies--seo.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--seo.webp?v=50c54036096e",
-          "version": "50c54036096e",
+          "url": "/og/pages/es--technologies--seo.webp?v=5bdbda2aeaa2",
+          "version": "5bdbda2aeaa2",
           "width": 1200
         }
       ],
@@ -7482,8 +7482,8 @@
           "height": 630,
           "output": "pages/es--technologies--figma.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--figma.webp?v=30ab22c39d3d",
-          "version": "30ab22c39d3d",
+          "url": "/og/pages/es--technologies--figma.webp?v=8182a9b2ba2c",
+          "version": "8182a9b2ba2c",
           "width": 1200
         }
       ],
@@ -7499,8 +7499,8 @@
           "height": 630,
           "output": "pages/es--technologies--react-native.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--react-native.webp?v=44f9957d79a7",
-          "version": "44f9957d79a7",
+          "url": "/og/pages/es--technologies--react-native.webp?v=8fcf6c970e55",
+          "version": "8fcf6c970e55",
           "width": 1200
         }
       ],
@@ -7516,8 +7516,8 @@
           "height": 630,
           "output": "pages/es--technologies--aws.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--aws.webp?v=1608f7ed5b44",
-          "version": "1608f7ed5b44",
+          "url": "/og/pages/es--technologies--aws.webp?v=ae426fe3b1d1",
+          "version": "ae426fe3b1d1",
           "width": 1200
         }
       ],
@@ -7533,8 +7533,8 @@
           "height": 630,
           "output": "pages/es--technologies--socket-io.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--socket-io.webp?v=8cafe387eb91",
-          "version": "8cafe387eb91",
+          "url": "/og/pages/es--technologies--socket-io.webp?v=8d08577deb84",
+          "version": "8d08577deb84",
           "width": 1200
         }
       ],
@@ -7550,8 +7550,8 @@
           "height": 630,
           "output": "pages/es--technologies--docker.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--docker.webp?v=0f5351a03561",
-          "version": "0f5351a03561",
+          "url": "/og/pages/es--technologies--docker.webp?v=8e6659e3cb27",
+          "version": "8e6659e3cb27",
           "width": 1200
         }
       ],
@@ -7567,8 +7567,8 @@
           "height": 630,
           "output": "pages/es--technologies--lighthouse.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--lighthouse.webp?v=be6113bf24a7",
-          "version": "be6113bf24a7",
+          "url": "/og/pages/es--technologies--lighthouse.webp?v=6e06d8822cd5",
+          "version": "6e06d8822cd5",
           "width": 1200
         }
       ],
@@ -7584,8 +7584,8 @@
           "height": 630,
           "output": "pages/es--technologies--web-vitals.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--web-vitals.webp?v=8abf256810a2",
-          "version": "8abf256810a2",
+          "url": "/og/pages/es--technologies--web-vitals.webp?v=651fff48cfcb",
+          "version": "651fff48cfcb",
           "width": 1200
         }
       ],
@@ -7601,8 +7601,8 @@
           "height": 630,
           "output": "pages/es--technologies--react-hook-form.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--react-hook-form.webp?v=fda8ab446df2",
-          "version": "fda8ab446df2",
+          "url": "/og/pages/es--technologies--react-hook-form.webp?v=a681e9228b54",
+          "version": "a681e9228b54",
           "width": 1200
         }
       ],
@@ -7618,8 +7618,8 @@
           "height": 630,
           "output": "pages/es--technologies--prettier.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--prettier.webp?v=213f20ec2952",
-          "version": "213f20ec2952",
+          "url": "/og/pages/es--technologies--prettier.webp?v=e043817e8a31",
+          "version": "e043817e8a31",
           "width": 1200
         }
       ],
@@ -7635,8 +7635,8 @@
           "height": 630,
           "output": "pages/travel--colombia.webp",
           "primary": true,
-          "url": "/og/pages/travel--colombia.webp?v=1663a4dfc2ad",
-          "version": "1663a4dfc2ad",
+          "url": "/og/pages/travel--colombia.webp?v=e8ddf552c42a",
+          "version": "e8ddf552c42a",
           "width": 1200
         }
       ],
