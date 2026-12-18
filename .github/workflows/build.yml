@@ -34,6 +34,10 @@ jobs:
           package-manager-cache: false
       - name: Test conservative impact selection
         run: node --test scripts/js/quality-impact.node-test.mjs
+      # Offline: fails when a santi020k tool is outdated, incompatible or deprecated, or when its
+      # setup is missing. The script accepts only the Lumen pins of the archived apps.
+      - name: Check the santi020k tool stack
+        run: node scripts/js/check-tool-stack.mjs
       - name: Lint workflows
         env:
           ACTIONLINT_VERSION: 1.7.12

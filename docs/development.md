@@ -172,18 +172,19 @@ Normal commands use published Lumen packages.
 
 ## Verify a change
 
-| Command                  | Evidence                                                                                                                                                                                      |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm run verify:fast`   | Spellcheck, zero-warning lint, Astro Doctor, strict Astro checks, Markdown/content checks, CV consistency, unit tests, and build.                                                             |
-| `pnpm run check:current` | Strict Astro checks for the current site, then `tsc -p scripts` over the build scripts' JSDoc.                                                                                                |
-| `pnpm run lint`          | `pawl check` once from the root: Biome lint and format checks with the `.pawl/baseline.json` ratchet (see below).                                                                             |
-| `pnpm run check:apps`    | Type-check the archive apps and the motion workspace through Turbo. Unchanged apps are cache hits, so this takes seconds after the first run.                                                 |
-| `pnpm run audit`         | Moderate-and-higher dependency vulnerability audit, including development dependencies.                                                                                                       |
-| `pnpm run ci:verify`     | Coverage, production build, Lighthouse assertions, and stable Chromium E2E alongside quality checks.                                                                                          |
-| `pnpm run audit:seo`     | Built-page metadata, canonical, and social-image audit.                                                                                                                                       |
-| `pnpm run audit:pages`   | Every built document: local links/assets within the build directory (including responsive image candidates), fragments through page aliases and redirects, duplicate IDs, and page landmarks. |
-| `pnpm run lint:astro`    | Astro Doctor over the current site, the v5 archive and the motion workspace. `.astro-doctor-baseline.json` holds the findings that predate it, so only new ones fail.                         |
-| `pnpm run lint:content`  | Frontmatter and editorial quality checks.                                                                                                                                                     |
+| Command                  | Evidence                                                                                                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run verify:fast`   | Spellcheck, zero-warning lint, Astro Doctor, strict Astro checks, Markdown/content checks, CV consistency, unit tests, and build.                                                                                   |
+| `pnpm run check:current` | Strict Astro checks for the current site, then `tsc -p scripts` over the build scripts' JSDoc.                                                                                                                      |
+| `pnpm run lint`          | `pawl check` once from the root: Biome lint and format checks with the `.pawl/baseline.json` ratchet (see below).                                                                                                   |
+| `pnpm run check:apps`    | Type-check the archive apps and the motion workspace through Turbo. Unchanged apps are cache hits, so this takes seconds after the first run.                                                                       |
+| `pnpm run check:stack`   | `quality stack check`: fails when a santi020k tool is outdated, incompatible or deprecated, or its setup is missing. Only the archived apps' Lumen 4.4.0 and 5.3.0 pins are accepted. CI runs it in the impact job. |
+| `pnpm run audit`         | Moderate-and-higher dependency vulnerability audit, including development dependencies.                                                                                                                             |
+| `pnpm run ci:verify`     | Coverage, production build, Lighthouse assertions, and stable Chromium E2E alongside quality checks.                                                                                                                |
+| `pnpm run audit:seo`     | Built-page metadata, canonical, and social-image audit.                                                                                                                                                             |
+| `pnpm run audit:pages`   | Every built document: local links/assets within the build directory (including responsive image candidates), fragments through page aliases and redirects, duplicate IDs, and page landmarks.                       |
+| `pnpm run lint:astro`    | Astro Doctor over the current site, the v5 archive and the motion workspace. `.astro-doctor-baseline.json` holds the findings that predate it, so only new ones fail.                                               |
+| `pnpm run lint:content`  | Frontmatter and editorial quality checks.                                                                                                                                                                           |
 
 `pnpm run lint` covers the current site, the archive apps, and the motion workspace. `pnpm run lint:fix`
 runs `pawl fix`; do not run it on Markdown, because Biome 2.6's Markdown formatter rewrites YAML
