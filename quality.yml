@@ -104,9 +104,9 @@ release:
   repository: santi020k/website
   workspace:
     ignore:
-      - '@santi020k/website-history'
-      - '@santi020k/website-v5'
-      - '@santi020k/website-motion'
+      - "@santi020k/website-history"
+      - "@santi020k/website-v5"
+      - "@santi020k/website-motion"
     private: true
     tag: v{version}
   # Required checks, started on release/next because GitHub holds those of a pull request that a
@@ -118,11 +118,11 @@ release:
 deploy:
   # Never part of a deployment, even inside an input directory.
   ignore:
-    - '**/README.md'
-    - '**/__tests__/**'
-    - '**/*.test.ts'
-    - '**/*.test.mjs'
-    - '**/*.node-test.mjs'
+    - "**/README.md"
+    - "**/__tests__/**"
+    - "**/*.test.ts"
+    - "**/*.test.mjs"
+    - "**/*.node-test.mjs"
   targets:
     # The current site at the root, the frozen v5 app and the v1-v4 archives that the build
     # assembles under /v1/ to /v5/. Cloudflare Pages builds and publishes it; the step only asks

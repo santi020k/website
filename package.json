@@ -81,7 +81,7 @@
     "verify:quality": "pnpm run test:ci && npm-run-all --silent --serial spellcheck lint lint:astro check lint:md lint:content check:cv test test:motion"
   },
   "lint-staged": {
-    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,astro,json,jsonc,css}": [
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,astro,json,jsonc,css,yml,yaml}": [
       "pawl fix",
       "pawl check"
     ],

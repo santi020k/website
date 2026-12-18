@@ -4,7 +4,7 @@ name: Deploy
 # last recorded production deployment, so a commit that changes neither the site nor the CSP report
 # Worker deploys nothing, and a target whose deployment failed stays pending until a run deploys
 # it. Do not add path filters: the `deploy` section of quality.yml lists the inputs.
-'on':
+"on":
   push:
     branches: [main]
   workflow_dispatch:
@@ -101,7 +101,7 @@ jobs:
           # Set this repository variable to false after turning off automatic production
           # deployments in Cloudflare Pages.
           CLOUDFLARE_PAGES_GIT_DEPLOYS: ${{ vars.CLOUDFLARE_PAGES_GIT_DEPLOYS || 'true' }}
-          QUALITY_DEPLOY_WAIT_SECONDS: '1800'
+          QUALITY_DEPLOY_WAIT_SECONDS: "1800"
         run: quality deploy run --target site --force
 
       # Inspects the social and search metadata of the live home page and the first pages of its
@@ -114,8 +114,8 @@ jobs:
           sitemap: true
           # The OG version that pnpm-workspace.yaml's catalog pins, on the Node.js set up above.
           og-version: 2.0.1
-          node-version: ''
+          node-version: ""
           # The inspector warns on article titles over 60 characters and descriptions over 160,
           # which the build's audit does not check: 17 of the first 50 sitemap pages on December
           # 17, 2026. Fail on warnings once those are shortened.
-          fail-on-warnings: 'false'
+          fail-on-warnings: "false"
