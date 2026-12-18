@@ -3,6 +3,9 @@ import { standardAuditRules } from '@santi020k/og/audit/rules'
 
 export default defineAuditConfig({
   directory: 'dist',
+  // The frozen v1–v5 builds are assembled into dist/ after the current site's build and its
+  // postbuild audit. Leave them out so a run after `pnpm run build` audits the same pages.
+  exclude: ['v1/**', 'v2/**', 'v3/**', 'v4/**', 'v5/**'],
   manifest: 'public/og/manifest.json',
   maxImageBytes: 512_000,
   requireUniqueTitles: true,

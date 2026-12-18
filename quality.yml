@@ -17,11 +17,12 @@ tools:
     enabled: true
     check: false
     required: true
+  # The root generates every card; apps/v5 reads its frozen cards and has no generator config.
   santi-og:
-    # The required og-images task below supplies this site's non-default config.
     enabled: true
-    check: false
     required: true
+    working_directory: .
+    check_args: [check, --config, scripts/js/generate-og-images.js, --json]
 tasks:
   # Quality detects pawl and leaves Biome, ESLint and Prettier to it. This task reports pawl's
   # findings by file and line; verify:quality, which CI and pre-push call directly, runs it too.
@@ -59,18 +60,16 @@ tasks:
       - .astro-doctor-baseline.json
       - pnpm-lock.yaml
     parser: github-annotations
-  og-images:
-    name: Open Graph image check
+  # Audits the built site: run `pnpm run build`, then `quality check --only og-audit`, and
+  # `quality check --exclude og-audit` before a build. The JSON report describes every page, more
+  # than the 1 MiB Quality 4.0.1 keeps from a task, so add --max-output-bytes 4194304. From
+  # Quality 4.1.0, set max_output_bytes: 4194304 on this task instead.
+  og-audit:
+    name: Social image and metadata audit
     command: pnpm
-    args:
-      - exec
-      - santi-og
-      - check
-      - --config
-      - scripts/js/generate-og-images.js
-      - --silent
+    args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json]
     required: true
-    parser: generic
+    parser: santi-og-json
   repository-check:
     name: Repository check (verify:quality)
     command: pnpm
