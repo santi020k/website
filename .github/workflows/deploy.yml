@@ -1,0 +1,121 @@
+name: Deploy
+
+# Every push to main runs the plan. `quality deploy` compares each target in quality.yml with its
+# last recorded production deployment, so a commit that changes neither the site nor the CSP report
+# Worker deploys nothing, and a target whose deployment failed stays pending until a run deploys
+# it. Do not add path filters: the `deploy` section of quality.yml lists the inputs.
+'on':
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy the site even if it has not changed since its last deployment.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan the deployment
+    if: github.ref == 'refs/heads/main' && github.repository_owner == 'santi020k'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      site: ${{ steps.plan.outputs.site }}
+      csp-report: ${{ steps.plan.outputs.csp-report }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The last deployed commit can be many commits back. Quality reads older files with Git.
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+
+      - name: Find what changed since the last deployment
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(deploy plan --github-output)
+          if [ "$FORCE" = true ]; then
+            args+=(--target site --force)
+          fi
+          quality "${args[@]}"
+
+      - name: Report a pending Worker deployment
+        if: steps.plan.outputs.csp-report == 'true'
+        run: >-
+          echo "::notice::workers/csp-report changed since its last deployment. Deploy it with
+          'quality deploy run --target csp-report' and a Cloudflare login."
+
+  site:
+    name: Deploy the site
+    needs: plan
+    if: needs.plan.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    # Cloudflare Pages builds the site in about ten minutes; the check waits for it.
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.x
+          package-manager-cache: false
+
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+
+      # Runs the `site` target in quality.yml: asks Cloudflare Pages for a build of main when its
+      # Git integration no longer deploys every push, waits until the public pages answer and
+      # https://santi020k.com/release.json names this commit, and records the deployment for the
+      # next plan.
+      - name: Deploy and check the public site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+          # Set this repository variable to false after turning off automatic production
+          # deployments in Cloudflare Pages.
+          CLOUDFLARE_PAGES_GIT_DEPLOYS: ${{ vars.CLOUDFLARE_PAGES_GIT_DEPLOYS || 'true' }}
+          QUALITY_DEPLOY_WAIT_SECONDS: '1800'
+        run: quality deploy run --target site --force
+
+      # Inspects the social and search metadata of the live home page and the first pages of its
+      # sitemap. The deployment is already recorded, so a failure here reports the live site and
+      # does not hold the next deployment back.
+      - name: Inspect the live metadata
+        uses: santi020k/quality/actions/inspect-metadata@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        with:
+          urls: https://santi020k.com/
+          sitemap: true
+          # The OG version that pnpm-workspace.yaml's catalog pins, on the Node.js set up above.
+          og-version: 2.0.1
+          node-version: ''
+          # The inspector warns on article titles over 60 characters and descriptions over 160,
+          # which the build's audit does not check: 17 of the first 50 sitemap pages on December
+          # 17, 2026. Fail on warnings once those are shortened.
+          fail-on-warnings: 'false'

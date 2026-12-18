@@ -113,3 +113,61 @@ release:
   # workflow opened until someone approves them.
   checks: [build.yml, pr-title.yml]
   before_publish: []
+# .github/workflows/deploy.yml runs `quality deploy` on every push to main. A target deploys only
+# when a file it is made from changed since its last recorded production deployment.
+deploy:
+  # Never part of a deployment, even inside an input directory.
+  ignore:
+    - '**/README.md'
+    - '**/__tests__/**'
+    - '**/*.test.ts'
+    - '**/*.test.mjs'
+    - '**/*.node-test.mjs'
+  targets:
+    # The current site at the root, the frozen v5 app and the v1-v4 archives that the build
+    # assembles under /v1/ to /v5/. Cloudflare Pages builds and publishes it; the step only asks
+    # for a build once Cloudflare no longer deploys every push (see docs/deployment.md).
+    site:
+      inputs:
+        - src
+        - public
+        - scripts/js
+        - apps/v5
+        - packages/website-history
+        - patches
+        - astro.config.ts
+        - tsconfig.json
+        - pagefind.yml
+        - og.audit.config.mjs
+        - .og-cache.json
+        - .nvmrc
+        - .npmrc
+      build: false
+      steps:
+        - name: Ask Cloudflare Pages to build main
+          command: node
+          args: [scripts/js/request-pages-deployment.mjs]
+      check:
+        urls:
+          - https://santi020k.com/
+          - https://santi020k.com/es/
+          - https://santi020k.com/blog/
+          - https://santi020k.com/portfolio/
+          - https://santi020k.com/projects/
+          - https://santi020k.com/travel/
+          - https://santi020k.com/v5/
+          - https://santi020k.com/offline/
+          - https://santi020k.com/sitemap.xml
+          - https://santi020k.com/feed.xml
+        # Written by scripts/js/write-release-file.mjs at the end of every build.
+        revision_url: https://santi020k.com/release.json
+    # The Content Security Policy report collector. It is deployed by hand with Wrangler and a
+    # Cloudflare login: `quality deploy run --target csp-report`.
+    csp-report:
+      inputs: [workers/csp-report]
+      build: false
+      steps:
+        - name: Deploy the Worker
+          command: npx
+          args: [wrangler, deploy]
+          working_directory: workers/csp-report

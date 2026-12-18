@@ -162,7 +162,9 @@ reports from `*.santi020k.com` pages, drops query strings, and writes one log li
 to Workers Logs (kept seven days). It stores nothing else. Setup, once:
 
 1. From `workers/csp-report/`, run `npx wrangler deploy` and note the `workers.dev` URL (or add a
-   route such as `csp-report.santi020k.com`).
+   route such as `csp-report.santi020k.com`). Later deployments run the same command through
+   `quality deploy run --target csp-report` from the repository root, which also records them;
+   the **Deploy** workflow notes when the Worker changed since its last recorded deployment.
 2. In the Cloudflare Pages project, set the `CSP_REPORT_URL` build variable to that URL and
    redeploy. `curl -sI https://santi020k.com/` then shows `report-to csp` and
    `Reporting-Endpoints`.
@@ -184,7 +186,9 @@ The site uses GitHub Flow and has one production branch:
    Path filters select the required jobs. The browser and Lighthouse jobs reuse the production build.
 3. Merge the approved pull request once. Cloudflare Pages deploys `main`;
    GitHub Actions does not repeat the pull-request suite after the merge.
-4. Confirm the Cloudflare Pages production deployment completed successfully.
+4. The **Deploy** workflow confirms the production deployment (see
+   [deployments with Quality](#deployments-with-quality)): the key routes answer,
+   `/release.json` names the merged commit, and the live metadata passes `santi-og inspect`.
 5. Smoke-check key routes in production:
    - `/`
    - `/blog/`
@@ -194,6 +198,35 @@ The site uses GitHub Flow and has one production branch:
    - `/sitemap.xml`
    - `/feed.xml`
    - `/offline/`
+
+<a id="deployments-with-quality"></a>
+#### Deployments with Quality
+
+The `deploy` section of `quality.yml` names two targets and the files each is made from: `site`
+(the root site, `apps/v5`, the frozen archives and their build scripts) and `csp-report`
+(`workers/csp-report/`). Root manifests, the lockfile and Turbo settings count for both.
+Documentation, tests, workflows and change files deploy nothing. `quality deploy plan` compares
+each target with its last `production-site` or `production-csp-report` GitHub deployment.
+
+On every push to `main`, the **Deploy** workflow plans, and when the site changed, it runs
+`quality deploy run --target site`. Every build ends by writing `dist/release.json` with the commit
+it came from (Cloudflare's `CF_PAGES_COMMIT_SHA`, `GITHUB_SHA`, or `git rev-parse HEAD`). Quality
+waits up to 30 minutes until the key routes answer and `https://santi020k.com/release.json` names
+the commit, records the deployment, and Quality's `inspect-metadata` Action checks the live home
+page and the first sitemap pages. If a check fails, the deployment is not recorded and the next
+push deploys the site again. Run the workflow by hand with **force** to redeploy an unchanged
+site, for example after changing a Cloudflare build variable.
+
+While Cloudflare Pages' Git integration still deploys every push to `main`, the workflow only
+waits for that deployment. To build only the commits that change the site:
+
+1. In Cloudflare Pages, turn off automatic production deployments for `main`.
+2. Add the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret (scheduled publishing uses it too).
+3. Set the `CLOUDFLARE_PAGES_GIT_DEPLOYS` repository variable to `false`.
+
+The `site` step then asks the deploy hook for a build of `main`. The first plan finds no recorded
+deployment, so it deploys the site and reports the Worker as pending. If production is already
+current, record it from the deployed commit first with `quality deploy record --target site`.
 
 Protect `main` in the GitHub repository settings. Require a pull request and the
 `Quality gate` status check before merging. The
