@@ -129,6 +129,9 @@ deploy:
     # for a build once Cloudflare no longer deploys every push (see docs/deployment.md).
     site:
       inputs:
+        # Quality reads dependency changes from manifests on its own, but not script changes, and
+        # the build command is a root package script.
+        - package.json
         - src
         - public
         - scripts/js
