@@ -1,6 +1,6 @@
 // Runs `quality stack check` and fails on everything it reports except the Lumen releases that the
 // frozen apps pin on purpose: apps/v5 is the published v5.3.0 site (catalog lumen5) and the motion
-// studio renders its films with Lumen 4.4.0 (catalog motion). Quality 4.0.1 cannot mark a pin as
+// studio renders its films with Lumen 4.4.0 (catalog motion). Quality 4.1.0 cannot mark a pin as
 // intentional, so this list stands in for that until it can.
 import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
