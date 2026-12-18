@@ -85,14 +85,14 @@ Architecture notes, content authoring rules, search, and date handling are colle
 
 ### Developer tools used here
 
-| Project                                                                                                     | Its boundary here                                                                      |
-| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [Lumen UI](https://github.com/santi020k/lumen)                                                              | Astro components, semantic tokens, motion, and public styling hooks.                   |
-| [Santi020k Theme](https://github.com/santi020k/santi020k-theme)                                             | Shared brand tokens and canonical product URLs.                                        |
-| [OG](https://github.com/santi020k/og)                                                                       | Generated social artwork, versioned manifests, and metadata audits.                    |
-| [Pawl](https://github.com/santi020k/pawl)                                                                   | Biome lint and format rules from one standard, with a ratchet that fails new findings. |
-| [Quality](https://github.com/santi020k/quality) / [Commitprompt](https://github.com/santi020k/commitprompt) | Quality 4 hooks, impact shadow plans, and validated Conventional Commits.              |
-| [Astro Doctor](https://github.com/santi020k/astro-doctor)                                                   | Changed-code diagnostics in pull requests.                                             |
+| Project                                                                                                     | Its boundary here                                                                                    |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [Lumen UI](https://github.com/santi020k/lumen)                                                              | Astro components, semantic tokens, motion, and public styling hooks.                                 |
+| [Santi020k Theme](https://github.com/santi020k/santi020k-theme)                                             | Shared brand tokens and canonical product URLs.                                                      |
+| [OG](https://github.com/santi020k/og)                                                                       | Generated social artwork, versioned manifests, and metadata audits.                                  |
+| [Pawl](https://github.com/santi020k/pawl)                                                                   | Biome lint and format rules from one standard, with a ratchet that fails new findings.               |
+| [Quality](https://github.com/santi020k/quality) / [Commitprompt](https://github.com/santi020k/commitprompt) | Quality 4 hooks, impact shadow plans, and validated Conventional Commits.                            |
+| [Astro Doctor](https://github.com/santi020k/astro-doctor)                                                   | Template checks for every Astro app, with a baseline, and changed-code diagnostics in pull requests. |
 
 ## Run it locally
 

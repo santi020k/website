@@ -27,6 +27,34 @@ tasks:
     args: [--silent, exec, pawl, check, --ci, --format, json]
     parser: pawl-json
     required: true
+  # Scans the current site, apps/v5 and apps/motion. The baseline holds the findings that
+  # predate this task; doctor.config.mjs explains the rules turned off for specific files.
+  astro-doctor:
+    name: Astro Doctor
+    command: pnpm
+    args:
+      [
+        --silent,
+        exec,
+        astro-doctor,
+        --require-files,
+        --format,
+        github,
+        --no-telemetry,
+        --fail-on,
+        warning,
+        --baseline,
+        .astro-doctor-baseline.json,
+      ]
+    required: true
+    extensions: [astro]
+    config_files:
+      - package.json
+      - doctor.config.mjs
+      - apps/v5/doctor.config.mjs
+      - .astro-doctor-baseline.json
+      - pnpm-lock.yaml
+    parser: github-annotations
   og-images:
     name: Open Graph image check
     command: pnpm

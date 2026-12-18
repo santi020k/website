@@ -76,7 +76,7 @@ jobs:
 
       - name: Run Astro Doctor on the changed code
         if: steps.changes.outputs.full == 'true' && github.event_name == 'pull_request'
-        uses: santi020k/astro-doctor@49c118c4498b8c94b4ea7193e53719cad418c6fe # v2
+        uses: santi020k/astro-doctor@49c118c4498b8c94b4ea7193e53719cad418c6fe # v2.0.0
         with:
           comment: "false"
           diff-only: "true"

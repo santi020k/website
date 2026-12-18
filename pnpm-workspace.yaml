@@ -24,6 +24,7 @@ catalog:
   "@iconify-json/tabler": ^1.2.51
   "@lhci/cli": ^0.17.0
   "@playwright/test": 1.66.0
+  "@santi020k/astro-doctor": 2.0.0
   "@santi020k/commitprompt": 2.0.0
   # Pawl reads Biome's report format, so Biome stays on the exact version pawl declares.
   "@biomejs/biome": 2.6.10

@@ -41,6 +41,7 @@
     "lighthouse": "node -e \"require('node:fs').rmSync('.lighthouseci', { recursive: true, force: true })\" && lhci autorun --config=.lighthouserc.local.json",
     "lighthouse:full": "node -e \"require('node:fs').rmSync('.lighthouseci', { recursive: true, force: true })\" && LHCI_NUMBER_OF_RUNS=3 lhci autorun",
     "lint": "pawl check",
+    "lint:astro": "astro-doctor --require-files --no-telemetry --fail-on warning --baseline .astro-doctor-baseline.json",
     "lint:content": "node scripts/js/content-lint.mjs",
     "lint:fix": "pawl fix",
     "lint:md": "node scripts/js/lint-markdown.mjs",
@@ -75,8 +76,8 @@
     "test:webmentions": "vitest run src/utils/__tests__/webmentions-fetch.test.ts",
     "translations:stamp": "node scripts/js/translation-source.mjs",
     "verify:fast": "npm-run-all --silent --serial verify:quality build",
-    "verify:full": "pnpm run test:ci && npm-run-all --silent --serial spellcheck lint check lint:md lint:content check:cv test:coverage test:motion build && pnpm run lighthouse:full && pnpm run test:e2e:ci:stable",
-    "verify:quality": "pnpm run test:ci && npm-run-all --silent --serial spellcheck lint check lint:md lint:content check:cv test test:motion",
+    "verify:full": "pnpm run test:ci && npm-run-all --silent --serial spellcheck lint lint:astro check lint:md lint:content check:cv test:coverage test:motion build && pnpm run lighthouse:full && pnpm run test:e2e:ci:stable",
+    "verify:quality": "pnpm run test:ci && npm-run-all --silent --serial spellcheck lint lint:astro check lint:md lint:content check:cv test test:motion",
     "version-packages": "changeset version"
   },
   "lint-staged": {
@@ -127,6 +128,7 @@
     "@iconify-json/tabler": "catalog:",
     "@lhci/cli": "catalog:",
     "@playwright/test": "catalog:",
+    "@santi020k/astro-doctor": "catalog:",
     "@santi020k/commitprompt": "catalog:",
     "@santi020k/lumen": "catalog:lumen6",
     "@santi020k/og": "catalog:",
