@@ -61,15 +61,15 @@ tasks:
       - pnpm-lock.yaml
     parser: github-annotations
   # Audits the built site: run `pnpm run build`, then `quality check --only og-audit`, and
-  # `quality check --exclude og-audit` before a build. The JSON report describes every page, more
-  # than the 1 MiB Quality 4.0.1 keeps from a task, so add --max-output-bytes 4194304. From
-  # Quality 4.1.0, set max_output_bytes: 4194304 on this task instead.
+  # `quality check --exclude og-audit` before a build. The JSON report describes every page, about
+  # 2.5 MB, more than the 1 MiB Quality keeps from a task by default.
   og-audit:
     name: Social image and metadata audit
     command: pnpm
     args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json]
     required: true
     parser: santi-og-json
+    max_output_bytes: 4194304
   repository-check:
     name: Repository check (verify:quality)
     command: pnpm
