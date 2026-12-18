@@ -89,7 +89,7 @@ brand content remain inside the composition.
 There are no browser-clock CSS animations or live embedded websites in the film.
 Seeking is deterministic, including backwards. Generated assets, stills, static
 output, and renders are ignored. The studio is excluded from deployment assembly
-and Changesets versioning; production website dependencies do not import it.
+and release versioning; production website dependencies do not import it.
 
 Exports use screenshot capture. The accelerated capture path produced an empty
 frame during local verification, so render scripts explicitly disable it.

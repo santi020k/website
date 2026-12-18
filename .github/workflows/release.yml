@@ -1,151 +1,89 @@
 name: Release
 
+# quality.yml's release section drives both jobs. See the release steps in docs/deployment.md.
 'on':
   push:
     branches: [main]
-    paths:
-      - .changeset/**
-      - .github/workflows/release.yml
-      - CHANGELOG.md
-      - package.json
-      - pnpm-lock.yaml
+  pull_request:
+    branches: [main, 'release/**']
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
+  # A pull request preview never waits for, or cancels, a release.
+  group: release-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  release:
-    name: Version or release
-    if: github.ref == 'refs/heads/main' && github.repository_owner == 'santi020k'
+  preview:
+    name: Preview the release
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      pull-requests: write
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           filter: blob:none
+          persist-credentials: false
 
-      - name: Set up pnpm workspace
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+
+      # Change files stay optional: documentation, test and CI changes need one only when they
+      # should appear in a release, so the preview reports the next version and does not fail.
+      - name: Show what merging releases
+        run: quality release status --format markdown >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: Prepare or publish
+    if: github.ref == 'refs/heads/main' && github.repository_owner == 'santi020k'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      # Starts the workflows in release.checks on the release pull request.
+      actions: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          # The token stays out of .git/config. Only the two release steps below get one.
+          persist-credentials: false
+
+      # Versioning refreshes the lockfile with `pnpm install --lockfile-only`, which needs pnpm and
+      # Node.js but no installed dependencies.
+      - name: Set up pnpm
         uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
         with:
-          node-version: "24.x"
+          node-version: 24.x
+          cache: 'false'
+          install: 'false'
 
-      - name: Detect a merged version bump
-        id: version
-        if: github.event_name == 'push'
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+
+      # Quality versions the change files on release/next and opens or updates its pull request. It
+      # does nothing while another release/* pull request is open, such as a release candidate.
+      - name: Maintain the release pull request
         env:
-          BEFORE_SHA: ${{ github.event.before }}
+          # A fine-grained token starts the checks on the release pull request by itself.
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.CHANGESETS_TOKEN || github.token }}
         run: |
-          current_version=$(node -p "require('./package.json').version")
-          previous_version="$current_version"
+          # Git asks gh for credentials, and gh reads GH_TOKEN, which only the release steps have.
+          gh auth setup-git
+          quality release pr
 
-          if git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-            previous_version=$(git show "${BEFORE_SHA}:package.json" |
-              node -e "let input=''; process.stdin.on('data', chunk => input += chunk); process.stdin.on('end', () => console.log(JSON.parse(input).version))")
-          fi
-
-          if [[ ! "$current_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::package.json version must use semantic versioning."
-            exit 1
-          fi
-
-          if [[ "$current_version" == "$previous_version" ]]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          if ! grep -Fxq "## ${current_version}" CHANGELOG.md; then
-            echo "::error::Version ${current_version} has no matching CHANGELOG.md entry. Use the Changesets release pull request."
-            exit 1
-          fi
-
-          # A version can already be tagged on another commit: v5.4.0 was tagged on its release
-          # branch head and ships inside v6.0.0, which reaches main as a squash commit. When the
-          # tagged commit declares this same version, it is released: skip its tag and Release so
-          # the Changesets step still opens the next version pull request. Any other tag fails.
-          if tag_refs=$(git ls-remote --exit-code --tags origin "refs/tags/v${current_version}" "refs/tags/v${current_version}^{}"); then
-            tagged_sha=$(printf '%s\n' "$tag_refs" | awk '$2 ~ /\^\{\}$/ { peeled = $1 } { plain = $1 } END { print (peeled != "" ? peeled : plain) }')
-            if [[ "$tagged_sha" != "$GITHUB_SHA" ]]; then
-              git cat-file -e "${tagged_sha}^{commit}" 2>/dev/null || git fetch --no-tags origin "$tagged_sha"
-              tagged_version=$(git show "${tagged_sha}:package.json" |
-                node -e "let input=''; process.stdin.on('data', chunk => input += chunk); process.stdin.on('end', () => console.log(JSON.parse(input).version))")
-              if [[ "$tagged_version" == "$current_version" ]]; then
-                echo "::notice::v${current_version} is already tagged on ${tagged_sha}, which declares ${current_version}. Skipping its tag and Release."
-                echo "changed=false" >> "$GITHUB_OUTPUT"
-                exit 0
-              fi
-              echo "::error::v${current_version} already points to ${tagged_sha}, which declares ${tagged_version}, not ${current_version}."
-              exit 1
-            fi
-          fi
-
-          echo "Detected version bump: ${previous_version} -> ${current_version}"
-          {
-            echo "changed=true"
-            echo "version=$current_version"
-            echo "tag=v$current_version"
-          } >> "$GITHUB_OUTPUT"
-
-      - name: Create version tag and GitHub Release
-        if: steps.version.outputs.changed == 'true'
+      # Tags each version that is not released yet as vX.Y.Z on the commit that declares it and
+      # creates its GitHub Release from CHANGELOG.md. A rerun continues an interrupted release, and
+      # a version already tagged on an earlier commit that declares it is left alone.
+      - name: Publish unreleased versions
         env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.version.outputs.tag }}
-          RELEASE_VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          if git ls-remote --exit-code --tags origin "refs/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
-            git fetch origin "refs/tags/${RELEASE_TAG}:refs/tags/${RELEASE_TAG}"
-            tagged_sha=$(git rev-list -n 1 "$RELEASE_TAG")
-            if [[ "$tagged_sha" != "$GITHUB_SHA" ]]; then
-              echo "::error::${RELEASE_TAG} already points to ${tagged_sha}, not ${GITHUB_SHA}."
-              exit 1
-            fi
-          else
-            git tag -a "$RELEASE_TAG" -m "Release ${RELEASE_TAG}" "$GITHUB_SHA"
-            git push origin "$RELEASE_TAG"
-          fi
-
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            echo "GitHub Release ${RELEASE_TAG} already exists. Skipping."
-            exit 0
-          fi
-
-          notes_file=$(mktemp "$RUNNER_TEMP/website-release-notes.XXXXXX")
-          trap 'rm -f "$notes_file"' EXIT
-
-          awk -v heading="## ${RELEASE_VERSION}" '
-            $0 == heading { found = 1; next }
-            found && /^## / { exit }
-            found { print }
-          ' CHANGELOG.md > "$notes_file"
-
-          if [[ -s "$notes_file" ]]; then
-            gh release create "$RELEASE_TAG" \
-              --verify-tag \
-              --title "$RELEASE_TAG" \
-              --notes-file "$notes_file"
-          else
-            gh release create "$RELEASE_TAG" \
-              --verify-tag \
-              --title "$RELEASE_TAG" \
-              --generate-notes
-          fi
-
-      - name: Create or update the Changesets release pull request
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
-        with:
-          github-token: ${{ secrets.CHANGESETS_TOKEN || github.token }}
-          version-script: pnpm run version-packages
-          commit-message: "chore(release): version website"
-          pr-title: "chore(release): version website"
-        env:
-          HUSKY: 0
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.CHANGESETS_TOKEN || github.token }}
+        run: quality release publish

@@ -111,7 +111,7 @@ export const getResumeSourceHash = async (root = projectRoot) => {
     hash.update('\0')
 
     if (sourcePath === 'package.json') {
-      // Changesets updates the version without changing the résumé render inputs.
+      // A release updates the version without changing the résumé render inputs.
       /** @type {unknown} */
       const manifest = JSON.parse(content.toString('utf8'))
 

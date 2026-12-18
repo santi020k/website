@@ -97,3 +97,19 @@ hooks:
       - name: Run fast verification
         command: pnpm
         args: [run, pre-push]
+# .github/workflows/release.yml keeps the release pull request on release/next up to date and, once
+# it is merged, tags vX.Y.Z and creates the GitHub Release. The site is private and never goes to
+# npm, and Cloudflare Pages deploys main, so nothing is built before publishing.
+release:
+  repository: santi020k/website
+  workspace:
+    ignore:
+      - '@santi020k/website-history'
+      - '@santi020k/website-v5'
+      - '@santi020k/website-motion'
+    private: true
+    tag: v{version}
+  # Required checks, started on release/next because GitHub holds those of a pull request that a
+  # workflow opened until someone approves them.
+  checks: [build.yml, pr-title.yml]
+  before_publish: []

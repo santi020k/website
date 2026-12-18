@@ -230,7 +230,7 @@ changes. Do not edit generated files by hand.
 The next release is consolidated on `release/v5.3.0`. Production publishing follows the reviewed
 GitHub workflow from `main`; local validation and integration are separate from remote merge,
 Cloudflare deployment, and production smoke checks. See the
-[deployment runbook](deployment.md) for Changesets, protected checks, and rollback.
+[deployment runbook](deployment.md) for releases, protected checks, and rollback.
 The [release checklist](release-checklist.md) lists the remaining publication gates.
 
 ## Affected static checks

@@ -55,7 +55,7 @@ jobs:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CI_HEAD_REF: ${{ github.head_ref }}
         run: |
-          if [[ -z "$CI_BASE_SHA" || "$CI_HEAD_REF" == release/* || "$CI_HEAD_REF" == changeset-release/* ]]; then
+          if [[ -z "$CI_BASE_SHA" || "$CI_HEAD_REF" == release/* ]]; then
             quality impact plan --full --format json > quality-impact-plan.json
           else
             quality impact plan --base "$CI_BASE_SHA" --head HEAD --comparison merge-base --format json > quality-impact-plan.json
@@ -306,7 +306,7 @@ jobs:
           CI_HEAD_REF: ${{ github.head_ref }}
         run: |
           runs="$LIGHTHOUSE_RELEASE_RUNS"
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$CI_HEAD_REF" != release/* && "$CI_HEAD_REF" != changeset-release/* ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$CI_HEAD_REF" != release/* ]]; then
             runs="$LIGHTHOUSE_PULL_REQUEST_RUNS"
           fi
           echo "Lighthouse runs per route: $runs"

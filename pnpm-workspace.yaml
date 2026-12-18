@@ -17,8 +17,6 @@ catalog:
   "@astrojs/sitemap": 3.7.8
   "@astrojs/ts-plugin": ^1.11.1
   "@axe-core/playwright": ^4.14.1
-  "@changesets/changelog-github": ^2.0.1
-  "@changesets/cli": ^3.2.0
   # The preset .commitlintrc.json extends, at the version Commitprompt 2.0.0 pins.
   "@commitlint/config-conventional": 21.3.0
   "@iconify-json/tabler": ^1.2.51

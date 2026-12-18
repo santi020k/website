@@ -24,7 +24,7 @@
 - [ ] Lumen public contracts and semantic tokens used for UI changes
 - [ ] Mobile/desktop and light/dark screenshots attached for material visual changes
 - [ ] Keyboard, visible focus, and reduced motion verified for interaction changes
-- [ ] Changeset included when this change should produce a release
+- [ ] Change file (`pnpm changeset`) included when this change should produce a release
 
 ## Screenshots or release notes
 

@@ -200,35 +200,36 @@ Protect `main` in the GitHub repository settings. Require a pull request and the
 [release checklist](release-checklist.md) names the active branch and the checks
 required for its pull request.
 
-Website versions and GitHub Releases are managed with Changesets:
+Website versions and GitHub Releases are managed with `quality release`, configured in the
+`release` section of `quality.yml`:
 
-1. Run `pnpm changeset` in a pull request that should produce a release, choose
-   the semantic version impact, and commit the generated Markdown file.
-2. After one or more changesets reach `main`, the **Release** workflow opens or
-   updates a single `chore(release): version website` pull request.
-3. Review and merge that pull request. Changesets updates `package.json` and
-   `CHANGELOG.md`; the workflow then creates the matching `vX.Y.Z` tag and
-   GitHub Release from that exact `main` commit.
+1. Run `pnpm changeset` (`quality release add`) in a pull request that should produce a release,
+   choose the semantic version impact, and commit the generated Markdown file in `.changeset/`.
+   `quality release status` shows the version the pending files produce, and the **Release**
+   workflow's preview job writes it to the pull request's run summary.
+2. After change files reach `main`, the **Release** workflow runs `quality release pr`. It
+   versions them on `release/next` and opens or updates a single release pull request. Quality
+   owns that branch and force-pushes it, so do not commit there. While another `release/*` pull
+   request is open, such as a release candidate branch, it waits.
+3. Review and merge that pull request. It updates `package.json` and `CHANGELOG.md`; the
+   workflow's `quality release publish` step then creates the matching `vX.Y.Z` tag and GitHub
+   Release from the commit that declares the version.
 
-The pinned Changesets action takes its authentication token through the `github-token`
-input, including the existing `CHANGESETS_TOKEN` fallback. It supplies that token to the
-version script itself; a separate `GITHUB_TOKEN` environment override can conflict with
-its input. With the default token, GitHub creates release pull-request checks in an
-approval-required state; a repository writer must choose **Approve workflows to run**.
-The existing custom-token path can start these checks without that approval. See
+GitHub holds the checks of a pull request that a workflow opened until someone approves them, so
+`quality release pr` starts the required `build.yml` and `pr-title.yml` workflows on
+`release/next` itself (`release.checks`). With a `RELEASE_TOKEN` secret, or the older
+`CHANGESETS_TOKEN`, the checks start by themselves. If a check did not start, select
+**Approve workflows to run** on the pull request. See
 [GitHub token workflow behavior](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs).
 
-The release concurrency group preserves the active run but uses GitHub's default single
-pending slot. A newer push can replace a pending version-bump run. If that happens, or
-if a release run fails, rerun the original **Release** run for the merged version-bump
-commit after resolving the cause.
-That preserves its original before/after version comparison and tag provenance. A fresh
-manual dispatch only processes pending Changesets; it does not recreate the skipped
-push-based version detection. Never move an existing version tag to a later commit.
-See the [Changesets token input](https://github.com/changesets/action/tree/ae32849d5ba541f9ae29e40e22a623bc13562f51#inputs)
-and [GitHub concurrency policy](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+Running a release step again is safe: `quality release publish` reads the tag and the GitHub
+Release of each version before it writes, so a finished release changes nothing and an interrupted
+one continues. A version already tagged on an earlier commit that declares it, like v5.4.0 inside
+v6.0.0, is left alone. A tag on a commit that declares another version fails the run. Never move an
+existing version tag to a later commit. See
+[Quality releases](https://quality.santi020k.com/releases/).
 
-Documentation, test, and CI-only pull requests do not need a changeset unless
+Documentation, test, and CI-only pull requests do not need a change file unless
 they should appear in a release. GitHub Releases remain deployment markers, not
 a second deployment gate, and the workflow never publishes the private website
 package to npm.

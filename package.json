@@ -14,7 +14,7 @@
     "build": "node scripts/js/build-sites.mjs && node scripts/js/assemble-website-history.mjs && npm-run-all --parallel audit:history audit:pages",
     "build:site": "astro build && pnpm run postbuild:site",
     "postbuild:site": "npm-run-all --serial postbuild:errors postbuild:csp postbuild:sitemap postbuild:redirects postbuild:search postbuild:offline audit:seo",
-    "changeset": "changeset",
+    "changeset": "quality release add",
     "check": "pnpm run check:current && pnpm run check:apps",
     "check:apps": "turbo run check --filter=./apps/* --concurrency=2 --output-logs=new-only",
     "check:current": "astro check && tsc -p scripts --noEmit",
@@ -78,8 +78,7 @@
     "translations:stamp": "node scripts/js/translation-source.mjs",
     "verify:fast": "npm-run-all --silent --serial verify:quality build",
     "verify:full": "pnpm run test:ci && npm-run-all --silent --serial spellcheck lint lint:astro check lint:md lint:content check:cv test:coverage test:motion build && pnpm run lighthouse:full && pnpm run test:e2e:ci:stable",
-    "verify:quality": "pnpm run test:ci && npm-run-all --silent --serial spellcheck lint lint:astro check lint:md lint:content check:cv test test:motion",
-    "version-packages": "changeset version"
+    "verify:quality": "pnpm run test:ci && npm-run-all --silent --serial spellcheck lint lint:astro check lint:md lint:content check:cv test test:motion"
   },
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,astro,json,jsonc,css}": [
@@ -123,8 +122,6 @@
     "@astrojs/ts-plugin": "catalog:",
     "@axe-core/playwright": "catalog:",
     "@biomejs/biome": "catalog:",
-    "@changesets/changelog-github": "catalog:",
-    "@changesets/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
     "@iconify-json/tabler": "catalog:",
     "@lhci/cli": "catalog:",

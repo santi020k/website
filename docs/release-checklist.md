@@ -10,8 +10,10 @@ pull request rather than growing a log here.
 navigation and browser fixes from [#180](https://github.com/santi020k/website/pull/180) and
 the Pawl announcement and Snake archive already on `main`. It brings the Parallel identity,
 new bilingual articles and projects, a community collection and responsive layouts to the site.
-Keep the [Changesets version PR](https://github.com/santi020k/website/pull/183) open until
-the release branch lands and the version PR includes the full set of changes.
+`release/v6.4.0` adds the refreshed project screens, the Commitprompt 2 case study and the move to
+Quality 4, Tilde, OG 2 and Astro Doctor 2. Releases now use `quality release`: close the old
+[Changesets version PR](https://github.com/santi020k/website/pull/183) without merging once this
+branch lands, and the Release workflow opens the `release/next` pull request instead.
 
 ### Carried forward
 
@@ -49,8 +51,8 @@ the release branch lands and the version PR includes the full set of changes.
 - [ ] Record the current healthy Cloudflare production deployment ID and its source
   commit before merging, and name it in [rollback](deployment.md#rollback).
 - [ ] Merge once into `main`; Cloudflare Pages deploys it. Follow [reviewed deployment](deployment.md#reviewed-deployment).
-- [ ] Merge the **Release** workflow's `chore(release): version website` pull request if one opens,
-  then confirm the version tag and GitHub Release point to the merged version commit.
+- [ ] Merge the **Release** workflow's `release/next` pull request (`quality release pr`) once its
+  checks pass, then confirm the version tag and GitHub Release point to the merged version commit.
 
 ### After deploy
 
