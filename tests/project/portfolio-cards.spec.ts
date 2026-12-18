@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 // Nine client roles, fifteen active builds and two communities. Archived builds live on /projects/.
-const caseStudyCount = 9 + 15 + 2
+const caseStudyCount = 9 + 16 + 2
 
 const startsWith = (text: string) => new RegExp(`^${text.replaceAll(/[$()*+.?[\\\]^{|}]/gu, '\\$&')} `, 'u')
 

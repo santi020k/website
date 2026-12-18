@@ -127,7 +127,7 @@ test.describe('Index filters', () => {
     await expect(page.locator('#technology-filter-status')).toHaveText('1 technology found.')
     await expect(page.locator('[data-technology-item]:visible')).toHaveCount(1)
     await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName(
-      'TypeScript Core 26 projects 13 posts Since 2014'
+      'TypeScript Core 27 projects 13 posts Since 2014'
     )
     await expect(page.locator('[data-technology-groups]')).toBeHidden()
 

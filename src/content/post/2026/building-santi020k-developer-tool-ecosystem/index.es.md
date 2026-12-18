@@ -3,7 +3,7 @@ title: "Cómo construí el ecosistema de herramientas de desarrollo de santi020k
 description: "Cómo Lumen, ESLint Config Basic, Quality, Astro Doctor, Commitprompt, Dep Beacon, OG, Theme y Auth forman un sistema práctico para mis proyectos."
 coverImage:
   alt: "Una bandeja con nueve piezas separadas en una cuadrícula de tres por tres, cada una con una forma simple distinta, y una luz cian que recorre los canales entre ellas"
-sourceHash: "29ce96b40dc4"
+sourceHash: "3b9442a22623"
 ---
 
 No me propuse construir un ecosistema.
@@ -17,7 +17,7 @@ que cada aplicación tenía que volver a descubrir.
 Ese sistema ahora incluye [Lumen UI](/es/portfolio/lumen-ui/),
 [`@santi020k/eslint-config-basic`](/es/portfolio/eslint-config-basic/),
 [Quality](/es/portfolio/quality/), [Astro Doctor](/es/blog/astro-doctor-announcement/),
-[Commitprompt](https://github.com/santi020k/commitprompt), [Dep Beacon](/es/portfolio/dep-beacon/),
+[Commitprompt](/es/portfolio/commitprompt/), [Dep Beacon](/es/portfolio/dep-beacon/),
 [`@santi020k/og`](/es/portfolio/og/), [Santi020k Theme](/es/portfolio/santi020k-theme/) y un paquete
 público y experimental de autenticación que todavía se está validando en aplicaciones reales.
 

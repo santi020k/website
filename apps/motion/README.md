@@ -142,7 +142,7 @@ The December 15, 2026 exports pair those recordings with the Lumen 6 Atlas and S
 
 The PostLens film uses the three original, AI-generated PostLens website demo assets from `apps/website/src/assets/demo/` (September 13, 2026). The gallery strip uses separate, fully visible photo tiles with no screenshot borders, score badges, or clipped third image; each crop keeps its subject visible beside the real editor recording. The film and homepage previews have one rounded screen edge. The ESLint
 logo is copied unchanged from the library’s active `apps/docs/src/assets/logo-square.svg` (the hexagon with two sliders); the stale public checkmark SVG is not the project mark. Shared project
-assets are imported directly from the main site's content directory. Commitprompt replaces the unreleased Workspace Organizer in the ecosystem shot; its icon is copied unchanged from the active Commitprompt docs `public/icon.svg`. Its documentation site and published npm package were verified on October 28, 2026.
+assets are imported directly from the main site's content directory. Commitprompt replaces the unreleased Workspace Organizer in the ecosystem shot; its icon comes from its project entry. The December 15 exports still show the previous icon; render them again when Commitprompt 2 is released. Its documentation site and published npm package were verified on October 28, 2026.
 
 ```bash
 pnpm --filter @santi020k/website-motion build

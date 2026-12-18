@@ -146,8 +146,8 @@
           "height": 630,
           "output": "pages/portfolio.webp",
           "primary": true,
-          "url": "/og/pages/portfolio.webp?v=a96ed1badb51",
-          "version": "a96ed1badb51",
+          "url": "/og/pages/portfolio.webp?v=a8f60f9ed351",
+          "version": "a8f60f9ed351",
           "width": 1200
         }
       ],
@@ -809,8 +809,8 @@
           "height": 630,
           "output": "blog/building-santi020k-developer-tool-ecosystem.webp",
           "primary": true,
-          "url": "/og/blog/building-santi020k-developer-tool-ecosystem.webp?v=70effc86656a",
-          "version": "70effc86656a",
+          "url": "/og/blog/building-santi020k-developer-tool-ecosystem.webp?v=e93b9b1598f6",
+          "version": "e93b9b1598f6",
           "width": 1200
         }
       ],
@@ -1268,8 +1268,8 @@
           "height": 630,
           "output": "pages/blog--3.webp",
           "primary": true,
-          "url": "/og/pages/blog--3.webp?v=c4efe1c5a52d",
-          "version": "c4efe1c5a52d",
+          "url": "/og/pages/blog--3.webp?v=528dcd9e59d9",
+          "version": "528dcd9e59d9",
           "width": 1200
         }
       ],
@@ -1455,8 +1455,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools.webp?v=eb4b849a59dd",
-          "version": "eb4b849a59dd",
+          "url": "/og/pages/blog--tags--developer-tools.webp?v=b6fe60b4d0df",
+          "version": "b6fe60b4d0df",
           "width": 1200
         }
       ],
@@ -1489,8 +1489,8 @@
           "height": 630,
           "output": "pages/blog--tags--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--ci-cd.webp?v=67318ba15f8e",
-          "version": "67318ba15f8e",
+          "url": "/og/pages/blog--tags--ci-cd.webp?v=720b78e167d5",
+          "version": "720b78e167d5",
           "width": 1200
         }
       ],
@@ -1557,8 +1557,8 @@
           "height": 630,
           "output": "pages/blog--tags--design-systems.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--design-systems.webp?v=6e96fe165f18",
-          "version": "6e96fe165f18",
+          "url": "/og/pages/blog--tags--design-systems.webp?v=0f9c223c1cdf",
+          "version": "0f9c223c1cdf",
           "width": 1200
         }
       ],
@@ -1625,8 +1625,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-experience.webp?v=30c79f54a901",
-          "version": "30c79f54a901",
+          "url": "/og/pages/blog--tags--developer-experience.webp?v=5561fafeeeb2",
+          "version": "5561fafeeeb2",
           "width": 1200
         }
       ],
@@ -1710,8 +1710,8 @@
           "height": 630,
           "output": "pages/blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--open-source.webp?v=26110833ae53",
-          "version": "26110833ae53",
+          "url": "/og/pages/blog--tags--open-source.webp?v=102b7e5a49bb",
+          "version": "102b7e5a49bb",
           "width": 1200
         }
       ],
@@ -1761,8 +1761,8 @@
           "height": 630,
           "output": "portfolio/aaronmgz-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/aaronmgz-logo.webp?v=52b0a7b07975",
-          "version": "52b0a7b07975",
+          "url": "/og/portfolio/aaronmgz-logo.webp?v=082254f769d2",
+          "version": "082254f769d2",
           "width": 1200
         },
         {
@@ -1770,8 +1770,8 @@
           "height": 630,
           "output": "portfolio/aaronmgz.webp",
           "primary": false,
-          "url": "/og/portfolio/aaronmgz.webp?v=52b0a7b07975",
-          "version": "52b0a7b07975",
+          "url": "/og/portfolio/aaronmgz.webp?v=082254f769d2",
+          "version": "082254f769d2",
           "width": 1200
         }
       ],
@@ -1839,8 +1839,8 @@
           "height": 630,
           "output": "portfolio/between-contractions-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/between-contractions-logo.webp?v=e7d402e8e3cd",
-          "version": "e7d402e8e3cd",
+          "url": "/og/portfolio/between-contractions-logo.webp?v=8340632177d1",
+          "version": "8340632177d1",
           "width": 1200
         },
         {
@@ -1848,13 +1848,39 @@
           "height": 630,
           "output": "portfolio/between-contractions.webp",
           "primary": false,
-          "url": "/og/portfolio/between-contractions.webp?v=e7d402e8e3cd",
-          "version": "e7d402e8e3cd",
+          "url": "/og/portfolio/between-contractions.webp?v=8340632177d1",
+          "version": "8340632177d1",
           "width": 1200
         }
       ],
       "pathname": "/portfolio/between-contractions/",
       "title": "Between Contractions"
+    },
+    "/portfolio/commitprompt/": {
+      "alt": "Commitprompt — Santiago Molina",
+      "description": "Built a CLI and TypeScript API that guides Conventional Commits with each repository’s own Commitlint rules, for people, editors, and coding agents using npm, pnpm, or Yarn.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/commitprompt-logo.webp",
+          "primary": true,
+          "url": "/og/portfolio/commitprompt-logo.webp?v=63afa6db3c14",
+          "version": "63afa6db3c14",
+          "width": 1200
+        },
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/commitprompt.webp",
+          "primary": false,
+          "url": "/og/portfolio/commitprompt.webp?v=63afa6db3c14",
+          "version": "63afa6db3c14",
+          "width": 1200
+        }
+      ],
+      "pathname": "/portfolio/commitprompt/",
+      "title": "Commitprompt"
     },
     "/portfolio/coolstead/": {
       "alt": "Coolstead — Santiago Molina",
@@ -1943,8 +1969,8 @@
           "height": 630,
           "output": "portfolio/doppel-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/doppel-logo.webp?v=d914673efc76",
-          "version": "d914673efc76",
+          "url": "/og/portfolio/doppel-logo.webp?v=50ab0332880b",
+          "version": "50ab0332880b",
           "width": 1200
         },
         {
@@ -1952,8 +1978,8 @@
           "height": 630,
           "output": "portfolio/doppel.webp",
           "primary": false,
-          "url": "/og/portfolio/doppel.webp?v=d914673efc76",
-          "version": "d914673efc76",
+          "url": "/og/portfolio/doppel.webp?v=50ab0332880b",
+          "version": "50ab0332880b",
           "width": 1200
         }
       ],
@@ -2047,8 +2073,8 @@
           "height": 630,
           "output": "portfolio/file-manager-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/file-manager-logo.webp?v=40dc9f92ff9c",
-          "version": "40dc9f92ff9c",
+          "url": "/og/portfolio/file-manager-logo.webp?v=26c3d9d2d441",
+          "version": "26c3d9d2d441",
           "width": 1200
         },
         {
@@ -2056,8 +2082,8 @@
           "height": 630,
           "output": "portfolio/file-manager.webp",
           "primary": false,
-          "url": "/og/portfolio/file-manager.webp?v=40dc9f92ff9c",
-          "version": "40dc9f92ff9c",
+          "url": "/og/portfolio/file-manager.webp?v=26c3d9d2d441",
+          "version": "26c3d9d2d441",
           "width": 1200
         }
       ],
@@ -2151,8 +2177,8 @@
           "height": 630,
           "output": "portfolio/nomad-counter-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/nomad-counter-logo.webp?v=2b46c1c8eecc",
-          "version": "2b46c1c8eecc",
+          "url": "/og/portfolio/nomad-counter-logo.webp?v=d8ffa5b881f9",
+          "version": "d8ffa5b881f9",
           "width": 1200
         },
         {
@@ -2160,8 +2186,8 @@
           "height": 630,
           "output": "portfolio/nomad-counter.webp",
           "primary": false,
-          "url": "/og/portfolio/nomad-counter.webp?v=2b46c1c8eecc",
-          "version": "2b46c1c8eecc",
+          "url": "/og/portfolio/nomad-counter.webp?v=d8ffa5b881f9",
+          "version": "d8ffa5b881f9",
           "width": 1200
         }
       ],
@@ -2307,8 +2333,8 @@
           "height": 630,
           "output": "portfolio/quality-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/quality-logo.webp?v=3841ba4486ed",
-          "version": "3841ba4486ed",
+          "url": "/og/portfolio/quality-logo.webp?v=3ad60c492e0c",
+          "version": "3ad60c492e0c",
           "width": 1200
         },
         {
@@ -2316,8 +2342,8 @@
           "height": 630,
           "output": "portfolio/quality.webp",
           "primary": false,
-          "url": "/og/portfolio/quality.webp?v=3841ba4486ed",
-          "version": "3841ba4486ed",
+          "url": "/og/portfolio/quality.webp?v=3ad60c492e0c",
+          "version": "3ad60c492e0c",
           "width": 1200
         }
       ],
@@ -2437,8 +2463,8 @@
           "height": 630,
           "output": "portfolio/snake-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/snake-logo.webp?v=2be4eda53aa4",
-          "version": "2be4eda53aa4",
+          "url": "/og/portfolio/snake-logo.webp?v=6a9ecd4af8ec",
+          "version": "6a9ecd4af8ec",
           "width": 1200
         },
         {
@@ -2446,8 +2472,8 @@
           "height": 630,
           "output": "portfolio/snake.webp",
           "primary": false,
-          "url": "/og/portfolio/snake.webp?v=2be4eda53aa4",
-          "version": "2be4eda53aa4",
+          "url": "/og/portfolio/snake.webp?v=6a9ecd4af8ec",
+          "version": "6a9ecd4af8ec",
           "width": 1200
         }
       ],
@@ -2463,8 +2489,8 @@
           "height": 630,
           "output": "portfolio/stickers-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/stickers-logo.webp?v=d4b9b5068ee0",
-          "version": "d4b9b5068ee0",
+          "url": "/og/portfolio/stickers-logo.webp?v=5ab483b68566",
+          "version": "5ab483b68566",
           "width": 1200
         },
         {
@@ -2472,8 +2498,8 @@
           "height": 630,
           "output": "portfolio/stickers.webp",
           "primary": false,
-          "url": "/og/portfolio/stickers.webp?v=d4b9b5068ee0",
-          "version": "d4b9b5068ee0",
+          "url": "/og/portfolio/stickers.webp?v=5ab483b68566",
+          "version": "5ab483b68566",
           "width": 1200
         }
       ],
@@ -2515,8 +2541,8 @@
           "height": 630,
           "output": "portfolio/unsaid-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/unsaid-logo.webp?v=cd37f737f952",
-          "version": "cd37f737f952",
+          "url": "/og/portfolio/unsaid-logo.webp?v=7ce5867b9422",
+          "version": "7ce5867b9422",
           "width": 1200
         },
         {
@@ -2524,8 +2550,8 @@
           "height": 630,
           "output": "portfolio/unsaid.webp",
           "primary": false,
-          "url": "/og/portfolio/unsaid.webp?v=cd37f737f952",
-          "version": "cd37f737f952",
+          "url": "/og/portfolio/unsaid.webp?v=7ce5867b9422",
+          "version": "7ce5867b9422",
           "width": 1200
         }
       ],
@@ -2695,8 +2721,8 @@
           "height": 630,
           "output": "pages/technologies--TypeScript.webp",
           "primary": true,
-          "url": "/og/pages/technologies--TypeScript.webp?v=4b5a6845c13c",
-          "version": "4b5a6845c13c",
+          "url": "/og/pages/technologies--TypeScript.webp?v=59390a74c26a",
+          "version": "59390a74c26a",
           "width": 1200
         }
       ],
@@ -2814,8 +2840,8 @@
           "height": 630,
           "output": "pages/technologies--pnpm.webp",
           "primary": true,
-          "url": "/og/pages/technologies--pnpm.webp?v=d3523086cbcb",
-          "version": "d3523086cbcb",
+          "url": "/og/pages/technologies--pnpm.webp?v=c44657de8111",
+          "version": "c44657de8111",
           "width": 1200
         }
       ],
@@ -2899,8 +2925,8 @@
           "height": 630,
           "output": "pages/technologies--Monorepo.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Monorepo.webp?v=54afac1f4b2b",
-          "version": "54afac1f4b2b",
+          "url": "/og/pages/technologies--Monorepo.webp?v=5e22cfd84726",
+          "version": "5e22cfd84726",
           "width": 1200
         }
       ],
@@ -2916,8 +2942,8 @@
           "height": 630,
           "output": "pages/technologies--Node.js.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Node.js.webp?v=9f9c7c33d6fe",
-          "version": "9f9c7c33d6fe",
+          "url": "/og/pages/technologies--Node.js.webp?v=2197d8a75d15",
+          "version": "2197d8a75d15",
           "width": 1200
         }
       ],
@@ -3001,8 +3027,8 @@
           "height": 630,
           "output": "pages/technologies--Developer~20Experience~20(DX).webp",
           "primary": true,
-          "url": "/og/pages/technologies--Developer~20Experience~20(DX).webp?v=23a376db0741",
-          "version": "23a376db0741",
+          "url": "/og/pages/technologies--Developer~20Experience~20(DX).webp?v=2d3e4c4d519b",
+          "version": "2d3e4c4d519b",
           "width": 1200
         }
       ],
@@ -3035,8 +3061,8 @@
           "height": 630,
           "output": "pages/technologies--Open~20Source.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Open~20Source.webp?v=3f786a1605eb",
-          "version": "3f786a1605eb",
+          "url": "/og/pages/technologies--Open~20Source.webp?v=1a905589d3ab",
+          "version": "1a905589d3ab",
           "width": 1200
         }
       ],
@@ -3086,8 +3112,8 @@
           "height": 630,
           "output": "pages/technologies--Vitest.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Vitest.webp?v=dea9b613b2a9",
-          "version": "dea9b613b2a9",
+          "url": "/og/pages/technologies--Vitest.webp?v=d4167dc720a4",
+          "version": "d4167dc720a4",
           "width": 1200
         }
       ],
@@ -3144,6 +3170,40 @@
       ],
       "pathname": "/technologies/swiftui/",
       "title": "SwiftUI · Technology"
+    },
+    "/technologies/npm/": {
+      "alt": "NPM · Technology — Santiago Molina",
+      "description": "Projects and case studies where NPM shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/technologies--NPM.webp",
+          "primary": true,
+          "url": "/og/pages/technologies--NPM.webp?v=9ecfe26907ad",
+          "version": "9ecfe26907ad",
+          "width": 1200
+        }
+      ],
+      "pathname": "/technologies/npm/",
+      "title": "NPM · Technology"
+    },
+    "/technologies/ai-assisted-development/": {
+      "alt": "AI-assisted Development · Technology — Santiago Molina",
+      "description": "Projects and case studies where AI-assisted Development shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/technologies--AI-assisted~20Development.webp",
+          "primary": true,
+          "url": "/og/pages/technologies--AI-assisted~20Development.webp?v=d8b9e1de29f6",
+          "version": "d8b9e1de29f6",
+          "width": 1200
+        }
+      ],
+      "pathname": "/technologies/ai-assisted-development/",
+      "title": "AI-assisted Development · Technology"
     },
     "/technologies/redux/": {
       "alt": "Redux · Technology — Santiago Molina",
@@ -3382,23 +3442,6 @@
       ],
       "pathname": "/technologies/sentry/",
       "title": "Sentry · Technology"
-    },
-    "/technologies/npm/": {
-      "alt": "NPM · Technology — Santiago Molina",
-      "description": "Projects and case studies where NPM shaped the architecture, delivery workflow, or product experience.",
-      "images": [
-        {
-          "format": "webp",
-          "height": 630,
-          "output": "pages/technologies--NPM.webp",
-          "primary": true,
-          "url": "/og/pages/technologies--NPM.webp?v=695037145253",
-          "version": "695037145253",
-          "width": 1200
-        }
-      ],
-      "pathname": "/technologies/npm/",
-      "title": "NPM · Technology"
     },
     "/technologies/expo/": {
       "alt": "Expo · Technology — Santiago Molina",
@@ -3868,8 +3911,8 @@
           "height": 630,
           "output": "pages/es--portfolio.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio.webp?v=e5ff75e550a2",
-          "version": "e5ff75e550a2",
+          "url": "/og/pages/es--portfolio.webp?v=91534e1c046d",
+          "version": "91534e1c046d",
           "width": 1200
         }
       ],
@@ -4531,8 +4574,8 @@
           "height": 630,
           "output": "pages/es--blog--building-santi020k-developer-tool-ecosystem.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--building-santi020k-developer-tool-ecosystem.webp?v=d1bd9ca92c5d",
-          "version": "d1bd9ca92c5d",
+          "url": "/og/pages/es--blog--building-santi020k-developer-tool-ecosystem.webp?v=083f859c3d5b",
+          "version": "083f859c3d5b",
           "width": 1200
         }
       ],
@@ -4990,8 +5033,8 @@
           "height": 630,
           "output": "pages/es--blog--3.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--3.webp?v=97e37b131f6b",
-          "version": "97e37b131f6b",
+          "url": "/og/pages/es--blog--3.webp?v=0b71f6d0065c",
+          "version": "0b71f6d0065c",
           "width": 1200
         }
       ],
@@ -5177,8 +5220,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=136c93d57d73",
-          "version": "136c93d57d73",
+          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=c7f36d7896a2",
+          "version": "c7f36d7896a2",
           "width": 1200
         }
       ],
@@ -5211,8 +5254,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--ci-cd.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--ci-cd.webp?v=6c840af87419",
-          "version": "6c840af87419",
+          "url": "/og/pages/es--blog--tags--ci-cd.webp?v=09e04eacd083",
+          "version": "09e04eacd083",
           "width": 1200
         }
       ],
@@ -5279,8 +5322,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--design-systems.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--design-systems.webp?v=7e757cd4cf06",
-          "version": "7e757cd4cf06",
+          "url": "/og/pages/es--blog--tags--design-systems.webp?v=59f5cd42b65c",
+          "version": "59f5cd42b65c",
           "width": 1200
         }
       ],
@@ -5347,8 +5390,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=17eb281439f9",
-          "version": "17eb281439f9",
+          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=2b1e426615c3",
+          "version": "2b1e426615c3",
           "width": 1200
         }
       ],
@@ -5432,8 +5475,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--open-source.webp?v=b0969578f1cf",
-          "version": "b0969578f1cf",
+          "url": "/og/pages/es--blog--tags--open-source.webp?v=1737a5f6c471",
+          "version": "1737a5f6c471",
           "width": 1200
         }
       ],
@@ -5483,8 +5526,8 @@
           "height": 630,
           "output": "pages/es--portfolio--aaronmgz.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--aaronmgz.webp?v=c40246017606",
-          "version": "c40246017606",
+          "url": "/og/pages/es--portfolio--aaronmgz.webp?v=fc6fe2313cc6",
+          "version": "fc6fe2313cc6",
           "width": 1200
         }
       ],
@@ -5534,13 +5577,30 @@
           "height": 630,
           "output": "pages/es--portfolio--between-contractions.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--between-contractions.webp?v=f603622b92c8",
-          "version": "f603622b92c8",
+          "url": "/og/pages/es--portfolio--between-contractions.webp?v=c75455669fd9",
+          "version": "c75455669fd9",
           "width": 1200
         }
       ],
       "pathname": "/es/portfolio/between-contractions/",
       "title": "Between Contractions · Español"
+    },
+    "/es/portfolio/commitprompt/": {
+      "alt": "Commitprompt · Español — Santiago Molina",
+      "description": "Creé una CLI y una API de TypeScript que guían la escritura de Conventional Commits con las reglas de Commitlint de cada repositorio, para personas, editores y agentes de código.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--portfolio--commitprompt.webp",
+          "primary": true,
+          "url": "/og/pages/es--portfolio--commitprompt.webp?v=cd3c9abafa7b",
+          "version": "cd3c9abafa7b",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/portfolio/commitprompt/",
+      "title": "Commitprompt · Español"
     },
     "/es/portfolio/coolstead/": {
       "alt": "Coolstead · Español — Santiago Molina",
@@ -5602,8 +5662,8 @@
           "height": 630,
           "output": "pages/es--portfolio--doppel.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--doppel.webp?v=1570e5c3e8d7",
-          "version": "1570e5c3e8d7",
+          "url": "/og/pages/es--portfolio--doppel.webp?v=e31be87c6ed1",
+          "version": "e31be87c6ed1",
           "width": 1200
         }
       ],
@@ -5670,8 +5730,8 @@
           "height": 630,
           "output": "pages/es--portfolio--file-manager.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--file-manager.webp?v=45ddd26ecc07",
-          "version": "45ddd26ecc07",
+          "url": "/og/pages/es--portfolio--file-manager.webp?v=5684e5fc3d33",
+          "version": "5684e5fc3d33",
           "width": 1200
         }
       ],
@@ -5738,8 +5798,8 @@
           "height": 630,
           "output": "pages/es--portfolio--nomad-counter.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--nomad-counter.webp?v=e3f8af0f6a3e",
-          "version": "e3f8af0f6a3e",
+          "url": "/og/pages/es--portfolio--nomad-counter.webp?v=578e2726cc03",
+          "version": "578e2726cc03",
           "width": 1200
         }
       ],
@@ -5840,8 +5900,8 @@
           "height": 630,
           "output": "pages/es--portfolio--quality.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--quality.webp?v=3c2af9073d23",
-          "version": "3c2af9073d23",
+          "url": "/og/pages/es--portfolio--quality.webp?v=07b32d45632e",
+          "version": "07b32d45632e",
           "width": 1200
         }
       ],
@@ -5925,8 +5985,8 @@
           "height": 630,
           "output": "pages/es--portfolio--snake.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--snake.webp?v=a73273920c78",
-          "version": "a73273920c78",
+          "url": "/og/pages/es--portfolio--snake.webp?v=c8b5b53185bf",
+          "version": "c8b5b53185bf",
           "width": 1200
         }
       ],
@@ -5942,8 +6002,8 @@
           "height": 630,
           "output": "pages/es--portfolio--stickers.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--stickers.webp?v=fe6bfb03181a",
-          "version": "fe6bfb03181a",
+          "url": "/og/pages/es--portfolio--stickers.webp?v=82394d763d04",
+          "version": "82394d763d04",
           "width": 1200
         }
       ],
@@ -5976,8 +6036,8 @@
           "height": 630,
           "output": "pages/es--portfolio--unsaid.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--unsaid.webp?v=1a70232fcb02",
-          "version": "1a70232fcb02",
+          "url": "/og/pages/es--portfolio--unsaid.webp?v=2d50d6582315",
+          "version": "2d50d6582315",
           "width": 1200
         }
       ],
@@ -6129,8 +6189,8 @@
           "height": 630,
           "output": "pages/es--technologies--typescript.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--typescript.webp?v=57078c54862a",
-          "version": "57078c54862a",
+          "url": "/og/pages/es--technologies--typescript.webp?v=2f0201ae786c",
+          "version": "2f0201ae786c",
           "width": 1200
         }
       ],
@@ -6248,8 +6308,8 @@
           "height": 630,
           "output": "pages/es--technologies--pnpm.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--pnpm.webp?v=70fc0da572ef",
-          "version": "70fc0da572ef",
+          "url": "/og/pages/es--technologies--pnpm.webp?v=a8c4a72b4aa3",
+          "version": "a8c4a72b4aa3",
           "width": 1200
         }
       ],
@@ -6333,8 +6393,8 @@
           "height": 630,
           "output": "pages/es--technologies--monorepo.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--monorepo.webp?v=c9e6abe97f91",
-          "version": "c9e6abe97f91",
+          "url": "/og/pages/es--technologies--monorepo.webp?v=6dbc1b0a4719",
+          "version": "6dbc1b0a4719",
           "width": 1200
         }
       ],
@@ -6350,8 +6410,8 @@
           "height": 630,
           "output": "pages/es--technologies--node-js.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--node-js.webp?v=093d5a0f618e",
-          "version": "093d5a0f618e",
+          "url": "/og/pages/es--technologies--node-js.webp?v=80463b9db649",
+          "version": "80463b9db649",
           "width": 1200
         }
       ],
@@ -6435,8 +6495,8 @@
           "height": 630,
           "output": "pages/es--technologies--developer-experience-dx.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--developer-experience-dx.webp?v=a7a3ae3aa96b",
-          "version": "a7a3ae3aa96b",
+          "url": "/og/pages/es--technologies--developer-experience-dx.webp?v=5abefe2317a1",
+          "version": "5abefe2317a1",
           "width": 1200
         }
       ],
@@ -6469,8 +6529,8 @@
           "height": 630,
           "output": "pages/es--technologies--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--open-source.webp?v=ec86f166dece",
-          "version": "ec86f166dece",
+          "url": "/og/pages/es--technologies--open-source.webp?v=790742d1afcc",
+          "version": "790742d1afcc",
           "width": 1200
         }
       ],
@@ -6520,8 +6580,8 @@
           "height": 630,
           "output": "pages/es--technologies--vitest.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--vitest.webp?v=660ac7da7079",
-          "version": "660ac7da7079",
+          "url": "/og/pages/es--technologies--vitest.webp?v=afa4cf827026",
+          "version": "afa4cf827026",
           "width": 1200
         }
       ],
@@ -6578,6 +6638,40 @@
       ],
       "pathname": "/es/technologies/swiftui/",
       "title": "SwiftUI · Tecnología · Español"
+    },
+    "/es/technologies/npm/": {
+      "alt": "NPM · Tecnología · Español — Santiago Molina",
+      "description": "Projects and case studies where NPM shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--technologies--npm.webp",
+          "primary": true,
+          "url": "/og/pages/es--technologies--npm.webp?v=015f8d419d36",
+          "version": "015f8d419d36",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/technologies/npm/",
+      "title": "NPM · Tecnología · Español"
+    },
+    "/es/technologies/ai-assisted-development/": {
+      "alt": "AI-assisted Development · Tecnología · Español — Santiago Molina",
+      "description": "Projects and case studies where AI-assisted Development shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--technologies--ai-assisted-development.webp",
+          "primary": true,
+          "url": "/og/pages/es--technologies--ai-assisted-development.webp?v=9037b153554a",
+          "version": "9037b153554a",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/technologies/ai-assisted-development/",
+      "title": "AI-assisted Development · Tecnología · Español"
     },
     "/es/technologies/redux/": {
       "alt": "Redux · Tecnología · Español — Santiago Molina",
@@ -6816,23 +6910,6 @@
       ],
       "pathname": "/es/technologies/sentry/",
       "title": "Sentry · Tecnología · Español"
-    },
-    "/es/technologies/npm/": {
-      "alt": "NPM · Tecnología · Español — Santiago Molina",
-      "description": "Projects and case studies where NPM shaped the architecture, delivery workflow, or product experience.",
-      "images": [
-        {
-          "format": "webp",
-          "height": 630,
-          "output": "pages/es--technologies--npm.webp",
-          "primary": true,
-          "url": "/og/pages/es--technologies--npm.webp?v=ca9a5dcdb269",
-          "version": "ca9a5dcdb269",
-          "width": 1200
-        }
-      ],
-      "pathname": "/es/technologies/npm/",
-      "title": "NPM · Tecnología · Español"
     },
     "/es/technologies/expo/": {
       "alt": "Expo · Tecnología · Español — Santiago Molina",

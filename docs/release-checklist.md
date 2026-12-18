@@ -23,6 +23,11 @@ the release branch lands and the version PR includes the full set of changes.
 - [ ] Install the Renovate GitHub app for the repository (see
   [dependency security](dependency-security.md)).
 
+- [ ] Hold `feat/commitprompt-project` until Commitprompt 2 is released; do not include it in v6.4.0.
+- [ ] When Commitprompt 2 is live, capture its docs home as `commitprompt-home.webp` and the phone
+  view as `commitprompt-phone.webp` (see [site screenshots](../src/assets/screens/README.md)), add
+  both to `src/data/project-detail-cover.ts`, and render the product films again for its new icon.
+
 ### Before the pull request
 
 - [ ] The branch contains `origin/main` (`git merge-base --is-ancestor origin/main HEAD`).
