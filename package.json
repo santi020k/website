@@ -123,7 +123,6 @@
     "@biomejs/biome": "catalog:",
     "@changesets/changelog-github": "catalog:",
     "@changesets/cli": "catalog:",
-    "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
     "@iconify-json/tabler": "catalog:",
     "@lhci/cli": "catalog:",

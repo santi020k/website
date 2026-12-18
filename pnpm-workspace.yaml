@@ -19,15 +19,12 @@ catalog:
   "@axe-core/playwright": ^4.14.1
   "@changesets/changelog-github": ^2.0.1
   "@changesets/cli": ^3.2.0
-  # Commitprompt 1.1.0 validates commit messages against this config and rejects the
-  # header-breaking-change rule config-conventional 21.3 adds, so commitlint stays on 21.2.4
-  # until Commitprompt implements that rule.
-  "@commitlint/cli": 21.2.4
-  "@commitlint/config-conventional": 21.2.4
+  # The preset .commitlintrc.json extends, at the version Commitprompt 2.0.0 pins.
+  "@commitlint/config-conventional": 21.3.0
   "@iconify-json/tabler": ^1.2.51
   "@lhci/cli": ^0.17.0
   "@playwright/test": 1.66.0
-  "@santi020k/commitprompt": ^1.1.0
+  "@santi020k/commitprompt": 2.0.0
   # Pawl reads Biome's report format, so Biome stays on the exact version pawl declares.
   "@biomejs/biome": 2.6.10
   "@santi020k/pawl": 1.0.0
@@ -111,6 +108,7 @@ minimumReleaseAgeExclude:
   - "@playwright/test@1.66.0"
   - "playwright@1.66.0"
   - "playwright-core@1.66.0"
+  - "@santi020k/commitprompt@2.0.0"
 overrides:
   # Keep legacy build and release tooling on patched transitive versions until
   # their direct dependencies adopt these releases.
