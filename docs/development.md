@@ -159,6 +159,14 @@ pnpm run hooks:install
 Quality refuses to run when `.quality-version` names another release, so upgrade it whenever that
 file changes. Workflows install the same release through `.github/actions/setup-quality`.
 
+| Hook         | What it runs                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------- |
+| `pre-commit` | `lint-staged`: Pawl on staged code and Markdown, Tilde on staged Markdown.                  |
+| `commit-msg` | `quality commit check`, with the `.commitlintrc.json` rules that Commitprompt also follows. |
+| `pre-push`   | `pnpm run verify:fast`, including the Astro and TypeScript checks and the production build. |
+
+`pnpm commit` opens Commitprompt, which writes a message that follows the same rules.
+
 Dependency installation remains non-blocking when Quality is absent and prints recovery instructions.
 Normal commands use published Lumen packages.
 

@@ -52,7 +52,7 @@
     "postbuild:redirects": "node scripts/js/generate-cloudflare-redirects.mjs",
     "postbuild:search": "pagefind",
     "postbuild:sitemap": "node scripts/js/generate-cross-site-sitemap.mjs",
-    "pre-commit": "lint-staged --concurrent false --max-arg-length=16000 && astro check",
+    "pre-commit": "lint-staged --concurrent false --max-arg-length=16000",
     "pre-push": "pnpm run verify:fast",
     "prebuild:clean": "node -e \"const fs = require('node:fs'); fs.rmSync('dist', { recursive: true, force: true }); for (const file of ['.astro/data-store.json', 'node_modules/.astro/data-store.json']) fs.rmSync(file, { force: true })\"",
     "prepare": "pnpm run hooks:install",
