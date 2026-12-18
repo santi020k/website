@@ -4,6 +4,10 @@ version: 1
 output: pretty
 baseline: .quality-baseline.json
 tools:
+  # Every workflow, with shellcheck on their run scripts. CI installs actionlint in the impact job.
+  actionlint:
+    enabled: true
+    required: true
   astro-check:
     enabled: true
     check: false
