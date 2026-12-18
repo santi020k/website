@@ -25,7 +25,7 @@ The build paths start in the parent folder.
 | `between-contractions` | `betweencontractions/apps/website/dist` | Orbit home. The phone is the iPhone app in the simulator, in light mode with no contractions. The watch is the Apple Watch app at 416×496. |
 | `coolstead` | `coolstead/apps/website/dist/client` | Home with the cooling module. |
 | `dep-beacon` | `dep-beacon/apps/docs/dist` | Home with the lighthouse. |
-| `doppel` | `doppel/website/dist` | Home with the two calendar windows. Build with `DOPPEL_PUBLISHED_VERSION` set. |
+| `doppel` | `doppel/website/dist` | Home with the two badged Chrome icons. Build with `DOPPEL_PUBLISHED_VERSION` set. |
 | `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. The Atlas dashboard, at 1440×810, is only for the home page wall. |
 | `pawl` | `pawl/apps/docs/dist` | Home. The opening stays dark in both modes. |
 | `postlens` | `post-lens/apps/website/dist` | Light home. Its phone is the editor in `src/content/project/postlens/`. |

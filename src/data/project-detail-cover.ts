@@ -112,8 +112,8 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
     'between-contractions',
     {
       src: BetweenContractions,
-      en: 'Between Contractions in dark mode with an iPhone timer at 00:40.',
-      es: 'Portada de Between Contractions en modo oscuro con el temporizador del iPhone en 00:40.',
+      en: 'Between Contractions in dark mode with an iPhone timer at 00:39.',
+      es: 'Portada de Between Contractions en modo oscuro con el temporizador del iPhone en 00:39.',
       companion: {
         src: BetweenContractionsPhone,
         en: 'The iPhone app in light mode, ready to start at 00:00 with no contractions recorded.',
@@ -152,12 +152,12 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
     'doppel',
     {
       src: Doppel,
-      en: 'Doppel’s home page shows a Mac desktop with a work and a personal Chrome window above their badged Dock icons.',
-      es: 'La portada de Doppel muestra un escritorio de Mac con una ventana de Chrome de trabajo y otra personal sobre sus iconos con distintivo en el Dock.',
+      en: 'Doppel’s home page shows two large Chrome icons with Work and Personal badges in the Dock, in front of a window for each account.',
+      es: 'La portada de Doppel muestra en el Dock dos iconos grandes de Chrome con los distintivos «Work» y «Personal», delante de una ventana para cada cuenta.',
       companion: {
         src: DoppelPhone,
-        en: 'On a phone, the two calendar windows overlap below the Homebrew command.',
-        es: 'En el celular, las dos ventanas de calendario se superponen debajo del comando de Homebrew.'
+        en: 'On a phone, the two badged Chrome icons sit below the Homebrew command.',
+        es: 'En el celular, los dos iconos de Chrome con distintivo aparecen debajo del comando de Homebrew.'
       }
     }
   ],
@@ -190,12 +190,12 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
     'lumen-ui',
     {
       src: LumenUi,
-      en: 'The Lumen UI home page reads “The UI library built for AI.” above the install command.',
-      es: 'La portada de Lumen UI con el lema «The UI library built for AI.» sobre el comando de instalación.',
+      en: 'The Lumen UI home page reads “The UI library built for AI.” above a request to a coding agent and the dashboard it describes.',
+      es: 'La portada de Lumen UI con el lema «The UI library built for AI.» sobre una petición a un agente de código y el panel que describe.',
       companion: {
         src: LumenUiPhone,
-        en: 'The same page in light mode on a phone, with the Atlas example below.',
-        es: 'La misma página en modo claro en un celular, con el ejemplo Atlas debajo.'
+        en: 'The same page in light mode on a phone, with the request to the agent below the install command.',
+        es: 'La misma página en modo claro en un celular, con la petición al agente debajo del comando de instalación.'
       }
     }
   ],
