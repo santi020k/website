@@ -33,7 +33,9 @@ the v5 design in `apps/v5`; v1–v4 are frozen builds in `packages/website-histo
 - **Framework**: Astro 7 (file-based routing, content collections, View Transitions)
 - **Interactivity**: Vanilla JS (lightweight inline scripts + custom events, no frontend framework runtime)
 - **Styling**: Tailwind CSS v4 — configured via `src/styles/global.css` `@theme` block (no `tailwind.config.js`)
-- **Language**: TypeScript (strict)
+- **Language**: TypeScript (strict). `tsc` is TypeScript 7 (`typescript-7` in the catalog). It has no
+  JavaScript API, so `typescript` resolves to Microsoft's TypeScript 6 package for `astro check`,
+  `@astrojs/ts-plugin` and knip. Drop the alias once those tools support 7.
 - **Deployment**: Static output (`dist/`); configure redirects and headers at your CDN or host (`docs/deployment.md`)
 - **Analytics**: Optional Cloudflare Web Analytics when `CLOUDFLARE_WEB_ANALYTICS_TOKEN` is configured; Lighthouse CI covers lab performance in `pnpm run ci:verify`
 - **Testing**: Vitest (unit) + Playwright (E2E)

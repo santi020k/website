@@ -18,8 +18,8 @@
   "ignorePaths": ["apps/v5/**"],
   "packageRules": [
     {
-      "description": "TypeScript 7 lacks the programmatic API Astro and MDX tooling need (docs/dependency-security.md).",
-      "matchPackageNames": ["typescript"],
+      "description": "`typescript` is Microsoft's TypeScript 6 package for the tools that need the compiler API, and `typescript-7` provides `tsc` (docs/dependency-security.md).",
+      "matchDepNames": ["typescript"],
       "allowedVersions": "<7"
     },
     {

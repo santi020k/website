@@ -31,8 +31,8 @@ packages coordinated when updating them; do not suppress the advisory.
 
 [`renovate.json`](../renovate.json) configures Renovate for the pnpm catalogs: one monthly pull
 request for minor and patch releases that are at least seven days old, with Astro, Vitest and
-Playwright grouped separately, TypeScript held below 7, and the per-generation Lumen pins left to
-manual updates. It takes effect once the Renovate GitHub app is installed for the repository.
+Playwright grouped separately, the `typescript` alias held below 7, and the per-generation Lumen
+pins left to manual updates. It takes effect once the Renovate GitHub app is installed for the repository.
 Dependabot continues to open security updates and GitHub Actions updates.
 
 The November 12, 2026 review raised Pagefind to 1.6.0, Turbo to 2.11.10, and Vitest with its UI
@@ -82,6 +82,24 @@ Held back on purpose: TypeScript stays on 6.0.3 (see below), `@types/node` stays
 Node 24 runtime, and the archived v1 to v4 sites keep Lumen 4.4.0. The v3 and v4 archives keep
 Theme 2.0.1 through the `archive` catalog, because Theme 3 changes the monospace font and bundles its
 own Montserrat faces.
+
+## December 18, 2026: TypeScript 7
+
+`tsc` now runs TypeScript 7.1.2 through the `typescript-7` catalog entry, so `check:current`
+type-checks the build scripts with the native compiler. TypeScript 7 has no JavaScript API, and
+`astro check` (`@astrojs/check` 0.9 accepts only TypeScript 5 or 6), `@astrojs/ts-plugin` and knip
+still load it, so `typescript` resolves to Microsoft's TypeScript 6 package
+(`@typescript/typescript6`). Its binary is `tsc6`, so the two compilers do not clash. Drop the alias
+once those tools support 7. The scripts type-check without changes under TypeScript 7.
+
+Playwright moved to 1.66.1, now outside pnpm's minimum release age, so the 1.66.0 release-age
+exceptions are removed. Lighthouse CI moved to 0.18.0, which runs Lighthouse 13.9.0, and Vitest's
+catalog floor to 5.1.2. A fresh resolution moved `@astrojs/astro2tsx` to 0.1.6, which depends on
+`@napi-rs/wasm-runtime` 1.2.7 and pins `@emnapi/runtime` 2.0.0-beta.3 itself. The
+`@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime` override no longer matched anything and is removed;
+`astro check` passes with that runtime for the current site, v5 and the motion studio. The
+holds below still apply, and `pnpm run audit` still reports the two moderate minimatch advisories
+reached through Astro Doctor's ESLint, which this change does not touch.
 
 ## December 18, 2026 review
 
