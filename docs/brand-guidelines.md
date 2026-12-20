@@ -238,6 +238,11 @@ Auth retains its original vector lock. Quality uses the original vector from
 Dep Beacon uses the Echo icon from `packages/vscode-dep-beacon/resources/icon.svg` in the
 Dep Beacon repository. The portfolio covers and product film share this SVG.
 
+The Doppel and vdiff case studies use the Mac app icons. Copy Doppel’s
+`Sources/DoppelCore/Resources/app-icon.svg` into its project folder as `logo.svg`. For vdiff,
+copy `apps/vdiff/resources/icon.svg` as `logo.svg` and set its width and height to 824 and its
+`viewBox` to `100 100 824 824` to remove the Dock padding. Both tiles then fill the same square.
+
 Project colors must stay scoped to a project surface. Do not recolor global navigation, shared
 buttons, or the Santi020k logo to match the current project.
 

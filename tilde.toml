@@ -10,6 +10,7 @@ languages = [
 require-accents = false
 min-word-length = 4
 words = [
+    "vdiff",
     "betweencontractions",
     "fontconfig",
     "midtones",
