@@ -85,7 +85,10 @@ const archived = kind === 'project' && status === 'archived'
 const projectStageLabel = getProjectStageLabel(kind, endingDate, draft, status)
 const projectNotesLabel = getProjectNotesLabel(project.data.kind)
 const projectNotesDescription = getProjectNotesDescription(project.data.kind)
-const projectRelatedHeading = getProjectRelatedHeading(project.data.kind)
+const personalTool = !archived && project.data.purpose === 'personal-tools'
+const projectRelatedHeading = personalTool
+  ? t('collection.morePersonalTools')
+  : localizeCollectionSource(locale, getProjectRelatedHeading(project.data.kind))
 const caseStudy = project.data.caseStudy
 const hasProductPreviews =
   Boolean(project.data.previews) && headings.some(heading => heading.slug === 'inside-the-product')
@@ -141,9 +144,18 @@ const parentPage = (() => {
   return { name: t('nav.work'), url: localizePath('/work/', locale) }
 })()
 
-const returnPage = archived
-  ? { name: t('collection.archivedProjects'), url: localizePath('/projects/#archive', locale) }
-  : parentPage
+const returnPage = (() => {
+  if (archived) return { name: t('collection.archivedProjects'), url: localizePath('/projects/#archive', locale) }
+  if (personalTool)
+    return { name: t('collection.personalTools'), url: localizePath('/projects/#personal-tools', locale) }
+  return parentPage
+})()
+
+const browseLabel = (() => {
+  if (personalTool) return t('collection.browsePersonalTools')
+  if (project.data.kind === 'community') return t('portfolio.browseCommunity')
+  return t('collection.browseAll', { collection: parentPage.name.toLowerCase() })
+})()
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
@@ -238,12 +250,10 @@ const breadcrumbs = [
 
       {relatedWork.length > 0 && (
         <section aria-labelledby="related-work" class="mono-shell" data-case-related>
-          <MonoHeading headingId="related-work" label={t('collection.relatedWork')} size="statement" title={localizeCollectionSource(locale, projectRelatedHeading)}>
+          <MonoHeading headingId="related-work" label={t('collection.relatedWork')} size="statement" title={projectRelatedHeading}>
             {project.data.kind !== 'community' && <p>{t('collection.selectedWorkConnectedBySharedTechnologies')}</p>}
-            <a class="mono-text-link" href={parentPage.url}>
-              <RollText>{project.data.kind === 'community'
-                ? t('portfolio.browseCommunity')
-                : t('collection.browseAll', { collection: parentPage.name.toLowerCase() })}</RollText>
+            <a class="mono-text-link" href={personalTool ? returnPage.url : parentPage.url}>
+              <RollText>{browseLabel}</RollText>
               <ArrowExchange direction="right" />
             </a>
           </MonoHeading>

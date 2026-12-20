@@ -184,6 +184,7 @@ export const getRelatedTopics = (
 /**
  * Returns projects related by type and shared technologies.
  * Falls back to same-type projects even when no technology overlaps.
+ * Personal tools link to other personal tools only.
  */
 export const getRelatedProjects = async ({
   currentProjectId,
@@ -198,12 +199,14 @@ export const getRelatedProjects = async ({
 }): Promise<CollectionEntry<'project'>[]> => {
   const projects = await getCachedProjects()
   const technologySet = new Set(technologies)
+  const current = projects.find(project => project.id === currentProjectId)
 
   return projects
     .filter(project => {
       if (project.id === currentProjectId) return false
 
       if (kind && project.data.kind !== kind) return false
+      if (current?.data.purpose === 'personal-tools' && project.data.purpose !== 'personal-tools') return false
 
       return true
     })
