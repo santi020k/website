@@ -242,12 +242,25 @@ for (const { prefix, title, heading } of [
     await expect(group.locator('[data-project-card-phone] img')).toHaveCount(2)
     await group.locator(`a[href="${prefix}/portfolio/site/"]`).click()
 
-    const checkTool = async (slug: string, other: string) => {
+    const checkTool = async (slug: 'site' | 'edge', other: string) => {
       await expect(page).toHaveURL(`${prefix}/portfolio/${slug}/`)
       await expect(page.locator('[data-case-mark]')).toBeVisible()
-      const repository = page.locator('[data-case-actions] a[href^="https://github.com/"]')
-      await expect(repository).toHaveAttribute('href', `https://github.com/santi020k/${slug}`)
-      await expect(repository).toHaveAttribute('target', '_blank')
+      const name = slug === 'site' ? 'Site' : 'Edge'
+      const visit = prefix ? `Visitar ${name}` : `Visit ${name}`
+      const source = prefix ? 'Abrir repositorio' : 'Open repository'
+      const checkLink = async (selector: string, label: string, href: string) => {
+        const link = page.locator(selector).getByRole('link', { name: label, exact: true })
+        await expect(link).toHaveAttribute('href', href)
+        await expect(link).toHaveAttribute('target', '_blank')
+        await expect(link).toHaveAttribute('rel', /noopener/u)
+        await expect(link).toHaveAttribute('rel', /noreferrer/u)
+      }
+      await Promise.all(
+        ['[data-case-actions]', '[data-case-close-destinations]'].flatMap(selector => [
+          checkLink(selector, visit, `https://${slug}.santi020k.com/`),
+          checkLink(selector, source, `https://github.com/santi020k/${slug}`)
+        ])
+      )
       const related = page.getByRole('region', { name: heading, exact: true })
       const companion = related.locator('[data-case-related-card]')
       await expect(companion).toHaveAttribute('href', `${prefix}/portfolio/${other}/`)
