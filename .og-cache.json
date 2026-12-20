@@ -742,13 +742,13 @@
     "portfolio/edge-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "0fd38929d47aa3cb027dfbef970de353ec19c88632541d5b5058691777657627",
-      "fingerprint": "6408421e2cc7e8332cd135c456fc94c1f8baa1fa3155267e6d885b81de4fa451",
+      "fingerprint": "32f1e00a708f629aa153711d2cd11a0ff3aeb43ae34f1110fbb3bdcaa4f69645",
       "output": "portfolio/edge-logo.webp"
     },
     "portfolio/edge.webp": {
       "baseDirectory": "public/og",
       "digest": "0fd38929d47aa3cb027dfbef970de353ec19c88632541d5b5058691777657627",
-      "fingerprint": "6408421e2cc7e8332cd135c456fc94c1f8baa1fa3155267e6d885b81de4fa451",
+      "fingerprint": "32f1e00a708f629aa153711d2cd11a0ff3aeb43ae34f1110fbb3bdcaa4f69645",
       "output": "portfolio/edge.webp"
     },
     "portfolio/el-culto-logo.webp": {
@@ -958,13 +958,13 @@
     "portfolio/site-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "051f1ec690e434d79c41caca2607e0918a992853bad000e9295b3df13987ff7a",
-      "fingerprint": "7016c4f191b22465a743ab4bc5c3a3ec9af0284aeb5355f3d1fe7134c1f1f41e",
+      "fingerprint": "c68e5c88668f854dc6781b8969de9ef7e1c0c729788ce4514c40b578d9dbf148",
       "output": "portfolio/site-logo.webp"
     },
     "portfolio/site.webp": {
       "baseDirectory": "public/og",
       "digest": "051f1ec690e434d79c41caca2607e0918a992853bad000e9295b3df13987ff7a",
-      "fingerprint": "7016c4f191b22465a743ab4bc5c3a3ec9af0284aeb5355f3d1fe7134c1f1f41e",
+      "fingerprint": "c68e5c88668f854dc6781b8969de9ef7e1c0c729788ce4514c40b578d9dbf148",
       "output": "portfolio/site.webp"
     },
     "portfolio/smith-commerce-logo.webp": {
@@ -2128,7 +2128,7 @@
     "pages/es--portfolio--edge.webp": {
       "baseDirectory": "public/og",
       "digest": "b5c5ad01ec87c23b97ec4c94d0b1811dc4c12b4b010dc606f5a04900393c3391",
-      "fingerprint": "58ee810dbe8a20e520837702172cec57dde8c4908c213fda4e66a46ec37746cd",
+      "fingerprint": "e998cda528070d67ae946aec8c95f29c192a7eb65b632526213b4ca5b2639c56",
       "output": "pages/es--portfolio--edge.webp"
     },
     "pages/es--portfolio--el-culto.webp": {
@@ -2236,7 +2236,7 @@
     "pages/es--portfolio--site.webp": {
       "baseDirectory": "public/og",
       "digest": "78fb5dfdfd979ee2586e42be43f1c7a12168ba3e0385972bf4ce369062d78c68",
-      "fingerprint": "8460877067b41abec3f32992fd652f0b878c2e42c0cc9ef9870fa721c86eec7b",
+      "fingerprint": "66ee96d0c1dbbd1fb9e7d9b0e6718bf3cfa51b9d17a11b6784cedf6a827c9704",
       "output": "pages/es--portfolio--site.webp"
     },
     "pages/es--portfolio--smith-commerce.webp": {
