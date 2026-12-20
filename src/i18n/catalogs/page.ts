@@ -2155,6 +2155,7 @@ export const pageMessages = {
   'v6.portfolio.status': { en: 'Status', es: 'Estado' },
   'v6.portfolio.links': { en: 'Links', es: 'Enlaces' },
   // /projects/: the kicker above each purpose chapter
+  'v6.portfolio.forMyProjects': { en: 'For my own projects', es: 'Para mis proyectos' },
   'v6.portfolio.forBuilders': { en: 'For builders', es: 'Para quienes crean software' },
   'v6.portfolio.forEverydayLife': { en: 'For everyday life', es: 'Para el día a día' },
   'v6.portfolio.ideasInPublic': { en: 'Ideas in public', es: 'Ideas en público' },

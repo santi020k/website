@@ -1,0 +1,67 @@
+---
+title: "Site"
+seoTitle: "Site · Cómo creo y reviso mis sitios con Astro"
+description: "Creé Site para reutilizar plantillas, formularios de comentarios y pruebas en mis sitios con Astro. Cada proyecto conserva sus textos, imágenes y demos."
+cardDescription: "Las plantillas y las pruebas que uso en mis sitios con Astro. Cada proyecto conserva su identidad."
+impactMetrics:
+  - "Genera los iconos del navegador y de la pantalla de inicio a partir de un SVG por proyecto"
+  - "Revisa el sitio terminado en busca de enlaces rotos, archivos ausentes y metadatos incompletos"
+coverImage:
+  alt: "El logo de Site con una página blanca y una franja dorada sobre fondo índigo"
+focusAreas:
+  - label: "Estructura de página"
+    description: "Plantillas de Astro para páginas de producto, documentación y textos legales"
+  - label: "Identidad visual"
+    description: "Cada repositorio aporta sus colores, logo y demos"
+  - label: "Pruebas antes de publicar"
+    description: "Revisión del HTML estático y pruebas en el navegador con la versión de producción"
+sourceHash: "65a8555d5534"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="site" headingId="what-my-sites-have-in-common">
+
+## Lo que tienen en común mis sitios
+
+Cuando diseño la página de un producto, ya sé cómo quiero gestionar los enlaces entre idiomas, los iconos y los comentarios. Copiar esas piezas en cada repositorio me obligaba a repetir el proceso con cada corrección.
+
+Reuní ese trabajo en cuatro paquetes. La documentación de Site es un proyecto de Astro que usa los cuatro.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Un solo logo", href: "#one-logo" },
+    { label: "Un ensayo antes de publicar", href: "#a-release-rehearsal" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="site"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Un solo logo
+
+</ProjectSectionHeading>
+
+El icono de Site es una página diminuta con una franja dorada en la parte inferior. Lo dibujo una vez en SVG. Con ese archivo, el paquete de identidad visual genera una marca monocromática para las pestañas fijadas y un icono cuadrado con margen para la pantalla de inicio del celular.
+
+La página sigue el mismo principio. Escribo los textos y elijo la paleta en el repositorio del producto. El paquete de Astro se encarga de la estructura del documento y puedo probar el formulario de comentarios con un tablero local.
+
+<ProjectSectionHeading>
+
+### Un ensayo antes de publicar
+
+</ProjectSectionHeading>
+
+Basta con editar un título para romper un enlace a esa sección. El verificador recorre los enlaces del HTML generado y comprueba que el encabezado de destino siga en la página. Así puedo detectar el error antes de publicar.
+
+Para las pruebas que necesitan un navegador, un servidor local aplica las cabeceras de la versión de producción. Luego Playwright abre las mismas páginas en pantallas de escritorio y de celular.

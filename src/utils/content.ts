@@ -216,7 +216,8 @@ export interface RelatedProject {
  * Returns the projects that continue the section the reader is in: an archived project leads to the
  * rest of the archive, an app to other apps, client work to client work. Within a section, the same
  * purpose comes first, then the closest stack, then the newest. Other sections of the same kind only
- * fill the places left, with current projects ahead of archived ones.
+ * fill the places left, with current projects ahead of archived ones. Personal tools stay in their
+ * own section so tools for others never appear under “More personal tools”.
  */
 export const getRelatedProjects = async (current: CollectionEntry<'project'>, limit = 2): Promise<RelatedProject[]> => {
   const projects = await getCachedProjects()
@@ -227,6 +228,7 @@ export const getRelatedProjects = async (current: CollectionEntry<'project'>, li
 
   return projects
     .filter(project => project.id !== current.id && project.data.kind === current.data.kind)
+    .filter(project => section !== 'personal-tools' || getProjectSection(project.data) === section)
     .map(project => {
       const projectStack = stack(project)
 

@@ -1,0 +1,67 @@
+---
+title: "Edge"
+seoTitle: "Edge · Código compartido para mis Cloudflare Workers"
+description: "Creé Edge para reutilizar la lógica de solicitudes, archivos y pagos en mis Cloudflare Workers. Cada aplicación controla sus datos y credenciales."
+cardDescription: "Código que reutilizo en mis Cloudflare Workers. Cada aplicación conserva su base de datos, archivos y claves."
+impactMetrics:
+  - "Permite que cada Worker cargue solo los módulos que necesita"
+  - "Prueba la base de datos y las cargas en local con las migraciones de la aplicación y archivos de prueba"
+coverImage:
+  alt: "El logo de Edge con dos corchetes blancos alrededor de un rombo naranja sobre azul marino"
+focusAreas:
+  - label: "Gestión de solicitudes"
+    description: "Validaciones reutilizables para rutas de Hono en Cloudflare Workers"
+  - label: "Control de los datos"
+    description: "Bases de datos, almacenamiento y credenciales propios de cada aplicación"
+  - label: "Pruebas locales"
+    description: "Una base de datos SQLite y almacenamiento de prueba para ejecutar el código de la aplicación"
+sourceHash: "40e480fd1811"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="edge" headingId="where-one-app-ends">
+
+## Los límites de cada aplicación
+
+Dos de mis aplicaciones pueden aceptar el mismo tipo de archivo y tener reglas muy distintas sobre quién puede verlo o cuándo hay que borrarlo. Quería escribir las validaciones una sola vez y dejar esas decisiones en manos de cada aplicación.
+
+Edge es un paquete de TypeScript que puedo importar en cada Worker. Al ejecutar el código, la aplicación aporta su base de datos, su espacio de almacenamiento y sus credenciales.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Al subir un archivo", href: "#following-an-upload" },
+    { label: "Cómo pruebo un reintento", href: "#testing-a-retry" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="edge"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Al subir un archivo
+
+</ProjectSectionHeading>
+
+El nombre de un archivo puede terminar en `.png` aunque el contenido sea de otro tipo. El módulo de R2 lee los primeros bytes para comprobar el formato. La aplicación decide qué formatos acepta y dónde guarda el archivo.
+
+Un Worker que solo procesa un formulario de contacto puede importar los módulos de control de solicitudes y correo sin incluir el código de carga de archivos.
+
+<ProjectSectionHeading>
+
+### Cómo pruebo un reintento
+
+</ProjectSectionHeading>
+
+Un proveedor de pagos puede enviar el mismo evento dos veces. Para comprobar qué ocurre en el segundo envío, puedo aplicar las migraciones de D1 de la aplicación a una base de datos SQLite local, repetir el evento y consultar el registro de acceso resultante.
+
+Las herramientas para estas pruebas están en `@santi020k/edge-testing`, una dependencia de desarrollo independiente. Así evito incluir el entorno de pruebas de Node.js en el Worker que publico.

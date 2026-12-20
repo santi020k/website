@@ -10,6 +10,7 @@ describe('project sections', () => {
       'developer-tools',
       '/projects/#developer-tools'
     ],
+    [{ kind: 'project', purpose: 'personal-tools', status: 'active' }, 'personal-tools', '/projects/#personal-tools'],
     [{ kind: 'project', purpose: 'apps', status: 'archived' }, 'archive', '/projects/#archive'],
     [{ kind: 'work', status: 'active' }, 'work', '/work/'],
     [{ kind: 'community', status: 'active' }, 'community', '/portfolio/#community']

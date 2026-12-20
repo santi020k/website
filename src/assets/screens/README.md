@@ -5,7 +5,7 @@ reuse them with English and Spanish descriptions in `src/data/project-detail-cov
 Local builds can preview designs that differ from the public site. Keep the public links
 and release information separate from the preview.
 
-## Local captures from December 16, 2026
+## Local captures from December 2026
 
 Serve the static build in the sibling repository on localhost. Use Playwright with Chromium,
 reduced motion and a fresh profile. Wait for the fonts and visible images, then capture the
@@ -15,7 +15,7 @@ first viewport. Every project uses the same two sizes, in WebP at quality 85:
 - Phone: 390×844 (3×), resized to 780px wide. Show the app when the project has one. Otherwise
   show the same page in light mode, or in dark mode when the site has no light version.
 
-The build paths start in the parent folder.
+The build paths start in the parent folder. Captures are from December 16 unless noted.
 
 | Asset prefix | Local build | Views |
 | --- | --- | --- |
@@ -27,12 +27,14 @@ The build paths start in the parent folder.
 | `coolstead` | `coolstead/apps/website/dist/client` | Home with the cooling module. |
 | `dep-beacon` | `dep-beacon/apps/docs/dist` | Home with the lighthouse. |
 | `doppel` | `doppel/website/dist` | Home with the two badged Chrome icons. Build with `DOPPEL_PUBLISHED_VERSION` set. |
+| `edge` | `edge/apps/website/dist` | Home with the orange diamond, December 19. |
 | `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. The Atlas dashboard, at 1440×810, is only for the home page wall. |
 | `pawl` | `pawl/apps/docs/dist` | Home. The opening stays dark in both modes. |
 | `postlens` | `post-lens/apps/website/dist` | Light home. Its phone is the editor in `src/content/project/postlens/`. |
 | `quality` | `quality/apps/site/.astro-dist` | Home with the example run. |
 | `roadscore` | `roadscore/apps/web/.browser-test-dist` | Home. The phone is the game's start screen at `/app/`, from December 15. |
 | `santi020k-theme` | <https://theme.santi020k.com/> | Phone only. |
+| `site` | `site/apps/website/dist` | Home with the indigo page mark, December 19. |
 | `tilde` | `tilde/site/dist` | Home with the v0.5.0 install command and live `src/cache.rs` report. |
 
 The Stickers gallery in `src/content/project/stickers/` follows the same two sizes. Its phone

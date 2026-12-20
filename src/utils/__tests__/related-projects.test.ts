@@ -84,6 +84,17 @@ describe('related projects', () => {
     expect(results.map(result => [...result.sharedTechnologies].sort())).toEqual([['CI/CD', 'Swift'], []])
   })
 
+  test('keeps personal tool recommendations within the active personal tools', async () => {
+    const results = await related(project('site', { purpose: 'personal-tools' }), [
+      project('app'),
+      project('developer-tool', { purpose: 'developer-tools' }),
+      project('retired', { purpose: 'personal-tools', status: 'archived' }),
+      project('edge', { purpose: 'personal-tools' })
+    ])
+
+    expect(ids(results)).toEqual(['edge'])
+  })
+
   test('never mixes professional work, personal projects, and community', async () => {
     const work = { kind: 'work', purpose: undefined } as const
 
