@@ -1,11 +1,11 @@
 name: Release
 
 # quality.yml's release section drives both jobs. See the release steps in docs/deployment.md.
-'on':
+"on":
   push:
     branches: [main]
   pull_request:
-    branches: [main, 'release/**']
+    branches: [main, "release/**"]
   workflow_dispatch: {}
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Quality
-        uses: ./.github/actions/setup-quality
+        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
 
       # Change files stay optional: documentation, test and CI changes need one only when they
       # should appear in a release, so the preview reports the next version and does not fail.
@@ -60,14 +60,14 @@ jobs:
       # Versioning refreshes the lockfile with `pnpm install --lockfile-only`, which needs pnpm and
       # Node.js but no installed dependencies.
       - name: Set up pnpm
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
           node-version: 24.x
-          cache: 'false'
-          install: 'false'
+          cache: "false"
+          install: "false"
 
       - name: Set up Quality
-        uses: ./.github/actions/setup-quality
+        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
 
       # Quality versions the change files on release/next and opens or updates its pull request. It
       # does nothing while another release/* pull request is open, such as a release candidate.

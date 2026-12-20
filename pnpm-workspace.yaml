@@ -23,7 +23,7 @@ catalog:
   "@lhci/cli": ^0.17.0
   "@playwright/test": 1.66.0
   "@santi020k/astro-doctor": 2.0.0
-  "@santi020k/commitprompt": 2.0.0
+  "@santi020k/commitprompt": 2.1.0
   # Pawl reads Biome's report format, so Biome stays on the exact version pawl declares.
   "@biomejs/biome": 2.6.10
   "@santi020k/pawl": 1.0.0
@@ -107,7 +107,7 @@ minimumReleaseAgeExclude:
   - "@playwright/test@1.66.0"
   - "playwright@1.66.0"
   - "playwright-core@1.66.0"
-  - "@santi020k/commitprompt@2.0.0"
+  - "@santi020k/commitprompt@2.1.0"
 overrides:
   # Keep legacy build and release tooling on patched transitive versions until
   # their direct dependencies adopt these releases.

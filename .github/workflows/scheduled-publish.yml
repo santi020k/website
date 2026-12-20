@@ -5,13 +5,13 @@ name: Scheduled publish
 # production feed and asks Cloudflare Pages for a deployment only when one is missing.
 # Once production lists the new posts, the announce job pings IndexNow and sends Webmentions.
 # Posts still on the placeholder cover are reported and never deployed.
-'on':
+"on":
   # Scheduled runs use the default branch. Posts publish at 14:00, 15:00 or 17:00 UTC; each
   # run starts 17 minutes after the hour so a due post is already in the past.
   schedule:
-    - cron: '17 14 * * *'
-    - cron: '17 15 * * *'
-    - cron: '17 17 * * *'
+    - cron: "17 14 * * *"
+    - cron: "17 15 * * *"
+    - cron: "17 17 * * *"
   workflow_dispatch: {}
 
 concurrency:
@@ -35,8 +35,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version: "24.x"
       - name: Find due posts missing from production
         id: due
