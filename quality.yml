@@ -1,6 +1,25 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 # quality.yml — one code-quality workflow for this repository
 version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor]
+  exceptions:
+    - path: apps/motion/package.json
+      package: "@santi020k/lumen-astro"
+      version: "4.4.0"
+      reason: Keep the film rendering on the original Lumen release.
+    - path: apps/v5/package.json
+      package: "@santi020k/lumen"
+      version: "5.3.0"
+      reason: Keep the archived v5 site on its published Lumen release.
+    - path: apps/v5/package.json
+      package: "@santi020k/lumen-astro"
+      version: "5.3.0"
+      reason: Keep the archived v5 site on its published Lumen release.
+    - path: apps/v5/package.json
+      package: "@santi020k/lumen-core"
+      version: "5.3.0"
+      reason: Keep the archived v5 site on its published Lumen release.
 output: pretty
 baseline: .quality-baseline.json
 tools:
@@ -64,6 +83,7 @@ tasks:
   # `quality check --exclude og-audit` before a build. The JSON report describes every page, about
   # 2.5 MB, more than the 1 MiB Quality keeps from a task by default.
   og-audit:
+    requires_files: [dist/index.html]
     name: Social image and metadata audit
     command: pnpm
     args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json]

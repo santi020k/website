@@ -20,7 +20,7 @@
     "check:current": "astro check && tsc -p scripts --noEmit",
     "check:cv": "node scripts/js/check-resume-pdf.mjs",
     "check:og": "santi-og check --config scripts/js/generate-og-images.js",
-    "check:stack": "node scripts/js/check-tool-stack.mjs",
+    "check:stack": "quality stack check",
     "check:webmentions": "node scripts/js/check-webmentions.mjs",
     "ci:check": "node scripts/js/check-ci.mjs",
     "ci:verify": "pnpm run verify:full",

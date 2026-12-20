@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
 
       - name: Find what changed since the last deployment
         id: plan
@@ -88,7 +88,7 @@ jobs:
           package-manager-cache: false
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
 
       # Runs the `site` target in quality.yml: asks Cloudflare Pages for a build of main when its
       # Git integration no longer deploys every push, waits until the public pages answer and
@@ -108,7 +108,7 @@ jobs:
       # sitemap. The deployment is already recorded, so a failure here reports the live site and
       # does not hold the next deployment back.
       - name: Inspect the live metadata
-        uses: santi020k/quality/actions/inspect-metadata@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/inspect-metadata@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         with:
           urls: https://santi020k.com/
           sitemap: true
