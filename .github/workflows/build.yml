@@ -264,13 +264,8 @@ jobs:
     needs: build
     if: needs.build.outputs.full == 'true'
     runs-on: ubuntu-latest
-    # Assertions keep each route's best run. Release pull requests and manual runs audit every
-    # route three times; other pull requests audit once, so a noisy run can fail them. Rerun the
-    # job, or raise LIGHTHOUSE_PULL_REQUEST_RUNS, if that proves too sensitive.
+    # Use the full audit's three samples per route. A cold runner can skew the first sample.
     timeout-minutes: 30
-    env:
-      LIGHTHOUSE_PULL_REQUEST_RUNS: "1"
-      LIGHTHOUSE_RELEASE_RUNS: "3"
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -289,15 +284,7 @@ jobs:
           path: dist/
 
       - name: Run Lighthouse assertions
-        env:
-          CI_HEAD_REF: ${{ github.head_ref }}
-        run: |
-          runs="$LIGHTHOUSE_RELEASE_RUNS"
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$CI_HEAD_REF" != release/* && "$CI_HEAD_REF" != changeset-release/* ]]; then
-            runs="$LIGHTHOUSE_PULL_REQUEST_RUNS"
-          fi
-          echo "Lighthouse runs per route: $runs"
-          pnpm exec lhci autorun --config=.lighthouserc.json --collect.numberOfRuns="$runs"
+        run: pnpm exec lhci autorun --config=.lighthouserc.json
 
       - name: Upload Lighthouse diagnostics on failure
         if: failure()

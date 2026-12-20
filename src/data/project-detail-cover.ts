@@ -10,6 +10,8 @@ import BetweenContractionsPhone from '@/assets/screens/between-contractions-phon
 import Coolstead from '@/assets/screens/coolstead-home.webp'
 import DepBeacon from '@/assets/screens/dep-beacon-home.webp'
 import Doppel from '@/assets/screens/doppel-home.webp'
+import Edge from '@/assets/screens/edge-home.webp'
+import EdgePhone from '@/assets/screens/edge-phone.webp'
 import ElCulto from '@/assets/screens/el-culto-home.webp'
 import ElCultoPhone from '@/assets/screens/el-culto-phone.webp'
 import LumenDashboard from '@/assets/screens/lumen-ui-dashboard.webp'
@@ -22,6 +24,8 @@ import QualityPhone from '@/assets/screens/quality-phone.webp'
 import RoadScore from '@/assets/screens/roadscore-home.webp'
 import RoadScorePhone from '@/assets/screens/roadscore-phone.webp'
 import Theme from '@/assets/screens/santi020k-theme-home.webp'
+import Site from '@/assets/screens/site-home.webp'
+import SitePhone from '@/assets/screens/site-phone.webp'
 import EslintBasic from '@/content/project/eslint-config-basic/npm.webp'
 import EslintConfig from '@/content/project/eslint-config-santi020k/npm.webp'
 import VoidHome from '@/content/project/void/home.webp'
@@ -123,6 +127,19 @@ const captures = new Map<string, Capture & { companion?: Capture }>([
     }
   ],
   [
+    'edge',
+    {
+      src: Edge,
+      en: 'The dark Edge home page shows two white brackets around an orange diamond beside the introduction to Cloudflare Workers.',
+      es: 'La portada oscura de Edge muestra dos corchetes blancos alrededor de un rombo naranja junto a la introducción a Cloudflare Workers.',
+      companion: {
+        src: EdgePhone,
+        en: 'The light mobile page places the Edge mark below the quickstart and module links.',
+        es: 'En el celular, la portada clara sitúa el logo de Edge debajo de los enlaces a la guía y a los módulos.'
+      }
+    }
+  ],
+  [
     'el-culto',
     {
       src: ElCulto,
@@ -208,6 +225,19 @@ const captures = new Map<string, Capture & { companion?: Capture }>([
       src: Theme,
       en: 'The theme home page with its dark violet artwork.',
       es: 'Inicio del tema con su ilustración en tonos violeta oscuro.'
+    }
+  ],
+  [
+    'site',
+    {
+      src: Site,
+      en: 'The dark Site home page pairs its Astro introduction with a page icon framed by indigo outlines.',
+      es: 'La portada oscura de Site muestra la introducción a Astro junto a un icono de página con contornos en tonos índigo.',
+      companion: {
+        src: SitePhone,
+        en: 'The light mobile page places the Site mark below the quickstart and package links.',
+        es: 'En el celular, la portada clara muestra el logo de Site debajo de los enlaces a la guía y a los paquetes.'
+      }
     }
   ],
   [

@@ -23,7 +23,7 @@ const pages = [
   {
     title: 'Projects',
     path: '/projects/',
-    description: 'Developer tools, apps, and experiments with their technology stacks.'
+    description: 'Developer tools, apps, personal tools and experiments with their technology stacks.'
   },
   {
     title: 'Writing',

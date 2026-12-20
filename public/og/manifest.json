@@ -146,8 +146,8 @@
           "height": 630,
           "output": "pages/portfolio.webp",
           "primary": true,
-          "url": "/og/pages/portfolio.webp?v=a96ed1badb51",
-          "version": "a96ed1badb51",
+          "url": "/og/pages/portfolio.webp?v=b38fe7f90f3d",
+          "version": "b38fe7f90f3d",
           "width": 1200
         }
       ],
@@ -1960,6 +1960,32 @@
       "pathname": "/portfolio/doppel/",
       "title": "Doppel"
     },
+    "/portfolio/edge/": {
+      "alt": "Edge — Santiago Molina",
+      "description": "I built Edge to reuse request handling, upload checks and billing logic across my Cloudflare Workers. Each app controls its own data and credentials.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/edge-logo.webp",
+          "primary": true,
+          "url": "/og/portfolio/edge-logo.webp?v=6408421e2cc7",
+          "version": "6408421e2cc7",
+          "width": 1200
+        },
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/edge.webp",
+          "primary": false,
+          "url": "/og/portfolio/edge.webp?v=6408421e2cc7",
+          "version": "6408421e2cc7",
+          "width": 1200
+        }
+      ],
+      "pathname": "/portfolio/edge/",
+      "title": "Edge"
+    },
     "/portfolio/el-culto/": {
       "alt": "El Culto — Santiago Molina",
       "description": "We’re a group of friends in Medellín who put a date on “let’s catch up sometime.” I built our bilingual website and gave the group a pair of mascots.",
@@ -2402,6 +2428,32 @@
       "pathname": "/portfolio/santi020k-theme/",
       "title": "Santi020k Theme"
     },
+    "/portfolio/site/": {
+      "alt": "Site — Santiago Molina",
+      "description": "I built Site to reuse layouts, feedback forms and release checks across my Astro sites. Each project keeps its own artwork, writing and demos.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/site-logo.webp",
+          "primary": true,
+          "url": "/og/portfolio/site-logo.webp?v=7016c4f191b2",
+          "version": "7016c4f191b2",
+          "width": 1200
+        },
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/site.webp",
+          "primary": false,
+          "url": "/og/portfolio/site.webp?v=7016c4f191b2",
+          "version": "7016c4f191b2",
+          "width": 1200
+        }
+      ],
+      "pathname": "/portfolio/site/",
+      "title": "Site"
+    },
     "/portfolio/smith-commerce/": {
       "alt": "Smith Commerce — Santiago Molina",
       "description": "Built commerce experiences for two Smith clients: Marcone's headless storefront and F.W. Webb's purchasing, account, and product discovery workflows.",
@@ -2644,8 +2696,8 @@
           "height": 630,
           "output": "pages/technologies--Astro.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Astro.webp?v=3cda864323d0",
-          "version": "3cda864323d0",
+          "url": "/og/pages/technologies--Astro.webp?v=98bf4867e196",
+          "version": "98bf4867e196",
           "width": 1200
         }
       ],
@@ -2695,8 +2747,8 @@
           "height": 630,
           "output": "pages/technologies--TypeScript.webp",
           "primary": true,
-          "url": "/og/pages/technologies--TypeScript.webp?v=4b5a6845c13c",
-          "version": "4b5a6845c13c",
+          "url": "/og/pages/technologies--TypeScript.webp?v=9739b102df32",
+          "version": "9739b102df32",
           "width": 1200
         }
       ],
@@ -2729,8 +2781,8 @@
           "height": 630,
           "output": "pages/technologies--Hono.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Hono.webp?v=d2f57f787b4f",
-          "version": "d2f57f787b4f",
+          "url": "/og/pages/technologies--Hono.webp?v=32e159946408",
+          "version": "32e159946408",
           "width": 1200
         }
       ],
@@ -2746,8 +2798,8 @@
           "height": 630,
           "output": "pages/technologies--Cloudflare~20Workers.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Cloudflare~20Workers.webp?v=5af4a6b704da",
-          "version": "5af4a6b704da",
+          "url": "/og/pages/technologies--Cloudflare~20Workers.webp?v=f9c2c6a33641",
+          "version": "f9c2c6a33641",
           "width": 1200
         }
       ],
@@ -2763,8 +2815,8 @@
           "height": 630,
           "output": "pages/technologies--Cloudflare~20D1.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Cloudflare~20D1.webp?v=f8c15e53ada2",
-          "version": "f8c15e53ada2",
+          "url": "/og/pages/technologies--Cloudflare~20D1.webp?v=d6056eea234e",
+          "version": "d6056eea234e",
           "width": 1200
         }
       ],
@@ -2848,8 +2900,8 @@
           "height": 630,
           "output": "pages/technologies--Accessibility.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Accessibility.webp?v=cb8a72ddb48f",
-          "version": "cb8a72ddb48f",
+          "url": "/og/pages/technologies--Accessibility.webp?v=7b0a6375bda8",
+          "version": "7b0a6375bda8",
           "width": 1200
         }
       ],
@@ -2865,8 +2917,8 @@
           "height": 630,
           "output": "pages/technologies--Testing.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Testing.webp?v=4a7a1ff4c797",
-          "version": "4a7a1ff4c797",
+          "url": "/og/pages/technologies--Testing.webp?v=82f6b16c0b7c",
+          "version": "82f6b16c0b7c",
           "width": 1200
         }
       ],
@@ -3069,8 +3121,8 @@
           "height": 630,
           "output": "pages/technologies--Lumen~20UI.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Lumen~20UI.webp?v=30a6b69c063d",
-          "version": "30a6b69c063d",
+          "url": "/og/pages/technologies--Lumen~20UI.webp?v=9c1a6030920e",
+          "version": "9c1a6030920e",
           "width": 1200
         }
       ],
@@ -3103,8 +3155,8 @@
           "height": 630,
           "output": "pages/technologies--Playwright.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Playwright.webp?v=0ea5b2c6473b",
-          "version": "0ea5b2c6473b",
+          "url": "/og/pages/technologies--Playwright.webp?v=c04789441dff",
+          "version": "c04789441dff",
           "width": 1200
         }
       ],
@@ -3144,6 +3196,23 @@
       ],
       "pathname": "/technologies/swiftui/",
       "title": "SwiftUI · Technology"
+    },
+    "/technologies/i18n/": {
+      "alt": "i18n · Technology — Santiago Molina",
+      "description": "Projects and case studies where i18n shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/technologies--i18n.webp",
+          "primary": true,
+          "url": "/og/pages/technologies--i18n.webp?v=0817b46391e2",
+          "version": "0817b46391e2",
+          "width": 1200
+        }
+      ],
+      "pathname": "/technologies/i18n/",
+      "title": "i18n · Technology"
     },
     "/technologies/redux/": {
       "alt": "Redux · Technology — Santiago Molina",
@@ -3868,8 +3937,8 @@
           "height": 630,
           "output": "pages/es--portfolio.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio.webp?v=e5ff75e550a2",
-          "version": "e5ff75e550a2",
+          "url": "/og/pages/es--portfolio.webp?v=e4ee905b8104",
+          "version": "e4ee905b8104",
           "width": 1200
         }
       ],
@@ -5610,6 +5679,23 @@
       "pathname": "/es/portfolio/doppel/",
       "title": "Doppel · Español"
     },
+    "/es/portfolio/edge/": {
+      "alt": "Edge · Español — Santiago Molina",
+      "description": "Creé Edge para reutilizar la lógica de solicitudes, archivos y pagos en mis Cloudflare Workers. Cada aplicación controla sus datos y credenciales.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--portfolio--edge.webp",
+          "primary": true,
+          "url": "/og/pages/es--portfolio--edge.webp?v=58ee810dbe8a",
+          "version": "58ee810dbe8a",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/portfolio/edge/",
+      "title": "Edge · Español"
+    },
     "/es/portfolio/el-culto/": {
       "alt": "El Culto · Español — Santiago Molina",
       "description": "Somos un parche de amigos en Medellín que le pone fecha al «hay que vernos». Hice el sitio en español e inglés y les di vida a las dos mascotas del grupo.",
@@ -5899,6 +5985,23 @@
       "pathname": "/es/portfolio/santi020k-theme/",
       "title": "Santi020k Theme · Español"
     },
+    "/es/portfolio/site/": {
+      "alt": "Site · Español — Santiago Molina",
+      "description": "Creé Site para reutilizar plantillas, formularios de comentarios y pruebas en mis sitios con Astro. Cada proyecto conserva sus textos, imágenes y demos.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--portfolio--site.webp",
+          "primary": true,
+          "url": "/og/pages/es--portfolio--site.webp?v=8460877067b4",
+          "version": "8460877067b4",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/portfolio/site/",
+      "title": "Site · Español"
+    },
     "/es/portfolio/smith-commerce/": {
       "alt": "Smith Commerce · Español — Santiago Molina",
       "description": "Construí experiencias de comercio para dos clientes de Smith: la tienda headless de Marcone y los flujos de compra, cuentas y descubrimiento de productos de F.W. Webb.",
@@ -6078,8 +6181,8 @@
           "height": 630,
           "output": "pages/es--technologies--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--astro.webp?v=d6eca8ef7dfb",
-          "version": "d6eca8ef7dfb",
+          "url": "/og/pages/es--technologies--astro.webp?v=62f3296ac929",
+          "version": "62f3296ac929",
           "width": 1200
         }
       ],
@@ -6129,8 +6232,8 @@
           "height": 630,
           "output": "pages/es--technologies--typescript.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--typescript.webp?v=57078c54862a",
-          "version": "57078c54862a",
+          "url": "/og/pages/es--technologies--typescript.webp?v=dfb7b0a61b6b",
+          "version": "dfb7b0a61b6b",
           "width": 1200
         }
       ],
@@ -6163,8 +6266,8 @@
           "height": 630,
           "output": "pages/es--technologies--hono.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--hono.webp?v=74f9e2d4f2d8",
-          "version": "74f9e2d4f2d8",
+          "url": "/og/pages/es--technologies--hono.webp?v=42bf12a7a647",
+          "version": "42bf12a7a647",
           "width": 1200
         }
       ],
@@ -6180,8 +6283,8 @@
           "height": 630,
           "output": "pages/es--technologies--cloudflare-workers.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--cloudflare-workers.webp?v=f2ea3e61925b",
-          "version": "f2ea3e61925b",
+          "url": "/og/pages/es--technologies--cloudflare-workers.webp?v=1f2d107bc622",
+          "version": "1f2d107bc622",
           "width": 1200
         }
       ],
@@ -6197,8 +6300,8 @@
           "height": 630,
           "output": "pages/es--technologies--cloudflare-d1.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--cloudflare-d1.webp?v=bbc5a2586198",
-          "version": "bbc5a2586198",
+          "url": "/og/pages/es--technologies--cloudflare-d1.webp?v=9a6b61953906",
+          "version": "9a6b61953906",
           "width": 1200
         }
       ],
@@ -6282,8 +6385,8 @@
           "height": 630,
           "output": "pages/es--technologies--accessibility.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--accessibility.webp?v=14069b6b336d",
-          "version": "14069b6b336d",
+          "url": "/og/pages/es--technologies--accessibility.webp?v=600826936f89",
+          "version": "600826936f89",
           "width": 1200
         }
       ],
@@ -6299,8 +6402,8 @@
           "height": 630,
           "output": "pages/es--technologies--testing.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--testing.webp?v=6627cc5581dc",
-          "version": "6627cc5581dc",
+          "url": "/og/pages/es--technologies--testing.webp?v=5f9c9a2f10a8",
+          "version": "5f9c9a2f10a8",
           "width": 1200
         }
       ],
@@ -6503,8 +6606,8 @@
           "height": 630,
           "output": "pages/es--technologies--lumen-ui.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--lumen-ui.webp?v=0541831e5d20",
-          "version": "0541831e5d20",
+          "url": "/og/pages/es--technologies--lumen-ui.webp?v=37c3d9469722",
+          "version": "37c3d9469722",
           "width": 1200
         }
       ],
@@ -6537,8 +6640,8 @@
           "height": 630,
           "output": "pages/es--technologies--playwright.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--playwright.webp?v=be1f9fe690fa",
-          "version": "be1f9fe690fa",
+          "url": "/og/pages/es--technologies--playwright.webp?v=815fc328ec12",
+          "version": "815fc328ec12",
           "width": 1200
         }
       ],
@@ -6578,6 +6681,23 @@
       ],
       "pathname": "/es/technologies/swiftui/",
       "title": "SwiftUI · Tecnología · Español"
+    },
+    "/es/technologies/i18n/": {
+      "alt": "i18n · Tecnología · Español — Santiago Molina",
+      "description": "Projects and case studies where i18n shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--technologies--i18n.webp",
+          "primary": true,
+          "url": "/og/pages/es--technologies--i18n.webp?v=de33c8590534",
+          "version": "de33c8590534",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/technologies/i18n/",
+      "title": "i18n · Tecnología · Español"
     },
     "/es/technologies/redux/": {
       "alt": "Redux · Tecnología · Español — Santiago Molina",
