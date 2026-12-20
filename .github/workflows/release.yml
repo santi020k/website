@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
+        uses: santi020k/quality/actions/setup-quality@3705db634bd082c1b08a7ab688730a638ff918d5 # v4.5.0
 
       # Change files stay optional: documentation, test and CI changes need one only when they
       # should appear in a release, so the preview reports the next version and does not fail.
@@ -60,14 +60,14 @@ jobs:
       # Versioning refreshes the lockfile with `pnpm install --lockfile-only`, which needs pnpm and
       # Node.js but no installed dependencies.
       - name: Set up pnpm
-        uses: santi020k/quality/actions/setup-pnpm@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
+        uses: santi020k/quality/actions/setup-pnpm@3705db634bd082c1b08a7ab688730a638ff918d5 # v4.5.0
         with:
           node-version: 24.x
           cache: "false"
           install: "false"
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
+        uses: santi020k/quality/actions/setup-quality@3705db634bd082c1b08a7ab688730a638ff918d5 # v4.5.0
 
       # Quality versions the change files on release/next and opens or updates its pull request. It
       # does nothing while another release/* pull request is open, such as a release candidate.
