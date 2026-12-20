@@ -1,5 +1,46 @@
 # Changelog
 
+## 6.3.0
+
+### Minor Changes
+
+- [#186](https://github.com/santi020k/website/pull/186) [`fb58dba`](https://github.com/santi020k/website/commit/fb58dba83215668c17e9c111bc4a4b2d1f6c4d77) Thanks [@santi020k](https://github.com/santi020k)! - Add Personal tools to Projects with English and Spanish case studies for Site and Edge, the tools I use to build my Astro sites and Cloudflare Workers.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Feature selected Coolstead and Lumen articles on the English and Spanish blog indexes with links to the original publications.
+
+- [#184](https://github.com/santi020k/website/pull/184) [`e91fdad`](https://github.com/santi020k/website/commit/e91fdadc703349c0a3f25f22e5c261c19e824940) Thanks [@santi020k](https://github.com/santi020k)! - Add a project archive in English and Spanish with a new Snake logo, a case study and a link to play the game.
+
+### Patch Changes
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Update Astro Doctor’s portfolio artwork, homepage screenshot, product films, and social previews with the Pulse logo and its mint and aubergine palette.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Refresh Coolstead’s portfolio logo, project covers, and social previews with the three-blade impeller and its plum, ivory, and persimmon palette.
+  
+  Add an English and Spanish post about investigating a heat spike in Coolstead 2 and link it from the updated project entry.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Keep the terminal prompt and cursor white on the violet header logo in dark mode.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Add Doppel to the personal projects directory and publish the companion article about using two accounts on one Mac, in English and Spanish.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Add a Community section to the portfolio with El Culto and ReactJS Colombia. Read the story of El Culto in English or Spanish, explore the visual identity, and visit the community site in the same language.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Improve article navigation, fee table readability, sharing and keyboard focus with Lumen 6.
+  Refine the mobile header and home layout, increase light-theme status text contrast, and refresh the family portrait.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Use the Parallel logo in the animated header, browser and app icons, social cards, portfolio artwork and films.
+
+- [#182](https://github.com/santi020k/website/pull/182) [`7be9a7a`](https://github.com/santi020k/website/commit/7be9a7ae37ab33d49af6eb239842c550281ba92a) Thanks [@santi020k](https://github.com/santi020k)! - Publish the English and Spanish Pawl migration announcement and update the ESLint Config Basic project page with its maintenance status.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Refresh project artwork, homepage tiles, social cards and the product film with the latest local designs. The English and Spanish case studies show new desktop and phone captures and distinguish development previews from released apps.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Align dates, titles and summaries across posts, projects and work experience. Their detail pages now share a more compact opening with a consistent way back. Project captions stay visible with enlarged text, and keyboard users can preview covers and dismiss them with Escape.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Refine the homepage introduction and keep the scroll link, project titles, impact figures and film controls readable on small screens and with enlarged text in English and Spanish.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Bring Santiago’s portrait and introduction forward on the mobile About page. Keep headings, navigation, travel photos and contact details readable across screen sizes and with enlarged text in English and Spanish.
+
+- [#185](https://github.com/santi020k/website/pull/185) [`c65dafe`](https://github.com/santi020k/website/commit/c65dafea52b5ed42623db268882faf05d3383e30) Thanks [@santi020k](https://github.com/santi020k)! - Add Stickers by Santi020k to the projects directory and publish a companion post in English and Spanish about translating a WhatsApp sticker gallery.
+
 ## 6.2.0
 
 ### Minor Changes
