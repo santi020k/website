@@ -144,9 +144,12 @@ const parentPage = (() => {
   return { name: t('nav.work'), url: localizePath('/work/', locale) }
 })()
 
-const returnPage = archived
-  ? { name: t('collection.archivedProjects'), url: localizePath('/projects/#archive', locale) }
-  : parentPage
+const returnPage = (() => {
+  if (archived) return { name: t('collection.archivedProjects'), url: localizePath('/projects/#archive', locale) }
+  if (project.data.purpose === 'personal-tools')
+    return { name: t('collection.personalTools'), url: localizePath(section.path, locale) }
+  return parentPage
+})()
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
