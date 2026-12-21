@@ -1,0 +1,85 @@
+---
+title: "Site"
+seoTitle: "Site · How I build and check my Astro sites"
+description: "I built Site to reuse layouts, feedback forms and release checks across my Astro sites. Each project keeps its own artwork, writing and demos."
+cardDescription: "The layouts and checks behind my Astro sites. Each project keeps its own look."
+brand:
+  primary: "#363396"
+  secondary: "#f5bc4a"
+  surface: "#1b1a4b"
+role: "Creator"
+startingDate: "18 Dec 2026"
+githubUrl: "https://github.com/santi020k/site"
+liveDemoUrl: "https://site.santi020k.com/"
+kind: "project"
+purpose: "personal-tools"
+relevanceWeight: 55
+notesLayout: "context-lead"
+impactMetrics:
+  - "Generates browser and home screen icons from one SVG per project"
+  - "Checks the finished site for broken links, missing assets and incomplete metadata"
+technologies: ["Astro", "TypeScript", "Lumen UI", "Playwright", "Accessibility", "i18n"]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  logoSurface: "dark"
+  alt: "The Site logo with a white page layout and a gold bar on indigo"
+focusAreas:
+  - label: "Page layout"
+    description: "Shared Astro layouts for product, documentation and legal pages"
+  - label: "Visual identity"
+    description: "Each repository supplies its own colors, logo and demos"
+  - label: "Release checks"
+    description: "Static HTML audits and browser tests against the production build"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="site" headingId="what-my-sites-have-in-common">
+
+## What my sites have in common
+
+A new product page starts with a blank canvas, but I already know how I want to handle language links, icons and feedback. Copying those pieces into each repository meant every fix had to travel the same route.
+
+I turned that repeated work into four packages. The documentation for Site is itself an Astro project that uses them.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "One logo", href: "#one-logo" },
+    { label: "A release rehearsal", href: "#a-release-rehearsal" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="site"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### One logo
+
+</ProjectSectionHeading>
+
+Site’s icon is a tiny page with a gold strip at the bottom. I draw it once as an SVG. The brand package uses that file to make a monochrome mark for pinned tabs and a square icon with room around the edges for a phone’s home screen.
+
+The same division works for a page. I write the copy and choose the palette in the product repository. The Astro package handles the document structure, and the feedback client can use a local board while I work.
+
+<ProjectSectionHeading>
+
+### A release rehearsal
+
+</ProjectSectionHeading>
+
+A link to a heading can break with a single edit to the title. The verifier follows links in the built HTML and checks that the destination page still contains the referenced heading. I can catch that mistake before uploading the site.
+
+For the checks that need a browser, a local server applies the headers from the build. Playwright then opens the same pages at desktop and phone sizes.

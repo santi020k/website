@@ -1,6 +1,6 @@
-export const projectPurposeIds = ['developer-tools', 'apps', 'experiments'] as const
+export const projectPurposeIds = ['developer-tools', 'apps', 'personal-tools', 'experiments'] as const
 
-export type ProjectPurpose = typeof projectPurposeIds[number]
+export type ProjectPurpose = (typeof projectPurposeIds)[number]
 
 export const projectPurposes = {
   'developer-tools': {
@@ -11,8 +11,12 @@ export const projectPurposes = {
     title: 'Apps',
     description: 'Products for everyday life, creative work, and the devices we use.'
   },
+  'personal-tools': {
+    title: 'Personal tools',
+    description: 'I built these tools for my own projects, from the pages visitors see to the Workers behind them.'
+  },
   experiments: {
     title: 'Experiments',
     description: 'Early projects where I test an idea and refine its direction in public.'
   }
-} as const satisfies Record<ProjectPurpose, { title: string, description: string }>
+} as const satisfies Record<ProjectPurpose, { title: string; description: string }>

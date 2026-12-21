@@ -119,6 +119,7 @@ export const collectionMessages = {
     en: 'Browse earlier posts about {topic}.',
     es: 'Explora artículos anteriores sobre {topic}.'
   },
+  'collection.browsePersonalTools': { en: 'Browse personal tools', es: 'Ver las herramientas personales' },
   'collection.browseDeveloperTools': { en: 'Browse developer tools', es: 'Ver las herramientas de desarrollo' },
   'collection.browseExperiments': { en: 'Browse experiments', es: 'Ver los experimentos' },
   'collection.browsePortfolio': { en: 'Browse portfolio', es: 'Explorar el portafolio' },
@@ -200,6 +201,11 @@ export const collectionMessages = {
   },
   'collection.deepDive': { en: 'Deep Dive', es: 'Análisis a fondo' },
   'collection.developerExperience': { en: 'Developer experience', es: 'Experiencia de desarrollo' },
+  'collection.personalTools': { en: 'Personal tools', es: 'Herramientas personales' },
+  'collection.personalToolsDescription': {
+    en: 'I built these tools for my own projects, from the pages visitors see to the Workers behind them.',
+    es: 'Creé estas herramientas para mis proyectos, desde las páginas que ves hasta los Workers que las respaldan.'
+  },
   'collection.developerTools': { en: 'Developer tools', es: 'Herramientas de desarrollo' },
   'collection.draft': { en: 'Draft', es: 'Borrador' },
   'collection.duration': { en: 'Duration', es: 'Duración' },
@@ -273,8 +279,8 @@ export const collectionMessages = {
   },
   'collection.inCommon': { en: 'In common: {technologies}', es: 'En común: {technologies}' },
   'collection.independentAppsDeveloperToolsAndExperiments': {
-    en: 'Independent apps, developer tools, and experiments — explore the projects I build beyond client work by what they help people do.',
-    es: 'Aplicaciones independientes, herramientas de desarrollo y experimentos: explora mis proyectos según lo que ayudan a hacer.'
+    en: 'Explore my apps, developer tools and experiments, including the personal tools I use to build and run my own projects.',
+    es: 'Explora mis aplicaciones, herramientas de desarrollo y experimentos, incluidas las herramientas personales que uso para crear y mantener mis proyectos.'
   },
   'collection.independentBuilds': { en: 'Independent builds', es: 'Proyectos independientes' },
   'collection.independentBuildsOpenSourceToolsAnd': {
@@ -306,6 +312,7 @@ export const collectionMessages = {
   'collection.metrics': { en: 'Metrics', es: 'Métricas' },
   'collection.moreApps': { en: 'More apps.', es: 'Más aplicaciones.' },
   'collection.moreCommunityWork': { en: 'More community work.', es: 'Más trabajo comunitario.' },
+  'collection.morePersonalTools': { en: 'More personal tools.', es: 'Más herramientas personales.' },
   'collection.moreDeveloperTools': { en: 'More developer tools.', es: 'Más herramientas de desarrollo.' },
   'collection.moreExperiments': { en: 'More experiments.', es: 'Más experimentos.' },
   'collection.moreFromTheArchive': { en: 'More from the archive.', es: 'Más del archivo.' },

@@ -22,6 +22,12 @@ export const projectSections = {
     intro: 'collection.sharedFoundationsAndPracticalToolsFor',
     path: '/projects/#developer-tools'
   },
+  'personal-tools': {
+    browse: 'collection.browsePersonalTools',
+    heading: 'collection.morePersonalTools',
+    intro: 'collection.personalToolsDescription',
+    path: '/projects/#personal-tools'
+  },
   apps: {
     browse: 'collection.browseApps',
     heading: 'collection.moreApps',

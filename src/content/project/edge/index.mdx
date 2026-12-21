@@ -1,0 +1,85 @@
+---
+title: "Edge"
+seoTitle: "Edge · Shared code for my Cloudflare Workers"
+description: "I built Edge to reuse request handling, upload checks and billing logic across my Cloudflare Workers. Each app controls its own data and credentials."
+cardDescription: "Shared code for my Cloudflare Workers. Every app keeps its own database, files and keys."
+brand:
+  primary: "#1c4e8a"
+  secondary: "#ffae66"
+  surface: "#11223a"
+role: "Creator"
+startingDate: "18 Dec 2026"
+githubUrl: "https://github.com/santi020k/edge"
+liveDemoUrl: "https://edge.santi020k.com/"
+kind: "project"
+purpose: "personal-tools"
+relevanceWeight: 54
+notesLayout: "context-lead"
+impactMetrics:
+  - "Lets each Worker load just the modules it needs"
+  - "Runs database and upload tests locally with the app’s own migrations and test files"
+technologies: ["TypeScript", "Cloudflare Workers", "Hono", "Cloudflare D1", "Cloudflare R2", "Testing"]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  logoSurface: "dark"
+  alt: "The Edge logo with two white brackets around an orange diamond on navy"
+focusAreas:
+  - label: "Request handling"
+    description: "Reusable checks for Hono routes on Cloudflare Workers"
+  - label: "Data ownership"
+    description: "Separate databases, storage and credentials for each application"
+  - label: "Local tests"
+    description: "A SQLite database and test storage for exercising real application code"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="edge" headingId="where-one-app-ends">
+
+## Where one app ends
+
+Two of my apps can accept the same kind of upload and still have entirely different rules for who can see a file or when it should disappear. I wanted to write the file checks once and keep those decisions close to each app.
+
+Edge is a TypeScript package I can import into each Worker. The app supplies its own database, storage and credentials when it calls the code.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Following an upload", href: "#following-an-upload" },
+    { label: "Testing a retry", href: "#testing-a-retry" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="edge"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Following an upload
+
+</ProjectSectionHeading>
+
+A filename can end in `.png` even when the file holds something else. The R2 module reads the first bytes to check the format. The app chooses which formats it accepts and which bucket will hold the file.
+
+A Worker that only handles a contact form can import the rate limiter and email modules and leave the upload code out of its bundle.
+
+<ProjectSectionHeading>
+
+### Testing a retry
+
+</ProjectSectionHeading>
+
+A billing provider can deliver the same event twice. To check what happens on the second delivery, I can apply the app’s D1 migrations to a local SQLite database, replay the event and inspect the resulting access record.
+
+The test fixtures live in `@santi020k/edge-testing`, a separate development dependency. That keeps the Node.js test setup out of the deployed Worker.

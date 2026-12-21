@@ -18,6 +18,8 @@ import DepBeacon from '@/assets/screens/dep-beacon-home.webp'
 import DepBeaconPhone from '@/assets/screens/dep-beacon-phone.webp'
 import Doppel from '@/assets/screens/doppel-home.webp'
 import DoppelPhone from '@/assets/screens/doppel-phone.webp'
+import Edge from '@/assets/screens/edge-home.webp'
+import EdgePhone from '@/assets/screens/edge-phone.webp'
 import ElCulto from '@/assets/screens/el-culto-home.webp'
 import ElCultoPhone from '@/assets/screens/el-culto-phone.webp'
 import LumenUi from '@/assets/screens/lumen-ui-home.webp'
@@ -34,6 +36,8 @@ import RoadScore from '@/assets/screens/roadscore-home.webp'
 import RoadScorePhone from '@/assets/screens/roadscore-phone.webp'
 import Theme from '@/assets/screens/santi020k-theme-home.webp'
 import ThemePhone from '@/assets/screens/santi020k-theme-phone.webp'
+import Site from '@/assets/screens/site-home.webp'
+import SitePhone from '@/assets/screens/site-phone.webp'
 import Snake from '@/assets/screens/snake-home.webp'
 import Tilde from '@/assets/screens/tilde-home.webp'
 import TildePhone from '@/assets/screens/tilde-phone.webp'
@@ -179,6 +183,19 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
     }
   ],
   [
+    'edge',
+    {
+      src: Edge,
+      en: 'The dark Edge home page shows two white brackets around an orange diamond beside the introduction to Cloudflare Workers.',
+      es: 'La portada oscura de Edge muestra dos corchetes blancos alrededor de un rombo naranja junto a la introducción a Cloudflare Workers.',
+      companion: {
+        src: EdgePhone,
+        en: 'The light mobile page places the Edge mark below the quickstart and module links.',
+        es: 'En el celular, la portada clara sitúa el logo de Edge debajo de los enlaces a la guía y a los módulos.'
+      }
+    }
+  ],
+  [
     'el-culto',
     {
       src: ElCulto,
@@ -299,6 +316,19 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
         src: ThemePhone,
         en: 'The light mobile page with the code preview below the introduction.',
         es: 'Versión móvil clara con la vista previa del código debajo de la introducción.'
+      }
+    }
+  ],
+  [
+    'site',
+    {
+      src: Site,
+      en: 'The dark Site home page pairs its Astro introduction with a page icon framed by indigo outlines.',
+      es: 'La portada oscura de Site muestra la introducción a Astro junto a un icono de página con contornos en tonos índigo.',
+      companion: {
+        src: SitePhone,
+        en: 'The light mobile page places the Site mark below the quickstart and package links.',
+        es: 'En el celular, la portada clara muestra el logo de Site debajo de los enlaces a la guía y a los paquetes.'
       }
     }
   ],

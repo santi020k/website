@@ -6,7 +6,8 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 // grouped into purpose chapters that the stage's aside links to.
 const categories = [
   { id: 'developer-tools', title: 'Developer tools', kicker: 'For builders' },
-  { id: 'apps', title: 'Apps', kicker: 'For everyday life' }
+  { id: 'apps', title: 'Apps', kicker: 'For everyday life' },
+  { id: 'personal-tools', title: 'Personal tools', kicker: 'For my own projects' }
 ] as const
 
 for (const width of [320, 375, 768, 1440]) {
@@ -76,7 +77,7 @@ for (const javaScriptEnabled of [true, false]) {
         await expect(page.locator(`#${category.id} h2 .mono-count`)).toHaveText(`(${count})`)
       }
 
-      for (const to of ['apps', 'developer-tools'] as const) {
+      for (const to of ['apps', 'personal-tools', 'developer-tools'] as const) {
         const link = navigation.locator(`a[href="#${to}"]`)
         await link.focus()
         await expect(link).toBeFocused()
@@ -169,7 +170,7 @@ test('cards stay single internal links and the GitHub destination opens a protec
   await page.goto('/projects/')
   // v6 cards carry no per-project destination links: each card is one link to its case study.
   const cards = page.locator('[data-project-card]')
-  await expect(cards).toHaveCount(17)
+  await expect(cards).toHaveCount(19)
   for (const card of await cards.all()) {
     await expect(card).not.toHaveAttribute('target', '_blank')
     await expect(card).toHaveAttribute('href', /^\/portfolio\/[\da-z-]+\/$/u)
