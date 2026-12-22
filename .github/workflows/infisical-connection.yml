@@ -12,7 +12,7 @@ jobs:
     name: Verify Infisical OIDC
     runs-on: ubuntu-latest
     steps:
-      - uses: santi020k/quality/actions/check-infisical@3705db634bd082c1b08a7ab688730a638ff918d5 # v4.5.0
+      - uses: santi020k/quality/actions/check-infisical@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
           identity-id: ${{ vars.INFISICAL_IDENTITY_ID }}
           project-slug: ${{ vars.INFISICAL_PROJECT_SLUG }}

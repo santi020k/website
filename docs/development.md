@@ -146,13 +146,13 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 
 ## Git hooks
 
-[Quality CLI](https://github.com/santi020k/quality) 4.5.0, the version in `.quality-version`, powers
+[Quality CLI](https://github.com/santi020k/quality) 4.5.1, the version in `.quality-version`, powers
 repository Git hooks. Install it with the checksum-verifying installer, then mount the hooks:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/v4.5.0/install.sh \
-  | sh -s -- santi020k/quality v4.5.0
+  https://raw.githubusercontent.com/santi020k/quality/v4.5.1/install.sh \
+  | sh -s -- santi020k/quality v4.5.1
 pnpm run hooks:install
 ```
 
