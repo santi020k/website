@@ -146,8 +146,8 @@
           "height": 630,
           "output": "pages/portfolio.webp",
           "primary": true,
-          "url": "/og/pages/portfolio.webp?v=d54ce95cef6b",
-          "version": "d54ce95cef6b",
+          "url": "/og/pages/portfolio.webp?v=9a45006684cb",
+          "version": "9a45006684cb",
           "width": 1200
         }
       ],
@@ -2653,6 +2653,32 @@
       "pathname": "/portfolio/unsaid/",
       "title": "Unsaid"
     },
+    "/portfolio/vdiff/": {
+      "alt": "Vdiff — Santiago Molina",
+      "description": "I built a Mac app that finds the pages affected by a Git change in an Astro site. It renders both versions in Chrome and takes you straight to the differences.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/vdiff-logo.webp",
+          "primary": true,
+          "url": "/og/portfolio/vdiff-logo.webp?v=cddfbc7c1a76",
+          "version": "cddfbc7c1a76",
+          "width": 1200
+        },
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/vdiff.webp",
+          "primary": false,
+          "url": "/og/portfolio/vdiff.webp?v=cddfbc7c1a76",
+          "version": "cddfbc7c1a76",
+          "width": 1200
+        }
+      ],
+      "pathname": "/portfolio/vdiff/",
+      "title": "Vdiff"
+    },
     "/portfolio/void/": {
       "alt": "Void.GG — Santiago Molina",
       "description": "How I helped Void.GG launch within six months, then led its engineering team across web, mobile, and backend while improving performance and release speed.",
@@ -2791,8 +2817,8 @@
           "height": 630,
           "output": "pages/technologies--Astro.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Astro.webp?v=b7e1dc33a4e0",
-          "version": "b7e1dc33a4e0",
+          "url": "/og/pages/technologies--Astro.webp?v=9ae2b30af537",
+          "version": "9ae2b30af537",
           "width": 1200
         }
       ],
@@ -2995,8 +3021,8 @@
           "height": 630,
           "output": "pages/technologies--Testing.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Testing.webp?v=7b3ca9b321b3",
-          "version": "7b3ca9b321b3",
+          "url": "/og/pages/technologies--Testing.webp?v=524b0f8b7710",
+          "version": "524b0f8b7710",
           "width": 1200
         }
       ],
@@ -3046,8 +3072,8 @@
           "height": 630,
           "output": "pages/technologies--Lumen~20UI.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Lumen~20UI.webp?v=834e7f844452",
-          "version": "834e7f844452",
+          "url": "/og/pages/technologies--Lumen~20UI.webp?v=4bbaba836255",
+          "version": "4bbaba836255",
           "width": 1200
         }
       ],
@@ -3318,8 +3344,8 @@
           "height": 630,
           "output": "pages/technologies--Model~20Context~20Protocol.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Model~20Context~20Protocol.webp?v=3c6a9010e0fc",
-          "version": "3c6a9010e0fc",
+          "url": "/og/pages/technologies--Model~20Context~20Protocol.webp?v=1d2b04166ae1",
+          "version": "1d2b04166ae1",
           "width": 1200
         }
       ],
@@ -3420,8 +3446,8 @@
           "height": 630,
           "output": "pages/technologies--macOS.webp",
           "primary": true,
-          "url": "/og/pages/technologies--macOS.webp?v=5dbab1132618",
-          "version": "5dbab1132618",
+          "url": "/og/pages/technologies--macOS.webp?v=c9caef96b80c",
+          "version": "c9caef96b80c",
           "width": 1200
         }
       ],
@@ -3461,6 +3487,23 @@
       ],
       "pathname": "/technologies/ai-assisted-development/",
       "title": "AI-assisted Development · Technology"
+    },
+    "/technologies/developer-tooling/": {
+      "alt": "Developer Tooling · Technology — Santiago Molina",
+      "description": "Projects and case studies where Developer Tooling shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/technologies--Developer~20Tooling.webp",
+          "primary": true,
+          "url": "/og/pages/technologies--Developer~20Tooling.webp?v=b924fab4391b",
+          "version": "b924fab4391b",
+          "width": 1200
+        }
+      ],
+      "pathname": "/technologies/developer-tooling/",
+      "title": "Developer Tooling · Technology"
     },
     "/technologies/appkit/": {
       "alt": "AppKit · Technology — Santiago Molina",
@@ -3607,8 +3650,8 @@
           "height": 630,
           "output": "pages/technologies--Git.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Git.webp?v=d6f60f609315",
-          "version": "d6f60f609315",
+          "url": "/og/pages/technologies--Git.webp?v=8878194e3ccd",
+          "version": "8878194e3ccd",
           "width": 1200
         }
       ],
@@ -3743,8 +3786,8 @@
           "height": 630,
           "output": "pages/technologies--Rust.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Rust.webp?v=eb150a36e26a",
-          "version": "eb150a36e26a",
+          "url": "/og/pages/technologies--Rust.webp?v=df47fe925896",
+          "version": "df47fe925896",
           "width": 1200
         }
       ],
@@ -4185,8 +4228,8 @@
           "height": 630,
           "output": "pages/es--portfolio.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio.webp?v=c398094735ef",
-          "version": "c398094735ef",
+          "url": "/og/pages/es--portfolio.webp?v=f0799a6ad61d",
+          "version": "f0799a6ad61d",
           "width": 1200
         }
       ],
@@ -6386,6 +6429,23 @@
       "pathname": "/es/portfolio/unsaid/",
       "title": "Unsaid · Español"
     },
+    "/es/portfolio/vdiff/": {
+      "alt": "Vdiff · Español — Santiago Molina",
+      "description": "Creé una app para Mac que identifica qué páginas de un sitio Astro se ven afectadas por un cambio en Git. Abre ambas versiones en Chrome y te lleva a las diferencias.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--portfolio--vdiff.webp",
+          "primary": true,
+          "url": "/og/pages/es--portfolio--vdiff.webp?v=473d1a662993",
+          "version": "473d1a662993",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/portfolio/vdiff/",
+      "title": "Vdiff · Español"
+    },
     "/es/portfolio/void/": {
       "alt": "Void.GG · Español — Santiago Molina",
       "description": "Cómo ayudé a lanzar Void.GG en seis meses y luego lideré su equipo de ingeniería en web, móvil y backend, mejorando el rendimiento y la velocidad de lanzamiento.",
@@ -6497,8 +6557,8 @@
           "height": 630,
           "output": "pages/es--technologies--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--astro.webp?v=674fb946f9e6",
-          "version": "674fb946f9e6",
+          "url": "/og/pages/es--technologies--astro.webp?v=6b6365cb98a4",
+          "version": "6b6365cb98a4",
           "width": 1200
         }
       ],
@@ -6701,8 +6761,8 @@
           "height": 630,
           "output": "pages/es--technologies--testing.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--testing.webp?v=9bbd4a8ddd02",
-          "version": "9bbd4a8ddd02",
+          "url": "/og/pages/es--technologies--testing.webp?v=c297c07cd8ea",
+          "version": "c297c07cd8ea",
           "width": 1200
         }
       ],
@@ -6752,8 +6812,8 @@
           "height": 630,
           "output": "pages/es--technologies--lumen-ui.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--lumen-ui.webp?v=657ba0a66bb5",
-          "version": "657ba0a66bb5",
+          "url": "/og/pages/es--technologies--lumen-ui.webp?v=574bb17d0714",
+          "version": "574bb17d0714",
           "width": 1200
         }
       ],
@@ -7024,8 +7084,8 @@
           "height": 630,
           "output": "pages/es--technologies--model-context-protocol.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--model-context-protocol.webp?v=b7ef15aac68e",
-          "version": "b7ef15aac68e",
+          "url": "/og/pages/es--technologies--model-context-protocol.webp?v=20f3bf0ae205",
+          "version": "20f3bf0ae205",
           "width": 1200
         }
       ],
@@ -7126,8 +7186,8 @@
           "height": 630,
           "output": "pages/es--technologies--macos.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--macos.webp?v=2fd309d72f68",
-          "version": "2fd309d72f68",
+          "url": "/og/pages/es--technologies--macos.webp?v=822a92ce2b47",
+          "version": "822a92ce2b47",
           "width": 1200
         }
       ],
@@ -7167,6 +7227,23 @@
       ],
       "pathname": "/es/technologies/ai-assisted-development/",
       "title": "AI-assisted Development · Tecnología · Español"
+    },
+    "/es/technologies/developer-tooling/": {
+      "alt": "Developer Tooling · Tecnología · Español — Santiago Molina",
+      "description": "Projects and case studies where Developer Tooling shaped the architecture, delivery workflow, or product experience.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--technologies--developer-tooling.webp",
+          "primary": true,
+          "url": "/og/pages/es--technologies--developer-tooling.webp?v=8c68c7714ba1",
+          "version": "8c68c7714ba1",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/technologies/developer-tooling/",
+      "title": "Developer Tooling · Tecnología · Español"
     },
     "/es/technologies/appkit/": {
       "alt": "AppKit · Tecnología · Español — Santiago Molina",
@@ -7313,8 +7390,8 @@
           "height": 630,
           "output": "pages/es--technologies--git.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--git.webp?v=9de3572dab23",
-          "version": "9de3572dab23",
+          "url": "/og/pages/es--technologies--git.webp?v=105d9f919b8b",
+          "version": "105d9f919b8b",
           "width": 1200
         }
       ],
@@ -7449,8 +7526,8 @@
           "height": 630,
           "output": "pages/es--technologies--rust.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--rust.webp?v=815b2f0e4675",
-          "version": "815b2f0e4675",
+          "url": "/og/pages/es--technologies--rust.webp?v=2f1cfb5cf087",
+          "version": "2f1cfb5cf087",
           "width": 1200
         }
       ],

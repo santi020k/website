@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
-for (const slug of ['lumen-ui', 'postlens', 'smith-commerce', 'stickers']) {
+for (const slug of ['lumen-ui', 'postlens', 'smith-commerce', 'stickers', 'vdiff']) {
   for (const theme of ['light', 'dark']) {
     test(`${slug} previews keep complete images and captions readable in ${theme}`, async ({ page }) => {
       await page.addInitScript(value => {

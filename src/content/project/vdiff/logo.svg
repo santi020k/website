@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="824" height="824" viewBox="100 100 824 824" role="img" aria-label="vdiff">
+  <title>vdiff app icon</title>
+  <defs>
+    <radialGradient id="plum" cx="0.15" cy="-0.15" r="1.2">
+      <stop stop-color="#cc8fdc"/>
+      <stop offset="0.28" stop-color="#683582"/>
+      <stop offset="0.65" stop-color="#3f1a56"/>
+      <stop offset="1" stop-color="#30143f"/>
+    </radialGradient>
+    <linearGradient id="before" x1="0.2" y1="0" x2="0.4" y2="1">
+      <stop stop-color="#e7ccff"/>
+      <stop offset="0.1" stop-color="#c190fc"/>
+      <stop offset="0.65" stop-color="#9145ee"/>
+      <stop offset="1" stop-color="#dc50ca"/>
+    </linearGradient>
+    <linearGradient id="after" x1="0.8" y1="0" x2="0.2" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="0.56" stop-color="#e9def2"/>
+      <stop offset="1" stop-color="#fff1f6"/>
+    </linearGradient>
+    <linearGradient id="change" x1="0.3" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#ff93c4"/>
+      <stop offset="0.5" stop-color="#ff5094"/>
+      <stop offset="1" stop-color="#ff2d7a"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity="0.65"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#140335" flood-opacity="0.32"/>
+    </filter>
+    <path id="fold" d="M235 284H356Q396 284 413 322L512 533L611 322Q628 284 668 284H789Q838 284 817 329L626 736Q614 762 586 762H438Q410 762 398 736L207 329Q186 284 235 284Z"/>
+    <clipPath id="silhouette">
+      <use xlink:href="#fold"/>
+    </clipPath>
+  </defs>
+  <path fill="url(#plum)" stroke="url(#edge)" stroke-width="4" stroke-opacity="0.55"
+    d="M385 100H639C732 100 785 100 839 137C875 162 902 200 915 247C924 282 924 328 924 385V639C924 732 924 785 887 839C862 875 824 902 777 915C742 924 696 924 639 924H385C292 924 239 924 185 887C149 862 122 824 109 777C100 742 100 696 100 639V385C100 292 100 239 137 185C162 149 200 122 247 109C282 100 328 100 385 100Z"/>
+  <!-- The two revisions meet at the pink fold. -->
+  <g filter="url(#shadow)">
+    <g clip-path="url(#silhouette)">
+      <rect x="186" y="284" width="652" height="478" fill="url(#before)"/>
+      <path d="M512 533L659 220H920V810H642Z" fill="url(#after)"/>
+      <path d="M512 533L638 800H386Z" fill="url(#change)"/>
+      <path d="M402 768L512 533L622 768" fill="none" stroke="url(#edge)" stroke-width="4"/>
+    </g>
+    <use xlink:href="#fold" fill="none" stroke="url(#edge)" stroke-width="4"/>
+  </g>
+</svg>

@@ -41,6 +41,8 @@ import SitePhone from '@/assets/screens/site-phone.webp'
 import Snake from '@/assets/screens/snake-home.webp'
 import Tilde from '@/assets/screens/tilde-home.webp'
 import TildePhone from '@/assets/screens/tilde-phone.webp'
+import Vdiff from '@/assets/screens/vdiff-home.webp'
+import VdiffPhone from '@/assets/screens/vdiff-phone.webp'
 import EslintBasic from '@/content/project/eslint-config-basic/npm.webp'
 import EslintConfig from '@/content/project/eslint-config-santi020k/npm.webp'
 import PostLensEditor from '@/content/project/postlens/preview-editor.webp'
@@ -350,6 +352,19 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
         src: TildePhone,
         en: 'The mobile page stacks the cobalt introduction and install command above the light code preview.',
         es: 'La versión móvil sitúa la presentación azul cobalto y el comando de instalación sobre la vista clara del código.'
+      }
+    }
+  ],
+  [
+    'vdiff',
+    {
+      src: Vdiff,
+      en: 'The dark vdiff homepage shows a slider comparing two versions of a blog.',
+      es: 'La portada de vdiff en modo oscuro muestra un deslizador para comparar dos versiones de un blog.',
+      companion: {
+        src: VdiffPhone,
+        en: 'The light mobile layout places the blog comparison below the introduction.',
+        es: 'En la vista móvil clara, la comparación del blog aparece debajo de la introducción.'
       }
     }
   ],

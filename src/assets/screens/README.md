@@ -36,6 +36,7 @@ The build paths start in the parent folder. Captures are from December 16 unless
 | `santi020k-theme` | <https://theme.santi020k.com/> | Phone only. |
 | `site` | `site/apps/website/dist` | Home with the indigo page mark, December 19. |
 | `tilde` | `tilde/site/dist` | Home with the v0.5.0 install command and live `src/cache.rs` report. |
+| `vdiff` | `vdiff/apps/website/dist` | Home with the comparison slider on December 20. Both screens show the local site preview. |
 
 The Stickers gallery in `src/content/project/stickers/` follows the same two sizes. Its phone
 shows Noah's “¡Al parque!” sticker.

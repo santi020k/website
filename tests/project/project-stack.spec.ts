@@ -95,7 +95,8 @@ test('hero stack retains legacy fragments and its disclosure without JavaScript'
   await heroTrigger.click()
   await expect(hero.getByRole('link', { name: 'Accessibility', exact: true })).toBeVisible()
   await expect(hero.locator('[data-case-stack-link]:visible')).toHaveCount(29)
-  await expect(hero.getByRole('link')).toHaveCount(25)
+  await expect(hero.getByRole('link')).toHaveCount(26)
+  await expect(hero.getByRole('link', { name: 'GPUI', exact: true })).toHaveAttribute('href', '/technologies/gpui/')
 
   await expect(hero.getByRole('link', { name: 'AI-assisted Development', exact: true })).toBeVisible()
   await expect(page.locator('[data-case-stack-more]')).toHaveCount(1)

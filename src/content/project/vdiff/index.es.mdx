@@ -1,0 +1,84 @@
+---
+title: "Vdiff"
+seoTitle: "Vdiff | Revisión visual de sitios Astro en macOS"
+description: "Creé una app para Mac que identifica qué páginas de un sitio Astro se ven afectadas por un cambio en Git. Abre ambas versiones en Chrome y te lleva a las diferencias."
+cardDescription: "Mira cómo queda un cambio de Git en tu sitio Astro. Compara las páginas en móvil y escritorio y salta a los píxeles que cambiaron."
+coverImage:
+  alt: "Una V lila y blanca con un pliegue rosa sobre un fondo color ciruela"
+previews:
+  description: "Estas capturas muestran una versión local de vdiff con la que comparé dos versiones de Lumen UI en este sitio."
+  images:
+    - alt: "La galería de vdiff muestra la portada, el blog y la página 404 en móvil y escritorio."
+      title: "Tres páginas en dos tamaños de pantalla"
+      caption: "Cada tarjeta indica cuánto cambió la página. En la vista móvil del blog hay tres pequeños cambios que vale la pena revisar."
+    - alt: "Dos vistas móviles del blog una al lado de la otra. El menú dice Menu a la izquierda y MENU a la derecha."
+      title: "Un cambio a mayúsculas"
+      caption: "Solo cambió el 0,03 % de los píxeles de toda la página. La primera marca rosa me lleva al texto del menú en la cabecera."
+impactMetrics:
+  - "Identifica las páginas de Astro afectadas por un cambio en Git"
+  - "Agrupa los cambios cercanos para que pueda revisarlos juntos"
+  - "Permite probar un paquete local en los sitios que lo usan antes de publicarlo"
+focusAreas:
+  - label: "Selección de páginas"
+    description: "Sigue las importaciones de un componente compartido hasta las páginas que lo usan"
+  - label: "Revisión visual"
+    description: "Compara capturas de móvil y escritorio y salta de un cambio a otro"
+  - label: "Pruebas de paquetes"
+    description: "Compara una versión local con la que se instala desde npm"
+sourceHash: "ae18418caf08"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="vdiff" headingId="from-menu-to-menu">
+
+## De «Menu» a «MENU»
+
+Cuando probé una versión local de [Lumen UI](/es/portfolio/lumen-ui/) en este sitio, el texto del menú de mi blog pasó a mayúsculas. En el móvil, la página medía más de 12 000 píxeles de alto. El cambio podría haber pasado desapercibido.
+
+Creé vdiff para ver dónde se refleja un cambio en un componente compartido al abrir una página real. En este caso, pude revisar el menú del blog y después comprobar cómo se veía la misma cabecera en la portada y en la página 404.
+
+</ProjectContextLead>
+
+<ProjectPreviews projectId="vdiff">
+
+### Dentro del producto
+
+</ProjectPreviews>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Páginas afectadas", href: "#which-pages-should-i-check" },
+    { label: "Pruebas locales", href: "#before-i-publish-a-package" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="vdiff"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### ¿Qué páginas tengo que revisar?
+
+</ProjectSectionHeading>
+
+Elijo dos revisiones o comparo una rama con los cambios que todavía no he confirmado en Git. vdiff sigue las importaciones entre plantillas, componentes y páginas de Astro. También revisa las referencias a los archivos públicos, así que puede detectar qué páginas revisar cuando sustituyo una imagen sin cambiar su URL.
+
+Chrome abre cada página con el mismo ancho en ambas versiones. Puedo arrastrar un separador para ver las diferencias o recorrer los cambios por grupos. El panel de cobertura enumera las rutas omitidas y los archivos que vdiff no pudo asociar con una página.
+
+<ProjectSectionHeading>
+
+### Antes de publicar un paquete
+
+</ProjectSectionHeading>
+
+A menudo, el mejor lugar para probar un cambio de Lumen es otro repositorio. Desde la biblioteca ejecuto `vdiff preview ../website`. El comando abre este sitio primero con el paquete de npm y después con mi versión local. Así puedo comprobar el resultado aquí sin tocar el paquete publicado.
+
+La app para Mac, la línea de comandos y el servidor MCP comparten un motor en Rust y una caché local. Puedo iniciar una comparación en la terminal y abrir las capturas guardadas en la app.

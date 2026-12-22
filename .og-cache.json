@@ -57,8 +57,8 @@
     },
     "pages/portfolio.webp": {
       "baseDirectory": "public/og",
-      "digest": "f1e8e3c09396c1fe0c83062907ae30747ca747e121029a4b29e2f6ca4c5ecff8",
-      "fingerprint": "d54ce95cef6bacd261112ede61370319d445d6b583a1824b6af9fae4cee9e1db",
+      "digest": "a209fd1f1c97b9d5198260349db711d6ba600482bdb359a9a7bc27acf22d56eb",
+      "fingerprint": "9a45006684cbe66dffc1c135b155411c1c1663182421e911601c68ed93db553e",
       "output": "pages/portfolio.webp"
     },
     "pages/work.webp": {
@@ -1057,6 +1057,18 @@
       "fingerprint": "40ec8576a1da6fe4a812cac9eae769d9a455ec441077600cd597e7248d929d43",
       "output": "portfolio/unsaid.webp"
     },
+    "portfolio/vdiff-logo.webp": {
+      "baseDirectory": "public/og",
+      "digest": "4be671736ece065d99329eb320c67d277b6d580942d4860157c6bf932ff3e95a",
+      "fingerprint": "cddfbc7c1a76b0177453cab3fac37116735f6ee0948569588f3c4cb915d45f2d",
+      "output": "portfolio/vdiff-logo.webp"
+    },
+    "portfolio/vdiff.webp": {
+      "baseDirectory": "public/og",
+      "digest": "4be671736ece065d99329eb320c67d277b6d580942d4860157c6bf932ff3e95a",
+      "fingerprint": "cddfbc7c1a76b0177453cab3fac37116735f6ee0948569588f3c4cb915d45f2d",
+      "output": "portfolio/vdiff.webp"
+    },
     "portfolio/void-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "24791eaeb06437c9ad3127c528617f7371bed1ad6cb61184380f7b89ccfa1a45",
@@ -1113,8 +1125,8 @@
     },
     "pages/technologies--Astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "1453afe14e8771208311e071f76a6dc68a25571458523079de37440aec3f309e",
-      "fingerprint": "b7e1dc33a4e0214c8653682709d3961c0f3e298daa65fd5b1a4c659fb1e40792",
+      "digest": "c3725473077db587ed74e2cdcfb7b7399c359df21bc9190ff035f37ec78f860a",
+      "fingerprint": "9ae2b30af5378872283d8c6a716b21e123d3d04049b1308758c1dc3774df67d5",
       "output": "pages/technologies--Astro.webp"
     },
     "pages/technologies--Next.js.webp": {
@@ -1185,8 +1197,8 @@
     },
     "pages/technologies--Testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "a1cfe9ac9107d5f4ab9cb4afd09f0d18fd74f30041443532afeb41601de559f1",
-      "fingerprint": "7b3ca9b321b39cca249e36caefc118a9f709d87f346ccded32426bb82a044e4d",
+      "digest": "94c71b46cbd80dd4c6b5ba63987df3c61e6b51b577d136085ceba55a30b227cf",
+      "fingerprint": "524b0f8b77107816ad840e6bc5226fc4746b92258e687124c646952f5926790d",
       "output": "pages/technologies--Testing.webp"
     },
     "pages/technologies--CI~2FCD.webp": {
@@ -1203,8 +1215,8 @@
     },
     "pages/technologies--Lumen~20UI.webp": {
       "baseDirectory": "public/og",
-      "digest": "f6b84a2989258bf9574a91a76a08d4d41fed16fb77f322909c87c45d6f09d656",
-      "fingerprint": "834e7f844452aa0f35181d38d4194850d45187abe0062e3cedf4a0e38e413940",
+      "digest": "216cd93f9595e8a4e2085ba5700a5d65e48bee343bd541269b3dc7bdf9eb1001",
+      "fingerprint": "4bbaba8362554c950fb1db8c7902cf1dfe90a4123f959e5a3fd8c02b655755da",
       "output": "pages/technologies--Lumen~20UI.webp"
     },
     "pages/technologies--Vitest.webp": {
@@ -1299,8 +1311,8 @@
     },
     "pages/technologies--Model~20Context~20Protocol.webp": {
       "baseDirectory": "public/og",
-      "digest": "b566e0c45458206da6c4b42706fc9ecfb70b6af11395597f13563b890823b690",
-      "fingerprint": "3c6a9010e0fc0db34c323464543ea5215d09eeaf00c70af35545d16697517dbc",
+      "digest": "6df7e920ac414b23ade63a377943200edec2d9d3b704c288863a85680028e6b8",
+      "fingerprint": "1d2b04166ae17cc06859f8b6ebfb16442e0298eb66c609325097143526dc1342",
       "output": "pages/technologies--Model~20Context~20Protocol.webp"
     },
     "pages/technologies--Swift.webp": {
@@ -1335,8 +1347,8 @@
     },
     "pages/technologies--macOS.webp": {
       "baseDirectory": "public/og",
-      "digest": "94bff219c2c3448e353df4f2e37e02a08e17a13692a0587fa8fb423509b7f92d",
-      "fingerprint": "5dbab11326187185013d686867dfc6e1dc2497fe5299a0875fed8d7b5156e37c",
+      "digest": "55454523fc5bdbc37839a4447f2db5a6d118ddb35e8f10597eaf6148746d27a3",
+      "fingerprint": "c9caef96b80ca8753dde136ecf2e9ee1ba2e29bde079dffea2ba028d645d5a4a",
       "output": "pages/technologies--macOS.webp"
     },
     "pages/technologies--StoreKit.webp": {
@@ -1350,6 +1362,12 @@
       "digest": "e9a58c0061b30a11eb641ab5a9c91637f0f5c164afcd82ce29699205c6283129",
       "fingerprint": "e1cfa52f8889396319115ce2030d051718a669cd61de79b3150901a5c80fbfa7",
       "output": "pages/technologies--AI-assisted~20Development.webp"
+    },
+    "pages/technologies--Developer~20Tooling.webp": {
+      "baseDirectory": "public/og",
+      "digest": "3e3365299c3cb22d0d1b12ed3bf5fc438367eb8f13329ea70b5007fcb8d0863f",
+      "fingerprint": "b924fab4391b54bac763858c15bfad6d151805bcc87eb564e85c27e852d95a2c",
+      "output": "pages/technologies--Developer~20Tooling.webp"
     },
     "pages/technologies--AppKit.webp": {
       "baseDirectory": "public/og",
@@ -1401,8 +1419,8 @@
     },
     "pages/technologies--Git.webp": {
       "baseDirectory": "public/og",
-      "digest": "34ed4323cea8b8d0289fe9bf7bf9714829cad68a5b32b0ee21f80b1b3da53c4d",
-      "fingerprint": "d6f60f609315dceb5ac97f1e15a3da1f4e6ee1d44d210568d745bf53100bb8b3",
+      "digest": "cde4c549cd512dffdbff6911a3ce6dc5e021c654e761ac655792b7afeb4c5bac",
+      "fingerprint": "8878194e3ccdca192318edbf4b587568a512789ef8986d939cc9f92cc33efc3a",
       "output": "pages/technologies--Git.webp"
     },
     "pages/technologies--GitHub.webp": {
@@ -1449,8 +1467,8 @@
     },
     "pages/technologies--Rust.webp": {
       "baseDirectory": "public/og",
-      "digest": "83967b90b522af08e8b2689e09ea4944c9ae30a884fac2c0464e2bfff4972492",
-      "fingerprint": "eb150a36e26a64a39f9dfab4a84183340cc7bb03de7d69d71e1b4c86ed2e3e02",
+      "digest": "35a273a11ecf9cbf967047af3b0ff1ac805565c0547fb854057a2cfaead8a7d7",
+      "fingerprint": "df47fe92589612d48aaf524ab55144cbe745e96376a626d138bcf65109fcbfa9",
       "output": "pages/technologies--Rust.webp"
     },
     "pages/technologies--Localization.webp": {
@@ -1605,8 +1623,8 @@
     },
     "pages/es--portfolio.webp": {
       "baseDirectory": "public/og",
-      "digest": "966cf65e1b4069b0ff6dc94a567b4e100717b05c0bd606be0538e0ffdf0d0d4a",
-      "fingerprint": "c398094735ef1eb86f73e8b67cf46771d08c66f05c22dc6bffd0075697129e7b",
+      "digest": "fe4ca468236d37dafc8fc58818c28337038a05d7ea59564fa19c9003c2d512d0",
+      "fingerprint": "f0799a6ad61defaedcd7b008ab30e24c4c55e76421903ca3764d6a13e975c82a",
       "output": "pages/es--portfolio.webp"
     },
     "pages/es--work.webp": {
@@ -2383,6 +2401,12 @@
       "fingerprint": "99faad050075f21d2821b89da4bf9a3f759aaed0d80f0ebd37c09b7c8cd7f6d2",
       "output": "pages/es--portfolio--unsaid.webp"
     },
+    "pages/es--portfolio--vdiff.webp": {
+      "baseDirectory": "public/og",
+      "digest": "4e513f607ba6e8735359bf9221dbc461d4bf4931594deacdc72061e49ef44a62",
+      "fingerprint": "473d1a66299372b715f70e5228f71bbd1d16631fa89e078d5e8eb1afca996f7e",
+      "output": "pages/es--portfolio--vdiff.webp"
+    },
     "pages/es--portfolio--void.webp": {
       "baseDirectory": "public/og",
       "digest": "982e8579245a851cccb32bfdf8e1bbeb66effe66dfe078f40d7d90d9648e12d8",
@@ -2421,8 +2445,8 @@
     },
     "pages/es--technologies--astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "619fc253ec5ffe622f9c1f6701a5b3a730542cf72373f240822a1ddda76ca694",
-      "fingerprint": "674fb946f9e6d5782c47724387a1a2620acf7788216e9c57745b0e89ac870ece",
+      "digest": "3715155e176834152e066ff87b56c4eda8919fb35036a823025b78aff36db60c",
+      "fingerprint": "6b6365cb98a4ec0dbc8ee0c247de9036d369e3a0b388e07be9f2724b0a8b3b1e",
       "output": "pages/es--technologies--astro.webp"
     },
     "pages/es--technologies--next-js.webp": {
@@ -2493,8 +2517,8 @@
     },
     "pages/es--technologies--testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "5834c5cfeb78e3bb3e5a3d7d109d2cc766f59be5cfed5cb0c7aa4ce587c7f5cf",
-      "fingerprint": "9bbd4a8ddd0240645f52fa7075dc7c02f66a896c7159bee90e9ae9a44fa891c0",
+      "digest": "3d5adf42986b283aa5e265a27257e5dcc09e3622aa3c90117cf5edbf3792e06b",
+      "fingerprint": "c297c07cd8ea76e9410b81015ecc4e9b206a91dc679e3938fbe6b0da35607699",
       "output": "pages/es--technologies--testing.webp"
     },
     "pages/es--technologies--ci-cd.webp": {
@@ -2511,8 +2535,8 @@
     },
     "pages/es--technologies--lumen-ui.webp": {
       "baseDirectory": "public/og",
-      "digest": "db1b205aedb0c9b5283c80e1676027c5136d0897e2a9588991064b3298e421b1",
-      "fingerprint": "657ba0a66bb55b837063458317dba408e9f0f53dc72086b09b0377392bf1ef55",
+      "digest": "c82e1b51b9e836cb9d52f1f1d55026e5c70bf933499d1aaae71f2fba14c4622e",
+      "fingerprint": "574bb17d0714d39154fbe9f80bb3641212d1bd8b2119f3c0c70902c3a554c633",
       "output": "pages/es--technologies--lumen-ui.webp"
     },
     "pages/es--technologies--vitest.webp": {
@@ -2607,8 +2631,8 @@
     },
     "pages/es--technologies--model-context-protocol.webp": {
       "baseDirectory": "public/og",
-      "digest": "d3108df1540acd9429a0157f14db47b45b68811f749f8957b353a5d6bb7035ef",
-      "fingerprint": "b7ef15aac68e72a8792aae860430e2db472778edec9bdd157eff956a5f44ca6e",
+      "digest": "c09aea457e4393c90fbb9a83aa2576d469c2290feb91e0adc28ce4d55dc0d2d5",
+      "fingerprint": "20f3bf0ae20517d5db3374e48ae939630b3d7c107f55761ec527b308cf0b5ee4",
       "output": "pages/es--technologies--model-context-protocol.webp"
     },
     "pages/es--technologies--swift.webp": {
@@ -2643,8 +2667,8 @@
     },
     "pages/es--technologies--macos.webp": {
       "baseDirectory": "public/og",
-      "digest": "512417345cfba67d215a0e78d13e550050517aa7961bce2955e6b77579e3cc4e",
-      "fingerprint": "2fd309d72f68e3461badc8b1470afc2990e691469ac4867e524f7e8089e1d9f5",
+      "digest": "27895d0add2e2e35ee8b7f7c2fd17ce1eed3ad17fdf93e49b332ff84464bfe10",
+      "fingerprint": "822a92ce2b473ad7fd0630d1ebd4b8fe7335ffc68a0ebeca4114e21284963ebb",
       "output": "pages/es--technologies--macos.webp"
     },
     "pages/es--technologies--storekit.webp": {
@@ -2658,6 +2682,12 @@
       "digest": "bb4e53378d4177adfaa943ed4210fe8d3bc3103380ca2d4b6a164e1a790ba155",
       "fingerprint": "878144736647b2ccaac9ec81b8a3b2880dabc913a0958017696ed4ee8c3463bf",
       "output": "pages/es--technologies--ai-assisted-development.webp"
+    },
+    "pages/es--technologies--developer-tooling.webp": {
+      "baseDirectory": "public/og",
+      "digest": "64a6063fb1bef1c004580ff681b35d5d870038a7c1bf7a36bb2144c06921ee1b",
+      "fingerprint": "8c68c7714ba17e99a33cbd346642067982873929e48343cd28da414efb83c8b9",
+      "output": "pages/es--technologies--developer-tooling.webp"
     },
     "pages/es--technologies--appkit.webp": {
       "baseDirectory": "public/og",
@@ -2709,8 +2739,8 @@
     },
     "pages/es--technologies--git.webp": {
       "baseDirectory": "public/og",
-      "digest": "1ee0ee3a7790bb239f6e90558eaeb0c91813230bc2f799140e477dc201aa841d",
-      "fingerprint": "9de3572dab23a4d14b40bee6bcd0436250e77bf3be401ec7a92ed736f693e6cc",
+      "digest": "ebc69cc713350e5e0b16c77dee989fa9867602fffb92731a398339acf390d7ee",
+      "fingerprint": "105d9f919b8b33c36c1d61aa5d6a4aaa9c5ae2f91f05a1f7d514a3bc260f248e",
       "output": "pages/es--technologies--git.webp"
     },
     "pages/es--technologies--github.webp": {
@@ -2757,8 +2787,8 @@
     },
     "pages/es--technologies--rust.webp": {
       "baseDirectory": "public/og",
-      "digest": "9dd0e386071e542d98b7a2ef2d3307eb1d4b5ae21c89a0fe6c600e8062c6582b",
-      "fingerprint": "815b2f0e46752f2c54d05dcc85c6353467ef0e41e1c5645252e363b34974ce60",
+      "digest": "77983fea06afa143a3fe0016fc1b298f4199be38f48e493e83e7b9a94b203911",
+      "fingerprint": "2f1cfb5cf087b573a25569e3043b688b0c62508d5ed41983b14f17cfffcb9e48",
       "output": "pages/es--technologies--rust.webp"
     },
     "pages/es--technologies--localization.webp": {

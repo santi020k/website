@@ -50,6 +50,9 @@ metric attribution; these captures do not establish the current production state
 
 ## Current sources
 
+- The vdiff gallery and side-by-side view come from a local macOS build comparing this
+  website with the published and local versions of Lumen UI. The mobile blog capture
+  shows the change from “Menu” to “MENU”.
 - Lumen's web preview shows the light Atlas workspace in Lumen 6. Its iPhone
   preview shows the release checklist in the SwiftUI playground. Both use sample data.
 - The PostLens gallery and editor previews come from the local iOS simulator.
