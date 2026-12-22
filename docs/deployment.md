@@ -312,7 +312,7 @@ Use the rollback procedure below if production smoke checks fail.
 
 ## Pre-release local validation
 
-- `pnpm run verify:fast` — lint, Astro type-check, content checks, unit tests, and a build. Runs on `pre-push` to keep daily pushes fast.
+- `pnpm run verify:fast` — lint, Astro type-check, content checks, unit tests, and a build. Use this while editing. The pre-push hook runs the full suite below plus dependency and workflow checks.
 - `pnpm run ci:verify` — runs `verify:full`, including coverage, the production
   build, Lighthouse CI and stable Chromium. Run on the final release revision.
 - `pnpm run audit` — audits production and development dependencies at moderate
@@ -344,8 +344,8 @@ elements (`dom-size-insight`).
 `pnpm run lighthouse:full` runs the full configuration.
 The manual workflow uses read-only permissions and retains diagnostic artifacts.
 
-When another checkout owns Playwright's default preview port, keep that server
-running and select an unused port for the gate, for example:
+The Git hook asks the OS for a free preview port. For a standalone run, set
+`PW_PREVIEW_PORT=0` for the same behavior or choose a specific port.
 
 ```bash
 PW_PREVIEW_PORT=4460 pnpm run ci:verify

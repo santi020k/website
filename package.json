@@ -55,7 +55,7 @@
     "postbuild:search": "pagefind",
     "postbuild:sitemap": "node scripts/js/generate-cross-site-sitemap.mjs",
     "pre-commit": "lint-staged --concurrent false --max-arg-length=16000",
-    "pre-push": "pnpm run verify:fast",
+    "pre-push": "PW_PREVIEW_PORT=${PW_PREVIEW_PORT:-0} pnpm run verify:full",
     "prebuild:clean": "node -e \"const fs = require('node:fs'); fs.rmSync('dist', { recursive: true, force: true }); for (const file of ['.astro/data-store.json', 'node_modules/.astro/data-store.json']) fs.rmSync(file, { force: true })\"",
     "prepare": "pnpm run hooks:install",
     "preview": "ASTRO_PREVIEW_BACKGROUND=0 astro preview",

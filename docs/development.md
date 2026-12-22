@@ -163,7 +163,7 @@ file changes. Workflows install the same release through `.github/actions/setup-
 | ------------ | ------------------------------------------------------------------------------------------- |
 | `pre-commit` | `lint-staged`: Pawl on staged code and Markdown, Tilde on staged Markdown.                  |
 | `commit-msg` | `quality commit check`, with the `.commitlintrc.json` rules that Commitprompt also follows. |
-| `pre-push`   | `pnpm run verify:fast`, including the Astro and TypeScript checks and the production build. |
+| `pre-push`   | Tool and dependency checks plus `pnpm run verify:full` with Lighthouse and Chrome.          |
 
 `pnpm commit` opens Commitprompt, which writes a message that follows the same rules.
 

@@ -44,7 +44,7 @@ tools:
     check_args: [check, --config, scripts/js/generate-og-images.js, --json]
 tasks:
   # Quality detects pawl and leaves Biome, ESLint and Prettier to it. This task reports pawl's
-  # findings by file and line; verify:quality, which CI and pre-push call directly, runs it too.
+  # findings by file and line; verify:quality, which CI calls directly, runs it too.
   pawl:
     name: Pawl
     command: pnpm
@@ -119,9 +119,24 @@ hooks:
         args: [diff, --check, HEAD, --]
   pre-push:
     steps:
-      - name: Run fast verification
-        command: pnpm
-        args: [run, pre-push]
+      - name: Verify the frozen lockfile
+        command: ./scripts/with-node.sh
+        args: [pnpm, install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
+      - name: Test the impact plan
+        command: ./scripts/with-node.sh
+        args: [node, --test, scripts/js/quality-impact.node-test.mjs]
+      - name: Lint workflows and verify tracked social images
+        command: ./scripts/with-node.sh
+        args: [quality, check, --only, "actionlint,santi-og", --require-checks]
+      - name: Audit dependencies
+        command: ./scripts/with-node.sh
+        args: [pnpm, run, audit]
+      - name: Run coverage, production builds, Lighthouse and stable Chrome
+        command: ./scripts/with-node.sh
+        args: [pnpm, run, pre-push]
 # .github/workflows/release.yml keeps the release pull request on release/next up to date and, once
 # it is merged, tags vX.Y.Z and creates the GitHub Release. The site is private and never goes to
 # npm, and Cloudflare Pages deploys main, so nothing is built before publishing.

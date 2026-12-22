@@ -66,8 +66,7 @@ export const getCachedSeries = cacheCollection(() =>
 
 type ProjectWritingSelection = NonNullable<CollectionEntry<'project'>['data']['relatedWriting']>[number]
 export type ProjectStory =
-  | { label: string; post: CollectionEntry<'post'> }
-  | Extract<ProjectWritingSelection, { url: string }>
+  { label: string; post: CollectionEntry<'post'> } | Extract<ProjectWritingSelection, { url: string }>
 
 /** Curated project reading, always excluding unpublished local posts, including in dev. */
 export const getProjectWriting = async (selections: CollectionEntry<'project'>['data']['relatedWriting'] = []) => {
