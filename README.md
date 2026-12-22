@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://santi020k.com/">
-    <img src="./public/og/pages/index.webp" alt="Santiago Molina — Engineering Leader and Full-Stack Architect" width="1200" height="630">
+    <img src="./public/og/pages/index.webp" alt="Santiago Molina — Engineering Leader and Full-Stack Architect" width="1200">
   </a>
 </p>
 
