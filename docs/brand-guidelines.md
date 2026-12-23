@@ -111,6 +111,7 @@ canvas and text colors. The wordmark ends with a violet period.
 | Scale proportionally with `width` and `height` attributes | Stretch, rotate, or distort |
 | Maintain clear space on all sides | Crop or crowd the mark |
 | Use `--brand-solid` for the header tile | Recolor the tile to match a project |
+| Exchange the tile's white and violet on social posters where violet falls below 3:1 | Use the light mark where the violet tile is already legible |
 | Wrap in an `<a>` with `aria-label` when used as a home link | Add drop shadows, borders, or glows |
 
 ---
@@ -364,12 +365,12 @@ opens with, not what it says about itself.
 | Size | 1200 × 630 px |
 | Format | Optimized WebP (Satori, Resvg, and Sharp) |
 | Content | The `>_` mark and wordmark, a parenthetical label, and a poster title; no description text |
-| Media | Blog, series, and project covers in a frame; stacked covers on blog indexes; travel photos on /travel/; the home portrait on Home, About, and Work with me |
-| Contrast | Ink on the lavender stage, or white on night, legible at thumbnail size |
+| Media | Blog and series covers in a frame; a project's real website on its brand color, or its cover in a frame without a capture; stacked covers on blog indexes; travel photos on /travel/; the home portrait on Home, About, and Work with me |
+| Contrast | Ink on the whitesmoke stage, white on night, or night or white on a project's color, legible at thumbnail size |
 | Typography | Inter at `opsz` 32 / 600 for titles and 14 / 500 for labels, drawn as paths |
 | Validation | `pnpm run check:og`, deterministic comparison, and post-build SEO audit |
 
-Each card's `display` names its layout (`stage`, `cover`, `home`, `portrait`, or `night`), label,
+Each card's `display` names its layout (`stage`, `cover`, `poster`, `stack`, `home`, `portrait`, or `night`), label,
 title, optional soft second line, and optional count. Page metadata (title, description, alt text)
 stays in the route manifest and is unaffected by the shorter card copy.
 

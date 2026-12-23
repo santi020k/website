@@ -487,15 +487,21 @@ metadata.
   stage-colored edge. The blog shows the covers of that page's newest posts; /travel/ shows three
   of the graded hero-wall travel photos. Those photos name no place, so country notebooks stay
   typographic.
-- **Cover** (posts, series, and case studies): the title at display size at lower left, and the
-  blog cover, the series' first article's cover, or the project's landscape cover in a 16:9
-  12px-radius frame at lower right (520×293, about half the card), both on the same bottom margin.
+- **Cover** (posts, series, and case studies without a product capture): the title at display size
+  at lower left, on up to six lines, and the blog cover, the series' first article's cover, or the
+  project's landscape cover in a 16:9 12px-radius frame at lower right (520×293, about half the
+  card), both on the same bottom margin.
   The label sits in the bar at the top right, as on every other card: the post type,
   "Blog series", or the project type and years. A case study takes its project's primary color,
   darkened to 4.5:1 on the stage, for the parentheses and the stop. Case-study and series titles
   always end with the stop, as on their pages ("ESLint Config Basic.", "ESLint in Practice.");
   article titles keep their own punctuation, like the article stage. Project titles are natural
   names, not package or domain names (the package name belongs in the case study's body).
+- **Poster** (case studies with a `<project>-home.webp` in `src/assets/screens/`): the project's card
+  from /projects/ as a social card. `brand.primary` fills the card, the text takes night or white
+  from `getProjectPosterInk`, and the capture runs off the lower right corner in a window whose bar
+  uses `brand.surface`. Adding a capture turns a cover card into a poster. Where the violet logo
+  tile falls below 3:1 on the color, the lockup takes the light mark (white tile, violet prompt).
 - **Home**: "Santiago / Molina." at poster scale on the night panel with the violet glow, beside
   the home portrait in the same frame as the Work with me card. Without a photo, `homeCard` falls
   back to the whitesmoke stage with the column marks.
@@ -507,8 +513,16 @@ metadata.
 Titles use static Inter instances of the site's own variable font (`opsz` 32 at 600; labels at 14
 and 500), with Montserrat as the fallback outside Inter's Latin subset. Satori draws the text as
 paths, so a card renders the same on every machine. Sizes are fitted from measured advance widths:
-one line per paragraph when a poster allows it, then balanced wrapping. Spanish cards build the
+one line per paragraph when a poster allows it, then the most even lines, giving up as much as a
+fifth of the size for them. A word too wide for its column, such as a scoped package name, breaks
+after a slash or a hyphen. `render-og-card.test.ts` fits the title and label of every card and fails
+when one is cut short or leaves its room; `check:og` only reports stale files. Labels are 27px and
+the wordmark 33px, so both survive a feed that shows the card at half size. Spanish cards build the
 same display from the Spanish catalogs.
+
+Colors follow the site's neutral tokens: the 96% whitesmoke stage, `#0a0a0a` ink and night, and a
+36% gray for the soft second line, lighter than the page's `--ink-soft` so the two tones still
+separate at thumbnail size.
 
 ## Accessibility
 

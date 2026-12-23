@@ -280,6 +280,25 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     }
   })
 
+  test('gives projects with a product capture a poster in their own color', async () => {
+    const cards = await collectCards()
+    const display = (pathname: string) => cards.find(card => card.route?.pathname === pathname)?.data.display
+
+    // Vdiff's purple would swallow the violet tile, so its poster takes the light mark.
+    expect(display('/portfolio/vdiff/')).toMatchObject({
+      background: '#6d28d9',
+      image: 'src/assets/screens/vdiff-home.webp',
+      ink: '#ffffff',
+      layout: 'poster',
+      mark: 'light',
+      title: 'Vdiff.'
+    })
+    expect(display('/es/portfolio/vdiff/')).toMatchObject({ layout: 'poster', mark: 'light' })
+    expect(display('/portfolio/lumen-ui/')).toMatchObject({ ink: '#0a0a0a', layout: 'poster', mark: 'brand' })
+    // Smith Commerce appears only as its cover, by request (src/assets/screens/README.md).
+    expect(display('/portfolio/smith-commerce/')).toMatchObject({ layout: 'cover' })
+  })
+
   test('puts the home portrait on the home card, on the night panel', async () => {
     const cards = await collectCards()
     const home = cards.find(card => card.route?.pathname === '/')?.data.display as
@@ -322,7 +341,7 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
       cards.find(card => card.route?.pathname === pathname)?.data.display as CardDisplay | undefined
 
     expect(display('/portfolio/astro-doctor/')?.title).toBe('Astro Doctor.')
-    expect(display('/portfolio/astro-doctor/')?.accent).toMatch(/^#[\da-f]{6}$/u)
+    expect(display('/portfolio/eslint-config-basic/')?.accent).toMatch(/^#[\da-f]{6}$/u)
     expect(display('/portfolio/eslint-config-basic/')?.title).toBe('ESLint Config Basic.')
     expect(display('/es/portfolio/eslint-config-basic/')?.title).toBe('ESLint Config Basic.')
     expect(display('/blog/series/eslint-in-practice/')?.title).toBe('ESLint in Practice.')

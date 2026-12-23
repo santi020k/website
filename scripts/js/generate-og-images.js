@@ -14,6 +14,7 @@
  *  - Renders with Satori in worker threads, with content-aware caching and tracked cleanup
  */
 
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -38,7 +39,7 @@ import { getLocalizedTravelCountries } from '../../src/i18n/travel.ts'
 import { isIndexedArchive } from '../../src/utils/archive-indexing.ts'
 import { parseContentDate } from '../../src/utils/content-date.ts'
 import { BLOG_ARCHIVE_PAGE_SIZE } from '../../src/utils/pagination.ts'
-import { getReadableProjectColor } from '../../src/utils/project-brand.ts'
+import { getProjectColorContrast, getProjectPosterInk, getReadableProjectColor } from '../../src/utils/project-brand.ts'
 
 /**
  * @typedef {import('@santi020k/og/content').ContentEntry} ContentEntry
@@ -73,8 +74,11 @@ const TRAVEL_PHOTOS = [
   'src/assets/photos/travel/lake-and-islands.webp'
 ]
 
-/** The lavender stage behind the cards, `hsl(255 50% 95%)`, for project color contrast. */
-const STAGE_HEX = '#efecf9'
+/** The whitesmoke stage behind the cards, `--surface` at 96%, for project color contrast. */
+const STAGE_HEX = '#f5f5f5'
+/** The logo's violet tile, which gives way to the light mark on posters it would sink into. */
+const LOGO_TILE_HEX = '#5a0fdb'
+const MINIMUM_MARK_CONTRAST = 3
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -636,21 +640,32 @@ const postDisplay = ({ image, postType, title }, locale) => {
 }
 
 /**
- * A case study: its type and years, its name with a stop in the project's own color, and its
- * landscape cover. Like the case-study stage (`layouts/Projects.astro`), every name ends with the
+ * A case study: its type and years, and its name with a stop. A project with a product capture is a
+ * poster in its own color, as on /projects/; the others set their landscape cover on the stage, with
+ * the stop in the project's color. Like the case-study stage (`layouts/Projects.astro`), every name ends with the
  * stop, so project titles stay natural names ("ESLint Config Basic", not the package name).
- * @param {{ typeLabel: string, span: string, title: string, image?: string, accent?: string }} options
+ * @param {{
+ *   typeLabel: string,
+ *   span: string,
+ *   title: string,
+ *   image?: string,
+ *   accent?: string,
+ *   poster?: Pick<OgCardDisplay, 'background' | 'image' | 'ink' | 'mark' | 'surface'>
+ * }} options
  * @param {Locale} locale
  * @returns {OgCardDisplay}
  */
-const projectDisplay = ({ accent, image, span, title, typeLabel }, locale) => ({
-  ...(accent ? { accent } : {}),
-  ...(image ? { image } : {}),
-  label: `${translateSource(locale, typeLabel)} ${span}`,
-  layout: image ? 'cover' : 'stage',
-  size: 'display',
-  title: withStop(title)
-})
+const projectDisplay = ({ accent, image, poster, span, title, typeLabel }, locale) => {
+  const copy = {
+    label: `${translateSource(locale, typeLabel)} ${span}`,
+    size: /** @type {const} */ ('display'),
+    title: withStop(title)
+  }
+
+  if (poster) return { ...copy, ...poster, layout: 'poster' }
+
+  return { ...copy, ...(accent ? { accent } : {}), ...(image ? { image } : {}), layout: image ? 'cover' : 'stage' }
+}
 
 /**
  * Close a poster title with the brand stop unless it already ends with its own punctuation, as the
@@ -660,7 +675,30 @@ const projectDisplay = ({ accent, image, span, title, typeLabel }, locale) => ({
 const withStop = title => (/[.!?…]$/u.test(title) ? title : `${title}.`)
 
 /**
- * The project's primary brand color, darkened until it reads on the lavender stage (4.5:1).
+ * The poster of a project whose website was captured for its /projects/ card
+ * (`src/assets/screens/README.md`): the capture, the project's color, and what reads on it.
+ * @param {ContentEntry} entry
+ */
+const projectPoster = entry => {
+  const background = getFrontmatterValue(entry, 'brand.primary')
+  const surface = getFrontmatterValue(entry, 'brand.surface')
+  const image = `src/assets/screens/${entry.slug}-home.webp`
+
+  if (typeof background !== 'string' || !existsSync(path.join(ROOT, image))) return
+
+  return {
+    background,
+    image,
+    ...(typeof surface === 'string' ? { surface } : {}),
+    ink: getProjectPosterInk(background),
+    mark: /** @type {'brand' | 'light'} */ (
+      getProjectColorContrast(background, LOGO_TILE_HEX) < MINIMUM_MARK_CONTRAST ? 'light' : 'brand'
+    )
+  }
+}
+
+/**
+ * The project's primary brand color, darkened until it reads on the whitesmoke stage (4.5:1).
  * @param {ContentEntry} entry
  */
 const projectAccent = entry => {
@@ -1037,6 +1075,7 @@ export const collectCards = async () => {
       const title = metadataText(entry, 'title') ?? entry.slug
       const kind = /** @type {keyof typeof PROJECT_TYPE_LABELS} */ (entry.frontmatter.kind ?? 'work')
       const accent = projectAccent(entry)
+      const poster = projectPoster(entry)
 
       /** @type {(locale: Locale, translation?: ContentEntry) => OgCardDisplay} */
       const display = (locale, translation) =>
@@ -1044,6 +1083,7 @@ export const collectCards = async () => {
           {
             ...(accent ? { accent } : {}),
             ...(coverImagePath ? { image: coverImagePath } : {}),
+            ...(poster ? { poster } : {}),
             span: yearSpan(startYear, endYear),
             title: (translation && metadataText(translation, 'title')) ?? title,
             typeLabel: PROJECT_TYPE_LABELS[kind] ?? PROJECT_TYPE_LABELS.work
