@@ -93,7 +93,7 @@ jobs:
       # Runs the `site` target in quality.yml: asks Cloudflare Pages for a build of main when its
       # Git integration no longer deploys every push, waits until the public pages answer and
       # https://santi020k.com/release.json names this commit, and records the deployment for the
-      # next plan.
+      # next plan. Without a revision_url to confirm the live commit, it stops before deploying.
       - name: Deploy and check the public site
         env:
           GH_TOKEN: ${{ github.token }}
@@ -102,7 +102,7 @@ jobs:
           # deployments in Cloudflare Pages.
           CLOUDFLARE_PAGES_GIT_DEPLOYS: ${{ vars.CLOUDFLARE_PAGES_GIT_DEPLOYS || 'true' }}
           QUALITY_DEPLOY_WAIT_SECONDS: "1800"
-        run: quality deploy run --target site --force
+        run: quality deploy run --target site --force --require-revision-check
 
       # Inspects the social and search metadata of the live home page and the first pages of its
       # sitemap. The deployment is already recorded, so a failure here reports the live site and

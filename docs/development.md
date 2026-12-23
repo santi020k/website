@@ -156,8 +156,10 @@ curl --proto '=https' --tlsv1.2 -fsSL \
 pnpm run hooks:install
 ```
 
-Quality refuses to run when `.quality-version` names another release, so upgrade it whenever that
-file changes. Workflows install the same release through `.github/actions/setup-quality`.
+Quality refuses to run when it is older than `.quality-version` or belongs to another major version,
+so upgrade it whenever that file changes. A later release of the same major version runs with a
+warning. Workflows install the pinned release with the shared `setup-quality` action from the
+Quality repository.
 
 | Hook         | What it runs                                                                                |
 | ------------ | ------------------------------------------------------------------------------------------- |
