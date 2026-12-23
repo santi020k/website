@@ -233,8 +233,8 @@ from the alpha channel. After replacing a source logo, regenerate its project co
 ReactJS Colombia keeps its original circular badge, with stray pixels outside the badge removed
 from the alpha channel. Keep its internal colors and artwork intact when cleaning the source.
 
-Auth retains its original vector lock. Quality uses the original vector from
-`apps/site/public/logo.svg` in the Quality repository so both stay sharp at larger sizes.
+Auth retains its original vector lock. Quality uses the Diamond Check tile from
+`apps/site/public/favicon.svg` in the Quality repository so both stay sharp at larger sizes.
 Dep Beacon uses the Echo icon from `packages/vscode-dep-beacon/resources/icon.svg` in the
 Dep Beacon repository. The portfolio covers and product film share this SVG.
 

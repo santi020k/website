@@ -31,7 +31,7 @@ The build paths start in the parent folder. Captures are from December 16 unless
 | `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. The Atlas dashboard, at 1440×810, is only for the home page wall. |
 | `pawl` | `pawl/apps/docs/dist` | Home. The opening stays dark in both modes. |
 | `postlens` | `post-lens/apps/website/dist` | Light home. Its phone is the editor in `src/content/project/postlens/`. |
-| `quality` | `quality/apps/site/.astro-dist` | Home with the example run. |
+| `quality` | <https://quality.santi020k.com/> | Home of the released Quality 4 site with the example run, December 23. |
 | `roadscore` | `roadscore/apps/web/.browser-test-dist` | Home. The phone is the game's start screen at `/app/`, from December 15. |
 | `santi020k-theme` | <https://theme.santi020k.com/> | Phone only. |
 | `site` | `site/apps/website/dist` | Home with the indigo page mark, December 19. |
