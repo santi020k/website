@@ -18,7 +18,7 @@ for (const locale of ['en', 'es'] as const) {
     await expect(opening.locator('[data-topic-archive-count] dt')).toHaveText(
       locale === 'es' ? ['artículos', 'Temas relacionados'] : ['posts', 'Related topics']
     )
-    await expect(opening.locator('[data-topic-archive-count] dd')).toHaveText(['16', '4'])
+    await expect(opening.locator('[data-topic-archive-count] dd')).toHaveText(['19', '4'])
     await expect(opening.locator('[data-topic-archive-position]')).toHaveText(
       locale === 'es' ? 'Más recientes primero · Página 1 de 2' : 'Latest first · Page 1 of 2'
     )
@@ -31,7 +31,7 @@ for (const locale of ['en', 'es'] as const) {
       })
     ).toBeVisible()
     await expect(page.locator('[data-topic-reading-range]')).toHaveText(
-      locale === 'es' ? 'Artículos 1–12 de 16' : 'Posts 1–12 of 16'
+      locale === 'es' ? 'Artículos 1–12 de 19' : 'Posts 1–12 of 19'
     )
     await expect(page.locator('[data-blog-index] h3')).toHaveCount(12)
     await page.getByRole('link', { name: locale === 'es' ? 'Página siguiente' : 'Next page', exact: true }).click()
@@ -53,9 +53,9 @@ for (const locale of ['en', 'es'] as const) {
       })
     ).toBeVisible()
     await expect(page.locator('[data-topic-reading-range]')).toHaveText(
-      locale === 'es' ? 'Artículos 13–16 de 16' : 'Posts 13–16 of 16'
+      locale === 'es' ? 'Artículos 13–19 de 19' : 'Posts 13–19 of 19'
     )
-    await expect(page.locator('[data-blog-index] h3')).toHaveCount(4)
+    await expect(page.locator('[data-blog-index] h3')).toHaveCount(7)
     const allTopics = opening.getByRole('link', {
       name: locale === 'es' ? 'Todos los temas' : 'All topics',
       exact: true
@@ -74,7 +74,9 @@ for (const locale of ['en', 'es'] as const) {
     await expect(opening.locator('[data-topic-archive-position]')).toHaveText(
       locale === 'es' ? 'Más recientes primero' : 'Latest first'
     )
-    await expect(page.locator('[data-topic-reading-range]')).toHaveText(locale === 'es' ? 'Artículos 1–2 de 2' : 'Posts 1–2 of 2')
+    await expect(page.locator('[data-topic-reading-range]')).toHaveText(
+      locale === 'es' ? 'Artículos 1–2 de 2' : 'Posts 1–2 of 2'
+    )
     await expect(page.locator('[data-blog-index] h3')).toHaveCount(2)
     const blog = opening.getByRole('link', { name: locale === 'es' ? 'Volver al blog' : 'Back to blog', exact: true })
 

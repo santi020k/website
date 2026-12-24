@@ -254,7 +254,8 @@ test('offline support shares the desktop introduction and stacks beneath it on m
   expect(desktopSupport.x).toBeGreaterThan(desktopIntro.x + desktopIntro.width)
   expect(desktopSupport.y).toBeLessThan(desktopIntro.y + desktopIntro.height)
   await page.setViewportSize({ width: 390, height: 1000 })
-  const mobileIntro = requireValue(await intro.boundingBox())
+  // One column places the lead's label and aside separately, so its label marks the start of the page.
+  const mobileIntro = requireValue(await intro.locator('.mono-kicker').boundingBox())
   const mobileSupport = requireValue(await support.boundingBox())
 
   expect(mobileSupport.y).toBeGreaterThan(mobileIntro.y + mobileIntro.height)

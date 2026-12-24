@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 const supabase = '/blog/authentication-and-authorization-in-next-js-applications-with-supabase/'
 const migration = '/blog/migrate-eslint-8-or-less-to-eslint-9/'
 const freshDestinations = [
-  '/blog/dep-beacon-vscode-extension/',
+  '/blog/workscene-window-level-contexts/',
   '/blog/open-sourcing-santi020k-auth-cloudflare/',
   '/blog/why-i-built-between-contractions/'
 ] as const

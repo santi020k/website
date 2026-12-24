@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations, waitForVisibleAnimations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
+import { highlight } from '../helpers/touch'
 
 for (const theme of ['light', 'dark']) {
   test(`Topic guide gives stable hover and keyboard feedback in ${theme}`, async ({ page, browserName }) => {
@@ -28,7 +29,7 @@ for (const theme of ['light', 'dark']) {
     }))
     const restingCount = await count.evaluate(element => getComputedStyle(element).color)
 
-    await topic.hover()
+    const release = await highlight(topic)
     // The pill's outline darkens from the line to ink; the label and its count stay put.
     await expect(topic).not.toHaveCSS('box-shadow', resting.shadow)
     await expect(count).toHaveCSS('color', restingCount)
@@ -51,8 +52,14 @@ for (const theme of ['light', 'dark']) {
     expect(edges).toEqual([true, true])
     await expectNoUnexpectedAccessibilityViolations(page)
 
+    await release()
     await guide.locator('[data-topic-guide-heading]').hover()
-    await filter.locator('a[href="/blog/tags/developer-tools/"]').focus()
+    // Step back onto the topic from the pill after it, whichever topic the latest posts put there.
+    const paths = await filter.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')))
+    await filter
+      .locator('a')
+      .nth(paths.indexOf('/blog/tags/typescript/') + 1)
+      .focus()
     await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab')
     await expect(topic).toBeFocused()
     await expect(topic).toHaveCSS('outline-style', 'solid')
@@ -87,10 +94,10 @@ for (const theme of ['light', 'dark']) {
       'Hardware',
       'Travel',
       'Developer experience',
-      'TypeScript',
       'Developer tools',
+      'TypeScript',
       'Open source',
-      'React'
+      'Astro'
     ])
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 })

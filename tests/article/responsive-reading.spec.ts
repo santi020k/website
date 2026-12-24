@@ -273,6 +273,7 @@ for (const theme of ['light', 'dark'] as const) {
           )
           await expect(page).toHaveURL(/\/$/u)
           await navigateWithClientRouter(page, page.locator('[data-home-writing] a[href="/blog/"]'), '/blog/')
+          await navigateWithClientRouter(page, page.getByRole('link', { name: 'Next page', exact: true }), '/blog/2/')
           await navigateWithClientRouter(
             page,
             page.locator(`[data-blog-row][href="${ECOSYSTEM_ARTICLE}"]`),

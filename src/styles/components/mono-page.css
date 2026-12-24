@@ -254,6 +254,17 @@
   [data-mono-stage-title] {
     font-size: min(calc(9 * var(--u)), 15cqi, var(--stage-word-limit));
   }
+  /* One column opens on the label and the title, so a phone names the page before its index and
+     actions. Only the title moves: it takes no focus, so the tab order still follows the page. */
+  [data-mono-stage][data-layout="split"] [data-mono-stage-lead] {
+    display: contents;
+  }
+  [data-mono-stage][data-layout="split"] [data-mono-stage-lead] > .mono-kicker {
+    order: -2;
+  }
+  [data-mono-stage][data-layout="split"] [data-mono-stage-title] {
+    order: -1;
+  }
 }
 
 /* ─── Sheet ─────────────────────────────────────────────────────────────────── */

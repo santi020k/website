@@ -349,8 +349,8 @@ test.describe('View transitions', () => {
     await page.goto('/blog/')
     for (const [path, heading] of [
       // v6 stage titles close on the brand stop.
-      ['react', 'React.'],
-      ['typescript', 'TypeScript.']
+      ['developer-tools', 'Developer tools.'],
+      ['developer-experience', 'Developer experience.']
     ] as const) {
       await page.locator(`[data-blog-tag-filter] a[href="/blog/tags/${path}/"]`).press('Enter')
       await expect(page).toHaveURL(`/blog/tags/${path}/`)

@@ -188,10 +188,10 @@ export const pageMessages = {
     es: 'Los proyectos que se llevan la mayor parte de mi atención en esta temporada.'
   },
   'now.site.category': { en: 'This site', es: 'Este sitio' },
-  'now.site.title': { en: 'santi020k.com 5.3', es: 'santi020k.com 5.3' },
+  'now.site.title': { en: 'santi020k.com 6', es: 'santi020k.com 6' },
   'now.site.body': {
-    en: 'A Spanish edition with its own feeds, scheduled publishing, and a stricter security policy, on its way to production.',
-    es: 'Una edición en español con sus propios feeds, publicación programada y una política de seguridad más estricta, en camino a producción.'
+    en: 'The monochrome redesign is live in English and Spanish. Now I’m refreshing the project pages and publishing more about how each one was built.',
+    es: 'El rediseño monocromo ya está en línea en inglés y español. Ahora estoy renovando las páginas de proyectos y publicando más sobre cómo hice cada uno.'
   },
   'now.site.link': { en: 'See how the site evolved', es: 'Ver cómo evolucionó el sitio' },
   'now.lumen.category': { en: 'Design system', es: 'Sistema de diseño' },

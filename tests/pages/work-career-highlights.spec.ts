@@ -4,7 +4,7 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 
 const highlights = [
   { label: 'Professional roles', value: /^\d+$/u, description: 'Across commerce, gaming, agencies, and SaaS.' },
-  { label: 'Largest team led', value: '14', description: 'Product, design, frontend, and backend.' },
+  { label: 'Largest team led', value: '16', description: 'Product, design, frontend, and backend.' },
   { label: 'Production technologies', value: /^\d+$/u, description: 'Tools chosen to fit the product.' },
   { label: 'Faster deployments', value: '60%', description: 'Through CI/CD and improved release workflows.' }
 ]

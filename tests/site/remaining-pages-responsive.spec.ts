@@ -392,3 +392,22 @@ for (const width of [1024, 1440]) {
     await expectVisibleCopyOnScreen(page.locator('main'))
   })
 }
+
+for (const route of ['/projects/', '/portfolio/', '/blog/', '/speaking/', '/work-with-me/', '/es/projects/']) {
+  test(`${route} names the page before its index and actions on a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await openWithTextSize(page, route, '100%')
+
+    const stage = page.locator('[data-mono-stage]').first()
+    const title = await stage.getByRole('heading', { level: 1 }).boundingBox()
+    const firstLink = await stage.getByRole('link').first().boundingBox()
+
+    expect(title).not.toBeNull()
+    expect(firstLink).not.toBeNull()
+    // The whole title fits the first screen, above every link in the stage.
+    expect((title?.y ?? Number.POSITIVE_INFINITY) + (title?.height ?? 0)).toBeLessThanOrEqual(firstLink?.y ?? 0)
+    expect(title?.y).toBeLessThan(844 / 2)
+    await expectVisibleCopyOnScreen(page.locator('main'))
+  })
+}

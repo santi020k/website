@@ -60,7 +60,7 @@ test('the sheet connects real work, writing, and contact destinations', async ({
   await expect(work.getByRole('link', { name: 'View all work' })).toHaveAttribute('href', '/work/')
 
   await expect(page.locator('#home-stats > li')).toHaveCount(4)
-  await expect(page.locator('#home-stats [data-ui-animated-number-output]')).toHaveText(['12+', '14', '-75%', '100+'])
+  await expect(page.locator('#home-stats [data-ui-animated-number-output]')).toHaveText(['12+', '16', '-75%', '100+'])
 
   const builds = page.locator('[data-home-showcase="projects"] [data-showcase-row] a')
 

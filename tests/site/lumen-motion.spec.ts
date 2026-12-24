@@ -74,10 +74,10 @@ test('metrics and disclosures retain final content with reduced motion', async (
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const outputs = page.locator('#home-stats [data-ui-animated-number-output]')
-  await expect(outputs).toHaveText(['12+', '14', '-75%', '100+'])
+  await expect(outputs).toHaveText(['12+', '16', '-75%', '100+'])
   await expect(page.locator('#home-stats [data-ui-animated-number] .ui-sr-only')).toHaveText([
     '12+',
-    '14',
+    '16',
     '-75%',
     '100+'
   ])
@@ -97,7 +97,7 @@ test('animated metrics and framed product image remain readable without JavaScri
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const page = await context.newPage()
   await page.goto('/')
-  await expect(page.locator('#home-stats [data-ui-animated-number-output]')).toHaveText(['12+', '14', '-75%', '100+'])
+  await expect(page.locator('#home-stats [data-ui-animated-number-output]')).toHaveText(['12+', '16', '-75%', '100+'])
   await page.goto('/portfolio/void/')
   const image = page.locator('[data-ui-device-screen] img[alt="Void home experience"]')
   await expect(image).toBeVisible()

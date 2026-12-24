@@ -75,7 +75,7 @@ test('homepage presents four readable impact measures', async ({ page }) => {
   await page.goto('/')
 
   const stats = page.locator('#home-stats > li')
-  const values = ['12+', '14', '-75%', '100+']
+  const values = ['12+', '16', '-75%', '100+']
 
   await expect(stats).toHaveCount(4)
   for (const [index, value] of values.entries()) {

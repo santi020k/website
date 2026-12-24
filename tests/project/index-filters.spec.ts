@@ -92,7 +92,7 @@ test.describe('Index filters', () => {
         const link = page.locator('#tags-list a:visible')
 
         await expect(link).toHaveCount(1)
-        await expect(link).toHaveAccessibleName('Developer experience 17 posts')
+        await expect(link).toHaveAccessibleName('Developer experience 19 posts')
         await link.scrollIntoViewIfNeeded()
         const resting = await link.boundingBox()
         const color = await link.evaluate(element => getComputedStyle(element).color)

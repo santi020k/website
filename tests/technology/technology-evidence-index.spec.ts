@@ -98,6 +98,8 @@ for (const theme of ['light', 'dark'] as const) {
         }
       }
     }
+    // Tabbing scrolled the page, and a link halfway under the fixed header reads as covered.
+    await page.evaluate(() => window.scrollTo(0, 0))
     const audit = await new AxeBuilder({ page })
       .include('[data-mono-stage]')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])

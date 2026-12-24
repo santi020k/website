@@ -233,3 +233,22 @@ for (const { prefix, label } of [
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('El Culto.')
   })
 }
+
+test('project cards end at their product when motion is reduced on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/projects/')
+
+  const cards = page.locator('a[data-project-card]')
+  const emptySpace = await cards.evaluateAll(items =>
+    items.map(card => {
+      const screens = [...card.querySelectorAll('[data-project-card-window], [data-project-card-phone]')]
+      const foot = Math.max(...screens.map(screen => screen.getBoundingClientRect().bottom))
+
+      return card.getBoundingClientRect().bottom - foot
+    })
+  )
+
+  expect(emptySpace.length).toBeGreaterThan(0)
+  expect(Math.max(...emptySpace)).toBeLessThan(80)
+})

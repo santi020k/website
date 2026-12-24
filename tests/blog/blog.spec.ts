@@ -312,6 +312,8 @@ test.describe('Blog page', () => {
     await expect(image).toHaveCSS('transform', untransformed)
     expect(await frame.boundingBox()).toEqual(originalBounds)
     expect(await imageLayout()).toEqual(originalLayout)
+    // The post with its own card copy sits on the second page of the archive.
+    await page.goto('/blog/2/')
     await card.scrollIntoViewIfNeeded()
     await expect(card.locator('[data-blog-row-excerpt]')).toHaveText(
       'A reusable authentication foundation for Cloudflare apps, with email codes, passkeys, and separate accounts for every product.'

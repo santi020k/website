@@ -127,7 +127,7 @@ for (const locale of ['en', 'es'] as const) {
   })
 
   const captionExamples = [
-    { route: '/blog/', post: 'postlens-2-is-live', labels: locale === 'es' ? 'Móvil · IA' : 'Mobile · AI' },
+    { route: '/blog/2/', post: 'postlens-2-is-live', labels: locale === 'es' ? 'Móvil · IA' : 'Mobile · AI' },
     {
       route: '/blog/tags/developer-tools/',
       post: 'building-santi020k-developer-tool-ecosystem',

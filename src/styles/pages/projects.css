@@ -148,6 +148,9 @@
   --stack-top: calc(1.25rem + 4rem * var(--mono-bar-zoom));
   --stack-gap: 1.25rem;
   --tab: 0rem;
+  /* A stacked card is no taller than its copy and product, so an unfolded card (few cards,
+     reduced motion, or no scroll timeline) never ends on an empty field. */
+  --card-cap: min(48rem, 12.5rem + 82cqi);
   --inset: min(clamp(1.375rem, 3.4cqi, calc(3.25 * var(--mono-rem))), 6cqi);
   --strip: 2.75rem;
   /* Air above an open card's index, year and name. A tab gives it up. */
@@ -461,10 +464,7 @@
     )
   ) {
     [data-project-stack-item] {
-      --card-height: min(
-        calc(100svh - var(--stack-top) - (var(--count) - 1) * var(--tab) - 1.5rem),
-        var(--card-cap, 48rem)
-      );
+      --card-height: min(calc(100svh - var(--stack-top) - (var(--count) - 1) * var(--tab) - 1.5rem), var(--card-cap));
       --step: calc(var(--card-height) + var(--stack-gap) - var(--tab));
       position: sticky;
       top: calc(var(--stack-top) + var(--i) * var(--tab));

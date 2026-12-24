@@ -401,6 +401,9 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   Below 64rem the title rises whole too (`mono-copy-rise`): it is the largest text on a phone, so it paints with the first frame. Below 52rem the
   marks stay as four across, like home on phones; the article stage swaps them for its meta
   hairline there.
+- Below 52rem `MonoStage` shows the label and title first, then the aside, introduction, and
+  actions, so the page's name is in the first screen. Only the title moves (CSS `order`), so the
+  tab order matches the page.
 - `/resume/` is the PDF source: its stage has the same column
   marks and a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for
   the greeting and skips client navigation and reduced motion.
@@ -431,7 +434,8 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
     `src/assets/screens/README.md`. The cards stick under the bar while the next one slides over; a covered card folds into a colored tab with its name
     and year, so a chapter ends with every project on one screen. The motion is one CSS view
     timeline in `projects.css`. Browsers without it, and reduced motion, keep the plain stack;
-    short screens, enlarged text, and print get a column.
+    short screens, enlarged text, and print get a column. `--card-cap` keeps a stacked card no
+    taller than its copy and product.
   - table-like rows with labeled columns (uses, case-study facts)
   - numbered rows and manifesto lines (developer experience, work with me)
   - a dated status page (now) and a year-marked timeline (history)
