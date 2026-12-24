@@ -102,6 +102,8 @@ test.describe('Route coverage smoke tests', () => {
   })
 
   test('first technology filter link from /technologies/ resolves to a technology archive page', async ({ page }) => {
+    // The rows slide in, and a slow machine can press one row and release on the next.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/technologies/')
 
     const firstTechnologyLink = page

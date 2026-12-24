@@ -12,7 +12,12 @@ const LONG_TITLE_ARTICLE =
 const openContents = async (page: Page) => {
   const opener = page.locator('[data-project-mobile-toc] [data-toc-summary], [data-post-mobile-toc] [data-toc-summary]')
 
-  if (await opener.isVisible()) await opener.click()
+  if (await opener.isVisible()) {
+    // Before a click, Playwright scrolls WebKit to the page's scroll padding, which can change the
+    // current section. A tap or a key press leaves the page where the reader had it.
+    await opener.focus()
+    await page.keyboard.press('Enter')
+  }
 
   return page.getByRole('navigation', { name: 'Table of contents', exact: true })
 }

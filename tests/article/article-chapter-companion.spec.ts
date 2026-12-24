@@ -133,7 +133,8 @@ for (const size of [100, 200]) {
     const lastLink = holder.getByRole('link').last()
 
     await lastLink.focus()
-    await expect(lastLink).toBeInViewport({ ratio: 1 })
+    // WebKit scrolls by whole pixels, so a fraction of one can stay outside.
+    await expect(lastLink).toBeInViewport({ ratio: 0.99 })
     await page.keyboard.press('Enter')
     await expect(holder.locator('[data-toc-opener]')).not.toHaveAttribute('open')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

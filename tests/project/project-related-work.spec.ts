@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+import { highlight } from '../helpers/touch'
+
 for (const theme of ['light', 'dark']) {
   // CaseRelated sets the two related case studies side by side, each a 4:3 cover with the title
   // and year mark under it, then the role or summary and the shared technologies; narrow pages (under 40rem) stack them.
@@ -122,11 +124,13 @@ for (const theme of ['light', 'dark']) {
         const restingColor = await title.evaluate(element => getComputedStyle(element).color)
         const link = card.getByRole('link')
 
-        await link.hover()
+        const release = await highlight(link)
+
         expect(await card.boundingBox()).toEqual(bounds)
         await expect(title).not.toHaveCSS('color', restingColor)
         const hoverColor = await title.evaluate(element => getComputedStyle(element).color)
 
+        await release()
         await page.mouse.move(0, 0)
         await page.keyboard.press('Tab')
         await link.focus()

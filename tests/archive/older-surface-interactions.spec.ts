@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { highlight } from '../helpers/touch'
 
 const article = '/blog/why-developer-experience-work-should-be-measured-like-product-work/'
 
@@ -259,9 +260,11 @@ for (const width of [390, 1440]) {
           await step.evaluate(element => {
             if (element instanceof HTMLElement) element.blur()
           })
-          await step.hover()
+          const release = await highlight(step)
+
           await finishAnimations(step)
           await expect.poll(appearance).toEqual(focused)
+          await release()
           await page.emulateMedia({ reducedMotion: 'reduce' })
           await expect(step).toHaveCSS('transition-property', 'none')
           await expectNoUnexpectedAccessibilityViolations(page)

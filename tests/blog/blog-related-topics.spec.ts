@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { linkCursor } from '../helpers/assertions'
+import { highlight } from '../helpers/touch'
 
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
@@ -98,13 +99,15 @@ for (const locale of ['en', 'es'] as const) {
       const initialShadow = await link.evaluate(element => getComputedStyle(element).boxShadow)
       const initialSurface = await link.evaluate(element => getComputedStyle(element).backgroundColor)
 
-      await count.hover()
+      const release = await highlight(link)
+
       for (const target of [link, label, count]) await expect(target).toHaveCSS('cursor', linkCursor(browserName))
       // Hover draws the chip's ring in ink but never fills it, so it can't pass for the current topic.
       await expect(link).not.toHaveCSS('box-shadow', initialShadow)
       await expect(link).not.toHaveCSS('box-shadow', 'none')
       await expect(link).toHaveCSS('background-color', initialSurface)
       expect(await link.boundingBox()).toEqual(initialBox)
+      await release()
       await page.locator('[data-topic-guide-catalog]').focus()
       await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
       await expect(link).toBeFocused()

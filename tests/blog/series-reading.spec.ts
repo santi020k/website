@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
 import { waitForFonts } from '../helpers/rendering'
+import { highlight } from '../helpers/touch'
 
 const ARTICLE = '/blog/why-developer-experience-work-should-be-measured-like-product-work/'
 const ESLINT_ARTICLE = '/blog/designing-eslint-packages-teams-actually-adopt/'
@@ -140,9 +141,11 @@ for (const theme of ['light', 'dark']) {
     await next.evaluate(element => {
       element.blur()
     })
-    await next.hover()
+    const release = await highlight(next)
+
     await expect(title).toHaveCSS('color', focusedColor)
     await expect(title).toHaveCSS('transition-duration', '0.001s')
+    await release()
     await next.focus()
     await next.press('Enter')
     await expect(page).toHaveURL('/blog/eslint-config-basic-version-2/')
