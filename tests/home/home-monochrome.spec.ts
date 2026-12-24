@@ -245,6 +245,35 @@ test('the name rises at full opacity and rests without motion', async ({ page })
   await expect(page.locator('[data-mono-home] [data-ui-reveal-group] > *').first()).toHaveCSS('opacity', '1')
 })
 
+test('both phone previews fit beside the shrunken hero', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+
+  const wall = page.locator('[data-hero-mosaic]')
+  const phones = wall.locator('[data-shot="phones"]').first().locator('img')
+
+  await expect(wall).toBeVisible()
+  await expect(wall).toHaveAttribute('aria-hidden', 'true')
+  await expect(phones).toHaveCount(2)
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: 'instant' }))
+
+  // The loop moves each copy vertically. Only the horizontal clearance matters.
+  await expect
+    .poll(() =>
+      phones.evaluateAll(images => {
+        const edge = document.querySelector('[data-home-hero]')?.getBoundingClientRect().left ?? 0
+
+        return images.filter(image => {
+          const { left, right, width } = image.getBoundingClientRect()
+
+          return width > 0 && left >= 0 && right <= edge
+        }).length
+      })
+    )
+    .toBe(2)
+})
+
 test('sections ease in as they enter and are settled once read', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 1280, height: 800 })

@@ -35,9 +35,8 @@
   --hero-underlay: 0px;
 }
 
-/* The wall behind the card: four columns of mixed shots (browser-framed screens, app screens
-   in pairs, photographs, brand covers). Each track repeats its column three times; GSAP loops
-   it over one copy, odd columns upward and even ones downward. */
+/* Each track repeats its column three times. GSAP loops over one copy, odd columns
+   upward and even ones downward. */
 [data-hero-mosaic] {
   --hero-mosaic-gap: clamp(1rem, 1.4vw, calc(1.75 * var(--mono-rem)));
   position: absolute;
@@ -126,14 +125,14 @@
   content: "";
 }
 
-/* Two app screens rise from a violet glow and run off the bottom edge. */
+/* Center the PostLens pair in the three quarters of the left column the card reveals. */
 [data-shot="phones"] {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   gap: 7%;
   aspect-ratio: 1;
-  padding: 11% 10% 0;
+  padding: 11% 25% 0 0;
   background: radial-gradient(90% 65% at 50% 105%, hsl(262 72% 50% / 0.5), transparent 70%), hsl(258 34% 12%);
 }
 

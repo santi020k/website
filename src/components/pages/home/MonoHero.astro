@@ -1,33 +1,31 @@
 ---
 import { Image } from 'astro:assets'
+import CityInTheClouds from '@/assets/photos/home/city-in-the-clouds.webp'
 import HeroPortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
 import AndesFromAbove from '@/assets/photos/travel/andes-from-above.webp'
 import BalloonsAtSunrise from '@/assets/photos/travel/balloons-at-sunrise.webp'
 import BayAtNight from '@/assets/photos/travel/bay-at-night.webp'
 import FallsInTheMist from '@/assets/photos/travel/falls-in-the-mist.webp'
 import LakeAndIslands from '@/assets/photos/travel/lake-and-islands.webp'
-import RuinsAndPeak from '@/assets/photos/travel/ruins-and-peak.webp'
 import SkylineFromAbove from '@/assets/photos/travel/skyline-from-above.webp'
-import AstroDoctorHome from '@/assets/screens/astro-doctor-home.webp'
-import AuthHome from '@/assets/screens/auth-home.webp'
-import BetweenContractionsPhone from '@/assets/screens/between-contractions-phone.webp'
+import CoolsteadCover from '@/assets/project-illustrations/coolstead.webp'
+import DatagranCover from '@/assets/project-illustrations/datagran.webp'
+import DoppelCover from '@/assets/project-illustrations/doppel.webp'
+import NebularCover from '@/assets/project-illustrations/nebular.webp'
+import OpticPowerCover from '@/assets/project-illustrations/optic-power.webp'
+import ReactColombiaCover from '@/assets/project-illustrations/react-js-colombia.webp'
+import BetweenContractionsHome from '@/assets/screens/between-contractions-home.webp'
+import CommitpromptHome from '@/assets/screens/commitprompt-home.webp'
 import DepBeaconHome from '@/assets/screens/dep-beacon-home.webp'
 import LumenUiDashboard from '@/assets/screens/lumen-ui-dashboard.webp'
-import LumenUiHome from '@/assets/screens/lumen-ui-home.webp'
-import OgPhone from '@/assets/screens/og-phone.webp'
 import PadsHome from '@/assets/screens/pads-home.webp'
 import PawlHome from '@/assets/screens/pawl-home.webp'
-import QualityHome from '@/assets/screens/quality-home.webp'
 import RoadScoreHome from '@/assets/screens/roadscore-home.webp'
-import ThemeHome from '@/assets/screens/santi020k-theme-home.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
-
-import DatagranCover from '@/content/project/datagran/cover-horizontal.webp'
-import OpticPowerCover from '@/content/project/optic-power/cover-horizontal.webp'
 import PostLensEditor from '@/content/project/postlens/preview-editor.webp'
 import PostLensPhotos from '@/content/project/postlens/preview-photos.webp'
-import SmithCommerceCover from '@/content/project/smith-commerce/cover-horizontal.webp'
+import SmithCommerceCover from '@/content/project/smith-commerce/cover-commerce-system.webp'
 import VoidHome from '@/content/project/void/home.webp'
 import XGamesHome from '@/content/project/xgames/body.webp'
 import { getLocale, localizePath } from '@/i18n'
@@ -45,11 +43,8 @@ const disciplines = [
   t('home.mono.hero.developerExperience')
 ]
 
-// The wall the stage reveals as it becomes a card, after the reference's hero columns: client
-// and product sites in browser frames (src/assets/screens), app screens in pairs, travel
-// photographs (src/assets/photos/travel), and the covers of clients whose sites can't be shown.
-// Four columns drift in opposite directions (home-stage.ts `driftMosaic`). Decorative: every
-// project is linked below.
+// The card hides most of the middle columns. Keep the clearest silhouettes and photos
+// on the outside, where they still read with one edge covered as the tracks drift.
 type Shot =
   | { kind: 'browser' | 'cover'; image: ImageMetadata }
   | { kind: 'photo'; image: ImageMetadata; ratio: '3 / 2' | '4 / 5' }
@@ -57,36 +52,36 @@ type Shot =
 
 const columns: Shot[][] = [
   [
-    { kind: 'browser', image: LumenUiHome },
-    { kind: 'photo', image: AndesFromAbove, ratio: '4 / 5' },
-    { kind: 'browser', image: PadsHome },
-    { kind: 'phones', images: [PostLensPhotos, PostLensEditor] },
-    { kind: 'browser', image: AstroDoctorHome },
-    { kind: 'cover', image: SmithCommerceCover }
-  ],
-  [
     { kind: 'photo', image: BalloonsAtSunrise, ratio: '3 / 2' },
-    { kind: 'browser', image: RoadScoreHome },
-    { kind: 'cover', image: DatagranCover },
-    { kind: 'browser', image: VoidHome },
-    { kind: 'photo', image: RuinsAndPeak, ratio: '4 / 5' },
-    { kind: 'browser', image: QualityHome }
+    { kind: 'browser', image: PadsHome },
+    { kind: 'photo', image: FallsInTheMist, ratio: '4 / 5' },
+    { kind: 'cover', image: OpticPowerCover },
+    { kind: 'phones', images: [PostLensPhotos, PostLensEditor] },
+    { kind: 'cover', image: CoolsteadCover }
   ],
   [
-    { kind: 'browser', image: ThemeHome },
-    { kind: 'phones', images: [BetweenContractionsPhone, OgPhone] },
+    { kind: 'cover', image: DatagranCover },
+    { kind: 'browser', image: RoadScoreHome },
     { kind: 'photo', image: SkylineFromAbove, ratio: '3 / 2' },
+    { kind: 'cover', image: SmithCommerceCover },
+    { kind: 'photo', image: CityInTheClouds, ratio: '4 / 5' },
+    { kind: 'browser', image: LumenUiDashboard }
+  ],
+  [
+    { kind: 'browser', image: BetweenContractionsHome },
+    { kind: 'photo', image: LakeAndIslands, ratio: '3 / 2' },
     { kind: 'browser', image: XGamesHome },
-    { kind: 'browser', image: DepBeaconHome },
-    { kind: 'photo', image: LakeAndIslands, ratio: '3 / 2' }
+    { kind: 'browser', image: CommitpromptHome },
+    { kind: 'cover', image: NebularCover },
+    { kind: 'browser', image: VoidHome }
   ],
   [
     { kind: 'browser', image: PawlHome },
-    { kind: 'photo', image: FallsInTheMist, ratio: '4 / 5' },
-    { kind: 'browser', image: LumenUiDashboard },
-    { kind: 'cover', image: OpticPowerCover },
-    { kind: 'browser', image: AuthHome },
-    { kind: 'photo', image: BayAtNight, ratio: '3 / 2' }
+    { kind: 'photo', image: BayAtNight, ratio: '3 / 2' },
+    { kind: 'cover', image: ReactColombiaCover },
+    { kind: 'photo', image: AndesFromAbove, ratio: '4 / 5' },
+    { kind: 'browser', image: DepBeaconHome },
+    { kind: 'cover', image: DoppelCover }
   ]
 ]
 

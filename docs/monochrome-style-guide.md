@@ -183,9 +183,11 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    heading's accessible name is the plain name. Reduced motion and client navigation skip
    the entrance.
    On desktop with motion the stage pins and shrinks into a card over a wall of work, after
-   the reference's hero columns: four columns of browser-framed screens, app screens in pairs,
-   travel photographs, and a few brand covers, drifting in opposite directions (faster while
-   scrolling, paused off screen). Phones and reduced motion never show or load it.
+   the reference's hero columns. Four columns of browser-framed screens, the PostLens pair,
+   travel photographs, and case study illustrations drift in opposite directions, faster while
+   scrolling and paused off screen. The card covers most of the middle columns. Keep the
+   PostLens pair on the left and choose subjects that read at a glance for the outer edges.
+   Phones and reduced motion never show or load the wall.
 2. **Sheet** (white, arc top and bottom): trusted-by logos as one quiet row, sized by where
    their ink sits (equal area, lighter for heavy strokes, centered past file padding) with a
    `logoScale` override in `profile.ts` for marks that still read loud or quiet (VOID, PADS,
