@@ -208,9 +208,11 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    the distance one at a time, stop to be read, and pass by; the last one stays. Both scenes are
    CSS view timelines that need 40rem of height and a regular text size; keyboard focus brings
    its card to the front; reduced motion and browsers without scroll-driven animations get a
-   plain grid of the same cards. The showreel (`MonoReel.astro`) follows. On wide screens
-   with motion allowed, a silent 1280px loop plays in a 16:9 frame under a glass
-   "Watch the film" control. The control moves below the poster when enlarged type needs
+   plain grid of the same cards. The showreel (`MonoReel.astro`) follows. Its 16:9 frame
+   and glass "Watch the film" control enter together with a small scale reveal. On wide
+   screens with motion allowed, a silent loop replaces the matching poster. The player
+   chooses the 1920px or 3072px loop according to the frame's width in physical pixels.
+   The control moves below the poster when enlarged type needs
    more space. It opens the full film with sound and captions in
    a night panel: the "(Showreel)" label and duration, the title at display size with the
    violet period, a glass close button, the film sized to fit one screen, numbered chapters

@@ -2,6 +2,47 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
+for (const density of [1, 2]) {
+  test.describe(`showreel at ${density}× pixel density`, () => {
+    test.use({ deviceScaleFactor: density, reducedMotion: 'no-preference', viewport: { width: 1512, height: 858 } })
+
+    test('loads one sharp preview on entry and returns to the poster with reduced motion', async ({ page }) => {
+      const previews = new Set<string>()
+
+      page.on('request', request => {
+        if (request.url().includes('santi020k-products-loop')) previews.add(request.url())
+      })
+      await page.goto('/')
+      const loop = page.locator('[data-film-loop]')
+      const poster = page.locator('[data-mono-reel-frame] img')
+
+      await expect(loop).not.toHaveAttribute('src')
+      await loop.scrollIntoViewIfNeeded()
+      await expect(loop).toHaveAttribute('data-playing', '')
+      await expect(loop).toHaveJSProperty('videoWidth', density === 2 ? 3072 : 1920)
+      await expect(poster).toHaveJSProperty('naturalWidth', 3072)
+      await expect(loop).toHaveCSS('opacity', '1')
+      await expect(page.locator('[data-film-video]')).not.toHaveAttribute('src')
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await expect(loop).toHaveJSProperty('paused', true)
+      await expect(loop).toHaveCSS('opacity', '0')
+      await expect(poster).toBeVisible()
+      expect(previews.size).toBe(1)
+    })
+  })
+}
+
+test('the phone showreel uses a small poster without downloading a loop', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const poster = page.locator('[data-mono-reel-frame] img')
+
+  await poster.scrollIntoViewIfNeeded()
+  await expect(poster).toHaveJSProperty('naturalWidth', 1440)
+  await expect(page.locator('[data-film-loop]')).not.toHaveAttribute('src')
+})
+
 for (const locale of ['en', 'es'] as const) {
   test(`the ${locale} film loads on request, plays, and pauses on close`, async ({ page }) => {
     const mediaRequests: string[] = []
@@ -23,12 +64,13 @@ for (const locale of ['en', 'es'] as const) {
     expect(mediaRequests).toEqual([])
     await page.locator('[data-film-stage]').click({ position: { x: 24, y: 24 } })
     await expect(dialog).toBeVisible()
-    await expect(video).toHaveAttribute('src', locale === 'es' ?
-      '/media/products/santi020k-products-portrait.mp4' :
-      '/media/products/santi020k-products.mp4')
-    await expect.poll(() => video.evaluate(element => (
-      element instanceof HTMLVideoElement ? element.currentTime : 0
-    ))).toBeGreaterThan(0.1)
+    await expect(video).toHaveAttribute(
+      'src',
+      locale === 'es' ? '/media/products/santi020k-products-portrait.mp4' : '/media/products/santi020k-products.mp4'
+    )
+    await expect
+      .poll(() => video.evaluate(element => (element instanceof HTMLVideoElement ? element.currentTime : 0)))
+      .toBeGreaterThan(0.1)
     await expect(video.locator('track[srclang="es"]')).toHaveJSProperty('default', locale === 'es')
     await expect(video.locator('track')).toHaveCount(2)
     await expect(page.locator('[data-film-error]')).toBeEmpty()
@@ -88,9 +130,11 @@ for (const [format, width, videoPath, locale] of [
     const video = page.locator('[data-film-video]')
     const retry = page.getByRole('button', { name: locale === 'en' ? 'Retry video' : 'Reintentar video', exact: true })
 
-    await expect(page.locator('[data-film-error]')).toHaveText(locale === 'en' ?
-      'The film could not load. Retry or open the video file.' :
-      'No se pudo cargar el video. Reintenta o abre el archivo de video.')
+    await expect(page.locator('[data-film-error]')).toHaveText(
+      locale === 'en'
+        ? 'The film could not load. Retry or open the video file.'
+        : 'No se pudo cargar el video. Reintenta o abre el archivo de video.'
+    )
     await expect(retry).toBeVisible()
     await expect(page.locator('[data-film-file]')).toHaveAttribute('href', videoPath)
     await page.locator('[data-film-footer] summary').click()
@@ -105,9 +149,9 @@ for (const [format, width, videoPath, locale] of [
     await expect.poll(() => requests).toBeGreaterThan(failedRequests)
     await expect(video).toHaveAttribute('src', videoPath)
     await expect(video.locator('track')).toHaveCount(2)
-    await expect.poll(() => video.evaluate(element => (
-      element instanceof HTMLVideoElement ? element.currentTime : 0
-    ))).toBeGreaterThan(0.1)
+    await expect
+      .poll(() => video.evaluate(element => (element instanceof HTMLVideoElement ? element.currentTime : 0)))
+      .toBeGreaterThan(0.1)
     await expect(page.locator('[data-film-error]')).toBeEmpty()
     await expect(retry).toBeHidden()
     await expect(page.locator('[data-film-dialog]')).toBeVisible()
@@ -117,7 +161,7 @@ for (const [format, width, videoPath, locale] of [
 test('reopening a failed film reloads the same source', async ({ page }) => {
   let available = false
 
-  await page.route('**/media/products/*.mp4', route => available ? route.continue() : route.abort())
+  await page.route('**/media/products/*.mp4', route => (available ? route.continue() : route.abort()))
   await page.goto('/')
   const opener = page.locator('[data-film-open]')
   const video = page.locator('[data-film-video]')
@@ -130,9 +174,9 @@ test('reopening a failed film reloads the same source', async ({ page }) => {
   available = true
   await opener.click()
   await expect(video).toHaveAttribute('src', failedSource ?? '')
-  await expect.poll(() => video.evaluate(element => (
-    element instanceof HTMLVideoElement ? element.currentTime : 0
-  ))).toBeGreaterThan(0.1)
+  await expect
+    .poll(() => video.evaluate(element => (element instanceof HTMLVideoElement ? element.currentTime : 0)))
+    .toBeGreaterThan(0.1)
   await expect(page.locator('[data-film-retry]')).toBeHidden()
 })
 
@@ -141,15 +185,17 @@ for (const exit of ['pagehide', 'astro:before-swap', 'disconnect'] as const) {
     await page.goto('/')
     await page.locator('[data-film-open]').click()
     await expect(page.locator('[data-film-video]')).toHaveJSProperty('paused', false)
-    expect(await page.locator('home-product-film').evaluate((element, eventName) => {
-      const video = element.querySelector('video')
+    expect(
+      await page.locator('home-product-film').evaluate((element, eventName) => {
+        const video = element.querySelector('video')
 
-      if (eventName === 'disconnect') element.remove()
-      else if (eventName === 'pagehide') window.dispatchEvent(new Event('pagehide'))
-      else document.dispatchEvent(new Event('astro:before-swap'))
+        if (eventName === 'disconnect') element.remove()
+        else if (eventName === 'pagehide') window.dispatchEvent(new Event('pagehide'))
+        else document.dispatchEvent(new Event('astro:before-swap'))
 
-      return video?.paused
-    }, exit)).toBe(true)
+        return video?.paused
+      }, exit)
+    ).toBe(true)
   })
 }
 
@@ -169,7 +215,10 @@ for (const locale of ['en', 'es'] as const) {
     const selector = javaScriptEnabled ? '[data-film-open]' : '[data-film-fallback]'
     const route = locale === 'en' ? '/' : '/es/'
 
-    test(`the ${locale} film trigger fits doubled text with JavaScript ${javaScriptEnabled}`, async ({ browser, baseURL }) => {
+    test(`the ${locale} film trigger fits doubled text with JavaScript ${javaScriptEnabled}`, async ({
+      browser,
+      baseURL
+    }) => {
       const context = await browser.newContext({
         baseURL: new URL('/', baseURL).href,
         javaScriptEnabled,
@@ -217,25 +266,42 @@ for (const theme of ['light', 'dark'] as const) {
   test(`the film and hero fit desktop and mobile in ${theme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
 
-    for (const [name, width, height] of [['desktop', 1440, 1000], ['mobile', 390, 844]] as const) {
+    for (const [name, width, height] of [
+      ['desktop', 1440, 1000],
+      ['mobile', 390, 844]
+    ] as const) {
       await page.setViewportSize({ width, height })
       await page.goto('/')
       await page.evaluate(() => document.fonts.ready)
       await expect(page.locator('[data-film-open]')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-      await page.screenshot({ fullPage: true, path: `.cache/home-product-film/evidence/after-${name}-${theme}.png`, clip: { x: 0, y: 0, width, height: name === 'mobile' ? 1320 : height } })
+      await page.screenshot({
+        fullPage: true,
+        path: `.cache/home-product-film/evidence/after-${name}-${theme}.png`,
+        clip: { x: 0, y: 0, width, height: name === 'mobile' ? 1320 : height }
+      })
       await page.locator('[data-film-open]').click()
       const dialog = page.locator('[data-film-dialog]')
 
       await expect(dialog).toBeVisible()
-      await expect.poll(() => page.locator('[data-film-video]').evaluate(element => element instanceof HTMLVideoElement ? element.currentTime : 0)).toBeGreaterThan(0.1)
+      await expect
+        .poll(() =>
+          page
+            .locator('[data-film-video]')
+            .evaluate(element => (element instanceof HTMLVideoElement ? element.currentTime : 0))
+        )
+        .toBeGreaterThan(0.1)
       await page.locator('[data-film-video]').evaluate(element => {
         if (element instanceof HTMLVideoElement) {
           element.pause()
           element.currentTime = 16
         }
       })
-      await expect.poll(() => page.locator('[data-film-video]').evaluate(element => element instanceof HTMLVideoElement && !element.seeking)).toBe(true)
+      await expect
+        .poll(() =>
+          page.locator('[data-film-video]').evaluate(element => element instanceof HTMLVideoElement && !element.seeking)
+        )
+        .toBe(true)
       await page.screenshot({ path: `.cache/home-product-film/evidence/player-${name}-${theme}.png` })
       expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
       await expectNoUnexpectedAccessibilityViolations(page)

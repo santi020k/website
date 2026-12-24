@@ -174,10 +174,20 @@ slow preset, constant rate factor 21, 4:2:0 chroma and MP4 fast start. Keep
 the original AAC track and force key frames at 3, 9, 13, 21 and 26 seconds
 for seeking. Copy the finished MP4 files into `public/media/products/`.
 
-The silent preview is a separate six-second looping camera move at 1280 × 720
-and 30 fps. The violet key stays to the right of the play control. Encode it
-as two-pass H.264 at 435 kb/s without audio. The landscape poster comes from
-its first frame and the phone poster from the portrait film's first frame.
+The silent preview is a separate six-second looping camera move at 30 fps.
+The violet key stays to the right of the play control. Render at 3840 × 2160,
+then downsample to a 3072 × 1728 master. All three MP4 exports use fast start
+and omit audio. The player loads one when the frame enters the viewport.
+
+| Preview file                         | Dimensions  | Encoding                    |
+| ------------------------------------ | ----------- | --------------------------- |
+| `santi020k-products-loop.mp4`        | 1920 × 1080 | Two-pass H.264 at 885 kb/s  |
+| `santi020k-products-loop-3k-av1.mp4` | 3072 × 1728 | AV1 at CRF 30, preset 6     |
+| `santi020k-products-loop-3k.mp4`     | 3072 × 1728 | Two-pass H.264 at 1850 kb/s |
+
+Above 1920 physical pixels, prefer AV1 when the browser can decode it.
+Export the loop's first frame as `poster.webp` at 3072px and `poster-small.webp`
+at 1440px. The film's portrait poster comes from the portrait cut's first frame.
 Refresh both keyboard shots, the preview and both posters if the mark changes.
 
 The shipped posters and localized WebVTT tracks live beside the MP4 files. Keep their

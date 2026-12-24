@@ -1,3 +1,13 @@
+// Measure once on entry, before playback. A resize should never restart the loop or fetch a second file.
+const previewSource = (loop: HTMLVideoElement) => {
+  const { src, largeSrc, av1Src } = loop.dataset
+
+  if (loop.clientWidth * window.devicePixelRatio <= 1920) return src
+  if (av1Src && loop.canPlayType('video/mp4; codecs="av01.0.12M.08"')) return av1Src
+
+  return largeSrc ?? src
+}
+
 class HomeProductFilm extends HTMLElement {
   #events: AbortController | undefined
   #binding: MutationObserver | undefined
@@ -200,7 +210,13 @@ class HomeProductFilm extends HTMLElement {
         return
       }
 
-      if (!loop.getAttribute('src') && loop.dataset.src) loop.src = loop.dataset.src
+      if (!loop.hasAttribute('src')) {
+        const source = previewSource(loop)
+
+        if (!source) return
+
+        loop.src = source
+      }
 
       void loop.play().catch(() => {
         // Autoplay can be refused (low-power mode, browser policy); the poster stays in place.

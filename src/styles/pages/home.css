@@ -929,13 +929,15 @@
   object-fit: cover;
 }
 
+/* The poster matches frame one. Blending it over a moving camera doubles the key edges. */
 [data-mono-reel-frame] video {
   opacity: 0;
-  transition: opacity 700ms ease;
 }
 
-[data-mono-reel-frame] video[data-playing] {
-  opacity: 1;
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  [data-mono-reel-frame] video[data-playing] {
+    opacity: 1;
+  }
 }
 
 @container home-content (width < 48rem) {

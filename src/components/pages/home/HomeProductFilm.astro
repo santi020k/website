@@ -161,12 +161,12 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
     color: #fff;
     box-shadow: 0 1.5rem 3rem -1.5rem hsl(258 41% 4% / 0.8);
     backdrop-filter: blur(14px) saturate(1.2);
-    transition: background-color 320ms ease, border-color 320ms ease, scale 520ms var(--ease-mono);
+    transition: background-color 320ms ease, border-color 320ms ease;
   }
   home-product-film[data-variant='reel'] [data-film-play] { width: 3.25rem; height: 3.25rem; transition: background-color 320ms ease, color 320ms ease; }
   home-product-film[data-variant='reel'] [data-film-label] { font-size: 1rem; }
   home-product-film[data-variant='reel'] [data-film-duration] { color: hsl(0 0% 100% / 0.8); font-size: 0.75rem; }
-  home-product-film[data-variant='reel'] [data-film-trigger]:is(:hover, :focus-visible) [data-film-control] { border-color: transparent; background: hsl(var(--brand-solid)); scale: 1.05; }
+  home-product-film[data-variant='reel'] [data-film-trigger]:is(:hover, :focus-visible) [data-film-control] { border-color: transparent; background: hsl(var(--brand-solid)); }
   home-product-film[data-variant='reel'] [data-film-trigger]:is(:hover, :focus-visible) [data-film-play] { background: #fff; color: hsl(var(--brand-solid)); }
   home-product-film[data-variant='reel'] [data-film-stage] > [data-film-trigger]:focus-visible { outline-color: #fff; outline-offset: -0.5rem; }
   @media (width < 40rem) {
