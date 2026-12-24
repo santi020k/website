@@ -22,6 +22,8 @@ import Edge from '@/assets/screens/edge-home.webp'
 import EdgePhone from '@/assets/screens/edge-phone.webp'
 import ElCulto from '@/assets/screens/el-culto-home.webp'
 import ElCultoPhone from '@/assets/screens/el-culto-phone.webp'
+import EslintBasic from '@/assets/screens/eslint-config-basic-home.webp'
+import EslintBasicPhone from '@/assets/screens/eslint-config-basic-phone.webp'
 import LumenUi from '@/assets/screens/lumen-ui-home.webp'
 import LumenUiPhone from '@/assets/screens/lumen-ui-phone.webp'
 import Og from '@/assets/screens/og-home.webp'
@@ -45,7 +47,6 @@ import Tilde from '@/assets/screens/tilde-home.webp'
 import TildePhone from '@/assets/screens/tilde-phone.webp'
 import Vdiff from '@/assets/screens/vdiff-home.webp'
 import VdiffPhone from '@/assets/screens/vdiff-phone.webp'
-import EslintBasic from '@/content/project/eslint-config-basic/npm.webp'
 import EslintConfig from '@/content/project/eslint-config-santi020k/npm.webp'
 import PostLensEditor from '@/content/project/postlens/preview-editor.webp'
 import VoidHome from '@/content/project/void/home.webp'
@@ -214,7 +215,16 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
   ],
   [
     'eslint-config-basic',
-    { src: EslintBasic, en: 'The ESLint Config Basic package on npm.', es: 'El paquete ESLint Config Basic en npm.' }
+    {
+      src: EslintBasic,
+      en: 'The ESLint Config Basic site reads “Less setup. Clearer feedback.” beside the two lines of configuration it needs.',
+      es: 'El sitio de ESLint Config Basic con el lema «Less setup. Clearer feedback.» junto a las dos líneas de configuración que necesita.',
+      companion: {
+        src: EslintBasicPhone,
+        en: 'The same page in light mode on a phone, with the link to Pawl above the configuration.',
+        es: 'La misma página en modo claro en un celular, con el enlace a Pawl encima de la configuración.'
+      }
+    }
   ],
   [
     'eslint-config-santi020k',

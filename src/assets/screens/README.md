@@ -28,6 +28,7 @@ The build paths start in the parent folder. Captures are from December 16 unless
 | `dep-beacon` | `dep-beacon/apps/docs/dist` | Home with the lighthouse. |
 | `doppel` | `doppel/website/dist` | Home with the two badged Chrome icons. Build with `DOPPEL_PUBLISHED_VERSION` set. |
 | `edge` | `edge/apps/website/dist` | Home with the orange diamond, December 19. |
+| `eslint-config-basic` | <https://eslint.santi020k.com/> | Home of the released 3.9.0 docs, December 24. |
 | `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. |
 | `pawl` | `pawl/apps/docs/dist` | Home. The opening stays dark in both modes. |
 | `postlens` | `post-lens/apps/website/dist` | Light home. Its phone is the editor in `src/content/project/postlens/`. |
