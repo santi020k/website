@@ -10,7 +10,7 @@ pull request rather than growing a log here.
 2026. It includes the closing work from [#192](https://github.com/santi020k/website/pull/192): the
 v6.3.0 record, corrections to three posts and steadier browser tests. It also shortens four project
 names on the site to Quality, Stickers, OG and Auth, in English and Spanish, and gives Auth a fuller
-title for search results. Updates to the archived projects join it before the pull request.
+title for search results. The archived project pages have new screenshots and current package details.
 
 An earlier branch with the same name was merged in
 [#190](https://github.com/santi020k/website/pull/190) and published as v6.3.0. This one is new.
