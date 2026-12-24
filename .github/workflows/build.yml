@@ -109,6 +109,11 @@ jobs:
           task-cache-path: .turbo/cache
           task-cache-key: static
 
+      # `test:ci` runs `quality stack check` to hold the archived Lumen pins.
+      - name: Set up Quality
+        if: steps.changes.outputs.checks == 'true'
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+
       - name: Bind task cache to the resolved runtime
         if: steps.changes.outputs.checks == 'true'
         shell: bash
