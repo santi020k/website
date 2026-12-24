@@ -8,7 +8,7 @@ pull request rather than growing a log here.
 
 `release/v6.4.0` builds on [v6.3.0](archive/v6.3-release-readiness.md), published on December 24,
 2026. It shortens four project names on the site to Quality, Stickers, OG and Auth, in English and
-Spanish, and gives Auth a fuller title for search results. Three archived project pages have new
+Spanish, and gives Auth a fuller title for search results. Four archived project pages have new
 screenshots, and both ESLint config pages say that the packages are archived. The release also
 publishes the closing work already merged in [#192](https://github.com/santi020k/website/pull/192):
 the v6.3.0 record, corrections to three posts and steadier browser tests.
