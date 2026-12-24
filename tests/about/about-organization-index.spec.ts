@@ -89,7 +89,8 @@ for (const width of [390, 1000, 1440]) {
 
 test.describe('Organization band with a mouse', () => {
   // The band only pins for a mouse or trackpad; phones and tablets scroll the panels as a column.
-  test.use({ hasTouch: false, isMobile: false })
+  // A phone's pixel density would make this wide window nine times the work to draw.
+  test.use({ deviceScaleFactor: 1, hasTouch: false, isMobile: false })
 
   // A band held by `position: fixed` counts as a layout shift of the whole screen when it starts and
   // stops, although nothing moves for the reader. A sticky band doesn't. Only Chromium reports shifts;
