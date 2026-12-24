@@ -126,7 +126,7 @@ export const pageMessages = {
     en: 'One command and GitHub Action that coordinates native analyzers across Rust, Swift, Kotlin, JavaScript, and Astro repositories.',
     es: 'Un comando y una GitHub Action que coordinan analizadores nativos en repositorios Rust, Swift, Kotlin, JavaScript y Astro.'
   },
-  'uses.quality.link': { en: 'Explore quality', es: 'Explorar quality' },
+  'uses.quality.link': { en: 'Explore Quality', es: 'Explorar Quality' },
   'uses.pawl.body': {
     en: 'Shared lint and formatting standards for my JavaScript and TypeScript repositories, including this site.',
     es: 'Estándares compartidos de lint y formato para mis repositorios de JavaScript y TypeScript, incluido este sitio.'
@@ -136,7 +136,7 @@ export const pageMessages = {
     en: 'Deterministic Open Graph cards for every page of this site, cached by content and verified in CI.',
     es: 'Tarjetas Open Graph deterministas para cada página de este sitio, con caché según el contenido y verificadas en CI.'
   },
-  'uses.og.link': { en: 'Explore @santi020k/og', es: 'Explorar @santi020k/og' },
+  'uses.og.link': { en: 'Explore OG', es: 'Explorar OG' },
   'uses.tap.category': { en: 'Distribution', es: 'Distribución' },
   'uses.tap.body': {
     en: 'A personal Homebrew tap, so my macOS command-line tools install and upgrade with familiar brew commands.',
