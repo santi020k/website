@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { requireValue } from '../helpers/assertions'
 import { waitForReadingRuntime } from '../helpers/rendering'
 
 const article = '/blog/playwright-accessibility-checks-that-teams-keep-running/'
@@ -48,7 +49,9 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(holder.locator('[data-toc-count]')).toHaveText('3 of 6')
     const before = await page.locator(section).evaluate(element => element.getBoundingClientRect().top)
 
-    await summary.click()
+    // Press the bar where it is, as a reader does. In WebKit, `click()` first scrolls the page itself.
+    const bar = requireValue(await summary.boundingBox())
+    await page.mouse.click(bar.x + bar.width / 2, bar.y + bar.height / 2)
     await expect(opener).toHaveAttribute('open')
     expect(await page.locator(section).evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(before, 0)
     await holder.locator(`a[href="${nextSection}"]`).click()

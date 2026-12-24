@@ -142,6 +142,27 @@ test('the skip link moves past the replay to the toolkit', async ({ page }) => {
   await expect(page.locator('#tools-heading')).toBeInViewport()
 })
 
+test('Back returns to the same place below the replay', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/work/')
+  await expect(replayOf(page)).toHaveAttribute('data-mode', 'scrub')
+  const resume = page.locator('main a[href="/resume/"]').last()
+  const topOfLink = () => resume.evaluate(link => Math.round(link.getBoundingClientRect().top))
+
+  await resume.evaluate(link => {
+    link.scrollIntoView({ behavior: 'instant', block: 'center' })
+  })
+  const before = await topOfLink()
+
+  await resume.click()
+  await expect(page).toHaveURL('/resume/')
+  await page.goBack()
+  await expect(page).toHaveURL('/work/')
+  await expect(replayOf(page)).toHaveAttribute('data-mode', 'scrub')
+  await expect.poll(async () => Math.abs((await topOfLink()) - before)).toBeLessThanOrEqual(2)
+})
+
 test('phones play the replay once in view and can play it again', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })

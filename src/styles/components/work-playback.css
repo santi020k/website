@@ -53,6 +53,24 @@
   padding-bottom: 0;
 }
 
+/* The script sets the mode only after the browser or Astro has restored the scroll position, so
+   the page reserves the same space from its first layout. Without it, Back, a reload, or a link to
+   a section below the replay would land about two screens too high. Same query as SCRUB in
+   work-playback.ts. */
+@media screen and (scripting: enabled) and (min-width: 48rem) and (min-height: 40rem) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  :root:not([data-ui-motion="reduce"]) [data-work-playback] {
+    --playback-tail: 125svh;
+    height: calc(100svh + var(--roles) * 22svh + var(--playback-tail));
+    margin-top: calc(-5rem * var(--mono-bar-zoom));
+  }
+  :root:not([data-ui-motion="reduce"]) [data-work-band]:has([data-work-playback]) {
+    margin-bottom: calc(var(--mono-arc-max) - 100svh);
+    padding-bottom: 0;
+  }
+}
+
 [data-work-playback-sticky] {
   position: relative;
   isolation: isolate;
@@ -519,7 +537,7 @@
 
 [data-work-playback-years] {
   margin-left: 0.25rem;
-  color: hsl(0 0% 100% / 0.42);
+  color: hsl(0 0% 100% / 0.55);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
 }
