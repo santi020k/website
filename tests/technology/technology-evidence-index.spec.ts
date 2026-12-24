@@ -57,11 +57,11 @@ for (const theme of ['light', 'dark'] as const) {
     const links = index.getByRole('link')
 
     await expect(hero.getByRole('heading', { level: 1 })).toHaveText('React.js In practice.')
-    await expect(links).toHaveText(['7 Work experience', '6 Projects', '1 Community'])
+    await expect(links).toHaveText(['(01)Work experience(7), 7', '(02)Projects(6), 6', '(03)Community(1), 1'])
     await expect(hero.locator('[data-mono-stage-copy]')).toContainText(
       '14 entries across professional work, independent projects, and community.'
     )
-    await links.first().focus()
+    await hero.getByRole('link').first().focus()
     for (const link of await hero.getByRole('link').all()) {
       await expect(link).toBeFocused()
       await expect(link).toHaveCSS('outline-style', 'solid')
@@ -78,7 +78,8 @@ for (const theme of ['light', 'dark'] as const) {
         const overflowing = await hero.evaluate(element => {
           const bounds = element.getBoundingClientRect()
 
-          return [...element.querySelectorAll('h1, p, a')]
+          // The scene's cards are decorative and run off the stage's edges.
+          return [...element.querySelectorAll('h1, p, a:not([data-stage-card-face])')]
             .filter(copy => {
               const range = document.createRange()
 
@@ -126,7 +127,7 @@ test('Technology counts match rendered groups and omit unavailable destinations'
 
       await expect(heading).toHaveCount(1)
       expect(count).toBeGreaterThan(0)
-      await expect(link.locator('[data-technology-evidence-count]')).toHaveText(String(count))
+      await expect(link.locator('.mono-count')).toHaveText(`(${count})`)
     }
     await expect(page.locator('[data-sculpted-stat]')).toHaveCount(0)
   }

@@ -5,8 +5,9 @@ visual eras, with authentic desktop and mobile captures and usable archives.
 
 The page follows the v6 studio shape (`docs/monochrome-style-guide.md`,
 "Studio pages"). A `MonoStage` opens with the title, the introduction, and an
-Explore the versions pill. Its aside is a `ProfileIndex` of every era, oldest
-first, with each month and year and the current era marked. The stage meta
+Explore the versions pill. Its aside is a `StageIndex` of every era, oldest
+first, with each month and year and the current era marked, and their home pages
+stand in a `StageFan` that ends on the current one. The stage meta
 counts the chapters from the data, so the number never needs editing.
 
 The timeline sits on the page sheet under a `MonoHeading`, newest first. Each era

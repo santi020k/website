@@ -5,15 +5,16 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
-import ProfileIndex from '@/components/pages/profile/ProfileIndex.astro'
 import ProfileManifesto from '@/components/pages/profile/ProfileManifesto.astro'
 import ProfilePosts from '@/components/pages/profile/ProfilePosts.astro'
 import ProfileRows from '@/components/pages/profile/ProfileRows.astro'
 import ProfileStats from '@/components/pages/profile/ProfileStats.astro'
 import PageLayout from '@/layouts/Base.astro'
 
-import { getCachedPosts } from '@/utils/content'
+import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { getPostPath } from '@/utils/links'
 import { getPostSlug } from '@/utils/posts'
 
@@ -24,6 +25,8 @@ import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
+import { selectProjects } from '@/loaders/projects'
+import { windowStageCards } from '@/loaders/stage-cards'
 import { createAuthorSchema, createWebsiteSchemaReference, YEARS_OF_EXPERIENCE } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
@@ -91,6 +94,16 @@ const shippedSystems = [
     linkLabel: t('page.exploreLumenUi')
   }
 ]
+
+// The opening: the shipped systems around the command that runs them all.
+const stageCards = windowStageCards(
+  selectProjects(
+    await getCachedProjects(),
+    ['commitprompt', 'astro-doctor', 'quality', 'pawl', 'lumen-ui'],
+    'developer experience'
+  ),
+  pageLocale
+)
 
 const principles = [
   {
@@ -201,12 +214,13 @@ const breadcrumbs = [
         <ArrowExchange direction="up-right" />
       </a>
     </Fragment>
-    <ProfileIndex slot="aside" items={sections} label={t('page.onThisPage')} />
+    <StageIndex slot="aside" items={sections} label={t('page.onThisPage')} />
     <Fragment slot="meta">
       <span>{t('page.engineeringQuality')}</span>
       <span>{t('page.deliveryAutomation')}</span>
       <span>{t('page.teamSystems')}</span>
     </Fragment>
+    <StageFan slot="scene" cards={stageCards} cursor={t('page.viewCaseStudy')} shape="window" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

@@ -9,105 +9,6 @@
  * stay out of the Base bundle (and /es/ reuses the same page component).
  * ─────────────────────────────────────────────────────────────────────────── */
 
-/* ─── Stage index: the purposes, numbered, with counts (mirrors /portfolio/) ── */
-/* The titles stay plain text, without the hover roll, so a long Spanish title such as
-   "Herramientas de desarrollo" wraps with its count after the last word. */
-[data-projects-paths] {
-  --u: var(--mono-rem);
-  max-width: calc(30 * var(--u));
-  margin-top: calc(0.75 * var(--u));
-}
-
-[data-projects-paths] ol {
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid hsl(var(--line));
-  list-style: none;
-}
-
-[data-projects-paths] a {
-  display: grid;
-  grid-template-columns: calc(2.5 * var(--u)) minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 0.25rem calc(0.75 * var(--u));
-  min-height: 2.75rem;
-  padding-block: calc(0.875 * var(--u));
-  border-bottom: 1px solid hsl(var(--line));
-  color: hsl(var(--ink));
-  text-decoration: none;
-}
-
-[data-projects-path-index] {
-  padding-top: 0.3em;
-  color: hsl(var(--brand));
-  font-size: calc(0.75 * var(--u));
-  font-variant-numeric: tabular-nums;
-}
-
-[data-projects-path-copy] {
-  display: grid;
-  gap: 0.25rem;
-  min-width: 0;
-  /* At 200% text on a phone the copy column is narrower than a long word ("Experiments",
-     "Independent"): let words break instead of spilling past the row. */
-  overflow-wrap: anywhere;
-}
-
-[data-projects-path-title] {
-  color: hsl(var(--ink));
-  font-size: calc(1.25 * var(--u));
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-}
-
-[data-projects-path-title] .mono-count {
-  top: auto;
-  font-size: calc(0.75 * var(--u));
-  line-height: 1;
-  vertical-align: 0.5em;
-}
-
-[data-projects-path-description] {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-  line-height: 1.5;
-}
-
-[data-projects-path-arrow] {
-  display: grid;
-  place-items: center;
-  width: calc(2 * var(--u));
-  height: calc(2 * var(--u));
-  border-radius: 50%;
-  background: hsl(var(--canvas));
-  color: hsl(var(--ink));
-  transition:
-    background-color 280ms ease,
-    color 280ms ease,
-    translate 420ms var(--ease-mono);
-}
-
-[data-projects-path-arrow] svg {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-:root[data-theme="santi020k-dark"] [data-projects-path-arrow] {
-  background: hsl(var(--surface-strong));
-}
-
-[data-projects-paths] a:is(:hover, :focus-visible) [data-projects-path-arrow] {
-  background: hsl(var(--brand-solid));
-  color: #fff;
-  translate: 0 0.125rem;
-}
-
-[data-projects-paths] a:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 3px;
-}
-
 /* ─── Chapters ────────────────────────────────────────────────────────────── */
 [data-projects-group],
 [data-projects-toolkit] {
@@ -561,43 +462,14 @@
 
 /* Large text on a phone (200% at 320–390px): the index and arrow columns would squeeze the
    copy to a few characters, so they share a row above the copy, which takes the full width. */
-@container mono-stage (width < 16rem) {
-  [data-projects-paths] a {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-  }
-  [data-projects-path-index] {
-    grid-row: 1;
-    padding-top: 0;
-  }
-  [data-projects-path-arrow] {
-    grid-row: 1;
-    grid-column: 2;
-  }
-  [data-projects-path-copy] {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-  /* The title follows the stage's width, so "independientes" stays whole. */
-  [data-projects-path-title] {
-    font-size: min(calc(1.25 * var(--u)), 11cqi);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  [data-projects-path-arrow],
   [data-project-card-arrow] {
     transition: none;
-  }
-  [data-projects-paths] a:is(:hover, :focus-visible) [data-projects-path-arrow] {
-    translate: none;
   }
 }
 
 @media (forced-colors: active) {
-  [data-projects-path-arrow] {
-    border: 1px solid CanvasText;
-  }
   [data-project-card] {
     border: 1px solid CanvasText;
   }

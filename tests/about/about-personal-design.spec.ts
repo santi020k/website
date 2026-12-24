@@ -68,9 +68,9 @@ for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
 
-    const heading = page.locator('[data-about-stage-title]')
-    const guide = page.locator('[data-about-stage-index]')
-    const actions = page.locator('[data-about-stage-actions]')
+    const heading = page.locator('[data-about-hero] h1')
+    const guide = page.locator('[data-about-hero] [data-stage-index]')
+    const actions = page.locator('[data-about-hero] [data-mono-stage-actions]')
 
     await expect(heading).toBeInViewport({ ratio: 1 })
     await expect(actions).toBeInViewport({ ratio: 1 })
@@ -92,7 +92,7 @@ for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
 
       await expect(life.getByRole('heading', { level: 2 })).toHaveText(lifeHeading)
       await expect(
-        page.locator('[data-about-stage-index]').getByRole('link', { name: lifeLabel, exact: true })
+        page.locator('[data-about-hero] [data-stage-index]').getByRole('link', { name: lifeLabel, exact: true })
       ).toHaveAttribute('href', '#about-life')
       await expect(life.getByRole('link')).toHaveAttribute('href', travel)
       const photographs = page.locator('[data-about-stage-portrait], #about-life img')
@@ -168,7 +168,7 @@ for (const { route, locale, lifeLabel, lifeHeading, travel } of locales) {
             })
           )
 
-        const splitWords = await page.locator('[data-about-hero-heading]').evaluate(heading => {
+        const splitWords = await page.locator('[data-about-hero] h1').evaluate(heading => {
           const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
           const broken: string[] = []
           let node = walker.nextNode()
@@ -258,7 +258,9 @@ test.describe('About personal chapter without JavaScript', () => {
       await expect(page.locator('#about-recommendations blockquote')).toHaveText(
         getTestimonials(locale).map(({ quote }) => `“${quote}”`)
       )
-      const chapterLink = page.locator('[data-about-stage-index]').getByRole('link', { name: lifeLabel, exact: true })
+      const chapterLink = page
+        .locator('[data-about-hero] [data-stage-index]')
+        .getByRole('link', { name: lifeLabel, exact: true })
 
       // Complete the setup scroll before native activation starts its own smooth scroll.
       await chapterLink.scrollIntoViewIfNeeded()

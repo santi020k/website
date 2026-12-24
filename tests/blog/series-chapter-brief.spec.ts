@@ -52,7 +52,7 @@ for (const locale of ['en', 'es'] as const) {
 
         for (const [width, fontSize, stacked] of [
           [1440, '100%', false],
-          [1024, '100%', false],
+          [1024, '100%', true],
           [768, '100%', true],
           [390, '100%', true],
           [320, '200%', true]

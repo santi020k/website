@@ -3,7 +3,8 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
-import StagePaths from '@/components/molecules/StagePaths.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import ToolkitLanes, { type ToolkitLane } from '@/components/molecules/ToolkitLanes.astro'
 import ContactRows from '@/components/pages/contact/ContactRows.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
@@ -24,6 +25,7 @@ import { createProjectCollectionSchema, getUniqueTechnologiesWithCount } from '@
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import { posterStageCards } from '@/loaders/stage-cards'
 import { CAREER_START_YEAR, siteConfig } from '@/site.config'
 
 const pageLocale = getLocale(Astro.url.pathname)
@@ -130,17 +132,20 @@ const withoutStop = (text: string) => (text.endsWith('.') ? text.slice(0, -1) : 
 const chapters = [
   {
     count: workProjects.length,
-    description: withoutStop(t('page.theWorkOverTime')),
+    detail: withoutStop(t('page.theWorkOverTime')),
     href: '#experience',
-    title: t('work.chapterExperience')
+    label: t('work.chapterExperience')
   },
   {
     count: toolkitCount,
-    description: withoutStop(t('page.theToolsBehindTheWork')),
+    detail: withoutStop(t('page.theToolsBehindTheWork')),
     href: '#toolkit',
-    title: t('work.chapterToolkit')
+    label: t('work.chapterToolkit')
   }
 ]
+
+// Every client and role in the order it happened, so the row ends on today.
+const stageCards = posterStageCards([...workProjects].reverse(), pageLocale)
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', pageLocale) },
@@ -182,7 +187,8 @@ const workListSchema = createProjectCollectionSchema(
       <a class="mono-pill" href={localizePath(siteConfig.contact.resume, pageLocale)}><RollText>{t('page.openResume')}</RollText> <ArrowExchange direction="right" /></a>
       <a class="mono-text-link" data-text-link href={siteConfig.contact.linkedin} rel="noopener noreferrer" target="_blank"><span data-text-link-label><RollText>LinkedIn</RollText></span> <ArrowExchange /></a>
     </Fragment>
-    <StagePaths slot="aside" label={t('work.mono.paths')} paths={chapters} />
+    <StageIndex slot="aside" items={chapters} label={t('work.mono.paths')} />
+    <StageFan slot="scene" cards={stageCards} cursor={t('page.viewCaseStudy')} shape="poster" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-work-opening>

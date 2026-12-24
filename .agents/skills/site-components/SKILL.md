@@ -46,7 +46,8 @@ Data a page needs is loaded and shaped in `src/loaders/`, not in the page's fron
 | Article and project contents | `article/ReadingContents.astro` |
 | Mobile reading contents wrapper | `article/ReadingChapterOpener.astro` |
 | Supporting page opening (stage) | `molecules/MonoStage.astro` |
-| Chapter index in a stage's `aside` | `molecules/StagePaths.astro` |
+| Chapter index in a stage's `aside` | `molecules/StageIndex.astro` |
+| Fan of cards in a stage's `scene` | `molecules/StageFan.astro` (cards from `src/loaders/stage-cards.ts`) |
 | Article listings | `pages/blog/BlogPostIndex.astro` (newest post: `pages/blog/BlogLatest.astro`) |
 | Case study index | `pages/portfolio/PortfolioRows.astro` |
 | Independent project covers | `pages/projects/ProjectStack.astro` |

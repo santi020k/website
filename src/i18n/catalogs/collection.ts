@@ -142,10 +142,6 @@ export const collectionMessages = {
   'collection.capabilitiesIndex': { en: 'Capabilities index', es: 'Índice de capacidades' },
   'collection.caseStudies': { en: 'case studies', es: 'casos de estudio' },
   'portfolio.browseCommunity': { en: 'All community projects', es: 'Todos los proyectos comunitarios' },
-  'portfolio.communityDescription': {
-    en: 'React workshops and game nights with friends.',
-    es: 'Talleres de React y noches de juegos entre amigos.'
-  },
   'portfolio.communityLocation': { en: 'Medellín, Colombia', es: 'Medellín, Colombia' },
   'portfolio.communityLead': { en: 'There’s always room for one more.', es: 'Siempre cabe alguien más.' },
   'portfolio.communitySummary': {
@@ -174,10 +170,6 @@ export const collectionMessages = {
     es: 'Trabajo para clientes y productos: arquitectura, entrega y resultados medibles.'
   },
   'collection.clientWork': { en: 'Client work', es: 'Trabajo para clientes' },
-  'collection.commerceEsportsAndSportsMedia': {
-    en: 'Commerce, esports, and sports media.',
-    es: 'Comercio, esports y medios deportivos.'
-  },
   'collection.communityStory': { en: 'Community story', es: 'Historia de comunidad' },
   'collection.communityWork': { en: 'Community work', es: 'Trabajo comunitario' },
   'collection.completedExperiment': { en: 'Completed experiment', es: 'Experimento finalizado' },
@@ -469,10 +461,6 @@ export const collectionMessages = {
   },
   'collection.selective': { en: 'Selective', es: 'Específicas' },
   'collection.series': { en: 'Series', es: 'Series' },
-  'collection.sharedFoundationsAndPersonalProducts': {
-    en: 'Shared foundations and personal products.',
-    es: 'Bases compartidas y productos personales.'
-  },
   'collection.sharedFoundationsAndPracticalToolsFor': {
     en: 'Shared foundations and practical tools for building, checking, and shipping software.',
     es: 'Bases compartidas y herramientas prácticas para construir, revisar y entregar software.'

@@ -67,9 +67,10 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(navigation.getByRole('link')).toHaveCount(categories.length)
       for (const category of categories) {
         const count = await page.locator(`#${category.id} [data-project-card]`).count()
+        // A narrow index shows the counts without their short descriptions. The rolling label is a
+        // box of its own, so its name can end in a space.
         const link = navigation.getByRole('link', {
-          name: `${category.title} ${count} ${count === 1 ? 'project' : 'projects'}, ${category.kicker}`,
-          exact: true
+          name: new RegExp(`^${category.title} ?, ${count} ${count === 1 ? 'project' : 'projects'}$`, 'u')
         })
         await expect(link).toHaveAttribute('href', `#${category.id}`)
         await expect(link).not.toHaveAttribute('target', '_blank')

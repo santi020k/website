@@ -3,12 +3,14 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
 import BlogCounters from '@/components/pages/blog/BlogCounters.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedPosts } from '@/utils/content'
 import { getTagPath } from '@/utils/links'
+import { fanFromCenter } from '@/utils/stage-fan'
 import { getAllTags, getBlogTopicLabel } from '@/utils/tags'
 
 import '@/styles/pages/blog-indexes.css'
@@ -22,6 +24,7 @@ import Toggle from '@santi020k/lumen-astro/components/Toggle'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import { postStageCards } from '@/loaders/stage-cards'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
@@ -32,6 +35,31 @@ const topTag = allTags[0]
 // The index opens alphabetically, like a directory; "By count" restores the frequency order.
 const alphabeticalTags = [...allTags].sort(([a], [b]) =>
   getBlogTopicLabel(a, locale).localeCompare(getBlogTopicLabel(b, locale), locale)
+)
+
+// The opening: the most written-about topics, each under the cover of its newest post that no
+// other card shows.
+const shownPosts = new Set<string>()
+const stageCards = fanFromCenter(
+  allTags.slice(0, 5).flatMap(([tag, count]) => {
+    const post = posts.find(
+      ({ data, id }) => data.coverImage && data.tags.some(item => item === tag) && !shownPosts.has(id)
+    )
+    const [card] = post ? postStageCards([post], locale) : []
+
+    if (!post || !card) return []
+
+    shownPosts.add(post.id)
+
+    return [
+      {
+        ...card,
+        href: localizePath(getTagPath(tag), locale),
+        label: getBlogTopicLabel(tag, locale),
+        note: `(${count})`
+      }
+    ]
+  })
 )
 
 const breadcrumbs = [
@@ -84,13 +112,12 @@ const counters = [
       <a class="mono-pill" href="#tag-filter"><RollText>{t('collection.findATopic')}</RollText> <ArrowExchange direction="down" /></a>
       <a class="mono-text-link" data-text-link data-topic-series href={localizePath('/blog/series/', locale)}><span data-text-link-label><RollText>{t('topic.readingPath')}</RollText></span> <ArrowExchange direction="right" /></a>
     </Fragment>
-    <Fragment slot="aside">
-      <dl data-blog-stage-facts>
-        <div><dt>{allTags.length === 1 ? t('collection.topic') : t('collection.topics7')}</dt><dd data-topic-total>{allTags.length}</dd></div>
-        <div><dt>{posts.length === 1 ? t('collection.post') : t('collection.posts7')}</dt><dd>{posts.length}</dd></div>
-      </dl>
-      <a class="mono-text-link" data-text-link data-topic-return href={localizePath('/blog/', locale)}><ArrowExchange direction="left" /> <span data-text-link-label><RollText>{t('collection.backToBlog')}</RollText></span></a>
-    </Fragment>
+    <dl slot="aside">
+      <div><dt>{allTags.length === 1 ? t('collection.topic') : t('collection.topics7')}</dt><dd data-topic-total>{allTags.length}</dd></div>
+      <div><dt>{posts.length === 1 ? t('collection.post') : t('collection.posts7')}</dt><dd>{posts.length}</dd></div>
+    </dl>
+    <a slot="meta" class="mono-text-link" data-text-link data-topic-return href={localizePath('/blog/', locale)}><ArrowExchange direction="left" /> <span data-text-link-label><RollText>{t('collection.backToBlog')}</RollText></span></a>
+    <StageFan slot="scene" cards={stageCards} cursor={t('collection.browseTopics')} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

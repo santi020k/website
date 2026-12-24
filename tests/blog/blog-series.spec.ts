@@ -73,7 +73,7 @@ for (const locale of ['en', 'es'] as const) {
 
       for (const [width, size, sideBySide] of [
         [1440, '100%', true],
-        [1024, '100%', true],
+        [1024, '100%', false],
         [768, '100%', false],
         [390, '100%', false],
         [320, '200%', false]
@@ -83,18 +83,20 @@ for (const locale of ['en', 'es'] as const) {
           document.documentElement.style.fontSize = value
         }, size)
         const geometry = await page.locator('[data-mono-stage]').evaluate(element => {
+          const title = element.querySelector('h1')?.getBoundingClientRect()
           const intro = element.querySelector('[data-mono-stage-intro]')?.getBoundingClientRect()
           const totals = element.querySelector('dl[data-series-index-totals]')?.getBoundingClientRect()
-          if (!intro || !totals) throw new Error('Missing Series brief columns')
+          if (!title || !intro || !totals) throw new Error('Missing Series brief columns')
 
           return {
-            sideBySide: intro.left > totals.right,
-            stacked: intro.top > totals.bottom,
+            // The introduction stands beside the title on wide screens; the totals follow both.
+            sideBySide: intro.left >= title.right,
+            ordered: totals.top >= Math.max(title.bottom, intro.bottom),
             fits: [...element.querySelectorAll('h1,p,dt,dd')].every(copy => copy.scrollWidth <= copy.clientWidth + 1)
           }
         })
         expect(geometry.sideBySide).toBe(sideBySide)
-        expect(geometry.stacked).toBe(!sideBySide)
+        expect(geometry.ordered).toBe(true)
         expect(geometry.fits).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }

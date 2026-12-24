@@ -3,6 +3,8 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import ToolkitLanes from '@/components/molecules/ToolkitLanes.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PortfolioRows from '@/components/pages/portfolio/PortfolioRows.astro'
@@ -12,6 +14,7 @@ import PageLayout from '@/layouts/Base.astro'
 import { getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { collectionRelevanceSortProjects } from '@/utils/date'
+import { fanFromCenter } from '@/utils/stage-fan'
 import { sortTechnologyCountsByInterest } from '@/utils/technologies'
 
 import '@/styles/pages/projects.css'
@@ -21,6 +24,7 @@ import { type ProjectPurpose, projectPurposeIds, projectPurposes } from '@/data/
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import { windowStageCards } from '@/loaders/stage-cards'
 import { siteConfig } from '@/site.config'
 
 const locale = getLocale(Astro.url.pathname)
@@ -60,17 +64,17 @@ const projectLabel = (count: number) => (count === 1 ? t('collection.project') :
 // The (nn) index on the covers runs across every chapter, so each chapter starts where the last ended.
 const purposeGroups = visibleGroups.map((group, index) => ({
   ...group,
-  countLabel: `${group.projects.length} ${projectLabel(group.projects.length)}, `,
+  countLabel: `${group.projects.length} ${projectLabel(group.projects.length)}`,
   start: visibleGroups.slice(0, index).reduce((total, previous) => total + previous.projects.length, 0)
 }))
 
 const showcaseProjects = purposeGroups.flatMap(group => group.projects)
 const projectCount = showcaseProjects.length
-const firstYear = Math.min(
-  ...sideProjects.map(project => project.data.startingDate.getUTCFullYear()),
-  new Date().getFullYear()
-)
-const span = `${firstYear}–${new Date().getFullYear()}`
+// The opening: the most relevant products in their own windows.
+const stageCards = fanFromCenter(windowStageCards(sideProjects, locale))
+const currentYear = new Date().getFullYear()
+const firstYear = Math.min(...sideProjects.map(project => project.data.startingDate.getUTCFullYear()), currentYear)
+const span = firstYear === currentYear ? String(currentYear) : `${firstYear}–${currentYear}`
 // The toolkit: the six tools most in reach, then the rest of the top twenty-four.
 const allTechnologies = getUniqueTechnologiesWithCount(sideProjects)
 const technologies = sortTechnologyCountsByInterest(allTechnologies).slice(0, 24)
@@ -143,30 +147,22 @@ const projectsListSchema = createProjectCollectionSchema(
         <a class="mono-text-link" href="#archive"><RollText>{t('collection.archivedProjects')}</RollText> <ArrowExchange direction="down" /></a>
       )}
     </Fragment>
-    <nav slot="aside" aria-label={t('collection.browseProjectsByPurpose')} data-projects-paths>
-      <ol>
-        {purposeGroups.map((group, index) => (
-          <li>
-            <a href={`#${group.id}`}>
-              <span aria-hidden="true" data-projects-path-index>({String(index + 1).padStart(2, '0')})</span>
-              <span data-projects-path-copy>
-                <span data-projects-path-title>
-                  {group.title}<sup class="mono-count" aria-hidden="true">({group.projects.length})</sup>
-                </span>
-                <span data-projects-path-description>
-                  <span class="sr-only">{group.countLabel}</span>{group.kicker}
-                </span>
-              </span>
-              <span data-projects-path-arrow><ArrowExchange direction="down" /></span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <StageIndex
+      slot="aside"
+      items={purposeGroups.map(group => ({
+        count: group.projects.length,
+        countLabel: group.countLabel,
+        detail: group.kicker,
+        href: `#${group.id}`,
+        label: group.title
+      }))}
+      label={t('collection.browseProjectsByPurpose')}
+    />
     <Fragment slot="meta">
       <span>{t('collection.fromDeveloperFoundationsToEverydayApps')}</span>
       <span>{t('project.personalCount', { count: projectCount })}</span>
     </Fragment>
+    <StageFan slot="scene" cards={stageCards} cursor={tp('page.viewCaseStudy')} shape="window" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-projects-page>

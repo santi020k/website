@@ -65,7 +65,7 @@ for (const width of [320, 390, 768, 1440]) {
           const path = navigation.locator(`a[href="#${id}"]`)
           const count = await section.locator('[data-portfolio-row]').count()
 
-          await expect(path.locator('[data-portfolio-path-title] .sr-only')).toHaveText(`, ${count} case studies`)
+          await expect(path.locator('[data-stage-index-label] > .sr-only')).toHaveText(`, ${count} case studies`)
           await expect(path).not.toHaveAttribute('target', '_blank')
           expect(await path.evaluate(pathContentFits)).toBe(true)
           expect(await path.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44)

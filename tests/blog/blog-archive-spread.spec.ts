@@ -57,7 +57,7 @@ for (const locale of ['en', 'es'] as const) {
           document.documentElement.style.fontSize = `${value}%`
           await document.fonts.ready
         }, size)
-        expect(await overflowingCopy(hero, 'h1, p, a')).toEqual([])
+        expect(await overflowingCopy(hero, 'h1, p, a:not([data-stage-card-face])')).toEqual([])
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }
       await page.setViewportSize({ width: 1440, height: 1100 })
@@ -90,7 +90,7 @@ for (const locale of ['en', 'es'] as const) {
       await hero.getByRole('link').first().click()
       await expect(page).toHaveURL(`${prefix}/blog/`)
       await expect(page.locator('#blog-archive-title')).toHaveCount(0)
-      await expect(page.locator('[data-blog-stage-index]')).toBeVisible()
+      await expect(page.locator('[data-mono-stage] [data-stage-index]')).toBeVisible()
     })
   })
 }

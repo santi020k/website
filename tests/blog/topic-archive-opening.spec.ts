@@ -95,8 +95,8 @@ for (const locale of ['en', 'es'] as const) {
       const opening = page.locator('[data-mono-stage]')
       const note = opening.locator('[data-topic-archive-description]')
 
-      // The stage's introduction column holds the note to a reading measure.
-      await expect(opening.locator('[data-mono-stage-intro]')).toHaveCSS('max-width', /\d+(\.\d+)?px/u)
+      // The stage's introduction holds the note to a reading measure.
+      await expect(opening.locator('[data-mono-stage-copy]')).toHaveCSS('max-width', /\d+(\.\d+)?px/u)
       for (const [width, fontSize] of [
         [1440, 100],
         [768, 100],

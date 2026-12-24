@@ -3,9 +3,17 @@ import { Image } from 'astro:assets'
 import CityAfterDark from '@/assets/photos/home/city-after-dark-portrait.webp'
 import CityInTheClouds from '@/assets/photos/home/city-in-the-clouds.webp'
 import LastLight from '@/assets/photos/home/last-light.webp'
+import AndesFromAbove from '@/assets/photos/travel/andes-from-above.webp'
+import BalloonsAtSunrise from '@/assets/photos/travel/balloons-at-sunrise.webp'
+import BayAtNight from '@/assets/photos/travel/bay-at-night.webp'
+import FallsInTheMist from '@/assets/photos/travel/falls-in-the-mist.webp'
+import LakeAndIslands from '@/assets/photos/travel/lake-and-islands.webp'
+import RuinsAndPeak from '@/assets/photos/travel/ruins-and-peak.webp'
+import SkylineFromAbove from '@/assets/photos/travel/skyline-from-above.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import TravelIndex from '@/components/pages/travel/TravelIndex.astro'
 import TravelMap from '@/components/pages/travel/TravelMap.astro'
@@ -62,6 +70,18 @@ const photographs = [
   }
 ]
 
+// The opening: seven travel photographs as prints (assets/photos/travel/README.md), light and
+// dark in turn.
+const stageCards = [
+  SkylineFromAbove,
+  FallsInTheMist,
+  BayAtNight,
+  RuinsAndPeak,
+  BalloonsAtSunrise,
+  AndesFromAbove,
+  LakeAndIslands
+].map(image => ({ image }))
+
 const meta = {
   breadcrumbs: [
     { name: t('nav.home'), url: localizePath('/', pageLocale) },
@@ -93,6 +113,7 @@ const meta = {
         <div><dt>{label}</dt><dd><AnimatedNumber locale={pageLocale === 'es' ? 'es-419' : 'en-US'} value={value} /></dd></div>
       ))}
     </dl>
+    <StageFan slot="scene" cards={stageCards} shape="photo" />
   </MonoStage>
 
   <section id="travel-atlas" class="mono-sheet" aria-labelledby="travel-atlas-heading" data-mono-sheet data-travel-band>

@@ -2,69 +2,10 @@
 
 /* ─── v6 profile pages ─────────────────────────────────────────────────────────
  * Shared by /now/, /uses/, /developer-experience/, and /history/ through the components in
- * src/components/pages/profile/: the stage index, numbered rows, the dated post index, and
- * the counters. They sit inside the MonoStage opening and the white sheet that rises over it
+ * src/components/pages/profile/: numbered rows, the dated post index, and the counters.
+ * They sit inside the white sheet that rises over the MonoStage opening
  * (styles/components/mono-page.css), whose inline-size container is `mono-page`.
  * ─────────────────────────────────────────────────────────────────────────── */
-
-/* ─── Stage index: (01) Section, under the stage label ─────────────────────── */
-[data-profile-index] ol {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-profile-index] a {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 calc(0.75 * var(--u, 1rem));
-  min-height: max(2.75rem, calc(1.75 * var(--u, 1rem)));
-  max-width: 100%;
-  padding-block: 0.25rem;
-  color: hsl(var(--ink));
-  font-size: calc(0.875 * var(--u, 1rem));
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-/* Two rows of 44px targets read as a list, not a column of buttons. */
-@media (min-width: 52rem) {
-  [data-profile-index] a {
-    min-height: calc(1.75 * var(--u, 1rem));
-  }
-}
-
-[data-profile-index] .mono-count {
-  display: inline-block;
-  font-size: 0.75em;
-  line-height: 1;
-  vertical-align: 0.45em;
-}
-
-[data-profile-index-number] {
-  color: hsl(var(--brand));
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
-}
-
-[data-profile-index-detail] {
-  color: hsl(var(--ink-muted));
-  font-weight: 400;
-}
-
-[data-profile-index] a:hover [data-profile-index-label],
-[data-profile-index] a[data-current] [data-profile-index-label] {
-  color: hsl(var(--brand));
-}
-
-[data-profile-index] a:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 3px;
-}
 
 /* ─── Numbered rows ─────────────────────────────────────────────────────────── */
 [data-profile-rows],

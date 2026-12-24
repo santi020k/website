@@ -1,12 +1,12 @@
 ---
 import { type CollectionEntry, render } from 'astro:content'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
-import SplitText from '@santi020k/lumen-astro/components/SplitText'
-import { splitLumenText } from '@santi020k/lumen-core'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PostExplore from '@/components/pages/post/PostExplore.astro'
 import SeriesChapters from '@/components/pages/post/SeriesChapters.astro'
@@ -17,13 +17,13 @@ import { getSeriesTranslation, localizePost, localizeSeries } from '@/utils/cont
 import { getPostPath } from '@/utils/links'
 import { getReadingTime } from '@/utils/reading-time'
 
-import '@/styles/components/mono-page.css'
 import '@/styles/pages/post-series.css'
 
 import { getSeriesSummaries } from '@/data/series'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import { postStageCards } from '@/loaders/stage-cards'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
@@ -59,15 +59,16 @@ const metaTitle = series.data.seoTitle ?? series.data.title
 const metaDescription = series.data.seoDescription ?? series.data.description
 const heroTitle = series.data.title.trimEnd()
 const titleBody = /[.!?…]$/u.test(heroTitle) ? heroTitle.replace(/\.$/u, '') : heroTitle
-// The opening raises the title, then its stop, letter by letter on desktop
-// (styles/partials/openings.css).
-const titleLetters = splitLumenText(titleBody, { by: 'char' }).count
-const opening = { by: 'char', duration: 'scene', maxDelay: 500, stagger: 20, trigger: 'load' } as const
 const titleStop = heroTitle.endsWith('.') || !/[!?…]$/u.test(heroTitle)
 const firstPost = posts[0]
 const readingMinutes = posts.reduce((minutes, post) => minutes + getReadingTime(post.body), 0)
-const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
-const longestWord = Math.max(...heroTitle.split(/\s+/u).map(word => Array.from(graphemes.segment(word)).length), 4)
+// The opening: the first articles in reading order.
+const stageCards = posts.slice(0, 5).flatMap((post, index) =>
+  postStageCards([post], locale).map(card => ({
+    ...card,
+    label: `(${String(index + 1).padStart(2, '0')})`
+  }))
+)
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
@@ -110,55 +111,38 @@ const bridge = [
     title: metaTitle
   }}
 >
-  <!-- The MonoStage composition (molecules/MonoStage.astro), written out so an untranslated
-       series title keeps its English language on the Spanish route. -->
-  <section aria-labelledby="series-entry-heading" data-layout="split" data-mono-stage data-series-entry data-size="poster">
-    <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
-      <div data-mono-stage-lead>
-        <p class="mono-kicker"><span class="mono-label">{t('collection.series')}</span></p>
-        <div data-mono-stage-aside>
-          <a class="mono-text-link" data-series-entry-return href={localizePath('/blog/series/', locale)}>
-            <ArrowExchange direction="left" />
-            <RollText>{t('series.allSeries')}</RollText>
-          </a>
-        </div>
-      </div>
-
-      <div data-mono-stage-intro>
-        <div data-mono-stage-copy>
-          <p lang={seriesLang}>{series.data.description}</p>
-          <p lang={seriesLang} data-series-entry-cadence>{series.data.cadence}</p>
-        </div>
-        {firstPost && (
-          <div data-mono-stage-actions>
-            <a class="mono-pill" data-series-entry-first href={localizePath(getPostPath(firstPost.id), locale)}>
-              <RollText>{t('series.startFirstArticle')}</RollText>
-              <ArrowExchange direction="right" />
-            </a>
-            <a class="mono-text-link" data-series-entry-chapters href="#series-chapters">
-              <RollText>{postCount === 1 ? t('series.singleChapter') : t('series.allChapters', { total: postCount })}</RollText>
-              <ArrowExchange direction="down" />
-            </a>
-          </div>
-        )}
-      </div>
-
-      <div aria-hidden="true" data-mono-stage-dots><span /><span /><span /><span /></div>
-
-      <div data-mono-stage-meta>
-        <span data-series-entry-count>{t(postCount === 1 ? 'series.connectedArticle' : 'series.connectedArticles', { count: postCount })}</span>
-        <span>{t('series.readingEstimate', { minutes: readingMinutes })}</span>
-      </div>
-
-      <h1 aria-label={titleStop ? `${titleBody}.` : titleBody} id="series-entry-heading" class="mono-title" data-mono-stage-title lang={seriesLang}>
-        <SplitText {...opening} text={titleBody} />{titleStop && (
-          <span data-mono-stop><SplitText {...opening} offset={titleLetters} text="." /></span>
-        )}{(
-          <sup class="mono-count" aria-hidden="true">({postCount})</sup>
-        )}
-      </h1>
-    </div>
-  </section>
+  <MonoStage
+    count={postCount}
+    data-series-entry
+    headingId="series-entry-heading"
+    label={t('collection.series')}
+    lang={seriesLang}
+    title={titleStop ? `${titleBody}.` : titleBody}
+  >
+    <p lang={seriesLang}>{series.data.description}</p>
+    <p lang={seriesLang} data-series-entry-cadence>{series.data.cadence}</p>
+    {firstPost && (
+      <Fragment slot="actions">
+        <a class="mono-pill" data-series-entry-first href={localizePath(getPostPath(firstPost.id), locale)}>
+          <RollText>{t('series.startFirstArticle')}</RollText>
+          <ArrowExchange direction="right" />
+        </a>
+        <a class="mono-text-link" data-series-entry-chapters href="#series-chapters">
+          <RollText>{postCount === 1 ? t('series.singleChapter') : t('series.allChapters', { total: postCount })}</RollText>
+          <ArrowExchange direction="down" />
+        </a>
+      </Fragment>
+    )}
+    <a slot="aside" class="mono-text-link" data-series-entry-return href={localizePath('/blog/series/', locale)}>
+      <ArrowExchange direction="left" />
+      <RollText>{t('series.allSeries')}</RollText>
+    </a>
+    <Fragment slot="meta">
+      <span data-series-entry-count>{t(postCount === 1 ? 'series.connectedArticle' : 'series.connectedArticles', { count: postCount })}</span>
+      <span>{t('series.readingEstimate', { minutes: readingMinutes })}</span>
+    </Fragment>
+    <StageFan slot="scene" cards={stageCards} cursor={t('collection.readArticle')} shape="cover" />
+  </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-series-sheet data-mono-sheet-end>
     <RevealGroup

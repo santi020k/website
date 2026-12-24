@@ -3,6 +3,8 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PortfolioRows from '@/components/pages/portfolio/PortfolioRows.astro'
 import PageLayout from '@/layouts/Base.astro'
@@ -10,11 +12,15 @@ import PageLayout from '@/layouts/Base.astro'
 import { getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { collectionRelevanceSortProjects } from '@/utils/date'
+import { getPortfolioPath } from '@/utils/links'
+import { fanFromCenter } from '@/utils/stage-fan'
 
 import '@/styles/pages/portfolio.css'
 
+import { projectIllustrations } from '@/data/project-illustrations'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
 import { CAREER_START_YEAR } from '@/site.config'
 
 const locale = getLocale(Astro.url.pathname)
@@ -33,7 +39,6 @@ const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
 const collections = [
   {
     count: selectedWork.length,
-    description: t('collection.commerceEsportsAndSportsMedia'),
     href: localizePath('/work/', locale),
     id: 'selected-work',
     label: t('collection.clientWork'),
@@ -45,7 +50,6 @@ const collections = [
   },
   {
     count: selectedProjects.length,
-    description: t('collection.sharedFoundationsAndPersonalProducts'),
     href: localizePath('/projects/', locale),
     id: 'independent-builds',
     label: t('collection.independentBuilds'),
@@ -57,7 +61,6 @@ const collections = [
   },
   {
     count: community.length,
-    description: t('portfolio.communityDescription'),
     href: localizePath('/speaking/', locale),
     id: 'community',
     label: t('shared.community'),
@@ -69,6 +72,16 @@ const collections = [
   }
 ].filter(collection => collection.count > 0)
 
+// The opening: the stories that have their own illustration, the most relevant one in the middle.
+const stageCards = fanFromCenter(
+  allProjects
+    .flatMap(({ id }) => {
+      const illustration = projectIllustrations.get(id)
+
+      return illustration ? [{ href: localizePath(getPortfolioPath(id), locale), image: illustration.src }] : []
+    })
+    .slice(0, 5)
+)
 const caseStudyCount = collections.reduce((total, collection) => total + collection.count, 0)
 const caseStudyLabel = (count: number) => (count === 1 ? t('collection.caseStudy8') : t('collection.caseStudies'))
 
@@ -101,31 +114,21 @@ const breadcrumbs = [
       <a class="mono-pill" href={localizePath('/work/', locale)}><RollText>{t('collection.viewWorkHistory')}</RollText> <ArrowExchange direction="right" /></a>
       <a class="mono-text-link" href={localizePath('/projects/', locale)}><RollText>{t('collection.allIndependentProjects')}</RollText> <ArrowExchange direction="right" /></a>
     </Fragment>
-    <nav slot="aside" aria-label={t('collection.chooseACaseStudyCollection')} data-portfolio-paths>
-      <ol>
-        {collections.map((collection, index) => (
-          <li>
-            <a data-mono-row-fill href={`#${collection.id}`}>
-              <span aria-hidden="true" data-portfolio-path-index>({String(index + 1).padStart(2, '0')})</span>
-              <span data-portfolio-path-copy>
-                <span data-portfolio-path-title>
-                  <RollText>{collection.label}</RollText><sup class="mono-count" aria-hidden="true">({collection.count})</sup><span class="
-                    sr-only
-                  "
-                                                                                                                              >, {collection.count} {caseStudyLabel(collection.count)}</span>
-                </span>
-                <span data-portfolio-path-description>{collection.description}</span>
-              </span>
-              <span data-portfolio-path-arrow><ArrowExchange direction="down" /></span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <StageIndex
+      slot="aside"
+      items={collections.map(({ count, id, label }) => ({
+        count,
+        countLabel: `${count} ${caseStudyLabel(count)}`,
+        href: `#${id}`,
+        label
+      }))}
+      label={t('collection.chooseACaseStudyCollection')}
+    />
     <Fragment slot="meta">
       <span>{t('collection.problemDecisionsOutcome')}</span>
       <span>{t(caseStudyCount === 1 ? 'portfolio.selectedCaseStudy' : 'portfolio.selectedCaseStudies', { count: caseStudyCount })}</span>
     </Fragment>
+    <StageFan slot="scene" cards={stageCards} cursor={pageTranslator(locale)('page.viewCaseStudy')} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-portfolio-sheet>

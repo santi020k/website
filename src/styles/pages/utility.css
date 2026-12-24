@@ -22,30 +22,31 @@
 }
 
 /* ─── 404 ──────────────────────────────────────────────────────────────────── */
-/* Zero peeks through the middle digit in the stage's left column. The heading still names
-   the full error, and print and forced colors use its original typeset number. */
+/* The number stands on the curve of the sheet with Zero peeking through its middle digit, so the
+   title shows only the words. The heading still names the full error, and print and forced
+   colors use its original typeset number. */
 [data-not-found-number] {
   display: none;
 }
 
 @media screen and (forced-colors: none) {
+  .not-found-stage [data-mono-stage-title] {
+    --title-cap: 11;
+  }
+
   .not-found-stage [data-mono-stage-title] > [data-ui-split-text] {
     display: none;
   }
 
-  .not-found-stage [data-mono-stage-intro] {
-    align-self: center;
-  }
-
-  .not-found-stage [data-mono-stage-dots] {
-    margin-top: 2rem;
+  .not-found-stage [data-mono-stage-soft] {
+    color: hsl(var(--ink));
   }
 
   [data-not-found-number] {
     display: block;
-    width: min(100%, calc(27.5 * var(--u)));
-    /* Align the first four with the label, allowing for the studio backdrop. */
-    margin-left: max(-5.4%, calc(-1.4 * var(--u)));
+    width: min(46cqi, calc(52 * var(--u)));
+    /* The artwork leaves room under the floor shadow; the curve takes it. */
+    margin: 0 auto -2.25cqi;
     /* Blend against the stage even while its entrance animation isolates the artwork. */
     background: hsl(var(--surface));
   }
@@ -56,6 +57,7 @@
 
   /* Crop the empty space above and below the digits, keeping the floor shadow. */
   [data-not-found-number] img {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 1.98;
@@ -80,22 +82,15 @@
 
   @container mono-stage (width < 52rem) {
     [data-not-found-number] {
-      width: min(77%, 21rem);
-      margin-left: -4%;
-    }
-
-    .not-found-stage [data-mono-stage-dots] {
-      margin-top: 0;
-    }
-
-    .not-found-stage [data-mono-stage-title] {
-      font-size: min(13.25cqi, var(--stage-word-limit));
+      width: 92cqi;
+      margin-bottom: -4.5cqi;
     }
   }
 }
 
 [data-not-found-path] {
   display: flex;
+  grid-column: 1 / 4;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 0.75rem;
@@ -123,17 +118,16 @@
 }
 
 [data-not-found-code] {
-  margin-left: auto;
+  grid-column: 4;
   color: hsl(var(--ink-soft));
   font-variant-numeric: tabular-nums;
 }
 
 /* ─── Offline ──────────────────────────────────────────────────────────────── */
 [data-offline-notes] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem var(--mono-gutter);
-  width: 100%;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -143,6 +137,14 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.5rem;
+}
+
+@container mono-stage (width < 52rem) {
+  [data-offline-notes] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
 }
 
 [data-offline-notes] li > span {

@@ -182,12 +182,12 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    /about/ and the shared studio and article stages use the same marks. Each letter rises once in under a second at full opacity; the
    heading's accessible name is the plain name. Reduced motion and client navigation skip
    the entrance.
-   On desktop with motion the stage pins and shrinks into a card over a wall of work, after
-   the reference's hero columns. Four columns of browser-framed screens, the PostLens pair,
-   travel photographs, and case study illustrations drift in opposite directions, faster while
+   On desktop with motion the stage pins and shrinks into a card over four columns of
+   illustrations from projects and articles. They drift in opposite directions, faster while
    scrolling and paused off screen. The card covers most of the middle columns. Keep the
-   PostLens pair on the left and choose subjects that read at a glance for the outer edges.
-   Phones and reduced motion never show or load the wall.
+   PostLens lens on the left and the RoadScore car on the right, with each subject near
+   the exposed edge. Use one illustration per frame. Phones and reduced motion never
+   show or load the wall.
 2. **Sheet** (white, arc top and bottom): trusted-by logos as one quiet row, sized by where
    their ink sits (equal area, lighter for heavy strokes, centered past file padding) with a
    `logoScale` override in `profile.ts` for marks that still read loud or quiet (VOID, PADS,
@@ -241,8 +241,8 @@ drifting mosaic (`home-stage.ts`), the `/about/` chapters rail (`about-rail.ts`)
 it. The first two run on desktop with motion allowed; the replay scrubs from 48rem wide and
 40rem tall with motion allowed, and plays once on smaller screens.
 
-Every page opening runs in CSS (`src/styles/partials/openings.css`): home's and `/about/`'s
-letters are server-rendered spans numbered with `--i`; other stage titles use `SplitText` with
+Every page opening runs in CSS (`src/styles/partials/openings.css`): home's letters are
+server-rendered spans numbered with `--i`; other stage titles use `SplitText` with
 `trigger="load"` on desktop. Statements and introductions rise whole (`mono-copy-rise`), details
 follow, and the column marks type in before the last one blinks as the caret. Below 64rem stage
 titles also rise whole, so the largest text paints with the first frame; the rise starts faint
@@ -265,7 +265,7 @@ lifts is cleared by its failsafe.
 ## Work
 
 The studio page shape in four moves: the `MonoStage` opening (`Selected work.`, the career span,
-and a numbered index of the two chapters, `molecules/StagePaths.astro`); a white sheet with the
+a numbered index of the two chapters, and the client covers in a fan); a white sheet with the
 numbers and the experience rows; a night band where the career replays; and a second sheet that
 climbs over the finished replay with the toolkit and the ways on. The rows come first, so a
 visitor reaches roles and case studies within two screens, and they end on the first role, where
@@ -309,17 +309,12 @@ same career:
 
 ## About
 
-1. **Stage**: the same four-column grid as the home stage. The profile index (numbered
-   links to each section) sits at the left in two columns, or one on tablets. The introduction, actions, a live availability
-   line, and LinkedIn and GitHub sit at the right. Below come the dot row and a meta row
-   (portrait, name and handle, role, place, and the coding and professional years, as on
-   the home stage). "Engineer. Maker. / Always curious." runs across the grid at poster
-   scale, with the second line in soft ink and a violet period. The size follows the
-   longest line and word (`--title-line`, `--title-word`), so the longer Spanish line
-   still fits. Letters are grouped into words, so narrow stages wrap between words, and
-   each word is its own rising mask. Below 36rem the portrait and title lead, followed by
-   the introduction and actions. The four marks separate the introduction from the profile
-   index, which stacks below 22rem.
+1. **Stage** (`AboutStage.astro`): the shared `MonoStage`. "Engineer. Maker. / Always
+   curious." leads, with the introduction, actions, and a live availability line in the
+   fourth column. The seven sections stand under the column marks, followed by a row of
+   facts: portrait, name and handle, and role; place; the coding and professional years, as
+   on the home stage; and LinkedIn and GitHub. The scene is a fan of photographs and
+   community artwork with Santiago in the middle.
 2. **Chapters** (`#about-organizations`): a night band that rises over the stage on its own
    arc and flattens. The organizations appear in chronological order as large panels. Each
    panel shows the project's cover (the landscape cover from 64rem, the portrait cover
@@ -389,26 +384,38 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
 </PageLayout>
 ```
 
-- `MonoStage` (`src/components/molecules/`): the whitesmoke opening under the transparent bar,
-  with a parenthetical label, a poster title with a violet period and an optional count, a
-  soft second line, the introduction and actions, an aside, the column marks, and a meta row.
-  Layouts are `split` (default) and `center`. Sizes are `poster` and `display` (for long
-  titles). The size follows the longest word, so Spanish titles still fit.
+- `MonoStage` (`src/components/molecules/`): the whitesmoke opening under the transparent bar.
+  From 72rem the label and the poster title (violet period, optional count, soft second line)
+  take three of the four columns, and the introduction and actions take the fourth. The four
+  column marks head the strip below: the `aside` under the first three and the `meta` facts
+  under the last. Four entries, or seven and more, fill the row, so the facts take a row of
+  their own. The `scene` slot stands behind the curve of the sheet. The title follows its
+  longest word and line, so Spanish titles still fit, and a one-line title is set larger.
+- `StageIndex`: the numbered links in the `aside`, with an optional count and a short detail.
+- `StageFan`: the scene. Cards stand on the arc and close into a level row while the scroll
+  flattens the curve. Each page shows what it holds: product windows (projects, developer
+  experience), post covers (blog, topics, series), client covers (work), talk titles as
+  posters (speaking), brand marks (technologies), photographs (about, travel, contact),
+  country outlines (travel notebooks), and earlier home pages (history). The cards repeat
+  links from the sections below, so they stay hidden from assistive technology and out of
+  the tab order; portraits carry `alt`, which exposes them. Choose cards in
+  `src/loaders/stage-cards.ts` and place the first ones in the middle with `fanFromCenter`:
+  a phone keeps only the middle three. Reduced motion shows the open fan.
+- Legal pages, offline, and the sent page stay typographic. 404 stands its artwork on the curve.
 - `MonoHeading`: a section label, a display title with a count, and an aside on the baseline.
   The longest word fits the space left after the gutters and the aside. Below 52rem the
   aside moves underneath and the full column becomes available to the title.
 - `src/styles/components/mono-page.css`: the main reset, the stage, the white sheet that rises
   on the shared arc (`[data-mono-page-sheet]`), and a night band (`[data-mono-page-band]`).
-- Every studio stage opens in CSS (`openings.css`) with home's and `/about/`'s rhythm: the title
+- Every studio stage opens in CSS (`openings.css`) with home's rhythm: the title
   rises letter by letter (Lumen's `SplitText`), the introduction rises whole, the label, aside,
   actions, and meta follow, and the column marks type in before the last one blinks as the
   caret. It covers `MonoStage`, the article stage, the case-study stage, and the series stage.
   Below 64rem the title rises whole too (`mono-copy-rise`): it is the largest text on a phone, so it paints with the first frame. Below 52rem the
   marks stay as four across, like home on phones; the article stage swaps them for its meta
   hairline there.
-- Below 52rem `MonoStage` shows the label and title first, then the aside, introduction, and
-  actions, so the page's name is in the first screen. Only the title moves (CSS `order`), so the
-  tab order matches the page.
+- Below 72rem the introduction and actions follow the title. Below 52rem the index wraps in rows
+  of 44px targets and shows counts without their details.
 - `/resume/` is the PDF source: its stage has the same column
   marks and a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for
   the greeting and skips client navigation and reduced motion.
@@ -506,7 +513,7 @@ metadata.
 - **Stack** (the blog index, each blog archive page, and /travel/): the same stage title at left
   with up to three 16:9 frames stepping down to the left, the newest in front, each with a
   stage-colored edge. The blog shows the covers of that page's newest posts; /travel/ shows three
-  of the graded hero-wall travel photos. Those photos name no place, so country notebooks stay
+  of the graded travel photos. Those photos name no place, so country notebooks stay
   typographic.
 - **Cover** (posts, series, and case studies without a product capture): the title at display size
   at lower left, on up to six lines, and the blog cover, the series' first article's cover, or the

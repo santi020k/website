@@ -378,7 +378,7 @@ for (const [width, layout] of [
 }
 
 for (const width of [1024, 1440]) {
-  test(`Speaking keeps its speaker profile row above the desktop title at ${width}px`, async ({ page }) => {
+  test(`Speaking keeps its speaker profile row under the desktop title at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/speaking/', '100%')
@@ -386,8 +386,8 @@ for (const width of [1024, 1440]) {
     const profile = await page.getByRole('complementary', { name: 'Speaker profile' }).boundingBox()
     expect(heading).not.toBeNull()
     expect(profile).not.toBeNull()
-    // The profile is the stage's meta row: it spans the sheet under the column marks, above the title.
-    expect((profile?.y ?? Number.POSITIVE_INFINITY) + (profile?.height ?? 0)).toBeLessThanOrEqual(heading?.y ?? 0)
+    // The profile stands in the stage's strip: it spans the column marks, under the title.
+    expect(profile?.y ?? 0).toBeGreaterThanOrEqual((heading?.y ?? Number.POSITIVE_INFINITY) + (heading?.height ?? 0))
     expect(profile?.width).toBeGreaterThanOrEqual((heading?.width ?? Number.POSITIVE_INFINITY) - 1)
     await expectVisibleCopyOnScreen(page.locator('main'))
   })

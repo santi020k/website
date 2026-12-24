@@ -86,23 +86,32 @@ for (const theme of ['light', 'dark']) {
   })
 }
 
-test('phone widths use touch-sized chapter rows and a stacked current exhibit', async ({ page }) => {
+test('phone widths use touch-sized chapter links and a stacked current exhibit', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/history/')
 
   const chapters = page.getByRole('navigation', { name: 'Jump to a design era' })
   await expect(chapters.getByRole('link')).toHaveCount(6)
-  const chapterRows = await chapters.getByRole('link').evaluateAll(links =>
+  const chapterLinks = await chapters.getByRole('link').evaluateAll(links =>
     links.map(link => {
-      const { x, height } = link.getBoundingClientRect()
+      const { height, left, right, top } = link.getBoundingClientRect()
 
-      return { x, height }
+      return { height, left, right, top }
     })
   )
 
-  expect(chapterRows).toHaveLength(6)
-  expect(new Set(chapterRows.map(row => row.x)).size).toBe(1)
-  expect(chapterRows.every(row => row.height >= 44)).toBe(true)
+  expect(chapterLinks).toHaveLength(6)
+  // The links wrap in reading order: each one follows the last on its row or starts the next row.
+  expect(
+    chapterLinks.slice(1).every((link, index) => {
+      const previous = chapterLinks[index]
+
+      return previous && (link.left >= previous.right || link.top >= previous.top + previous.height - 1)
+    })
+  ).toBe(true)
+  expect(chapterLinks.every(link => link.left >= 0 && link.right <= 390)).toBe(true)
+  // A phone's scale leaves fractions of a pixel in the measured height.
+  expect(chapterLinks.every(link => Math.round(link.height) >= 44)).toBe(true)
 
   const exhibit = page.locator('#v6 [data-history-era-captures]')
   const desktopBottom = await exhibit
@@ -133,7 +142,7 @@ test.describe('History chapters without JavaScript', () => {
       await waitForFonts(page)
       const broken = await page
         .locator(
-          '[data-profile-index], [data-history-era] h2, [data-history-era-captures] figcaption, [data-history-note-copy]'
+          '[data-stage-index], [data-history-era] h2, [data-history-era-captures] figcaption, [data-history-note-copy]'
         )
         .evaluateAll(elements => {
           const failures: string[] = []

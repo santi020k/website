@@ -3,6 +3,8 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import BlogCounters from '@/components/pages/blog/BlogCounters.astro'
 import BlogExploreRows from '@/components/pages/blog/BlogExploreRows.astro'
 import { createTechnologyWriting, getTechnologyFirstYears } from '@/components/pages/blog/technology-writing'
@@ -11,6 +13,7 @@ import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { getTechnologyPath, getTechnologySlug } from '@/utils/links'
+import { fanFromCenter } from '@/utils/stage-fan'
 import { sortTechnologyCountsByInterest } from '@/utils/technologies'
 
 import '@/styles/pages/blog-indexes.css'
@@ -22,6 +25,7 @@ import MotionGroup from '@santi020k/lumen-astro/components/MotionGroup'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 
 import { createTechnologyLinks, getTechnologyEntryCounts } from '@/data/project'
+import { technologyIcons } from '@/data/technology-icons'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -67,6 +71,19 @@ const technologyGroups = [
     title: t('collection.selective')
   }
 ].filter(group => group.items.length > 0)
+
+// The opening: the marks of the technologies used most, the most frequent one in the middle.
+const stageCards = fanFromCenter(
+  [...coreTechnologies, ...regularTechnologies]
+    .flatMap(([technology]) => {
+      const icon = technologyIcons.get(getTechnologySlug(technology))
+
+      return icon
+        ? [{ href: localizePath(technologyLinks.href(technology) ?? getTechnologyPath(technology), locale), icon }]
+        : []
+    })
+    .slice(0, 9)
+)
 
 const columns = [p('page.technology'), t('collection.portfolio'), t('collection.posts'), p('page.since')]
 const mostRecurring = technologies[0]
@@ -139,19 +156,17 @@ const meta = {
       <a class="mono-text-link" data-text-link href={localizePath('/work/', locale)}><span data-text-link-label><RollText>{t('collection.browseWork')}</RollText></span> <ArrowExchange direction="right" /></a>
       <a class="mono-text-link" data-text-link href={localizePath('/portfolio/', locale)}><span data-text-link-label><RollText>{t('collection.portfolio')}</RollText></span> <ArrowExchange direction="right" /></a>
     </Fragment>
-    <nav slot="aside" aria-label={t('collection.browseTechnologyGroups')} data-blog-stage-index data-technology-group-navigation>
-      <ol>
-        {technologyGroups.map((group, index) => (
-          <li>
-            <a href={`#technology-group-${index}`}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <RollText>{localizeCollectionSource(locale, group.title)}</RollText>
-              <span data-technology-shortcut-meta>({group.items.length}) · {group.recurrence}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <StageIndex
+      slot="aside"
+      items={technologyGroups.map(({ items, recurrence, title }, index) => ({
+        count: items.length,
+        detail: recurrence,
+        href: `#technology-group-${index}`,
+        label: localizeCollectionSource(locale, title)
+      }))}
+      label={t('collection.browseTechnologyGroups')}
+    />
+    <StageFan slot="scene" cards={stageCards} cursor={t('collection.exploreTheEvidence')} shape="tile" />
   </MonoStage>
 
   <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
@@ -280,7 +295,7 @@ data-technology-evidence-paths
       const statusUnit = status?.querySelector('[data-technology-result-unit]')
       const statusSuffix = status?.querySelector('[data-technology-result-suffix]')
       const empty = document.querySelector<HTMLElement>('[data-technologies-empty]')
-      const shortcuts = document.querySelector<HTMLElement>('[data-technology-group-navigation]')
+      const shortcuts = document.querySelector<HTMLElement>('[data-mono-stage] [data-stage-index]')
       const matches = document.querySelector<HTMLElement>('[data-technology-matches]')
       const matchesList = matches?.querySelector<HTMLElement>('[data-technology-matches-list]')
       const matchesQuery = matches?.querySelector<HTMLElement>('[data-technology-match-query]')
@@ -341,7 +356,8 @@ data-technology-evidence-paths
 
         groups.hidden = searching
 
-        if (shortcuts) shortcuts.hidden = searching
+        // The index keeps its row, so the search field stays in place while typing.
+        if (shortcuts) shortcuts.style.visibility = searching ? 'hidden' : ''
 
         empty.hidden = visibleTotal > 0
 

@@ -268,7 +268,7 @@ test('keyboard focus exchanges the arrow and keeps native link navigation', asyn
 
 test('downward and shared button arrows preserve their direction and reduced-motion behavior', async ({ page }) => {
   for (const { path, selector, direction } of [
-    { path: '/work/', selector: '[data-stage-paths] a', direction: 'down' },
+    { path: '/travel/', selector: '[data-mono-stage-actions] a', direction: 'down' },
     { path: '/blog/', selector: '[data-pager-next]', direction: 'right' },
     { path: '/speaking/', selector: '[data-speaking-brief] a.mono-pill', direction: 'up-right' }
   ]) {

@@ -3,20 +3,15 @@
 /* Styles used only by a blog series overview (src/pages/blog/series/[slug].astro, which /es/
  * reuses). The series index has its own route and stylesheet.
  *
- * v6 series: the MonoStage composition (components/mono-page.css) with the series label and a
- * way back to every series at the left, the description, cadence, and the first article as a
- * pill at the right, the dots, the length and reading estimate, and the poster title with the
- * article count. One white sheet follows with the preface beside its focus areas, the articles
+ * v6 series: the shared MonoStage with the article count beside the title, the description,
+ * cadence, and first article at the right, a way back to every series, the length and reading
+ * estimate, and the first covers in reading order. One white sheet follows with the preface beside its focus areas, the articles
  * in reading order as numbered index rows, and the reading bridge as big explore rows
  * (styles/pages/post-explore.css). */
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
 [data-series-entry] [data-mono-stage-copy] > [data-series-entry-cadence] {
   max-width: calc(30 * var(--u));
-}
-
-[data-series-entry] [data-mono-stage-aside] {
-  margin-top: 0.25rem;
 }
 
 [data-series-entry] [data-mono-stage-aside] .mono-text-link,
@@ -408,11 +403,4 @@ a[data-focus-row]:focus-visible {
   [data-series-chapter]:has(a:focus-visible) {
     outline-color: Highlight;
   }
-}
-
-/* The title's count sits on the cap height of the last line rather than in the gap above it, so
-   a wrapped title never runs it into the line before. */
-[data-series-entry] [data-mono-stage-title] .mono-count {
-  position: relative;
-  top: 0.85em;
 }

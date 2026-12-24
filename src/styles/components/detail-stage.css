@@ -7,11 +7,17 @@
 }
 
 [data-detail-stage] [data-mono-stage-grid] {
+  grid-template-rows: none;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-items: start;
   row-gap: 0;
   text-align: center;
+}
+
+/* Everything follows in order here; the shared stage places these by row beside its title. */
+[data-detail-stage] :is([data-mono-stage-lead], [data-mono-stage-title], [data-mono-stage-intro]) {
+  grid-row: auto;
 }
 
 [data-detail-stage] [data-detail-bar] {
@@ -53,7 +59,9 @@
 [data-mono-stage][data-detail-stage] h1[data-mono-stage-title] {
   --title-size: min(calc(6 * var(--u)), 7.5cqi);
   --title-space: calc(100cqi - 2 * var(--mono-gutter));
+  grid-column: 1 / -1;
   max-width: min(100%, 15em);
+  margin: 0;
   font-size: min(var(--title-size), calc(var(--title-space) / (var(--title-word) * 0.6)));
   line-height: 0.98;
   letter-spacing: -0.05em;
@@ -66,6 +74,7 @@
 }
 
 [data-detail-stage] [data-mono-stage-intro] {
+  grid-template-columns: minmax(0, 1fr);
   grid-column: 1 / -1;
   justify-items: center;
   gap: calc(1.25 * var(--u));
@@ -86,6 +95,21 @@
 
 [data-detail-stage] [data-mono-stage-actions] {
   justify-content: center;
+  gap: calc(0.75 * var(--u)) calc(1.5 * var(--u));
+}
+
+/* An article's imprint: its topics and series on a row of their own. */
+[data-detail-stage] [data-mono-stage-meta] {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem var(--mono-gutter);
+  min-height: 0;
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 @container mono-stage (width < 52rem) {

@@ -10,33 +10,9 @@
  * ─────────────────────────────────────────────────────────────────────────── */
 
 /* ─── Stage extras ──────────────────────────────────────────────────────────── */
-[data-blog-stage-index] ol {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-blog-stage-index] a {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(0.75 * var(--u));
-  /* The 44px target every other studio control keeps. */
-  min-height: max(2.75rem, calc(1.75 * var(--u)));
-  color: hsl(var(--ink));
-  font-size: calc(0.875 * var(--u));
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-[data-blog-stage-index]:where(:not([data-technology-group-navigation])) a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  height: 100%;
-  padding-block: 0.375rem;
-  overflow-wrap: anywhere;
+/* The counts share their lowercase labels with running text. */
+[data-mono-stage-aside] dt::first-letter {
+  text-transform: uppercase;
 }
 
 [data-stack-connections-list] a {
@@ -51,23 +27,8 @@
   text-decoration: none;
 }
 
-/* Pair the short links on the blog. The technology guide also has a
-   description per row, so it keeps the full width. */
-[data-blog-stage-index]:where(:not([data-technology-group-navigation])) li {
-  border-top: 1px solid hsl(var(--line));
-}
-
-@container mono-stage (width >= 22rem) {
-  [data-blog-stage-index]:where(:not([data-technology-group-navigation])) ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--mono-gutter);
-  }
-}
-
+/* The feed link shares a row with the actions on a phone. */
 @container mono-stage (width < 52rem) {
-  [data-mono-stage-grid]:has([data-blog-stage-feed]) {
-    row-gap: 1rem;
-  }
   [data-mono-stage-grid]:has([data-blog-stage-feed]) [data-mono-stage-actions] {
     gap: 0.25rem 1rem;
   }
@@ -741,37 +702,6 @@ a[data-pager-previous]:hover {
   }
 }
 
-/* ─── Stage facts: two or three big numbers under the label ─────────────────── */
-[data-blog-stage-facts] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem calc(3 * var(--u));
-  margin: calc(0.5 * var(--u)) 0 0;
-}
-
-[data-blog-stage-facts] > div {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-[data-blog-stage-facts] dt {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-  line-height: 1.45;
-}
-
-[data-blog-stage-facts] dd {
-  order: -1;
-  margin: 0;
-  color: hsl(var(--ink));
-  font-size: clamp(2.5rem, 4vw, calc(4 * var(--u)));
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
 /* ─── Explore rows (as on /about/) ──────────────────────────────────────────── */
 [data-blog-explore-list] {
   margin: 0;
@@ -1235,26 +1165,6 @@ a[data-pager-previous]:hover {
 }
 
 /* ─── Technologies: a table of tools with labeled columns ───────────────────── */
-[data-technology-shortcut-meta] {
-  color: hsl(var(--ink-muted));
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-/* Make room for the frequency description below its group name at enlarged text sizes. */
-@container mono-stage (width < 24rem) {
-  [data-technology-group-navigation] a {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-items: start;
-    row-gap: 0;
-    padding-block: 0.375rem;
-  }
-
-  [data-technology-shortcut-meta] {
-    grid-column: 2;
-  }
-}
 
 [data-technology-index] {
   container: technology-index / inline-size;
@@ -1399,11 +1309,7 @@ a[data-pager-previous]:hover {
   text-decoration: none;
 }
 
-[data-blog-stage-index] a:hover {
-  color: hsl(var(--brand));
-}
-
-:is([data-blog-stage-index], [data-mono-stage-meta]) a:focus-visible {
+[data-mono-stage-meta] a:focus-visible {
   outline: 2px solid hsl(var(--ink));
   outline-offset: 3px;
 }
@@ -1569,49 +1475,6 @@ a[data-pager-previous]:hover {
 }
 
 /* ─── Technology archive ────────────────────────────────────────────────────── */
-[data-technology-evidence-index] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem calc(2.5 * var(--u));
-}
-
-[data-technology-evidence-link] {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  column-gap: 0.5rem;
-  color: hsl(var(--ink));
-  text-decoration: none;
-}
-
-[data-technology-evidence-count] {
-  grid-column: 1 / -1;
-  font-size: clamp(2.5rem, 4vw, calc(4 * var(--u)));
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-[data-technology-evidence-label] {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-}
-
-[data-technology-evidence-link] [data-arrow-exchange] {
-  width: 0.875rem;
-  height: 0.875rem;
-  color: hsl(var(--brand));
-}
-
-[data-technology-evidence-link]:hover [data-technology-evidence-count] {
-  color: hsl(var(--brand));
-}
-
-[data-technology-evidence-link]:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 3px;
-}
 
 /* Entries as "related work" rows: a small frame, the name with its year stamp, the role
    and summary, the stack, and the span. */
@@ -1655,12 +1518,6 @@ a[data-pager-previous]:hover {
 
 [data-technology-columns] > span:not(:first-child) {
   text-align: end;
-}
-
-[data-blog-stage-index] a > span:first-child {
-  color: hsl(var(--brand));
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
 }
 
 [data-technology-project-main] {

@@ -9,32 +9,6 @@
  * numbered steps beside what happens next, the recommendations, and the questions. */
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
-[data-contact-index] ol {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-contact-index] a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: calc(0.75 * var(--u));
-  min-height: 2.75rem;
-  color: hsl(var(--ink));
-  font-size: calc(0.875 * var(--u));
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-:is([data-contact-place], [data-contact-languages]) span,
-[data-contact-identity] :where(p) + p,
-[data-contact-identity] :where(p) span {
-  color: hsl(var(--ink-muted));
-  font-weight: 400;
-}
 
 [data-contact-details] :where(dd) > span {
   color: hsl(var(--ink-soft));
@@ -79,15 +53,6 @@
   text-underline-offset: 0.2em;
 }
 
-[data-contact-index] a:hover {
-  color: hsl(var(--brand));
-}
-
-[data-contact-index] a:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 3px;
-}
-
 /* The availability line is current, so its dot (Lumen's StatusDot with `pulse`) breathes, as on
    /about/. The ring follows the dot's violet; reduced motion keeps it still. */
 [data-contact-availability] {
@@ -107,33 +72,6 @@
   translate: 0 -0.1em;
 }
 
-[data-contact-identity] {
-  display: flex;
-  align-items: center;
-  gap: calc(0.875 * var(--u));
-  min-width: 0;
-}
-
-/* The home avatar's photo and crop: the frame clips, and the photo zooms just enough to fill
-   the circle with both faces whole. */
-[data-contact-avatar] {
-  display: block;
-  width: calc(3.25 * var(--u));
-  height: calc(3.25 * var(--u));
-  flex-shrink: 0;
-  overflow: clip;
-  border-radius: 50%;
-}
-
-[data-contact-avatar] img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform-origin: 11% 56%;
-  scale: 1.18;
-}
-
 [data-contact-resume] {
   display: inline-flex;
   align-items: center;
@@ -151,14 +89,6 @@
 @container mono-stage (width < 52rem) {
   [data-contact-languages] {
     display: none;
-  }
-}
-
-@container mono-stage (width < 18rem) {
-  [data-contact-identity] {
-    flex-direction: column;
-    align-items: start;
-    gap: 0.5rem;
   }
 }
 
@@ -851,12 +781,6 @@
 
 [data-intake-topic]:hover span {
   box-shadow: inset 0 0 0 1px hsl(var(--brand-solid));
-}
-
-[data-contact-index] a > span:first-child {
-  color: hsl(var(--brand));
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
 }
 
 [data-intake-topic] input:checked + span {

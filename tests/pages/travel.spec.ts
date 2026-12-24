@@ -131,7 +131,9 @@ for (const theme of ['light', 'dark'] as const) {
           range.setEnd(node, match.index + match[0].length)
           const rects = [...range.getClientRects()]
           const fits = rects.every(rect => rect.left >= bounds.left && rect.right <= bounds.right)
-          if (rects.length !== 1 || !fits) return false
+          // A capital set with ::first-letter has its own box, so count lines instead of boxes.
+          const isOneLine = Math.max(...rects.map(rect => rect.top)) < Math.min(...rects.map(rect => rect.bottom))
+          if (!isOneLine || !fits) return false
         }
       }
       return true

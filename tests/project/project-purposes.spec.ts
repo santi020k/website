@@ -234,7 +234,7 @@ for (const { prefix, title, heading } of [
   test(`personal tools link to their own projects in ${prefix || '/'}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(`${prefix}/projects/`)
-    const jump = page.locator('[data-projects-paths] a[href="#personal-tools"]')
+    const jump = page.locator('[data-stage-index] a[href="#personal-tools"]')
     await expect(jump).toContainText(title)
     await jump.press('Enter')
     const group = page.getByRole('region', { name: title, exact: true })

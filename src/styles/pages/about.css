@@ -4,7 +4,7 @@
  * out of the render-blocking Base bundle that every page loads (and /es/ routes reuse the same
  * page component). Rules shared across routes belong in ../partials.
  *
- * v6 Studio About: a whitesmoke stage with the profile index and a poster-scale title, a night
+ * v6 Studio About: the shared stage with the profile index and a fan of pictures, a night
  * band of career chapters that scrolls sideways while pinned, one white sheet with the story,
  * approach, numbers, collaboration, principles, life, and recommendations, and the shared
  * contact panel (components/mono-contact.css). docs/monochrome-style-guide.md records it. */
@@ -18,89 +18,65 @@
 }
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
-/* Slides under the transparent bar, like the home stage, and is sized in --mono-rem so it
-   scales with the measure on ultrawide screens. */
-[data-about-stage] {
-  --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
-  --stage-edge: clamp(2.5rem, 5vw, calc(5 * var(--mono-rem)));
-  position: relative;
+/* The shared stage (components/mono-page.css); these are its About-only facts. */
+
+/* The availability line is current, so its dot (Lumen's StatusDot with `pulse`) breathes, as on
+   /work-with-me/. The ring follows the dot's violet; reduced motion keeps it still. */
+[data-about-stage-availability] {
   display: flex;
-  flex-direction: column;
-  min-height: calc(100svh + var(--mono-arc-max) - var(--stage-edge));
-  margin-top: calc(-1 * var(--hero-header));
-  padding: calc(var(--hero-header) + clamp(1.5rem, 4svh, 4rem)) 0 calc(var(--mono-arc-max) + var(--stage-edge));
-  background: hsl(var(--surface));
-  container: about-stage / inline-size;
-}
-
-[data-about-stage-grid] {
-  --u: var(--mono-rem);
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: auto 1fr auto auto;
-  column-gap: var(--mono-gutter);
-  width: 100%;
-  max-width: var(--mono-measure);
-  margin-inline: auto;
-  padding-inline: var(--mono-gutter);
-}
-
-[data-about-stage-index] {
-  display: grid;
-  grid-column: 1 / 3;
-  grid-row: 1;
-  align-content: start;
-  gap: calc(0.75 * var(--u));
-}
-
-[data-about-stage-index] .mono-kicker {
+  flex-basis: 100%;
+  align-items: baseline;
+  gap: calc(0.625 * var(--u));
+  color: hsl(var(--ink-soft));
   font-size: calc(0.8125 * var(--u));
+  line-height: 1.5;
 }
 
-[data-about-stage-index] ol {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--mono-gutter);
+[data-about-stage-availability] > .ui-status-dot {
+  --ui-status-dot-color: hsl(var(--brand-solid));
+  width: calc(0.5 * var(--u));
+  height: calc(0.5 * var(--u));
+  translate: 0 -0.1em;
+}
+
+[data-about-stage-identity] {
+  display: flex;
+  align-items: center;
+  gap: calc(0.75 * var(--u));
+  min-width: 0;
+}
+
+[data-about-stage-portrait] {
+  flex: none;
+  width: calc(2.75 * var(--u));
+  height: calc(2.75 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+[data-about-stage-name] {
+  color: hsl(var(--ink));
+}
+
+[data-about-stage-name] :where(p:last-child, span) {
+  color: hsl(var(--ink-soft));
+  font-weight: 400;
+}
+
+[data-about-stage-since] {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-about-stage-socials] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(1.25 * var(--u));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-[data-about-stage-index] li {
-  border-top: 1px solid hsl(var(--line));
-}
-
-[data-about-stage-index] a {
-  display: flex;
-  align-items: center;
-  gap: calc(0.75 * var(--u));
-  /* The 44px target every other studio control keeps. */
-  min-height: calc(2.875 * var(--u));
-  padding-block: 0.375rem;
-  color: hsl(var(--ink));
-  font-size: calc(0.875 * var(--u));
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-[data-about-stage-index] a > [data-roll] {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-[data-about-stage-socials] a {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(0.375 * var(--u));
-  min-height: 2.75rem;
-  color: hsl(var(--ink));
-  font-size: calc(0.8125 * var(--u));
-  font-weight: 500;
-}
-
+/* ─── Links inside the chapters, lanes, and principles ─────────────────────── */
 [data-about-chapter] > a {
   display: grid;
   gap: clamp(1rem, 2.4vh, 1.5rem);
@@ -121,307 +97,6 @@
 [data-about-principle] a {
   justify-self: start;
   font-size: calc(0.8125 * var(--u));
-}
-
-[data-about-stage-index] a:hover {
-  color: hsl(var(--brand));
-}
-
-[data-about-stage-index] a:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 3px;
-}
-
-[data-about-stage-intro] {
-  grid-column: 3 / 5;
-  grid-row: 1;
-  max-width: calc(39 * var(--u));
-}
-
-[data-about-stage-statement] {
-  color: hsl(var(--ink));
-  font-size: clamp(1.25rem, 1.9cqi, calc(1.875 * var(--u)));
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-[data-about-stage-actions] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: calc(0.75 * var(--u)) calc(1.5 * var(--u));
-  margin-top: calc(1.25 * var(--u));
-}
-
-[data-about-stage-actions] .mono-pill {
-  min-height: calc(3 * var(--u));
-  padding-inline: min(calc(1.5 * var(--u)), 5vw);
-  font-size: calc(0.875 * var(--u));
-}
-
-[data-about-stage-link] {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(0.5 * var(--u));
-  min-height: 2.75rem;
-  color: hsl(var(--ink));
-  font-size: calc(0.875 * var(--u));
-  font-weight: 500;
-}
-
-[data-about-stage-link] [data-arrow-exchange],
-[data-about-stage-socials] [data-arrow-exchange] {
-  flex: none;
-  width: var(--u);
-  height: var(--u);
-}
-
-[data-about-stage-availability] {
-  display: flex;
-  align-items: baseline;
-  gap: calc(0.625 * var(--u));
-  margin-top: calc(1.25 * var(--u));
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-  line-height: 1.5;
-}
-
-/* The availability line is current, so its dot (Lumen's StatusDot with `pulse`) breathes, as on
-   /work-with-me/. The ring follows the dot's violet; reduced motion keeps it still. */
-[data-about-stage-availability] > .ui-status-dot {
-  --ui-status-dot-color: hsl(var(--brand-solid));
-  width: calc(0.5 * var(--u));
-  height: calc(0.5 * var(--u));
-  translate: 0 -0.1em;
-}
-
-[data-about-stage-socials] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 calc(1.25 * var(--u));
-  margin: calc(0.25 * var(--u)) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-about-stage-dots] {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-row: 2;
-  grid-template-columns: subgrid;
-  align-self: center;
-  margin-block: clamp(1.25rem, 3svh, calc(3 * var(--u)));
-}
-
-/* Column marks: the `_` of the `>_` mark, the last one the brand caret (see home.css). */
-[data-about-stage-dots] span {
-  width: var(--u);
-  height: calc(0.1875 * var(--u));
-  border-radius: 1px;
-  background: hsl(var(--ink));
-  transform-origin: 0 50%;
-}
-
-[data-about-stage-meta] {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-row: 3;
-  grid-template-columns: subgrid;
-  align-items: center;
-  align-self: end;
-  margin-bottom: calc(1.5 * var(--u));
-}
-
-[data-about-stage-portrait] {
-  grid-column: 1;
-  grid-row: 1;
-  width: calc(3.25 * var(--u));
-  height: calc(3.25 * var(--u));
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-[data-about-stage-name] {
-  grid-column: 1 / 3;
-  grid-row: 1;
-  padding-left: calc(4.125 * var(--u));
-}
-
-[data-about-stage-meta] :where(p) {
-  color: hsl(var(--ink));
-  font-size: calc(0.8125 * var(--u));
-  font-weight: 500;
-  line-height: 1.45;
-}
-
-[data-about-stage-meta] :where(div p) + p,
-[data-about-stage-meta] :where(p) span,
-[data-about-stage-place] {
-  color: hsl(var(--ink-muted));
-  font-weight: 400;
-}
-
-[data-about-stage-place] {
-  grid-column: 3;
-}
-
-/* Mirrors the home stage: when Santiago started writing code, and when it became his job. */
-[data-about-stage-since] {
-  grid-column: 4;
-  justify-self: end;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-/* The title: two lines across the whole grid, each rising letter by letter. A line sets about
-   0.55em per character, so the size follows the longest line (--title-line, from the
-   component) and keeps it on one line on wide screens; narrower stages wrap between words and
-   follow the longest word (--title-word) instead. */
-[data-about-stage-title] {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-row: 4;
-  margin: 0;
-  color: hsl(var(--ink));
-  font-size: min(calc(9.25 * var(--u)), 9.25cqi, calc(168cqi / var(--title-line, 19)), 14svh);
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.06em;
-  text-wrap: nowrap;
-}
-
-[data-about-stage-line] {
-  display: block;
-}
-
-/* Each word is its own mask, so letters rise inside it even when a line wraps. */
-[data-about-stage-word] {
-  display: inline-block;
-  overflow: clip;
-  /* Keep descenders and the final stop inside the mask despite the tight tracking. */
-  margin: -0.06em -0.06em -0.22em 0;
-  padding: 0.06em 0.06em 0.22em 0;
-  white-space: nowrap;
-}
-
-[data-about-stage-word] > span {
-  display: inline-block;
-}
-
-[data-about-stage-line] + [data-about-stage-line] {
-  color: hsl(var(--ink-soft));
-}
-
-[data-about-stage-period] {
-  color: hsl(var(--brand));
-}
-
-@container about-stage (width < 56rem) {
-  [data-about-stage-grid] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  [data-about-stage-index] {
-    grid-column: 1;
-  }
-  [data-about-stage-intro] {
-    grid-column: 2;
-  }
-  [data-about-stage-index] ol {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [data-about-stage-dots] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--mono-gutter);
-  }
-  [data-about-stage-name] {
-    grid-column: 1;
-  }
-  [data-about-stage-place] {
-    display: none;
-  }
-  [data-about-stage-since] {
-    grid-column: 2;
-  }
-  [data-about-stage-title] {
-    /* Size both lines against the space inside the tablet gutters. */
-    font-size: min(13cqi, calc((100cqi - 2 * var(--mono-gutter)) * 2.1 / var(--title-line)));
-  }
-}
-
-/* On phones the portrait and title introduce Santiago before the long profile index. */
-@container about-stage (width < 36rem) {
-  [data-about-stage-grid] {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
-  }
-  [data-about-stage-intro] {
-    grid-column: 1;
-    grid-row: 3;
-    margin-top: 1.25rem;
-  }
-  [data-about-stage-statement] {
-    font-size: min(1.125rem, 8cqi);
-    line-height: 1.35;
-    letter-spacing: -0.025em;
-  }
-  [data-about-stage-actions] {
-    gap: 0.25rem 1rem;
-  }
-  [data-about-stage-availability] {
-    margin-top: 1rem;
-  }
-  [data-about-stage-index] {
-    grid-column: 1;
-    grid-row: 5;
-  }
-  [data-about-stage-index] ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  [data-about-stage-index] a {
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-  }
-  [data-about-stage-dots] {
-    grid-row: 4;
-    margin-block: 1rem 1.5rem;
-  }
-  [data-about-stage-meta] {
-    grid-row: 1;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [data-about-stage-since] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.125rem 1rem;
-    grid-column: 1;
-    justify-self: stretch;
-    margin-top: 0.75rem;
-    text-align: left;
-  }
-  [data-about-stage-title] {
-    grid-row: 2;
-    font-size: min(14cqi, calc((100cqi - 2 * var(--mono-gutter)) * 2.25 / var(--title-line)));
-    text-wrap: wrap;
-  }
-}
-
-@container about-stage (width < 22rem) {
-  [data-about-stage-index] ol {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@container about-stage (width < 18rem) {
-  [data-about-stage-title] {
-    font-size: min(19cqi, calc((100cqi - 2 * var(--mono-gutter)) * 2 / var(--title-word)));
-  }
-  [data-about-stage-name] {
-    grid-row: 2;
-    margin-top: 0.75rem;
-    padding-left: 0;
-  }
 }
 
 /* ─── Chapters: the night band of roles and organizations ─────────────────── */
@@ -1087,16 +762,6 @@
   line-height: 2.2;
 }
 
-[data-about-stage-dots] span:last-child {
-  background: hsl(var(--brand));
-}
-
-[data-about-stage-index] a > span:first-child {
-  color: hsl(var(--brand));
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
-}
-
 @container about-content (width < 24rem) {
   [data-about-approach-list] li {
     grid-template-columns: minmax(0, 1fr);
@@ -1383,11 +1048,7 @@
   }
 }
 
-/* Dark theme: the stage becomes the night surface; the sheet stays one step lighter. */
-:root[data-theme="santi020k-dark"] [data-about-stage] {
-  background: hsl(var(--canvas));
-}
-
+/* Dark theme: the sheet stays one step lighter than the night stage. */
 :root[data-theme="santi020k-dark"] [data-about-sheet] {
   background: hsl(var(--surface));
 }
@@ -1396,8 +1057,6 @@
   [data-about-sheet] {
     border-top: 1px solid CanvasText;
   }
-  [data-about-stage-dots] span,
-  [data-about-stage-dots] span:last-child,
   [data-about-stage-availability] > .ui-status-dot {
     background: CanvasText;
   }
