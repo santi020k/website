@@ -1,6 +1,8 @@
 import { expect, type Page, test } from '@playwright/test'
 
 import { requireValue } from '../helpers/assertions'
+import { waitForComponents } from '../helpers/rendering'
+import { restingTopOnPage } from '../helpers/scroll'
 
 const filterSelector = '[data-blog-tag-filter]'
 
@@ -162,7 +164,13 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
           const card = page.locator('a[data-blog-row]').nth(3)
           const link = card
           await page.evaluate(() => document.fonts.ready)
-          const cardTop = await card.evaluate(element => element.getBoundingClientRect().top + window.scrollY)
+          await waitForComponents(page)
+          // Lumen moves the rows as they scroll in. Visit the row once, so it has finished appearing
+          // before the test records a position.
+          await card.evaluate(element => {
+            element.scrollIntoView({ behavior: 'instant', block: 'start' })
+          })
+          const cardTop = await restingTopOnPage(card)
           const initialY = await scrollToY(page, Math.round(cardTop - 160))
           const articlePath = requireValue(await link.getAttribute('href'))
 
