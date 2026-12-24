@@ -4,11 +4,13 @@ One page for the release in flight. The [deployment runbook](deployment.md) expl
 evidence from earlier releases lives in [`docs/archive/`](archive/README.md). Record new evidence in the
 pull request rather than growing a log here.
 
-## Current release: none in flight
+## Current release: v6.3.1
 
-v6.3.0 was published on December 24, 2026; its evidence is in the
-[v6.3.0 record](archive/v6.3-release-readiness.md). When the next release branch starts from `main`,
-name it here with its scope.
+`release/v6.3.1` builds on [v6.3.0](archive/v6.3-release-readiness.md), published on December 24,
+2026. It includes the closing work from [#192](https://github.com/santi020k/website/pull/192): the
+v6.3.0 record, corrections to three posts and steadier browser tests. It also shortens four project
+names on the site to Quality, Stickers, OG and Auth, in English and Spanish, and gives Auth a fuller
+title for search results.
 
 ### Carried forward
 
