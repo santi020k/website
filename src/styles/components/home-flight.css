@@ -224,9 +224,14 @@
       [data-mono-flight-title]:has(:focus-visible) {
         animation: none;
       }
-      [data-mono-flight-title]:has(:focus-visible) + [data-mono-grid],
+      /* The other layer fades out rather than hiding, which would take its links out of the Tab order. */
+      [data-mono-flight-title]:has(:focus-visible) + [data-mono-grid] {
+        opacity: 0;
+      }
       [data-mono-flight-title]:has(+ [data-mono-grid] :focus-visible) {
-        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        animation: none;
       }
     }
     @container home-content (width >= 20rem) and (width < 52rem) and (

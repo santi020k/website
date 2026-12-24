@@ -93,6 +93,59 @@ for (const { list, name, stops, track: trackSelector } of scenes) {
   })
 }
 
+type FocusLog = Window & { focused?: string[] }
+
+/** Presses one key several times, each after the last has been handled. */
+const pressTimes = (page: Page, key: string, times: number) =>
+  Array.from({ length: times }).reduce<Promise<void>>(
+    previous => previous.then(() => page.keyboard.press(key)),
+    Promise.resolve()
+  )
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844]
+] as const) {
+  test(`Tab walks from the projects heading through every card and back at ${width}px`, async ({
+    browserName,
+    page
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+
+    const track = page.locator('[data-mono-flight-track]')
+    const title = track.locator('[data-mono-flight-title]')
+    const cards = track.locator('[data-showcase-row] a')
+    const hrefs = await cards.evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''))
+    // Safari only reaches links with Option held, unless the reader changes its settings.
+    const option = browserName === 'webkit' ? 'Alt+' : ''
+    const visited = () => page.evaluate(() => (window as FocusLog).focused)
+
+    expect(hrefs).toHaveLength(4)
+    await title.getByRole('link').focus()
+    await page.evaluate(() => {
+      const focused: string[] = []
+
+      ;(window as FocusLog).focused = focused
+      document.addEventListener('focusin', event => {
+        if (event.target instanceof Element) focused.push(event.target.getAttribute('href') ?? '')
+      })
+    })
+
+    await pressTimes(page, `${option}Tab`, hrefs.length)
+    await expect.poll(visited).toEqual(hrefs)
+    if (await supportsTimelines(page)) {
+      await expect.poll(() => cardAtCentre(page)).toBe(hrefs.at(-1))
+      await expect(title).toHaveCSS('opacity', '0')
+    }
+
+    await pressTimes(page, `${option}Shift+Tab`, hrefs.length)
+    await expect.poll(visited).toEqual([...hrefs, ...hrefs.slice(0, -1).reverse(), '/projects/'])
+    if (await supportsTimelines(page)) await expect(track.locator('[data-mono-grid]')).toHaveCSS('opacity', '0')
+  })
+}
+
 test('every drawing on the work shelf counts out the result written under it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
