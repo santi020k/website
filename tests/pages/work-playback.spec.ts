@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { requireValue } from '../helpers/assertions'
 
 // The replay reads the career forward, from the first role to the current one.
 const chronological = [
@@ -14,6 +15,27 @@ const chronological = [
   'X Games',
   'Smith Commerce'
 ]
+
+/** The scroll position once fonts are ready and the page has held still for half a second, so a
+ * smooth scroll that starts late is never read as rest. */
+const restingScrollY = (page: Page) =>
+  page.evaluate(async () => {
+    await document.fonts.ready
+
+    return new Promise<number>(resolve => {
+      let last = window.scrollY
+      let still = 0
+      const check = () => {
+        still = window.scrollY === last ? still + 1 : 0
+        last = window.scrollY
+
+        if (still < 30) requestAnimationFrame(check)
+        else resolve(last)
+      }
+
+      requestAnimationFrame(check)
+    })
+  })
 
 const replayOf = (page: Page) => page.locator('[data-work-playback]')
 const playheadOf = (replay: Locator) =>
@@ -142,25 +164,31 @@ test('the skip link moves past the replay to the toolkit', async ({ page }) => {
   await expect(page.locator('#tools-heading')).toBeInViewport()
 })
 
-test('Back returns to the same place below the replay', async ({ page }) => {
+test('Back and a resize keep the reader in place below the replay', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/work/')
   await expect(replayOf(page)).toHaveAttribute('data-mode', 'scrub')
-  const resume = page.locator('main a[href="/resume/"]').last()
-  const topOfLink = () => resume.evaluate(link => Math.round(link.getBoundingClientRect().top))
+  const resume = page.locator('main a[data-work-destination="resume"]')
 
   await resume.evaluate(link => {
     link.scrollIntoView({ behavior: 'instant', block: 'center' })
   })
-  const before = await topOfLink()
+  const before = await restingScrollY(page)
 
-  await resume.click()
+  expect(before).toBeGreaterThan(5000)
+  // Press the row where it is: `click()` can scroll the page first.
+  const row = requireValue(await resume.boundingBox())
+  await page.mouse.click(row.x + row.width / 2, row.y + row.height / 2)
   await expect(page).toHaveURL('/resume/')
   await page.goBack()
   await expect(page).toHaveURL('/work/')
   await expect(replayOf(page)).toHaveAttribute('data-mode', 'scrub')
-  await expect.poll(async () => Math.abs((await topOfLink()) - before)).toBeLessThanOrEqual(2)
+  expect(Math.abs((await restingScrollY(page)) - before)).toBeLessThanOrEqual(2)
+
+  // A resize measures the page again. The narrower layout reflows, but never returns to the top.
+  await page.setViewportSize({ width: 1400, height: 900 })
+  expect(await restingScrollY(page)).toBeGreaterThan(5000)
 })
 
 test('phones play the replay once in view and can play it again', async ({ page }) => {
