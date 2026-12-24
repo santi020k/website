@@ -32,6 +32,7 @@ const cardAtCentre = (page: Page) =>
 for (const { list, name, stops, track: trackSelector } of scenes) {
   for (const [width, height] of [
     [1440, 900],
+    [768, 820],
     [390, 844]
   ] as const) {
     test.describe(`the ${name} at ${width}px`, () => {
@@ -42,8 +43,23 @@ for (const { list, name, stops, track: trackSelector } of scenes) {
           await page.goto('/')
           const track = page.locator(trackSelector)
           const cards = track.locator('[data-showcase-row] a')
+          const card = cards.nth(index)
 
           await expect(cards).toHaveCount(stops.length)
+          if (name === 'builds flight') {
+            // A cover crop can hide part of the screenshot even when the whole link fits.
+            const heightErrors = await card.locator('[data-mono-flight-media] img').evaluateAll(images =>
+              images.map(image => {
+                const bounds = image.getBoundingClientRect()
+                const ratio = Number(image.getAttribute('height')) / Number(image.getAttribute('width'))
+
+                return Math.abs(bounds.height - bounds.width * ratio)
+              })
+            )
+
+            expect(heightErrors.length).toBeGreaterThan(0)
+            expect(Math.max(...heightErrors)).toBeLessThanOrEqual(1)
+          }
           if (!(await supportsTimelines(page))) {
             await expect(page.locator(list)).toHaveCSS('display', 'grid')
             return
@@ -55,7 +71,20 @@ for (const { list, name, stops, track: trackSelector } of scenes) {
               await scrollThrough(track, stop)
               return cardAtCentre(page)
             })
-            .toBe(await cards.nth(index).getAttribute('href'))
+            .toBe(await card.getAttribute('href'))
+          if (name === 'builds flight') {
+            const headerBottom = await page
+              .locator('.site-header')
+              .evaluate(header => header.getBoundingClientRect().bottom)
+            const { top, bottom } = await card.evaluate(link => {
+              const bounds = link.getBoundingClientRect()
+
+              return { top: bounds.top, bottom: bounds.bottom }
+            })
+
+            expect(top).toBeGreaterThan(headerBottom)
+            expect(bottom).toBeLessThanOrEqual(height)
+          }
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
         })
       }

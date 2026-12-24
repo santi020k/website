@@ -72,17 +72,17 @@ const builds = projects.map((project, index) => {
             <li data-mono-flight-item data-showcase-row style={build.style}>
               <a data-mono-grid-card data-mono-cursor={t('home.mono.builds.cursor')} href={build.href}>
                 <div data-mono-flight-media data-phones={build.phones.length} data-window={build.screen ? '' : undefined}>
-                  <div class="mono-frame" data-mono-grid-frame>
+                  <div data-mono-grid-frame>
                     {build.screen && (
                       <>
                         <span data-mono-flight-bar><span /><span /><span /></span>
-                        <Image alt="" src={build.screen} widths={[480, 720, 960, 1280, 1920]} sizes="(min-width: 52rem) 64vw, 90vw" loading="lazy" />
+                        <Image alt="" src={build.screen} widths={[480, 720, 960, 1280, 1920]} sizes="(min-width: 52rem) 58vw, 76vw" loading="lazy" />
                       </>
                     )}
                   </div>
                   {build.phones.map(phone => (
                     <span data-mono-flight-phone>
-                      <Image alt="" src={phone} widths={[240, 360, 480, 720]} sizes="(min-width: 52rem) 18vw, 32vw" loading="lazy" />
+                      <Image alt="" src={phone} widths={[240, 360, 480, 720]} sizes="(min-width: 52rem) 17vw, 22vw" loading="lazy" />
                     </span>
                   ))}
                 </div>
