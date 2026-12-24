@@ -259,6 +259,10 @@ test.describe('SEO — meta tags', () => {
         title: 'Quality by santi020k: One CLI for Repository Checks'
       },
       {
+        path: '/portfolio/auth/',
+        title: 'Santi020k Auth: Email Codes and Passkeys for Cloudflare'
+      },
+      {
         path: '/portfolio/og/',
         title: '@santi020k/og: Open Graph Image Generation | santi020k'
       },
