@@ -9,7 +9,8 @@ class ReadingChapterOpenerElement extends HTMLElement {
 
   #updateCurrent = () => {
     const chapters = [...this.querySelectorAll<HTMLElement>('[data-reading-chapter]')]
-    const active = this.querySelector('a[aria-current="location"]')?.closest<HTMLElement>('[data-reading-chapter]') ?? chapters[0]
+    const active =
+      this.querySelector('a[aria-current="location"]')?.closest<HTMLElement>('[data-reading-chapter]') ?? chapters[0]
     const current = this.querySelector<HTMLElement>('[data-toc-current]')
     const count = this.querySelector('[data-toc-count]')
 
@@ -30,16 +31,20 @@ class ReadingChapterOpenerElement extends HTMLElement {
 
     if (!this.#holder || !this.#summary || !this.#story) return
 
-    const top = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-    const summaryHeight = this.#summary.getBoundingClientRect().height
+    const { fontSize, scrollPaddingTop } = getComputedStyle(document.documentElement)
+    // One rem, so the space around the bar follows the reader's text size.
+    const gap = Number.parseFloat(fontSize)
+    // The stylesheet places the bar right under the header (`top` on the holder).
+    const top = Number.parseFloat(getComputedStyle(this.#holder).top) || 0
+    const barBottom = top + this.#summary.getBoundingClientRect().height
     const viewportHeight = window.visualViewport?.height ?? innerHeight
-    const gap = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
-    const available = viewportHeight - top - summaryHeight - gap
-    // Keep a reading window below the control; short viewports retain the normal opener.
-    const sticky = this.getClientRects().length > 0 && available >= 160
+    const available = viewportHeight - barBottom - gap
+    // Keep 15rem of reading room below the bar, so it and the header cover about a third of the
+    // screen at most. Shorter viewports, such as a phone on its side, keep the normal opener.
+    const sticky = this.getClientRects().length > 0 && available >= 15 * gap
 
-    const ended = sticky && this.#story.getBoundingClientRect().bottom <= top + summaryHeight + gap &&
-      !this.contains(document.activeElement)
+    const ended =
+      sticky && this.#story.getBoundingClientRect().bottom <= barBottom + gap && !this.contains(document.activeElement)
 
     this.#holder.toggleAttribute('data-companion-sticky', sticky)
 
@@ -47,11 +52,12 @@ class ReadingChapterOpenerElement extends HTMLElement {
 
     this.inert = ended
 
-    this.#holder.style.setProperty('--chapter-companion-top', `${top}px`)
-
     this.style.setProperty('--chapter-menu-height', `${Math.max(160, available)}px`)
 
-    this.#story.style.setProperty('--chapter-companion-clearance', sticky ? `${summaryHeight + gap}px` : '0px')
+    // Fragment targets already stop at the page's scroll padding; add only what the bar needs past it.
+    const clearance = sticky ? Math.max(0, barBottom + gap - (Number.parseFloat(scrollPaddingTop) || 0)) : 0
+
+    this.#story.style.setProperty('--chapter-companion-clearance', `${clearance}px`)
   }
 
   #scheduleLayout = () => {
@@ -64,8 +70,14 @@ class ReadingChapterOpenerElement extends HTMLElement {
 
   #followLink = (event: MouseEvent) => {
     if (
-      event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-    ) return
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return
 
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null
 

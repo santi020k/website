@@ -85,19 +85,19 @@ const cards = projects.map((project, index) => {
                     alt=""
                     src={card.screen}
                     widths={[480, 720, 960, 1280, 1920]}
-                    sizes="(min-width: 60rem) 50vw, 150vw"
+                    sizes="(min-width: 60rem) 50vw, (min-width: 44rem) 73vw, calc(100vw - 4.5rem)"
                     loading="lazy"
                   />
                 </div>
               )}
               {card.phone && (
                 <div data-project-card-phone>
-                  <Image alt="" src={card.phone} widths={[240, 360, 480, 720]} sizes="(min-width: 60rem) 16vw, 38vw" loading="lazy" />
+                  <Image alt="" src={card.phone} widths={[240, 360, 480, 720]} sizes="(min-width: 60rem) 16vw, (min-width: 44rem) 19vw, calc(29vw - 2rem)" loading="lazy" />
                 </div>
               )}
               {card.watch && (
                 <div data-project-card-watch>
-                  <Image alt="" src={card.watch} widths={[160, 320, 416]} sizes="(min-width: 60rem) 8vw, 18vw" loading="lazy" />
+                  <Image alt="" src={card.watch} widths={[160, 320, 416]} sizes="(min-width: 60rem) 8vw, (min-width: 44rem) 11vw, calc(18vw - 1.25rem)" loading="lazy" />
                 </div>
               )}
             </div>

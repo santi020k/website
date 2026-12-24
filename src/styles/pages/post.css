@@ -289,6 +289,7 @@
     [data-post-page] [data-post-body] > [data-post-continuation] {
       grid-column: 2 / 5;
       grid-row: 2;
+      margin-top: 0;
     }
 
     [data-post-page] aside[data-reading-rail][data-post-desktop-toc] {
@@ -392,11 +393,37 @@ main:has([data-article-skip]:focus) {
   border-color: hsl(var(--brand));
 }
 
-/* Narrow screens: the chapter companion is a quiet paper bar that sticks under the header. */
+/* Narrow screens: the chapter companion is a quiet paper bar that sticks right under the header
+   (its 0.75rem inset and 4rem bar, then a 0.5rem gap). reading-chapter-opener.ts reads `top`. */
+[data-post-mobile-toc] {
+  --chapter-companion-top: calc(1.25rem + 4rem * var(--mono-bar-zoom));
+  top: var(--chapter-companion-top);
+}
+
 [data-post-mobile-toc][data-companion-sticky] {
   position: sticky;
-  top: var(--chapter-companion-top);
   z-index: 20;
+}
+
+/* The bar sits above the page's 7rem scroll padding (base.css). Without this margin, focusing it
+   would scroll the page to clear that padding and could change the current section. */
+[data-post-mobile-toc][data-companion-sticky] [data-toc-summary] {
+  scroll-margin-block-start: min(0px, calc(var(--chapter-companion-top) - 7rem));
+}
+
+/* Paper behind the header's lower edge, so the prose does not show through the gap. */
+[data-post-mobile-toc][data-companion-sticky]::before {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 1.25rem;
+  background: hsl(var(--canvas));
+  content: "";
+  pointer-events: none;
+}
+
+:root[data-theme="santi020k-dark"] [data-post-mobile-toc][data-companion-sticky]::before {
+  background: hsl(var(--surface));
 }
 
 [data-post-mobile-toc][data-companion-ended] {
@@ -451,7 +478,9 @@ main:has([data-article-skip]:focus) {
 }
 
 /* ─── Continuation: series, share, discussion, mentions ─────────────────────── */
+/* In one column it keeps the same rhythm after the story; the studio grid uses its row gap. */
 /* Astro places the comments module script ahead of the closing group, so the rhythm skips scripts. */
+[data-post-continuation],
 [data-post-continuation] > :not(script) ~ :not(script) {
   margin-top: clamp(3.5rem, 6vw, 5rem);
 }

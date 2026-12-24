@@ -44,18 +44,19 @@
    cap height: display titles are set tight (line-height 0.9), so the line above hangs its
    descenders (the y of "enjoy," or "my") down to the capitals of the last line, right where a
    cap-height count would sit. Counts stay outside Lumen's SplitText (a sibling after it),
-   because a word mask would undo this alignment. */
+   because a word mask would undo this alignment. Every heading gets it; a kicker heading is
+   label-sized, so its count keeps the plain superscript. */
 @property --mono-head-size {
   syntax: "<length>";
   inherits: true;
   initial-value: 0px;
 }
 
-:is(.mono-title, [data-mono-stage-title], [data-mono-head] > :is(h2, h3)) {
+:is(.mono-title, [data-mono-stage-title], :is(h1, h2, h3):not(.mono-kicker)) {
   --mono-head-size: 1em;
 }
 
-:is(.mono-title, [data-mono-stage-title], [data-mono-head] > :is(h2, h3)) > .mono-count {
+:is(.mono-title, [data-mono-stage-title], :is(h1, h2, h3):not(.mono-kicker)) > .mono-count {
   line-height: 1;
   vertical-align: calc(0.55 * var(--mono-head-size) - 0.73em);
 }

@@ -95,10 +95,10 @@ const sectionCount = tocHeadings.filter(heading => heading.depth <= 2).length ||
     display: -webkit-box;
     grid-column: 1 / span 2;
     grid-row: 2;
-    min-height: 3.1em;
     padding-inline-end: 1.625rem;
     overflow: hidden;
-    -webkit-line-clamp: 2;
+    /* One line, so the bar stays short and keeps its height as the section changes. */
+    -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     color: hsl(var(--ink));
     font-size: 0.8125rem;

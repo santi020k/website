@@ -38,7 +38,7 @@ const { lead, emphasis, perspectives = [] } = Astro.props
   [data-principle-lead] strong { color: hsl(var(--ink-soft)); font-weight: inherit; }
   [data-principle-copy] :global(p) { margin: 1.25rem 0 0; color: hsl(var(--ink-soft)); font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
   [data-principle-perspectives] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 2.5rem 0 0; padding: 0; list-style: none; counter-reset: principle; }
-  [data-principle-perspectives] li { min-width: 0; border-top: 1px solid hsl(var(--ink)); padding-top: 1.125rem; counter-increment: principle; }
+  [data-principle-perspectives] li { min-width: 0; margin: 0; border-top: 1px solid hsl(var(--ink)); padding-top: 1.125rem; counter-increment: principle; }
   [data-principle-perspectives] h4 { margin: 0 0 0.5rem; color: hsl(var(--ink)); font-size: 1rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; overflow-wrap: anywhere; }
   [data-principle-perspectives] h4::before { margin-inline-end: 0.5rem; color: hsl(var(--brand)); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; content: "(" counter(principle, decimal-leading-zero) ")" / ""; }
   [data-principle-perspectives] p { margin: 0; color: hsl(var(--ink-soft)); font-size: 0.9375rem; line-height: 1.65; overflow-wrap: anywhere; }
