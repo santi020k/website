@@ -15,7 +15,7 @@ with no GPS, capture data, or device information.
 | `skyline-from-above.webp` | `IMG_8166`, Apr 2025 | Original travel photograph, from the library's full-screen preview. |
 
 There are no people in any of the frames, and nothing is generated or retouched. All seven share
-one tone and color grade, so they read as a set on the wall. The grade changes only tone and
+one tone and color grade, so they read as a set. The grade changes only tone and
 color, never content:
 
 - a partial white balance per photo
@@ -25,9 +25,8 @@ color, never content:
 - saturation lowered to 78%
 - a light split tone: brand violet in the shadows, warm cream in the highlights
 
-The grade is applied once to the library exports with NumPy (see the hero mosaic notes in the
-project docs). Each photo was resized without enlargement to 1600px on the long side and encoded
-as WebP at quality 78. Astro makes the smaller responsive versions. Crops (4:5 portrait, 3:2
-landscape) happen in CSS at display time.
+The grade was applied once to the library exports with NumPy. Each photo was resized without
+enlargement to 1600px on the long side and encoded as WebP at quality 78. The travel index
+still uses three of these photographs for its social card.
 
 Don't add precise locations to captions or alt text.

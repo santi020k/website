@@ -1,7 +1,7 @@
 # Site screenshots
 
-The home page uses these screens as decorative tiles in `MonoHero.astro`. Case studies
-reuse them with English and Spanish descriptions in `src/data/project-detail-cover.ts`.
+The home page uses project screens in `MonoBuilds.astro`. Case studies reuse them
+with English and Spanish descriptions in `src/data/project-detail-cover.ts`.
 Local builds can preview designs that differ from the public site. Keep the public links
 and release information separate from the preview.
 
@@ -28,7 +28,7 @@ The build paths start in the parent folder. Captures are from December 16 unless
 | `dep-beacon` | `dep-beacon/apps/docs/dist` | Home with the lighthouse. |
 | `doppel` | `doppel/website/dist` | Home with the two badged Chrome icons. Build with `DOPPEL_PUBLISHED_VERSION` set. |
 | `edge` | `edge/apps/website/dist` | Home with the orange diamond, December 19. |
-| `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. The Atlas dashboard, at 1440×810, is only for the home page wall. |
+| `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. The 1440×810 Atlas dashboard was captured for the original home page wall. |
 | `pawl` | `pawl/apps/docs/dist` | Home. The opening stays dark in both modes. |
 | `postlens` | `post-lens/apps/website/dist` | Light home. Its phone is the editor in `src/content/project/postlens/`. |
 | `quality` | <https://quality.santi020k.com/> | Home of the released Quality 4 site with the example run, December 23. |
@@ -54,8 +54,8 @@ iOS simulator and the Apple playground.
 | `pads-home.webp` | <https://pads.com.co/> on Nov 25, 2026 at 1440×900 in dark mode, WebP quality 80. |
 | `santi020k-theme-home.webp` | <https://theme.santi020k.com/> (v5.0.1) on Dec 16, 2026 at 1440×900 in dark mode. |
 
-The wall reuses the Void and X Games screenshots from their project folders. Void.GG
+The case studies use the Void and X Games screenshots from their project folders. Void.GG
 opens behind an age confirmation, and the archived X Games site was unreachable from the
-capture environment. Smith Commerce appears only as its cover, by request.
+capture environment. Use only the cover for Smith Commerce on the home page, by request.
 
 Recapture when a site's first screen changes noticeably.

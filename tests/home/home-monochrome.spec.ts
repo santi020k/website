@@ -245,33 +245,41 @@ test('the name rises at full opacity and rests without motion', async ({ page })
   await expect(page.locator('[data-mono-home] [data-ui-reveal-group] > *').first()).toHaveCSS('opacity', '1')
 })
 
-test('both phone previews fit beside the shrunken hero', async ({ page }) => {
+test('the shrunken hero reveals a wall of full-frame illustrations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
 
   const wall = page.locator('[data-hero-mosaic]')
-  const phones = wall.locator('[data-shot="phones"]').first().locator('img')
+  const columns = wall.locator('[data-hero-column]')
 
   await expect(wall).toBeVisible()
   await expect(wall).toHaveAttribute('aria-hidden', 'true')
-  await expect(phones).toHaveCount(2)
+  await expect(columns).toHaveCount(4)
+  await expect(wall.locator('[data-hero-tile]:not(:has(> img:only-child[alt=""]))')).toHaveCount(0)
   await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: 'instant' }))
 
-  // The loop moves each copy vertically. Only the horizontal clearance matters.
+  // Sample the exposed edges as the tracks keep drifting behind the card.
   await expect
     .poll(() =>
-      phones.evaluateAll(images => {
-        const edge = document.querySelector('[data-home-hero]')?.getBoundingClientRect().left ?? 0
+      columns.evaluateAll(tracks => {
+        const card = document.querySelector('[data-home-hero]')?.getBoundingClientRect()
+        if (!card) return false
 
-        return images.filter(image => {
-          const { left, right, width } = image.getBoundingClientRect()
+        return [tracks.at(0), tracks.at(-1)].every(track =>
+          [...(track?.querySelectorAll('img') ?? [])].some(image => {
+            const { left, right, top, bottom } = image.getBoundingClientRect()
+            const exposed = Math.max(card.left - left, right - card.right)
 
-          return width > 0 && left >= 0 && right <= edge
-        }).length
+            return image.naturalWidth > 0 && exposed > image.width / 2 && top < card.bottom && bottom > card.top
+          })
+        )
       })
     )
-    .toBe(2)
+    .toBe(true)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(wall).toBeHidden()
 })
 
 test('sections ease in as they enter and are settled once read', async ({ page }) => {

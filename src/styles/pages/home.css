@@ -81,71 +81,7 @@
 [data-hero-tile] img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-[data-shot="cover"] {
-  aspect-ratio: 16 / 9;
-}
-
-[data-shot="photo"] {
-  aspect-ratio: var(--shot-ratio, 3 / 2);
-}
-
-/* A quiet browser chrome: three dots and an empty address pill, no text. The screen keeps its own
-   proportions, so a capture with narrow margins never loses the edge of its logo. */
-[data-shot="browser"] img {
   height: auto;
-}
-
-[data-hero-shot-bar] {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  height: 1.5rem;
-  padding-inline: 0.625rem;
-  background: hsl(258 28% 18%);
-}
-
-[data-hero-shot-bar] > span {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: hsl(0 0% 100% / 0.24);
-}
-
-[data-hero-shot-bar]::after {
-  width: 36%;
-  height: 0.5rem;
-  margin-inline: auto;
-  translate: -0.75rem 0;
-  border-radius: 999px;
-  background: hsl(0 0% 100% / 0.09);
-  content: "";
-}
-
-/* Center the PostLens pair in the three quarters of the left column the card reveals. */
-[data-shot="phones"] {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 7%;
-  aspect-ratio: 1;
-  padding: 11% 25% 0 0;
-  background: radial-gradient(90% 65% at 50% 105%, hsl(262 72% 50% / 0.5), transparent 70%), hsl(258 34% 12%);
-}
-
-[data-shot="phones"] img {
-  width: 38%;
-  height: auto;
-  border: 0.1875rem solid hsl(258 30% 5%);
-  border-radius: 1rem;
-  box-shadow: 0 1.5rem 3rem -1rem hsl(258 60% 3% / 0.7);
-}
-
-[data-shot="phones"] img:nth-child(2) {
-  margin-top: 13%;
 }
 
 [data-mono-hero] {
