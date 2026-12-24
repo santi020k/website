@@ -32,7 +32,7 @@ test.describe('Project replacement without client JavaScript', () => {
     await expect(page.getByRole('img', { name: 'NPM Package', exact: true })).toBeAttached()
     await notice.getByRole('link', { name: 'ESLint Config Basic', exact: true }).click()
     const migrationNotice = page.locator('[data-project-replacement]')
-    await expect(migrationNotice).toContainText('ESLint Config Basic is in maintenance mode.')
+    await expect(migrationNotice).toContainText('ESLint Config Basic is archived.')
     await expect(migrationNotice.getByRole('link', { name: 'Pawl migration guide' })).toHaveAttribute(
       'href',
       'https://pawl.santi020k.com/guide/migrate/'
