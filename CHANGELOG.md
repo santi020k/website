@@ -1,5 +1,96 @@
 # Changelog
 
+## 6.3.0
+
+### Minor Changes
+
+- Add Commitprompt to the portfolio in English and Spanish with screenshots of its 2.0 site, show its new commit-ring icon in the product films, and link to it from the post about my developer tools. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Give the homepage's two project sections their own scroll scenes. Client work is now a shelf of roles in their brand colors that slide open one at a time, each a poster that draws what the work achieved: a dial filling to 98, six stops to launch, an arena full of fans, and a skyline lighting up by half. "Curiosity, made useful." is a flight: the title passes the camera and the real products come up from the distance one by one. Both work on phones, by keyboard, and in Spanish, and become a plain grid when reduced motion is on. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Move the site to Lumen 7 with its softer palette: off-white pages, charcoal dark mode and a quieter violet. Year marks are darker so they stay readable on the new backgrounds, and the browser bar matches the page in both themes. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Give every page its own opening: the title at poster scale beside its introduction, a numbered index under the column marks, and a scene of the page's own work standing behind the curve. Articles and case studies open on the same grid, with the cover in the first view, their dates, topics or first chapters under the marks, and long package names that no longer leave the screen on phones. The résumé page opens on that grid too, with its PDF unchanged, and country notebooks leave out the scores that are still unwritten. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Add Personal tools to Projects with English and Spanish case studies for Site and Edge, the tools I use to build my Astro sites and Cloudflare Workers. ([#186](https://github.com/santi020k/website/pull/186))
+
+- Feature selected Coolstead and Lumen articles on the English and Spanish blog indexes with links to the original publications. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Turn the personal projects page into a stack of product posters. Each card takes its project's color, sets the name large, and shows its website in a browser window beside its app, or the same site, on a phone. Between Contractions adds its Apple Watch timer. Every capture shares one desktop and one phone size. As the next poster slides over, the last one folds into a colored tab, so each chapter ends with every project on one screen. Workscene moves to the archive. Available in English and Spanish. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Make related projects and articles continue from what you are reading. Archived projects lead to the rest of the archive, apps to other apps, and professional work to more of it, with a line on what they have in common. Articles now recommend other posts about the same project first, then the closest topics, and link back to the project they cover. Available in English and Spanish. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Add a project archive in English and Spanish with a new Snake logo, a case study and a link to play the game. ([#184](https://github.com/santi020k/website/pull/184))
+
+- Redesign the social preview images. Projects now show their real website on a poster in their own color, every card uses the site’s neutral palette, and article titles are larger with more even lines. Fix four article previews in English and Spanish whose titles were cut short or overlapped. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Rebuild the home page product film around a terminal key, with new covers, captions and transcripts in English and Spanish. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Add tilde to the portfolio in English and Spanish with its cursor-wave icon and site previews, and publish the companion post for tilde 0.5.0. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Add vdiff to Developer tools with English and Spanish case studies, desktop and mobile site previews, and a visual comparison from the Mac app. Label it as a prototype and link to vdiff.santi020k.com. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Replay the career on the Work page: every role becomes a bar on one timeline from 2014 to today, filled in its brand color as the replay passes it, beside a rolling year and a spotlight on the role in play. On larger screens the board holds still while the page scrolls the career forward; phones play it once when it comes into view, and reduced motion shows the finished chart. Available in English and Spanish. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Let Zero peek over the back-to-top button: he greets once per visit, rises on hover and keyboard focus, and hops away when the page returns to the top. ([#190](https://github.com/santi020k/website/pull/190))
+
+### Patch Changes
+
+- Update Astro Doctor’s portfolio artwork, homepage screenshot, product films, and social previews with the Pulse logo and its mint and aubergine palette. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Refresh Coolstead’s portfolio logo, project covers, and social previews with the three-blade impeller and its plum, ivory, and persimmon palette. ([#185](https://github.com/santi020k/website/pull/185))
+
+  Add an English and Spanish post about investigating a heat spike in Coolstead 2 and link it from the updated project entry.
+
+- Keep the terminal prompt and cursor white on the violet header logo in dark mode. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Add Doppel to the personal projects directory and publish the companion article about using two accounts on one Mac, in English and Spanish. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Add a Community section to the portfolio with El Culto and ReactJS Colombia. Read the story of El Culto in English or Spanish, explore the visual identity, and visit the community site in the same language. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Refresh the Santi020k Theme screenshot on the home wall and show every site screenshot at its full width, so Quality's logo is no longer cut off at the edge. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Pages load less and hold steadier. The career band on the About page no longer registers a layout shift as it pins, and phones download its scenes already cropped to their cards. Archived project logos load at the size they are drawn, arrows in text no longer fetch a second full font, and Chromium browsers open a page the header has already prefetched without downloading it again. The travel map and the offline install are each a little over half their former size, and the closing contact panel stops animating while it is out of view. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Show Doppel’s overlapping cards on its project covers and social previews in English and Spanish. Refresh the desktop and mobile screenshots to show the new Doppel and vdiff icons. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Improve article navigation, fee table readability, sharing and keyboard focus with Lumen 6.
+  Refine the mobile header and home layout, increase light-theme status text contrast, and refresh the family portrait. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Highlight code in articles and case studies with Theme 5's neutral syntax colors, which match the site's neutral palette, and rebuild the site and the résumé PDFs on Astro 7.5 and current dependencies. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Use the Parallel logo in the animated header, browser and app icons, social cards, portfolio artwork and films. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Publish the English and Spanish Pawl migration announcement and update the ESLint Config Basic project page with its maintenance status. ([#182](https://github.com/santi020k/website/pull/182))
+
+- Show each page's title first on phones and tablets, ahead of its index and buttons. Remove the empty space at the foot of project cards when motion is reduced. Bring the Now page up to date, show the same team size everywhere, and publish six articles about Lumen, Pawl, Workscene and this site, in English and Spanish. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Give the phone site a steadier feel. Buttons, links, and rows respond while a finger is on them and return to rest afterwards, and scrolling past a row no longer lights it. The menu slides out from under the header as one solid sheet, its two rules cross into the close mark, and a chosen page arrives beneath the menu instead of after a flash of the previous page. On a slow connection the menu stays open while the rest of the page loads, where it used to close by itself. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Refresh project artwork, homepage tiles, social cards and the product film with the latest local designs. The English and Spanish case studies show new desktop and phone captures and distinguish development previews from released apps. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Update the technologies on 16 projects to match what their code uses today, including native, Rust, and Cloudflare tools. The toolkit on the Work page now covers client work and independent products in six groups: web, native and mobile, backend and edge, data, interface systems, and quality and delivery. The Projects page shows 24 technologies instead of 18. The résumé and its PDFs add a native and mobile skill group, along with Hono and Cloudflare. Available in English and Spanish. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Add a Community section to the Projects page in English and Spanish, with El Culto and ReactJS Colombia on the same posters as the projects, their websites included, and a link to it from the top of the page. The ReactJS Colombia case study and the Speaking page now open its new site, react.santi020k.com. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Update Quality’s portfolio artwork, screenshots, product films and case study in English and Spanish with its Quality 4 logo, an ivory chevron and a lilac check mark on a plum tile. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Align dates, titles and summaries across posts, projects and work experience. Their detail pages now share a more compact opening with a consistent way back. Project captions stay visible with enlarged text, and keyboard users can preview covers and dismiss them with Escape. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Refine the homepage introduction and keep the scroll link, project titles, impact figures and film controls readable on small screens and with enlarged text in English and Spanish. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Bring Santiago’s portrait and introduction forward on the mobile About page. Keep headings, navigation, travel photos and contact details readable across screen sizes and with enlarged text in English and Spanish. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Give articles more room on phones with a shorter contents bar right under the header and clearer space before the series list. Load smaller project and travel images on phones and tablets, and line up heading counts and case-study columns. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Make the site easier to find in search. Page titles stay within the length search results show, and the blog, projects, and portfolio pages say what they hold. Technology pages need five projects before they are offered to search engines. Six 2024 articles that also live on Medium now name this site as the original. The Travel page and the Paraguay notebook link to the residency guide in English and Spanish, and product previews keep the headings of a case study in order. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Keep the words in talk and article series titles whole on phones. Safari hyphenated "Bulletproof" on the Speaking page and "Production" on the Blog page even when the words had room to fit. ([#190](https://github.com/santi020k/website/pull/190))
+
+- Add Stickers by Santi020k to the projects directory and publish a companion post in English and Spanish about translating a WhatsApp sticker gallery. ([#185](https://github.com/santi020k/website/pull/185))
+
+- Rebuild the Work page in the studio voice, with each role listed once. The page now opens on the same four-column stage as the other pages, with an index of its chapters. The list of roles comes right after the numbers, so case studies are a short scroll away. Below it, a shorter career replay fills a night band that takes the color of the role in play, starting from the first role, where the list ends. The cover gallery that repeated the list is gone; its artwork previews when you point at a role, and every role carries its brand mark from the replay. Available in English and Spanish. ([#190](https://github.com/santi020k/website/pull/190))
+
 ## 6.2.0
 
 ### Minor Changes
