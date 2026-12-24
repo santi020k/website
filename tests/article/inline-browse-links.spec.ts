@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+import { waitForReadingRuntime } from '../helpers/rendering'
+
 const article = '/blog/playwright-accessibility-checks-that-teams-keep-running/'
 const locales = [
   { locale: 'en', prefix: '' },
@@ -80,6 +82,9 @@ test.describe('Inline browse link pointer feedback', () => {
       }, theme)
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       await page.goto(`/es${article}`)
+      // The article above the link grows while its controllers load, and Chrome then corrects the
+      // scroll in whole pixels, so let it settle before measuring the link.
+      await waitForReadingRuntime(page)
       const link = page.locator('[data-post-related] [data-section-header-link]')
       const label = link.locator('[data-roll] > span')
       const arrow = link.locator('[data-arrow-exchange]')
