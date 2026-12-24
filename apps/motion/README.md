@@ -1,4 +1,4 @@
-<!-- cspell:ignore HyperFrames GSAP FFmpeg FFprobe MP4 Holizna -->
+<!-- cspell:ignore HyperFrames GSAP FFmpeg FFprobe MP4 Holizna Higgsfield -->
 # Website motion studio
 
 A private Astro workspace for **A website, over time**: a 30-second film about the
@@ -114,23 +114,29 @@ Do not manually edit generated `dist/`, `public/assets/`, or MP4 output.
 
 ## Homepage product film
 
-`/products/` is the approved six-shot, 30-second landscape composition.
-`/products-portrait/` reflows the same scenes at 1080 × 1350 for phone players;
-it does not crop the landscape export. The player selects the matching film
-and poster when opened, keeping controls and typography visible at narrow sizes.
-It uses the shared Theme tokens, Montserrat, and the existing CC0 soundtrack.
-The home page serves the exported MP4 only after a visitor requests playback.
+`/products/` and `/products-portrait/` share six scenes and the same 30-second clock.
+The desktop cut is 1920 × 1080. The phone cut is 1080 × 1350, with the titles
+above the demos and the tool keys in two columns. Both use the site's Inter font.
+Only the silent preview loads before a visitor requests playback, on wide screens
+with motion enabled and data saver off.
 
-| Time   | Scene                  | Source                                                                |
-| ------ | ---------------------- | --------------------------------------------------------------------- |
-| 0–3s   | I build products       | Santiago brand mark and typography                                    |
-| 3–9s   | Lumen UI               | Recorded task input and priority switch in the real Lumen workbench   |
-| 9–13s  | Web, native, connected | Existing web and SwiftUI playground captures                          |
-| 13–21s | PostLens               | Recorded Filters, Vibrant, and original comparison                    |
-| 21–26s | Developer tools        | Existing project logos, including the square ESLint Config Basic mark |
-| 26–30s | Built by Santiago      | Brand ending and canonical author URL                                 |
+| Time   | Scene           | Source                                                      |
+| ------ | --------------- | ----------------------------------------------------------- |
+| 0–3s   | Key press       | The violet terminal key lights up                           |
+| 3–9s   | Lumen UI        | Task entry in Atlas, then a pullback to the full dashboard  |
+| 9–13s  | Web to iOS      | Light Atlas and a SwiftUI release checklist                 |
+| 13–21s | PostLens        | Vibrant and original comparison, then three sample photos   |
+| 21–26s | Developer tools | Eight project marks, including Commitprompt 2 and Quality 4 |
+| 26–30s | Santiago Molina | The key lifts and the camera pulls back to the signature    |
 
-Recordings in `captures/` were made locally on October 28, 2026. Lumen used the
+The original 3D keyboard shots in `captures/keypress.mp4` and `captures/release.mp4`
+were ray traced in Higgsfield's cloud sandbox. The key carries the Parallel terminal
+mark. The separate `audio/keypress.mp3` track contains keyboard, shutter and
+transition effects made there for this timeline. Both cuts mix it with the local
+[CC0 instrumental](audio/README.md). The two keyboard shots, recordings and audio
+tracks are source assets. The studio builds and renders offline.
+
+The Lumen and PostLens recordings in `captures/` were made locally on October 28, 2026. Lumen used the
 local docs workbench with illustrative data. PostLens used the development
 2.1.0 simulator build and the repository's generated alpine-lake fixture, with
 no personal photo-library or customer data. The Lumen crop follows the workbench to remove focus-induced page scrolling.
@@ -141,9 +147,17 @@ The native Lumen scene is a still capture, identified separately from recordings
 
 The December 15, 2026 exports pair those recordings with the Lumen 6 Atlas and SwiftUI stills, the new PostLens icon and the updated Quality and OG marks. The original interactions still show the October builds.
 
-The PostLens film uses the three original, AI-generated PostLens website demo assets from `apps/website/src/assets/demo/` (September 13, 2026). The gallery strip uses separate, fully visible photo tiles with no screenshot borders, score badges, or clipped third image; each crop keeps its subject visible beside the real editor recording. The film and homepage previews have one rounded screen edge. The ESLint
-logo is copied unchanged from the library’s active `apps/docs/src/assets/logo-square.svg` (the hexagon with two sliders); the stale public checkmark SVG is not the project mark. Shared project
-assets are imported directly from the main site's content directory. Commitprompt replaces the unreleased Workspace Organizer in the ecosystem shot; its icon comes from its project entry. The December 17, 2026 exports show the Commitprompt 2 icon, released with version 2.0.0 that day; its documentation site and npm package were verified then.
+The three generated PostLens samples come from the PostLens website's
+`apps/website/src/assets/demo/` (September 13, 2026). The lake fills the frame
+behind the editor and joins the sunset and village at the end of the shot.
+The workspace zoom, the trim around the light dashboard and the opening lake
+zoom intentionally crop their media to the frame. The two phone scenes share
+one bezel and position so the editor replaces the checklist in place.
+
+The tool keys import the current marks from the main site's project entries.
+Keep the ESLint Config Basic square mark with two sliders. The December 17
+export introduced the Commitprompt 2 mark and the December 23 export added
+Quality 4. Both are carried forward into this cut.
 
 ```bash
 pnpm --filter @santi020k/website-motion build
@@ -155,11 +169,16 @@ Render the phone cut with `--composition products-portrait/index.html` and
 `--output renders/santi020k-products-portrait.mp4`. Run the strict composition
 check against `dist/products-portrait` as well.
 
-When the mark changes, refresh both cuts and the silent home preview. Encode
-`santi020k-products-loop.mp4` from the landscape render at 1280 × 720, 30 fps,
-using two-pass H.264 at 85,000 bits per second without audio. Check the opening, the Theme tile
-and the ending in all three exports. Render outside `public/` and copy the three
-finished files into `public/media/products/` before building the website.
+Encode both delivery renders outside `public/` with FFmpeg. Use H.264 with the
+slow preset, constant rate factor 21, 4:2:0 chroma and MP4 fast start. Keep
+the original AAC track and force key frames at 3, 9, 13, 21 and 26 seconds
+for seeking. Copy the finished MP4 files into `public/media/products/`.
+
+The silent preview is a separate six-second looping camera move at 1280 × 720
+and 30 fps. The violet key stays to the right of the play control. Encode it
+as two-pass H.264 at 435 kb/s without audio. The landscape poster comes from
+its first frame and the phone poster from the portrait film's first frame.
+Refresh both keyboard shots, the preview and both posters if the mark changes.
 
 The shipped posters and localized WebVTT tracks live beside the MP4 files. Keep their
 timing aligned when changing the composition. Review desktop and mobile playback,
