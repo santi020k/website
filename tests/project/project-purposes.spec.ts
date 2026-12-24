@@ -238,7 +238,7 @@ test.describe('without JavaScript', () => {
       )
       await tools.getByRole('link', { name: /^Auth \d{4} /u }).click()
       await expect(page).toHaveURL(`${prefix}/portfolio/auth/`)
-      await expect(page.getByRole('heading', { level: 1 })).toContainText('Auth')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^\s*Auth\.?\s*$/u)
     })
   }
 })
