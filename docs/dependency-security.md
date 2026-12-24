@@ -47,6 +47,29 @@ crashes with that beta on any platform. An override pins that runtime to the sta
 it once `@emnapi/runtime` 2 is stable. The same review raised the `basic-ftp` override to 6.2.4
 and added `hono` 4.13.16 and `@hono/node-server` 2.1.6 overrides for the motion app.
 
+## December 23, 2026: parse5, domutils and selector parser advisories
+
+<!-- cspell:ignore domutils gpjh gfww -->
+
+The audit reported eight advisories, all denial of service through crafted or deeply nested markup or
+selectors. They reach only development and build tooling, which reads this repository's own files;
+the deployed site is static output and includes none of these packages.
+
+- **parse5 7.0.0 to 8.1.0**
+  ([GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84)): Astro Doctor and the
+  Solid lint plugin pin older copies. `parse5@>=7 <8.1.1` resolves to 8.1.1, the version every other
+  consumer already uses.
+- **domutils before 4.1.0** (six advisories, such as
+  [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf)): SVGO reaches it through
+  css-select 6, which accepts only domutils 3. `svgo>css-select` resolves to 7.0.0, the first release
+  built on domutils 4.
+- **postcss-selector-parser before 7.1.8**
+  ([GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738)): the existing override
+  now selects 7.1.8.
+
+Remove each override once its parent requires a patched version. Validate with the frozen install,
+dependency audit, lint, Astro Doctor and a production build, which runs SVGO on the site's icons.
+
 ## November 25, 2026 review
 
 <!-- cspell:ignore fflate smol -->
