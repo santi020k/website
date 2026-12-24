@@ -29,6 +29,7 @@ const createBuild = async () => {
     ['_astro/nested/controls.js', 'console.log("ready")'],
     ['_astro/phone-input.abc123.js', 'unused phone input'],
     ['_astro/phone-formatting.def456.js', 'unused phone formatting'],
+    ['_astro/co.generated.ghi789.js', 'unused phone flag'],
     ['_astro/base.css', 'body{font-family:site}'],
     ['_astro/font.woff2', 'font'],
     ['_astro/cover.avif', 'image'],
@@ -51,25 +52,33 @@ describe('offline worker build', () => {
     const result = await generateOfflineWorker(root)
 
     expect(result.assets).toEqual([
-      '/_astro/base.css', '/_astro/font.woff2', '/_astro/main.js', '/_astro/nested/controls.js'
+      '/_astro/base.css',
+      '/_astro/font.woff2',
+      '/_astro/main.js',
+      '/_astro/nested/controls.js'
     ])
     expect(await readFile(join(root, 'dist/sw.js'), 'utf8')).toContain(`const BUILD_REVISION = '${result.revision}'`)
     expect(await generateOfflineWorker(root)).toEqual(result)
   })
 
-  test.each(['index.html', 'es/index.html', 'offline/index.html', 'es/offline/index.html', '_astro/base.css', '_astro/nested/controls.js'])(
-    'changes the worker revision when %s changes without a filename change', async file => {
-      const root = await createBuild()
-      const original = await generateOfflineWorker(root)
+  test.each([
+    'index.html',
+    'es/index.html',
+    'offline/index.html',
+    'es/offline/index.html',
+    '_astro/base.css',
+    '_astro/nested/controls.js'
+  ])('changes the worker revision when %s changes without a filename change', async file => {
+    const root = await createBuild()
+    const original = await generateOfflineWorker(root)
 
-      await writeFile(join(root, 'dist', file), 'updated content')
+    await writeFile(join(root, 'dist', file), 'updated content')
 
-      const updated = await generateOfflineWorker(root)
+    const updated = await generateOfflineWorker(root)
 
-      expect(updated.assets).toEqual(original.assets)
-      expect(updated.revision).not.toBe(original.revision)
-    }
-  )
+    expect(updated.assets).toEqual(original.assets)
+    expect(updated.revision).not.toBe(original.revision)
+  })
 
   test('rejects missing shell documents and leaves the previous generated worker intact', async () => {
     const root = await createBuild()
@@ -93,7 +102,9 @@ describe('offline worker build', () => {
   test('rejects a shell too large for the bounded cache', async () => {
     const root = await createBuild()
 
-    await Promise.all(Array.from({ length: 200 }, (_, index) => writeFile(join(root, `dist/_astro/chunk-${index}.js`), 'export {}')))
+    await Promise.all(
+      Array.from({ length: 200 }, (_, index) => writeFile(join(root, `dist/_astro/chunk-${index}.js`), 'export {}'))
+    )
     await expect(generateOfflineWorker(root)).rejects.toThrow('1–200 offline code/font assets')
   })
 })

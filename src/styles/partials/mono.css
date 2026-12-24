@@ -569,12 +569,12 @@ body[data-studio] {
   user-select: none;
 }
 
-/* The soft century still meets WCAG AA. 0.6 clears 4.5:1 for text-size marks in ink on the
+/* The soft century still meets WCAG AA. 0.65 clears 4.5:1 for text-size marks in ink on the
    canvas and the stage in both themes. Display-size marks (24px and up) only need 3:1, so they
-   keep a lighter 0.5; marks set in violet or an already soft ink need 0.8. Hosts tune it with
+   keep a lighter 0.5; marks set in violet or an already soft ink need 0.9. Hosts tune it with
    --year-mark-soft. Marks set over photographs in a blend mode are decoration on the image. */
 [data-year-mark-century] {
-  opacity: var(--year-mark-soft, 0.6);
+  opacity: var(--year-mark-soft, 0.65);
 }
 
 :is([data-work-row-year], [data-resume-stamp], [data-session-year], [data-about-year-mark], [data-about-chapter-year]) {
@@ -582,7 +582,7 @@ body[data-studio] {
 }
 
 :is([data-history-era-stamp], [data-technology-project-year], [data-about-talk-year]) {
-  --year-mark-soft: 0.8;
+  --year-mark-soft: 0.9;
 }
 
 [data-year-mark-period] {

@@ -12,7 +12,7 @@ post-launch search fixes. v6.2.0 (tag `v6.2.0` on `1fe83713`, December 7, 2026) 
 Lumen 6 with the neutral palette, refreshed the work history, and added Lumen's Open light artwork.
 The active release branch is `release/v6.4.0`. It holds the v6.3.0 work merged into `main` (#185),
 which has not been versioned yet, the refreshed project screens, the Commitprompt 2 case study and
-the move to Quality 4, Tilde, OG 2 and Astro Doctor 2. Follow
+the move to Lumen 7, Quality 4, Tilde, OG 2 and Astro Doctor 2. Follow
 [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
 The v5 design is frozen into `apps/v5` and `/history/` lists v6 as the current chapter. Preserve
 the v5 design in `apps/v5`; v1–v4 are frozen builds in `packages/website-history/archives/`

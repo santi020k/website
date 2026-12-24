@@ -1,14 +1,12 @@
 /* Lumen owns the santi020k palette; Theme supplies typography and brand assets. */
 @custom-variant dark ([data-theme="santi020k-dark"] &);
 
-/* Lumen 6's santi020k palette is the monochrome studio structure: whitesmoke stages, white
- * sheets, purple accents, and night closing sections. Light ink is deepened to #0a0a0a so
+/* Lumen 7's santi020k palette is the monochrome studio structure: whitesmoke stages, soft white
+ * sheets, muted violet accents, and night closing sections. Light ink is deepened to #0a0a0a so
  * poster-scale type holds its contrast against the stages. */
 @layer lumen.tokens {
   :root[data-theme="santi020k-light"] {
     --ink: 0 0% 4%;
-    --success: 134 61% 29%;
-    --warning: 36 85% 31%;
   }
 }
 

@@ -118,7 +118,7 @@ canvas and text colors. The wordmark ends with a violet period.
 
 ## 3. Color System
 
-The palette follows Lumen 6's `santi020k-light` and `santi020k-dark` appearances on
+The palette follows Lumen 7's `santi020k-light` and `santi020k-dark` appearances on
 `<html>`, generated from the shared Theme website palette. The selective Astro foundation and santi020k theme styles own
 colors; `src/styles/partials/base.css` declares the font faces. Site-only shapes, shadows, and
 animation tokens live in `src/styles/partials/tokens.css`. See [theming](theming.md).

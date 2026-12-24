@@ -288,7 +288,8 @@
  * Without the script or with reduced motion it rests at 0, the settled footer.
  * ─────────────────────────────────────────────────────────────────────────── */
 .maker-footer {
-  /* The night tokens, neutral like Lumen 6's santi020k dark palette, with the violet accent. */
+  /* The site's own night tokens: neutral, a step darker than Lumen's dark canvas, with the
+     violet accent. */
   --canvas: 0 0% 4%;
   --surface: 0 0% 4%;
   --surface-muted: 0 0% 12%;

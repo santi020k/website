@@ -1,7 +1,7 @@
 /**
  * Keeps a pressed control where the pointer found it while its Lumen reveal is still entering.
  *
- * Lumen 6's reveal controller finishes a reveal "without animation" when focus enters it: it adds
+ * Lumen's reveal controller (7.0) finishes a reveal "without animation" when focus enters it: it adds
  * `is-revealed` and drops `data-ui-scroll-reveal-bound`, which removes the entrance transition, so
  * the group jumps to rest at once. That suits keyboard focus, but a mouse press focuses links,
  * buttons and summaries too: the group then jumps by its reveal distance between the press and the
