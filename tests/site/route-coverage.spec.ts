@@ -106,12 +106,8 @@ test.describe('Route coverage smoke tests', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/technologies/')
 
-    const firstTechnologyLink = page
-      .locator('a[href^="/technologies/"]')
-      .filter({
-        hasNotText: 'Back to portfolio'
-      })
-      .first()
+    // The cards in the page opening link to technologies too, but phones hide the outer ones.
+    const firstTechnologyLink = page.locator('[data-technology-item] a[href^="/technologies/"]').first()
     await expect(firstTechnologyLink).toBeVisible()
     await expect(firstTechnologyLink).toHaveAttribute('href', /\/technologies\/[^/]+\/$/)
     await firstTechnologyLink.click()
