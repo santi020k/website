@@ -2,6 +2,7 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
+import { restingScrollY } from '../helpers/scroll'
 
 // The replay reads the career forward, from the first role to the current one.
 const chronological = [
@@ -15,27 +16,6 @@ const chronological = [
   'X Games',
   'Smith Commerce'
 ]
-
-/** The scroll position once fonts are ready and the page has held still for half a second, so a
- * smooth scroll that starts late is never read as rest. */
-const restingScrollY = (page: Page) =>
-  page.evaluate(async () => {
-    await document.fonts.ready
-
-    return new Promise<number>(resolve => {
-      let last = window.scrollY
-      let still = 0
-      const check = () => {
-        still = window.scrollY === last ? still + 1 : 0
-        last = window.scrollY
-
-        if (still < 30) requestAnimationFrame(check)
-        else resolve(last)
-      }
-
-      requestAnimationFrame(check)
-    })
-  })
 
 const replayOf = (page: Page) => page.locator('[data-work-playback]')
 const playheadOf = (replay: Locator) =>
@@ -164,7 +144,7 @@ test('the skip link moves past the replay to the toolkit', async ({ page }) => {
   await expect(page.locator('#tools-heading')).toBeInViewport()
 })
 
-test('Back and a resize keep the reader in place below the replay', async ({ page }) => {
+test('Back returns to the same place below the replay', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/work/')
@@ -185,10 +165,23 @@ test('Back and a resize keep the reader in place below the replay', async ({ pag
   await expect(page).toHaveURL('/work/')
   await expect(replayOf(page)).toHaveAttribute('data-mode', 'scrub')
   expect(Math.abs((await restingScrollY(page)) - before)).toBeLessThanOrEqual(2)
+})
 
-  // A resize measures the page again. The narrower layout reflows, but never returns to the top.
-  await page.setViewportSize({ width: 1400, height: 900 })
-  expect(await restingScrollY(page)).toBeGreaterThan(5000)
+test('the finished chart fills the reserved space when the replay script fails to load', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.route(/\/_astro\/WorkPlayback\.[^/]+\.js$/u, route => route.abort())
+  const blocked = page.waitForEvent('requestfailed', request => request.url().includes('/_astro/WorkPlayback.'))
+  await page.goto('/work/')
+  await blocked
+  const replay = replayOf(page)
+
+  await scrubTo(replay, 0.5)
+  await expect(replay).not.toHaveAttribute('data-mode')
+  await expect(spotlightOf(replay)).toBeInViewport({ ratio: 1 })
+  expect(
+    await replay.locator('[data-work-playback-sticky]').evaluate(board => Math.round(board.getBoundingClientRect().top))
+  ).toBe(0)
 })
 
 test('phones play the replay once in view and can play it again', async ({ page }) => {

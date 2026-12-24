@@ -11,10 +11,7 @@
  * once, in under five seconds, when the board comes into view, and keep a replay button.
  * Reduced motion and no JavaScript leave the finished chart that the server rendered.
  */
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
 
 const SCRUB = '(min-width: 48rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)'
 const AUTOPLAY = '(not ((min-width: 48rem) and (min-height: 40rem))) and (prefers-reduced-motion: no-preference)'
@@ -94,24 +91,11 @@ const createScene = (root: HTMLElement): Scene | undefined => {
 
 let media: gsap.MatchMedia | null = null
 
-/** ScrollTrigger measures from the top of the page, then puts the reader back. With smooth
- * scrolling WebKit animates the trip to the top and never cancels it, so the reader would lose
- * their place on Back and on every resize. GSAP turns it off itself only for pinned triggers. */
-const holdSmoothScroll = () => {
-  document.documentElement.style.scrollBehavior = 'auto'
-}
-
-const releaseSmoothScroll = () => {
-  document.documentElement.style.removeProperty('scroll-behavior')
-}
-
 const scrub = ({ render, root }: Scene) => {
   const state = { progress: 0 }
 
   root.dataset.mode = 'scrub'
   render(0)
-  ScrollTrigger.addEventListener('refreshInit', holdSmoothScroll)
-  ScrollTrigger.addEventListener('refresh', releaseSmoothScroll)
 
   const tween = gsap.to(state, {
     progress: 1,
@@ -132,9 +116,6 @@ const scrub = ({ render, root }: Scene) => {
   document.fonts.ready.then(() => ScrollTrigger.refresh()).catch(() => undefined)
 
   return () => {
-    ScrollTrigger.removeEventListener('refreshInit', holdSmoothScroll)
-    ScrollTrigger.removeEventListener('refresh', releaseSmoothScroll)
-    releaseSmoothScroll()
     tween.scrollTrigger?.kill()
     tween.kill()
     delete root.dataset.mode

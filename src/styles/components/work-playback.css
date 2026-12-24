@@ -55,8 +55,9 @@
 
 /* The script sets the mode only after the browser or Astro has restored the scroll position, so
    the page reserves the same space from its first layout. Without it, Back, a reload, or a link to
-   a section below the replay would land about two screens too high. Same query as SCRUB in
-   work-playback.ts. */
+   a section below the replay would land about two screens too high. The board is pinned here too:
+   if the script fails or is still loading, the finished chart fills that space instead of leaving
+   it blank. Same query as SCRUB in work-playback.ts. */
 @media screen and (scripting: enabled) and (min-width: 48rem) and (min-height: 40rem) and (
     prefers-reduced-motion: no-preference
   ) {
@@ -68,6 +69,15 @@
   :root:not([data-ui-motion="reduce"]) [data-work-band]:has([data-work-playback]) {
     margin-bottom: calc(var(--mono-arc-max) - 100svh);
     padding-bottom: 0;
+  }
+  :root:not([data-ui-motion="reduce"]) [data-work-playback-sticky] {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-content: center;
+    height: 100svh;
+    min-height: min-content;
+    padding-block: calc(1rem + 4rem * var(--mono-bar-zoom)) 4.75rem;
   }
 }
 

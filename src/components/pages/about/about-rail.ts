@@ -2,14 +2,11 @@
  * The /about/ chapters band pins on desktop while its rail travels sideways: the counter
  * follows the chapter nearest the reading line, the band leans toward that chapter's brand
  * surface, each panel opens from a letterbox as it enters, and each cover drifts against the
- * track (AboutChapters.astro). GSAP's ScrollTrigger runs only here and on the home stage. Below
- * 64rem, on devices with a coarse pointer, with reduced motion, or without JavaScript, the band uses the
- * native horizontal scroller (about.css).
+ * track (AboutChapters.astro). GSAP's ScrollTrigger also runs on the home stage and in /work/'s
+ * replay. Below 64rem, on devices with a coarse pointer, with reduced motion, or without
+ * JavaScript, the band uses the native horizontal scroller (about.css).
  */
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
 
 const all = <T extends Element = HTMLElement>(selector: string, scope: ParentNode = document): T[] => [
   ...scope.querySelectorAll<T>(selector)
