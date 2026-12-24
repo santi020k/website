@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 
 /** The scroll position once fonts are ready and the page has held still for half a second, so a
  * smooth scroll that starts late is never read as rest. */
@@ -19,4 +19,13 @@ export const restingScrollY = (page: Page) =>
 
       requestAnimationFrame(check)
     })
+  })
+
+/** An element's place on the page and its size. Playwright can scroll the page again when it hovers,
+ * which changes the element's place in the window although the element has not moved. */
+export const placeOnPage = (locator: Locator) =>
+  locator.evaluate(element => {
+    const { height, width, x, y } = element.getBoundingClientRect()
+
+    return { height, width, x: x + window.scrollX, y: y + window.scrollY }
   })

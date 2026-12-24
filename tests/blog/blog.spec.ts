@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
+import { placeOnPage } from '../helpers/scroll'
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
 
 // Every post listing in v6: archive rows, series chapters, related stories, and profile rows.
@@ -303,14 +304,14 @@ test.describe('Blog page', () => {
     await latest.scrollIntoViewIfNeeded()
     await expect(image).toBeVisible()
     await expect.poll(coverTransform).toMatch(untransformed)
-    const originalBounds = await frame.boundingBox()
+    const originalPlace = await placeOnPage(frame)
     const originalLayout = await imageLayout()
 
     expect(originalLayout).toHaveLength(4)
     await latest.hover()
     await expect(media).toHaveCSS('transform', untransformed)
     await expect(image).toHaveCSS('transform', untransformed)
-    expect(await frame.boundingBox()).toEqual(originalBounds)
+    expect(await placeOnPage(frame)).toEqual(originalPlace)
     expect(await imageLayout()).toEqual(originalLayout)
     // The post with its own card copy sits on the second page of the archive.
     await page.goto('/blog/2/')

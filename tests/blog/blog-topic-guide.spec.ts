@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations, waitForVisibleAnimations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
+import { placeOnPage } from '../helpers/scroll'
 import { highlight } from '../helpers/touch'
 
 for (const theme of ['light', 'dark']) {
@@ -22,7 +23,7 @@ for (const theme of ['light', 'dark']) {
     const restingTransform = () => topic.evaluate(element => getComputedStyle(element).transform)
     await guide.scrollIntoViewIfNeeded()
     await expect.poll(restingTransform).toMatch(untransformed)
-    const restingBounds = await topic.boundingBox()
+    const restingPlace = await placeOnPage(topic)
     const resting = await topic.evaluate(element => ({
       background: getComputedStyle(element).backgroundColor,
       shadow: getComputedStyle(element).boxShadow
@@ -35,7 +36,7 @@ for (const theme of ['light', 'dark']) {
     await expect(count).toHaveCSS('color', restingCount)
     await expect(topic.locator('[data-blog-chip-label]')).toHaveCSS('text-decoration-line', 'none')
     await expect(topic).toHaveCSS('transform', untransformed)
-    expect(await topic.boundingBox()).toEqual(restingBounds)
+    expect(await placeOnPage(topic)).toEqual(restingPlace)
     await expect.poll(runningAnimations).toBe(0)
     const hoverCount = await count.evaluate(element => getComputedStyle(element).color)
     const hoverAppearance = await topic.evaluate(element => ({
