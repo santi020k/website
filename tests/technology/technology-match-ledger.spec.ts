@@ -147,11 +147,14 @@ test('Match arrows are created once per matched row instead of shipping with eve
   const matched = await rows.count()
 
   await expect(page.locator('[data-technology-matches-list] [data-arrow-exchange]')).toHaveCount(matched)
+  // Each result names its group once, however often the row has matched.
+  await expect(rows.locator('[data-technology-match-group]')).toHaveCount(matched)
 
   // Clearing and repeating the search reuses each row's arrow.
   await input.fill('')
   await input.fill('react')
   await expect(page.locator('[data-technology-matches-list] [data-arrow-exchange]')).toHaveCount(matched)
+  await expect(rows.locator('[data-technology-match-group]')).toHaveCount(matched)
   await expect(rows.first().locator('[data-arrow-exchange]')).toBeVisible()
 
   // On a phone the narrow table keeps its figures and leaves the arrow out (blog-indexes.css).

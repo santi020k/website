@@ -188,13 +188,14 @@ data-technology-result-suffix
             <div aria-hidden="true" data-technology-head>{[0, 1].map(() => <div data-technology-columns>{columns.map(column => <span>{column}</span>)}</div>)}</div>
             <div aria-label={t('collection.matchingTechnologies')} data-technology-matches-list role="list"></div>
           </div>
-          {/* The arrow only shows in this list, so one copy is cloned into a row when it first matches. */}
-          <template data-technology-arrow-template><ArrowExchange direction="up-right" /></template>
+          {/* The arrow and the group name only show in this list, so a row gets both when it first matches.
+              Rendering them in every row would add over 500 hidden elements to the page. */}
+          <template data-technology-arrow-template><span data-technology-match-arrow><ArrowExchange direction="up-right" /></span></template>
         </section>
 
         <div data-technology-groups>
           {technologyGroups.map((group, index) => (
-            <section aria-labelledby={`technology-group-${index}`} data-technology-group>
+            <section aria-labelledby={`technology-group-${index}`} data-group-name={localizeCollectionSource(locale, group.title)} data-technology-group>
               <RevealGroup animation="slide-up" data-technology-intro duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
                 <span aria-hidden="true" data-technology-number>({String(index + 1).padStart(2, '0')})</span>
                 <h3 id={`technology-group-${index}`} tabindex="-1">
@@ -214,7 +215,6 @@ aria-hidden="true"
                     <span data-label={technology} data-technology-item data-ui-motion-key={technology} role="listitem">
                       <a data-mono-row-fill href={localizePath(href, locale)}>
                         <span data-technology-label>{technology}</span>{' '}
-                        <span data-technology-match-group>{localizeCollectionSource(locale, group.title)}</span>{' '}
                         <span data-technology-project-count>{count}<span
 class="sr-only"
 data-technology-entry-unit
@@ -226,7 +226,6 @@ data-technology-entry-unit
                         <span data-technology-since>{since && (
 <><span class="sr-only">{p('page.since')} </span>{since}</>
 )}</span>
-                        <span data-technology-match-arrow></span>
                       </a>
                     </span>
                   ))}
@@ -294,8 +293,21 @@ data-technology-evidence-paths
       const catalogGroups = [...groups.querySelectorAll<HTMLElement>('[data-technology-group]')].flatMap(group => {
         const list = group.querySelector<HTMLElement>('[data-technology-links]')
 
-        return list ? [{ list, items: [...list.querySelectorAll<HTMLElement>('[data-technology-item]')] }] : []
+        return list ? [{ list, items: [...list.querySelectorAll<HTMLElement>('[data-technology-item]')], name: group.dataset.groupName ?? '' }] : []
       })
+
+      const completeMatch = (item: HTMLElement, groupName: string) => {
+        const link = item.querySelector('a')
+
+        if (!link || !arrowTemplate || link.querySelector('[data-technology-match-arrow]')) return
+
+        const group = document.createElement('span')
+
+        group.dataset.technologyMatchGroup = ''
+        group.textContent = groupName
+        link.querySelector('[data-technology-label]')?.after(' ', group)
+        link.append(arrowTemplate.content.cloneNode(true))
+      }
 
       const updateResults = () => {
         const queryText = input.value.trim()
@@ -304,17 +316,14 @@ data-technology-evidence-paths
         const resultItems = document.createDocumentFragment()
         let visibleTotal = 0
 
-        for (const { list, items } of catalogGroups) {
+        for (const { list, items, name } of catalogGroups) {
           for (const item of items) {
             const isMatch = !searching || (item.dataset.label ?? '').toLocaleLowerCase().includes(query)
 
             item.hidden = !isMatch
 
             if (searching && isMatch) {
-              const arrow = item.querySelector('[data-technology-match-arrow]')
-
-              if (arrow?.childElementCount === 0 && arrowTemplate) arrow.append(arrowTemplate.content.cloneNode(true))
-
+              completeMatch(item, name)
               resultItems.append(item)
             } else {
               list.append(item)
