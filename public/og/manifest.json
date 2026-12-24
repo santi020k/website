@@ -955,15 +955,15 @@
     },
     "/blog/five-generations-of-one-website-what-v5-changed/": {
       "alt": "Five Generations of One Website: What v5 Changed — Santiago Molina",
-      "description": "How the v5 editorial redesign shipped while four earlier versions of the site stayed online as maintained, non-indexed archives.",
+      "description": "How the v5 editorial redesign shipped while four earlier versions of the site stayed online as non-indexed archives.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "blog/five-generations-of-one-website-what-v5-changed.webp",
           "primary": true,
-          "url": "/og/blog/five-generations-of-one-website-what-v5-changed.webp?v=a480528fd0a1",
-          "version": "a480528fd0a1",
+          "url": "/og/blog/five-generations-of-one-website-what-v5-changed.webp?v=24867d1bd931",
+          "version": "24867d1bd931",
           "width": 1200
         }
       ],
@@ -1047,8 +1047,8 @@
           "height": 630,
           "output": "blog/lumen-5-component-css-that-follows-the-route.webp",
           "primary": true,
-          "url": "/og/blog/lumen-5-component-css-that-follows-the-route.webp?v=0a481b9316a8",
-          "version": "0a481b9316a8",
+          "url": "/og/blog/lumen-5-component-css-that-follows-the-route.webp?v=d59b95f3380a",
+          "version": "d59b95f3380a",
           "width": 1200
         }
       ],
@@ -1353,8 +1353,8 @@
           "height": 630,
           "output": "blog/workscene-window-level-contexts.webp",
           "primary": true,
-          "url": "/og/blog/workscene-window-level-contexts.webp?v=51266b2747b0",
-          "version": "51266b2747b0",
+          "url": "/og/blog/workscene-window-level-contexts.webp?v=6b3cd05eb7d1",
+          "version": "6b3cd05eb7d1",
           "width": 1200
         }
       ],
@@ -1404,8 +1404,8 @@
           "height": 630,
           "output": "pages/blog--4.webp",
           "primary": true,
-          "url": "/og/pages/blog--4.webp?v=405054b01efa",
-          "version": "405054b01efa",
+          "url": "/og/pages/blog--4.webp?v=23392e4f516c",
+          "version": "23392e4f516c",
           "width": 1200
         }
       ],
@@ -1421,8 +1421,8 @@
           "height": 630,
           "output": "pages/blog--5.webp",
           "primary": true,
-          "url": "/og/pages/blog--5.webp?v=f3fee67f68cc",
-          "version": "f3fee67f68cc",
+          "url": "/og/pages/blog--5.webp?v=a1bfcb622d4d",
+          "version": "a1bfcb622d4d",
           "width": 1200
         }
       ],
@@ -1506,8 +1506,8 @@
           "height": 630,
           "output": "pages/blog--tags--security.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--security.webp?v=f4b9be43b2cc",
-          "version": "f4b9be43b2cc",
+          "url": "/og/pages/blog--tags--security.webp?v=0db3838bd7a0",
+          "version": "0db3838bd7a0",
           "width": 1200
         }
       ],
@@ -1591,8 +1591,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools--2.webp?v=1d01b920b45c",
-          "version": "1d01b920b45c",
+          "url": "/og/pages/blog--tags--developer-tools--2.webp?v=7de02f602287",
+          "version": "7de02f602287",
           "width": 1200
         }
       ],
@@ -1608,8 +1608,8 @@
           "height": 630,
           "output": "pages/blog--tags--macos.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--macos.webp?v=a5948d4420ce",
-          "version": "a5948d4420ce",
+          "url": "/og/pages/blog--tags--macos.webp?v=806aeb8d856c",
+          "version": "806aeb8d856c",
           "width": 1200
         }
       ],
@@ -1659,8 +1659,8 @@
           "height": 630,
           "output": "pages/blog--tags--product-engineering.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--product-engineering.webp?v=7248c87d11b8",
-          "version": "7248c87d11b8",
+          "url": "/og/pages/blog--tags--product-engineering.webp?v=60a991a15406",
+          "version": "60a991a15406",
           "width": 1200
         }
       ],
@@ -1676,8 +1676,8 @@
           "height": 630,
           "output": "pages/blog--tags--frontend.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--frontend.webp?v=738b459e62b4",
-          "version": "738b459e62b4",
+          "url": "/og/pages/blog--tags--frontend.webp?v=6952255ca948",
+          "version": "6952255ca948",
           "width": 1200
         }
       ],
@@ -1693,8 +1693,8 @@
           "height": 630,
           "output": "pages/blog--tags--design-systems.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--design-systems.webp?v=a2d9c0f573e0",
-          "version": "a2d9c0f573e0",
+          "url": "/og/pages/blog--tags--design-systems.webp?v=f32616b37673",
+          "version": "f32616b37673",
           "width": 1200
         }
       ],
@@ -1744,8 +1744,8 @@
           "height": 630,
           "output": "pages/blog--tags--architecture.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--architecture.webp?v=94a8ff7d1ba9",
-          "version": "94a8ff7d1ba9",
+          "url": "/og/pages/blog--tags--architecture.webp?v=83dd854e4b21",
+          "version": "83dd854e4b21",
           "width": 1200
         }
       ],
@@ -1761,8 +1761,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-experience.webp?v=a86f4ea30933",
-          "version": "a86f4ea30933",
+          "url": "/og/pages/blog--tags--developer-experience.webp?v=51da0f3af35c",
+          "version": "51da0f3af35c",
           "width": 1200
         }
       ],
@@ -1812,8 +1812,8 @@
           "height": 630,
           "output": "pages/blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--open-source.webp?v=6e82db319e85",
-          "version": "6e82db319e85",
+          "url": "/og/pages/blog--tags--open-source.webp?v=d9f636bfbf83",
+          "version": "d9f636bfbf83",
           "width": 1200
         }
       ],
@@ -1829,8 +1829,8 @@
           "height": 630,
           "output": "pages/blog--tags--astro.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--astro.webp?v=410a92e77195",
-          "version": "410a92e77195",
+          "url": "/og/pages/blog--tags--astro.webp?v=8dd823c94631",
+          "version": "8dd823c94631",
           "width": 1200
         }
       ],
@@ -1846,8 +1846,8 @@
           "height": 630,
           "output": "pages/blog--tags--accessibility.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--accessibility.webp?v=113b1cabecf6",
-          "version": "113b1cabecf6",
+          "url": "/og/pages/blog--tags--accessibility.webp?v=fcb724f7e82d",
+          "version": "fcb724f7e82d",
           "width": 1200
         }
       ],
@@ -1863,8 +1863,8 @@
           "height": 630,
           "output": "pages/blog--tags--performance.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--performance.webp?v=8565e160fb7e",
-          "version": "8565e160fb7e",
+          "url": "/og/pages/blog--tags--performance.webp?v=530ef428b4a3",
+          "version": "530ef428b4a3",
           "width": 1200
         }
       ],
@@ -4663,15 +4663,15 @@
     },
     "/es/blog/five-generations-of-one-website-what-v5-changed/": {
       "alt": "Cinco generaciones de un mismo sitio web: qué cambió en la v5 · Español — Santiago Molina",
-      "description": "Cómo se publicó el rediseño editorial de la v5 mientras cuatro versiones anteriores del sitio seguían en línea como archivos mantenidos y sin indexar.",
+      "description": "Cómo se publicó el rediseño editorial de la v5 mientras cuatro versiones anteriores del sitio seguían en línea como archivos sin indexar.",
       "images": [
         {
           "format": "webp",
           "height": 630,
           "output": "pages/es--blog--five-generations-of-one-website-what-v5-changed.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--five-generations-of-one-website-what-v5-changed.webp?v=a4d86218f0fb",
-          "version": "a4d86218f0fb",
+          "url": "/og/pages/es--blog--five-generations-of-one-website-what-v5-changed.webp?v=afde73b9840b",
+          "version": "afde73b9840b",
           "width": 1200
         }
       ],
@@ -4755,8 +4755,8 @@
           "height": 630,
           "output": "pages/es--blog--lumen-5-component-css-that-follows-the-route.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--lumen-5-component-css-that-follows-the-route.webp?v=efd950872b40",
-          "version": "efd950872b40",
+          "url": "/og/pages/es--blog--lumen-5-component-css-that-follows-the-route.webp?v=365f494d16c9",
+          "version": "365f494d16c9",
           "width": 1200
         }
       ],
@@ -5061,8 +5061,8 @@
           "height": 630,
           "output": "pages/es--blog--workscene-window-level-contexts.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--workscene-window-level-contexts.webp?v=228500524674",
-          "version": "228500524674",
+          "url": "/og/pages/es--blog--workscene-window-level-contexts.webp?v=6ad6d4dc9b22",
+          "version": "6ad6d4dc9b22",
           "width": 1200
         }
       ],
@@ -5112,8 +5112,8 @@
           "height": 630,
           "output": "pages/es--blog--4.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--4.webp?v=767f59b313ee",
-          "version": "767f59b313ee",
+          "url": "/og/pages/es--blog--4.webp?v=58b639f55fcd",
+          "version": "58b639f55fcd",
           "width": 1200
         }
       ],
@@ -5129,8 +5129,8 @@
           "height": 630,
           "output": "pages/es--blog--5.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--5.webp?v=334bd6fe25a3",
-          "version": "334bd6fe25a3",
+          "url": "/og/pages/es--blog--5.webp?v=83dac2f9c42e",
+          "version": "83dac2f9c42e",
           "width": 1200
         }
       ],
@@ -5214,8 +5214,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--security.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--security.webp?v=67a09e48dda6",
-          "version": "67a09e48dda6",
+          "url": "/og/pages/es--blog--tags--security.webp?v=ec572aceafd1",
+          "version": "ec572aceafd1",
           "width": 1200
         }
       ],
@@ -5299,8 +5299,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools--2.webp?v=ab980909aae1",
-          "version": "ab980909aae1",
+          "url": "/og/pages/es--blog--tags--developer-tools--2.webp?v=73d768e29cf5",
+          "version": "73d768e29cf5",
           "width": 1200
         }
       ],
@@ -5316,8 +5316,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--macos.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--macos.webp?v=e91b749606d6",
-          "version": "e91b749606d6",
+          "url": "/og/pages/es--blog--tags--macos.webp?v=f71597dca4df",
+          "version": "f71597dca4df",
           "width": 1200
         }
       ],
@@ -5367,8 +5367,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--product-engineering.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--product-engineering.webp?v=b37d84a5dc69",
-          "version": "b37d84a5dc69",
+          "url": "/og/pages/es--blog--tags--product-engineering.webp?v=faa911d84209",
+          "version": "faa911d84209",
           "width": 1200
         }
       ],
@@ -5384,8 +5384,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--frontend.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--frontend.webp?v=8d3e08b05b48",
-          "version": "8d3e08b05b48",
+          "url": "/og/pages/es--blog--tags--frontend.webp?v=0e574c6d9c6c",
+          "version": "0e574c6d9c6c",
           "width": 1200
         }
       ],
@@ -5401,8 +5401,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--design-systems.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--design-systems.webp?v=1240b194821c",
-          "version": "1240b194821c",
+          "url": "/og/pages/es--blog--tags--design-systems.webp?v=169423c9a0b8",
+          "version": "169423c9a0b8",
           "width": 1200
         }
       ],
@@ -5452,8 +5452,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--architecture.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--architecture.webp?v=70f5bdeef524",
-          "version": "70f5bdeef524",
+          "url": "/og/pages/es--blog--tags--architecture.webp?v=50ddbdf03df7",
+          "version": "50ddbdf03df7",
           "width": 1200
         }
       ],
@@ -5469,8 +5469,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-experience.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=55f9a635c0dd",
-          "version": "55f9a635c0dd",
+          "url": "/og/pages/es--blog--tags--developer-experience.webp?v=99ade7d3a65c",
+          "version": "99ade7d3a65c",
           "width": 1200
         }
       ],
@@ -5520,8 +5520,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--open-source.webp?v=d11ceeca11a5",
-          "version": "d11ceeca11a5",
+          "url": "/og/pages/es--blog--tags--open-source.webp?v=b9880a4e640c",
+          "version": "b9880a4e640c",
           "width": 1200
         }
       ],
@@ -5537,8 +5537,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--astro.webp?v=e69f040ad899",
-          "version": "e69f040ad899",
+          "url": "/og/pages/es--blog--tags--astro.webp?v=e3730344ed83",
+          "version": "e3730344ed83",
           "width": 1200
         }
       ],
@@ -5554,8 +5554,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--accessibility.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--accessibility.webp?v=8755ff30a7c5",
-          "version": "8755ff30a7c5",
+          "url": "/og/pages/es--blog--tags--accessibility.webp?v=183bdb0ff7aa",
+          "version": "183bdb0ff7aa",
           "width": 1200
         }
       ],
@@ -5571,8 +5571,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--performance.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--performance.webp?v=13026d6390a8",
-          "version": "13026d6390a8",
+          "url": "/og/pages/es--blog--tags--performance.webp?v=d8a27b301432",
+          "version": "d8a27b301432",
           "width": 1200
         }
       ],

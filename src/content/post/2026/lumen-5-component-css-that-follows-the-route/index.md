@@ -91,9 +91,9 @@ The caveat is that a page now loads several smaller stylesheets. When I measured
 
 ## The archives stayed where they were
 
-The archived v3 and v4 sites still run Lumen 4 with their original palette; v1 and v2 predate Lumen. Lumen 5 refreshed the default palettes, and an archive should not change color because the current site upgraded.
+The archived v3 and v4 sites stayed on Lumen 4 with their original palette; v1 and v2 predate Lumen. Lumen 5 refreshed the default palettes, and an archive should not change color because the current site upgraded.
 
-The workspace pins both versions side by side, so the current site and the archives resolve different majors of the same packages.
+The workspace pinned both versions side by side, so the current site and the archives resolved different majors of the same packages. Since v6 of this site, v3 and v4 are stored as built pages, so they keep that palette without installing Lumen at all.
 
 ## If you are upgrading
 
