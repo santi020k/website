@@ -832,37 +832,37 @@
     "portfolio/eslint-config-basic-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "c9ba79418f8621e19e8e35c0e3e197a8e171b61f7dc70276310aa0ebfabedcbf",
-      "fingerprint": "9821a0f90a8aaecd333886cfa8f3b682b9dbd33ec32d91df487c4f8222e834d3",
+      "fingerprint": "6bead08a07acc90d1b9a53c4b1a8b8a27e90ba30d5d2e320572c2a191c84808c",
       "output": "portfolio/eslint-config-basic-logo.webp"
     },
     "portfolio/eslint-config-basic.webp": {
       "baseDirectory": "public/og",
       "digest": "c9ba79418f8621e19e8e35c0e3e197a8e171b61f7dc70276310aa0ebfabedcbf",
-      "fingerprint": "9821a0f90a8aaecd333886cfa8f3b682b9dbd33ec32d91df487c4f8222e834d3",
+      "fingerprint": "6bead08a07acc90d1b9a53c4b1a8b8a27e90ba30d5d2e320572c2a191c84808c",
       "output": "portfolio/eslint-config-basic.webp"
     },
     "portfolio/eslint-config-santi020k-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "f53948ffcf537c1d95a30e7df6fdc6d3576f3a0c8f7c710860e74e855bb8adf7",
-      "fingerprint": "646871096dadceac82bbc72328a65593e0c3679786709902bdfd206735aec0df",
+      "fingerprint": "34f91086e1ba6fd41265c77cc883d1d844a292a96c8c0298f103b56ea87f4968",
       "output": "portfolio/eslint-config-santi020k-logo.webp"
     },
     "portfolio/eslint-config-santi020k.webp": {
       "baseDirectory": "public/og",
       "digest": "f53948ffcf537c1d95a30e7df6fdc6d3576f3a0c8f7c710860e74e855bb8adf7",
-      "fingerprint": "646871096dadceac82bbc72328a65593e0c3679786709902bdfd206735aec0df",
+      "fingerprint": "34f91086e1ba6fd41265c77cc883d1d844a292a96c8c0298f103b56ea87f4968",
       "output": "portfolio/eslint-config-santi020k.webp"
     },
     "portfolio/file-manager-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "2e2a4c3026ba5d83532235066062f30b9ad1a8fcfe6251d53e168f3bf8e93b6f",
-      "fingerprint": "3f134c834640a2e5e432ee83e6ebfd6cfae24db95e1f443554c9b41114216cde",
+      "fingerprint": "af17e1687960149162cc44c2c8a4b10f0c1bbe140368bd046a0c7fe28bbc82b7",
       "output": "portfolio/file-manager-logo.webp"
     },
     "portfolio/file-manager.webp": {
       "baseDirectory": "public/og",
       "digest": "2e2a4c3026ba5d83532235066062f30b9ad1a8fcfe6251d53e168f3bf8e93b6f",
-      "fingerprint": "3f134c834640a2e5e432ee83e6ebfd6cfae24db95e1f443554c9b41114216cde",
+      "fingerprint": "af17e1687960149162cc44c2c8a4b10f0c1bbe140368bd046a0c7fe28bbc82b7",
       "output": "portfolio/file-manager.webp"
     },
     "portfolio/justbit-logo.webp": {
@@ -904,13 +904,13 @@
     "portfolio/nomad-counter-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "cab5ef5d13654787272e08ac6ca9f107f844d98849e41ec570f4f39cd039037f",
-      "fingerprint": "4980eb0ef527ac0d3380d0e1d300561911f05f3256b00f9f1d7a854e167efa16",
+      "fingerprint": "0bd1447298cc9f310ebe71c751e82ff7b87557cfb9f99422eeb2eb64e5697697",
       "output": "portfolio/nomad-counter-logo.webp"
     },
     "portfolio/nomad-counter.webp": {
       "baseDirectory": "public/og",
       "digest": "cab5ef5d13654787272e08ac6ca9f107f844d98849e41ec570f4f39cd039037f",
-      "fingerprint": "4980eb0ef527ac0d3380d0e1d300561911f05f3256b00f9f1d7a854e167efa16",
+      "fingerprint": "0bd1447298cc9f310ebe71c751e82ff7b87557cfb9f99422eeb2eb64e5697697",
       "output": "portfolio/nomad-counter.webp"
     },
     "portfolio/og-logo.webp": {
@@ -1048,13 +1048,13 @@
     "portfolio/snake-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "52ff88ec337fdf8ffd17eafce73b813bd6db274a21aabe1dd4e73274ad78f27a",
-      "fingerprint": "cc1761aacea3fb1d6c859c2699aaf3c027488f2073875ab736b8bac8048bf9e9",
+      "fingerprint": "386e82d55d467dc8eba7bdfb0b33ef9ce49aa05b5444088162c52280bdc63ee3",
       "output": "portfolio/snake-logo.webp"
     },
     "portfolio/snake.webp": {
       "baseDirectory": "public/og",
       "digest": "52ff88ec337fdf8ffd17eafce73b813bd6db274a21aabe1dd4e73274ad78f27a",
-      "fingerprint": "cc1761aacea3fb1d6c859c2699aaf3c027488f2073875ab736b8bac8048bf9e9",
+      "fingerprint": "386e82d55d467dc8eba7bdfb0b33ef9ce49aa05b5444088162c52280bdc63ee3",
       "output": "portfolio/snake.webp"
     },
     "portfolio/stickers-logo.webp": {
@@ -1096,13 +1096,13 @@
     "portfolio/unsaid-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "5c5229f69a7181adbb84a5a2f87275d2d52f786dd6027ff8ddb387f127cfe9f6",
-      "fingerprint": "3cf7b0b7312d3dec2adc720979afd72f67c8e065a388f0632e9b6ae8417bde6c",
+      "fingerprint": "a173b16f05a45a6063942eb8cfc1d2c7375252697441b799bf5f27d41ef4f0b8",
       "output": "portfolio/unsaid-logo.webp"
     },
     "portfolio/unsaid.webp": {
       "baseDirectory": "public/og",
       "digest": "5c5229f69a7181adbb84a5a2f87275d2d52f786dd6027ff8ddb387f127cfe9f6",
-      "fingerprint": "3cf7b0b7312d3dec2adc720979afd72f67c8e065a388f0632e9b6ae8417bde6c",
+      "fingerprint": "a173b16f05a45a6063942eb8cfc1d2c7375252697441b799bf5f27d41ef4f0b8",
       "output": "portfolio/unsaid.webp"
     },
     "portfolio/vdiff-logo.webp": {
@@ -2182,19 +2182,19 @@
     "pages/es--portfolio--eslint-config-basic.webp": {
       "baseDirectory": "public/og",
       "digest": "bad342d74816fbcdb07b44502ec43d6e8599316add90f6aa7f3059d4f8addf6c",
-      "fingerprint": "6d19f694706cc45173d276c3270254ae3311d8927410dd16d4cbdf92a9a8dd45",
+      "fingerprint": "482058e3ed8b64f1cbd3c886e9e02a520f70fbaece47e43a80af22a66f58124e",
       "output": "pages/es--portfolio--eslint-config-basic.webp"
     },
     "pages/es--portfolio--eslint-config-santi020k.webp": {
       "baseDirectory": "public/og",
       "digest": "1ba55e0bdd55ade117f710a770ca4dcb807127e1b48ca24e1f379a9cacb291ce",
-      "fingerprint": "455bb152406810e9f687cd27101bd046636571269e3362f858b6b2b4334f4c78",
+      "fingerprint": "ecad3efb0490131969d6596fa6ffa8dce0bb23fa792d560bb62aa0fb22ba1991",
       "output": "pages/es--portfolio--eslint-config-santi020k.webp"
     },
     "pages/es--portfolio--file-manager.webp": {
       "baseDirectory": "public/og",
       "digest": "b5bb7d545d714136b3a1b74d80eb92963ff54ebc132974a9c56d0bd1309bdb32",
-      "fingerprint": "d8187d8188ebdb14f805a1c0753394247c3341ddbb866fa88ddfc05e7289f7d1",
+      "fingerprint": "1511a4f689e464d4fdf42a59f584bc57820d0cad864c1f14655f13a886b46916",
       "output": "pages/es--portfolio--file-manager.webp"
     },
     "pages/es--portfolio--justbit.webp": {
@@ -2218,7 +2218,7 @@
     "pages/es--portfolio--nomad-counter.webp": {
       "baseDirectory": "public/og",
       "digest": "22cee7a1c6407f2034ed554f43b836a67e627deb1f363760732c452f382ed3aa",
-      "fingerprint": "6f4a4e85b6dc6d591aa799a720a7d045e1ed6bab02dcf27a9c64df1b0f913f72",
+      "fingerprint": "f34d82af208dc667d7304930f3396f79bde0f20fa4a50f33215ed6182eff7972",
       "output": "pages/es--portfolio--nomad-counter.webp"
     },
     "pages/es--portfolio--og.webp": {
@@ -2290,7 +2290,7 @@
     "pages/es--portfolio--snake.webp": {
       "baseDirectory": "public/og",
       "digest": "56c3db286821e9d6eda4995bc19279a52694a0f11c5a1a5fe8871c79f2037d57",
-      "fingerprint": "a87f60489caf0d97e56d1e99876c56ded90f492f1275b7fb27350d80895daad0",
+      "fingerprint": "ab9c435dfa3eec15ff182278917f27bf7fc97e777d6a65d6bb8e856a090e3a0b",
       "output": "pages/es--portfolio--snake.webp"
     },
     "pages/es--portfolio--stickers.webp": {
@@ -2314,7 +2314,7 @@
     "pages/es--portfolio--unsaid.webp": {
       "baseDirectory": "public/og",
       "digest": "22b8595afb1ffb4ada29c2570023093779e520c31a6e70821e9b5141c23b8a27",
-      "fingerprint": "6c487b830383816367e210d3e47df83fb363b0826704cfd87e4ded3fc97b2426",
+      "fingerprint": "060b48d30385e96cd99db71ded1aa1c2c23563f049fb34a4f504b78aed2af0d0",
       "output": "pages/es--portfolio--unsaid.webp"
     },
     "pages/es--portfolio--vdiff.webp": {
