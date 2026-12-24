@@ -291,8 +291,8 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 ## Current release integration
 
-The active branch is `release/v6.3.0`. It combines the v6.2.1 fixes with the Pawl and Snake
-changes on `main` (`e91fdadc`). The
+The active branch is `release/v6.4.0`. It contains `main` (`fb58dba8`), including the v6.3.0 work
+that has not been versioned yet. The
 [release checklist](release-checklist.md) records its scope and gates. The current site uses
 published Lumen 7 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
@@ -370,12 +370,11 @@ mix another run's results.
 
 If a production regression is detected:
 
-1. Promote the previous healthy Cloudflare Pages production deployment. The current
-   production deployment is v6.2.0, `a9a4d48e-e7be-4856-acde-72ac6cc26fb8` from commit
-   `1fe83713` (<https://a9a4d48e.private-website-5zr.pages.dev>); promote it for a regression
-   in the next release. For a regression in v6.2.0 itself, use the v6.1.0 deployment
-   `718bdc6b-1fb3-48aa-afb8-7541588cb956` from commit `4a20e6f2`
-   (<https://718bdc6b.private-website-5zr.pages.dev>).
+1. Promote the previous healthy Cloudflare Pages production deployment. For a regression in the
+   release that follows v6.2.0, promote `9ef809de-72c7-43f7-a837-b7da535c2ee8` from commit
+   `fb58dba8` (<https://9ef809de.private-website-5zr.pages.dev>), the last deployment before it.
+   The v6.2.0 deployment is `a9a4d48e-e7be-4856-acde-72ac6cc26fb8` from commit `1fe83713`
+   (<https://a9a4d48e.private-website-5zr.pages.dev>).
    Select the deployment by ID; published version tags are never moved.
 2. Re-run the release smoke checks against the restored deployment.
 3. Prepare a revert or fix through a reviewed pull request and validate the
