@@ -4,6 +4,12 @@ description: "Creé una aplicación nativa para macOS que organiza ventanas indi
 coverImage:
   alt: "Logotipo de Workscene sobre una portada índigo con acentos azules"
 impactMetrics: ["Organiza ventanas individuales sin obligar a que todas las ventanas de una aplicación compartan el mismo contexto", "Restaura distribuciones adaptables cuando cambia la disposición de las pantallas", "Cambia de contexto desde la barra de menús, un selector de uso reciente, un buscador de ventanas, Atajos, un esquema de URL o una CLI que protege la privacidad"]
+previews:
+  description: "El organizador de Workscene con ventanas de ejemplo."
+  images:
+    - alt: "El organizador de Workscene: una barra lateral con espacios de trabajo y escenas junto al espacio Studio abierto"
+      title: "Espacios a la izquierda, ventanas a la derecha"
+      caption: "Cada espacio de trabajo tiene sus propias escenas, y cada escena conserva sus ventanas, aplicaciones y distribución."
 focusAreas:
   - label: "Grupos de ventanas"
     description: "Espacios de trabajo por proyecto y escenas enfocadas para ventanas individuales"
@@ -12,7 +18,7 @@ focusAreas:
   - label: "Control local"
     description: "Datos privados, sugerencias explicables y automatización"
 relatedWritingLabels: ["Notas de ingeniería"]
-sourceHash: "94466abaeca3"
+sourceHash: "fdeea1f95c5c"
 ---
 
 import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
@@ -21,6 +27,7 @@ import ProjectCapabilitySpread from '@/components/project/ProjectCapabilitySprea
 import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
 import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
 import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
 import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
 import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
 
@@ -34,8 +41,29 @@ La distinción a nivel de ventana es la idea central. Una ventana de Safari para
 
 </ProjectContextLead>
 
+<ProjectPreviews projectId="workscene">
+
+### El producto por dentro
+
+</ProjectPreviews>
+
+<ProjectSectionHeading>
+
+### Descarga gratuita
+
+</ProjectSectionHeading>
+
+Workscene está archivada, y su última versión es una descarga gratuita con todas las funciones desbloqueadas. Puedes descargarla desde el [sitio del producto](https://workscene.santi020k.com/#download) o instalarla con Homebrew:
+
+```sh
+brew install --cask santi020k/tap/workscene
+```
+
+Necesita un Mac con chip de Apple y macOS 14 o posterior. No hay actualizaciones ni soporte previstos.
+
 <ProjectOutcomesCard
   contextLinks={[
+    { label: "Descarga", href: "#download-it-free" },
     { label: "Capacidades", href: "#what-i-built" },
     { label: "Aspectos técnicos", href: "#technical-highlights" },
     { label: "Resultados", href: "#results" }
@@ -121,9 +149,9 @@ con un selector en la barra de menús, un selector rápido de uso reciente, un b
 
 </ProjectCapabilityEntry>
 
-<ProjectCapabilityEntry number={6} title={"Un proceso de distribución comercial"}>
+<ProjectCapabilityEntry number={6} title={"Un proceso de distribución completo"}>
 
-con una prueba local completa, activación de una licencia de pago único, un flujo basado en etiquetas que firma y notariza las versiones, canales de actualización con Sparkle y Homebrew, y un sitio del producto hecho con Astro.
+con una aplicación para Mac firmada y con notarización de Apple, un cask de Homebrew y un sitio del producto hecho con Astro. También construí una prueba local, la activación de licencias y las actualizaciones con Sparkle, que la versión gratuita no incluye.
 
 </ProjectCapabilityEntry>
 
@@ -168,7 +196,7 @@ datos de espacios de trabajo prioritariamente locales, exportación y sincroniza
   <dt>Distribución</dt>
   <dd>
 
-firma con Developer ID y notarización, appcasts de Sparkle firmados con EdDSA, actualizaciones del cask de Homebrew, activación de licencias con Lemon Squeezy y un sitio del producto en Cloudflare Workers.
+firma con Developer ID y notarización, un cask de Homebrew y un sitio del producto en Cloudflare Workers. Las actualizaciones con Sparkle y las licencias de Lemon Squeezy se quedan en el código fuente.
 
   </dd>
 </div>
@@ -185,7 +213,7 @@ firma con Developer ID y notarización, appcasts de Sparkle firmados con EdDSA, 
 - **Varias formas de retomar un contexto** sin imponer un único modelo de interacción.
 - **Un proceso completo de producto independiente**, desde la aplicación nativa y las pruebas hasta las licencias, las actualizaciones, la documentación y la distribución.
 
-Archivé Workscene en diciembre de 2026, antes de la primera versión pública de la aplicación. El [sitio del producto](https://workscene.santi020k.com/) sigue en línea y muestra hasta dónde llegó.
+Archivé Workscene en diciembre de 2026. Había pensado venderla y, en su lugar, publiqué la aplicación terminada como descarga gratuita.
 
 <ProjectSectionHeading>
 

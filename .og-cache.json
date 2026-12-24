@@ -502,7 +502,7 @@
     "blog/workscene-window-level-contexts.webp": {
       "baseDirectory": "public/og",
       "digest": "3e183871a4b5f8ad2a1c1c831497846be5722fa0d2e2cdd9f1d9b4822b5509fa",
-      "fingerprint": "907878c36355d05d01c67e6a40079365c03a46c4c0beb95189c2382065356d40",
+      "fingerprint": "6596ee7b67dcc509a52ff5f33f563111835ea45eb4ae8f374262649fd17e639a",
       "output": "blog/workscene-window-level-contexts.webp"
     },
     "pages/blog--2.webp": {
@@ -526,7 +526,7 @@
     "pages/blog--5.webp": {
       "baseDirectory": "public/og",
       "digest": "e116d627ccc347c393128f2abffe873d3190390cb07cc72796077a6a6eb7b117",
-      "fingerprint": "d35a48046349755e53f696dfb31a0dd5bde6af8ab5b10da94039681d0c44b7d6",
+      "fingerprint": "7496a4dae12f9cef9210c48b5e832496e4f557d07be8ed25acb12dfbdf28aff9",
       "output": "pages/blog--5.webp"
     },
     "pages/blog--tags--react.webp": {
@@ -556,7 +556,7 @@
     "pages/blog--tags--security.webp": {
       "baseDirectory": "public/og",
       "digest": "c1eef059148515cef7cc245e53fea1d83cbaf9741466d490b7243c5edd4d5b18",
-      "fingerprint": "343ad85dd1cd342f2caab7780674f1c3c83946f2085079f8a1364c6fb5cdbc77",
+      "fingerprint": "ffa2276e93399bbf1f69d3a7e441afe3a604fa9a32ab789616110439e756982f",
       "output": "pages/blog--tags--security.webp"
     },
     "pages/blog--tags--eslint.webp": {
@@ -586,13 +586,13 @@
     "pages/blog--tags--developer-tools--2.webp": {
       "baseDirectory": "public/og",
       "digest": "0e9ea24380a90d8e9261f346c693ae337d975abfdaf921f7f61fafd6f6ac3ee8",
-      "fingerprint": "7f3cb5bbd9c32fa7cd28481b27ad9688bd8c07c0ccb01c4325f3e9fdca66cb98",
+      "fingerprint": "b0b70cc84a2be39d267f87c18b76d998953bea50792cbc71340a6c6d4fc2fd58",
       "output": "pages/blog--tags--developer-tools--2.webp"
     },
     "pages/blog--tags--macos.webp": {
       "baseDirectory": "public/og",
       "digest": "f72ca1c27138ab5d4d36b82c4eb38e4fe5e505ff268f0487bec6532ac81503ff",
-      "fingerprint": "395398ac2d3b3074a2212866b2a9ad19518c2161224aad631407b9fab2777983",
+      "fingerprint": "aed696eb2fa0426dbd4433d9a5fd6aa9c58d42499313ec965b920775d1484b57",
       "output": "pages/blog--tags--macos.webp"
     },
     "pages/blog--tags--ci-cd.webp": {
@@ -1132,13 +1132,13 @@
     "portfolio/workscene-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "dde0faa1c1781f588b8af4bb6cf4b0894e0db0e3d35e326b4bd80ce6692b39ca",
-      "fingerprint": "874cebbf920a0bd564d65b832f7108b266cad238d51235f189ca427c8d4794c0",
+      "fingerprint": "758022ced40f12c6548b0e916793cfc08af5e936d5d745ef148ecff08d9d9394",
       "output": "portfolio/workscene-logo.webp"
     },
     "portfolio/workscene.webp": {
       "baseDirectory": "public/og",
       "digest": "dde0faa1c1781f588b8af4bb6cf4b0894e0db0e3d35e326b4bd80ce6692b39ca",
-      "fingerprint": "874cebbf920a0bd564d65b832f7108b266cad238d51235f189ca427c8d4794c0",
+      "fingerprint": "758022ced40f12c6548b0e916793cfc08af5e936d5d745ef148ecff08d9d9394",
       "output": "portfolio/workscene.webp"
     },
     "portfolio/xgames-logo.webp": {
@@ -1918,7 +1918,7 @@
     "pages/es--blog--workscene-window-level-contexts.webp": {
       "baseDirectory": "public/og",
       "digest": "e1cbb8b4293dee4a5a455efa39c60bdf4e0c71319c20af8994620b420477175c",
-      "fingerprint": "31fbb92e1a80da3483858f7aefe9b8a2a5ffa7f611a70232a06872d4ebce43ea",
+      "fingerprint": "736a87bd05f6c09bc4139be4913ac661ef7c5c00dee9c5f3e24de4d0a881f340",
       "output": "pages/es--blog--workscene-window-level-contexts.webp"
     },
     "pages/es--blog--2.webp": {
@@ -1942,7 +1942,7 @@
     "pages/es--blog--5.webp": {
       "baseDirectory": "public/og",
       "digest": "190ca4616eeacf94c38bf37b5ed58233e713d216c66a30b2139735c5832c8b95",
-      "fingerprint": "1c0ac29c3c7e301fcca3eb0f2c00b9251a39c8d4ab9b39623213fb44de05209e",
+      "fingerprint": "88e9e7adc1c5e172a55b8426c3f693fcb52b9f7eefeba3dc39d5899494eaa5d1",
       "output": "pages/es--blog--5.webp"
     },
     "pages/es--blog--tags--react.webp": {
@@ -1972,7 +1972,7 @@
     "pages/es--blog--tags--security.webp": {
       "baseDirectory": "public/og",
       "digest": "d41f4c2534fac52e92edcfaf077721cd4cafd3674bb6afad5f0b916e18154ea0",
-      "fingerprint": "4a7ed73a3ed5104c44286be17a5658c7229bff96d6732ed4f654e5915dcc8872",
+      "fingerprint": "aeca594728c314f36e38c74eed61faad2b0f27a9bc355ad02f22b24f272e0d14",
       "output": "pages/es--blog--tags--security.webp"
     },
     "pages/es--blog--tags--eslint.webp": {
@@ -2002,13 +2002,13 @@
     "pages/es--blog--tags--developer-tools--2.webp": {
       "baseDirectory": "public/og",
       "digest": "01e43484e1a158fe94b03dab9b521d3ddc7ad4f38aa6725541c29f0e48055092",
-      "fingerprint": "fbcf31605af857cb8d1a44df5bbf09717939981cf230b3a97564791943fcf446",
+      "fingerprint": "c63a781d716dba79ef47efb9c3724da8325e8110c1a3846790a57aded917a252",
       "output": "pages/es--blog--tags--developer-tools--2.webp"
     },
     "pages/es--blog--tags--macos.webp": {
       "baseDirectory": "public/og",
       "digest": "a57c66493a2ec1dd79663a64318e7552a58a1989c3896dc7ab998a6e57bf9106",
-      "fingerprint": "29e0b8d45cbf4e44fc1c378fce4ffd84f4d93ca9efc2de92f5fc42fa162084b3",
+      "fingerprint": "a0214c03bac0259a9821cb995002b2e5572d0f380bb72d6e400096a6ebc2e942",
       "output": "pages/es--blog--tags--macos.webp"
     },
     "pages/es--blog--tags--ci-cd.webp": {
@@ -2332,7 +2332,7 @@
     "pages/es--portfolio--workscene.webp": {
       "baseDirectory": "public/og",
       "digest": "9eb14314fb33602b6b28bab89f59139cf455f08c9027ff7a83af2fc565c074d4",
-      "fingerprint": "3cc56c4fc8755bce2473f8173accbf4805250d00bd174d636d9f56edec44bbbe",
+      "fingerprint": "7ac68f4df968d826df73486d41d220c7fa114099b929e1a290c36cf0b6b8cdf0",
       "output": "pages/es--portfolio--workscene.webp"
     },
     "pages/es--portfolio--xgames.webp": {
