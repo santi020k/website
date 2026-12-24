@@ -131,9 +131,10 @@ As a **co-organizer of React JS Colombia Meetup**, I actively contribute to the 
 
 - **Languages:** Spanish (Native), English (C1 – Fluent), Japanese (Basic)
 - **Interests:** Anime culture | Traveling the world | Animal lover | Continuous learning
-- **Front-End:** React.js | Next.js | React Native | Vue | Angular | Astro | TypeScript | JavaScript | Zustand | Redux | RTQ | TanStack Query | Tailwind CSS | Material UI | Mantine | Shadcn | Ant Design | HTML5 | CSS3 | SASS | PostCSS | D3.js | jQuery | Zod
-- **Back-End:** Node.js | Express.js | NestJS | RESTful APIs | GraphQL | MongoDB | PostgreSQL | PHP | Ruby on Rails | Ruby | WordPress | Elixir
+- **Front-End:** React.js | Next.js | Vue | Angular | Astro | TypeScript | JavaScript | Zustand | Redux | RTQ | TanStack Query | Tailwind CSS | Material UI | Mantine | Shadcn | Ant Design | HTML5 | CSS3 | SASS | PostCSS | D3.js | jQuery | Zod
+- **Native & Mobile:** React Native | Expo | SwiftUI | Swift | Jetpack Compose | Kotlin
+- **Back-End:** Node.js | Express.js | NestJS | Hono | RESTful APIs | GraphQL | MongoDB | PostgreSQL | PHP | Ruby on Rails | Ruby | WordPress | Elixir
 - **Testing:** Jest | Vitest | Cypress | Playwright | ESLint
-- **DevOps:** CI/CD | GitHub Actions | Docker | AWS (EC2, S3, IAM) | Vercel | Heroku | Cloudflare
+- **DevOps:** CI/CD | GitHub Actions | Docker | AWS (EC2, S3, IAM) | Vercel | Heroku | Cloudflare (Workers, D1)
 - **Architecture:** System Design | Atomic Design | Microservices | Monorepo (Nx, Turborepo) | Technical Leadership | Mentoring | Agile | Scrum
 - **Tools:** Git | Storybook | Builder.io | WordPress

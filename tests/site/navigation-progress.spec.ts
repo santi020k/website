@@ -6,54 +6,53 @@ test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
-const mainMenuLink = (page: Page, name: string) => page
-  .getByRole('navigation', { name: 'Main menu' })
-  .first()
-  .getByRole('link', { name, exact: true })
+const mainMenuLink = (page: Page, name: string) =>
+  page.getByRole('navigation', { name: 'Main menu' }).first().getByRole('link', { name, exact: true })
 
 // Hover prefetch would otherwise consume the held request before navigation does.
-const disablePrefetch = (link: Locator) => link.evaluate(element => {
-  element.setAttribute('data-astro-prefetch', 'false')
-})
-
-// Holds the matching document request until the test releases it, so the
-// navigation stays in preparation exactly as long as the test needs.
-const holdRequest = async (page: Page, url: string) => {
-  let deliver: (route: Route) => void = () => undefined
-
-  const held = new Promise<Route>(resolve => {
-    deliver = resolve
+const disablePrefetch = (link: Locator) =>
+  link.evaluate(element => {
+    element.setAttribute('data-astro-prefetch', 'false')
   })
 
-  await page.route(url, route => {
-    deliver(route)
+// Holds every matching document request until the test releases them, so the navigation stays in
+// preparation exactly as long as the test needs. The header also warms these pages once the
+// browser is idle, so the navigation's own request can be the second one.
+const holdRequest = async (page: Page, url: string) => {
+  const held: Route[] = []
+  let isReleased = false
+
+  await page.route(url, async route => {
+    if (isReleased) await route.continue()
+    else held.push(route)
   })
 
   return {
     release: async () => {
-      const route = await held
-
-      await route.continue()
+      await expect.poll(() => held.length).toBeGreaterThan(0)
+      isReleased = true
+      await Promise.all(held.map(route => route.continue()))
     }
   }
 }
 
 // Reads the bar on consecutive paints so a queued frame cannot flip it
 // between two eventually-passing assertions.
-const sampleLoadingFrames = (progress: Locator, frames: number) => progress.evaluate(async (bar, count) => {
-  const values: boolean[] = []
+const sampleLoadingFrames = (progress: Locator, frames: number) =>
+  progress.evaluate(async (bar, count) => {
+    const values: boolean[] = []
 
-  for (let frame = 0; frame < count; frame += 1) {
-    await new Promise<void>(resolve => {
-      requestAnimationFrame(() => {
-        resolve()
+    for (let frame = 0; frame < count; frame += 1) {
+      await new Promise<void>(resolve => {
+        requestAnimationFrame(() => {
+          resolve()
+        })
       })
-    })
-    values.push(bar.classList.contains('is-loading'))
-  }
+      values.push(bar.classList.contains('is-loading'))
+    }
 
-  return values
-}, frames)
+    return values
+  }, frames)
 
 const repeat = (value: boolean, count: number) => Array.from({ length: count }, () => value)
 
@@ -182,32 +181,43 @@ test('an earlier page-load cannot finish a newer pending navigation', async ({ p
 
   // Start the next real navigation after the first body swap, before Astro
   // finishes that page's scripts and dispatches its page-load event.
-  await page.evaluate(() => new Promise<void>((resolve, reject) => {
-    document.addEventListener('astro:after-swap', () => {
-      const work = document.querySelector<HTMLAnchorElement>('nav[aria-label="Main menu"] a[href="/work/"]')
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        document.addEventListener(
+          'astro:after-swap',
+          () => {
+            const work = document.querySelector<HTMLAnchorElement>('nav[aria-label="Main menu"] a[href="/work/"]')
 
-      if (!work) {
-        reject(new Error('Work navigation link is missing'))
+            if (!work) {
+              reject(new Error('Work navigation link is missing'))
 
-        return
-      }
+              return
+            }
 
-      document.addEventListener('astro:page-load', () => {
-        resolve()
-      }, { once: true })
-      work.click()
-    }, { once: true })
+            document.addEventListener(
+              'astro:page-load',
+              () => {
+                resolve()
+              },
+              { once: true }
+            )
+            work.click()
+          },
+          { once: true }
+        )
 
-    const about = document.querySelector<HTMLAnchorElement>('nav[aria-label="Main menu"] a[href="/about/"]')
+        const about = document.querySelector<HTMLAnchorElement>('nav[aria-label="Main menu"] a[href="/about/"]')
 
-    if (!about) {
-      reject(new Error('About navigation link is missing'))
+        if (!about) {
+          reject(new Error('About navigation link is missing'))
 
-      return
-    }
+          return
+        }
 
-    about.click()
-  }))
+        about.click()
+      })
+  )
 
   await expect(page).toHaveURL(/\/about\/$/u)
   await expect(progress).toHaveClass(/is-loading/u)

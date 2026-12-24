@@ -48,8 +48,8 @@
 
 - name: release
   color: 'fbca04'
-  description: Changesets and release preparation
+  description: Change files and release preparation
 
 - name: 'autorelease: pending'
   color: 'fbca04'
-  description: Open Changesets release pull request
+  description: Open release pull request

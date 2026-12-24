@@ -104,13 +104,16 @@ test.describe('SEO — meta tags', () => {
   test('thin taxonomy archives stay reachable but out of the index and sitemap', async ({ page }) => {
     const manifestResponse = await page.request.get('/og/manifest.json')
     const manifest = routeManifestSchema.parse(await manifestResponse.json())
-    // Two entries: reachable from navigation, out of search indexes, sharing the index card.
+    // Fewer entries than src/utils/archive-indexing.ts asks for: reachable from navigation, out of
+    // search indexes, sharing the index card. Homebrew has more than a topic needs, not a technology.
     // A single entry no longer gets a page (src/data/blog-topics.json, src/data/project.ts).
     const thinArchives = [
       ['/blog/tags/gaming/', '/blog/tags/'],
       ['/technologies/3rd-party-apis/', '/technologies/'],
+      ['/technologies/homebrew/', '/technologies/'],
       ['/es/blog/tags/gaming/', '/es/blog/tags/'],
-      ['/es/technologies/3rd-party-apis/', '/es/technologies/']
+      ['/es/technologies/3rd-party-apis/', '/es/technologies/'],
+      ['/es/technologies/homebrew/', '/es/technologies/']
     ] as const
 
     for (const [path, indexPath] of thinArchives) {
@@ -142,25 +145,23 @@ test.describe('SEO — meta tags', () => {
     expect(sitemap).toContain('<loc>https://santi020k.com/blog/tags/typescript/</loc>')
   })
 
-  test('syndicated posts honor their declared canonical URL', async ({ page }) => {
+  test('posts with a copy on Medium stay canonical and listed here', async ({ page }) => {
     await page.goto('/blog/atomic-module-component-structure-for-react/')
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://medium.com/@santi020k/atomic-module-component-structure-for-react-34464b05832c'
+      'https://santi020k.com/blog/atomic-module-component-structure-for-react/'
     )
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       'content',
-      'https://medium.com/@santi020k/atomic-module-component-structure-for-react-34464b05832c'
+      'https://santi020k.com/blog/atomic-module-component-structure-for-react/'
     )
 
     for (const path of ['/sitemap-0.xml', '/sitemap.xml']) {
       const response = await page.request.get(path)
 
       expect(response.ok()).toBe(true)
-      expect(await response.text()).not.toContain(
-        'https://santi020k.com/blog/atomic-module-component-structure-for-react/'
-      )
+      expect(await response.text()).toContain('https://santi020k.com/blog/atomic-module-component-structure-for-react/')
     }
   })
 
@@ -247,7 +248,7 @@ test.describe('SEO — meta tags', () => {
       },
       {
         path: '/portfolio/postlens/',
-        title: 'PostLens: Private Photo Editing for iPhone and iPad | santi020k'
+        title: 'PostLens: Private Photo Editing for iPhone and iPad'
       },
       {
         path: '/portfolio/roadscore/',
@@ -255,7 +256,7 @@ test.describe('SEO — meta tags', () => {
       },
       {
         path: '/portfolio/quality/',
-        title: 'Quality by santi020k: One CLI for Repository Checks | santi020k'
+        title: 'Quality by santi020k: One CLI for Repository Checks'
       },
       {
         path: '/portfolio/og/',

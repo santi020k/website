@@ -1,9 +1,10 @@
 ---
 title: "Crear RoadScore: un juego de viaje sin conexión para compartir un teléfono"
+seoTitle: "Crear RoadScore: un juego de viaje sin conexión"
 description: "Cómo diseñé RoadScore alrededor del copiloto, un catálogo sin conexión, sesiones de viaje flexibles y límites de privacidad que mantienen los datos del juego en el dispositivo."
 coverImage:
   alt: "Una losa con forma de teléfono y un abanico de cartas en blanco junto a una carretera curva, con tres peones reunidos alrededor de las cartas y un cuarto solo más adelante en la carretera"
-sourceHash: "bb6122bb0a9b"
+sourceHash: "8ecfcadb7291"
 ---
 
 Los viajes por carretera tienen una clase particular de tiempo vacío. Todos están juntos, pero la experiencia habitual del teléfono lleva a cada persona a una pantalla distinta. Quería construir algo que fuera en la dirección contraria: un teléfono, un juego compartido y más motivos para mirar por la ventana o hablar con quienes van en el carro.

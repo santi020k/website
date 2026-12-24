@@ -1,8 +1,7 @@
 ---
 title: "Translating a Personal Site into Latin American Spanish"
 description: "How I added Spanish to a static Astro site: adjacent translation files, one owner for publication state, and a safe fallback for pages that are not translated yet."
-publishDate: "2026-12-08T15:00:00.000Z"
-draft: true
+publishDate: "2026-12-23T13:00:00.000Z"
 coverImage:
   alt: "An off-white page and its frosted glass twin stand side by side under differently shaped speech bubbles, linked by a cyan line to a single dial"
   src: "./cover.webp"

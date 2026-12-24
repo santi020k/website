@@ -9,11 +9,14 @@ import { lumenWorldMapCountries } from '@santi020k/lumen-core/world-map-data'
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { getLocalizedCountryName, getLocalizedTravelCountries, getTravelControlCopy } from '@/i18n/travel'
+import { compactPath } from '@/utils/compact-path'
 
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const travelCountries = getLocalizedTravelCountries(pageLocale)
 const controlCopy = getTravelControlCopy(pageLocale)
+// The atlas is most of this page's HTML, so its outlines are written in their shortest form.
+const countries = lumenWorldMapCountries.map(country => ({ ...country, path: compactPath(country.path) }))
 const pickerOptions = travelCountries.map(country => ({ label: country.name, value: country.code }))
 
 const labels =
@@ -38,7 +41,7 @@ const labels =
     </p>
     <WorldMap
       animated={false}
-      countries={lumenWorldMapCountries}
+      countries={countries}
       highlightedCountries={travelCountries.map(country => country.code)}
       label={t('page.exploreMyHomeCountryAndThe')}
       labels={labels}

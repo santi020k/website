@@ -208,6 +208,7 @@ test('published projects place one Outcomes card in the story instead of the sid
     'santi020k-theme',
     'smith-commerce',
     'tedx-medellin',
+    'tilde',
     'void',
     'xgames'
   ]) {

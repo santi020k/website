@@ -150,8 +150,10 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     const thinArchives = [
       '/blog/tags/alpine/',
       '/technologies/actionlint/',
+      '/technologies/homebrew/',
       '/es/blog/tags/alpine/',
-      '/es/technologies/actionlint/'
+      '/es/technologies/actionlint/',
+      '/es/technologies/homebrew/'
     ]
 
     expect(thinArchives.filter(thin => pathnames.has(thin))).toEqual([])
@@ -253,7 +255,9 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     const postCard = cards.find(
       card => card.route?.pathname === '/blog/deterministic-open-graph-images-without-design-lock-in/'
     )
-    const projectCard = cards.find(card => card.route?.pathname === '/portfolio/react-js-colombia/')
+    // Datagran has no product capture, so its card keeps the landscape cover.
+    const projectCard = cards.find(card => card.route?.pathname === '/portfolio/datagran/')
+    const communityCard = cards.find(card => card.route?.pathname === '/portfolio/react-js-colombia/')
     const projectAliases = projectCard && 'aliases' in projectCard ? projectCard.aliases : undefined
     const imageFreeLayouts = cards
       .filter(card => !(card.data.display as CardDisplay).image && !(card.data.display as CardDisplay).images?.length)
@@ -262,9 +266,11 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     expect(postCard?.data.coverImagePath).toMatch(/cover\.webp$/u)
     expect(projectCard?.data.coverImagePath).toMatch(/cover-horizontal\.webp$/u)
     expect(projectCard?.data.display).toMatchObject({ layout: 'cover' })
-    expect((projectCard?.data.display as CardDisplay | undefined)?.label).toMatch(/^Community work \d{2}(?:–\d{2})?©$/u)
-    expect(projectCard?.output).toBe('portfolio/react-js-colombia-logo.webp')
-    expect(projectAliases).toContain('portfolio/react-js-colombia.webp')
+    expect((communityCard?.data.display as CardDisplay | undefined)?.label).toMatch(
+      /^Community work \d{2}(?:–\d{2})?©$/u
+    )
+    expect(projectCard?.output).toBe('portfolio/datagran-logo.webp')
+    expect(projectAliases).toContain('portfolio/datagran.webp')
     expect(new Set(imageFreeLayouts)).toEqual(new Set(['stage']))
   })
 
@@ -278,6 +284,25 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
       expect(display.title).not.toBe('')
       expect(display.title).not.toBe(card.data.description)
     }
+  })
+
+  test('gives projects with a product capture a poster in their own color', async () => {
+    const cards = await collectCards()
+    const display = (pathname: string) => cards.find(card => card.route?.pathname === pathname)?.data.display
+
+    // Vdiff's purple would swallow the violet tile, so its poster takes the light mark.
+    expect(display('/portfolio/vdiff/')).toMatchObject({
+      background: '#6d28d9',
+      image: 'src/assets/screens/vdiff-home.webp',
+      ink: '#ffffff',
+      layout: 'poster',
+      mark: 'light',
+      title: 'Vdiff.'
+    })
+    expect(display('/es/portfolio/vdiff/')).toMatchObject({ layout: 'poster', mark: 'light' })
+    expect(display('/portfolio/lumen-ui/')).toMatchObject({ ink: '#0a0a0a', layout: 'poster', mark: 'brand' })
+    // Smith Commerce appears only as its cover, by request (src/assets/screens/README.md).
+    expect(display('/portfolio/smith-commerce/')).toMatchObject({ layout: 'cover' })
   })
 
   test('puts the home portrait on the home card, on the night panel', async () => {
@@ -322,7 +347,7 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
       cards.find(card => card.route?.pathname === pathname)?.data.display as CardDisplay | undefined
 
     expect(display('/portfolio/astro-doctor/')?.title).toBe('Astro Doctor.')
-    expect(display('/portfolio/astro-doctor/')?.accent).toMatch(/^#[\da-f]{6}$/u)
+    expect(display('/portfolio/eslint-config-basic/')?.accent).toMatch(/^#[\da-f]{6}$/u)
     expect(display('/portfolio/eslint-config-basic/')?.title).toBe('ESLint Config Basic.')
     expect(display('/es/portfolio/eslint-config-basic/')?.title).toBe('ESLint Config Basic.')
     expect(display('/blog/series/eslint-in-practice/')?.title).toBe('ESLint in Practice.')

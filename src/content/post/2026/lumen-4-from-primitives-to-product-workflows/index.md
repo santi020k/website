@@ -1,8 +1,7 @@
 ---
 title: "Lumen 4: From primitives to product workflows"
 description: "What Lumen 4 added: richer charts, media workspaces, motion, native refinements, and a deliberate migration from v3."
-publishDate: "2026-10-06T15:00:00.000Z"
-draft: true
+publishDate: "2026-12-23T10:00:00.000Z"
 coverImage:
   alt: "A luminous modular core connecting a desktop chart, a mobile frame, and a translucent media tile"
   src: "./cover.webp"

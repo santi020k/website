@@ -7,7 +7,7 @@ in [AGENTS.md](../AGENTS.md).
 ## Architecture notes
 
 The [Lumen integration guide](lumen-integration.md) maps the components in use, application-owned
-controllers, public styling contracts, and upgrade checks. The current site uses the `lumen6` catalog:
+controllers, public styling contracts, and upgrade checks. The current site uses the `lumen7` catalog:
 `@santi020k/lumen`, `@santi020k/lumen-astro`, and `@santi020k/lumen-core` 6.0.0. The archived
 `apps/v5` keeps the `lumen5` catalog (5.3.0); the historical sites and motion studio retain the
 default 4.4.0 catalog.
@@ -44,15 +44,17 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
   generates an archive, and personal topics (travel, gaming, hardware) stay first in the filters.
   Add a topic only when at least two posts will use it, and map any tag you retire in
   `retired` so its old URL redirects. A technology gets an archive once two projects use it;
-  one project's technology links to that case study. Topics and technologies with fewer than
-  three entries stay reachable but out of search indexes.
+  one project's technology links to that case study. Topics with fewer than three
+  entries and technologies with fewer than five stay reachable but out of search indexes.
   Each topic archive links to up to four related topics, ranked by shared published articles
   across all its pages. Counts describe the destination's complete archive, not an intersection.
 - **Travel:** Lumen `WorldMap` connects country visit counts with personal notes. Follow the
   [travel editing guide](editorial/travel.md) for data and title-only drafts.
 - **Projects:** `relevanceWeight` ranks personal projects across the homepage and portfolio.
   The Projects page groups entries by `purpose`: `developer-tools`, `apps`, and `experiments`,
-  preserving relevance within each group and matching structured data to the visible order.
+  preserving relevance within each group and in the archive, and matching structured data to
+  the visible order. Every personal project cover is its app icon, generated with
+  `pnpm run generate:project-images -- <slug>`; archived rows show the same icon.
   Category links work without JavaScript; drafts remain unpublished.
 - **Project destinations:** the shared hero uses Destination brief for the website or repository.
   Named return reuses those names in the closing navigation, with a link back to product previews.
@@ -108,8 +110,11 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
   bypass the service-worker cache and revalidate through HTTP across deployments.
 - **Reading metadata:** cards, article headers, and structured data share `src/utils/reading-time.ts`;
   the retired Markdown plugin no longer writes unused frontmatter.
+- **Copies on other sites:** set `syndicatedUrl` to link a copy of the article, such as the one on
+  Medium. This site stays the canonical page, so point the copy's own canonical link here too. Use
+  `canonicalUrl` only when another site is the original: it takes the page out of the sitemap.
 - **Original publication credits:** imported articles can set `originalPublication.name`, `url`,
-  and `platform` alongside their HTTP(S) `canonicalUrl`. The shared Publication imprint replaces
+  and `platform` alongside their HTTP(S) `syndicatedUrl`. The shared Publication imprint replaces
   repeated publication boilerplate, preserves both source links, and includes them in print
   Reference notes. Leave this metadata absent when the article has no explicit publisher credit.
 - **Content dates:** write frontmatter dates as `2026-09-04` or `4 Sep 2026`; both mean that calendar
@@ -144,32 +149,47 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 
 ## Git hooks
 
-[Quality CLI](https://github.com/santi020k/quality) v2.1.0 powers repository Git hooks. Install it
-with the checksum-verifying installer, then mount the hooks:
+[Quality CLI](https://github.com/santi020k/quality) 4.5.1, the version in `.quality-version`, powers
+repository Git hooks. Install it with the checksum-verifying installer, then mount the hooks:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh \
-  | sh -s -- santi020k/quality v2.1.0
+  https://raw.githubusercontent.com/santi020k/quality/v4.5.1/install.sh \
+  | sh -s -- santi020k/quality v4.5.1
 pnpm run hooks:install
 ```
+
+Quality refuses to run when it is older than `.quality-version` or belongs to another major version,
+so upgrade it whenever that file changes. A later release of the same major version runs with a
+warning. Workflows install the pinned release with the shared `setup-quality` action from the
+Quality repository.
+
+| Hook         | What it runs                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------- |
+| `pre-commit` | `lint-staged`: Pawl on staged code and Markdown, Tilde on staged Markdown.                  |
+| `commit-msg` | `quality commit check`, with the `.commitlintrc.json` rules that Commitprompt also follows. |
+| `pre-push`   | Tool and dependency checks plus `pnpm run verify:full` with Lighthouse and Chrome.          |
+
+`pnpm commit` opens Commitprompt, which writes a message that follows the same rules.
 
 Dependency installation remains non-blocking when Quality is absent and prints recovery instructions.
 Normal commands use published Lumen packages.
 
 ## Verify a change
 
-| Command                  | Evidence                                                                                                                                                                                      |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm run verify:fast`   | Spellcheck, zero-warning lint, strict Astro checks, Markdown/content checks, CV consistency, unit tests, and build.                                                                           |
-| `pnpm run check:current` | Strict Astro checks for the current site, then `tsc -p scripts` over the build scripts' JSDoc.                                                                                                |
-| `pnpm run lint`          | `pawl check` once from the root: Biome lint and format checks with the `.pawl/baseline.json` ratchet (see below).                                                                             |
-| `pnpm run check:apps`    | Type-check the archive apps and the motion workspace through Turbo. Unchanged apps are cache hits, so this takes seconds after the first run.                                                 |
-| `pnpm run audit`         | Moderate-and-higher dependency vulnerability audit, including development dependencies.                                                                                                       |
-| `pnpm run ci:verify`     | Coverage, production build, Lighthouse assertions, and stable Chromium E2E alongside quality checks.                                                                                          |
-| `pnpm run audit:seo`     | Built-page metadata, canonical, and social-image audit.                                                                                                                                       |
-| `pnpm run audit:pages`   | Every built document: local links/assets within the build directory (including responsive image candidates), fragments through page aliases and redirects, duplicate IDs, and page landmarks. |
-| `pnpm run lint:content`  | Frontmatter and editorial quality checks.                                                                                                                                                     |
+| Command                  | Evidence                                                                                                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run verify:fast`   | Spellcheck, zero-warning lint, Astro Doctor, strict Astro checks, Markdown/content checks, CV consistency, unit tests, and build.                                                                                   |
+| `pnpm run check:current` | Strict Astro checks for the current site, then `tsc -p scripts` over the build scripts' JSDoc.                                                                                                                      |
+| `pnpm run lint`          | `pawl check` once from the root: Biome lint and format checks with the `.pawl/baseline.json` ratchet (see below).                                                                                                   |
+| `pnpm run check:apps`    | Type-check the archive apps and the motion workspace through Turbo. Unchanged apps are cache hits, so this takes seconds after the first run.                                                                       |
+| `pnpm run check:stack`   | `quality stack check`: fails when a santi020k tool is outdated, incompatible or deprecated, or its setup is missing. Only the archived apps' Lumen 4.4.0 and 5.3.0 pins are accepted. CI runs it in the impact job. |
+| `pnpm run audit`         | Moderate-and-higher dependency vulnerability audit, including development dependencies.                                                                                                                             |
+| `pnpm run ci:verify`     | Coverage, production build, Lighthouse assertions, and stable Chromium E2E alongside quality checks.                                                                                                                |
+| `pnpm run audit:seo`     | Built-page metadata, canonical, and social-image audit.                                                                                                                                                             |
+| `pnpm run audit:pages`   | Every built document: local links/assets within the build directory (including responsive image candidates), fragments through page aliases and redirects, duplicate IDs, and page landmarks.                       |
+| `pnpm run lint:astro`    | Astro Doctor over the current site, the v5 archive and the motion workspace. `.astro-doctor-baseline.json` holds the findings that predate it, so only new ones fail.                                               |
+| `pnpm run lint:content`  | Frontmatter and editorial quality checks.                                                                                                                                                                           |
 
 `pnpm run lint` covers the current site, the archive apps, and the motion workspace. `pnpm run lint:fix`
 runs `pawl fix`; do not run it on Markdown, because Biome 2.6's Markdown formatter rewrites YAML
@@ -215,7 +235,7 @@ changes. Do not edit generated files by hand.
 The next release is consolidated on `release/v5.3.0`. Production publishing follows the reviewed
 GitHub workflow from `main`; local validation and integration are separate from remote merge,
 Cloudflare deployment, and production smoke checks. See the
-[deployment runbook](deployment.md) for Changesets, protected checks, and rollback.
+[deployment runbook](deployment.md) for releases, protected checks, and rollback.
 The [release checklist](release-checklist.md) lists the remaining publication gates.
 
 ## Affected static checks

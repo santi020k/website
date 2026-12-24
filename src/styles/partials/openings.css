@@ -1,7 +1,7 @@
 /* ─── Page openings ────────────────────────────────────────────────────────────
-   Home, /about/, /work/, and every studio stage open in CSS on the first document a visit
-   shows. Titles rise letter by letter: home and /about/ render their letters as spans numbered
-   with `--i`; other stages use Lumen's SplitText with `trigger="load"`, which animates itself.
+   Home and every studio stage open in CSS on the first document a visit
+   shows. Titles rise letter by letter: home renders its letters as spans numbered
+   with `--i`; the other stages use Lumen's SplitText with `trigger="load"`, which animates itself.
    Statements and introductions rise whole, details follow, and the column marks type in before
    the last one blinks as the caret. Copy starts faint rather than invisible, so Chrome counts
    the largest text as painted (animations.css). Openings wait while the greeting covers the
@@ -39,17 +39,12 @@
     [data-mono-hero-actions],
     [data-mono-hero-meta],
     [data-mono-hero-dots],
-    [data-about-stage-index] ul,
-    [data-about-stage-actions],
-    [data-about-stage-socials] ul,
-    [data-about-stage-meta],
-    [data-about-stage-dots],
     [data-mono-stage-lead],
     [data-mono-stage-actions],
     [data-mono-stage-meta],
     [data-mono-stage-dots],
-    [data-post-stage-actions],
-    [data-work-stage-actions]
+    [data-mono-stage-strip] :is(ol, dl),
+    [data-post-stage-actions]
   )
   > * {
   &:nth-child(2) {
@@ -70,14 +65,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Letters: 900ms each, 18ms apart on home and 15ms on /about/. */
+  /* Letters: 900ms each, 18ms apart. */
   body:not([data-client-navigation]) [data-mono-hero-line] > span {
     animation: mono-letter-rise 900ms var(--ease-mono) calc(var(--i, 0) * 18ms) backwards;
-    animation-play-state: var(--opening-play, running);
-  }
-
-  body:not([data-client-navigation]) [data-about-stage-word] > span {
-    animation: mono-letter-rise 900ms var(--ease-mono) calc(var(--i, 0) * 15ms) backwards;
     animation-play-state: var(--opening-play, running);
   }
 
@@ -85,7 +75,6 @@
   body:not([data-client-navigation])
     :is(
       [data-mono-hero-statement],
-      [data-about-stage-statement],
       [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-copy] > p,
       [data-mono-stage]:not([data-mono-stage-still]) [data-post-stage-intro] > p
     ) {
@@ -111,32 +100,10 @@
     }
   }
 
-  /* /work/ opens the same way: its heading rises whole on phones and tablets, the summary 120ms
-     in, and the label and actions from 200ms, 50ms apart. */
-  @media (max-width: 63.999rem) {
-    body:not([data-client-navigation]) [data-work-stage] #work-heading {
-      animation: mono-copy-rise 900ms var(--ease-mono) backwards;
-      animation-play-state: var(--opening-play, running);
-    }
-
-    [data-work-stage] #work-heading [data-ui-split-text] * {
-      animation: none;
-    }
-  }
-
-  body:not([data-client-navigation]) [data-work-stage] [data-work-stage-summary] > p {
-    animation: mono-copy-rise 900ms var(--ease-mono) 120ms backwards;
-    animation-play-state: var(--opening-play, running);
-  }
-
-  body:not([data-client-navigation]) [data-work-stage] :is(.mono-kicker, [data-work-stage-actions] > *) {
-    animation: mono-detail-rise 700ms var(--ease-mono) calc(200ms + var(--step, 0) * 50ms) backwards;
-    animation-play-state: var(--opening-play, running);
-  }
-
   /* A title's count fades in once its letters have landed. */
   body:not([data-client-navigation])
-    :is([data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-title], [data-work-stage] #work-heading)
+    [data-mono-stage]:not([data-mono-stage-still])
+    [data-mono-stage-title]
     > .mono-count {
     animation: mono-count-in 600ms ease-out 450ms backwards;
     animation-play-state: var(--opening-play, running);
@@ -146,28 +113,16 @@
   body:not([data-client-navigation])
     :is(
       [data-mono-hero-disciplines] li,
-      [data-about-stage-index] .mono-kicker,
-      [data-about-stage-index] li,
       [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-lead] > *,
       [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-kicker],
       [data-mono-stage]:not([data-mono-stage-still]) [data-post-stage-crumbs],
       [data-mono-stage]:not([data-mono-stage-still]) [data-post-stage-byline],
       [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-actions] > *,
       [data-mono-stage]:not([data-mono-stage-still]) [data-post-stage-actions] > *,
+      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-aside] :is(li, dl > div),
       [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-meta] > *
     ) {
     animation: mono-detail-rise 700ms var(--ease-mono) calc(180ms + var(--step, 0) * 40ms) backwards;
-    animation-play-state: var(--opening-play, running);
-  }
-
-  body:not([data-client-navigation])
-    :is(
-      [data-about-stage-actions] > *,
-      [data-about-stage-availability],
-      [data-about-stage-socials] li,
-      [data-about-stage-meta] > *
-    ) {
-    animation: mono-detail-rise 700ms var(--ease-mono) calc(300ms + var(--step, 0) * 40ms) backwards;
     animation-play-state: var(--opening-play, running);
   }
 
@@ -183,22 +138,14 @@
 
   /* Column marks type in from 250ms, 60ms apart; the last one then blinks as the caret. */
   body:not([data-client-navigation])
-    :is(
-      [data-mono-hero-dots],
-      [data-about-stage-dots],
-      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-dots]
-    )
+    :is([data-mono-hero-dots], [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-dots])
     > span {
     animation: mono-mark-type 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(250ms + var(--step, 0) * 60ms) backwards;
     animation-play-state: var(--opening-play, running);
   }
 
   body:not([data-client-navigation])
-    :is(
-      [data-mono-hero-dots],
-      [data-about-stage-dots],
-      [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-dots]
-    )
+    :is([data-mono-hero-dots], [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-dots])
     > span:last-child {
     animation:
       mono-mark-type 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(250ms + var(--step, 0) * 60ms) backwards,
@@ -214,15 +161,12 @@
   }
 
   /* Lumen's own SplitText animations sit in its component layer, below these unlayered rules. */
-  html[data-intro=""] :is([data-mono-stage]:not([data-mono-stage-still]), [data-work-stage]) [data-ui-split-text] * {
+  html[data-intro=""] [data-mono-stage]:not([data-mono-stage-still]) [data-ui-split-text] * {
     animation-play-state: paused;
   }
 }
 
 /* Client navigation keeps stage titles at rest: route motion already moves the page. */
-[data-client-navigation]
-  :is([data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-title], [data-work-stage] #work-heading)
-  [data-ui-split-text]
-  * {
+[data-client-navigation] [data-mono-stage]:not([data-mono-stage-still]) [data-mono-stage-title] [data-ui-split-text] * {
   animation: none;
 }

@@ -15,15 +15,22 @@ const scrollToY = (page: Page, top: number) =>
     return window.scrollY
   }, top)
 
-// Astro saves each entry's position in history.state after scrollend. Waiting for it
-// means traversal and reload start from a known saved position instead of a race.
-const savedHistoryY = (page: Page) =>
-  page.evaluate(() => {
-    const state: unknown = history.state
+// Astro 7.5 records an entry's position when the reader leaves it, not while scrolling.
+// Waiting for two equal frames means traversal and reload start from a settled position.
+const settledScrollY = (page: Page) =>
+  page.evaluate(async () => {
+    const nextFrame = () =>
+      new Promise<void>(resolve =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
 
-    return typeof state === 'object' && state !== null && 'scrollY' in state && typeof state.scrollY === 'number'
-      ? state.scrollY
-      : null
+    await nextFrame()
+    const first = window.scrollY
+    await nextFrame()
+
+    return window.scrollY === first ? first : null
   })
 
 // Record one observation per client navigation: window.scrollY synchronously inside
@@ -161,7 +168,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 
           expect(initialY).toBeGreaterThan(0)
           await expect(link).toBeInViewport({ ratio: 1 })
-          await expect.poll(() => savedHistoryY(page)).toBe(initialY)
+          await expect.poll(() => settledScrollY(page)).toBe(initialY)
           await armNavigation(page)
           await link.click()
           await settleNavigation(page, 0)
@@ -187,13 +194,13 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
           // Font and image layout can adjust the scroll anchor after scrollTo returns.
           await expect
             .poll(async () => {
-              const saved = await savedHistoryY(page)
+              const settled = await settledScrollY(page)
 
-              return saved !== null && saved > 0 && saved === (await page.evaluate(() => window.scrollY))
+              return settled !== null && settled > 0 && settled === (await page.evaluate(() => window.scrollY))
             })
             .toBe(true)
 
-          const articleY = requireValue(await savedHistoryY(page))
+          const articleY = requireValue(await settledScrollY(page))
           await armNavigation(page)
           await page.goBack()
           await settleNavigation(page, archiveY)
@@ -265,7 +272,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         )
 
       await expect.poll(async () => Math.abs((await page.evaluate(() => scrollY)) - targetY)).toBeLessThan(1)
-      await expect.poll(async () => Math.abs(((await savedHistoryY(page)) ?? Number.NaN) - targetY)).toBeLessThan(1)
+      await expect.poll(async () => Math.abs(((await settledScrollY(page)) ?? Number.NaN) - targetY)).toBeLessThan(1)
 
       const observeTraversal = () =>
         page.evaluate(() => {
@@ -312,7 +319,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       const archiveY = await scrollToY(page, 1400)
 
       expect(archiveY).toBeGreaterThan(0)
-      await expect.poll(() => savedHistoryY(page)).toBe(archiveY)
+      await expect.poll(() => settledScrollY(page)).toBe(archiveY)
       await page.reload()
       await expect(page.locator('html')).toHaveAttribute('data-recovery-dcl-y', String(archiveY))
     })

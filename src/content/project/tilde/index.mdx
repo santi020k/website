@@ -1,0 +1,247 @@
+---
+title: "Tilde"
+seoTitle: "Tilde: A Fast Spell Checker for Source Code and Docs"
+description: "Built a native Rust spell checker for source code and documentation. tilde 0.5.0 ships as one binary with 10 built-in code dictionaries, 33 installable languages, and a cspell importer for terminal and CI workflows."
+cardDescription: "A fast spell checker that reads code. One Rust binary with built-in code dictionaries, 33 installable languages, and CI output."
+brand:
+  primary: "#2442ff"
+  secondary: "#f7f8fc"
+  surface: "#111420"
+role: "Creator"
+startingDate: "16 Dec 2026"
+updatedDate: "16 Dec 2026"
+githubUrl: "https://github.com/santi020k/tilde"
+liveDemoUrl: "https://tilde.santi020k.com/"
+kind: "project"
+purpose: "developer-tools"
+relevanceWeight: 70
+impactMetrics: [
+  "Checks 129 files (~45,000 lines) in 0.05 seconds without a cache, 37× faster than cspell on the same repository",
+  "Embeds 10 compiled FST dictionaries and supports 33 installable languages verified by SHA-512 checksum without Node",
+  "Ships checksum-verified binaries for macOS, Linux, and Windows with human, JSON, and GitHub annotation output"
+  ]
+technologies: [
+  "Rust", "GitHub Actions", "CI/CD", "Code Quality", "Developer Experience (DX)", "Open Source",
+  "Astro", "Lumen UI", "Cloudflare Workers", "Localization", "Testing"
+  ]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  logoSurface: "dark"
+  alt: "The tilde icon: a white terminal block cursor with a wavy bottom edge and a cobalt monospace t cutout on a cobalt tile"
+  ogImage: "./cover.webp"
+focusAreas:
+  - label: "Code-aware checking"
+    description: "Splits camelCase and acronyms while skipping URLs, hashes, and escapes"
+  - label: "35 languages"
+    description: "Two English variants built in, plus 33 installable languages cached offline"
+  - label: "Zero-runtime CI"
+    description: "One native Rust binary with human, JSON, and GitHub annotation output"
+notesLayout: "context-lead"
+relatedWriting:
+  - post: "2026/tilde-a-spell-checker-that-reads-code"
+    label: "Release notes"
+  - post: "2026/one-quality-command-across-polyglot-repositories"
+    label: "Quality integration"
+---
+
+import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
+import ProjectCapabilityEntry from '@/components/project/ProjectCapabilityEntry.astro'
+import ProjectCapabilitySpread from '@/components/project/ProjectCapabilitySpread.astro'
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+{/* cspell:words col·lecció cspell FST kwargs lecció Prefrences Reqest TrieXv3 */}
+
+<ProjectContextLead projectId="tilde" headingId="a-spell-checker-that-reads-code">
+
+## A spell checker that reads code
+
+I built `tilde` because spell checking was the last slow, Node-dependent step left in repositories where everything else ran natively inside [Quality](/portfolio/quality/).
+
+Typos in source code rarely look like prose typos. They hide inside identifiers such as `getUserPrefrences` and `HTTPReqestError`, beside URLs, SHA digests, hex colors, and escape sequences. Checking them reliably requires a tokenizer that understands how code is written and dictionaries that follow the file extension.
+
+The name comes from the `~` mark itself: in a dictionary it stands for the word being defined, and under a word a row of them means look again. The icon draws a terminal block cursor whose bottom edge ripples into that same spellcheck tilde, with a monospace `t` cut out inside it.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Capabilities", href: "#what-i-built" },
+    { label: "Technical highlights", href: "#technical-highlights" },
+    { label: "Results", href: "#results" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="tilde"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Goals
+
+</ProjectSectionHeading>
+
+<ProjectIntentBrief labelledBy="goals">
+
+<li>
+
+**Make spell checking fast enough to run everywhere** without waiting on Node startup or warm caches.
+
+</li>
+
+<li>
+
+**Read code as code** by splitting camelCase, acronyms, and compounds while ignoring machine-generated tokens.
+
+</li>
+
+<li>
+
+**Keep checks strictly offline** while making 33 additional languages one verified command away when a repository needs them.
+
+</li>
+
+<li>
+
+**Provide a clean exit from `cspell`** with automatic config import, compatible inline directives, and honest reporting of anything that did not translate.
+
+</li>
+
+</ProjectIntentBrief>
+
+<ProjectSectionHeading>
+
+### What I built
+
+</ProjectSectionHeading>
+
+<ProjectCapabilitySpread labelledBy="what-i-built">
+
+<ProjectCapabilityEntry number={1} title={"Code-aware tokenization"}>
+
+splits `camelCase` identifiers and acronym runs (`parseHTMLNode`, `HTTPReqestError`), recognizes inflected acronyms (`URLs`) and compounds (`pageerror`), and skips URLs, emails, UUIDs, hex values, base64 payloads, and high-entropy keys.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={2} title={"Ten built-in dictionaries"}>
+
+embed `en`, `en-gb`, `software`, `web`, `npm`, `rust`, `swift`, `kotlin`, `python`, and `shell` directly inside the binary. `software` always applies, and language dictionaries activate from the file extension so `kwargs` passes in Python without polluting Markdown.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={3} title={"33 installable languages in 0.5.0"}>
+
+from Basque and Catalan to German, Norwegian, Portuguese, Spanish, and Vietnamese. `tilde add es` installs a language and writes it to `tilde.toml`, `tilde install` prepares a team or CI cache, and `tilde languages` lists availability and licenses.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={4} title={"Scoped configuration and overrides"}>
+
+with an optional `tilde.toml` using `.gitignore` patterns, `[files]` include/exclude/hidden controls, `require-accents` policies, custom word lists or `cspell` tries, and `[[overrides]]` that can swap `languages` per directory.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={5} title={"Migration from cspell"}>
+
+through `tilde import`, which converts `cspell` configurations and `package.json` spellcheck scripts into `tilde.toml`, keeps accent policies, continues honoring `cspell:` inline comments alongside `tilde:` comments, and reports every setting it left out.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={6} title={"Machine-readable CI and Quality output"}>
+
+with `--format human` (including one-edit suggestions), `--format github` for pull-request annotations, `--format json` ending with a summary count so truncated streams are detectable, and `tilde words` to review unknown terms by frequency.
+
+</ProjectCapabilityEntry>
+
+</ProjectCapabilitySpread>
+
+<ProjectSectionHeading>
+
+### Technical highlights
+
+</ProjectSectionHeading>
+
+<ProjectArchitectureBrief>
+
+<div>
+  <dt>Compiled finite-state transducers</dt>
+  <dd>
+
+Built-in and installed dictionaries compile into compact `fst` sets. Large language lists that expand past a hundred million forms compile in compressed batches and union cleanly without exhausting memory.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Verified downloads, offline checks</dt>
+  <dd>
+
+Each release pins one exact `@cspell/dict-*` version and SHA-512 checksum per language. `tilde install` fetches directly from the npm registry without Node and caches compiled `.fst` files across repositories; `tilde check` never touches the network and exits with `2` if a language is missing.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Fast-path scanning</dt>
+  <dd>
+
+Files are walked in parallel with `.gitignore` filtering and skipped when binary. Regex ignore patterns and machine-text filters run only on files that contain candidate unknown words, keeping clean files fast.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Safe Rust, portable releases</dt>
+  <dd>
+
+Written in Rust 2024 with `unsafe_code = "forbid"`, shipping SHA-256-verified binaries for macOS, Linux, and Windows via `install.sh` or `cargo install --tag v0.5.0 --locked`.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Accent and script awareness</dt>
+  <dd>
+
+Supports strict or optional accents (`require-accents = false`), suggests accented fixes, preserves Catalan middle-dot words like `col·lecció`, and resolves locales or `cspell` names such as `de_DE`, `no`, and `sr-Latn-RS`.
+
+  </dd>
+</div>
+
+</ProjectArchitectureBrief>
+
+<ProjectSectionHeading>
+
+### Results
+
+</ProjectSectionHeading>
+
+- **0.05 seconds across 129 files** (~45,000 lines) on the `quality` repository without a cache, compared to 1.85 seconds for `cspell`.
+- **35 languages supported in `0.5.0`** (2 built-in English variants and 33 pinned, checksum-verified installable languages) without adding Node to non-JavaScript repositories.
+- **First-class integration with Quality**: Quality 4 detects `tilde.toml` automatically, and Quality 3 runs it as a task with GitHub annotations.
+- **Honest migration path** from `cspell` via `tilde import`, keeping existing inline comments working on day one.
+
+<ProjectSectionHeading>
+
+### Why it matters
+
+</ProjectSectionHeading>
+
+<ProjectPrincipleClose lead={"A spell checker only stays enabled when it finishes before you notice it ran."}>
+
+If checking spelling requires installing a second runtime or waiting two seconds on every commit, teams quietly turn it off.
+
+</ProjectPrincipleClose>
+
+`tilde` makes spelling a single native check that understands identifiers, respects multiple languages per repository, and fits straight into local hooks and CI.

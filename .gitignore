@@ -36,3 +36,4 @@ Thumbs.db
 
 # Turborepo task cache
 .turbo/
+.pawl/backups/

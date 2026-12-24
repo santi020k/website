@@ -4,8 +4,9 @@
  * The cards borrow the studio stage rather than describing the page: the brand mark, a
  * parenthetical label, the row of column marks (the `_` of the `>_` mark, the last one in brand
  * violet), and a poster-scale Inter title whose final period takes the brand color. Covers and
- * portraits sit in square-cornered frames; the night contact card keeps the violet glow. There
- * is no description text: the title carries the card, and the page metadata carries the rest.
+ * portraits sit in square-cornered frames; the night contact card keeps the violet glow; a project
+ * with a product capture gets a poster in its own color, like its card on /projects/. There is no
+ * description text: the title carries the card, and the page metadata carries the rest.
  *
  * Satori turns the text into paths, so output never depends on the fonts installed on the
  * machine that renders it. Inter is pinned to static instances of the site's own variable
@@ -28,18 +29,17 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 export const WIDTH = 1200
 export const HEIGHT = 630
 
-// The v6 light palette (Lumen's santi020k theme with the deepened stage ink) and the night tokens.
+// The site's neutral palette (Lumen's santi020k tokens with the ink of `partials/tokens.css`) and the
+// night tokens. `inkSoft` is lighter than the page's, so a two-tone title still reads in a feed.
 export const palette = {
-  stage: 'hsl(255, 50%, 95%)',
-  canvas: 'hsl(257, 64%, 98%)',
-  line: 'hsl(254, 33%, 85%)',
-  ink: 'hsl(258, 28%, 10%)',
-  inkSoft: 'hsl(260, 18%, 27%)',
+  stage: 'hsl(0, 0%, 96%)',
+  ink: 'hsl(0, 0%, 4%)',
+  inkSoft: 'hsl(0, 0%, 36%)',
   brand: 'hsl(267, 77%, 42%)',
   brandSolid: 'hsl(267, 80%, 38%)',
-  night: 'hsl(258, 41%, 8%)',
-  nightInk: 'hsl(262, 44%, 95%)',
-  nightSoft: 'hsl(262, 12%, 68%)',
+  night: 'hsl(0, 0%, 4%)',
+  nightInk: 'hsl(0, 0%, 96%)',
+  nightSoft: 'hsl(0, 0%, 67%)',
   violet: 'hsl(262, 87%, 76%)'
 }
 
@@ -177,73 +177,124 @@ const TRACK_DISPLAY = -0.05
 // Satori sets display lines slightly wider than the summed advances; keep a small margin.
 const FIT_SAFETY = 1.03
 const TRACK_LABEL = -0.005
+/** How far a wrapped title may shrink for more even lines, and how much evenness counts. */
+const EVEN_FLOOR = 0.8
+const EVEN_WEIGHT = 0.7
 const PAD = 64
+/** The bar's type: large enough to read when a feed shows the card at half size or less. */
+const LABEL_SIZE = 27
+const BRAND = { gap: 14, mark: 50, size: 33, tracking: -0.04 }
 const SIDE_FRAME = { width: 300, height: 380 }
 /** Post, series, and case-study covers are 16:9; the frame keeps that ratio at about half the card. */
 const COVER_FRAME = { width: 520, height: 293 }
+/** A project's 16:10 capture under its window bar, running off the right and bottom of its poster. */
+const POSTER_FRAME = { width: 660, height: 412, left: WIDTH - 612, top: HEIGHT - 388 }
+const POSTER_BAR = 26
+/** Three 16:9 frames stepping down and to the left, the newest in front. */
+const STACK = { width: 420, height: 236, stepX: 40, stepY: 84, right: PAD, top: 128 }
+const PORTRAIT_FRAME = { width: 340, height: HEIGHT - 56, left: WIDTH - 368, top: 28 }
 /**
  * Split a title's final period from its body so the stop can take the brand color.
  * @param {string} value
  */
 const stop = value => (value.endsWith('.') ? [value.slice(0, -1), '.'] : [value, ''])
 
+/** Short words that read better opening a line than closing one, in English and Spanish. */
+const OPENING_WORDS = /(?:^|\s)(?:an?|and|de|del|el|en|for|from|in|la|las|los|of|on|or|para|the|to|una?|with|y)$/iu
+
 /**
- * Break text into lines no wider than `width`, or `undefined` when a single word overflows.
+ * @param {string} text
+ * @param {number} size
+ */
+const displayWidth = (text, size) => displayMeasure.measure(text, size, TRACK_DISPLAY) * FIT_SAFETY
+
+/**
+ * The pieces a line can break between. A word wider than the measure, such as a scoped package
+ * name, may also break after a slash, then after a hyphen.
  * @param {string} value
  * @param {number} size
  * @param {number} width
  */
-const greedyWrap = (value, size, width) => {
-  const fits = (/** @type {string} */ text) => displayMeasure.measure(text, size, TRACK_DISPLAY) * FIT_SAFETY <= width
-  /** @type {string[]} */
-  const lines = []
-  let current = ''
+const breakable = (value, size, width) =>
+  value
+    .trim()
+    .split(/\s+/u)
+    .flatMap(word => {
+      const pieces = [/(?<=\/)/u, /(?<=-)/u].reduce(
+        (parts, boundary) => parts.flatMap(part => (displayWidth(part, size) > width ? part.split(boundary) : [part])),
+        [word]
+      )
 
-  for (const word of value.trim().split(/\s+/u)) {
-    const next = current ? `${current} ${word}` : word
+      return pieces.map((text, index) => ({ glue: index === 0 ? ' ' : '', text }))
+    })
 
-    if (current && !fits(next)) {
-      lines.push(current)
+/**
+ * Break text into the fewest lines no wider than `width`, as even as they can be, or `undefined`
+ * when a piece overflows or the text needs more than `limit` lines.
+ * @param {string} value
+ * @param {number} size
+ * @param {number} width
+ * @param {number} limit
+ * @returns {string[] | undefined}
+ */
+const wrap = (value, size, width, limit) => {
+  const pieces = breakable(value, size, width)
 
-      current = word
-    } else {
-      current = next
+  const join = (/** @type {number} */ start, /** @type {number} */ end) =>
+    pieces
+      .slice(start, end)
+      .map(({ glue, text }, index) => (index === 0 ? text : `${glue}${text}`))
+      .join('')
+
+  const ideal = displayWidth(join(0, pieces.length), size)
+  /** @type {Map<number, { cost: number, lines: string[] }>} the best setting of the first n pieces */
+  let settings = new Map([[0, { cost: 0, lines: [] }]])
+  /** @type {string[] | undefined} */
+  let lines
+
+  for (let count = 1; count <= limit && !lines; count++) {
+    /** @type {typeof settings} */
+    const next = new Map()
+
+    for (const [start, setting] of settings) {
+      for (let end = start + 1; end <= pieces.length; end++) {
+        const line = join(start, end)
+        const measured = displayWidth(line, size)
+
+        if (measured > width) break
+
+        const dangling = end < pieces.length && OPENING_WORDS.test(line) ? (width * 0.15) ** 2 : 0
+        const cost = setting.cost + (measured - ideal / Math.ceil(ideal / width)) ** 2 + dangling
+
+        if (cost < (next.get(end)?.cost ?? Number.POSITIVE_INFINITY))
+          next.set(end, { cost, lines: [...setting.lines, line] })
+      }
     }
+
+    lines = next.get(pieces.length)?.lines
+    settings = next
   }
 
-  if (current) lines.push(current)
-
-  return lines.some(line => !fits(line)) ? undefined : lines
+  return lines
 }
 
 /**
- * Break text into at most `lines` lines no wider than `width`, preferring balanced lines.
- * @param {string} value
+ * How even a wrapped title is: its shortest line against its longest, for its least even paragraph.
+ * @param {string[][]} lines
  * @param {number} size
- * @param {number} width
- * @param {number} lines
  */
-const wrap = (value, size, width, lines) => {
-  const greedy = greedyWrap(value, size, width)
+const evenness = (lines, size) =>
+  Math.min(
+    ...lines.map(paragraph => {
+      const widths = paragraph.map(line => displayWidth(line, size))
 
-  if (!greedy || greedy.length > lines) return
-
-  // Balance: narrow the measure while the line count holds, so the last line is not a widow.
-  let balanced = greedy
-
-  for (let measureWidth = width - 8; measureWidth > width * 0.5; measureWidth -= 8) {
-    const attempt = greedyWrap(value, size, measureWidth)
-
-    if (!attempt || attempt.length !== greedy.length) break
-
-    balanced = attempt
-  }
-
-  return balanced
-}
+      return Math.min(...widths) / Math.max(...widths)
+    })
+  )
 
 /**
- * The largest display size, from `max` down to `min`, at which the text fits `lines` lines.
+ * The display size, from `max` down to `min`, at which the text fits `lines` lines. A wrapped title
+ * gives up some of the largest size when that sets it in more even lines.
  * @param {string[]} paragraphs each paragraph starts a new line
  * @param {{ max: number, min: number, width: number, lines: number, height?: number, leading?: number }} limits
  */
@@ -257,28 +308,34 @@ export const fitDisplay = (paragraphs, { height, leading = 0.92, lines, max, min
     }
   }
 
-  for (let size = max; size >= min; size -= 2) {
+  /** @type {{ lines: string[][], score: number, size: number } | undefined} */
+  let best
+  let smallest = min
+
+  for (let size = max; size >= smallest; size -= 2) {
+    /** @type {string[][]} */
     const result = []
-    let failed = false
 
     for (const paragraph of paragraphs) {
-      const wrapped = wrap(paragraph, size, width, lines - result.length)
+      const wrapped = wrap(paragraph, size, width, lines - result.flat().length)
 
-      if (!wrapped) {
-        failed = true
-
-        break
-      }
+      if (!wrapped) break
 
       result.push(wrapped)
     }
 
-    if (failed) continue
+    if (result.length < paragraphs.length) continue
 
-    const total = result.flat().length
+    if (height && result.flat().length * size * leading > height) continue
 
-    if (total <= lines && (!height || total * size * leading <= height)) return { lines: result, size }
+    if (!best) smallest = Math.max(min, size * EVEN_FLOOR)
+
+    const score = size * (1 - EVEN_WEIGHT * (1 - evenness(result, size)))
+
+    if (!best || score > best.score) best = { lines: result, score, size }
   }
+
+  if (best) return { lines: best.lines, size: best.size }
 
   // Last resort: the minimum size, truncated with an ellipsis on the final allowed line.
   const words = paragraphs.join(' ').split(/\s+/u)
@@ -316,9 +373,22 @@ export const fitDisplay = (paragraphs, { height, leading = 0.92, lines, max, min
 // Pieces
 // ---------------------------------------------------------------------------
 // Each worker loads the same vector as the header once for all its social cards.
-const logoSvg = await readFile(new URL(import.meta.resolve('@santi020k/theme/assets/logos/logo-square.svg')))
-const logoSrc = `data:image/svg+xml;base64,${logoSvg.toString('base64')}`
-const logoMark = (size = 44) => h('img', { src: logoSrc, width: size, height: size })
+const logoSvg = await readFile(new URL(import.meta.resolve('@santi020k/theme/assets/logos/logo-square.svg')), 'utf8')
+const logoViolet = '#5A0FDB'
+const logoPaper = '#FFFFFF'
+const svgSource = (/** @type {string} */ svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+
+if (!logoSvg.includes(logoViolet) || !logoSvg.includes(logoPaper))
+  throw new Error('The logo no longer uses its two brand colors')
+
+const logoSources = {
+  brand: svgSource(logoSvg),
+  // The same mark with its two brand colors exchanged, for posters the violet tile would sink into.
+  light: svgSource(logoSvg.replace(/#5A0FDB|#FFFFFF/gu, color => (color === logoViolet ? logoPaper : logoViolet)))
+}
+
+const logoMark = (/** @type {'brand' | 'light'} */ mark) =>
+  h('img', { src: logoSources[mark], width: BRAND.mark, height: BRAND.mark })
 
 /**
  * (Label), with the drawn parentheses in brand violet.
@@ -326,7 +396,7 @@ const logoMark = (size = 44) => h('img', { src: logoSrc, width: size, height: si
  * @param {{ ink: string, accent: string }} tone
  * @param {number} [size]
  */
-const kicker = (label, tone, size = 22) =>
+const kicker = (label, tone, size = LABEL_SIZE) =>
   box(
     {
       color: tone.ink,
@@ -342,14 +412,19 @@ const kicker = (label, tone, size = 22) =>
 
 /**
  * The header lockup: the `>_` mark beside "santi020k." with the brand stop.
- * @param {{ ink: string, stop: string }} tone
+ * @param {{ ink: string, stop: string, mark?: 'brand' | 'light' }} tone
  */
 const brand = tone =>
   box(
-    { alignItems: 'center', gap: 14 },
-    logoMark(44),
+    { alignItems: 'center', gap: BRAND.gap },
+    logoMark(tone.mark ?? 'brand'),
     box(
-      { color: tone.ink, fontFamily: 'Inter Display', fontSize: 28, letterSpacing: 28 * -0.04 },
+      {
+        color: tone.ink,
+        fontFamily: 'Inter Display',
+        fontSize: BRAND.size,
+        letterSpacing: BRAND.size * BRAND.tracking
+      },
       h('span', {}, 'santi020k'),
       h('span', { style: { color: tone.stop } }, '.')
     )
@@ -357,13 +432,13 @@ const brand = tone =>
 
 /**
  * The bar across the top: the wordmark at left, the label at right.
- * @param {{ label?: string, tone: { ink: string, accent: string, stop: string } }} options
+ * @param {{ label?: string, tone: { ink: string, accent: string, stop: string, mark?: 'brand' | 'light' } }} options
  */
 const topBar = ({ label, tone }) =>
   box(
     {
       position: 'absolute',
-      top: 52,
+      top: 48,
       left: PAD,
       right: PAD,
       alignItems: 'center',
@@ -372,6 +447,16 @@ const topBar = ({ label, tone }) =>
     brand(tone),
     label ? kicker(label, tone) : null
   )
+
+/**
+ * Whether a label clears the wordmark on the bar, so the two never meet.
+ * @param {string} label
+ */
+export const fitsTopBar = label => {
+  const wordmark = BRAND.mark + BRAND.gap + displayMeasure.measure('santi020k.', BRAND.size, BRAND.tracking)
+
+  return wordmark + 40 + textMeasure.measure(`(${label})`, LABEL_SIZE, TRACK_LABEL) <= WIDTH - PAD * 2
+}
 
 /**
  * The row of column marks on the four-column grid; the last mark is the brand caret.
@@ -434,7 +519,8 @@ const posterTitle = ({ accent, align = 'left', count, leading = 0.92, lines, siz
       const [body, period] = isLast ? stop(line) : [line, '']
 
       return box(
-        { alignItems: 'flex-start', color: tone, height: size * leading },
+        // The lines are already broken to fit; a second wrap here would draw one over the next.
+        { alignItems: 'flex-start', color: tone, height: size * leading, whiteSpace: 'nowrap' },
         h('span', {}, body),
         period ? h('span', { style: { color: accent } }, period) : null,
         index === countRow && count !== undefined
@@ -507,27 +593,85 @@ const dark = { ink: palette.nightInk, accent: palette.violet, stop: palette.viol
  * @returns {string[]}
  */
 const paragraphsOf = display => (display.subtitle ? [display.title, display.subtitle] : [display.title])
+/** Where the front frame of a stack starts, after the frames behind it step away to the right. */
+const stackLeft = (/** @type {number} */ frames) =>
+  WIDTH - STACK.right - STACK.width - STACK.stepX * (Math.min(frames, 3) - 1)
+
+/** Layouts built around artwork fall back to the plain stage without it. */
+const layoutOf = (/** @type {OgCardDisplay} */ { image, images, layout }) => {
+  if (layout === 'stack') return images?.length ? layout : 'stage'
+
+  if (layout === 'cover' || layout === 'portrait' || layout === 'poster') return image ? layout : 'stage'
+
+  return layout
+}
+
+/**
+ * The room each layout gives its title.
+ * @param {OgCardDisplay} display
+ */
+const titleLimits = display => {
+  const { count, image, images = [], size, subtitle } = display
+
+  switch (layoutOf(display)) {
+    case 'cover':
+      return { height: 400, leading: 0.98, lines: 6, max: 92, min: 44, width: WIDTH - PAD * 2 - COVER_FRAME.width - 48 }
+
+    case 'poster':
+      return { height: 360, leading: 0.94, lines: 3, max: 112, min: 48, width: POSTER_FRAME.left - PAD - 40 }
+
+    case 'stack':
+      return {
+        height: 330,
+        lines: 4,
+        max: 104,
+        min: 44,
+        width: stackLeft(images.length) - PAD - 40 - (count === undefined ? 0 : 72)
+      }
+
+    case 'portrait':
+      return { height: 330, lines: 3, max: 108, min: 56, width: PORTRAIT_FRAME.left - PAD - 40 }
+
+    case 'night':
+      return { height: 380, lines: 3, max: 168, min: 64, width: WIDTH - PAD * 2 - (image ? SIDE_FRAME.width + 40 : 0) }
+
+    // The name stays on two lines, "Santiago" over "Molina.", as large as the longer one allows.
+    case 'home':
+      return { leading: 0.8, lines: 2, max: 204, min: 96, width: WIDTH - PAD * 2 - (image ? SIDE_FRAME.width + 40 : 0) }
+
+    default: {
+      // A single short word can stand far larger than a two-line poster.
+      const poster = subtitle ? 128 : 176
+
+      return {
+        height: 380,
+        lines: 3,
+        max: size === 'display' ? 112 : poster,
+        min: 56,
+        width: WIDTH - PAD * 2 - (count === undefined ? 0 : 90)
+      }
+    }
+  }
+}
+
+/**
+ * The title as its card draws it: its lines, their size, and the room they were given.
+ * @param {OgCardDisplay} display
+ */
+export const fitCardTitle = display => {
+  const limits = titleLimits(display)
+  const fitted = fitDisplay(paragraphsOf(display), limits)
+
+  return { ...fitted, height: fitted.lines.flat().length * fitted.size * (limits.leading ?? 0.92), width: limits.width }
+}
 
 /**
  * The studio stage: brand bar, label, column marks, and a poster title along the bottom.
  * @param {OgCardDisplay} display
  */
 const stageCard = display => {
-  const paragraphs = paragraphsOf(display)
-  const countRoom = display.count === undefined ? 0 : 90
-  // A single short word can stand far larger than a two-line poster.
-  const posterMax = paragraphs.length === 1 ? 176 : 128
-
-  const fitted = fitDisplay(paragraphs, {
-    lines: 3,
-    max: display.size === 'display' ? 112 : posterMax,
-    min: 56,
-    width: WIDTH - PAD * 2 - countRoom,
-    height: 380
-  })
-
-  const titleHeight = fitted.lines.flat().length * fitted.size * 0.92
-  const titleTop = HEIGHT - 58 - titleHeight
+  const fitted = fitCardTitle(display)
+  const titleTop = HEIGHT - 58 - fitted.height
 
   return box(
     { width: WIDTH, height: HEIGHT, backgroundColor: palette.stage, position: 'relative' },
@@ -554,21 +698,8 @@ const stageCard = display => {
 const coverCard = async display => {
   if (!display.image) return stageCard(display)
 
-  const frameLeft = WIDTH - PAD - COVER_FRAME.width
-  const frameTop = HEIGHT - 64 - COVER_FRAME.height
-  const textWidth = frameLeft - PAD - 48
-
-  const fitted = fitDisplay([display.title], {
-    height: 360,
-    leading: 0.98,
-    lines: 4,
-    max: 96,
-    min: 40,
-    width: textWidth
-  })
-
-  const titleHeight = fitted.lines.flat().length * fitted.size * 0.98
-  const titleTop = HEIGHT - 58 - titleHeight
+  const fitted = fitCardTitle(display)
+  const titleTop = HEIGHT - 58 - fitted.height
   // A case study takes its project's readable brand color for the parentheses and the stop.
   const tone = display.accent ? { ...light, accent: display.accent } : light
 
@@ -577,14 +708,14 @@ const coverCard = async display => {
     await frame({
       file: display.image,
       height: COVER_FRAME.height,
-      left: frameLeft,
+      left: WIDTH - PAD - COVER_FRAME.width,
       position: display.imagePosition,
-      top: frameTop,
+      top: HEIGHT - 64 - COVER_FRAME.height,
       width: COVER_FRAME.width
     }),
     topBar({ label: display.label, tone }),
     box(
-      { position: 'absolute', left: PAD - fitted.size * 0.03, top: titleTop, width: textWidth },
+      { position: 'absolute', left: PAD - fitted.size * 0.03, top: titleTop, width: fitted.width },
       posterTitle({
         accent: display.accent ?? palette.brandSolid,
         leading: 0.98,
@@ -596,8 +727,65 @@ const coverCard = async display => {
   )
 }
 
-/** Three 16:9 frames stepping down and to the left, the newest in front. */
-const STACK = { width: 420, height: 236, stepX: 40, stepY: 84, right: PAD, top: 128 }
+/**
+ * A project poster, after its card on /projects/: the project's own color, its name in night or
+ * white, and its real product running off the lower right corner.
+ * @param {OgCardDisplay} display
+ */
+const posterCard = async display => {
+  const { background, image, ink = palette.ink, mark, surface = palette.night } = display
+
+  if (!image || !background) return coverCard(display)
+
+  const fitted = fitCardTitle(display)
+
+  return box(
+    { width: WIDTH, height: HEIGHT, backgroundColor: background, position: 'relative', overflow: 'hidden' },
+    // The bar gives the window an edge even when the site shares the poster's own color.
+    box(
+      {
+        position: 'absolute',
+        left: POSTER_FRAME.left,
+        top: POSTER_FRAME.top - POSTER_BAR,
+        width: POSTER_FRAME.width,
+        height: POSTER_FRAME.height + POSTER_BAR,
+        overflow: 'hidden',
+        borderRadius: 14,
+        backgroundColor: surface
+      },
+      ...[0, 1, 2].map(index =>
+        box({
+          position: 'absolute',
+          left: 16 + index * 15,
+          top: POSTER_BAR / 2 - 4,
+          width: 8,
+          height: 8,
+          borderRadius: 4,
+          backgroundColor: 'rgba(255, 255, 255, 0.4)'
+        })
+      ),
+      await frame({
+        file: image,
+        height: POSTER_FRAME.height,
+        left: 0,
+        position: display.imagePosition ?? 'top',
+        radius: 0,
+        top: POSTER_BAR,
+        width: POSTER_FRAME.width
+      })
+    ),
+    topBar({ label: display.label, tone: { accent: ink, ink, stop: ink, ...(mark ? { mark } : {}) } }),
+    box(
+      {
+        position: 'absolute',
+        left: PAD - fitted.size * 0.03,
+        top: HEIGHT - 58 - fitted.height,
+        width: fitted.width
+      },
+      posterTitle({ accent: ink, leading: 0.94, lines: fitted.lines, size: fitted.size, tones: [ink] })
+    )
+  )
+}
 
 /**
  * An index with its latest artwork: the stage title at left, up to three covers stacked at
@@ -609,11 +797,9 @@ const stackCard = async display => {
 
   if (images.length === 0) return stageCard(display)
 
-  const frontLeft = WIDTH - STACK.right - STACK.width - STACK.stepX * (images.length - 1)
-  const textWidth = frontLeft - PAD - 40 - (display.count === undefined ? 0 : 72)
-  const fitted = fitDisplay(paragraphsOf(display), { height: 330, lines: 4, max: 104, min: 44, width: textWidth })
-  const titleHeight = fitted.lines.flat().length * fitted.size * 0.92
-  const titleTop = HEIGHT - 58 - titleHeight
+  const frontLeft = stackLeft(images.length)
+  const fitted = fitCardTitle(display)
+  const titleTop = HEIGHT - 58 - fitted.height
 
   // The newest cover is in front; the frames are drawn back to front so it sits on top.
   const frames = await Promise.all(
@@ -708,12 +894,8 @@ const sideFrame = display =>
 const homeCard = async display => {
   const night = display.theme === 'night'
   const tone = night ? dark : light
-  const lines = [[display.title], [display.subtitle ?? '']]
-  const width = display.image ? WIDTH - SIDE_FRAME.width - PAD * 2 - 40 : WIDTH - PAD * 2
-  // The largest size up to the home name cap at which "Santiago" and "Molina." each hold one line.
-  const fit = (/** @type {string} */ line) => width / (displayMeasure.measure(line, 1, TRACK_DISPLAY) * FIT_SAFETY)
-  const size = Math.floor(Math.min(204, ...lines.flat().map(fit)))
-  const nameTop = HEIGHT - 50 - size * 0.8 * 2
+  const { height, lines, size } = fitCardTitle(display)
+  const nameTop = HEIGHT - 50 - height
 
   return box(
     {
@@ -748,24 +930,13 @@ const homeCard = async display => {
 const portraitCard = async display => {
   if (!display.image) return stageCard(display)
 
-  const frameWidth = 340
-  const frameLeft = WIDTH - frameWidth - 28
-  const textWidth = frameLeft - PAD - 40
-  const fitted = fitDisplay(paragraphsOf(display), { lines: 3, max: 108, min: 56, width: textWidth, height: 330 })
-  const titleHeight = fitted.lines.flat().length * fitted.size * 0.92
-  const titleTop = HEIGHT - 58 - titleHeight
+  const fitted = fitCardTitle(display)
+  const titleTop = HEIGHT - 58 - fitted.height
 
   return box(
     { width: WIDTH, height: HEIGHT, backgroundColor: palette.stage, position: 'relative' },
-    await frame({
-      file: display.image,
-      height: HEIGHT - 56,
-      left: frameLeft,
-      position: display.imagePosition,
-      top: 28,
-      width: frameWidth
-    }),
-    box({ position: 'absolute', top: 52, left: PAD }, brand(light)),
+    await frame({ ...PORTRAIT_FRAME, file: display.image, position: display.imagePosition }),
+    box({ position: 'absolute', top: 48, left: PAD }, brand(light)),
     box({ position: 'absolute', top: titleTop - 64, left: PAD }, kicker(display.label, light)),
     box(
       { position: 'absolute', left: PAD - fitted.size * 0.04, top: titleTop },
@@ -784,11 +955,8 @@ const portraitCard = async display => {
  * @param {OgCardDisplay} display
  */
 const nightCard = async display => {
-  const frameLeft = WIDTH - SIDE_FRAME.width - PAD
-  const textWidth = display.image ? frameLeft - PAD - 40 : WIDTH - PAD * 2
-  const fitted = fitDisplay(paragraphsOf(display), { lines: 3, max: 168, min: 64, width: textWidth, height: 380 })
-  const titleHeight = fitted.lines.flat().length * fitted.size * 0.92
-  const titleTop = HEIGHT - 58 - titleHeight
+  const fitted = fitCardTitle(display)
+  const titleTop = HEIGHT - 58 - fitted.height
 
   return box(
     { width: WIDTH, height: HEIGHT, backgroundColor: palette.night, position: 'relative', overflow: 'hidden' },
@@ -809,7 +977,7 @@ const nightCard = async display => {
 
 /**
  * @typedef {{
- *   layout: 'stage' | 'cover' | 'home' | 'portrait' | 'night' | 'stack',
+ *   layout: 'stage' | 'cover' | 'poster' | 'home' | 'portrait' | 'night' | 'stack',
  *   label: string,
  *   title: string,
  *   subtitle?: string,
@@ -819,6 +987,10 @@ const nightCard = async display => {
  *   imagePosition?: string,
  *   images?: string[],
  *   accent?: string,
+ *   background?: string,
+ *   ink?: string,
+ *   mark?: 'brand' | 'light',
+ *   surface?: string,
  *   theme?: 'stage' | 'night'
  * }} OgCardDisplay
  */
@@ -828,6 +1000,9 @@ export const template = async ({ display }) => {
   switch (display.layout) {
     case 'cover':
       return coverCard(display)
+
+    case 'poster':
+      return posterCard(display)
 
     case 'home':
       return homeCard(display)

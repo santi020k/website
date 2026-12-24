@@ -1,15 +1,19 @@
 ---
 /**
  * The /work-with-me/ opening: the shared MonoStage with "Let’s talk." at poster scale, the
- * page index at the left, the invitation, actions, and live availability at the right, and a
- * meta row with the portrait, place, and languages. Styles live in styles/pages/contact.css.
+ * invitation, actions, and live availability at the right, the page index under the column
+ * marks, and three portraits behind the curve of the sheet. Styles live in
+ * styles/pages/contact.css.
  */
-import { Image } from 'astro:assets'
 import StatusDot from '@santi020k/lumen-astro/components/StatusDot'
+import Smiling from '@/assets/photos/home/santiago-smiling.webp'
 import Portrait from '@/assets/photos/home/santiago-with-son-calm.webp'
+import WithSon from '@/assets/photos/home/santiago-with-son-smiling.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 
 import { getLocale, localizePath } from '@/i18n'
 import { localizePageSource, pageTranslator } from '@/i18n/page-copy'
@@ -20,9 +24,16 @@ const t = pageTranslator(pageLocale)
 
 // The index follows the page order; other pages link to these ids.
 const chapters = [
-  { id: 'ways-to-work', label: t('page.waysToWork') },
-  { id: 'start', label: t('page.startAConversation') },
-  { id: 'contact-faq', label: t('page.commonQuestions') }
+  { href: '#ways-to-work', label: t('page.waysToWork') },
+  { href: '#start', label: t('page.startAConversation') },
+  { href: '#contact-faq', label: t('page.commonQuestions') }
+]
+
+// The opening: who answers.
+const stageCards = [
+  { alt: t('page.portraitOfSantiagoMolinaHoldingHisBabySon'), image: Portrait },
+  { alt: t('page.portraitOfSantiagoMolinaSmiling'), image: Smiling },
+  { alt: t('about.hero.portraitAlt'), image: WithSon }
 ]
 ---
 
@@ -38,39 +49,10 @@ const chapters = [
     <p data-contact-availability><StatusDot pulse />{localizePageSource(pageLocale, siteConfig.availability)}</p>
   </Fragment>
 
-  <nav slot="aside" aria-label={t('page.onThisPage')} data-contact-index>
-    <ol>
-      {chapters.map(({ id, label }, index) => (
-        <li>
-          <a href={`#${id}`}>
-            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <RollText>{label}</RollText>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </nav>
+  <StageIndex slot="aside" items={chapters} label={t('page.onThisPage')} />
 
   <Fragment slot="meta">
-    <div data-contact-identity>
-      <span data-contact-avatar>
-        <Image
-          alt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')}
-          format="webp"
-          height={192}
-          loading="eager"
-          quality={85}
-          sizes="4rem"
-          src={Portrait}
-          width={192}
-          widths={[64, 128, 192]}
-        />
-      </span>
-      <div>
-        <p>Santiago Molina <span>@santi020k</span></p>
-        <p>{t('page.engineeringLead')} {t('page.builderSpeaker')}</p>
-      </div>
-    </div>
+    <p data-contact-identity>Santiago Molina <span>@santi020k</span><br /><span>{t('page.engineeringLead')} {t('page.builderSpeaker')}</span></p>
     <p data-contact-place>Medellín, Colombia<br /><span>{t('page.teamsWorldwideUtc5')}</span></p>
     <p data-contact-languages>{t('page.languages')}<br /><span>{t('page.englishAndSpanish')}</span></p>
     <a data-contact-resume data-text-link href={localizePath(siteConfig.contact.resume, pageLocale)}>
@@ -78,4 +60,6 @@ const chapters = [
       <ArrowExchange direction="right" />
     </a>
   </Fragment>
+
+  <StageFan slot="scene" cards={stageCards} shape="photo" />
 </MonoStage>

@@ -55,7 +55,7 @@ const technologyLinks = createTechnologyLinks(await getCachedProjects())
 const archived = project.data.status === 'archived'
 const status = archived
   ? t('collection.archived')
-  : localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate))
+  : localizeCollectionSource(locale, getProjectStatusLabel(project.data.draft, endingDate, project.data.stage))
 // Month and year in the page language; the span in whole years and months.
 const monthOptions: Intl.DateTimeFormatOptions = { day: undefined, month: 'short', year: 'numeric' }
 const toTime = (date: Date) => ({

@@ -2,8 +2,9 @@
 
 /* ─── Case studies: /portfolio/<slug>/ (and /es/) ─────────────────────────────
  * The frame around the MDX story, after the reference studio's project page:
- *   - the stage: the way back, the title at display size, and beside its foot the type and
- *     years, the introduction, and the destinations; it hangs into the cover on a lower arc;
+ *   - the stage: the way back with the type and years, the name at poster size, the project's
+ *     mark over the introduction and the destinations in the fourth column, and the story's
+ *     first chapters under the column marks; it hangs into the cover on a lower arc;
  *   - the cover, edge to edge between the two curves (the cover band, mono-page.css);
  *   - a white sheet: the focus areas as a large numbered list beside the facts as ruled rows,
  *     the case-study ledger, then the story in the right half beside a large sticky index of
@@ -16,20 +17,21 @@
 
 [data-case] {
   --u: var(--mono-rem);
-  --case-rail: calc(17 * var(--u));
-  --case-measure: calc(48 * var(--u));
 }
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
 [data-case-mark] {
-  grid-column: 1 / -1;
-  width: clamp(2.625rem, 4cqi, calc(3.5 * var(--u)));
+  grid-row: 1;
+  grid-column: -2;
+  align-self: center;
+  width: clamp(2.75rem, 4cqi, calc(3.5 * var(--u)));
   height: auto;
-  margin-block: clamp(-1.5rem, -1.5cqi, -0.5rem) clamp(1rem, 1.5cqi, 1.5rem);
 }
 
-[data-case-stage]:not([data-mono-stage-hang]) {
-  padding-bottom: calc(var(--mono-arc-max) + clamp(3rem, 6vw, 5rem));
+@container mono-stage (width < 72rem) {
+  [data-case-mark] {
+    justify-self: end;
+  }
 }
 
 [data-case-actions] {
@@ -93,13 +95,20 @@ figure[data-case-cover][data-mono-cover-fit] [data-mono-cover-media] {
   box-shadow: var(--shadow-case-phone);
 }
 
+[data-case-story] .prose-project img:not(:where(.not-prose, .not-prose *)) {
+  border: 0;
+  border-radius: var(--radius-mono);
+  box-shadow: none;
+}
+
+/* The phone covers no more of the site than its own margin, so the headline stays whole. */
 [data-case-cover="responsive"] [data-case-screens] img:first-child {
-  width: 91%;
+  width: 83%;
 }
 
 [data-case-cover="responsive"] [data-case-screens] img[data-case-screen="phone"] {
   right: 0;
-  bottom: -1.5cqi;
+  bottom: 1.5cqi;
   width: 21%;
 }
 
@@ -142,7 +151,9 @@ figure[data-case-cover][data-mono-cover-fit] [data-mono-cover-media] {
 }
 
 [data-case-fact="focus"] .mono-count,
-[data-case-fact="stack"] > dt .mono-count {
+[data-case-contents-compact] .mono-count,
+[data-case-fact="stack"] > dt .mono-count,
+[data-case-contents-rail] .mono-kicker .mono-count {
   font-size: calc(0.6875 * var(--u));
 }
 
@@ -352,21 +363,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   display: none;
 }
 
-[data-case-stack-more] > summary svg {
-  width: 0.875rem;
-  height: 0.875rem;
-  transition: rotate 320ms var(--ease-mono);
-}
-
-[data-case-stack-more][open] > summary svg {
-  rotate: 180deg;
-}
-
-[data-case-stack-more] > summary:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 2px;
-}
-
 [data-case-links] {
   display: flex;
   flex-wrap: wrap;
@@ -471,11 +467,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-[data-case-contents-rail] .mono-kicker .mono-count,
-[data-case-contents-compact] .mono-count {
-  font-size: calc(0.6875 * var(--u));
-}
-
 [data-case-contents-compact] {
   display: none;
 }
@@ -491,6 +482,11 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   font-weight: 500;
   list-style: none;
   cursor: pointer;
+}
+
+[data-case-stack-more] > summary:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
 }
 
 [data-case-contents-compact] > summary::-webkit-details-marker {
@@ -598,6 +594,10 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   letter-spacing: -0.02em;
 }
 
+[data-case-close-destinations] li {
+  max-width: 100%;
+}
+
 [data-case-story] .prose-project [data-checklist-ledger] > li {
   padding-inline-start: 0;
 }
@@ -623,12 +623,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 
 [data-case-story] .prose-project p:first-of-type {
   max-width: none;
-}
-
-[data-case-story] .prose-project img:not(:where(.not-prose, .not-prose *)) {
-  border: 0;
-  border-radius: var(--radius-mono);
-  box-shadow: none;
 }
 
 /* Share: the colophon, with its label in parentheses, as on articles. */
@@ -669,14 +663,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 [data-case-closing] [data-share-variant="colophon"] [data-share-platforms] a {
   color: hsl(var(--ink));
   font-size: 0.875rem;
-}
-
-[data-case-closing] [data-share-platforms] a svg {
-  color: hsl(var(--ink-soft));
-}
-
-[data-case-closing] [data-share-platforms] a:is(:hover, :focus-visible) svg {
-  color: hsl(var(--brand));
 }
 
 [data-case-closing] #copy-link-btn {
@@ -729,10 +715,6 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
   list-style: none;
 }
 
-[data-case-close-destinations] li {
-  max-width: 100%;
-}
-
 [data-case-close-row] {
   display: flex;
   flex-wrap: wrap;
@@ -769,6 +751,24 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 [data-case-close-arrow] svg {
   width: calc(1.125 * var(--u));
   height: calc(1.125 * var(--u));
+}
+
+[data-case-stack-more] > summary svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: rotate 320ms var(--ease-mono);
+}
+
+[data-case-stack-more][open] > summary svg {
+  rotate: 180deg;
+}
+
+[data-case-closing] [data-share-platforms] a svg {
+  color: hsl(var(--ink-soft));
+}
+
+[data-case-closing] [data-share-platforms] a:is(:hover, :focus-visible) svg {
+  color: hsl(var(--brand));
 }
 
 [data-case-close-copy] {
@@ -809,6 +809,13 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 /* ─── Related work: covers side by side ───────────────────────────────────── */
 [data-case-related] [data-mono-head] {
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* Section names carry long words ("professional", "herramientas"): the last limit fits the longest
+   one on a narrow page with enlarged text, so it never needs a hyphen. */
+[data-case-related] [data-mono-head][data-size="statement"] > h2 {
+  font-size: min(clamp(1.75rem, 3.4vw, calc(3.25 * var(--u))), calc(var(--head-width) / 6.8));
+  hyphens: manual;
 }
 
 [data-case-related-list] {
@@ -867,6 +874,18 @@ a[data-case-stack-link]:is(:hover, :focus-visible) {
 [data-case-related-role] {
   color: hsl(var(--ink-soft));
   font-size: calc(0.875 * var(--u));
+  line-height: 1.5;
+}
+
+[data-case-related-role] {
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+[data-case-related-shared] {
+  color: hsl(var(--ink));
+  font-size: calc(0.8125 * var(--u));
+  font-weight: 500;
   line-height: 1.5;
 }
 

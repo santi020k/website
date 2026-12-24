@@ -1,19 +1,14 @@
-import type { Element, ElementContent, Root } from 'hast'
+import type { Root } from 'hast'
 import type { Plugin } from 'unified'
 
 import { articleTranslator } from '../i18n/article-copy'
-
-const element = (tagName: string, properties: Element['properties'], children: ElementContent[]): Element => ({
-  type: 'element', tagName, properties, children
-})
-
-const text = (value: string): ElementContent => ({ type: 'text', value })
+import { element, getArticlePath, text } from './hast'
 
 /** Turn authored Markdown image titles into captions without replacing Astro's image node. */
 export const rehypeArticleFigures: Plugin<[], Root> = () => (tree, file) => {
-  const sourcePath = file.history.at(-1)?.replace(/\\/gu, '/')
+  const sourcePath = getArticlePath(file)
 
-  if (!sourcePath || !/(?:^|\/)src\/content\/post\//u.test(sourcePath) || /(?:^|\/)apps\//u.test(sourcePath)) return
+  if (!sourcePath) return
 
   const t = articleTranslator(/\.es\.mdx?$/u.test(sourcePath) ? 'es' : 'en')
   const captions: string[] = []
@@ -34,7 +29,10 @@ export const rehypeArticleFigures: Plugin<[], Root> = () => (tree, file) => {
       node,
       element('figcaption', {}, [
         element('div', { dataFigureCopy: '' }, [
-          element('span', { dataFigureLabel: '' }, [text(t('article.figure')), element('span', { className: ['sr-only'] }, [text(` ${number}`)])]),
+          element('span', { dataFigureLabel: '' }, [
+            text(t('article.figure')),
+            element('span', { className: ['sr-only'] }, [text(` ${number}`)])
+          ]),
           element('p', { dataFigureCaption: '' }, [text(caption)])
         ]),
         element('span', { dataFigureNumber: '', ariaHidden: 'true' }, [text(String(number).padStart(2, '0'))])

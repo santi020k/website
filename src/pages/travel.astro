@@ -3,9 +3,17 @@ import { Image } from 'astro:assets'
 import CityAfterDark from '@/assets/photos/home/city-after-dark-portrait.webp'
 import CityInTheClouds from '@/assets/photos/home/city-in-the-clouds.webp'
 import LastLight from '@/assets/photos/home/last-light.webp'
+import AndesFromAbove from '@/assets/photos/travel/andes-from-above.webp'
+import BalloonsAtSunrise from '@/assets/photos/travel/balloons-at-sunrise.webp'
+import BayAtNight from '@/assets/photos/travel/bay-at-night.webp'
+import FallsInTheMist from '@/assets/photos/travel/falls-in-the-mist.webp'
+import LakeAndIslands from '@/assets/photos/travel/lake-and-islands.webp'
+import RuinsAndPeak from '@/assets/photos/travel/ruins-and-peak.webp'
+import SkylineFromAbove from '@/assets/photos/travel/skyline-from-above.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import TravelIndex from '@/components/pages/travel/TravelIndex.astro'
 import TravelMap from '@/components/pages/travel/TravelMap.astro'
@@ -44,22 +52,40 @@ const photographs = [
     alt: t('home.photo.sunsetAlt'),
     caption: t('home.photo.sunset'),
     kind: 'wide',
-    sizes: '(min-width: 64rem) 46vw, 92vw'
+    sizes: '(min-width: 47rem) 46vw, 94vw'
   },
   {
     image: CityInTheClouds,
     alt: t('v6.profile.travel.photo.cloudsAlt'),
     caption: t('v6.profile.travel.photo.clouds'),
     kind: 'tall',
-    sizes: '(min-width: 64rem) 22vw, 92vw'
+    sizes: '(min-width: 47rem) 23vw, (min-width: 20.5rem) 46vw, 90vw'
   },
   {
     image: CityAfterDark,
     alt: t('home.photo.nightAlt'),
     caption: t('home.photo.night'),
     kind: 'tall',
-    sizes: '(min-width: 96rem) 36rem, (min-width: 47rem) 37vw, 22rem'
+    sizes: '(min-width: 47rem) 23vw, (min-width: 20.5rem) 46vw, 90vw'
   }
+]
+
+// The opening: seven travel photographs as prints (assets/photos/travel/README.md), light and
+// dark in turn.
+const stageCards = [
+  SkylineFromAbove,
+  FallsInTheMist,
+  BayAtNight,
+  RuinsAndPeak,
+  BalloonsAtSunrise,
+  AndesFromAbove,
+  LakeAndIslands
+].map(image => ({ image }))
+
+// The one travel guide that is already out comes before the blog.
+const storyLinks = [
+  { href: '/blog/how-i-got-my-paraguayan-residency/', label: t('page.paraguayResidencyGuide') },
+  { href: '/blog/', label: t('page.readTheBlog') }
 ]
 
 const meta = {
@@ -93,6 +119,7 @@ const meta = {
         <div><dt>{label}</dt><dd><AnimatedNumber locale={pageLocale === 'es' ? 'es-419' : 'en-US'} value={value} /></dd></div>
       ))}
     </dl>
+    <StageFan slot="scene" cards={stageCards} shape="photo" />
   </MonoStage>
 
   <section id="travel-atlas" class="mono-sheet" aria-labelledby="travel-atlas-heading" data-mono-sheet data-travel-band>
@@ -166,11 +193,13 @@ const meta = {
         <h2 id="travel-stories-heading">{t('page.moreThanPlaces')} {t('page.onAMap')}</h2>
         <p>{t('page.iMCollectingTheStoriesBehind')}</p>
       </RevealGroup>
-      <a data-travel-stories-link data-mono-row-fill href={localizePath('/blog/', pageLocale)}>
-        <span data-travel-stories-index data-mono-row-accent aria-hidden="true">(01)</span>
-        <span data-travel-stories-label><RollText>{t('page.readTheBlog')}</RollText></span>
-        <span data-travel-stories-arrow><ArrowExchange direction="up-right" /></span>
-      </a>
+      {storyLinks.map(({ href, label }, index) => (
+        <a data-travel-stories-link data-mono-row-fill href={localizePath(href, pageLocale)}>
+          <span data-travel-stories-index data-mono-row-accent aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+          <span data-travel-stories-label><RollText>{label}</RollText></span>
+          <span data-travel-stories-arrow><ArrowExchange direction="up-right" /></span>
+        </a>
+      ))}
     </section>
   </div>
   <MonoContact />

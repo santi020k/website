@@ -1,14 +1,11 @@
 /**
  * The home stage pins on desktop and shrinks into a card over a mosaic of work shots whose
  * columns drift and speed up with the scroll (MonoHero.astro). GSAP's ScrollTrigger runs only
- * here and on /about/'s chapter rail; every other entrance on the site is Lumen or CSS. Below
- * 64rem, with reduced motion, or without JavaScript, the stage stays a plain opening and the
- * mosaic never loads.
+ * here, on /about/'s chapter rail and in /work/'s career replay; every other entrance on the site
+ * is Lumen or CSS. Below 64rem, with reduced motion, or without JavaScript, the stage stays a
+ * plain opening and the mosaic never loads.
  */
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
 
 const all = <T extends Element = HTMLElement>(selector: string, scope: ParentNode = document): T[] => [
   ...scope.querySelectorAll<T>(selector)

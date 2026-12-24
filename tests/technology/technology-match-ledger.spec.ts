@@ -21,7 +21,7 @@ test('Search presents one evidence list and restores every catalog row on clear'
   await expect(results.getByRole('link')).toHaveText([
     'React.js Core 14 projects 9 posts Since 2017',
     // Posts count writing tagged with the technology itself; React Native posts now sit under the mobile topic.
-    'React Native Core 5 projects – 0 posts Since 2017',
+    'React Native Core 6 projects – 0 posts Since 2017',
     'React Hook Form Core 4 projects – 0 posts Since 2020',
     'React Router Regular 2 projects – 0 posts Since 2018',
     'Lucide React Selective 1 project – 0 posts Since 2025',
@@ -33,7 +33,7 @@ test('Search presents one evidence list and restores every catalog row on clear'
 
   await input.fill('  typescript  ')
   await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName(
-    /^TypeScript Core 28 projects \d+ posts Since \d{4}$/u
+    /^TypeScript Core 32 projects \d+ posts Since \d{4}$/u
   )
   await expect(page.locator('[data-technology-item]')).toHaveCount(total)
   await input.fill('not-a-technology')
@@ -147,11 +147,14 @@ test('Match arrows are created once per matched row instead of shipping with eve
   const matched = await rows.count()
 
   await expect(page.locator('[data-technology-matches-list] [data-arrow-exchange]')).toHaveCount(matched)
+  // Each result names its group once, however often the row has matched.
+  await expect(rows.locator('[data-technology-match-group]')).toHaveCount(matched)
 
   // Clearing and repeating the search reuses each row's arrow.
   await input.fill('')
   await input.fill('react')
   await expect(page.locator('[data-technology-matches-list] [data-arrow-exchange]')).toHaveCount(matched)
+  await expect(rows.locator('[data-technology-match-group]')).toHaveCount(matched)
   await expect(rows.first().locator('[data-arrow-exchange]')).toBeVisible()
 
   // On a phone the narrow table keeps its figures and leaves the arrow out (blog-indexes.css).

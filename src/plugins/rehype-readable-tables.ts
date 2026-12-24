@@ -1,16 +1,9 @@
-import type { Element, ElementContent, Root } from 'hast'
+import type { Element, Root } from 'hast'
 import type { Plugin } from 'unified'
 import { SKIP, visit } from 'unist-util-visit'
 
+import { textContent } from './hast'
 import { createLumenScrollCue } from './lumen-scroll-cue'
-
-const textContent = (node: ElementContent): string => {
-  if (node.type === 'text') return node.value
-
-  if (node.type === 'element') return node.children.map(textContent).join('')
-
-  return ''
-}
 
 /** Give Markdown tables Lumen's scroll surface without replacing native table semantics. */
 export const rehypeReadableTables: Plugin<[], Root> = () => (tree, file) => {
@@ -53,17 +46,21 @@ export const rehypeReadableTables: Plugin<[], Root> = () => (tree, file) => {
 
     if (article) viewport.properties.dataScrollCueViewport = ''
 
-    parent.children.splice(index, 1, article ?
-      {
-        children: [
-          createLumenScrollCue(`article-table-scroll-cue-${tableNumber}`, 'Scroll horizontally to compare'),
-          viewport
-        ],
-        properties: { className: ['ui-table-scroll'], dataArticleTableFolio: '', dataUiScrollCue: '' },
-        tagName: 'div',
-        type: 'element'
-      } :
-      viewport)
+    parent.children.splice(
+      index,
+      1,
+      article
+        ? {
+            children: [
+              createLumenScrollCue(`article-table-scroll-cue-${tableNumber}`, 'Scroll horizontally to compare'),
+              viewport
+            ],
+            properties: { className: ['ui-table-scroll'], dataArticleTableFolio: '', dataUiScrollCue: '' },
+            tagName: 'div',
+            type: 'element'
+          }
+        : viewport
+    )
 
     return SKIP
   })

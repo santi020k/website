@@ -1,0 +1,45 @@
+---
+/**
+ * The numbered index under a stage's column marks (MonoStage's `aside` slot): (01) Section, with
+ * an optional superscript count and a short detail in soft ink. Every studio page that lists its
+ * chapters uses this one; the entries stand under the marks on desktop and wrap on phones.
+ * Styles live with the stage in styles/components/mono-page.css.
+ */
+import RollText from '@/components/atoms/RollText.astro'
+
+interface StageIndexItem {
+  href: string
+  label: string
+  count?: number | undefined
+  /** Reads the count aloud, such as "3 case studies"; the superscript itself is decorative. */
+  countLabel?: string | undefined
+  /** Marks the entry that describes the present, such as the live site. */
+  current?: boolean | undefined
+  /** A few words after the label, such as an era's date. */
+  detail?: string | undefined
+  /** The label's language when it differs from the page's. */
+  lang?: string | undefined
+}
+
+interface Props {
+  items: readonly StageIndexItem[]
+  /** The navigation landmark's name. */
+  label: string
+}
+
+const { items, label } = Astro.props
+---
+
+<nav aria-label={label} data-stage-index>
+  <ol>
+    {items.map(({ count, countLabel, current, detail, href, label: itemLabel, lang }, index) => (
+      <li>
+        <a data-current={current ? '' : undefined} href={href}>
+          <span aria-hidden="true" data-stage-index-number>({String(index + 1).padStart(2, '0')})</span>
+          <span data-stage-index-label lang={lang}><RollText>{itemLabel}</RollText>{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}{countLabel && <span class="sr-only">{detail ? `${countLabel},` : countLabel}</span>}</span>
+          {detail && <span data-stage-index-detail>{detail}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

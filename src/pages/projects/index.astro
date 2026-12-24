@@ -3,6 +3,8 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import ToolkitLanes from '@/components/molecules/ToolkitLanes.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PortfolioRows from '@/components/pages/portfolio/PortfolioRows.astro'
@@ -11,7 +13,8 @@ import PageLayout from '@/layouts/Base.astro'
 
 import { getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
-import { collectionDateSortProjects, collectionRelevanceSortProjects } from '@/utils/date'
+import { collectionRelevanceSortProjects } from '@/utils/date'
+import { fanFromCenter } from '@/utils/stage-fan'
 import { sortTechnologyCountsByInterest } from '@/utils/technologies'
 
 import '@/styles/pages/projects.css'
@@ -21,18 +24,23 @@ import { type ProjectPurpose, projectPurposeIds, projectPurposes } from '@/data/
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import { windowStageCards } from '@/loaders/stage-cards'
 import { siteConfig } from '@/site.config'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const tp = pageTranslator(locale)
-const allProjects = (await getCachedProjects()).sort(collectionDateSortProjects)
+// Every list on the page, the purpose chapters and the archive alike, runs by relevance.
+const allProjects = [...(await getCachedProjects())].sort(collectionRelevanceSortProjects)
 const independentProjects = await Promise.all(
   allProjects.filter(p => p.data.kind === 'project').map(project => localizeProject(project, locale))
 )
 const archivedProjects = independentProjects.filter(project => project.data.status === 'archived')
 const sideProjects = independentProjects.filter(project => project.data.status === 'active')
-const rankedProjects = [...sideProjects].sort(collectionRelevanceSortProjects)
+// Community work sits beside the software: the same posters, outside the project count and the toolkit.
+const communityProjects = await Promise.all(
+  allProjects.filter(p => p.data.kind === 'community').map(project => localizeProject(project, locale))
+)
 
 const purposeKickers: Record<ProjectPurpose, string> = {
   'developer-tools': tp('v6.portfolio.forBuilders'),
@@ -47,7 +55,7 @@ const visibleGroups = projectPurposeIds
     kicker: purposeKickers[purpose],
     title: localizeCollectionSource(locale, projectPurposes[purpose].title),
     description: localizeCollectionSource(locale, projectPurposes[purpose].description),
-    projects: rankedProjects.filter(project => project.data.purpose === purpose)
+    projects: sideProjects.filter(project => project.data.purpose === purpose)
   }))
   .filter(group => group.projects.length > 0)
 
@@ -56,20 +64,20 @@ const projectLabel = (count: number) => (count === 1 ? t('collection.project') :
 // The (nn) index on the covers runs across every chapter, so each chapter starts where the last ended.
 const purposeGroups = visibleGroups.map((group, index) => ({
   ...group,
-  countLabel: `${group.projects.length} ${projectLabel(group.projects.length)}, `,
+  countLabel: `${group.projects.length} ${projectLabel(group.projects.length)}`,
   start: visibleGroups.slice(0, index).reduce((total, previous) => total + previous.projects.length, 0)
 }))
 
 const showcaseProjects = purposeGroups.flatMap(group => group.projects)
 const projectCount = showcaseProjects.length
-const firstYear = Math.min(
-  ...sideProjects.map(project => project.data.startingDate.getUTCFullYear()),
-  new Date().getFullYear()
-)
-const span = `${firstYear}–${new Date().getFullYear()}`
-// The toolkit: the six tools most in reach, then the rest of the top eighteen.
+// The opening: the most relevant products in their own windows.
+const stageCards = fanFromCenter(windowStageCards(sideProjects, locale))
+const currentYear = new Date().getFullYear()
+const firstYear = Math.min(...sideProjects.map(project => project.data.startingDate.getUTCFullYear()), currentYear)
+const span = firstYear === currentYear ? String(currentYear) : `${firstYear}–${currentYear}`
+// The toolkit: the six tools most in reach, then the rest of the top twenty-four.
 const allTechnologies = getUniqueTechnologiesWithCount(sideProjects)
-const technologies = sortTechnologyCountsByInterest(allTechnologies).slice(0, 18)
+const technologies = sortTechnologyCountsByInterest(allTechnologies).slice(0, 24)
 
 const toolkitLanes = [
   {
@@ -102,7 +110,7 @@ const breadcrumbs = [
 const projectsListSchema = createProjectCollectionSchema(
   t('collection.sideProjectsSantiagoMolina'),
   '/projects/',
-  [...showcaseProjects, ...archivedProjects],
+  [...showcaseProjects, ...communityProjects, ...archivedProjects],
   Astro.site,
   locale
 )
@@ -116,6 +124,7 @@ const projectsListSchema = createProjectCollectionSchema(
   meta={{
     breadcrumbs,
     description: t('collection.independentAppsDeveloperToolsAndExperiments'),
+    seoTitle: t('collection.projectsSearchTitle'),
     structuredData: projectsListSchema,
     title: t('collection.sideProjectsSantiagoMolina')
   }}
@@ -132,34 +141,29 @@ const projectsListSchema = createProjectCollectionSchema(
     <Fragment slot="actions">
       <a class="mono-pill" href={siteConfig.contact.github} rel="noopener noreferrer" target="_blank"><RollText>{t('collection.viewGithub')}</RollText> <ArrowExchange /></a>
       <a class="mono-text-link" href={localizePath('/work/', locale)}><RollText>{t('collection.clientWork')}</RollText> <ArrowExchange direction="right" /></a>
+      {communityProjects.length > 0 && (
+        <a class="mono-text-link" href="#community"><RollText>{t('shared.community')}</RollText> <ArrowExchange direction="down" /></a>
+      )}
       {archivedProjects.length > 0 && (
         <a class="mono-text-link" href="#archive"><RollText>{t('collection.archivedProjects')}</RollText> <ArrowExchange direction="down" /></a>
       )}
     </Fragment>
-    <nav slot="aside" aria-label={t('collection.browseProjectsByPurpose')} data-projects-paths>
-      <ol>
-        {purposeGroups.map((group, index) => (
-          <li>
-            <a href={`#${group.id}`}>
-              <span aria-hidden="true" data-projects-path-index>({String(index + 1).padStart(2, '0')})</span>
-              <span data-projects-path-copy>
-                <span data-projects-path-title>
-                  {group.title}<sup class="mono-count" aria-hidden="true">({group.projects.length})</sup>
-                </span>
-                <span data-projects-path-description>
-                  <span class="sr-only">{group.countLabel}</span>{group.kicker}
-                </span>
-              </span>
-              <span data-projects-path-arrow><ArrowExchange direction="down" /></span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <StageIndex
+      slot="aside"
+      items={purposeGroups.map(group => ({
+        count: group.projects.length,
+        countLabel: group.countLabel,
+        detail: group.kicker,
+        href: `#${group.id}`,
+        label: group.title
+      }))}
+      label={t('collection.browseProjectsByPurpose')}
+    />
     <Fragment slot="meta">
       <span>{t('collection.fromDeveloperFoundationsToEverydayApps')}</span>
       <span>{t('project.personalCount', { count: projectCount })}</span>
     </Fragment>
+    <StageFan slot="scene" cards={stageCards} shape="window" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-projects-page>
@@ -178,6 +182,16 @@ const projectsListSchema = createProjectCollectionSchema(
         <ProjectStack labelledBy={`${group.id}-heading`} projects={group.projects} start={group.start} />
       </section>
     ))}
+
+    {communityProjects.length > 0 && (
+      <section aria-labelledby="community-heading" class="mono-shell" data-projects-group id="community" tabindex="-1">
+        <MonoHeading count={communityProjects.length} headingId="community-heading" label={t('portfolio.communityLocation')} title={t('shared.community')}>
+          <p>{t('portfolio.communitySummary')}</p>
+          <a class="mono-text-link" href={localizePath('/speaking/', locale)}><RollText>{t('collection.speakingAndCommunity')}</RollText> <ArrowExchange direction="right" /></a>
+        </MonoHeading>
+        <ProjectStack labelledBy="community-heading" projects={communityProjects} start={projectCount} />
+      </section>
+    )}
 
     {toolkitLanes.length > 0 && (
       <section aria-labelledby="technology-snapshot-heading" class="mono-shell" data-projects-toolkit id="technology-snapshot">

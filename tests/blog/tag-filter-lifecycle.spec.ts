@@ -46,10 +46,12 @@ test('a newer navigation prevents an outgoing topic page from moving the viewpor
     const positions = await page.evaluate(
       () =>
         new Promise<number[]>((resolve, reject) => {
-          const topic = document.querySelector<HTMLAnchorElement>('[data-blog-tag-filter] a[href="/blog/tags/react/"]')
+          const topic = document.querySelector<HTMLAnchorElement>(
+            '[data-blog-tag-filter] a[href="/blog/tags/developer-tools/"]'
+          )
 
           if (!topic) {
-            reject(new Error('React topic is missing'))
+            reject(new Error('Developer tools topic is missing'))
 
             return
           }
@@ -85,7 +87,7 @@ test('a newer navigation prevents an outgoing topic page from moving the viewpor
         })
     )
 
-    await expect(page).toHaveURL(/\/blog\/tags\/react\/$/u)
+    await expect(page).toHaveURL(/\/blog\/tags\/developer-tools\/$/u)
     expect(positions).toEqual([0, 0, 0, 0])
   } finally {
     await page.unrouteAll({ behavior: 'ignoreErrors' })
@@ -95,7 +97,7 @@ test('a newer navigation prevents an outgoing topic page from moving the viewpor
 test('a topic chosen during an earlier page swap settles at the newer archive heading', async ({ page }) => {
   await page.goto('/blog/')
   await expect(page.locator('#nav-progress')).toHaveClass(/is-complete/u)
-  const held = await holdRequest(page, '**/blog/tags/typescript/')
+  const held = await holdRequest(page, '**/blog/tags/developer-experience/')
 
   try {
     await page.evaluate(() => {
@@ -103,10 +105,10 @@ test('a topic chosen during an earlier page swap settles at the newer archive he
         'astro:after-swap',
         () => {
           const next = document.querySelector<HTMLAnchorElement>(
-            '[data-blog-related-topics] a[href="/blog/tags/typescript/"]'
+            '[data-blog-related-topics] a[href="/blog/tags/developer-experience/"]'
           )
 
-          if (!next) throw new Error('Related TypeScript link is missing')
+          if (!next) throw new Error('Related developer experience link is missing')
 
           next.scrollIntoView({ block: 'center', behavior: 'instant' })
           next.click()
@@ -114,13 +116,13 @@ test('a topic chosen during an earlier page swap settles at the newer archive he
         { once: true }
       )
     })
-    await page.locator('[data-blog-tag-filter] a[href="/blog/tags/react/"]').click()
-    await expect(page).toHaveURL('/blog/tags/react/')
+    await page.locator('[data-blog-tag-filter] a[href="/blog/tags/developer-tools/"]').click()
+    await expect(page).toHaveURL('/blog/tags/developer-tools/')
     await held.release()
-    await expect(page).toHaveURL('/blog/tags/typescript/')
+    await expect(page).toHaveURL('/blog/tags/developer-experience/')
     await expect(page.locator('#nav-progress')).toHaveClass(/is-complete/u)
     await expect(page.locator('#main')).toBeFocused()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('TypeScript.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Developer experience.')
     await expect(page.locator('[data-blog-related-topics] [aria-current]')).toHaveCount(0)
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   } finally {

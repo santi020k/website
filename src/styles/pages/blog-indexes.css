@@ -10,70 +10,28 @@
  * ─────────────────────────────────────────────────────────────────────────── */
 
 /* ─── Stage extras ──────────────────────────────────────────────────────────── */
-[data-blog-stage-index] ol {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* The counts share their lowercase labels with running text. */
+[data-mono-stage-aside] dt::first-letter {
+  text-transform: uppercase;
 }
 
-[data-blog-stage-index] a {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(0.75 * var(--u));
-  /* The 44px target every other studio control keeps. */
-  min-height: max(2.75rem, calc(1.75 * var(--u)));
+[data-stack-connections-list] a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding-block: 1.125rem;
+  border-top: 1px solid hsl(var(--line));
   color: hsl(var(--ink));
-  font-size: calc(0.875 * var(--u));
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
-[data-blog-stage-index] a > span:first-child {
-  color: hsl(var(--brand));
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
-}
-
-[data-blog-stage-index] a:hover {
-  color: hsl(var(--brand));
-}
-
-/* Pair the short links on the blog. The technology guide also has a
-   description per row, so it keeps the full width. */
-[data-blog-stage-index]:where(:not([data-technology-group-navigation])) li {
-  border-top: 1px solid hsl(var(--line));
-}
-
-[data-blog-stage-index]:where(:not([data-technology-group-navigation])) a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  height: 100%;
-  padding-block: 0.375rem;
-  overflow-wrap: anywhere;
-}
-
-@container mono-stage (width >= 22rem) {
-  [data-blog-stage-index]:where(:not([data-technology-group-navigation])) ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--mono-gutter);
-  }
-}
-
+/* The feed link shares a row with the actions on a phone. */
 @container mono-stage (width < 52rem) {
-  [data-mono-stage-grid]:has([data-blog-stage-feed]) {
-    row-gap: 1rem;
-  }
   [data-mono-stage-grid]:has([data-blog-stage-feed]) [data-mono-stage-actions] {
     gap: 0.25rem 1rem;
   }
-}
-
-:is([data-blog-stage-index], [data-mono-stage-meta]) a:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 3px;
 }
 
 [data-mono-stage-meta] .mono-text-link {
@@ -84,10 +42,6 @@
 /* ─── Sheet ─────────────────────────────────────────────────────────────────── */
 [data-blog-sheet] [data-mono-head-aside] .mono-text-link {
   color: hsl(var(--ink));
-}
-
-[data-blog-sheet] [data-mono-head-aside] p {
-  margin: 0;
 }
 
 /* ─── Latest post: one large frame beside its story ─────────────────────────── */
@@ -427,6 +381,11 @@ a[data-pager-previous]:hover {
   border-bottom: 1px solid hsl(var(--line));
 }
 
+[data-blog-series-row]:has([data-blog-series-link]:focus-visible) {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
 /* The newsletter band opens with its own rule, so the shelf does not close with a second one. */
 [data-blog-series]:has(+ [data-blog-newsletter]) [data-blog-series-row]:last-child {
   border-bottom: 0;
@@ -461,6 +420,8 @@ a[data-pager-previous]:hover {
   color: hsl(var(--ink));
   text-decoration: none;
   transition: color 280ms ease;
+  /* Titles wrap between words; automatic hyphenation split "Production" in Safari. */
+  hyphens: manual;
 }
 
 [data-blog-series-link]::after {
@@ -563,6 +524,10 @@ a[data-pager-previous]:hover {
   height: 40%;
 }
 
+[data-blog-series-link]:focus-visible {
+  outline: none;
+}
+
 [data-blog-series-row]:has([data-blog-series-link]:is(:hover, :focus-visible)) [data-blog-series-link] {
   color: hsl(var(--brand));
 }
@@ -571,15 +536,6 @@ a[data-pager-previous]:hover {
   background: hsl(var(--brand-solid));
   color: #fff;
   rotate: 45deg;
-}
-
-[data-blog-series-link]:focus-visible {
-  outline: none;
-}
-
-[data-blog-series-row]:has([data-blog-series-link]:focus-visible) {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 2px;
 }
 
 [data-blog-series-start]:focus-visible {
@@ -675,6 +631,15 @@ a[data-pager-previous]:hover {
   display: none;
 }
 
+:is([data-tags-empty], [data-technologies-empty]) h2 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 3cqi, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
 [data-blog-newsletter] [data-newsletter] [data-newsletter-header] h2 {
   max-width: 12ch;
   font-size: clamp(2.5rem, 6cqi, calc(5 * var(--u)));
@@ -737,37 +702,6 @@ a[data-pager-previous]:hover {
   }
 }
 
-/* ─── Stage facts: two or three big numbers under the label ─────────────────── */
-[data-blog-stage-facts] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem calc(3 * var(--u));
-  margin: calc(0.5 * var(--u)) 0 0;
-}
-
-[data-blog-stage-facts] > div {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-[data-blog-stage-facts] dt {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-  line-height: 1.45;
-}
-
-[data-blog-stage-facts] dd {
-  order: -1;
-  margin: 0;
-  color: hsl(var(--ink));
-  font-size: clamp(2.5rem, 4vw, calc(4 * var(--u)));
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
 /* ─── Explore rows (as on /about/) ──────────────────────────────────────────── */
 [data-blog-explore-list] {
   margin: 0;
@@ -784,6 +718,11 @@ a[data-pager-previous]:hover {
   border-top: 1px solid hsl(var(--line));
   color: hsl(var(--ink));
   text-decoration: none;
+}
+
+[data-blog-explore-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
 }
 
 [data-blog-explore-list] li:last-child [data-blog-explore-link] {
@@ -835,11 +774,6 @@ a[data-pager-previous]:hover {
   background: hsl(var(--brand-solid));
   color: #fff;
   rotate: 45deg;
-}
-
-[data-blog-explore-link]:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 4px;
 }
 
 /* Fine pointers: the row fills with ink (data-mono-row-fill), so the label keeps the fill's paper
@@ -1162,19 +1096,18 @@ a[data-pager-previous]:hover {
   color: hsl(var(--brand));
 }
 
-:is([data-tags-empty], [data-technologies-empty]) h2 {
-  margin: 0;
-  color: hsl(var(--ink));
-  font-size: clamp(1.5rem, 3cqi, 2.25rem);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
 [data-technologies-empty] p {
   margin: 0.5rem 0 0;
   color: hsl(var(--ink-soft));
   font-size: 0.875rem;
+}
+
+[data-topic-empty] p {
+  margin: 0;
+}
+
+[data-blog-sheet] [data-mono-head-aside] p {
+  margin: 0;
 }
 
 @container topic-index (width < 32rem) {
@@ -1227,35 +1160,11 @@ a[data-pager-previous]:hover {
   font-size: 1.125rem;
 }
 
-[data-topic-empty] p {
-  margin: 0;
-}
-
 [data-topic-empty] strong {
   color: hsl(var(--ink));
 }
 
 /* ─── Technologies: a table of tools with labeled columns ───────────────────── */
-[data-technology-shortcut-meta] {
-  color: hsl(var(--ink-muted));
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-/* Make room for the frequency description below its group name at enlarged text sizes. */
-@container mono-stage (width < 24rem) {
-  [data-technology-group-navigation] a {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-items: start;
-    row-gap: 0;
-    padding-block: 0.375rem;
-  }
-
-  [data-technology-shortcut-meta] {
-    grid-column: 2;
-  }
-}
 
 [data-technology-index] {
   container: technology-index / inline-size;
@@ -1311,6 +1220,24 @@ a[data-pager-previous]:hover {
   scroll-margin-top: 7rem;
 }
 
+[data-technology-matches-header] h3 {
+  margin: 0;
+  color: hsl(var(--ink));
+  font-size: clamp(1.5rem, 3cqi, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+[data-technology-project-main] h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3cqi, calc(2.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
 [data-technology-intro] h3:focus {
   outline: none;
 }
@@ -1360,10 +1287,6 @@ a[data-pager-previous]:hover {
   font-weight: 500;
 }
 
-[data-technology-columns] > span:not(:first-child) {
-  text-align: end;
-}
-
 [data-technology-links],
 [data-technology-matches-list] {
   display: block;
@@ -1384,6 +1307,11 @@ a[data-pager-previous]:hover {
   color: hsl(var(--ink));
   font-size: 0.875rem;
   text-decoration: none;
+}
+
+[data-mono-stage-meta] a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
 }
 
 [data-technology-label] {
@@ -1422,11 +1350,6 @@ a[data-pager-previous]:hover {
   height: 0.875rem;
 }
 
-[data-technology-item] > a:is(:hover, :focus-visible) [data-technology-label] {
-  color: hsl(var(--brand));
-  translate: 0.375rem 0;
-}
-
 [data-technology-item] > a:focus-visible {
   outline: 2px solid hsl(var(--ink));
   outline-offset: 2px;
@@ -1438,17 +1361,13 @@ a[data-pager-previous]:hover {
   gap: 1.25rem;
 }
 
-[data-technology-matches-header] h3 {
-  margin: 0;
-  color: hsl(var(--ink));
-  font-size: clamp(1.5rem, 3cqi, 2.25rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-}
-
 [data-technology-matches-list] [data-technology-label] {
   display: grid;
+}
+
+[data-technology-item] > a:is(:hover, :focus-visible) [data-technology-label] {
+  color: hsl(var(--brand));
+  translate: 0.375rem 0;
 }
 
 [data-technology-matches-list] [data-technology-match-group] {
@@ -1556,49 +1475,6 @@ a[data-pager-previous]:hover {
 }
 
 /* ─── Technology archive ────────────────────────────────────────────────────── */
-[data-technology-evidence-index] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem calc(2.5 * var(--u));
-}
-
-[data-technology-evidence-link] {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  column-gap: 0.5rem;
-  color: hsl(var(--ink));
-  text-decoration: none;
-}
-
-[data-technology-evidence-count] {
-  grid-column: 1 / -1;
-  font-size: clamp(2.5rem, 4vw, calc(4 * var(--u)));
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-[data-technology-evidence-label] {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-}
-
-[data-technology-evidence-link] [data-arrow-exchange] {
-  width: 0.875rem;
-  height: 0.875rem;
-  color: hsl(var(--brand));
-}
-
-[data-technology-evidence-link]:hover [data-technology-evidence-count] {
-  color: hsl(var(--brand));
-}
-
-[data-technology-evidence-link]:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 3px;
-}
 
 /* Entries as "related work" rows: a small frame, the name with its year stamp, the role
    and summary, the stack, and the span. */
@@ -1640,21 +1516,16 @@ a[data-pager-previous]:hover {
   letter-spacing: -0.05em;
 }
 
+[data-technology-columns] > span:not(:first-child) {
+  text-align: end;
+}
+
 [data-technology-project-main] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere;
   gap: 0.5rem;
   min-width: 0;
-}
-
-[data-technology-project-main] h3 {
-  margin: 0;
-  font-size: clamp(1.5rem, 3cqi, calc(2.5 * var(--u)));
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
 }
 
 [data-technology-project-year] {
@@ -1782,18 +1653,6 @@ a[data-pager-previous]:hover {
   padding: 0;
   border-bottom: 1px solid hsl(var(--line));
   list-style: none;
-}
-
-[data-stack-connections-list] a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 1rem;
-  align-items: baseline;
-  gap: 1rem;
-  min-height: 3.5rem;
-  padding-block: 1.125rem;
-  border-top: 1px solid hsl(var(--line));
-  color: hsl(var(--ink));
-  text-decoration: none;
 }
 
 [data-stack-connection-label] {

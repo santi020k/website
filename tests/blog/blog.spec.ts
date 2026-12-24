@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { requireValue } from '../helpers/assertions'
+import { placeOnPage } from '../helpers/scroll'
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
 
 // Every post listing in v6: archive rows, series chapters, related stories, and profile rows.
@@ -138,7 +139,7 @@ test.describe('Blog page', () => {
 
   test('personal topics lead to their posts and preserve navigation back to the mixed feed', async ({ page }) => {
     await page.goto('/blog/')
-    await expect(page).toHaveTitle(/Personal Blog/)
+    await expect(page).toHaveTitle('Santiago Molina’s Blog: Software, Tools and Life | santi020k')
 
     const filter = page.getByRole('group', { name: 'Filter by topic' })
     // The e-reader firmware post moved from the retired reading tag to hardware.
@@ -303,15 +304,17 @@ test.describe('Blog page', () => {
     await latest.scrollIntoViewIfNeeded()
     await expect(image).toBeVisible()
     await expect.poll(coverTransform).toMatch(untransformed)
-    const originalBounds = await frame.boundingBox()
+    const originalPlace = await placeOnPage(frame)
     const originalLayout = await imageLayout()
 
     expect(originalLayout).toHaveLength(4)
     await latest.hover()
     await expect(media).toHaveCSS('transform', untransformed)
     await expect(image).toHaveCSS('transform', untransformed)
-    expect(await frame.boundingBox()).toEqual(originalBounds)
+    expect(await placeOnPage(frame)).toEqual(originalPlace)
     expect(await imageLayout()).toEqual(originalLayout)
+    // The post with its own card copy sits on the second page of the archive.
+    await page.goto('/blog/2/')
     await card.scrollIntoViewIfNeeded()
     await expect(card.locator('[data-blog-row-excerpt]')).toHaveText(
       'A reusable authentication foundation for Cloudflare apps, with email codes, passkeys, and separate accounts for every product.'

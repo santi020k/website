@@ -1,7 +1,6 @@
 ---
 import Button from '@santi020k/lumen-astro/components/Button'
 import NavigationLink from '@santi020k/lumen-astro/components/ButtonLink'
-import Icon from '@santi020k/lumen-astro/components/Icon'
 import AnimatedLogo from '@/components/atoms/AnimatedLogo.astro'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import ButtonLink from '@/components/atoms/ButtonLink.astro'
@@ -137,14 +136,15 @@ href={localizePath('/', locale)}
 
         {/* Primary pages prefetch once each page has loaded and the browser is idle (Base.astro;
             the mobile menu repeats these URLs), so moving between them never waits on the network
-            and the warm-up never competes with the page being opened. Their order is also the
+            and the warm-up never competes with the page being opened. Travel carries the world map,
+            by far the heaviest page, so it waits for a hover or focus. Their order is also the
             route map: Base pans between sections the way this row reads. */}
         <nav aria-label={t('shared.mainMenu')} class="site-desktop-nav">
           {navigationLinks.map((link: SiteLink) => (
             <a
               aria-current={getAriaCurrent(link.path)}
               class="site-desktop-nav-link"
-              data-warm-prefetch
+              data-warm-prefetch={stripLocale(link.path) === '/travel/' ? undefined : ''}
               data-ui-route-section
               href={link.path}
             >
@@ -186,7 +186,6 @@ variant="unstyled"
           >
             <span class="site-menu-symbol" aria-hidden="true">
               <span class="site-menu-lines" data-mobile-nav-menu-icon><span /><span /></span>
-              <span data-mobile-nav-close-icon hidden><Icon class="size-5" name="x" /></span>
             </span>
             <span class="site-menu-label" data-mobile-nav-toggle-label>{t('shared.menu')}</span>
             <span class="sr-only">{t('shared.navigation')}</span>
@@ -215,7 +214,6 @@ variant="unstyled"
                   class="site-mobile-nav-link"
                   data-mobile-nav-link
                   href={link.path}
-                  style={`--nav-item-index: ${index}`}
                 >
                   <span class="site-mobile-nav-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <span>{link.title}{getNavigationCount(link.path) !== undefined && (
@@ -253,6 +251,8 @@ variant="unstyled"
 </header>
 
 <script>
+import { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client'
+
 import { stripLocale } from '@/i18n'
 
 const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -262,8 +262,6 @@ class SiteHeaderMobileNav extends HTMLElement {
   root: HTMLElement | null = null
   toggle: HTMLButtonElement | null = null
   toggleLabel: HTMLElement | null = null
-  menuIcon: HTMLElement | null = null
-  closeIcon: HTMLElement | null = null
   backdrop: HTMLElement | null = null
   panel: HTMLElement | null = null
   closeTimer: number | null = null
@@ -278,10 +276,6 @@ class SiteHeaderMobileNav extends HTMLElement {
 
     this.toggleLabel = this.querySelector('[data-mobile-nav-toggle-label]')
 
-    this.menuIcon = this.querySelector('[data-mobile-nav-menu-icon]')
-
-    this.closeIcon = this.querySelector('[data-mobile-nav-close-icon]')
-
     this.backdrop = this.querySelector('[data-mobile-nav-backdrop]')
 
     this.panel = this.querySelector('[data-mobile-nav-panel]')
@@ -290,8 +284,6 @@ class SiteHeaderMobileNav extends HTMLElement {
       !(this.root instanceof HTMLElement) ||
       !(this.toggle instanceof HTMLButtonElement) ||
       !(this.toggleLabel instanceof HTMLElement) ||
-      !(this.menuIcon instanceof HTMLElement) ||
-      !(this.closeIcon instanceof HTMLElement) ||
       !(this.backdrop instanceof HTMLElement) ||
       !(this.panel instanceof HTMLElement)
     ) {
@@ -321,7 +313,7 @@ class SiteHeaderMobileNav extends HTMLElement {
 
     document.addEventListener('astro:before-preparation', this.handleAstroPreparation)
 
-    document.addEventListener('astro:page-load', this.handleAstroPreparation)
+    document.addEventListener('astro:before-swap', this.handleAstroSwap)
 
     this.sync()
   }
@@ -351,7 +343,7 @@ class SiteHeaderMobileNav extends HTMLElement {
 
     document.removeEventListener('astro:before-preparation', this.handleAstroPreparation)
 
-    document.removeEventListener('astro:page-load', this.handleAstroPreparation)
+    document.removeEventListener('astro:before-swap', this.handleAstroSwap)
 
     this.toggleScrollLock(false)
   }
@@ -480,12 +472,31 @@ class SiteHeaderMobileNav extends HTMLElement {
     }
   }
 
-  handlePageShow = () => {
+  // Each page brings its own header, closed. Only a page the browser kept in memory can come back with
+  // the menu open. Closing on every load would also shut a menu opened while pictures still arrive.
+  handlePageShow = (event: PageTransitionEvent) => {
+    if (event.persisted) this.closeMenu({ restoreFocus: false })
+  }
+
+  // A link in the menu leads straight to its page: the menu stays while that page loads, then
+  // slides away over it (view-transitions.css). Closing here would first bring back the page being left.
+  handleAstroPreparation = (event: Event) => {
+    const source = event instanceof TransitionBeforePreparationEvent ? event.sourceElement : undefined
+
+    if (this.isOpen && source && this.panel?.contains(source)) return
+
     this.closeMenu({ restoreFocus: false })
   }
 
-  handleAstroPreparation = () => {
-    this.closeMenu({ restoreFocus: false })
+  handleAstroSwap = (event: Event) => {
+    if (!this.isOpen || !(event instanceof TransitionBeforeSwapEvent)) return
+
+    // Astro copies the arriving root's attributes onto the live one during the swap.
+    event.newDocument.documentElement.toggleAttribute('data-menu-navigation', true)
+
+    const clear = () => document.documentElement.removeAttribute('data-menu-navigation')
+
+    event.viewTransition.finished.then(clear, clear)
   }
 
   updatePanelPosition() {
@@ -561,7 +572,7 @@ class SiteHeaderMobileNav extends HTMLElement {
       this.root?.setAttribute('data-nav-closing', '')
 
       const finishClose = (event?: AnimationEvent) => {
-        if (event && (event.target !== this.panel || event.animationName !== 'mobile-nav-panel-out')) return
+        if (event && event.animationName !== 'mobile-nav-sheet-out') return
 
         this.cancelPendingClose()
 
@@ -572,7 +583,7 @@ class SiteHeaderMobileNav extends HTMLElement {
 
       this.panel.addEventListener('animationend', finishClose)
 
-      this.closeTimer = window.setTimeout(() => finishClose(), 250)
+      this.closeTimer = window.setTimeout(() => finishClose(), 320)
 
       // Keep the joined surface, backdrop, and scroll lock until the exit ends.
       this.#syncControls(false)
@@ -589,8 +600,6 @@ class SiteHeaderMobileNav extends HTMLElement {
     if (
       !(this.toggle instanceof HTMLButtonElement) ||
       !(this.toggleLabel instanceof HTMLElement) ||
-      !(this.menuIcon instanceof HTMLElement) ||
-      !(this.closeIcon instanceof HTMLElement) ||
       !(this.backdrop instanceof HTMLElement)
     ) {
       return
@@ -599,10 +608,6 @@ class SiteHeaderMobileNav extends HTMLElement {
     this.toggle.setAttribute('aria-expanded', String(isOpen))
 
     this.toggleLabel.textContent = isOpen ? (this.dataset.closeLabel ?? 'Close') : (this.dataset.menuLabel ?? 'Menu')
-
-    this.menuIcon.hidden = isOpen
-
-    this.closeIcon.hidden = !isOpen
   }
 
   sync() {
@@ -610,8 +615,6 @@ class SiteHeaderMobileNav extends HTMLElement {
       !(this.root instanceof HTMLElement) ||
       !(this.toggle instanceof HTMLButtonElement) ||
       !(this.toggleLabel instanceof HTMLElement) ||
-      !(this.menuIcon instanceof HTMLElement) ||
-      !(this.closeIcon instanceof HTMLElement) ||
       !(this.backdrop instanceof HTMLElement) ||
       !(this.panel instanceof HTMLElement)
     ) {

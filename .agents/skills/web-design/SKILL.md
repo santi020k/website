@@ -7,13 +7,13 @@ description: Design system, editorial layouts, animations, and component pattern
 
 Stack: **Astro 7 · Lumen · Tailwind CSS v4 · Vanilla JavaScript**.
 
-Read `docs/sculpted-style-guide.md` before styling a page. It is authoritative for the
+Read `docs/monochrome-style-guide.md` before styling a page. It is authoritative for the
 approved navbar, homepage, supporting pages, typography, actions, spacing, and surfaces.
 Read `docs/lumen-integration.md` for the installed component contracts and runtime boundary.
 
 ## Design direction
 
-Favor open space, fine rules, Montserrat 500 headings, restrained purple emphasis, and solid
+Favor open space, fine rules, large Inter headings, the neutral palette, and solid
 Lumen surfaces. Keep one surface per content unit. Do not truncate headings to make a layout fit.
 Preserve the site background particles and respect reduced motion. Reading prose and résumé
 print styles have their own contracts.
@@ -31,7 +31,7 @@ Page compositions live in the named partials. Reusable website utilities belong 
 
 Use semantic names: `canvas`, `surface`, `surface-muted`, `line`, `ink`, `ink-soft`,
 `ink-muted`, `brand`, `brand-solid`, `brand-soft`, and `accent`. Do not introduce a second palette.
-Dark mode uses `data-theme="dark"` on `<html>` and the shared Tailwind `dark:` variant.
+Dark mode uses `data-theme="santi020k-dark"` on `<html>` and the shared Tailwind `dark:` variant.
 
 Use the typography and spacing scale in the style guide, the shared `MonoStage`, or an approved
 page composition. Do not restore legacy glass cards, floating hero notes, spinning borders,
@@ -44,25 +44,26 @@ or oversized gradient headings from historical versions of the site.
 - Prefer `MonoHeading` and the existing page-specific section headings.
 - Use the v6 row indexes (`BlogPostIndex`, `PortfolioRows`, `ProfileRows`) or `ProjectStack` for collection layouts.
 - Use Lumen `Card` when a distinct content surface is needed, with site-owned composition.
-- Use the local `Button` and `ButtonLink` wrappers for the existing sculpted action styles.
-- Use the `mono-pill` utility for labels, `SculptedTag` for linked topics and technology counts,
-  and `ReadingContents` for shared article and project navigation, embedded in
-  `ReadingChapterOpener` on stacked layouts.
-- Retain `glass-pro` only where the current reading surfaces use it; it is not the default card.
+- Use the `mono-pill` utility for actions and labels. The local `ButtonLink` wrapper keeps the
+  older `btn-*` styles for the site header.
+- Use `BlogTopicChips` for linked topics, `ToolChip` for technologies and their counts, and
+  `ReadingContents` for article navigation, embedded in `ReadingChapterOpener` on stacked layouts.
+- Only `/resume/` uses `glass-pro`; it is not the default card.
 
 The retained layout utilities include `section-container-wide` and `section-label`. Check their source before composing a new layout.
 `site-action` underpins `btn-primary`, `btn-secondary`, `btn-ghost`, and `btn-inline`; retain
 transitive `@apply` dependencies even if no template names them directly.
 
 Avoid nested decorative cards. Express hierarchy with typography, dividers, media, and spacing.
+
 ## Motion
 
 Lumen owns grouped motion and scroll reveals through `RevealGroup` and `MotionGroup`.
 Do not reintroduce retired `data-animate` or `data-stagger` controllers.
 
-The site retains only the keyframes currently consumed by its page entrances and share feedback:
-`slide-up`, `reveal-lcp`, and `spring-up`. Their tokens live in `tokens.css`; keyframes live in
-`animations.css`. Navigation and search keep their local state-specific animations.
+Shared keyframes live in `animations.css`. Page openings, navigation, and route transitions keep
+theirs in `openings.css`, `nav.css`, and `view-transitions.css`. Check for an existing keyframe
+before adding one.
 
 Every new animation or transition needs a `motion-reduce:` variant or a
 `prefers-reduced-motion` media query. Preserve Lumen's reduced-motion behavior and ensure

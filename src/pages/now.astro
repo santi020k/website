@@ -1,25 +1,30 @@
 ---
+import CurrentSite from '@/assets/website-history/v6-desktop.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
-import ProfileIndex from '@/components/pages/profile/ProfileIndex.astro'
 import ProfilePosts from '@/components/pages/profile/ProfilePosts.astro'
 import ProfileRows from '@/components/pages/profile/ProfileRows.astro'
 import PageLayout from '@/layouts/Base.astro'
 
-import { getCachedPosts } from '@/utils/content'
+import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { getFormattedDate } from '@/utils/date'
+import { fanFromCenter } from '@/utils/stage-fan'
 
 import '@/styles/pages/profile.css'
 
 import { getLocale, localeLanguage, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
+import { selectProjects } from '@/loaders/projects'
+import { postStageCards, projectStageCards } from '@/loaders/stage-cards'
 import { createAuthorSchema, createWebsiteSchemaReference, siteConfig } from '@/site.config'
 
 /** Change this whenever the focus below changes; the stage and structured data both read it. */
-const NOW_UPDATED = '2026-11-13'
+const NOW_UPDATED = '2026-12-23'
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const path = (target: string) => localizePath(target, pageLocale)
@@ -75,6 +80,12 @@ const openTo: NowItem[] = [
 
 // Published posts only in production builds; the newest three follow every publish.
 const latestPosts = (await getCachedPosts()).slice(0, 3)
+// The opening: what is being built, between the two newest articles.
+const stageCards = fanFromCenter([
+  { href: path('/history/'), image: CurrentSite },
+  ...projectStageCards(selectProjects(await getCachedProjects(), ['lumen-ui', 'postlens'], 'now'), pageLocale),
+  ...postStageCards(latestPosts, pageLocale, 2)
+])
 const updatedDate = getFormattedDate(
   NOW_UPDATED,
   { day: 'numeric', month: 'long', year: 'numeric' },
@@ -130,11 +141,12 @@ const breadcrumbs = [
         <ArrowExchange direction="up-right" />
       </a>
     </Fragment>
-    <ProfileIndex slot="aside" items={sections} label={t('page.onThisPage')} />
+    <StageIndex slot="aside" items={sections} label={t('page.onThisPage')} />
     <Fragment slot="meta">
       <span>{t('now.location')}</span>
       <time datetime={NOW_UPDATED}>{updatedLabel}</time>
     </Fragment>
+    <StageFan slot="scene" cards={stageCards} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

@@ -293,9 +293,7 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(retry).toBeFocused()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 
-      for (const link of await page
-        .locator('[data-contact-index] a, [data-intake-retry], [data-intake-submit]')
-        .all()) {
+      for (const link of await page.locator('[data-stage-index] a, [data-intake-retry], [data-intake-submit]').all()) {
         const box = await link.boundingBox()
 
         expect(box?.height).toBeGreaterThanOrEqual(44)

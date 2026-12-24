@@ -9,9 +9,7 @@
 @import "./partials/mono.css";
 @import "./partials/base.css";
 @import "./partials/nav.css";
-@import "./partials/home-hero.css";
 @import "./partials/footer.css";
-@import "./partials/work.css";
 @import "./partials/animations.css";
 @import "./partials/openings.css";
 @import "./partials/view-transitions.css";
@@ -23,3 +21,4 @@
  * `.prose` utility into every page whenever content mentions the word "prose". */
 
 @import "./partials/remaining-pages.css";
+@import "./partials/touch.css";

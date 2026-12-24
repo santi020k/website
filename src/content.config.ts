@@ -182,6 +182,8 @@ const project = defineCollection({
           .optional(),
         relevanceWeight: z.number().int().min(0).max(100).default(0),
         status: z.enum(['active', 'archived']).default('active'),
+        // Labels an ongoing project that has no public release yet. It stays in the active lists.
+        stage: z.enum(['prototype']).optional(),
         // Where the entry lives: /work/ (roles and client work), /projects/ (independent builds), or community.
         kind: z.enum(['work', 'project', 'community']),
         purpose: z.enum(projectPurposeIds).optional()
@@ -241,7 +243,10 @@ const post = defineCollection({
         // Topics come from a fixed vocabulary (src/data/blog-topics.json), so no tag page holds a single post.
         tags: z.array(z.enum(blogTopicIds)).default([]).transform(removeDuplicates),
         draft: z.boolean().default(false),
+        // Names another site as the original, which takes the page out of search results here.
         canonicalUrl: z.url().optional(),
+        // Links a copy published elsewhere, such as Medium. This page stays the canonical one.
+        syndicatedUrl: z.url({ protocol: /^https?$/u }).optional(),
         originalPublication: z
           .object({
             name: z.string().trim().min(1).max(80),
@@ -255,11 +260,11 @@ const post = defineCollection({
         seriesOrder: z.number().int().positive().optional()
       })
       .superRefine((post, context) => {
-        if (post.originalPublication && (!post.canonicalUrl || !/^https?:\/\//u.test(post.canonicalUrl))) {
+        if (post.originalPublication && !post.syndicatedUrl) {
           context.addIssue({
             code: 'custom',
-            message: 'An original publication requires an HTTP(S) canonicalUrl for the original article.',
-            path: ['canonicalUrl']
+            message: 'An original publication requires an HTTP(S) syndicatedUrl for the published article.',
+            path: ['syndicatedUrl']
           })
         }
       })

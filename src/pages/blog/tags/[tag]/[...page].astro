@@ -6,6 +6,7 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
 import BlogExploreRows from '@/components/pages/blog/BlogExploreRows.astro'
 import BlogPager from '@/components/pages/blog/BlogPager.astro'
 import BlogPostIndex from '@/components/pages/blog/BlogPostIndex.astro'
@@ -19,6 +20,7 @@ import { localizePost } from '@/utils/content-translations'
 import { getTagPath } from '@/utils/links'
 import { BLOG_ARCHIVE_PAGE_SIZE } from '@/utils/pagination'
 import { getSocialImageURL } from '@/utils/social-image'
+import { fanFromCenter } from '@/utils/stage-fan'
 import { getAllTags, getBlogTopicLabel, getRelatedBlogTags } from '@/utils/tags'
 
 import '@/styles/pages/blog-indexes.css'
@@ -28,6 +30,7 @@ import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
 import { getBlogTopicNote } from '@/i18n/topic-copy'
+import { postStageCards } from '@/loaders/stage-cards'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
@@ -124,10 +127,11 @@ const closeRows = [
       <a class="mono-pill" data-topic-archive-return href={localizePath('/blog/tags/', locale)}><ArrowExchange direction="left" /> <RollText>{t('collection.allTopics')}</RollText></a>
       <a class="mono-text-link" data-text-link data-topic-archive-blog href={localizePath('/blog/', locale)}><span data-text-link-label><RollText>{t('collection.backToBlog')}</RollText></span> <ArrowExchange direction="right" /></a>
     </Fragment>
-    <dl slot="aside" data-blog-stage-facts data-topic-archive-count>
+    <dl slot="aside" data-topic-archive-count>
       <div><dt>{t(postCount === 1 ? 'collection.post' : 'collection.posts7')}</dt><dd>{postCount}</dd></div>
       {relatedTags.length > 0 && <div><dt>{t('topic.related')}</dt><dd>{relatedTags.length}</dd></div>}
     </dl>
+    <StageFan slot="scene" cards={fanFromCenter(postStageCards(posts, locale))} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

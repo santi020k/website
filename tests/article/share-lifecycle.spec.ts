@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { requireValue } from '../helpers/assertions'
+import { waitForReadingRuntime } from '../helpers/rendering'
 
 const ARTICLE = '/blog/designing-eslint-packages-teams-actually-adopt/'
 const NEXT_ARTICLE = '/blog/eslint-config-basic-version-2/'
@@ -151,6 +152,7 @@ test.describe('Share control — native share lifecycle', () => {
 
   test('repeated activation while the share sheet is open opens one sheet and copies nothing', async ({ page }) => {
     await page.goto(ARTICLE)
+    await waitForReadingRuntime(page)
 
     const button = page.locator('#copy-link-btn')
     const label = page.locator('#copy-label')
@@ -181,6 +183,7 @@ test.describe('Share control — native share lifecycle', () => {
 
   test('success, cancellation, and failure each release the control for another share', async ({ page }) => {
     await page.goto(ARTICLE)
+    await waitForReadingRuntime(page)
 
     const button = page.locator('#copy-link-btn')
     const label = page.locator('#copy-label')
@@ -244,6 +247,7 @@ test.describe('Share control — native share lifecycle', () => {
   for (const destination of destinations) {
     test(`a share that fails after navigating to ${destination.name} copies nothing`, async ({ page }) => {
       await page.goto(ARTICLE)
+      await waitForReadingRuntime(page)
 
       const button = page.locator('#copy-link-btn')
       const permalink = requireValue(await button.getAttribute('data-share-url'))
@@ -261,6 +265,7 @@ test.describe('Share control — native share lifecycle', () => {
 
   test('the next article shares its own permalink after a stale share settles', async ({ page }) => {
     await page.goto(ARTICLE)
+    await waitForReadingRuntime(page)
 
     const button = page.locator('#copy-link-btn')
     const label = page.locator('#copy-label')
@@ -295,6 +300,7 @@ test.describe('Share control — clipboard lifecycle', () => {
     await page.clock.install()
     await stubShareApis(page, false)
     await page.goto(ARTICLE)
+    await waitForReadingRuntime(page)
     await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
 
     const button = page.locator('#copy-link-btn')

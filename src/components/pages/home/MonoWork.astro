@@ -1,16 +1,41 @@
 ---
+/**
+ * Client work as a shelf: four roles stand side by side like book spines in their own colors,
+ * and the scroll pulls them open one at a time. Each panel is a poster in the client's color: the
+ * role's first result set large inside a drawing that counts it out (MonoWorkScene.astro), over
+ * the company, the role and the result in words. The rest keep their mark and name on the spine,
+ * so every role stays one press away. On phones the shelf turns and the spines lie across it.
+ *
+ * The motion is CSS alone (styles/components/home-shelf.css): one view timeline on the track
+ * slides each panel over the one before it. Without scroll-driven animations, with reduced
+ * motion, on short screens, or with enlarged text, the panels are a plain grid of cards.
+ *
+ * While the shelf holds the screen, the scroll takes several screens to pass it, so a short index
+ * above it names every role with its result and links each case study, and a skip link moves past
+ * the shelf to the next section. Both show only while the shelf is pinned; the plain grid is
+ * already one screen of cards. Every panel says what it opens, on touch screens too, where no
+ * pointer label follows the finger. Those words repeat the link's purpose, so they stay out of its
+ * accessible name.
+ */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
-import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import SplitText from '@santi020k/lumen-astro/components/SplitText'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
+import MonoWorkScene from '@/components/pages/home/MonoWorkScene.astro'
+import { getWorkScene } from '@/data/home-work-scenes'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { CAREER_START_YEAR } from '@/site.config'
 import { getPortfolioPath } from '@/utils/links'
+import { getProjectPosterInk } from '@/utils/project-brand'
+import { getProjectIdentityMark } from '@/utils/project-cover'
+import { getFigureReels, getResultFigure } from '@/utils/result-figure'
+
+import '@/styles/components/home-shelf.css'
 
 interface Props {
   projects: CollectionEntry<'project'>[]
@@ -21,37 +46,106 @@ const { projects, total } = Astro.props
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const span = `${CAREER_START_YEAR}–${new Date().getFullYear()}`
+
+const roles = projects.map((project, index) => {
+  const { brand, contentLocale, coverImage, impactMetrics, role, startingDate, title } = project.data
+  const scene = getWorkScene(project.id)
+  const isCrowd = scene === 'crowd'
+
+  return {
+    href: localizePath(getPortfolioPath(project.id), pageLocale),
+    index: String(index + 1).padStart(2, '0'),
+    figure: isCrowd ? undefined : getResultFigure(impactMetrics[0]),
+    lang: contentLocale,
+    mark: getProjectIdentityMark(coverImage),
+    metric: isCrowd ? t('home.mono.work.crowd.result') : impactMetrics[0],
+    metricLang: isCrowd ? pageLocale : contentLocale,
+    role,
+    scene,
+    style: [
+      `--i: ${index}`,
+      `--chars: ${title.length}`,
+      `--spine: ${brand.primary}`,
+      `--spine-ink: ${getProjectPosterInk(brand.primary)}`
+    ].join('; '),
+    title,
+    word: isCrowd ? t('home.mono.work.crowd.figure') : undefined,
+    year: startingDate.getUTCFullYear()
+  }
+})
 ---
 
-{projects.length > 0 && (
-  <section data-nav-section="/work/" class="mono-shell" data-mono-work aria-labelledby="work-heading" data-home-showcase="work" id="home-work">
-    <div data-mono-work-aside>
-      <div data-mono-work-sticky>
+{roles.length > 0 && (
+  <section data-nav-section="/work/" data-mono-work aria-labelledby="work-heading" data-home-showcase="work" id="home-work">
+    <div class="mono-shell">
+      <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
         <p class="mono-kicker"><span class="mono-label">{t('home.mono.work.label')} {span}</span></p>
         <h2 id="work-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.work.title')} trigger="visible" /><sup class="mono-count" aria-hidden="true">({total})</sup></h2>
-        <p data-mono-work-description>{t('home.mono.work.description')}</p>
-        <a class="mono-pill" href={localizePath('/work/', pageLocale)}><RollText>{t('home.mono.work.action')}</RollText></a>
-      </div>
+        <div data-mono-section-aside>
+          <p>{t('home.mono.work.description')}</p>
+          <a class="mono-pill" href={localizePath('/work/', pageLocale)}><RollText>{t('home.mono.work.action')}</RollText></a>
+        </div>
+      </RevealGroup>
     </div>
-    <ol data-mono-work-list>
-      {projects.map(project => {
-        const cover = project.data.coverImage?.horizontal ?? project.data.coverImage?.src
 
-        return (
-          <li data-showcase-row>
-            <a data-mono-work-card data-mono-cursor={t('home.mono.work.cursor')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
-              <ScrollReveal animation="curtain" class="mono-frame" data-mono-work-frame duration="scene">
-                {cover && <Image alt="" src={cover} widths={[640, 960, 1280, 1600]} sizes="(min-width: 64rem) 62vw, 100vw" loading="lazy" />}
-                <div class="mono-chip"><h3>{project.data.title}</h3><YearMark year={project.data.startingDate.getUTCFullYear()} /></div>
-              </ScrollReveal>
-              <span data-mono-work-meta>
-                <span>{project.data.role}</span>
-                <span data-mono-work-arrow><ArrowExchange direction="up-right" /></span>
+    <div class="mono-shell" data-mono-work-glance>
+      <nav aria-label={t('home.mono.work.glance')}>
+        <ol>
+          {roles.map(role => (
+            <li>
+              <a href={role.href}>
+                <span aria-hidden="true" data-mono-work-glance-index>({role.index})</span>
+                <span data-mono-work-glance-name lang={role.lang}>{role.title}</span>
+                {/* A space keeps the name and result apart in the link's accessible name. */}
+                {role.metric && ' '}
+                {role.metric && <span data-mono-work-glance-result lang={role.metricLang}>{role.metric}</span>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <a class="mono-text-link" data-mono-work-skip href="#home-about"><RollText>{t('home.mono.work.skip')}</RollText> <ArrowExchange direction="down" /></a>
+    </div>
+
+    <div class="mono-shell" data-mono-shelf-track style={`--count: ${roles.length}`}>
+      <ol data-mono-shelf>
+        {roles.map(role => (
+          <li data-mono-shelf-item data-showcase-row style={role.style}>
+            <a data-mono-work-card data-mono-cursor={t('home.mono.work.cursor')} href={role.href}>
+              <span aria-hidden="true" data-mono-shelf-spine data-pagefind-ignore>
+                {role.mark && <Image alt="" height={96} loading="lazy" src={role.mark} width={96} />}
+                <span data-mono-shelf-spine-name>{role.title}</span>
               </span>
+              <div data-mono-shelf-body>
+                <span data-mono-shelf-year><YearMark year={role.year} /></span>
+                <span aria-hidden="true" data-mono-shelf-action>
+                  <span data-mono-shelf-action-label>{t('page.viewCaseStudy')}</span>
+                  <span data-mono-shelf-arrow><ArrowExchange direction="right" /></span>
+                </span>
+                <div data-mono-shelf-media data-scene={role.scene}>
+                  <div data-mono-shelf-scene>
+                    {role.scene && <MonoWorkScene scene={role.scene} />}
+                    {role.word && <span aria-hidden="true" data-mono-shelf-figure data-pagefind-ignore>{role.word}</span>}
+                    {role.figure && (
+                      <span aria-hidden="true" data-mono-shelf-figure data-pagefind-ignore>
+                        {getFigureReels(role.figure).map(reel => (
+                          <span data-mono-shelf-reel><span style={`--cells: ${reel.length}`}>{reel.map(digit => <span>{digit}</span>)}</span></span>
+                        ))}
+                        {role.figure.suffix && <span>{role.figure.suffix}</span>}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div data-mono-shelf-title>
+                  <h3 lang={role.lang}>{role.title}</h3>
+                  <p lang={role.lang}>{role.role}</p>
+                </div>
+                {role.metric && <p data-mono-shelf-result lang={role.metricLang}>{role.metric}</p>}
+              </div>
             </a>
           </li>
-        )
-      })}
-    </ol>
+        ))}
+      </ol>
+    </div>
   </section>
 )}

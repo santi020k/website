@@ -49,9 +49,7 @@ const meta = {
     </Fragment>
 
     <ul slot="meta" data-offline-notes>
-      {notes.map((note, index) => (
-        <li><span aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>{note}</li>
-      ))}
+      {notes.map(note => <li>{note}</li>)}
     </ul>
   </MonoStage>
 

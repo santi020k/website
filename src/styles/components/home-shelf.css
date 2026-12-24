@@ -1,0 +1,579 @@
+@reference "../global.css";
+
+/* The home work shelf (components/pages/home/MonoWork.astro). By default the roles are a grid of
+ * cards. On screens with room for it and motion allowed, the shelf holds still while the page
+ * scrolls: every panel is as wide as the open space, and each one slides over the panel before
+ * it until only that panel's spine is left. Panels move with `translate` only, so nothing on the
+ * page shifts. The last panel rests for a moment before the page moves on. */
+
+/* “Experiencia” shares its line with the count, so both fit between the gutters. */
+[data-mono-work] [data-mono-section-heading] > .mono-title {
+  font-size: min(clamp(3.5rem, 9vw, 9rem), calc((100cqi - 2 * var(--mono-gutter) - 1.5rem) / 5.4));
+}
+
+[data-mono-shelf] {
+  --inset: clamp(1.25rem, 3cqi, calc(2.75 * var(--mono-rem)));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-mono-shelf-item] {
+  container: shelf-panel / inline-size;
+  min-width: 0;
+}
+
+[data-mono-work-card] {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  height: 100%;
+  border-radius: var(--radius-mono);
+  background: var(--spine);
+  color: var(--spine-ink);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+/* The ring sits inside the panel, where the next one cannot cover it. */
+[data-mono-work-card]:focus-visible {
+  outline: 3px solid var(--spine-ink);
+  outline-offset: -0.625rem;
+}
+
+[data-mono-shelf-spine] {
+  display: none;
+}
+
+/* Year and arrow, the drawing, then the name beside its result. */
+[data-mono-shelf-body] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1.25rem 1.5rem;
+  min-width: 0;
+  padding: var(--inset);
+}
+
+[data-mono-shelf-year] {
+  --year-mark-soft: 1;
+  align-self: center;
+  justify-self: start;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+[data-mono-shelf-year] [data-year-mark-period] {
+  color: inherit;
+}
+
+[data-mono-shelf-arrow] {
+  display: grid;
+  justify-self: end;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--spine-ink);
+  color: var(--spine);
+  transition:
+    background-color 280ms ease,
+    color 280ms ease;
+}
+
+/* What the panel opens, in words beside the arrow, so touch screens read it too. */
+[data-mono-shelf-action] {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+[data-mono-work-card]:is(:hover, :focus-visible) [data-mono-shelf-arrow] {
+  background: var(--color-mono-paper);
+  color: var(--color-mono-night);
+}
+
+/* ─── The drawing, and the result set large inside it ─────────────────────── */
+[data-mono-shelf-media] {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  container: shelf-media / size;
+}
+
+[data-mono-shelf-scene] {
+  --box: min(100cqw, 100cqh);
+  position: relative;
+  width: var(--box);
+  height: var(--box);
+  margin: calc((100cqh - var(--box)) / 2) auto 0;
+}
+
+/* The scenery runs past the square to the edges of the panel, which cuts it off. */
+[data-mono-scene-art] {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+[data-mono-scene-art] [data-faint] {
+  opacity: 0.2;
+}
+
+[data-mono-scene-art] [data-off] {
+  opacity: 0.25;
+}
+
+[data-mono-scene-art] [data-before] {
+  opacity: 0.5;
+}
+
+[data-mono-shelf-figure] {
+  --x: 0.5;
+  --y: 0.5;
+  --size: 0.46;
+  position: absolute;
+  top: calc(var(--y) * var(--box));
+  left: calc(var(--x) * var(--box));
+  display: flex;
+  translate: -50% -50%;
+  font-size: calc(var(--size) * var(--box));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 0.9em;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+[data-scene="launch"] [data-mono-shelf-figure] {
+  --x: 0.24;
+  --y: 0.36;
+  --size: 0.8;
+}
+
+[data-scene="crowd"] [data-mono-shelf-figure] {
+  --y: 0.13;
+  --size: 0.3;
+}
+
+[data-scene="skyline"] [data-mono-shelf-figure] {
+  --x: 0.35;
+  --y: 0.26;
+  --size: 0.38;
+}
+
+/* ─── The name and its result ─────────────────────────────────────────────── */
+[data-mono-shelf-title] {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+[data-mono-shelf-title] h3 {
+  margin: 0;
+  color: inherit;
+  font-size: min(calc(54cqi / (var(--chars) * 0.56)), 10cqi, 8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+[data-mono-shelf-body] p {
+  margin: 0;
+  color: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+[data-mono-shelf-body] [data-mono-shelf-result] {
+  align-self: end;
+  max-width: 13em;
+  font-weight: 500;
+}
+
+/* An odometer: each reel is a column of digits that rests on its last one. */
+[data-mono-shelf-reel] {
+  display: block;
+  overflow: clip;
+  height: 0.9em;
+  margin-right: -0.06em;
+  padding-right: 0.06em;
+}
+
+[data-mono-shelf-reel] > span {
+  display: block;
+  transform: translateY(calc(-100% + 100% / var(--cells)));
+}
+
+[data-mono-shelf-reel] > span > span {
+  display: block;
+  height: 0.9em;
+  line-height: 0.9em;
+}
+
+/* Narrow cards stack the name over the result. */
+@container shelf-panel (width < 34rem) {
+  [data-mono-shelf-title],
+  [data-mono-shelf-result] {
+    grid-column: 1 / -1;
+  }
+  [data-mono-shelf-title] h3 {
+    font-size: min(calc(84cqi / (var(--chars) * 0.56)), 14cqi);
+  }
+  [data-mono-shelf-body] [data-mono-shelf-result] {
+    max-width: 18em;
+  }
+}
+
+@container home-content (width < 52rem) {
+  [data-mono-shelf] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* ─── At a glance, and the way past the shelf ─────────────────────────────── */
+/* Shown only while the shelf is pinned (below); the plain grid needs neither. */
+[data-mono-work-glance] {
+  display: none;
+}
+
+[data-mono-work-glance] ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--ink));
+  list-style: none;
+}
+
+[data-mono-work-glance] ol a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 0.25rem 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.875rem 0;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-mono-work-glance] ol a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+[data-mono-work-glance-index] {
+  grid-row: span 2;
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5rem;
+}
+
+[data-mono-work-glance-name] {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.02em;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease;
+}
+
+[data-mono-work-glance] ol a:is(:hover, :focus-visible) [data-mono-work-glance-name] {
+  text-decoration-color: currentColor;
+}
+
+[data-mono-work-glance-result] {
+  grid-column: 2;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+[data-mono-work-skip] {
+  margin-top: 0.75rem;
+}
+
+@container home-content (width < 52rem) {
+  [data-mono-work-glance] ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-work-glance] li {
+    border-bottom: 1px solid hsl(var(--line));
+  }
+  [data-mono-work-glance] ol a {
+    padding-block: 0.75rem;
+  }
+}
+
+/* ─── The shelf: screens with room, at a regular text size ────────────────── */
+@supports (animation-timeline: view()) {
+  @media screen and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+    @container home-content (width >= 20rem) and (
+      not (((width < 30rem) and (width > calc(100svh - 17rem))) or ((width < 64rem) and (width > 100svh)))
+    ) {
+      [data-mono-work-glance] {
+        display: block;
+        margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+      }
+      [data-mono-shelf-track] {
+        --shelf-top: calc(1.25rem + 4rem * var(--mono-bar-zoom));
+        --shelf-height: calc(100svh - var(--shelf-top) - 1.25rem);
+        /* One share of the scroll per panel that slides in, and a beat on the last one. */
+        --shares: calc(var(--count) - 0.5);
+        --spine-size: clamp(4rem, 6.25vw, calc(6 * var(--mono-rem)));
+        --spines: calc((var(--count) - 1) * var(--spine-size));
+        height: calc(var(--shelf-height) + var(--shares) * 70svh);
+        view-timeline: --home-shelf block;
+        view-timeline-inset: 0;
+      }
+      [data-mono-shelf] {
+        position: sticky;
+        top: var(--shelf-top);
+        display: block;
+        overflow: clip;
+        height: var(--shelf-height);
+        border-radius: var(--radius-mono);
+        container: home-shelf / inline-size;
+      }
+      [data-mono-shelf-item] {
+        --share: calc(100% / var(--shares));
+        --opens: calc((var(--i) - 0.8) * var(--share));
+        --opened: calc(var(--i) * var(--share));
+        --closes: calc((var(--i) + 0.2) * var(--share));
+        --closed: calc((var(--i) + 1) * var(--share));
+        --rest: calc(var(--i) * var(--spine-size)) 0;
+        --shut: calc(100cqi - (var(--count) - var(--i)) * var(--spine-size)) 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: calc(100cqi - var(--spines));
+        height: 100%;
+        translate: var(--rest);
+        animation: shelf-slide cubic-bezier(0.5, 0, 0.2, 1) both;
+        animation-timeline: --home-shelf;
+        animation-range: contain var(--opens) contain var(--opened);
+      }
+      [data-mono-shelf-item]:first-child {
+        animation: none;
+      }
+      [data-mono-work-card] {
+        grid-template-columns: var(--spine-size) minmax(0, 1fr);
+        min-height: 0;
+        border-radius: var(--radius-mono) 0 0 var(--radius-mono);
+        box-shadow: -1.5rem 0 3rem -1rem rgb(0 0 0 / 0.55);
+      }
+      [data-mono-shelf-spine] {
+        display: flex;
+        z-index: 1;
+        align-items: center;
+        gap: 1rem;
+        padding: var(--inset) 0;
+        background: var(--spine);
+        color: var(--spine-ink);
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        writing-mode: vertical-rl;
+      }
+      [data-mono-shelf-spine] img {
+        width: calc(var(--spine-size) * 0.5);
+        height: auto;
+        border-radius: 22%;
+      }
+      [data-mono-shelf-spine-name] {
+        font-size: min(calc(var(--spine-size) * 0.42), 2.5rem);
+        font-weight: 600;
+        letter-spacing: -0.045em;
+        rotate: 180deg;
+        white-space: nowrap;
+      }
+      /* A veil falls on the panel as the next one covers it. It is a layer of its own: WebKit stops
+         painting the page when a scroll timeline animates the body itself. */
+      [data-mono-work-card]::after {
+        position: absolute;
+        inset: 0;
+        background: var(--color-mono-night);
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+        animation: shelf-veil linear both;
+        animation-timeline: --home-shelf;
+        animation-range: contain var(--closes) contain var(--closed);
+      }
+      [data-mono-shelf-item]:last-child [data-mono-work-card]::after {
+        animation: none;
+      }
+      [data-mono-shelf-body] {
+        height: 100%;
+        min-height: 0;
+      }
+      [data-mono-shelf-media] {
+        aspect-ratio: auto;
+      }
+      /* Clear of the back-to-top button in the corner of the screen. */
+      [data-mono-shelf-item]:last-child [data-mono-shelf-result] {
+        margin-right: clamp(3.5rem, 12cqi, 6.5rem);
+      }
+      [data-mono-shelf-title] h3 {
+        white-space: nowrap;
+      }
+      [data-mono-shelf-body] p {
+        font-size: clamp(0.9375rem, 1.7cqi, calc(1.25 * var(--mono-rem)));
+      }
+      [data-mono-shelf-arrow] {
+        width: calc(3 * var(--mono-rem));
+      }
+      /* The first panel is open from the start, so its drawing settles as the shelf arrives. */
+      [data-mono-shelf-item]:first-child {
+        --arrives: entry 30%;
+        --arrived: contain 0%;
+      }
+      [data-mono-shelf-item]:not(:first-child) {
+        --arrives: contain calc((var(--i) - 0.6) * var(--share));
+        --arrived: contain calc((var(--i) - 0.04) * var(--share));
+      }
+      /* What the work added lights up group by group, while the figure counts beside it. */
+      [data-mono-scene-art] [data-lit] {
+        animation: shelf-light linear both;
+        animation-timeline: --home-shelf;
+        animation-range: contain calc((var(--i) - 0.55 + var(--g) * 0.06) * var(--share)) contain
+          calc((var(--i) - 0.45 + var(--g) * 0.06) * var(--share));
+      }
+      [data-mono-shelf-item]:first-child [data-lit] {
+        animation-range: entry calc(40% + var(--g) * 7%) entry calc(52% + var(--g) * 7%);
+      }
+      [data-mono-scene-art] [data-lead] {
+        animation: shelf-lead cubic-bezier(0.2, 0.7, 0.3, 1) both;
+        animation-timeline: --home-shelf;
+        animation-range: var(--arrives) var(--arrived);
+      }
+      /* The reels roll to the result as the panel opens. */
+      [data-mono-shelf-reel] > span {
+        animation: shelf-count cubic-bezier(0.3, 0, 0.3, 1) both;
+        animation-timeline: --home-shelf;
+        animation-range: var(--arrives) var(--arrived);
+      }
+      /* Keyboard focus opens its panel over the others, wherever the scroll is. */
+      [data-mono-shelf-item]:has(:focus-visible) {
+        z-index: 1;
+        animation: none;
+      }
+      [data-mono-shelf-item]:has(:focus-visible) :is([data-lit], [data-lead], [data-mono-shelf-reel] > span),
+      [data-mono-shelf-item]:has(:focus-visible) [data-mono-work-card]::after {
+        animation: none;
+      }
+    }
+
+    /* Phones and narrow windows: the spines lie across the screen and the panels rise. */
+    @container home-content (width >= 20rem) and (width < 52rem) and (
+      not (((width < 30rem) and (width > calc(100svh - 17rem))) or (width > 100svh))
+    ) {
+      [data-mono-shelf-track] {
+        --spine-size: 3.25rem;
+      }
+      [data-mono-shelf-item] {
+        --rest: 0 calc(var(--i) * var(--spine-size));
+        --shut: 0 calc(var(--shelf-height) - (var(--count) - var(--i)) * var(--spine-size));
+        width: 100%;
+        height: calc(100% - var(--spines));
+      }
+      [data-mono-work-card] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: var(--spine-size) minmax(0, 1fr);
+        border-radius: var(--radius-mono) var(--radius-mono) 0 0;
+        box-shadow: 0 -1.5rem 3rem -1rem rgb(0 0 0 / 0.55);
+      }
+      [data-mono-shelf-spine] {
+        justify-content: space-between;
+        flex-direction: row-reverse;
+        padding: 0 var(--inset);
+        writing-mode: horizontal-tb;
+      }
+      [data-mono-shelf-spine-name] {
+        font-size: 1.125rem;
+        rotate: none;
+      }
+      [data-mono-shelf-body] {
+        gap: 0.875rem;
+        padding-block: 1rem 1.25rem;
+      }
+      [data-mono-shelf-arrow] {
+        width: 2.5rem;
+      }
+    }
+  }
+}
+
+@keyframes shelf-slide {
+  from {
+    translate: var(--shut);
+  }
+  to {
+    translate: var(--rest);
+  }
+}
+
+@keyframes shelf-veil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes shelf-light {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shelf-lead {
+  from {
+    transform: translate(var(--from, 60px, 260px));
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes shelf-count {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% + 100% / var(--cells)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mono-shelf-arrow],
+  [data-mono-work-glance-name] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-mono-work-card],
+  [data-mono-shelf-arrow] {
+    border: 1px solid CanvasText;
+  }
+  [data-mono-work-card]:focus-visible {
+    outline-color: Highlight;
+  }
+}

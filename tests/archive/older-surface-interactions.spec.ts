@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { highlight } from '../helpers/touch'
 
 const article = '/blog/why-developer-experience-work-should-be-measured-like-product-work/'
 
@@ -152,26 +153,26 @@ for (const width of [390, 1440]) {
           await page.evaluate(() => document.fonts.ready)
           const tab = tabKey(browserName)
           const filter = page.locator('[data-blog-tag-filter]')
-          const react = filter.locator('a[href="/blog/tags/react/"]')
+          const topic = filter.locator('a[href="/blog/tags/astro/"]')
 
-          await tabTo(page, react, tab)
-          await expect(react).toBeFocused()
-          await expect(react).toHaveCSS('outline-style', 'solid')
+          await tabTo(page, topic, tab)
+          await expect(topic).toBeFocused()
+          await expect(topic).toHaveCSS('outline-style', 'solid')
           await expectWrappingTopics(filter)
           await page.keyboard.press('Enter')
-          await expect(page).toHaveURL('/blog/tags/react/')
+          await expect(page).toHaveURL('/blog/tags/astro/')
           await expect(page.locator('#main')).toBeFocused()
           await expect(page.locator('html')).toHaveCSS('font-size', `${textSize * 0.16}px`)
           await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
           await expectWrappingTopics(filter)
 
-          const nextTopic = filter.locator('a[href="/blog/tags/nextjs/"]')
+          const nextTopic = filter.locator('a[href="/blog/tags/accessibility/"]')
           await tabTo(page, nextTopic, tab)
           await expect(nextTopic).toBeFocused()
           await expect(nextTopic).toHaveCSS('outline-style', 'solid')
           await expectInsideViewport(nextTopic)
           await clickVisibleTopicLabel(page, nextTopic)
-          await expect(page).toHaveURL('/blog/tags/nextjs/')
+          await expect(page).toHaveURL('/blog/tags/accessibility/')
           await expect(page.locator('#main')).toBeFocused()
           await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
           await expectWrappingTopics(filter)
@@ -259,9 +260,11 @@ for (const width of [390, 1440]) {
           await step.evaluate(element => {
             if (element instanceof HTMLElement) element.blur()
           })
-          await step.hover()
+          const release = await highlight(step)
+
           await finishAnimations(step)
           await expect.poll(appearance).toEqual(focused)
+          await release()
           await page.emulateMedia({ reducedMotion: 'reduce' })
           await expect(step).toHaveCSS('transition-property', 'none')
           await expectNoUnexpectedAccessibilityViolations(page)

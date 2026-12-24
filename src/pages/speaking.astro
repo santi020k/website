@@ -6,6 +6,8 @@ import RollText from '@/components/atoms/RollText.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import TestimonialSpotlight from '@/components/molecules/TestimonialSpotlight.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import SpeakingIndex from '@/components/pages/speaking/SpeakingIndex.astro'
@@ -14,6 +16,7 @@ import PageLayout from '@/layouts/Base.astro'
 import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { getPortfolioPath } from '@/utils/links'
+import { fanFromCenter } from '@/utils/stage-fan'
 
 import '@/styles/pages/speaking.css'
 
@@ -67,11 +70,18 @@ const stats = [
 
 // The stage index follows the page order.
 const speakingChapters = [
-  { id: 'speaking-history', label: t('page.history') },
-  { id: 'speaking-topics', label: t('page.topics') },
-  { id: 'speaking-formats', label: t('page.formats') },
-  ...(communityWork ? [{ id: 'speaking-community', label: t('shared.community') }] : [])
+  { href: '#speaking-history', label: t('page.history') },
+  { href: '#speaking-topics', label: t('page.topics') },
+  { href: '#speaking-formats', label: t('page.formats') },
+  ...(communityWork ? [{ href: '#speaking-community', label: t('shared.community') }] : [])
 ]
+
+// The opening: the talks as a wall of event posters, the newest one in the middle.
+const stageCards = fanFromCenter(
+  talks
+    .slice(0, 7)
+    .map(({ event, title, year }) => ({ href: '#speaking-history', label: title, note: `${event} ${year}` }))
+)
 
 const communityCover = communityWork?.data.coverImage?.horizontal ?? communityWork?.data.coverImage?.src
 const communityStart = communityWork?.data.startingDate.getUTCFullYear()
@@ -171,18 +181,7 @@ const structuredData = [
       <a class="mono-pill" href="#speaking-booking-heading"><RollText>{t('page.planASession')}</RollText> <ArrowExchange direction="down-right" /></a>
       <a class="mono-text-link" data-text-link href="#speaking-history"><span data-text-link-label><RollText>{t('page.speakingHistory')}</RollText></span> <ArrowExchange direction="down" /></a>
     </Fragment>
-    <nav slot="aside" id="speaking-guide" aria-label={t('page.exploreSpeaking')} data-speaking-guide>
-      <ol>
-        {speakingChapters.map(({ id, label }, index) => (
-          <li>
-            <a href={`#${id}`}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <RollText>{label}</RollText>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <StageIndex slot="aside" items={speakingChapters} label={t('page.exploreSpeaking')} />
     <aside slot="meta" aria-label={t('page.speakerProfile')} data-speaking-profile>
       <Image
         alt={t('page.santiagoMolinaEngineeringLeaderAndSpeaker')}
@@ -200,11 +199,12 @@ const structuredData = [
         <p>Santiago Molina <span>@santi020k</span></p>
         <p>{t('page.engineeringLeaderFullStackArchitectAnd')}</p>
       </div>
-      <dl data-speaking-profile-facts>
+      <dl>
         <div><dt>{t('shared.community')}</dt><dd>{t('page.since2017')}</dd></div>
         <div><dt>{t('page.basedIn')}</dt><dd>Medellín</dd></div>
       </dl>
     </aside>
+    <StageFan slot="scene" cards={stageCards} shape="poster" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-speaking-sheet>

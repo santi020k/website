@@ -7,9 +7,16 @@ html[data-navigation-scroll] {
 }
 
 /* A permanent named snapshot makes the header a backdrop root, preventing its
-   menu overlay from blurring page content. Astro sets this before both captures. */
-html[data-astro-transition] .site-header {
+   menu overlay from blurring page content. Astro sets this before both captures. A header
+   whose phone menu is open stays in the page's snapshot for the same reason: the blur would
+   drop for a frame before the next page arrives. */
+html[data-astro-transition] .site-header:not(:has([data-nav-visible])) {
   view-transition-name: site-header;
+}
+
+/* The open phone menu keeps its own snapshot, so the page it leads to can arrive beneath it. */
+html[data-astro-transition] [data-mobile-nav-panel]:not([hidden]) {
+  view-transition-name: site-menu;
 }
 
 ::view-transition {
@@ -38,6 +45,12 @@ html[data-astro-transition] .site-header {
 ::view-transition-new(site-progress) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Behind the header, cropped at the bar's edge like the panel itself. */
+::view-transition-group(site-menu) {
+  z-index: 1;
+  overflow: clip;
 }
 
 ::view-transition-group(site-header) {
@@ -89,6 +102,40 @@ html[data-astro-transition]
     animation: route-arrive 300ms var(--ui-ease-emphasized) 60ms both;
   }
 
+  /* A page chosen in the phone menu: the menu slides up into the bar over the new page, which comes
+     through the menu's own blur instead of panning. The bar stays joined to the menu, and its close
+     mark crossed, until the menu has gone back into it. */
+  ::view-transition-old(site-menu) {
+    animation: mobile-nav-sheet-out 380ms cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+
+  html[data-menu-navigation]::view-transition-old(root) {
+    animation: none;
+  }
+
+  /* Safari leaves the menu's blur out of the page's snapshot, so draw it again there. */
+  @supports (font: -apple-system-body) {
+    html[data-menu-navigation]::view-transition-old(root) {
+      filter: blur(7px) saturate(0.8);
+    }
+  }
+
+  html[data-menu-navigation]::view-transition-new(root) {
+    animation: route-arrive 260ms ease-out both;
+  }
+
+  html[data-menu-navigation] .site-header-shell::before {
+    animation: menu-bar-rest 160ms ease 220ms backwards;
+  }
+
+  html[data-menu-navigation] .site-menu-lines > span:first-child {
+    animation: menu-line-part-first 320ms var(--ease-mono) backwards;
+  }
+
+  html[data-menu-navigation] .site-menu-lines > span:last-child {
+    animation: menu-line-part-last 320ms var(--ease-mono) backwards;
+  }
+
   /* The dot slides on an even curve and stretches into a short pill halfway, like a drop
      pulled along the row. It only appears or leaves where one page has no current section. */
   ::view-transition-group(site-nav-current) {
@@ -121,6 +168,27 @@ html[data-astro-transition]
   }
 }
 
+@keyframes menu-bar-rest {
+  from {
+    border-bottom-color: transparent;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: hsl(var(--canvas));
+    opacity: 1;
+  }
+}
+
+@keyframes menu-line-part-first {
+  from {
+    transform: translateY(var(--menu-line-meet)) rotate(45deg) scaleX(0.8);
+  }
+}
+
+@keyframes menu-line-part-last {
+  from {
+    transform: translateY(calc(-1 * var(--menu-line-meet))) rotate(-45deg) scaleX(0.8);
+  }
+}
+
 @keyframes route-dot-stretch {
   50% {
     transform: scaleX(2.4);
@@ -139,12 +207,6 @@ html[data-astro-transition]
     opacity: 0;
     transform: scale(0);
   }
-}
-
-/* Leave first-load entrances intact. This marker lasts for the destination
-   document, so finishing a transition cannot restart its entrance animations. */
-[data-client-navigation] :is(.animate-reveal-lcp) {
-  animation: none;
 }
 
 /* The header logo's entrance is keyed to first loads in nav.css ("Logo"). */

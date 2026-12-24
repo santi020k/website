@@ -4,7 +4,6 @@
     "biomejs.biome",
     "davidanson.vscode-markdownlint",
     "editorconfig.editorconfig",
-    "streetsidesoftware.code-spell-checker",
     "mrmlnc.vscode-json5"
   ],
   "unwantedRecommendations": ["hookyqr.beautify", "dbaeumer.jshint"]

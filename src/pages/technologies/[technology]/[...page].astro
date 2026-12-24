@@ -7,17 +7,20 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import TechnologyProjectRows from '@/components/pages/blog/TechnologyProjectRows.astro'
 import { createTechnologyWriting, getTechnologyFirstYears } from '@/components/pages/blog/technology-writing'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PageLayout from '@/layouts/Base.astro'
 
-import { isIndexedArchive } from '@/utils/archive-indexing'
+import { isIndexedTechnology } from '@/utils/archive-indexing'
 import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
-import { collectionDateSortProjects } from '@/utils/date'
+import { collectionDateSortProjects, collectionRelevanceSortProjects } from '@/utils/date'
 import { getTagPath, getTechnologyPath, getTechnologySlug } from '@/utils/links'
 import { getSocialImageURL } from '@/utils/social-image'
+import { fanFromCenter } from '@/utils/stage-fan'
 import { getBlogTopicLabel } from '@/utils/tags'
 
 import '@/styles/pages/blog-indexes.css'
@@ -33,6 +36,7 @@ import {
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import { projectStageCards } from '@/loaders/stage-cards'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
@@ -96,6 +100,8 @@ const evidenceGroups = [
 const evidenceContext = new Intl.ListFormat(locale, { type: 'conjunction' }).format(
   evidenceGroups.map(group => group.context)
 )
+// The opening: the most relevant work on this page, the strongest in the middle.
+const stageCards = fanFromCenter(projectStageCards([...projects].sort(collectionRelevanceSortProjects), locale))
 const pageContext = page.lastPage > 1 ? t('collection.onThisPage7') : ''
 const preposition = t(evidenceGroups.length > 1 ? 'technology.across' : 'technology.in')
 
@@ -161,10 +167,10 @@ const technologyListSchema = createProjectCollectionSchema(
 const meta = {
   breadcrumbs,
   description: t('technology.description', { technology }),
-  noindex: !isIndexedArchive(page.total),
+  noindex: !isIndexedTechnology(page.total),
   // Thin archives stay out of search indexes and share the Technologies index card.
   ogImage: getSocialImageURL(
-    localizePath(isIndexedArchive(page.total) ? getTechnologyPath(technology) : '/technologies/', locale),
+    localizePath(isIndexedTechnology(page.total) ? getTechnologyPath(technology) : '/technologies/', locale),
     Astro.site,
     undefined,
     ogManifest
@@ -187,15 +193,11 @@ const meta = {
       <a class="mono-pill" href={localizePath('/technologies/', locale)}><ArrowExchange direction="left" /> <RollText>{t('collection.allTechnologies')}</RollText></a>
       <a class="mono-text-link" data-text-link href={localizePath('/portfolio/', locale)}><span data-text-link-label><RollText>{t('collection.portfolio')}</RollText></span> <ArrowExchange direction="right" /></a>
     </Fragment>
-    <nav slot="aside" aria-label={t('collection.technologyEvidence')} data-technology-evidence-index>
-      {evidenceGroups.map(group => (
-        <a data-technology-evidence-link href={group.href}>
-          <span data-technology-evidence-count>{group.count}</span>{' '}
-          <span data-technology-evidence-label>{group.label}</span>
-          <ArrowExchange data-technology-evidence-arrow direction="down" />
-        </a>
-      ))}
-    </nav>
+    <StageIndex
+      slot="aside"
+      items={evidenceGroups.map(({ count, href, label }) => ({ count, countLabel: String(count), href, label }))}
+      label={t('collection.technologyEvidence')}
+    />
     <Fragment slot="meta">
       <span>{firstYear && p('v6.blog.since', { year: firstYear })}</span>
       {writing ?
@@ -207,6 +209,7 @@ const meta = {
         ) :
         <span>{page.total} {page.total === 1 ? t('collection.entry') : t('collection.entries')}</span>}
     </Fragment>
+    <StageFan slot="scene" cards={stageCards} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

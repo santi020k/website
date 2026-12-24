@@ -115,7 +115,7 @@ for (const theme of ['light', 'dark'] as const) {
             'main :is(h1, h2, h3, p, figcaption, [data-testimonial-author], [data-about-explore-link]):not([data-about-chapters] *)'
           )
         )
-        await expectWordsUnbroken(page.locator('[data-about-hero-heading]'))
+        await expectWordsUnbroken(page.locator('[data-about-hero] h1'))
 
         const layouts = await page
           .locator('[data-about-numbers], [data-about-lanes-list], [data-about-principles-list]')
@@ -141,10 +141,10 @@ for (const theme of ['light', 'dark'] as const) {
           await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
           await expectTextOnScreen(
             page.locator(
-              'main h1, main h2, main h3, [data-projects-paths], [data-portfolio-paths], [data-project-card-foot], [data-portfolio-row]'
+              'main h1, main h2, main h3, [data-stage-index], [data-project-card-copy], [data-portfolio-row]'
             )
           )
-          await expectWordsUnbroken(page.locator('[data-project-card-chip] h3, [data-portfolio-row-title]'))
+          await expectWordsUnbroken(page.locator('[data-project-card-name], [data-portfolio-row-title]'))
         })
       }
 
@@ -437,25 +437,28 @@ test('enlarged Projects content stacks before its columns become cramped', async
     const third = second?.nextElementSibling
     const image = first?.querySelector('[data-project-card-media] img')
     const imageBox = image?.getBoundingClientRect()
-    const copy = first?.querySelector('[data-project-card-chip]')?.getBoundingClientRect()
+    const copy = first?.querySelector('[data-project-card-copy]')?.getBoundingClientRect()
     const secondBox = second?.getBoundingClientRect()
     const thirdBox = third?.getBoundingClientRect()
     const groups = document.querySelectorAll('[data-project-purpose-group]')
-    const paths = [...document.querySelectorAll<HTMLAnchorElement>('[data-projects-paths] a')]
+    const paths = [...document.querySelectorAll<HTMLAnchorElement>('[data-stage-index] a')]
     const pathBoxes = paths.map(element => element.getBoundingClientRect())
-    // Narrow cards fade the cover out over its lower part (the mask's last 28%); the chip sits
-    // below the opaque cover, clear of the mark.
-    const opaqueBottom = imageBox ? imageBox.top + imageBox.height * 0.72 : Number.POSITIVE_INFINITY
 
     return {
       cards:
         !!secondBox && !!thirdBox && secondBox.bottom <= thirdBox.top && Math.abs(secondBox.left - thirdBox.left) < 1,
-      featured: !!image && !!copy && opaqueBottom <= copy.top + 1 && getComputedStyle(image).maskImage !== 'none',
+      // Narrow posters set the product under the copy.
+      featured: !!imageBox && !!copy && copy.bottom <= imageBox.top + 1,
       paths:
         paths.length > 1 &&
         paths.length === groups.length &&
         paths.every((link, index) => link.hash === `#${groups[index]?.id}`) &&
-        pathBoxes.every((box, index) => box.height > 0 && (pathBoxes[index - 1]?.bottom ?? 0) <= box.top)
+        // The index wraps: each entry follows the one before it, on its row or on the next one.
+        pathBoxes.every((box, index) => {
+          const previous = pathBoxes[index - 1]
+
+          return box.height > 0 && (!previous || previous.right <= box.left || previous.bottom <= box.top)
+        })
     }
   })
 

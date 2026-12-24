@@ -1,40 +1,95 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 # quality.yml — one code-quality workflow for this repository
 version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor]
+  exceptions:
+    - path: apps/motion/package.json
+      package: "@santi020k/lumen-astro"
+      version: "4.4.0"
+      reason: Keep the film rendering on the original Lumen release.
+    - path: apps/v5/package.json
+      package: "@santi020k/lumen"
+      version: "5.3.0"
+      reason: Keep the archived v5 site on its published Lumen release.
+    - path: apps/v5/package.json
+      package: "@santi020k/lumen-astro"
+      version: "5.3.0"
+      reason: Keep the archived v5 site on its published Lumen release.
+    - path: apps/v5/package.json
+      package: "@santi020k/lumen-core"
+      version: "5.3.0"
+      reason: Keep the archived v5 site on its published Lumen release.
 output: pretty
 baseline: .quality-baseline.json
 tools:
+  # Every workflow, with shellcheck on their run scripts. CI installs actionlint in the impact job.
+  actionlint:
+    enabled: true
+    required: true
   astro-check:
     enabled: true
     check: false
     required: true
-  cspell:
+  # verify:quality runs `pnpm run spellcheck`, so Quality leaves Tilde to it.
+  tilde:
     enabled: true
     check: false
     required: true
-  biome:
-    # pawl runs Biome with the repository baseline through verify:quality below.
-    enabled: true
-    check: false
-    required: true
+  # The root generates every card; apps/v5 reads its frozen cards and has no generator config.
   santi-og:
-    # The required og-images task below supplies this site's non-default config.
     enabled: true
-    check: false
     required: true
+    working_directory: .
+    check_args: [check, --config, scripts/js/generate-og-images.js, --json]
 tasks:
-  og-images:
-    name: Open Graph image check
+  # Quality detects pawl and leaves Biome, ESLint and Prettier to it. This task reports pawl's
+  # findings by file and line; verify:quality, which CI calls directly, runs it too.
+  pawl:
+    name: Pawl
+    command: pnpm
+    args: [--silent, exec, pawl, check, --ci, --format, json]
+    parser: pawl-json
+    required: true
+  # Scans the current site, apps/v5 and apps/motion. The baseline holds the findings that
+  # predate this task; doctor.config.mjs explains the rules turned off for specific files.
+  astro-doctor:
+    name: Astro Doctor
     command: pnpm
     args:
-      - exec
-      - santi-og
-      - check
-      - --config
-      - scripts/js/generate-og-images.js
-      - --silent
+      [
+        --silent,
+        exec,
+        astro-doctor,
+        --require-files,
+        --format,
+        github,
+        --no-telemetry,
+        --fail-on,
+        warning,
+        --baseline,
+        .astro-doctor-baseline.json,
+      ]
     required: true
-    parser: generic
+    extensions: [astro]
+    config_files:
+      - package.json
+      - doctor.config.mjs
+      - apps/v5/doctor.config.mjs
+      - .astro-doctor-baseline.json
+      - pnpm-lock.yaml
+    parser: github-annotations
+  # Audits the built site: run `pnpm run build`, then `quality check --only og-audit`, and
+  # `quality check --exclude og-audit` before a build. The JSON report describes every page, about
+  # 2.5 MB, more than the 1 MiB Quality keeps from a task by default.
+  og-audit:
+    requires_files: [dist/index.html]
+    name: Social image and metadata audit
+    command: pnpm
+    args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json]
+    required: true
+    parser: santi-og-json
+    max_output_bytes: 4194304
   repository-check:
     name: Repository check (verify:quality)
     command: pnpm
@@ -46,17 +101,116 @@ tasks:
 hooks:
   commit-msg:
     steps:
+      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
       - name: Validate commit message
-        command: pnpm
-        args: [exec, commitprompt, validate, --input]
+        command: quality
+        args: [commit, check]
         pass_hook_args: true
   pre-commit:
     steps:
-      - name: Run pre-commit gate
+      # Pawl and Tilde on the staged files. The pre-push gate runs the Astro and TypeScript checks.
+      - name: Check staged files
         command: pnpm
         args: [run, pre-commit]
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
   pre-push:
     steps:
-      - name: Run fast verification
-        command: pnpm
-        args: [run, pre-push]
+      - name: Verify the frozen lockfile
+        command: ./scripts/with-node.sh
+        args: [pnpm, install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
+      - name: Test the impact plan
+        command: ./scripts/with-node.sh
+        args: [node, --test, scripts/js/quality-impact.node-test.mjs]
+      - name: Lint workflows and verify tracked social images
+        command: ./scripts/with-node.sh
+        args: [quality, check, --only, "actionlint,santi-og", --require-checks]
+      - name: Audit dependencies
+        command: ./scripts/with-node.sh
+        args: [pnpm, run, audit]
+      - name: Run coverage, production builds, Lighthouse and stable Chrome
+        command: ./scripts/with-node.sh
+        args: [pnpm, run, pre-push]
+# .github/workflows/release.yml keeps the release pull request on release/next up to date and, once
+# it is merged, tags vX.Y.Z and creates the GitHub Release. The site is private and never goes to
+# npm, and Cloudflare Pages deploys main, so nothing is built before publishing.
+release:
+  repository: santi020k/website
+  workspace:
+    ignore:
+      - "@santi020k/website-history"
+      - "@santi020k/website-v5"
+      - "@santi020k/website-motion"
+    private: true
+    tag: v{version}
+  # Required checks, started on release/next because GitHub holds those of a pull request that a
+  # workflow opened until someone approves them.
+  checks: [build.yml, pr-title.yml]
+  before_publish: []
+# .github/workflows/deploy.yml runs `quality deploy` on every push to main. A target deploys only
+# when a file it is made from changed since its last recorded production deployment.
+deploy:
+  # Never part of a deployment, even inside an input directory.
+  ignore:
+    - "**/README.md"
+    - "**/__tests__/**"
+    - "**/*.test.ts"
+    - "**/*.test.mjs"
+    - "**/*.node-test.mjs"
+  targets:
+    # The current site at the root, the frozen v5 app and the v1-v4 archives that the build
+    # assembles under /v1/ to /v5/. Cloudflare Pages builds and publishes it; the step only asks
+    # for a build once Cloudflare no longer deploys every push (see docs/deployment.md).
+    site:
+      inputs:
+        # Quality reads dependency changes from manifests on its own, but not script changes, and
+        # the build command is a root package script.
+        - package.json
+        - src
+        - public
+        - scripts/js
+        - apps/v5
+        - packages/website-history
+        - patches
+        - astro.config.ts
+        - tsconfig.json
+        - pagefind.yml
+        - og.audit.config.mjs
+        - .og-cache.json
+        - .nvmrc
+        - .npmrc
+      build: false
+      steps:
+        - name: Ask Cloudflare Pages to build main
+          command: node
+          args: [scripts/js/request-pages-deployment.mjs]
+      check:
+        urls:
+          - https://santi020k.com/
+          - https://santi020k.com/es/
+          - https://santi020k.com/blog/
+          - https://santi020k.com/portfolio/
+          - https://santi020k.com/projects/
+          - https://santi020k.com/travel/
+          - https://santi020k.com/v5/
+          - https://santi020k.com/offline/
+          - https://santi020k.com/sitemap.xml
+          - https://santi020k.com/feed.xml
+        # Written by scripts/js/write-release-file.mjs at the end of every build.
+        revision_url: https://santi020k.com/release.json
+    # The Content Security Policy report collector. It is deployed by hand with Wrangler and a
+    # Cloudflare login: `quality deploy run --target csp-report`.
+    csp-report:
+      inputs: [workers/csp-report]
+      build: false
+      steps:
+        - name: Deploy the Worker
+          command: npx
+          args: [wrangler, deploy]
+          working_directory: workers/csp-report

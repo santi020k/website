@@ -1,5 +1,6 @@
 ---
 title: "AI Coding Is Probabilistic. Your Delivery Process Should Not Be."
+seoTitle: "AI Coding Is Probabilistic. Your Delivery Should Not Be."
 description: "AI speeds up code changes, but ESLint, tests, snapshots, and end-to-end checks are what keep probabilistic output from turning into production risk."
 publishDate: "2026-04-15T15:30:00.000Z"
 coverImage:

@@ -4,7 +4,7 @@ import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibil
 
 const highlights = [
   { label: 'Professional roles', value: /^\d+$/u, description: 'Across commerce, gaming, agencies, and SaaS.' },
-  { label: 'Largest team led', value: '14', description: 'Product, design, frontend, and backend.' },
+  { label: 'Largest team led', value: '16', description: 'Product, design, frontend, and backend.' },
   { label: 'Production technologies', value: /^\d+$/u, description: 'Tools chosen to fit the product.' },
   { label: 'Faster deployments', value: '60%', description: 'Through CI/CD and improved release workflows.' }
 ]
@@ -109,7 +109,7 @@ for (const route of ['/work/', '/es/work/']) {
         document.documentElement.style.fontSize = '200%'
         await document.fonts.ready
       })
-      const broken = await page.locator('#work-heading, [data-work-eyebrow-copy]').evaluateAll(elements =>
+      const broken = await page.locator('#work-heading, [data-mono-stage-lead] .mono-label').evaluateAll(elements =>
         elements.flatMap(element => {
           const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
           const words: string[] = []
@@ -134,9 +134,9 @@ for (const route of ['/work/', '/es/work/']) {
       )
 
       expect(broken, `Headline and eyebrow words must stay whole at ${width}px`).toEqual([])
-      const actions = page.locator('[data-work-hero-actions] a')
+      const actions = page.locator('[data-mono-stage-actions] a')
 
-      await expect(actions).toHaveCount(3)
+      await expect(actions).toHaveCount(2)
       for (const link of await actions.all()) {
         const bounds = await link.boundingBox()
 

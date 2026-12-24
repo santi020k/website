@@ -213,11 +213,11 @@ test('the section index reinitializes after client navigation and fragment histo
     value => Object.defineProperty(window, 'chapterLifecycle', { value, configurable: true }),
     lifecycleToken
   )
-  await Promise.all([
-    waitForPageLoad(page, '/portfolio/void/'),
-    page.locator('[data-case-related-card]').getByRole('heading', { name: 'Void.GG', exact: true }).click()
-  ])
-  await expect(page).toHaveURL('/portfolio/void/')
+  const related = page.locator('[data-case-related-card]').first()
+  const destination = (await related.getAttribute('href')) ?? ''
+
+  await Promise.all([waitForPageLoad(page, destination), related.getByRole('heading').click()])
+  await expect(page).toHaveURL(destination)
   await Promise.all([waitForPageLoad(page, route), page.goBack()])
   await expect(page).toHaveURL(`${route}#inside-the-product`)
   expect(

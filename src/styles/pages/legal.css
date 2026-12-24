@@ -5,11 +5,11 @@
  * the sections as numbered rows, the contact note as a closing block, and the related pages.
  * These pages are printable, so the print rules below set a plain single column. */
 
+/* The page's promises stand under the stage's first marks and the review date under the last. */
 [data-legal-meta] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem var(--mono-gutter);
-  width: 100%;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -18,6 +18,7 @@
 [data-legal-meta] li {
   display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;
   gap: 0.5rem;
 }
 
@@ -31,7 +32,7 @@
 }
 
 [data-legal-meta] li:last-child {
-  margin-left: auto;
+  grid-column: 4;
   color: hsl(var(--ink-soft));
 }
 
@@ -74,11 +75,13 @@
   text-decoration: none;
 }
 
-[data-legal-index] a > span {
-  flex-shrink: 0;
-  color: hsl(var(--brand));
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
+[data-policy-contact-copy] a {
+  color: hsl(var(--ink));
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
 }
 
 [data-legal-index] a:hover {
@@ -188,6 +191,13 @@
   line-height: 1.6;
 }
 
+[data-legal-index] a > span {
+  flex-shrink: 0;
+  color: hsl(var(--brand));
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
 [data-policy-contact-label] p {
   margin: 0;
 }
@@ -213,15 +223,6 @@
 [data-policy-contact-copy] p,
 [data-policy-contact-note] p {
   margin: 0;
-}
-
-[data-policy-contact-copy] a {
-  color: hsl(var(--ink));
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  overflow-wrap: anywhere;
 }
 
 [data-policy-contact-copy] a:hover {
@@ -302,8 +303,10 @@
 }
 
 @container mono-stage (width < 52rem) {
-  [data-legal-meta] li:last-child {
-    margin-left: 0;
+  [data-legal-meta] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
   }
 }
 
@@ -322,11 +325,6 @@
 }
 
 @media print {
-  /* The contact line may not have scrubbed in before printing, so its words print at rest. */
-  [data-legal-sheet] .motion-word {
-    opacity: 1 !important;
-  }
-
   [data-legal-index],
   [data-legal-related] {
     display: none;

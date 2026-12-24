@@ -20,11 +20,15 @@
   container: home-contact / inline-size;
 }
 
+/* Browsers can leave the drifting glow undrawn and at rest until the panel comes near. Only the glow:
+   it takes its size from the panel, so the page keeps its height. Skipping the whole panel needs a
+   guess at its height, and the footer then moves when a reader first lands on it. */
 [data-mono-contact-glow] {
   position: absolute;
   z-index: -1;
   inset: 0;
   overflow: hidden;
+  content-visibility: auto;
 }
 
 [data-mono-contact-glow] span {
@@ -160,6 +164,16 @@
 [data-mono-contact-actions] .mono-pill {
   width: 100%;
   margin-bottom: 0.5rem;
+}
+
+/* The conversation's destination under its pill, and a pointer to the other ways below. */
+[data-mono-contact-route] {
+  max-width: 34ch;
+  margin: -0.125rem 0 0.375rem;
+  color: hsl(0 0% 100% / 0.82);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 [data-mono-contact-link] {

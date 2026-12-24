@@ -1,9 +1,10 @@
 ---
 title: "Qué cambió cuando empecé a escribir notas de arquitectura cada mes"
+seoTitle: "Qué cambió al escribir notas de arquitectura cada mes"
 description: "Un año de notas mensuales de arquitectura cambió cómo reviso sistemas, detecto desviaciones y explico decisiones a quienes las heredan."
 coverImage:
   alt: "Una torre de cuatro bloques con uno desalineado, rodeada por pequeñas tarjetas de notas en blanco; la tarjeta más cercana al bloque desplazado brilla en ámbar y lo señala"
-sourceHash: "3e5e2befe773"
+sourceHash: "5ae4ee87c6f2"
 ---
 
 Empecé a escribir notas breves de arquitectura hace unos catorce meses. No era documentación formal. Tampoco registros completos de decisiones de arquitectura. Eran notas mensuales sobre lo que estaba revisando, lo que parecía funcionar, lo que empezaba a desviarse y aquello sobre lo que tenía dudas.

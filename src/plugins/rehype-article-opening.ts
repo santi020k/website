@@ -1,15 +1,11 @@
-import type { Element, ElementContent, Root } from 'hast'
+import type { Root } from 'hast'
 import type { Plugin } from 'unified'
 
-const element = (tagName: string, properties: Element['properties'], children: ElementContent[]): Element => ({
-  type: 'element', tagName, properties, children
-})
+import { element, getArticlePath } from './hast'
 
 /** Pair the authored opening paragraph with its format, preserving preceding update notes. */
 export const rehypeArticleOpening: Plugin<[], Root> = () => (tree, file) => {
-  const sourcePath = file.history.at(-1)?.replace(/\\/gu, '/')
-
-  if (!sourcePath || !/(?:^|\/)src\/content\/post\//u.test(sourcePath) || /(?:^|\/)apps\//u.test(sourcePath)) return
+  if (!getArticlePath(file)) return
 
   for (const [index, node] of tree.children.entries()) {
     if (node.type !== 'element') continue
@@ -19,7 +15,12 @@ export const rehypeArticleOpening: Plugin<[], Root> = () => (tree, file) => {
 
     if (node.tagName !== 'p') continue
 
-    if (node.children.some(child => child.type === 'element' && ['img', 'picture', 'video', 'iframe'].includes(child.tagName))) return
+    if (
+      node.children.some(
+        child => child.type === 'element' && ['img', 'picture', 'video', 'iframe'].includes(child.tagName)
+      )
+    )
+      return
 
     // Reference-only paragraphs are navigation, not the article's authored introduction.
     const content = node.children.filter(child => child.type !== 'text' || child.value.trim())

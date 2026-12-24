@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Locator, test } from '@playwright/test'
 
+import { highlight } from '../helpers/touch'
+
 const article = '/blog/playwright-accessibility-checks-that-teams-keep-running/'
 const overview = '/blog/series/building-a-production-nextjs-app/'
 
@@ -96,14 +98,20 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(button).toHaveAccessibleName('Intentar de nuevo')
       await expect(button.locator('[data-copy-icon]')).toBeVisible()
       await expectCenteredIcon(button)
+      // A tap leaves no focus in Safari, so read the emphasized border from keyboard focus everywhere.
+      await page.keyboard.press('Tab')
+      await button.focus()
+      await expect(button).toHaveCSS('outline-style', 'solid')
       const retryBorder = await button.evaluate(element => getComputedStyle(element).borderColor)
       await page.mouse.move(0, 0)
       await button.blur()
-      await button.hover()
+      const release = await highlight(button)
+
       await expect(button).toHaveCSS('border-color', retryBorder)
       expect(
         (await new AxeBuilder({ page }).include(`#${id}`).include(`#${id}-recovery`).analyze()).violations
       ).toEqual([])
+      await release()
       await page.evaluate(() => {
         sessionStorage.removeItem('reject-copy')
       })

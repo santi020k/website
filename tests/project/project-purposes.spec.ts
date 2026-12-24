@@ -1,16 +1,29 @@
 import { expect, test } from '@playwright/test'
 import { z } from 'astro/zod'
 
+// Each list runs in relevance order (relevanceWeight, then the most recent start).
 const publishedGroups = [
   {
     id: 'developer-tools',
     title: 'Developer tools',
-    projects: ['lumen-ui', 'astro-doctor', 'auth', 'dep-beacon', 'og', 'pawl', 'quality', 'santi020k-theme']
+    projects: [
+      'lumen-ui',
+      'astro-doctor',
+      'auth',
+      'og',
+      'pawl',
+      'quality',
+      'tilde',
+      'vdiff',
+      'commitprompt',
+      'santi020k-theme',
+      'dep-beacon'
+    ]
   },
   {
     id: 'apps',
     title: 'Apps',
-    projects: ['postlens', 'between-contractions', 'roadscore', 'coolstead', 'aaronmgz', 'doppel', 'stickers']
+    projects: ['postlens', 'between-contractions', 'roadscore', 'doppel', 'coolstead', 'aaronmgz', 'stickers']
   },
   {
     id: 'personal-tools',
@@ -19,15 +32,21 @@ const publishedGroups = [
   }
 ] as const
 
+// Community work sits between the purpose chapters and the archive, by the same relevance order.
+const communitySlugs = ['el-culto', 'react-js-colombia']
+
 const archivedSlugs = [
-  'unsaid',
-  'file-manager',
   'eslint-config-basic',
+  'workscene',
+  'unsaid',
   'nomad-counter',
   'snake',
+  'file-manager',
   'eslint-config-santi020k'
 ]
 const showcaseCount = publishedGroups.reduce((total, group) => total + group.projects.length, 0)
+// Community work uses the same posters and stays outside the count of personal projects.
+const posterCount = showcaseCount + communitySlugs.length
 
 const collectionSchema = z.object({
   '@type': z.literal('CollectionPage'),
@@ -37,7 +56,9 @@ const collectionSchema = z.object({
   })
 })
 
-test('purpose groups and the archive show each personal project once and match structured data', async ({ page }) => {
+test('purpose groups, community work and the archive show each entry once and match structured data', async ({
+  page
+}) => {
   await page.goto('/projects/')
   const navigation = page.locator('[data-mono-stage]').getByRole('navigation', { name: 'Browse projects by purpose' })
   await expect(navigation.getByRole('link')).toHaveCount(publishedGroups.length)
@@ -53,28 +74,37 @@ test('purpose groups and the archive show each personal project once and match s
       await expect(section.getByRole('heading', { level: 3 })).toHaveCount(group.projects.length)
       const destinations = await section
         .locator('a[data-project-card]')
-        .evaluateAll(links => links.map(item => item.getAttribute('href')).sort())
-      expect(destinations).toEqual(group.projects.map(id => `/portfolio/${id}/`).sort())
+        .evaluateAll(links => links.map(item => item.getAttribute('href')))
+      expect(destinations).toEqual(group.projects.map(id => `/portfolio/${id}/`))
     })
   )
 
-  const cards = page.locator('[data-project-stack-item]')
+  await expect(page.locator('[data-project-stack-item]')).toHaveCount(posterCount)
+  const cards = page.locator('[data-project-purpose-group] [data-project-stack-item]')
   await expect(cards).toHaveCount(showcaseCount)
   await expect(cards.first().getByRole('heading')).toHaveText('Lumen UI')
-  await expect(page.getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(0)
+  // An archived project leaves the posters for the archive list.
+  await expect(cards.getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(0)
+  await expect(page.locator('#archive').getByRole('heading', { name: 'Workscene', exact: true })).toHaveCount(1)
   await expect(page.locator('[data-mono-stage-meta]')).toContainText(`${showcaseCount} personal projects`)
 
   const visibleDestinations = await cards
     .locator('[data-project-card]')
     .evaluateAll(links => links.map(link => (link instanceof HTMLAnchorElement ? link.pathname : '')))
+  const communityDestinations = await page
+    .locator('#community a[data-project-card]')
+    .evaluateAll(links => links.map(link => link.getAttribute('href')))
+  expect(communityDestinations).toEqual(communitySlugs.map(id => `/portfolio/${id}/`))
   const archivedDestinations = await page
     .locator('#archive [data-portfolio-row]')
     .evaluateAll(links => links.map(link => link.getAttribute('href')))
   expect(archivedDestinations).toEqual(archivedSlugs.map(id => `/portfolio/${id}/`))
+  // Every archived row leads with its project icon.
+  await expect(page.locator('#archive [data-portfolio-row] [data-archive-mark]')).toHaveCount(archivedSlugs.length)
   const archive = page.getByRole('region', { name: 'Archived projects', exact: true })
   await expect(archive.getByRole('link', { name: /Snake/u })).toHaveAttribute('href', '/portfolio/snake/')
-  const listedDestinations = [...visibleDestinations, ...archivedDestinations]
-  expect(new Set(listedDestinations).size).toBe(showcaseCount + archivedSlugs.length)
+  const listedDestinations = [...visibleDestinations, ...communityDestinations, ...archivedDestinations]
+  expect(new Set(listedDestinations).size).toBe(showcaseCount + communitySlugs.length + archivedSlugs.length)
   const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
   const values = scripts.map((script): unknown => JSON.parse(script))
   const parsed = collectionSchema.parse(values.find(value => collectionSchema.safeParse(value).success))
@@ -100,6 +130,19 @@ for (const prefix of ['', '/es']) {
     await expect(timeline).toHaveText(prefix ? 'mar 2024' : 'Mar 2024')
     await expect(page.locator('[data-case-status="done"]')).toHaveText(label)
     await expect(page.locator('[data-context-meta]')).toContainText(label)
+  })
+
+  test(`vdiff is labeled as a prototype at ${prefix}/portfolio/vdiff/`, async ({ page }) => {
+    await page.goto(`${prefix}/portfolio/vdiff/`)
+    const label = prefix ? 'Prototipo' : 'Prototype'
+    await expect(page.locator('[data-case-status="live"]')).toHaveText(label)
+    await expect(page.locator('[data-context-meta]')).toContainText(label)
+    await expect(page.locator('[data-project-context-lead]')).toContainText(
+      prefix ? 'todavía no se puede descargar' : 'isn’t available to download yet'
+    )
+    await expect(page.locator('[data-case-links] a[href="https://vdiff.santi020k.com/"]')).toHaveText(
+      prefix ? 'Visitar Vdiff' : 'Visit Vdiff'
+    )
   })
 
   test(`the archived game links to the arcade from ${prefix}/portfolio/`, async ({ page }) => {
@@ -136,7 +179,7 @@ test('purpose links support keyboard navigation and retain all projects', async 
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/projects\/#apps$/u)
   await expect(page.getByRole('region', { name: 'Apps', exact: true })).toBeFocused()
-  await expect(page.locator('[data-project-stack-item]')).toHaveCount(showcaseCount)
+  await expect(page.locator('[data-project-stack-item]')).toHaveCount(posterCount)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
@@ -182,7 +225,7 @@ test.describe('without JavaScript', () => {
       const tools = page.getByRole('region', { name: toolsLabel, exact: true })
       await expect(tools.getByRole('heading', { name: 'Santi020k Auth', level: 3 })).toBeVisible()
       const cards = page.locator('[data-project-stack-item]')
-      await expect(cards).toHaveCount(showcaseCount)
+      await expect(cards).toHaveCount(posterCount)
       // Each card is one link named by its title, year, and description; the pointer label
       // ("View case study") is localized with the page.
       await Promise.all(
@@ -207,20 +250,34 @@ for (const { prefix, title, heading } of [
   test(`personal tools link to their own projects in ${prefix || '/'}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(`${prefix}/projects/`)
-    const jump = page.locator('[data-mono-stage] a[href="#personal-tools"]')
+    const jump = page.locator('[data-stage-index] a[href="#personal-tools"]')
     await expect(jump).toContainText(title)
     await jump.press('Enter')
     const group = page.getByRole('region', { name: title, exact: true })
     await expect(group).toBeFocused()
-    await expect(group.locator('[data-project-card] img')).toHaveCount(2)
+    await expect(group.locator('[data-project-card-window] img')).toHaveCount(2)
+    await expect(group.locator('[data-project-card-phone] img')).toHaveCount(2)
     await group.locator(`a[href="${prefix}/portfolio/site/"]`).click()
 
-    const checkTool = async (slug: string, other: string) => {
+    const checkTool = async (slug: 'site' | 'edge', other: string) => {
       await expect(page).toHaveURL(`${prefix}/portfolio/${slug}/`)
       await expect(page.locator('[data-case-mark]')).toBeVisible()
-      const repository = page.locator('[data-case-actions] a[href^="https://github.com/"]')
-      await expect(repository).toHaveAttribute('href', `https://github.com/santi020k/${slug}`)
-      await expect(repository).toHaveAttribute('target', '_blank')
+      const name = slug === 'site' ? 'Site' : 'Edge'
+      const visit = prefix ? `Visitar ${name}` : `Visit ${name}`
+      const source = prefix ? 'Abrir repositorio' : 'Open repository'
+      const checkLink = async (selector: string, label: string, href: string) => {
+        const link = page.locator(selector).getByRole('link', { name: label, exact: true })
+        await expect(link).toHaveAttribute('href', href)
+        await expect(link).toHaveAttribute('target', '_blank')
+        await expect(link).toHaveAttribute('rel', /noopener/u)
+        await expect(link).toHaveAttribute('rel', /noreferrer/u)
+      }
+      await Promise.all(
+        ['[data-case-actions]', '[data-case-close-destinations]'].flatMap(selector => [
+          checkLink(selector, visit, `https://${slug}.santi020k.com/`),
+          checkLink(selector, source, `https://github.com/santi020k/${slug}`)
+        ])
+      )
       const related = page.getByRole('region', { name: heading, exact: true })
       const companion = related.locator('[data-case-related-card]')
       await expect(companion).toHaveAttribute('href', `${prefix}/portfolio/${other}/`)

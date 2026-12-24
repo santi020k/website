@@ -11,15 +11,15 @@ const tabKeys = {
 const headers = [
   {
     route: '/portfolio/smith-commerce/',
-    title: 'More work in a similar lane.',
+    title: 'More professional work.',
     action: 'Browse all work',
     href: '/work/'
   },
   {
     route: '/portfolio/lumen-ui/',
-    title: 'More projects in a similar lane.',
-    action: 'Browse all projects',
-    href: '/projects/'
+    title: 'More developer tools.',
+    action: 'Browse developer tools',
+    href: '/projects/#developer-tools'
   }
 ]
 

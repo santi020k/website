@@ -1,4 +1,5 @@
 {
+  "$schema": "https://quality.santi020k.com/quality-impact.schema.json",
   "schema_version": 1,
   "global_inputs": [
     "quality-impact.json",

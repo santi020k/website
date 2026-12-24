@@ -61,6 +61,23 @@ test('footer preserves profile identity, source links, and navigation', async ({
   await expect(footer.locator('a[aria-current="page"]')).toHaveText('About')
 })
 
+test('the footer stays in place when a reader jumps to the end of the page', async ({ page }) => {
+  await page.goto('/speaking/')
+  await page.evaluate(() => document.fonts.ready)
+  const pageHeight = () => page.evaluate(() => document.documentElement.scrollHeight)
+  const before = await pageHeight()
+
+  await page.locator('[data-site-footer] a').last().scrollIntoViewIfNeeded()
+  // The panel above the footer is drawn once it comes near, a frame or two after the jump.
+  await page.evaluate(
+    () =>
+      new Promise<void>(resolve => {
+        requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+      })
+  )
+  expect(Math.abs((await pageHeight()) - before)).toBeLessThanOrEqual(1)
+})
+
 test('contact panel above the footer preserves contact destinations and keyboard order', async ({
   page,
   browserName

@@ -4,7 +4,7 @@
 
 - Keep static assets immutable and aggressively cached.
 - Keep feeds and sitemaps fresh enough for crawlers.
-- Keep HTML pages revalidating frequently while allowing CDN stale-while-revalidate.
+- Let a browser reuse an HTML page for five minutes, and the CDN serve it stale while it revalidates.
 
 ## Route Policy
 
@@ -13,8 +13,10 @@
 - `/fonts/*` (stable filenames): `max-age=0, must-revalidate`; CORS remains enabled for Giscus
 - `/feed.xml`, `/feed.json`, `/search-index.json`, and `/sitemap*.xml`: browser revalidation,
   CDN `s-maxage=3600, stale-while-revalidate=86400`
-- `/`, trailing-slash pages (`/*/`), and `/*.html`: browser revalidation,
-  CDN `s-maxage=3600, stale-while-revalidate=86400`
+- `/`, trailing-slash pages (`/*/`), and `/*.html`: browser `max-age=300, must-revalidate`,
+  CDN `s-maxage=3600, stale-while-revalidate=86400`. The header prefetches the primary pages, and
+  production HTML carries no `ETag`, so with `max-age=0` a click downloaded a prefetched page a
+  second time. A returning visitor can see a page up to five minutes old after a deployment
 - `/pdf/cv.pdf`, `/pdf/cv-full.pdf`, `/og/manifest.json`, and `/sw.js`: browser revalidation
 
 `public/_headers` owns current-site deployment cache policy. Archive assembly appends the
@@ -104,10 +106,12 @@ request goes to the network as before, and a redirected response is still never 
 
 The `v5-cache-v1-<fingerprint>` namespace identifies the current recovery shell.
 The [build generator](../scripts/js/generate-offline-worker.mjs) creates `dist/sw.js` from the source worker, adding the
-current site's bundled JavaScript, CSS, and WOFF2 fonts to the install list.
+current site's bundled JavaScript, CSS, and interface font to the install list.
 This includes shared and dynamically imported code without parsing minified
-modules or relying on the browser's HTTP cache. Images, source maps, unused lazy phone-input chunks, and historical
-app assets are excluded. The current list is under 950 KB before compression;
+modules or relying on the browser's HTTP cache. Images, source maps, unused lazy phone-input and
+phone-flag chunks, and historical app assets are excluded. So are the fonts the home and offline pages
+never draw: Lumen's own Inter, the Inter italic, and Montserrat. The worker caches those the first time
+a page asks for them. The current list is about 1.6 MB before compression;
 installation runs after page load and can reuse HTTP-cached responses.
 
 The fingerprint covers those files, the home and offline documents, and the
@@ -195,11 +199,12 @@ and corrupted outputs; run it with `pnpm run test` and `pnpm run check:og` after
 - Feed/sitemap updates need to propagate quickly for SEO freshness.
 - HTML can be served stale briefly while the CDN refreshes in background.
 
-## Quality v2 impact rollout
+## Quality impact rollout
 
-`.quality-version` pins CLI 2.1.0, the first release whose `quality.yml` accepts the `biome`
-tool that pawl runs; shared workflow setup and the installer stay pinned to the immutable v2.0.0
-release commit. `quality-impact.json` describes the
+`.quality-version` pins the Quality CLI, which reads pawl 1's JSON report through the `pawl` task in
+`quality.yml`. Workflows install that release with Quality's shared `setup-quality` action. Every
+shared Quality action and workflow is pinned to the commit of the same release. Quality verifies only
+impact plans it made, so regenerate stored plans after changing the pin. `quality-impact.json` describes the
 current site, historical sites, motion studio, assembled build, browser checks,
 Lighthouse, documentation and fresh dependency audit. Shared or unknown paths select the
 full graph. Build consumers follow their prerequisites. Quality plans commands;

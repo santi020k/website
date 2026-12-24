@@ -36,9 +36,8 @@ const previewHost = '127.0.0.1'
 const previewPort = Number(process.env.PW_PREVIEW_PORT ?? 4173)
 const previewURL = `http://${previewHost}:${previewPort}`
 
-const previewServerCommand = shouldBuildPreviewServer
-  ? `pnpm run build && pnpm run preview --host ${previewHost} --port ${previewPort}`
-  : `pnpm run preview --host ${previewHost} --port ${previewPort}`
+const previewCommand = `pnpm run preview --ignore-lock --host ${previewHost} --port ${previewPort}`
+const previewServerCommand = shouldBuildPreviewServer ? `pnpm run build && ${previewCommand}` : previewCommand
 
 // Workaround for occasional CI sandbox/driver instability. These are Chromium switches:
 // WebKit refuses to start with an unknown option, so only Chromium projects pass them.
@@ -105,7 +104,7 @@ export default defineConfig({
   workers: isCiLikeRun ? resolveCiWorkers(process.env.PW_WORKERS) : '50%',
   reporter: 'html',
   use: {
-    baseURL: previewURL,
+    ...(previewPort === 0 ? {} : { baseURL: previewURL }),
     navigationTimeout: 30_000,
     actionTimeout: 15_000,
     trace: 'on-first-retry'
@@ -114,7 +113,10 @@ export default defineConfig({
   webServer: {
     command: previewServerCommand,
     timeout: 600_000,
-    url: previewURL,
+    // A local push requests a free port so a running preview cannot shadow the tested build.
+    ...(previewPort === 0
+      ? { wait: { stdout: /Local\s+(?<PLAYWRIGHT_TEST_BASE_URL>http:\/\/127\.0\.0\.1:\d+)\//u } }
+      : { url: previewURL }),
     reuseExistingServer: !isCiLikeRun
   }
 })

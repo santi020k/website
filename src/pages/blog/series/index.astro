@@ -3,24 +3,40 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import BlogExploreRows from '@/components/pages/blog/BlogExploreRows.astro'
 import BlogSeriesRows from '@/components/pages/blog/BlogSeriesRows.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import { getSeriesPath } from '@/utils/links'
+import { fanFromCenter } from '@/utils/stage-fan'
 
 import '@/styles/pages/blog-indexes.css'
 
 import { getSeriesSummaries } from '@/data/series'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
+import { postStageCards } from '@/loaders/stage-cards'
 
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const seriesSummaries = await getSeriesSummaries(locale)
 const activeSeries = seriesSummaries.filter(item => item.postCount > 0 && item.series.data.status === 'active')
 const postsGroupedIntoSeries = activeSeries.reduce((count, item) => count + item.postCount, 0)
+
+// The opening: each series under the cover of its first article.
+const stageCards = fanFromCenter(
+  activeSeries.flatMap(({ postCount, posts, series }) =>
+    postStageCards(posts, locale, 1).map(card => ({
+      ...card,
+      href: localizePath(getSeriesPath(series.id), locale),
+      label: series.data.title,
+      note: `(${postCount})`
+    }))
+  )
+)
 
 const breadcrumbs = [
   { name: t('nav.home'), url: localizePath('/', locale) },
@@ -66,7 +82,17 @@ const bridgeRows = [
       <a class="mono-pill" href="#series-list-heading"><RollText>{t('series.chooseSeries')}</RollText> <ArrowExchange direction="down" /></a>
       <a class="mono-text-link" data-series-index-return data-text-link href={localizePath('/blog/', locale)}><ArrowExchange direction="left" /> <span data-text-link-label><RollText>{t('collection.backToBlog')}</RollText></span></a>
     </Fragment>
-    <dl slot="aside" data-blog-stage-facts data-series-index-totals>
+    <StageIndex
+      slot="aside"
+      items={activeSeries.map(({ postCount, series }) => ({
+        count: postCount,
+        href: localizePath(getSeriesPath(series.id), locale),
+        label: series.data.title,
+        lang: series.data.contentLocale === locale ? undefined : series.data.contentLocale
+      }))}
+      label={t('collection.activeSeries')}
+    />
+    <dl slot="meta" data-series-index-totals>
       <div>
         <dt>{t(activeSeries.length === 1 ? 'series.activeSingular' : 'collection.activeSeries')}</dt>
         <dd>{activeSeries.length}</dd>
@@ -76,11 +102,7 @@ const bridgeRows = [
         <dd>{postsGroupedIntoSeries}</dd>
       </div>
     </dl>
-    <Fragment slot="meta">
-      {activeSeries.map(item => (
-        <a class="mono-text-link" href={localizePath(getSeriesPath(item.series.id), locale)} lang={item.series.data.contentLocale === locale ? undefined : item.series.data.contentLocale}><RollText>{item.series.data.title}</RollText> <ArrowExchange direction="up-right" /></a>
-      ))}
-    </Fragment>
+    <StageFan slot="scene" cards={stageCards} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

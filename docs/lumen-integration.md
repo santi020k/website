@@ -1,11 +1,11 @@
 # Lumen UI integration
 
-The site runs on Lumen 6: `@santi020k/lumen`, `@santi020k/lumen-astro`, and
-`@santi020k/lumen-core` at the published 6.0.0, pinned by the `lumen6` catalog with matching
+The site runs on Lumen 7: `@santi020k/lumen`, `@santi020k/lumen-astro`, and
+`@santi020k/lumen-core` at the published 7.0.0, pinned by the `lumen7` catalog with matching
 `minimumReleaseAgeExclude` entries.
 The CLI is a development dependency; the adapter and Core remain runtime dependencies. The
 archived `apps/v5` keeps the `lumen5` catalog (5.3.0) and its core patch, and the motion studio
-keeps the default 4.4.0 catalog and its existing compatibility patch. Lumen 6 ships the dialog
+keeps the default 4.4.0 catalog and its existing compatibility patch. Lumen 6 and later ship the dialog
 spacing fix the 5.3.0 patch carried, so the current site needs no patch. Import Lumen styles
 once from `src/styles/global.css`, mount the default export from
 `@santi020k/lumen-astro/runtime` once in `src/layouts/Base.astro`, use public Lumen components
@@ -370,11 +370,10 @@ composition and content reports belong in this repository. Security reports foll
 
 These stay app-owned by design rather than migrating to a Lumen primitive:
 
-- `src/components/atoms/Button.astro` / `ButtonLink.astro` wrap Lumen's `Button`/`ButtonLink` to
-  keep the site's `primary`/`secondary`/`ghost`/`inline` action vocabulary. `Button` maps it to a
-  Lumen variant plus the `data-site-action` hook; `ButtonLink` uses Lumen's `unstyled` variant with
-  the matching `btn-*` utility from `src/styles/partials/utilities.css`. Neither adds a pointer
-  effect or client script.
+- `src/components/atoms/ButtonLink.astro` wraps Lumen's `ButtonLink` to keep the site's
+  `primary`/`secondary`/`ghost`/`inline` action vocabulary. It uses Lumen's `unstyled` variant with
+  the matching `btn-*` utility from `src/styles/partials/utilities.css`, and adds no pointer effect
+  or client script.
 - The header search trigger (Lumen `Button`, `size="icon"`) and `ThemeToggle` keep Lumen's
   semantics and behavior. `src/styles/partials/nav.css` replaces their default glass, glow, and
   hover-lift styling with the sculpted header action treatment and the shared header focus
@@ -494,11 +493,6 @@ These stay app-owned by design rather than migrating to a Lumen primitive:
   standalone Related series link. Its Markdown link title supplies the series name;
   the closing row says Another series under Related reading, while Continuation fold
   keeps the actual next chapter. This adds no component, controller, or duplicated style.
-- Archive `Pagination` composes Split pager with public `Pagination`, inherit-style
-  `Link`, unstyled `ButtonLink`, and decorative `Icon` components. Site-owned data
-  attributes provide the ruled layout, circular numbers, and prominent next action.
-  Native URLs, `aria-current`, previous/next relationships, endpoint placeholders,
-  and the existing page-gap utility remain intact without client JavaScript.
 - `ShareButtons` composes Dispatch sleeve with Lumen `Card`, `Button`, and `Icon`:
   an invitation beside the main action and three native social links in a tinted footer.
   It keeps native sharing on supported coarse-pointer devices and clipboard copying
@@ -672,7 +666,7 @@ Restore the root manifest, named catalog, lockfile, and theme migration together
 
 ## Tall reveal groups
 
-Reveals keep Lumen's default 0.15 threshold; no `threshold={0}` overrides remain. Lumen 6 reports
+Reveals keep Lumen's default 0.15 threshold; no `threshold={0}` overrides remain. Lumen reports
 every hundredth of visibility below the threshold and reveals an element taller than the viewport
 once its visible part fills that share of the viewport, so rows already on screen in a long list
 never wait for 15% of the whole list. Elements shorter than the viewport keep their ratio
@@ -729,7 +723,7 @@ Lumen retains the existing nodes, event handlers, live zoom status, and selectio
 The application initializer groups them once per page, preserving View Transition cleanup.
 
 The registry rollout updates the catalog entries together and retains exact release-age
-exceptions for the pinned Lumen 6.0.0, archived 5.3.0, and historical 4.4.0 packages
+exceptions for the pinned Lumen 7.0.0, archived 5.3.0, and historical 4.4.0 packages
 under the existing supply-chain policy. The lockfile
 contains registry resolutions, and CV downloads are regenerated from the resulting build.
 Run the migration audit, website gates, Playwright interactions, and mobile / desktop visual
@@ -771,13 +765,17 @@ pnpm exec lumen audit-tokens src
 pnpm exec lumen doctor src
 ```
 
-Lumen 6 has no automatic source migration; follow its migration guide and review `doctor`'s findings against
+Lumen 7 has no automatic source migration; follow its [migration guide](https://github.com/santi020k/lumen/blob/main/docs/migrating-v6-to-v7.md) and review `doctor`'s findings against
 the actual rendered site. The source token audit should report no incompatible semantic variables.
 Confirm one Astro adapter, one stylesheet boundary, and one runtime mount; generated `dist/`
 styles are excluded from the source audit because minified selectors can produce false positives.
 
 Audit source CSS under `src` so generated, minified files in `dist` are not mistaken for token
 declarations.
+
+The doctor reads every workspace, so it also reports `apps/v5`. Those errors are expected: the
+archive stays on Lumen 5.3, where its icon imports from the Core root are correct. Resolve every
+error outside it; the Lumen canary workflow applies the same rule.
 
 Unused local Badge, FloatingBadge, Separator, SocialIconLink, MiniNote, PillCount,
 ReadingProgressBar, and ParticlesBackground components were removed rather than duplicated in the

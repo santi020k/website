@@ -20,15 +20,17 @@ for (const locale of ['en', 'es'] as const) {
       expect(count).toBeGreaterThan(0)
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
       await expect(hero.getByRole('heading', { level: 1 })).toContainText(`${pageLabel} ${number}.`)
-      await expect(hero.locator('[data-mono-stage-copy] p').last()).toHaveText(
+      // The range stands under the first column mark, beside the topics and the feed.
+      await expect(hero.locator('[data-mono-stage-meta] > *').first()).toHaveText(
         new RegExp(`^${articlesLabel} ${start}–${start + count - 1} ${ofLabel} \\d+$`, 'u')
       )
       await expect(hero.locator('[data-mono-stage-copy] p').first()).toContainText(
         new RegExp(`${positionLabel} ${number} ${ofLabel} \\d+`, 'u')
       )
-      await expect(hero.getByRole('link')).toHaveCount(2)
+      await expect(hero.getByRole('link')).toHaveCount(3)
       await expect(hero.getByRole('link').first()).toHaveAttribute('href', `${prefix}/blog/`)
-      await expect(hero.getByRole('link').last()).toHaveAttribute('href', `${prefix}/blog/tags/`)
+      await expect(hero.getByRole('link').nth(1)).toHaveAttribute('href', `${prefix}/blog/tags/`)
+      await expect(hero.getByRole('link').last()).toHaveAttribute('href', `${prefix}/feed.xml`)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
         `https://santi020k.com${prefix}/blog/${number}/`
@@ -57,7 +59,7 @@ for (const locale of ['en', 'es'] as const) {
           document.documentElement.style.fontSize = `${value}%`
           await document.fonts.ready
         }, size)
-        expect(await overflowingCopy(hero, 'h1, p, a')).toEqual([])
+        expect(await overflowingCopy(hero, 'h1, p, a:not([data-stage-card-face])')).toEqual([])
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       }
       await page.setViewportSize({ width: 1440, height: 1100 })
@@ -67,14 +69,14 @@ for (const locale of ['en', 'es'] as const) {
       await expectNoUnexpectedAccessibilityViolations(page)
     }
     const first = hero.getByRole('link').first()
-    const last = hero.getByRole('link').last()
+    const topics = hero.getByRole('link').nth(1)
 
     await first.focus()
     await expect(first).toHaveCSS('outline-style', 'solid')
     await page.keyboard.press({ chromium: 'Tab', firefox: 'Tab', webkit: 'Alt+Tab' }[browserName])
-    await expect(last).toBeFocused()
-    await expect(last).toHaveCSS('outline-style', 'solid')
-    await last.press('Enter')
+    await expect(topics).toBeFocused()
+    await expect(topics).toHaveCSS('outline-style', 'solid')
+    await topics.press('Enter')
     await expect(page).toHaveURL(`${prefix}/blog/tags/`)
   })
 
@@ -90,7 +92,7 @@ for (const locale of ['en', 'es'] as const) {
       await hero.getByRole('link').first().click()
       await expect(page).toHaveURL(`${prefix}/blog/`)
       await expect(page.locator('#blog-archive-title')).toHaveCount(0)
-      await expect(page.locator('[data-blog-stage-index]')).toBeVisible()
+      await expect(page.locator('[data-mono-stage] [data-stage-index]')).toBeVisible()
     })
   })
 }

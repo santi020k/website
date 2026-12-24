@@ -1,9 +1,11 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+import { waitForReadingRuntime } from '../helpers/rendering'
+
 const article = '/blog/testing-react-components-with-vitest-and-react-testing-library/'
 const syncedArticle = '/blog/development-workflow-with-husky-for-next-js-eslint-and-vitest-integration/'
-const nextTab = (browserName: string) => browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
+const nextTab = (browserName: string) => (browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
 
 test.use({ reducedMotion: 'reduce' })
 
@@ -25,7 +27,10 @@ test.beforeEach(async ({ page }) => {
 })
 
 for (const locale of ['en', 'es']) {
-  test(`${locale} selects the complete active command after denial and clears recovery on retry`, async ({ page, browserName }) => {
+  test(`${locale} selects the complete active command after denial and clears recovery on retry`, async ({
+    page,
+    browserName
+  }) => {
     await page.goto(`${locale === 'es' ? '/es' : ''}${article}`)
     const group = page.locator('[data-package-manager-code-tabs]').first()
     const selectedTab = group.getByRole('tab', { name: 'pnpm', exact: true })
@@ -44,15 +49,20 @@ for (const locale of ['en', 'es']) {
     await page.clock.fastForward(5000)
     await expect(copy).toHaveAttribute('data-state', 'idle')
     await copy.press(nextTab(browserName))
-    const select = panel.getByRole('button', { name: locale === 'es' ? 'Seleccionar código' : 'Select code', exact: true })
+    const select = panel.getByRole('button', {
+      name: locale === 'es' ? 'Seleccionar código' : 'Select code',
+      exact: true
+    })
     await expect(select).toBeFocused()
     await expect(select).toHaveCSS('outline-style', 'solid')
     await select.press('Enter')
     await expect(pre).toBeFocused()
     expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(source)
-    await expect(panel.getByRole('status')).toHaveText(locale === 'es' ?
-      'Código seleccionado. Usa el teclado o el menú de tu dispositivo para copiarlo.' :
-      'Code selected. Use your keyboard or device menu to copy.')
+    await expect(panel.getByRole('status')).toHaveText(
+      locale === 'es'
+        ? 'Código seleccionado. Usa el teclado o el menú de tu dispositivo para copiarlo.'
+        : 'Code selected. Use your keyboard or device menu to copy.'
+    )
     expect(await pre.evaluate(element => element.getBoundingClientRect().top)).toBeGreaterThan(96)
     await pre.press(nextTab(browserName))
     await expect(pre).not.toBeFocused()
@@ -66,7 +76,9 @@ for (const locale of ['en', 'es']) {
   })
 }
 
-test('switching managers clears recovery in both synchronized groups and retains keyboard navigation', async ({ page }) => {
+test('switching managers clears recovery in both synchronized groups and retains keyboard navigation', async ({
+  page
+}) => {
   await page.goto(syncedArticle)
   const groups = page.locator('[data-package-manager-code-tabs]')
   await expect(groups).toHaveCount(2)
@@ -85,7 +97,9 @@ test('switching managers clears recovery in both synchronized groups and retains
   for (const group of await groups.all()) await expect(group.getByRole('tabpanel')).toHaveAttribute('data-value', 'bun')
   await groups.last().getByRole('tabpanel').locator('[data-ui-code-copy]').click()
   await groups.last().getByRole('button', { name: 'Select code', exact: true }).click()
-  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(await groups.last().getByRole('tabpanel').locator('pre').innerText())
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(
+    await groups.last().getByRole('tabpanel').locator('pre').innerText()
+  )
   await page.reload()
   await expect(page.locator('[data-code-recovery]')).toHaveCount(0)
   for (const group of await groups.all()) await expect(group.getByRole('tabpanel')).toHaveAttribute('data-value', 'bun')
@@ -93,13 +107,23 @@ test('switching managers clears recovery in both synchronized groups and retains
 
 test('a delayed clipboard denial cannot add recovery to a hidden command', async ({ page }) => {
   await page.goto(article)
-  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
-    value: { writeText: () => new Promise<void>((_resolve, reject) => {
-      document.addEventListener('test:deny-copy', () => {
-        reject(new Error('Delayed fixture denial'))
-      }, { once: true })
-    }) }
-  }))
+  await waitForReadingRuntime(page)
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: () =>
+          new Promise<void>((_resolve, reject) => {
+            document.addEventListener(
+              'test:deny-copy',
+              () => {
+                reject(new Error('Delayed fixture denial'))
+              },
+              { once: true }
+            )
+          })
+      }
+    })
+  )
   const group = page.locator('[data-package-manager-code-tabs]').first()
   const firstCopy = group.getByRole('tabpanel').locator('[data-ui-code-copy]')
   const oldPanel = group.locator('[role="tabpanel"][data-value="npm"]')
@@ -114,6 +138,7 @@ for (const theme of ['light', 'dark'] as const) {
   test(`recovery fits mobile and enlarged text and remains accessible in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme })
     await page.goto(article)
+    await waitForReadingRuntime(page)
     const group = page.locator('[data-package-manager-code-tabs]').first()
     await group.getByRole('tabpanel').locator('[data-ui-code-copy]').click()
     const recovery = group.locator('[data-code-recovery]')
@@ -136,7 +161,9 @@ for (const theme of ['light', 'dark'] as const) {
     await page.evaluate(() => {
       document.documentElement.style.fontSize = '100%'
     })
-    expect((await new AxeBuilder({ page }).include('[data-package-manager-code-tabs]').analyze()).violations).toEqual([])
+    expect((await new AxeBuilder({ page }).include('[data-package-manager-code-tabs]').analyze()).violations).toEqual(
+      []
+    )
     await page.emulateMedia({ media: 'print' })
     await expect(recovery).toBeHidden()
     await expect(pre).toBeVisible()
@@ -145,6 +172,7 @@ for (const theme of ['light', 'dark'] as const) {
 
 test('missing clipboard support and repeated Astro visits retain one working recovery action', async ({ page }) => {
   await page.goto(article)
+  await waitForReadingRuntime(page)
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
   const group = page.locator('[data-package-manager-code-tabs]').first()
   await group.getByRole('tabpanel').locator('[data-ui-code-copy]').click()
@@ -159,7 +187,9 @@ test('missing clipboard support and repeated Astro visits retain one working rec
   await group.getByRole('tabpanel').locator('[data-ui-code-copy]').click()
   await expect(group.locator('[data-code-recovery]')).toHaveCount(1)
   await group.getByRole('button', { name: 'Select code', exact: true }).click()
-  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(await group.getByRole('tabpanel').locator('pre').innerText())
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(
+    await group.getByRole('tabpanel').locator('pre').innerText()
+  )
 })
 
 test('without JavaScript every command remains readable and no recovery control is added', async ({ browser }) => {

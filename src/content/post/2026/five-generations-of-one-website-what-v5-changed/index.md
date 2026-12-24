@@ -1,8 +1,7 @@
 ---
 title: "Five Generations of One Website: What v5 Changed"
 description: "How the v5 editorial redesign shipped while four earlier versions of the site stayed online as maintained, non-indexed archives."
-publishDate: "2026-11-24T15:00:00.000Z"
-draft: true
+publishDate: "2026-12-23T11:00:00.000Z"
 coverImage:
   alt: "Five rounded page slabs on one shared plinth, the front one solid and lit and the four behind it preserved under glass cases"
   src: "./cover.webp"

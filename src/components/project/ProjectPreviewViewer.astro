@@ -11,9 +11,15 @@ interface Props {
 }
 
 const { id, preview } = Astro.props
-const fullImage = await getImage({ src: preview.src, fit: 'contain', format: 'webp', quality: 90, width: preview.src.width })
+const fullImage = await getImage({
+  src: preview.src,
+  fit: 'contain',
+  format: 'webp',
+  quality: 90,
+  width: preview.src.width
+})
 ---
 
 <project-preview-viewer>
-  <GalleryViewer id={id} title={preview.title} caption={preview.caption} source={{ kind: 'asset', src: fullImage.src, alt: preview.alt, width: preview.src.width }} />
+  <GalleryViewer id={id} title={preview.title} titleAs="h4" caption={preview.caption} source={{ kind: 'asset', src: fullImage.src, alt: preview.alt, width: preview.src.width }} />
 </project-preview-viewer>

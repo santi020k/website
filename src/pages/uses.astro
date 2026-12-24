@@ -2,10 +2,12 @@
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
-import ProfileIndex from '@/components/pages/profile/ProfileIndex.astro'
 import PageLayout from '@/layouts/Base.astro'
 
+import { getCachedProjects } from '@/utils/content'
 import { getFormattedDate } from '@/utils/date'
 
 import '@/styles/pages/profile.css'
@@ -16,6 +18,8 @@ import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import { getLocale, localeLanguage, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
+import { selectProjects } from '@/loaders/projects'
+import { windowStageCards } from '@/loaders/stage-cards'
 import { createAuthorSchema, createWebsiteSchemaReference } from '@/site.config'
 
 /** Change this whenever an item below changes; the stage and structured data both read it. */
@@ -173,6 +177,12 @@ const groups: UsesGroup[] = [
   }
 ]
 
+// The opening: the tools on this list that Santiago also builds, open on their own pages.
+const stageCards = windowStageCards(
+  selectProjects(await getCachedProjects(), ['dep-beacon', 'coolstead', 'santi020k-theme', 'quality', 'og'], 'uses'),
+  pageLocale
+)
+
 const updatedLabel = t('uses.updated', {
   date: getFormattedDate(USES_UPDATED, { day: 'numeric', month: 'long', year: 'numeric' }, localeLanguage(pageLocale))
 })
@@ -238,7 +248,7 @@ const columns = [t('v6.profile.uses.item'), t('v6.profile.uses.usedFor'), t('v6.
         <ArrowExchange direction="up-right" />
       </a>
     </Fragment>
-    <ProfileIndex
+    <StageIndex
       slot="aside"
       items={groups.map(group => ({ href: `#${group.id}`, label: group.eyebrow, count: group.items.length }))}
       label={t('page.onThisPage')}
@@ -247,6 +257,7 @@ const columns = [t('v6.profile.uses.item'), t('v6.profile.uses.usedFor'), t('v6.
       <span>macOS · Zed</span>
       <time datetime={USES_UPDATED}>{updatedLabel}</time>
     </Fragment>
+    <StageFan slot="scene" cards={stageCards} shape="window" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

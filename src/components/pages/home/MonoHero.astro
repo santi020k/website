@@ -1,35 +1,26 @@
 ---
 import { Image } from 'astro:assets'
 import HeroPortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
-import AndesFromAbove from '@/assets/photos/travel/andes-from-above.webp'
-import BalloonsAtSunrise from '@/assets/photos/travel/balloons-at-sunrise.webp'
-import BayAtNight from '@/assets/photos/travel/bay-at-night.webp'
-import FallsInTheMist from '@/assets/photos/travel/falls-in-the-mist.webp'
-import LakeAndIslands from '@/assets/photos/travel/lake-and-islands.webp'
-import RuinsAndPeak from '@/assets/photos/travel/ruins-and-peak.webp'
-import SkylineFromAbove from '@/assets/photos/travel/skyline-from-above.webp'
-import AstroDoctorHome from '@/assets/screens/astro-doctor-home.webp'
-import AuthHome from '@/assets/screens/auth-home.webp'
-import BetweenContractionsPhone from '@/assets/screens/between-contractions-phone.webp'
-import DepBeaconHome from '@/assets/screens/dep-beacon-home.webp'
-import LumenUiDashboard from '@/assets/screens/lumen-ui-dashboard.webp'
-import LumenUiHome from '@/assets/screens/lumen-ui-home.webp'
-import OgPhone from '@/assets/screens/og-phone.webp'
-import PadsHome from '@/assets/screens/pads-home.webp'
-import PawlHome from '@/assets/screens/pawl-home.webp'
-import QualityHome from '@/assets/screens/quality-home.webp'
-import RoadScoreHome from '@/assets/screens/roadscore-home.webp'
-import ThemeHome from '@/assets/screens/santi020k-theme-home.webp'
+import Aaronmgz from '@/assets/project-illustrations/aaronmgz.webp'
+import Coolstead from '@/assets/project-illustrations/coolstead.webp'
+import Datagran from '@/assets/project-illustrations/datagran.webp'
+import Doppel from '@/assets/project-illustrations/doppel.webp'
+import Justbit from '@/assets/project-illustrations/justbit.webp'
+import Lumen from '@/assets/project-illustrations/lumen-ui.webp'
+import Nebular from '@/assets/project-illustrations/nebular.webp'
+import OpticPower from '@/assets/project-illustrations/optic-power.webp'
+import PostLens from '@/assets/project-illustrations/postlens.webp'
+import ReactColombia from '@/assets/project-illustrations/react-js-colombia.webp'
+import RoadScore from '@/assets/project-illustrations/roadscore.webp'
+import TedxMedellin from '@/assets/project-illustrations/tedx-medellin.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
-
-import DatagranCover from '@/content/project/datagran/cover-horizontal.webp'
-import OpticPowerCover from '@/content/project/optic-power/cover-horizontal.webp'
-import PostLensEditor from '@/content/project/postlens/preview-editor.webp'
-import PostLensPhotos from '@/content/project/postlens/preview-photos.webp'
-import SmithCommerceCover from '@/content/project/smith-commerce/cover-horizontal.webp'
-import VoidHome from '@/content/project/void/home.webp'
-import XGamesHome from '@/content/project/xgames/body.webp'
+import AstroDoctor from '@/content/post/2026/astro-doctor-announcement/cover.webp'
+import Stickers from '@/content/post/2026/building-a-whatsapp-sticker-gallery/cover.webp'
+import Og from '@/content/post/2026/deterministic-open-graph-images-without-design-lock-in/cover.webp'
+import Theme from '@/content/post/2026/expanding-santi020k-theme-to-the-terminal/cover.webp'
+import Pawl from '@/content/post/2026/from-eslint-config-basic-to-pawl/cover.webp'
+import Quality from '@/content/post/2026/one-quality-command-across-polyglot-repositories/cover.webp'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { CAREER_START_YEAR, CODING_START_YEAR, siteConfig } from '@/site.config'
@@ -45,49 +36,20 @@ const disciplines = [
   t('home.mono.hero.developerExperience')
 ]
 
-// The wall the stage reveals as it becomes a card, after the reference's hero columns: client
-// and product sites in browser frames (src/assets/screens), app screens in pairs, travel
-// photographs (src/assets/photos/travel), and the covers of clients whose sites can't be shown.
-// Four columns drift in opposite directions (home-stage.ts `driftMosaic`). Decorative: every
-// project is linked below.
-type Shot =
-  | { kind: 'browser' | 'cover'; image: ImageMetadata }
-  | { kind: 'photo'; image: ImageMetadata; ratio: '3 / 2' | '4 / 5' }
-  | { kind: 'phones'; images: [ImageMetadata, ImageMetadata] }
+// Crop at build time so the browser only downloads the visible part of each illustration.
+const frame = (src: ImageMetadata, ratio = src.width / src.height) => ({
+  src,
+  width: 960,
+  height: Math.round(960 / ratio)
+})
 
-const columns: Shot[][] = [
-  [
-    { kind: 'browser', image: LumenUiHome },
-    { kind: 'photo', image: AndesFromAbove, ratio: '4 / 5' },
-    { kind: 'browser', image: PadsHome },
-    { kind: 'phones', images: [PostLensPhotos, PostLensEditor] },
-    { kind: 'browser', image: AstroDoctorHome },
-    { kind: 'cover', image: SmithCommerceCover }
-  ],
-  [
-    { kind: 'photo', image: BalloonsAtSunrise, ratio: '3 / 2' },
-    { kind: 'browser', image: RoadScoreHome },
-    { kind: 'cover', image: DatagranCover },
-    { kind: 'browser', image: VoidHome },
-    { kind: 'photo', image: RuinsAndPeak, ratio: '4 / 5' },
-    { kind: 'browser', image: QualityHome }
-  ],
-  [
-    { kind: 'browser', image: ThemeHome },
-    { kind: 'phones', images: [BetweenContractionsPhone, OgPhone] },
-    { kind: 'photo', image: SkylineFromAbove, ratio: '3 / 2' },
-    { kind: 'browser', image: XGamesHome },
-    { kind: 'browser', image: DepBeaconHome },
-    { kind: 'photo', image: LakeAndIslands, ratio: '3 / 2' }
-  ],
-  [
-    { kind: 'browser', image: PawlHome },
-    { kind: 'photo', image: FallsInTheMist, ratio: '4 / 5' },
-    { kind: 'browser', image: LumenUiDashboard },
-    { kind: 'cover', image: OpticPowerCover },
-    { kind: 'browser', image: AuthHome },
-    { kind: 'photo', image: BayAtNight, ratio: '3 / 2' }
-  ]
+// The card covers the inner edge of each outer column. PostLens frames the mountain
+// on the left and RoadScore puts the car on the right so both subjects stay in view.
+const columns = [
+  [frame(Aaronmgz, 1), frame(Lumen), frame(Coolstead), frame(OpticPower, 4 / 3), frame(PostLens)],
+  [frame(AstroDoctor, 1), frame(Theme, 4 / 3), frame(Og, 1), frame(Justbit, 1)],
+  [frame(Pawl, 1), frame(Nebular, 4 / 3), frame(Quality, 1), frame(Stickers, 1)],
+  [frame(TedxMedellin, 1), frame(Doppel, 1), frame(RoadScore), frame(Datagran, 4 / 3), frame(ReactColombia)]
 ]
 
 // Each track holds its column three times and loops over one copy, so no edge ever shows.
@@ -115,22 +77,11 @@ const nameLines = ['Santiago', 'Molina'].map(line => {
   {columns.map((column, index) => (
     <div data-hero-column data-drift={index % 2 === 0 ? 'up' : 'down'}>
       <div data-hero-track>
-        {copies.flatMap(() => column.map(shot => {
-          if (shot.kind === 'phones') {
-            return (
-              <div data-hero-tile data-shot="phones">
-                {shot.images.map(image => <Image alt="" src={image} widths={[240, 360, 480]} sizes="10vw" {...shotImage} />)}
-              </div>
-            )
-          }
-
-          return (
-            <div data-hero-tile data-shot={shot.kind} style={shot.kind === 'photo' ? `--shot-ratio: ${shot.ratio}` : undefined}>
-              {shot.kind === 'browser' && <span data-hero-shot-bar><span /><span /><span /></span>}
-              <Image alt="" src={shot.image} widths={[480, 720, 960]} sizes="25vw" {...shotImage} />
-            </div>
-          )
-        }))}
+        {copies.flatMap(() => column.map(art => (
+          <div data-hero-tile>
+            <Image alt="" {...art} fit="cover" widths={[360, 480, 720, 960]} sizes="24vw" {...shotImage} />
+          </div>
+        )))}
       </div>
     </div>
   ))}

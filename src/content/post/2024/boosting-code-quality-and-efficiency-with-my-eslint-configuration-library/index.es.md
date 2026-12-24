@@ -1,9 +1,10 @@
 ---
 title: "Mejora la calidad y la eficiencia del código con mi biblioteca de configuración de ESLint"
+seoTitle: "Mejora tu código con mi configuración de ESLint"
 description: "Biblioteca ESLint reutilizable para React, Next.js y TypeScript. Aplica estándares con flat config y simplifica la migración de ESLint 8 a 9."
 coverImage:
   alt: "Una llave grande con un borde de luz verde frente a tres cerraduras de formas distintas que comparten el mismo ojo de cerradura"
-sourceHash: "37b2c1c45587"
+sourceHash: "9ad42edaac8f"
 ---
 
 En un artículo anterior, [«Cómo crear una configuración de Next.js con TypeScript, Standard, Vitest y ESLint»](https://medium.com/@santi020k/building-the-best-next-js-typescript-standard-vitest-eslint-configuration-f6d91d6346e7), hablamos de una configuración potente de ESLint diseñada para mantener la calidad, la consistencia y las buenas prácticas en proyectos Next.js y TypeScript. Desde entonces, convertí esa configuración en una biblioteca de ESLint reutilizable y flexible: [@santi020k/eslint-config-santi020k](https://www.npmjs.com/package/@santi020k/eslint-config-santi020k).

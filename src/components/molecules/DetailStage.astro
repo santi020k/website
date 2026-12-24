@@ -1,7 +1,10 @@
 ---
 /**
- * The shared article and case-study opening. The page supplies its destinations
- * and publication details. A stage without artwork joins directly to the sheet.
+ * The shared article and case-study opening, on the studio stage's grid (MonoStage): the way
+ * back and the type, the title across three columns, the introduction in the fourth, and the
+ * column marks over a strip. The page fills the slots: `identity` (a project's mark, over the
+ * introduction), `actions` (under it), and the strip itself by default. The stage hangs into
+ * the cover below; without one it joins directly to the sheet.
  */
 import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import { splitLumenText } from '@santi020k/lumen-core'
@@ -10,6 +13,7 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
+import { measureStageTitle, splitStageTitle } from '@/utils/stage-title'
 
 import '@/styles/components/mono-page.css'
 import '@/styles/components/detail-stage.css'
@@ -32,9 +36,17 @@ const hang = hasCover ? '' : undefined
 const titleBody = title.endsWith('.') ? title.slice(0, -1) : title
 const stop = !article || titleBody !== title
 const opening = { by: 'char', duration: 'scene', maxDelay: 500, stagger: 20, trigger: 'load' } as const
-const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
-const words = titleBody.split(article ? /[\s/-]+/u : /\s+/u)
-const longestWord = Math.max(...words.map(word => Array.from(graphemes.segment(word)).length), 4)
+// An article's sentence takes two lines, or three when it is long; a project's name is set like a
+// studio title.
+const LONG_TITLE = 52
+const { isOneLine, longestLine, longestWord } = measureStageTitle(
+  titleBody,
+  article ? { rows: titleBody.length > LONG_TITLE ? 3 : 2 } : {}
+)
+// The letters rise as one run, so each part of a title that breaks continues the last one's stagger.
+const letters = (text: string) => splitLumenText(text, { by: 'char' }).count
+const parts = splitStageTitle(titleBody)
+const runs = parts.map((text, index) => ({ offset: letters(parts.slice(0, index).join('')), text }))
 const hook = (part = '') => ({ [`data-${kind}-stage${part}`]: '' })
 ---
 
@@ -46,10 +58,11 @@ const hook = (part = '') => ({ [`data-${kind}-stage${part}`]: '' })
   data-mono-sheet-end={hang}
   data-mono-stage
   data-mono-stage-hang={hang}
+  data-mono-stage-line={isOneLine ? '' : undefined}
   data-size="display"
   {...hook()}
 >
-  <div data-mono-stage-grid style={`--title-word: ${longestWord}`}>
+  <div data-mono-stage-grid style={`--title-line: ${longestLine}; --title-word: ${longestWord}`}>
     <div data-detail-bar data-mono-stage-lead {...hook('-lead')}>
       <nav aria-label={page('v6.post.stage.breadcrumb')} data-post-stage-crumbs={article ? '' : undefined}>
         <a class="mono-text-link" data-case-back={article ? undefined : ''} href={back.href}>
@@ -63,13 +76,12 @@ const hook = (part = '') => ({ [`data-${kind}-stage${part}`]: '' })
       aria-label={article ? title : `${titleBody}.`}
       class:list={['mono-title', { 'p-name': article }]}
       data-mono-stage-title
-      data-scale={title.length > 70 ? 'long' : 'default'}
       id={headingId}
       lang={lang}
       {...hook('-title')}
     >
-      <SplitText {...opening} text={titleBody} />{stop && (
-        <span data-mono-stop><SplitText {...opening} offset={splitLumenText(titleBody, { by: 'char' }).count} text="." /></span>
+      {runs.map(({ offset, text }, index) => <>{index > 0 && <wbr />}<SplitText {...opening} offset={offset} text={text} /></>)}{stop && (
+        <span data-mono-stop><SplitText {...opening} offset={letters(titleBody)} text="." /></span>
       )}
     </h1>
     <div data-mono-stage-intro {...hook('-intro')}>
@@ -78,6 +90,7 @@ const hook = (part = '') => ({ [`data-${kind}-stage${part}`]: '' })
       </div>
       <slot name="actions" />
     </div>
-    <slot />
+    <div aria-hidden="true" data-mono-stage-dots><span /><span /><span /><span /></div>
+    {Astro.slots.has('default') && <div data-mono-stage-strip><slot /></div>}
   </div>
 </section>

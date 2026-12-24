@@ -5,8 +5,9 @@ visual eras, with authentic desktop and mobile captures and usable archives.
 
 The page follows the v6 studio shape (`docs/monochrome-style-guide.md`,
 "Studio pages"). A `MonoStage` opens with the title, the introduction, and an
-Explore the versions pill. Its aside is a `ProfileIndex` of every era, oldest
-first, with each month and year and the current era marked. The stage meta
+Explore the versions pill. Its aside is a `StageIndex` of every era, oldest
+first, with each month and year and the current era marked, and their home pages
+stand in a `StageFan` that ends on the current one. The stage meta
 counts the chapters from the data, so the number never needs editing.
 
 The timeline sits on the page sheet under a `MonoHeading`, newest first. Each era
@@ -123,7 +124,7 @@ and deployment paths. The v5 archive app lives in `apps/v5`; v1–v4 are frozen 
 `packages/website-history/archives/`. The era metadata, the shared Astro setup
 (`astro-config.mjs`), and the output transformations live in `packages/website-history`.
 
-- `pnpm install`: install the entire workspace with Node 24 and pnpm 11.
+- `pnpm install`: install the entire workspace with Node 24 and pnpm 12.
 - `pnpm run build`: generate current assets, build the current site and `apps/v5` with
   Turborepo, unpack each frozen era into `dist/vN/`, then assemble one static `dist/`
   deployment. `apps/v5/turbo.json` caches its `dist/`, so a rebuild replays an unchanged era

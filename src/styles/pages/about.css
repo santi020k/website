@@ -4,7 +4,7 @@
  * out of the render-blocking Base bundle that every page loads (and /es/ routes reuse the same
  * page component). Rules shared across routes belong in ../partials.
  *
- * v6 Studio About: a whitesmoke stage with the profile index and a poster-scale title, a night
+ * v6 Studio About: the shared stage with the profile index and a fan of pictures, a night
  * band of career chapters that scrolls sideways while pinned, one white sheet with the story,
  * approach, numbers, collaboration, principles, life, and recommendations, and the shared
  * contact panel (components/mono-contact.css). docs/monochrome-style-guide.md records it. */
@@ -18,152 +18,20 @@
 }
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
-/* Slides under the transparent bar, like the home stage, and is sized in --mono-rem so it
-   scales with the measure on ultrawide screens. */
-[data-about-stage] {
-  --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
-  --stage-edge: clamp(2.5rem, 5vw, calc(5 * var(--mono-rem)));
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100svh + var(--mono-arc-max) - var(--stage-edge));
-  margin-top: calc(-1 * var(--hero-header));
-  padding: calc(var(--hero-header) + clamp(1.5rem, 4svh, 4rem)) 0 calc(var(--mono-arc-max) + var(--stage-edge));
-  background: hsl(var(--surface));
-  container: about-stage / inline-size;
-}
+/* The shared stage (components/mono-page.css); these are its About-only facts. */
 
-[data-about-stage-grid] {
-  --u: var(--mono-rem);
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: auto 1fr auto auto;
-  column-gap: var(--mono-gutter);
-  width: 100%;
-  max-width: var(--mono-measure);
-  margin-inline: auto;
-  padding-inline: var(--mono-gutter);
-}
-
-[data-about-stage-index] {
-  display: grid;
-  grid-column: 1 / 3;
-  grid-row: 1;
-  align-content: start;
-  gap: calc(0.75 * var(--u));
-}
-
-[data-about-stage-index] .mono-kicker {
-  font-size: calc(0.8125 * var(--u));
-}
-
-[data-about-stage-index] ol {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--mono-gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-about-stage-index] li {
-  border-top: 1px solid hsl(var(--line));
-}
-
-[data-about-stage-index] a {
-  display: flex;
-  align-items: center;
-  gap: calc(0.75 * var(--u));
-  /* The 44px target every other studio control keeps. */
-  min-height: calc(2.875 * var(--u));
-  padding-block: 0.375rem;
-  color: hsl(var(--ink));
-  font-size: calc(0.875 * var(--u));
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-[data-about-stage-index] a > [data-roll] {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-[data-about-stage-index] a > span:first-child {
-  color: hsl(var(--brand));
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
-}
-
-[data-about-stage-index] a:hover {
-  color: hsl(var(--brand));
-}
-
-[data-about-stage-index] a:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 3px;
-}
-
-[data-about-stage-intro] {
-  grid-column: 3 / 5;
-  grid-row: 1;
-  max-width: calc(39 * var(--u));
-}
-
-[data-about-stage-statement] {
-  color: hsl(var(--ink));
-  font-size: clamp(1.25rem, 1.9cqi, calc(1.875 * var(--u)));
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-[data-about-stage-actions] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: calc(0.75 * var(--u)) calc(1.5 * var(--u));
-  margin-top: calc(1.25 * var(--u));
-}
-
-[data-about-stage-actions] .mono-pill {
-  min-height: calc(3 * var(--u));
-  padding-inline: min(calc(1.5 * var(--u)), 5vw);
-  font-size: calc(0.875 * var(--u));
-}
-
-[data-about-stage-link] {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(0.5 * var(--u));
-  min-height: 2.75rem;
-  color: hsl(var(--ink));
-  font-size: calc(0.875 * var(--u));
-  font-weight: 500;
-}
-
-[data-about-stage-link] [data-arrow-exchange],
-[data-about-stage-socials] [data-arrow-exchange] {
-  flex: none;
-  width: var(--u);
-  height: var(--u);
-}
-
+/* The availability line is current, so its dot (Lumen's StatusDot with `pulse`) breathes, as on
+   /work-with-me/. The ring follows the dot's violet; reduced motion keeps it still. */
 [data-about-stage-availability] {
   display: flex;
+  flex-basis: 100%;
   align-items: baseline;
   gap: calc(0.625 * var(--u));
-  margin-top: calc(1.25 * var(--u));
   color: hsl(var(--ink-soft));
   font-size: calc(0.8125 * var(--u));
   line-height: 1.5;
 }
 
-/* The availability line is current, so its dot (Lumen's StatusDot with `pulse`) breathes, as on
-   /work-with-me/. The ring follows the dot's violet; reduced motion keeps it still. */
 [data-about-stage-availability] > .ui-status-dot {
   --ui-status-dot-color: hsl(var(--brand-solid));
   width: calc(0.5 * var(--u));
@@ -171,251 +39,70 @@
   translate: 0 -0.1em;
 }
 
-[data-about-stage-socials] {
+[data-about-stage-identity] {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 calc(1.25 * var(--u));
-  margin: calc(0.25 * var(--u)) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-about-stage-socials] a {
-  display: inline-flex;
   align-items: center;
-  gap: calc(0.375 * var(--u));
-  min-height: 2.75rem;
-  color: hsl(var(--ink));
-  font-size: calc(0.8125 * var(--u));
-  font-weight: 500;
-}
-
-[data-about-stage-dots] {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-row: 2;
-  grid-template-columns: subgrid;
-  align-self: center;
-  margin-block: clamp(1.25rem, 3svh, calc(3 * var(--u)));
-}
-
-/* Column marks: the `_` of the `>_` mark, the last one the brand caret (see home.css). */
-[data-about-stage-dots] span {
-  width: var(--u);
-  height: calc(0.1875 * var(--u));
-  border-radius: 1px;
-  background: hsl(var(--ink));
-  transform-origin: 0 50%;
-}
-
-[data-about-stage-dots] span:last-child {
-  background: hsl(var(--brand));
-}
-
-[data-about-stage-meta] {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-row: 3;
-  grid-template-columns: subgrid;
-  align-items: center;
-  align-self: end;
-  margin-bottom: calc(1.5 * var(--u));
+  gap: calc(0.75 * var(--u));
+  min-width: 0;
 }
 
 [data-about-stage-portrait] {
-  grid-column: 1;
-  grid-row: 1;
-  width: calc(3.25 * var(--u));
-  height: calc(3.25 * var(--u));
+  flex: none;
+  width: calc(2.75 * var(--u));
+  height: calc(2.75 * var(--u));
   border-radius: 50%;
   object-fit: cover;
 }
 
 [data-about-stage-name] {
-  grid-column: 1 / 3;
-  grid-row: 1;
-  padding-left: calc(4.125 * var(--u));
-}
-
-[data-about-stage-meta] :where(p) {
   color: hsl(var(--ink));
-  font-size: calc(0.8125 * var(--u));
-  font-weight: 500;
-  line-height: 1.45;
 }
 
-[data-about-stage-meta] :where(div p) + p,
-[data-about-stage-meta] :where(p) span,
-[data-about-stage-place] {
-  color: hsl(var(--ink-muted));
+[data-about-stage-name] :where(p:last-child, span) {
+  color: hsl(var(--ink-soft));
   font-weight: 400;
 }
 
-[data-about-stage-place] {
-  grid-column: 3;
-}
-
-/* Mirrors the home stage: when Santiago started writing code, and when it became his job. */
 [data-about-stage-since] {
-  grid-column: 4;
-  justify-self: end;
   font-variant-numeric: tabular-nums;
-  text-align: right;
 }
 
-/* The title: two lines across the whole grid, each rising letter by letter. A line sets about
-   0.55em per character, so the size follows the longest line (--title-line, from the
-   component) and keeps it on one line on wide screens; narrower stages wrap between words and
-   follow the longest word (--title-word) instead. */
-[data-about-stage-title] {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-row: 4;
+[data-about-stage-socials] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(1.25 * var(--u));
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ─── Links inside the chapters, lanes, and principles ─────────────────────── */
+[data-about-chapter] > a {
+  display: grid;
+  gap: clamp(1rem, 2.4vh, 1.5rem);
+  color: #fff;
+  text-decoration: none;
+}
+
+[data-about-lane-source] a,
+[data-about-principle] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
   color: hsl(var(--ink));
-  font-size: min(calc(9.25 * var(--u)), 9.25cqi, calc(168cqi / var(--title-line, 19)), 14svh);
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.06em;
-  text-wrap: nowrap;
+  font-weight: 500;
 }
 
-[data-about-stage-line] {
-  display: block;
-}
-
-/* Each word is its own mask, so letters rise inside it even when a line wraps. */
-[data-about-stage-word] {
-  display: inline-block;
-  overflow: clip;
-  /* Keep descenders and the final stop inside the mask despite the tight tracking. */
-  margin: -0.06em -0.06em -0.22em 0;
-  padding: 0.06em 0.06em 0.22em 0;
-  white-space: nowrap;
-}
-
-[data-about-stage-word] > span {
-  display: inline-block;
-}
-
-[data-about-stage-line] + [data-about-stage-line] {
-  color: hsl(var(--ink-soft));
-}
-
-[data-about-stage-period] {
-  color: hsl(var(--brand));
-}
-
-@container about-stage (width < 56rem) {
-  [data-about-stage-grid] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  [data-about-stage-index] {
-    grid-column: 1;
-  }
-  [data-about-stage-intro] {
-    grid-column: 2;
-  }
-  [data-about-stage-index] ol {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [data-about-stage-dots] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--mono-gutter);
-  }
-  [data-about-stage-name] {
-    grid-column: 1;
-  }
-  [data-about-stage-place] {
-    display: none;
-  }
-  [data-about-stage-since] {
-    grid-column: 2;
-  }
-  [data-about-stage-title] {
-    /* Size both lines against the space inside the tablet gutters. */
-    font-size: min(13cqi, calc((100cqi - 2 * var(--mono-gutter)) * 2.1 / var(--title-line)));
-  }
-}
-
-/* On phones the portrait and title introduce Santiago before the long profile index. */
-@container about-stage (width < 36rem) {
-  [data-about-stage-grid] {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
-  }
-  [data-about-stage-intro] {
-    grid-column: 1;
-    grid-row: 3;
-    margin-top: 1.25rem;
-  }
-  [data-about-stage-statement] {
-    font-size: min(1.125rem, 8cqi);
-    line-height: 1.35;
-    letter-spacing: -0.025em;
-  }
-  [data-about-stage-actions] {
-    gap: 0.25rem 1rem;
-  }
-  [data-about-stage-availability] {
-    margin-top: 1rem;
-  }
-  [data-about-stage-index] {
-    grid-column: 1;
-    grid-row: 5;
-  }
-  [data-about-stage-index] ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  [data-about-stage-index] a {
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-  }
-  [data-about-stage-dots] {
-    grid-row: 4;
-    margin-block: 1rem 1.5rem;
-  }
-  [data-about-stage-meta] {
-    grid-row: 1;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [data-about-stage-since] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.125rem 1rem;
-    grid-column: 1;
-    justify-self: stretch;
-    margin-top: 0.75rem;
-    text-align: left;
-  }
-  [data-about-stage-title] {
-    grid-row: 2;
-    font-size: min(14cqi, calc((100cqi - 2 * var(--mono-gutter)) * 2.25 / var(--title-line)));
-    text-wrap: wrap;
-  }
-}
-
-@container about-stage (width < 22rem) {
-  [data-about-stage-index] ol {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@container about-stage (width < 18rem) {
-  [data-about-stage-title] {
-    font-size: min(19cqi, calc((100cqi - 2 * var(--mono-gutter)) * 2 / var(--title-word)));
-  }
-  [data-about-stage-name] {
-    grid-row: 2;
-    margin-top: 0.75rem;
-    padding-left: 0;
-  }
+[data-about-principle] a {
+  justify-self: start;
+  font-size: calc(0.8125 * var(--u));
 }
 
 /* ─── Chapters: the night band of roles and organizations ─────────────────── */
 /* It rises over the stage on its own arc. Without the pinned choreography the heading sits
-   above a native horizontal scroller with snap points. On desktop about-rail.ts pins the
-   band and moves the whole rail sideways as the page scrolls (data-pinned): the heading is
+   above a native horizontal scroller with snap points. On desktop the band sticks to the
+   viewport and about-rail.ts moves the whole rail sideways as the page scrolls (data-pinned): the heading is
    the first panel, then each chapter as a large landscape panel sized to the viewport height.
    Each chapter carries its brand surface and accent; while pinned, the band leans toward the
    surface of the chapter in view (--chapter-tint, set by the engine). */
@@ -451,6 +138,8 @@
 /* Pinned, the band is exactly one viewport: the rail takes what the bar and the timeline
    leave, and the panels size themselves from that height. */
 [data-about-chapters][data-pinned] [data-about-chapters-pin] {
+  position: sticky;
+  top: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
@@ -458,6 +147,13 @@
   height: 100svh;
   padding-block: calc(0.75rem + 4rem * var(--mono-bar-zoom) + 1rem) clamp(1rem, 2.5vh, 1.75rem);
   overflow: clip;
+}
+
+/* The page scroll the band is held for: the length of the rail's travel (about-rail.ts). */
+[data-about-chapters][data-pinned]::after {
+  display: block;
+  height: var(--chapters-travel, 0);
+  content: "";
 }
 
 [data-about-chapters][data-pinned] [data-about-chapters-rail] {
@@ -512,10 +208,6 @@
   max-width: none;
   margin: 0;
   padding: 0;
-}
-
-[data-about-chapters][data-pinned] [data-about-chapters-heading] .mono-title {
-  font-size: clamp(2.75rem, 4.4vw, calc(4.75 * var(--u)));
 }
 [data-about-chapters][data-pinned] [data-about-chapters-description] {
   grid-column: 1;
@@ -612,16 +304,9 @@
   scroll-snap-align: start;
 }
 
-[data-about-chapter] > a {
-  display: grid;
-  gap: clamp(1rem, 2.4vh, 1.5rem);
-  color: #fff;
-  text-decoration: none;
-}
-
-/* The project's cover (logo on its brand art) in a fixed crop that keeps the whole logo.
-   The year sits on it in white with difference blending, so it reads on the light covers
-   and the dark ones alike. */
+/* The chapter's scene, or the project's cover (logo on its brand art) in a crop that keeps the
+   whole logo. The year sits on it in white: over a shade on the scenes, and with difference
+   blending on the covers, so it reads on the light ones and the dark ones alike. */
 [data-about-chapter-frame] {
   position: relative;
   display: block;
@@ -636,13 +321,69 @@
   display: contents;
 }
 
-[data-about-chapter-art] {
+:is([data-about-chapter-art], [data-about-chapter-light]) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--scene-focus, 50%) 50%;
   transition: scale 900ms var(--ease-mono);
+}
+
+[data-about-chapter-frame][data-scene]::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.68), rgb(0 0 0 / 0.42) 24%, transparent 52%);
+  content: "";
+}
+
+[data-about-chapter-frame][data-scene] :is([data-about-chapter-year], [data-about-chapter-index]) {
+  z-index: 1;
+  mix-blend-mode: normal;
+}
+
+/* The role's logo, cut out on its own and laid over the shade in the scene's crop. It waits unlit
+   until the panel arrives (about-signs.ts), then comes on like a sign: one blink, and it holds. */
+[data-about-chapter-light] {
+  z-index: 1;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-sign="waiting"] [data-about-chapter-light] {
+    opacity: 0;
+  }
+  [data-sign="lit"] [data-about-chapter-light] {
+    animation: about-sign-on 1100ms linear 250ms both;
+  }
+}
+
+@keyframes about-sign-on {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  26% {
+    opacity: 0.15;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* A scene without a logo of its own is signed in the corner. */
+[data-about-chapter-mark] {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(1rem, 4cqi, calc(2 * var(--u)));
+  left: clamp(1rem, 4cqi, calc(2 * var(--u)));
+  width: calc(2.75 * var(--u));
+  height: calc(2.75 * var(--u));
+  border-radius: 24%;
+  box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(0 0 0 / 0.7);
 }
 
 [data-about-chapter-year] {
@@ -788,7 +529,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-about-chapter] > a:hover [data-about-chapter-art] {
+  [data-about-chapter] > a:hover :is([data-about-chapter-art], [data-about-chapter-light]) {
     scale: 1.04;
   }
   [data-about-chapter] > a:hover [data-about-chapter-action] svg {
@@ -803,13 +544,13 @@
   [data-about-chapter-frame] {
     aspect-ratio: 16 / 10;
   }
-  [data-about-chapter-art] {
+  :is([data-about-chapter-art], [data-about-chapter-light]) {
     scale: 1.1;
   }
 }
 
 @media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-about-chapter] > a:hover [data-about-chapter-art] {
+  [data-about-chapter] > a:hover :is([data-about-chapter-art], [data-about-chapter-light]) {
     scale: 1.16;
   }
 }
@@ -855,6 +596,10 @@
   grid-column: 1;
 }
 
+[data-about-chapters][data-pinned] [data-about-chapters-heading] .mono-title {
+  font-size: clamp(2.75rem, 4.4vw, calc(4.75 * var(--u)));
+}
+
 [data-about-sheet] [data-mono-section-aside] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -863,9 +608,34 @@
   padding-bottom: 0.5rem;
 }
 
-[data-about-sheet] [data-mono-section-aside] p,
+[data-about-approach-list] p {
+  max-width: calc(34 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-about-principles-heading] > p {
+  max-width: calc(26 * var(--u));
+}
+
+[data-about-principle] p {
+  max-width: calc(38 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-about-explore-heading] p {
+  max-width: calc(34 * var(--u));
+  color: hsl(var(--ink-soft));
+  font-size: calc(0.9375 * var(--u));
+  line-height: 1.6;
+}
+
+[data-about-approach-description],
 [data-about-principles-heading] > p,
-[data-about-approach-description] {
+[data-about-sheet] [data-mono-section-aside] p {
   color: hsl(var(--ink-soft));
   font-size: calc(0.9375 * var(--u));
   line-height: 1.6;
@@ -874,11 +644,6 @@
 [data-about-sheet] [data-mono-section-aside] > .mono-text-link {
   max-inline-size: 100%;
   overflow-wrap: anywhere;
-}
-
-[data-about-sheet] .mono-text-link svg {
-  width: 1rem;
-  height: 1rem;
 }
 
 @container about-content (width < 52rem) {
@@ -934,15 +699,6 @@
   border-bottom: 1px solid hsl(var(--line));
 }
 
-[data-about-approach-list] li > span {
-  grid-row: span 2;
-  color: hsl(var(--brand));
-  font-size: calc(0.8125 * var(--u));
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 2.2;
-}
-
 [data-about-approach-list] h3 {
   margin: 0;
   color: hsl(var(--ink));
@@ -950,23 +706,6 @@
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.035em;
-}
-
-[data-about-approach-list] p {
-  max-width: calc(34 * var(--u));
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.9375 * var(--u));
-  line-height: 1.6;
-}
-
-@container about-content (width < 24rem) {
-  [data-about-approach-list] li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [data-about-approach-list] li > span {
-    grid-row: auto;
-    line-height: 1.5;
-  }
 }
 
 /* Numbers: three large counters with their sources. */
@@ -990,13 +729,6 @@
   font-variant-numeric: tabular-nums;
   line-height: 0.9;
   letter-spacing: -0.06em;
-}
-
-[data-about-stat-value] > span:last-child:not(:first-child) {
-  color: hsl(var(--brand));
-  font-size: max(1rem, 0.2em);
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 [data-about-stat-description] {
@@ -1086,20 +818,30 @@
   color: hsl(var(--ink-muted));
 }
 
-[data-about-lane-source] a,
-[data-about-principle] a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  color: hsl(var(--ink));
+[data-about-approach-list] li > span {
+  grid-row: span 2;
+  color: hsl(var(--brand));
+  font-size: calc(0.8125 * var(--u));
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.2;
 }
 
-[data-about-lane-source] svg,
-[data-about-principle] a svg {
-  width: 0.875rem;
-  height: 0.875rem;
+@container about-content (width < 24rem) {
+  [data-about-approach-list] li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-about-approach-list] li > span {
+    grid-row: auto;
+    line-height: 1.5;
+  }
+}
+
+[data-about-stat-value] > span:last-child:not(:first-child) {
+  color: hsl(var(--brand));
+  font-size: max(1rem, 0.2em);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 @container about-content (width < 52rem) {
@@ -1136,10 +878,6 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1.25rem;
-}
-
-[data-about-principles-heading] > p {
-  max-width: calc(26 * var(--u));
 }
 
 /* The section titles stay inside their column where the browser cannot hyphenate a long word
@@ -1180,18 +918,6 @@
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.03em;
-}
-
-[data-about-principle] p {
-  max-width: calc(38 * var(--u));
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.9375 * var(--u));
-  line-height: 1.6;
-}
-
-[data-about-principle] a {
-  justify-self: start;
-  font-size: calc(0.8125 * var(--u));
 }
 
 @container about-content (width < 52rem) {
@@ -1250,11 +976,6 @@
   color: hsl(var(--ink-muted));
 }
 
-[data-about-life] .mono-pill svg {
-  width: 1rem;
-  height: 1rem;
-}
-
 /* Narrower: the night photo spans its own row and the two portraits stay side by side, so the
    full-length family photo keeps its 4:5 frame instead of a crop that cuts heads or feet. */
 @container about-content (width < 56rem) {
@@ -1283,13 +1004,6 @@
   letter-spacing: -0.05em;
 }
 
-[data-about-explore-heading] p {
-  max-width: calc(34 * var(--u));
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.9375 * var(--u));
-  line-height: 1.6;
-}
-
 [data-about-explore-link] {
   display: grid;
   grid-template-columns: calc(4 * var(--u)) minmax(0, 14rem) minmax(0, 1fr) auto;
@@ -1299,6 +1013,11 @@
   border-top: 1px solid hsl(var(--line));
   color: hsl(var(--ink));
   text-decoration: none;
+}
+
+[data-about-explore-link]:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 4px;
 }
 
 [data-about-explore-list] li:last-child [data-about-explore-link] {
@@ -1349,6 +1068,22 @@
   height: 100%;
 }
 
+[data-about-lane-source] svg,
+[data-about-principle] a svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-about-sheet] .mono-text-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-about-life] .mono-pill svg {
+  width: 1rem;
+  height: 1rem;
+}
+
 [data-about-explore-link]:is(:hover, :focus-visible) [data-about-explore-label] {
   color: hsl(var(--brand));
 }
@@ -1357,11 +1092,6 @@
   background: hsl(var(--brand-solid));
   color: #fff;
   rotate: 45deg;
-}
-
-[data-about-explore-link]:focus-visible {
-  outline: 2px solid hsl(var(--ink));
-  outline-offset: 4px;
 }
 
 @container about-content (width < 44rem) {
@@ -1383,11 +1113,7 @@
   }
 }
 
-/* Dark theme: the stage becomes the night surface; the sheet stays one step lighter. */
-:root[data-theme="santi020k-dark"] [data-about-stage] {
-  background: hsl(var(--canvas));
-}
-
+/* Dark theme: the sheet stays one step lighter than the night stage. */
 :root[data-theme="santi020k-dark"] [data-about-sheet] {
   background: hsl(var(--surface));
 }
@@ -1396,8 +1122,6 @@
   [data-about-sheet] {
     border-top: 1px solid CanvasText;
   }
-  [data-about-stage-dots] span,
-  [data-about-stage-dots] span:last-child,
   [data-about-stage-availability] > .ui-status-dot {
     background: CanvasText;
   }
@@ -1412,6 +1136,7 @@
 @media (prefers-reduced-motion: reduce) {
   [data-about-chapters],
   [data-about-chapter-art],
+  [data-about-chapter-light],
   [data-about-chapter-action] svg,
   [data-about-explore-label],
   [data-about-explore-arrow] {

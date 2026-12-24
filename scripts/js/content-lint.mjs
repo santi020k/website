@@ -4,9 +4,8 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 import { travelNotesSchema } from '../../src/data/travel-notes-schema.ts'
-
-import { contentId, findMarkdownFiles, isFrontmatter, parseFrontmatter } from './utils/frontmatter.mjs'
 import { checkTranslationSource } from './translation-source.mjs'
+import { contentId, findMarkdownFiles, isFrontmatter, parseFrontmatter } from './utils/frontmatter.mjs'
 
 const CONTENT_ROOT = path.resolve('src/content')
 const COUNTRY_ROOT = path.resolve(CONTENT_ROOT, 'country')
@@ -45,7 +44,7 @@ const validatePostCover = async (filePath, coverImage) => {
     if (metadata.width !== POST_COVER_WIDTH || metadata.height !== POST_COVER_HEIGHT) {
       return [
         `${filePath}: post cover must be ${POST_COVER_WIDTH}x${POST_COVER_HEIGHT}; ` +
-        `received ${metadata.width ?? 'unknown'}x${metadata.height ?? 'unknown'}`
+          `received ${metadata.width ?? 'unknown'}x${metadata.height ?? 'unknown'}`
       ]
     }
   } catch (error) {
@@ -102,14 +101,15 @@ const validateFile = async filePath => {
     const result = travelNotesSchema.safeParse(frontmatter)
 
     return {
-      errors: result.success ? [] : result.error.issues.map(issue => `${filePath}: ${issue.path.join('.')}: ${issue.message}`)
+      errors: result.success
+        ? []
+        : result.error.issues.map(issue => `${filePath}: ${issue.path.join('.')}: ${issue.message}`)
     }
   }
 
   const errors = []
   const title = String(frontmatter.title ?? '')
   const description = String(frontmatter.description ?? '')
-  const canonicalUrl = frontmatter.canonicalUrl
   const coverImage = frontmatter.coverImage
 
   if (title.length < 3 || title.length > 100) {
@@ -120,8 +120,10 @@ const validateFile = async filePath => {
     errors.push(`${filePath}: description must be between 20 and 320 characters`)
   }
 
-  if (canonicalUrl && !String(canonicalUrl).startsWith('https://')) {
-    errors.push(`${filePath}: canonicalUrl must be an absolute https URL`)
+  for (const field of ['canonicalUrl', 'syndicatedUrl']) {
+    if (frontmatter[field] && !String(frontmatter[field]).startsWith('https://')) {
+      errors.push(`${filePath}: ${field} must be an absolute https URL`)
+    }
   }
 
   if (isFrontmatter(coverImage)) {
@@ -132,7 +134,7 @@ const validateFile = async filePath => {
     }
 
     // Scheduled posts publish without anyone watching, so the placeholder art must be gone first.
-    if (PLACEHOLDER_COVER.test(alt) && !await isDraft(filePath, frontmatter)) {
+    if (PLACEHOLDER_COVER.test(alt) && !(await isDraft(filePath, frontmatter))) {
       errors.push(`${filePath}: replace the placeholder cover (and its alt text) before removing draft: true`)
     }
   }
@@ -140,7 +142,7 @@ const validateFile = async filePath => {
   const body = parsed.body
   const titleOnlyDraft = frontmatter.draft === true && body.length === 0 && coverImage === undefined
 
-  if (!titleOnlyDraft && !/\.es\.mdx?$/u.test(filePath)) errors.push(...await validatePostCover(filePath, coverImage))
+  if (!titleOnlyDraft && !/\.es\.mdx?$/u.test(filePath)) errors.push(...(await validatePostCover(filePath, coverImage)))
 
   const warnings = []
 
@@ -148,25 +150,28 @@ const validateFile = async filePath => {
     const { expected, recorded } = await checkTranslationSource(filePath)
 
     if (recorded === undefined) {
-      errors.push(`${filePath}: missing sourceHash; run pnpm run translations:stamp -- ${path.relative(process.cwd(), filePath)}`)
+      errors.push(
+        `${filePath}: missing sourceHash; run pnpm run translations:stamp -- ${path.relative(process.cwd(), filePath)}`
+      )
     } else if (recorded !== expected) {
       warnings.push(
         `${path.relative(process.cwd(), filePath)}: the English entry changed after this translation ` +
-        `(sourceHash ${recorded}, now ${expected}). Update the Spanish copy, then run ` +
-        `pnpm run translations:stamp -- ${path.relative(process.cwd(), filePath)}`
+          `(sourceHash ${recorded}, now ${expected}). Update the Spanish copy, then run ` +
+          `pnpm run translations:stamp -- ${path.relative(process.cwd(), filePath)}`
       )
     }
   }
 
   const isPost = filePath.startsWith(`${POST_ROOT}${path.sep}`)
 
-  const seriesMembership = isPost && typeof frontmatter.seriesId === 'string' ?
-    {
-      filePath,
-      seriesId: frontmatter.seriesId,
-      seriesOrder: frontmatter.seriesOrder
-    } :
-    undefined
+  const seriesMembership =
+    isPost && typeof frontmatter.seriesId === 'string'
+      ? {
+          filePath,
+          seriesId: frontmatter.seriesId,
+          seriesOrder: frontmatter.seriesOrder
+        }
+      : undefined
 
   return { errors, warnings, ...(seriesMembership ? { seriesMembership } : {}) }
 }
@@ -195,7 +200,7 @@ const validateSeriesMembership = (memberships, seriesIds) => {
     if (!seriesIds.has(seriesId)) {
       errors.push(
         `${filePath}: seriesId "${seriesId}" does not match any entry in src/content/series ` +
-        `(known: ${[...seriesIds].sort().join(', ') || 'none'})`
+          `(known: ${[...seriesIds].sort().join(', ') || 'none'})`
       )
 
       continue
@@ -207,9 +212,7 @@ const validateSeriesMembership = (memberships, seriesIds) => {
     const previous = seen.get(seriesOrder)
 
     if (previous) {
-      errors.push(
-        `${filePath}: seriesOrder ${seriesOrder} in series "${seriesId}" is already used by ${previous}`
-      )
+      errors.push(`${filePath}: seriesOrder ${seriesOrder} in series "${seriesId}" is already used by ${previous}`)
     } else {
       seen.set(seriesOrder, filePath)
     }
@@ -245,7 +248,9 @@ const run = async () => {
     throw new Error('Content lint checks failed')
   }
 
-  console.log(`Content lint passed for ${files.length} files${warnings.length > 0 ? ` with ${warnings.length} translation(s) behind their English source` : ''}.`)
+  console.log(
+    `Content lint passed for ${files.length} files${warnings.length > 0 ? ` with ${warnings.length} translation(s) behind their English source` : ''}.`
+  )
 }
 
 await run()

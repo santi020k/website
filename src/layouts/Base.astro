@@ -31,7 +31,6 @@ interface Props {
   guides?: boolean
   headerVariant?: 'dock' | 'signature'
   mainClass?: string | undefined
-  mainSpacing?: 'generous' | 'standard'
   meta: SiteMeta
 }
 
@@ -40,7 +39,6 @@ const {
   guides = false,
   headerVariant = 'dock',
   mainClass,
-  mainSpacing = 'standard',
   meta: {
     articleDate,
     articleUpdated,
@@ -76,7 +74,6 @@ const headMeta = {
 
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
-const isGenerousSpacing = mainSpacing === 'generous'
 
 // Cookieless, aggregate page views. `spa` follows ClientRouter navigations through the History API.
 const cloudflareBeacon =
@@ -243,28 +240,16 @@ const cloudflareBeacon =
       <SiteHeader variant={headerVariant} />
 
       <main
-        data-page-spacing={mainSpacing}
         data-page-frame={headerVariant === 'signature' ? '' : undefined}
         id="main"
         class:list={[
           `
             mx-auto flex w-full max-w-384 flex-1 flex-col justify-center
-            page-flow px-5 pt-12
-            sm:px-6
-            lg:px-8
+            page-flow px-5 pt-12 pb-16
+            sm:px-6 sm:pb-18
+            lg:px-8 lg:pb-20
             2xl:px-10
           `,
-          isGenerousSpacing ?
-            `
-              pb-20
-              sm:pb-22
-              lg:pb-24
-            ` :
-            `
-              pb-16
-              sm:pb-18
-              lg:pb-20
-            `,
           mainClass
         ]}
         tabindex="-1"
@@ -287,8 +272,11 @@ const cloudflareBeacon =
       import { bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
 
       import { finishOpeningsOnKeyboardFocus } from '@/utils/opening-focus'
+      import { catchUpRevealsOnFastScroll } from '@/utils/reveal-catch-up'
       import { keepPressedRevealsInPlace } from '@/utils/reveal-press'
+      import { warmSequencesAhead } from '@/utils/sequence-image-warmup'
       import { siteRouteMotion } from '@/utils/route-motion'
+      import { trackTouchPresses } from '@/utils/touch-press'
 
       let anchoringFrame = 0
       let followsFragment = false
@@ -300,8 +288,12 @@ const cloudflareBeacon =
 
       // A mouse press inside a reveal that is still entering keeps its target under the pointer.
       keepPressedRevealsInPlace(document)
+      // A fling or a fragment jump finishes the reveals it lands on, so no section reads as blank.
+      catchUpRevealsOnFastScroll(document)
       // Keyboard focus inside main finishes the page opening, so it never lands on unpainted content.
       finishOpeningsOnKeyboardFocus(document)
+      // Fingers get the hover styles as a press, without lighting rows that are only scrolled past.
+      trackTouchPresses(document)
 
       // Keyboard focus can still be scrolling the outgoing page. Stop that
       // animation before loading the next document so queued compositor updates
@@ -478,6 +470,15 @@ const cloudflareBeacon =
 
       // The first document load restores reload and cross-document history scroll.
       document.addEventListener('astro:page-load', allowSmoothScroll)
+
+      // Scroll-pinned sequences load their screenshots a few screens ahead, so a fast scroll
+      // never lands on cards with empty screens. Each page observes its own sequences.
+      let stopWarmingSequences: () => void = () => undefined
+
+      document.addEventListener('astro:page-load', () => {
+        stopWarmingSequences()
+        stopWarmingSequences = warmSequencesAhead(document)
+      })
 
       const whenIdle = (callback: () => void) => {
         if ('requestIdleCallback' in window) requestIdleCallback(callback, { timeout: 5000 })

@@ -1,31 +1,15 @@
 @reference "../global.css";
 
-/* The return link and type share a ruled line above the title. On compact stages
-   all three collections read down the centre, from heading to introduction. */
-[data-mono-stage][data-detail-stage] {
-  padding-top: calc(var(--hero-header) + clamp(1rem, 3.5vh, 2.25rem));
-}
-
-[data-detail-stage] [data-mono-stage-grid] {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-items: start;
-  row-gap: 0;
-  text-align: center;
-}
-
+/* Articles and case studies open on the studio stage (mono-page.css): the title across three
+   columns, the introduction in the fourth, the marks over a strip. These rules add the way back,
+   the project's mark, and the sizes of a title that runs longer than a page's name. */
 [data-detail-stage] [data-detail-bar] {
   display: flex;
-  grid-column: 1 / -1;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.25rem;
-  width: 100%;
-  margin-bottom: clamp(2.25rem, 4.75cqi, calc(4.75 * var(--u)));
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid hsl(var(--line));
-  text-align: start;
+  align-self: center;
+  gap: 0 calc(1.25 * var(--u));
+  min-width: 0;
 }
 
 [data-detail-bar] .mono-text-link {
@@ -48,85 +32,49 @@
   outline-offset: 3px;
 }
 
-/* Fit the longest word to the available measure without scaling down the
-   shorter titles. The full stop belongs to the final word. */
-[data-mono-stage][data-detail-stage] h1[data-mono-stage-title] {
-  --title-size: min(calc(6 * var(--u)), 7.5cqi);
-  --title-space: calc(100cqi - 2 * var(--mono-gutter));
-  max-width: min(100%, 15em);
-  font-size: min(var(--title-size), calc(var(--title-space) / (var(--title-word) * 0.6)));
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+/* An article's title is a sentence, set a step under the studio titles. */
+[data-article-opening] h1[data-mono-stage-title] {
+  --title-cap: 6.5;
+  font-size: min(
+    calc(var(--title-cap) * var(--u)),
+    max(calc(4 * var(--u)), var(--stage-title-measure) / (var(--title-line) * 0.5)),
+    var(--stage-word-limit)
+  );
   text-wrap: balance;
-}
-
-[data-mono-stage][data-detail-stage] h1[data-scale="long"] {
-  --title-size: min(calc(4.5 * var(--u)), 5.75cqi);
-  max-width: min(100%, 17em);
-}
-
-[data-detail-stage] [data-mono-stage-intro] {
-  grid-column: 1 / -1;
-  justify-items: center;
-  gap: calc(1.25 * var(--u));
-  max-width: min(100%, calc(42 * var(--u)));
-  margin-top: clamp(1.25rem, 2.25cqi, calc(2.25 * var(--u)));
 }
 
 [data-detail-stage] [data-mono-stage-copy] > p:first-child {
-  margin: 0;
-  color: hsl(var(--ink-soft));
-  font-size: clamp(1.0625rem, 1.35vw, calc(1.3125 * var(--u)));
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-[data-detail-stage] [data-mono-stage-actions] {
-  justify-content: center;
+/* The mark heads the introduction's column and shares the top row with the way back. */
+[data-detail-stage]:has([data-case-mark]) [data-mono-stage-intro] {
+  grid-row: 2;
+  margin-top: calc(1.25 * var(--u));
+}
+
+@container mono-stage (width < 72rem) {
+  [data-detail-stage]:has([data-case-mark]) [data-detail-bar] {
+    grid-row: 1;
+    grid-column: 1 / 4;
+  }
+  [data-detail-stage]:has([data-case-mark]) [data-mono-stage-intro] {
+    grid-row: auto;
+  }
 }
 
 @container mono-stage (width < 52rem) {
-  [data-mono-stage][data-detail-stage] h1[data-mono-stage-title] {
-    --title-size: min(calc(5 * var(--u)), 11.5cqi);
-    line-height: 1.02;
+  [data-detail-stage]:has([data-case-mark]) [data-mono-stage-grid] {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-
-  [data-mono-stage][data-detail-stage] h1[data-scale="long"] {
-    --title-size: min(calc(4 * var(--u)), 9.5cqi);
+  [data-detail-stage]:has([data-case-mark]) [data-detail-bar] {
+    grid-column: 1;
   }
-}
-
-/* Case studies keep the studio's three-column name and fourth-column introduction
-   when the fourth column is wide enough for the destination labels. */
-@container mono-stage (width >= 96rem) {
-  [data-case-stage] [data-mono-stage-grid] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    justify-items: start;
-    align-items: center;
-    text-align: start;
+  [data-detail-stage] :is([data-mono-stage-dots], [data-mono-stage-strip]) {
+    grid-column: 1 / -1;
   }
-
-  [data-detail-stage][data-case-stage] h1[data-case-stage-title] {
-    --title-size: min(calc(7.5 * var(--u)), 9cqi);
-    --title-space: calc(75cqi - 2 * var(--mono-gutter));
-    grid-column: 1 / 4;
-  }
-
-  [data-case-stage] [data-mono-stage-intro] {
-    grid-column: 4;
-    justify-items: start;
-    margin-top: 0;
-  }
-
-  [data-case-stage] [data-mono-stage-copy] > p:first-child {
-    font-size: clamp(1.0625rem, 1.2vw, calc(1.1875 * var(--u)));
-    text-wrap: pretty;
-  }
-
-  [data-case-stage] [data-mono-stage-actions] {
-    justify-content: start;
+  [data-article-opening] h1[data-mono-stage-title] {
+    /* The longest titles step down again, so the summary stays in the first view. */
+    font-size: min(calc(5 * var(--u)), 11.5cqi, 340cqi / var(--title-line), var(--stage-word-limit));
   }
 }

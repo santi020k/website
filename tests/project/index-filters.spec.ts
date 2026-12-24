@@ -63,7 +63,10 @@ test.describe('Index filters', () => {
     }
     await search.fill('')
     // The directory opens alphabetically; "By count" orders by frequency and "A → Z" restores it.
-    await page.getByRole('button', { name: 'By count' }).press('Enter')
+    const byCount = page.getByRole('button', { name: 'By count' })
+    await byCount.press('Enter')
+    // Lumen replays a press that lands before the toggle's script is ready.
+    await expect(byCount).toHaveAttribute('aria-pressed', 'true')
     const counts = await entries.evaluateAll(items => items.map(item => Number(item.getAttribute('data-count'))))
 
     expect(counts).toEqual([...counts].sort((a, b) => b - a))
@@ -92,7 +95,7 @@ test.describe('Index filters', () => {
         const link = page.locator('#tags-list a:visible')
 
         await expect(link).toHaveCount(1)
-        await expect(link).toHaveAccessibleName('Developer experience 16 posts')
+        await expect(link).toHaveAccessibleName('Developer experience 19 posts')
         await link.scrollIntoViewIfNeeded()
         const resting = await link.boundingBox()
         const color = await link.evaluate(element => getComputedStyle(element).color)
@@ -127,7 +130,7 @@ test.describe('Index filters', () => {
     await expect(page.locator('#technology-filter-status')).toHaveText('1 technology found.')
     await expect(page.locator('[data-technology-item]:visible')).toHaveCount(1)
     await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName(
-      'TypeScript Core 28 projects 13 posts Since 2014'
+      'TypeScript Core 32 projects 13 posts Since 2014'
     )
     await expect(page.locator('[data-technology-groups]')).toBeHidden()
 

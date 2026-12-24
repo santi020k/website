@@ -21,3 +21,20 @@ export const getProjectCoverForUsage = <TImage>(
 
   return cover.src
 }
+
+interface ProjectIdentityArtwork<TImage extends { height: number; width: number }> {
+  logo?: TImage | undefined
+  mark?: TImage | undefined
+}
+
+/**
+ * The project's small square identity, used beside its name: a square `mark` (an app-icon tile
+ * drawn for the covers) when there is one, otherwise the `logo`.
+ */
+export const getProjectIdentityMark = <TImage extends { height: number; width: number }>(
+  artwork: ProjectIdentityArtwork<TImage> | undefined
+): TImage | undefined => {
+  const { logo, mark } = artwork ?? {}
+
+  return mark && mark.width === mark.height ? mark : logo
+}

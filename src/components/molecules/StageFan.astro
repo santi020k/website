@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets'
+/**
+ * The scene at the foot of a studio stage: what the page holds, fanned out behind the curve of
+ * the sheet that rises over it. Every card stands on the arc, turned with it, and the fan closes
+ * into a level row while the scroll flattens the curve (styles/components/stage-fan.css).
+ *
+ * The cards are a picture of the page: they repeat work the sections below name and link, so the
+ * whole scene is hidden from assistive technology and stays out of the tab order. A pointer can
+ * still open a card. Portraits are content: a fan whose pictures carry `alt` is exposed.
+ *
+ * Use it in MonoStage's `scene` slot. Pass the cards from left to right; `fanFromCenter`
+ * (utils/stage-fan.ts) puts the first ones in the middle, where phones keep them.
+ */
+import { Icon } from 'astro-icon/components'
+
+import type { StageCard } from '@/utils/stage-fan'
+import { stageCardPlace } from '@/utils/stage-fan'
+
+import '@/styles/components/stage-fan.css'
+
+interface Props {
+  cards: readonly StageCard[]
+  /**
+   * The shape every card shares: a browser `window`, a 16:9 `cover`, a portrait `photo` or
+   * `poster`, or a square `tile`.
+   */
+  shape: 'cover' | 'photo' | 'poster' | 'tile' | 'window'
+  /** The card that stands in front: the middle one, or the last one in a chronological row. */
+  front?: 'center' | 'last'
+}
+
+const { cards, front = 'center', shape } = Astro.props
+
+const sizes = {
+  cover: '(min-width: 52rem) 26vw, 62vw',
+  photo: '(min-width: 52rem) 18vw, 40vw',
+  // A wide scene in a tall crop, so the file is wider than its card.
+  poster: '(min-width: 52rem) 35vw, 86vw',
+  tile: '1px',
+  window: '(min-width: 52rem) 27vw, 66vw'
+}[shape]
+
+const isContent = cards.some(card => card.alt)
+// Windows and pictures carry their name in a bar on top; a poster without a picture is set in type.
+const hasBar = (card: StageCard) => shape === 'window' || Boolean(card.image && card.label)
+---
+
+{cards.length > 0 && (
+  <ul aria-hidden={isContent ? undefined : 'true'} data-front={front} data-stage-fan={shape} style={`--count: ${cards.length}`}>
+    {cards.map((card, index) => {
+      const place = stageCardPlace(index, cards.length, front)
+      const Tag = card.href ? 'a' : 'span'
+
+      return (
+        <li data-stage-card data-after={place.after ? '' : undefined} data-far={place.far ? '' : undefined} data-lead={place.front ? '' : undefined} style={place.style}>
+          <Tag
+            data-stage-card-face
+            href={card.href}
+            style={card.style}
+            tabindex={card.href ? -1 : undefined}
+          >
+            {hasBar(card) && (
+              <span data-stage-card-bar>
+                {shape === 'window' && <span data-stage-card-dots><span /><span /><span /></span>}
+                {card.label && <span data-stage-card-label>{card.label}</span>}
+                {card.note && <span data-stage-card-note>{card.note}</span>}
+              </span>
+            )}
+            {card.image && (
+              <Image
+                alt={card.alt ?? ''}
+                decoding="async"
+                fetchpriority={place.front ? 'high' : 'auto'}
+                loading={place.far ? 'lazy' : 'eager'}
+                quality={80}
+                sizes={sizes}
+                src={card.image}
+                widths={[240, 360, 480, 720, 960]}
+              />
+            )}
+            {card.outline && (
+              <svg aria-hidden="true" data-stage-card-outline focusable="false" viewBox={card.outline.viewBox}>
+                <path d={card.outline.path} />
+              </svg>
+            )}
+            {card.icon && <Icon aria-hidden="true" name={card.icon} />}
+            {!hasBar(card) && card.note && <span data-stage-card-note>{card.note}</span>}
+            {!hasBar(card) && card.label && <span data-stage-card-label>{card.label}</span>}
+          </Tag>
+        </li>
+      )
+    })}
+  </ul>
+)}

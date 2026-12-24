@@ -9,7 +9,27 @@ const asVisitor = async (page: Page) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
 }
 
-type GreetingWatch = Window & { greetedAgain?: boolean }
+type GreetingWatch = Window & { greetedAgain?: boolean; greeting?: string[] }
+
+/** Records what the greeting does from the first moment, so a slow machine can read it afterwards. */
+const recordGreeting = async (page: Page) => {
+  await page.addInitScript(() => {
+    const steps: string[] = []
+
+    ;(window as GreetingWatch).greeting = steps
+    new MutationObserver(() => {
+      const step = document.documentElement.dataset.intro
+
+      if (step === undefined) return
+
+      const covered = document.querySelector('[data-preloader]')?.checkVisibility() ?? false
+
+      steps.push(step === 'lift' && covered ? 'lifts from the page' : step)
+    }).observe(document, { attributeFilter: ['data-intro'], attributes: true, subtree: true })
+  })
+}
+
+const greetingSteps = (page: Page) => page.evaluate(() => (window as GreetingWatch).greeting ?? [])
 
 // The router keeps one document (and window) for the whole visit, so this records any
 // greeting after it. Swaps replace the root's attributes, so the record lives on window.
@@ -86,7 +106,7 @@ test.describe('the first-visit greeting', () => {
     expect(article).toMatch(/^\/blog\/[^/]+\/$/u)
     await index.goto('/work/')
 
-    const caseStudy = (await index.locator('a[data-work-gallery-card]').first().getAttribute('href')) ?? ''
+    const caseStudy = (await index.locator('a[data-work-row]').first().getAttribute('href')) ?? ''
 
     expect(caseStudy).toMatch(/^\/portfolio\/[^/]+\/$/u)
 
@@ -109,14 +129,11 @@ test.describe('the first-visit greeting', () => {
       const page = await context.newPage()
 
       await asVisitor(page)
+      await recordGreeting(page)
       await page.goto(path, { waitUntil: 'domcontentloaded' })
 
-      const root = page.locator('html')
-
-      // Read once, without retries: the greeting is showing at this point or not at all.
-      expect(await root.getAttribute('data-intro'), path).not.toBeNull()
-      await expect(page.locator('[data-preloader]'), path).toBeVisible()
-      await expect(root, path).not.toHaveAttribute('data-intro', { timeout: 4500 })
+      await expect.poll(() => greetingSteps(page), path).toEqual(['', 'lifts from the page'])
+      await expect(page.locator('html'), path).not.toHaveAttribute('data-intro', { timeout: 4500 })
       await expect(page.locator('[data-preloader]'), path).toBeHidden()
       await context.close()
     }
@@ -149,14 +166,17 @@ test.describe('the first-visit greeting', () => {
 
   test('lifts at once when the visitor clicks or presses a key', async ({ page }) => {
     await asVisitor(page)
+    await recordGreeting(page)
+    // With the page's timers stopped, the greeting never ends by itself: only the key can lift it.
+    await page.clock.install()
+    await page.clock.pauseAt(Date.now() + day)
     await page.goto('/', { waitUntil: 'domcontentloaded' })
 
     const root = page.locator('html')
 
-    // The words are running; left alone, the panel would start to lift after about a second.
     await expect(root).toHaveAttribute('data-intro', '')
     await page.keyboard.press('Tab')
-    await expect(root).toHaveAttribute('data-intro', 'lift', { timeout: 500 })
+    await expect.poll(async () => (await greetingSteps(page)).at(-1)).toBe('lifts from the page')
     await expect(root).not.toHaveAttribute('data-intro', { timeout: 3000 })
   })
 
@@ -211,10 +231,11 @@ test.describe('navigation warm-up', () => {
     })
     await page.goto('/blog/')
 
-    const primaryPages = ['/', '/about/', '/work/', '/projects/', '/travel/', '/work-with-me/']
+    const primaryPages = ['/', '/about/', '/work/', '/projects/', '/work-with-me/']
     const prefetched = () => [...requestedPages]
 
-    // Every primary page except the current one, each once.
+    // Every primary page except the current one, each once. Travel carries the world map and waits
+    // for a hover or focus, so it isn't requested here.
     await expect.poll(prefetched).toEqual(expect.arrayContaining(primaryPages))
     expect(prefetched()).toHaveLength(primaryPages.length)
   })

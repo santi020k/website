@@ -46,6 +46,8 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP/link-check"
           binary=$(find "$RUNNER_TEMP/link-check" -type f -name lychee)
           status=0
+          # Lychee expands the $1 in --remap itself, so it stays in single quotes.
+          # shellcheck disable=SC2016
           "$binary" --format markdown --output lychee/out.md \
             --no-progress \
             --max-concurrency 8 \

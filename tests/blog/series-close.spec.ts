@@ -2,6 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 import { requireValue } from '../helpers/assertions'
+import { highlight } from '../helpers/touch'
 
 const LATEST = '/blog/playwright-accessibility-checks-that-teams-keep-running/'
 const PREVIOUS = '/blog/authentication-and-authorization-in-next-js-applications-with-supabase/'
@@ -105,7 +106,7 @@ for (const theme of ['light', 'dark']) {
     await previous.evaluate(node => {
       node.blur()
     })
-    await previous.hover()
+    await highlight(previous)
     await expect(title).toHaveCSS('color', focusedColor)
     expect((await new AxeBuilder({ page }).include('#series-navigation').analyze()).violations).toEqual([])
     await page.setViewportSize({ width: 320, height: 900 })

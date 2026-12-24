@@ -1,10 +1,5 @@
-/* Supporting pages share the approved sculpted canvas. Article prose and print
-   styles retain their separate reading contracts. Only opted-in layouts use this. */
-@theme {
-  --text-editorial-title: clamp(2.5rem, 5.8vw, 5.5rem);
-  --text-editorial-title--line-height: 1.06;
-  --text-editorial-title--letter-spacing: -0.04em;
-}
+/* Shared surfaces for /resume/, the only page with the `remaining-pages` class. The studio layout
+   in styles/pages/resume.css outranks these rules on screen. */
 .remaining-pages .section-label {
   color: hsl(var(--ink-soft));
   font-size: 0.625rem;
@@ -13,12 +8,9 @@
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
-/* Match About and Work: narrow enlarged headlines size to their reading column. */
 .remaining-pages .section-container-wide {
   max-width: 72rem;
 }
-.remaining-pages [data-slot="card"],
-.remaining-pages [data-slot="stat"]:not([data-sculpted-stat]),
 .remaining-pages .glass-pro {
   border-color: hsl(var(--line) / 0.65);
   border-radius: 1.5rem;
@@ -27,57 +19,31 @@
   backdrop-filter: none;
   transform: none;
 }
-.remaining-pages [data-slot="card"]::before,
-.remaining-pages [data-slot="card"]::after,
 .remaining-pages .glass-pro::before,
 .remaining-pages .glass-pro::after {
   display: none;
 }
-.remaining-pages [data-slot="card"]:hover {
-  transform: none;
-  box-shadow: none;
-}
-.remaining-pages [data-slot="stat"]:not([data-sculpted-stat]) {
-  padding: 1.25rem 0;
-  border: 0;
-  border-top: 1px solid hsl(var(--line) / 0.65);
-  border-radius: 0;
-  background: none;
-}
-.remaining-pages [data-slot="stat-value"] {
-  font-weight: 500;
-  letter-spacing: -0.034em;
-}
 @media screen {
-  .remaining-pages h2:not(.prose-santi h2, .section-label) {
+  .remaining-pages h2:not(.section-label) {
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.034em;
   }
-  .remaining-pages h3:not(.prose-santi h3, [data-post-gallery-card] h3) {
+  .remaining-pages h3 {
     font-weight: 500;
     letter-spacing: -0.022em;
   }
-  .remaining-pages h1:not(.editorial-page-title) {
+  .remaining-pages h1 {
     font-weight: 500;
     line-height: 1.12;
   }
 }
-.remaining-pages [data-editorial-summary] {
-  max-width: 65ch;
-  font-size: 0.9375rem;
-  font-weight: 400;
-  line-height: 1.85;
-}
-/* Hero metadata responds to its available reading width, including enlarged text. */
-.remaining-pages a:focus-visible,
-.remaining-pages button:focus-visible {
+.remaining-pages a:focus-visible {
   outline: 2px solid hsl(var(--accent));
   outline-offset: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .remaining-pages a,
-  .remaining-pages button {
+  .remaining-pages a {
     transition: none;
   }
 }
@@ -85,25 +51,8 @@
 [data-theme="santi020k-dark"] .remaining-pages .text-brand:not(.section-label) {
   color: hsl(var(--accent));
 }
-/* Preserve reading space when enlarged text makes the card insets too large. */
-@container page-section (width < 20rem) {
-  .remaining-pages :is([data-series-card], [data-speaking-booking]) {
-    padding: 0.75rem;
-  }
-}
 
-/* Speaking: the community impact list and booking notes sit beside their copy only
-   while their surfaces have room in root-relative units. */
+/* The speaking brief sizes its title from this container (styles/pages/speaking.css). */
 [data-speaking-booking] {
   container: speaking-booking / inline-size;
-}
-
-/* Keep complete action labels when text scaling leaves a narrow speaking panel. */
-@container speaking-booking (width < 12rem) {
-  [data-speaking-booking] :is(.site-action-aligned) {
-    padding-inline: 0.25rem;
-  }
-  [data-speaking-booking] .site-action-arrow {
-    display: none;
-  }
 }

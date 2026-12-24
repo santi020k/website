@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   impact:
-    name: Quality v2 impact shadow
+    name: Quality impact shadow
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -25,11 +25,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Install pinned Quality CLI
-        run: |
-          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh -o "$RUNNER_TEMP/install-quality.sh"
-          sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality "v$(cat .quality-version)"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Set up Quality
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
       - name: Set up Node.js for impact regression tests
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -37,12 +34,28 @@ jobs:
           package-manager-cache: false
       - name: Test conservative impact selection
         run: node --test scripts/js/quality-impact.node-test.mjs
+      # Offline: fails when a santi020k tool is outdated, incompatible or deprecated, or when its
+      # setup is missing. The exceptions in quality.yml cover only archived Lumen pins.
+      - name: Check the santi020k tool stack
+        run: quality stack check
+      - name: Lint workflows
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl --fail --location --retry 3 --proto '=https' \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" -o "$archive"
+          echo "$ACTIONLINT_SHA256  $archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/actionlint" actionlint
+          PATH="$RUNNER_TEMP/actionlint:$PATH" quality check --only actionlint --format github
       - name: Plan committed revision without replacing required checks
         env:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CI_HEAD_REF: ${{ github.head_ref }}
         run: |
-          if [[ -z "$CI_BASE_SHA" || "$CI_HEAD_REF" == release/* || "$CI_HEAD_REF" == changeset-release/* ]]; then
+          if [[ -z "$CI_BASE_SHA" || "$CI_HEAD_REF" == release/* ]]; then
             quality impact plan --full --format json > quality-impact-plan.json
           else
             quality impact plan --base "$CI_BASE_SHA" --head HEAD --comparison merge-base --format json > quality-impact-plan.json
@@ -79,7 +92,7 @@ jobs:
 
       - name: Run Astro Doctor on the changed code
         if: steps.changes.outputs.full == 'true' && github.event_name == 'pull_request'
-        uses: santi020k/astro-doctor@69a859a26a22de46a0da6b71cd1e894434d80c1f # v1
+        uses: santi020k/astro-doctor@49c118c4498b8c94b4ea7193e53719cad418c6fe # v2.0.0
         with:
           comment: "false"
           diff-only: "true"
@@ -87,13 +100,19 @@ jobs:
 
       - name: Set up pnpm workspace
         if: steps.changes.outputs.checks == 'true'
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version: 24.x
           # Archive and motion lint and type-check results are Turbo tasks; an unchanged
           # app replays its recorded result instead of running again.
           task-cache-path: .turbo/cache
           task-cache-key: static
+
+      # `test:ci` runs `quality stack check` to hold the archived Lumen pins.
+      - name: Set up Quality
+        if: steps.changes.outputs.checks == 'true'
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
 
       - name: Bind task cache to the resolved runtime
         if: steps.changes.outputs.checks == 'true'
@@ -147,8 +166,9 @@ jobs:
 
       - name: Set up pnpm workspace
         if: steps.changes.outputs.full == 'true'
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version: 24.x
 
       - name: Bind task cache to the resolved runtime
@@ -220,8 +240,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version: 24.x
 
       - name: Download the production build
@@ -273,8 +294,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version: 24.x
 
       - name: Download the production build

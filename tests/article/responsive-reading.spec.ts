@@ -12,7 +12,12 @@ const LONG_TITLE_ARTICLE =
 const openContents = async (page: Page) => {
   const opener = page.locator('[data-project-mobile-toc] [data-toc-summary], [data-post-mobile-toc] [data-toc-summary]')
 
-  if (await opener.isVisible()) await opener.click()
+  if (await opener.isVisible()) {
+    // Before a click, Playwright scrolls WebKit to the page's scroll padding, which can change the
+    // current section. A tap or a key press leaves the page where the reader had it.
+    await opener.focus()
+    await page.keyboard.press('Enter')
+  }
 
   return page.getByRole('navigation', { name: 'Table of contents', exact: true })
 }
@@ -273,6 +278,7 @@ for (const theme of ['light', 'dark'] as const) {
           )
           await expect(page).toHaveURL(/\/$/u)
           await navigateWithClientRouter(page, page.locator('[data-home-writing] a[href="/blog/"]'), '/blog/')
+          await navigateWithClientRouter(page, page.getByRole('link', { name: 'Next page', exact: true }), '/blog/2/')
           await navigateWithClientRouter(
             page,
             page.locator(`[data-blog-row][href="${ECOSYSTEM_ARTICLE}"]`),

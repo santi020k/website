@@ -102,14 +102,12 @@ test.describe('Route coverage smoke tests', () => {
   })
 
   test('first technology filter link from /technologies/ resolves to a technology archive page', async ({ page }) => {
+    // The rows slide in, and a slow machine can press one row and release on the next.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/technologies/')
 
-    const firstTechnologyLink = page
-      .locator('a[href^="/technologies/"]')
-      .filter({
-        hasNotText: 'Back to portfolio'
-      })
-      .first()
+    // The cards in the page opening link to technologies too, but phones hide the outer ones.
+    const firstTechnologyLink = page.locator('[data-technology-item] a[href^="/technologies/"]').first()
     await expect(firstTechnologyLink).toBeVisible()
     await expect(firstTechnologyLink).toHaveAttribute('href', /\/technologies\/[^/]+\/$/)
     await firstTechnologyLink.click()

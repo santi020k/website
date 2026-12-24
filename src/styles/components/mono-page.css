@@ -1,7 +1,7 @@
 @reference "../global.css";
 
 /* ─── v6 studio pages ─────────────────────────────────────────────────────────
- * Shared by every v6 route that is not home, /about/, or /work/: the opening stage
+ * Shared by every v6 route other than home and /about/: the opening stage
  * (MonoStage.astro), section headings (MonoHeading.astro), and the white sheet that rises
  * over the stage on the shared arc. Imported by those components, so it loads only on the
  * routes that use them. docs/monochrome-style-guide.md ("Studio pages") records the pattern.
@@ -26,20 +26,29 @@
 }
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
-/* Slides under the transparent bar and is sized in --mono-rem, like the home stage. */
+/* Slides under the transparent bar and is sized in --mono-rem, like the home stage. The title
+   leads across three of the four columns with the introduction in the fourth; the column marks
+   head the strip below, and the scene stands behind the curve of the next sheet. */
 [data-mono-stage] {
   --u: var(--mono-rem);
   --hero-header: calc(0.75rem + 4rem * var(--mono-bar-zoom));
   position: relative;
   margin-top: calc(-1 * var(--hero-header));
-  padding: calc(var(--hero-header) + clamp(1.5rem, 6vh, 4rem)) 0 calc(var(--mono-arc-max) + 1.5rem);
+  padding: calc(var(--hero-header) + clamp(1.5rem, 5vh, 3.25rem)) 0 calc(var(--mono-arc-max) + 1.5rem);
   background: hsl(var(--surface));
   container: mono-stage / inline-size;
+}
+
+/* The sheet's curve peaks on the stage's last line, so the scene's cards stand on the arc. */
+[data-mono-stage][data-scene] {
+  padding-bottom: var(--mono-arc-max);
 }
 
 [data-mono-stage-grid] {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* A tall introduction adds its height under the title, never above it. */
+  grid-template-rows: auto 1fr;
   align-items: start;
   column-gap: var(--mono-gutter);
   width: 100%;
@@ -49,30 +58,21 @@
 }
 
 [data-mono-stage-lead] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-column: 1 / 3;
-  align-content: start;
-  gap: calc(1 * var(--u));
+  grid-row: 1;
+  grid-column: 1 / 4;
 }
 
 [data-mono-stage] .mono-kicker {
   font-size: calc(0.8125 * var(--u));
 }
 
-[data-mono-stage-aside] {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.875 * var(--u));
-  line-height: 1.6;
-}
-
 [data-mono-stage-intro] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-column: 3 / 5;
+  grid-row: 1 / span 2;
+  grid-column: 4;
   align-content: start;
-  gap: calc(1.5 * var(--u));
-  max-width: calc(36 * var(--u));
+  gap: calc(1.25 * var(--u));
 }
 
 [data-mono-stage-copy] {
@@ -81,31 +81,47 @@
   gap: calc(0.75 * var(--u));
 }
 
+/* A reading width where the introduction takes the whole row; articles and case studies set their own. */
+[data-mono-stage]:not([data-detail-stage]) [data-mono-stage-copy] {
+  max-width: calc(36 * var(--u));
+}
+
 /* The first paragraph is the statement; any others support it in soft ink. */
 [data-mono-stage-copy] > p:first-child {
   color: hsl(var(--ink));
-  font-size: clamp(1.25rem, 1.75vw, calc(1.625 * var(--u)));
+  font-size: calc(1.125 * var(--u));
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   text-wrap: pretty;
 }
 
 [data-mono-stage-copy] > p:not(:first-child) {
   color: hsl(var(--ink-soft));
-  font-size: calc(0.9375 * var(--u));
-  line-height: 1.65;
+  font-size: calc(0.875 * var(--u));
+  line-height: 1.6;
 }
 
 [data-mono-stage-actions] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: calc(0.75 * var(--u)) calc(1.5 * var(--u));
+  gap: calc(0.5 * var(--u)) calc(1.25 * var(--u));
 }
 
 [data-mono-stage-actions] > a {
   max-width: 100%;
+}
+
+/* In the narrow fourth column a long label wraps beside its arrow, which never stands on a line alone. */
+@container mono-stage (width >= 72rem) {
+  [data-mono-stage-actions] > .mono-pill {
+    flex-wrap: nowrap;
+    text-align: start;
+  }
+  [data-mono-stage-actions] > .mono-pill > [data-arrow-exchange] {
+    flex-shrink: 0;
+  }
 }
 
 [data-mono-stage-dots] {
@@ -113,7 +129,7 @@
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
-  margin-block: clamp(2.5rem, 6vh, calc(4.5 * var(--u))) clamp(1.25rem, 3vh, calc(2 * var(--u)));
+  margin-top: clamp(2rem, 5vh, calc(3 * var(--u)));
 }
 
 /* Column marks: the `_` of the `>_` mark, the last one the brand caret, sized like home's and
@@ -137,37 +153,209 @@
   }
 }
 
+/* The marks head the strip's columns: the index under the first three, the facts under the last,
+   in line with the introduction. An index or facts alone take the whole row. */
+[data-mono-stage-strip],
+[data-mono-stage-aside],
+[data-stage-index],
+[data-stage-index] ol {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+[data-mono-stage-strip] {
+  margin-top: calc(0.25 * var(--u));
+  color: hsl(var(--ink));
+  font-size: calc(0.875 * var(--u));
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+[data-mono-stage-aside] {
+  min-width: 0;
+}
+
+[data-mono-stage-aside]:not(:only-child) {
+  grid-column: 1 / 4;
+}
+
+/* Facts under a second row of entries keep a step from it. */
+[data-mono-stage-aside]:has(li:nth-child(7)) {
+  margin-bottom: calc(0.75 * var(--u));
+}
+
+/* Four entries fill the row, one under each mark, and a longer index two; the facts then take a
+   row of their own. */
+[data-mono-stage-aside]:has(li:nth-child(4):last-child, li:nth-child(7)) {
+  grid-column: 1 / -1;
+}
+
+[data-stage-index] ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-stage-index] a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 0 calc(0.5 * var(--u));
+  max-width: 100%;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-stage-index-number] {
+  color: hsl(var(--brand));
+  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-stage-index-label] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The rolling label keeps the baseline of the number and the detail beside it. */
+[data-stage-index-label] [data-roll] {
+  vertical-align: baseline;
+}
+
+[data-stage-index] .mono-count {
+  font-size: 0.75em;
+  line-height: 1;
+  vertical-align: 0.45em;
+}
+
+[data-stage-index-detail] {
+  color: hsl(var(--ink-soft));
+  font-weight: 400;
+}
+
+[data-stage-index] a:is(:hover, [data-current]) [data-stage-index-label] {
+  color: hsl(var(--brand));
+}
+
+:is([data-stage-index], [data-mono-stage-meta]) a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 3px;
+}
+
+/* Totals read as a line of the same strip: the name in soft ink, then its figure. */
+[data-mono-stage-strip] dl {
+  margin: 0;
+}
+
+[data-mono-stage-aside] dl {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+[data-mono-stage-meta] dl {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--u));
+}
+
+[data-mono-stage-strip] dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 calc(0.5 * var(--u));
+  min-height: 2.75rem;
+}
+
+[data-mono-stage-strip] dt {
+  color: hsl(var(--ink-soft));
+  font-weight: 400;
+}
+
+[data-mono-stage-strip] dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 [data-mono-stage-meta] {
   display: flex;
   flex-wrap: wrap;
-  grid-column: 1 / -1;
+  grid-column: 4;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem var(--mono-gutter);
-  margin-bottom: clamp(1.5rem, 4vh, calc(2.5 * var(--u)));
+  gap: 0.125rem calc(1.25 * var(--u));
+  min-width: 0;
+  min-height: 2.75rem;
+  color: hsl(var(--ink-soft));
+}
+
+/* Facts with a row to themselves stand one under each mark; on narrow stages they wrap. */
+@container mono-stage (width >= 52rem) {
+  [data-mono-stage-meta]:only-child,
+  [data-mono-stage-meta]:has(> :nth-child(4)),
+  [data-mono-stage-aside]:has(li:nth-child(7)) + [data-mono-stage-meta],
+  [data-mono-stage-aside]:has(li:nth-child(4):last-child) + [data-mono-stage-meta] {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: start;
+    column-gap: var(--mono-gutter);
+  }
+}
+
+/* Facts alone in the strip keep the line of a link standing beside them. */
+[data-mono-stage-meta]:only-child > :where(span) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* A name, a place, a pair of dates: the first line in ink, what follows it in soft ink. */
+[data-mono-stage-meta] > :where(p) {
+  padding-block: 0.25rem;
   color: hsl(var(--ink));
-  font-size: calc(0.8125 * var(--u));
-  font-weight: 500;
-  line-height: 1.45;
+}
+
+[data-mono-stage-meta] > :where(p) :where(span) {
+  color: hsl(var(--ink-soft));
+  font-weight: 400;
 }
 
 [data-mono-stage-title] {
-  /* The opening's container includes both gutters. Leave room for them when
-     the reader enlarges text and a single word fills the available width. */
-  --stage-word-limit: calc((100cqi - 2 * var(--mono-gutter)) / (var(--title-word) * 0.56));
-  grid-column: 1 / -1;
+  --title-cap: 8;
+  /* Three columns and the two gutters between them: what the title has beside the introduction. */
+  --stage-title-measure: calc(
+    (min(100cqi, var(--mono-measure)) - 5 * var(--mono-gutter)) *
+    0.75 +
+    2 *
+    var(--mono-gutter)
+  );
+  /* The narrowest word limit still leaves room for both gutters when the reader enlarges text. */
+  --stage-word-limit: calc(var(--stage-title-measure) / (var(--title-word) * 0.56));
+  grid-row: 2;
+  grid-column: 1 / 4;
   max-width: 100%;
-  margin: 0;
-  /* The longest word sets the ceiling, so "Desarrollador" still fits (MonoStage --title-word). */
-  font-size: min(calc(9 * var(--u)), 12.5cqi, var(--stage-word-limit));
-  line-height: 0.97;
+  margin: calc(1 * var(--u)) 0 0;
+  font-size: min(
+    calc(var(--title-cap) * var(--u)),
+    max(calc(4.5 * var(--u)), var(--stage-title-measure) / (var(--title-line) * 0.5)),
+    var(--stage-word-limit)
+  );
+  line-height: 0.96;
   letter-spacing: -0.055em;
   overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+[data-mono-stage-line] [data-mono-stage-title] {
+  --title-cap: 11;
 }
 
 [data-mono-stage][data-size="display"] [data-mono-stage-title] {
-  font-size: min(calc(6 * var(--u)), 9cqi, var(--stage-word-limit));
-  line-height: 0.96;
   letter-spacing: -0.05em;
 }
 
@@ -192,67 +380,78 @@
 
 /* Counts beside titles: see the `.mono-count` alignment in partials/mono.css. */
 
-/* Centre: one column, like the /work/ stage. */
-[data-mono-stage][data-layout="center"] {
-  text-align: center;
+/* The scene: a fan of cards (stage-fan.css) or one picture, across the whole stage. */
+[data-mono-stage-scene] {
+  /* The cards stack among themselves; the sheet rises over all of them. */
+  isolation: isolate;
+  overflow-x: clip;
+  margin-top: clamp(1.75rem, 4.5vh, calc(3 * var(--u)));
 }
 
-[data-mono-stage][data-layout="center"] [data-mono-stage-grid] {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  row-gap: 1.25rem;
-}
-
-[data-mono-stage][data-layout="center"]
-  :is([data-mono-stage-lead], [data-mono-stage-intro], [data-mono-stage-meta], [data-mono-stage-title]) {
-  grid-column: 1;
-}
-
-[data-mono-stage][data-layout="center"] [data-mono-stage-lead] {
-  justify-items: center;
-}
-
-[data-mono-stage][data-layout="center"] [data-mono-stage-title] {
-  order: 1;
-}
-
-[data-mono-stage][data-layout="center"] [data-mono-stage-intro] {
-  order: 2;
-  justify-items: center;
-  max-width: calc(40 * var(--u));
-  margin-top: calc(0.75 * var(--u));
-}
-
-[data-mono-stage][data-layout="center"] [data-mono-stage-actions] {
-  justify-content: center;
-}
-
-[data-mono-stage][data-layout="center"] [data-mono-stage-meta] {
-  order: 3;
-  justify-content: center;
-  margin: calc(1.5 * var(--u)) 0 0;
+/* The title takes the whole measure, and the introduction sits under it on the page's halves. */
+@container mono-stage (width < 72rem) {
+  [data-mono-stage-lead],
+  [data-mono-stage-title],
+  [data-mono-stage-intro] {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+  [data-mono-stage-title] {
+    --stage-title-measure: calc(100cqi - 2 * var(--mono-gutter));
+  }
+  [data-mono-stage-intro] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--mono-gutter);
+    margin-top: calc(2 * var(--u));
+  }
+  [data-mono-stage-aside]:not(:only-child),
+  [data-mono-stage-meta] {
+    grid-column: 1 / -1;
+  }
 }
 
 @container mono-stage (width < 52rem) {
-  [data-mono-stage-grid] {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.75rem;
-  }
-  [data-mono-stage-lead],
+  [data-mono-stage-grid],
   [data-mono-stage-intro] {
-    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-stage-title] {
+    font-size: min(calc(8 * var(--u)), 15cqi, var(--stage-word-limit));
   }
   /* One column: the marks keep their own four, as on the home stage on phones. */
   [data-mono-stage-dots] {
     grid-column: 1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-block: 0.75rem 0;
+    margin-top: 1.75rem;
   }
-  [data-mono-stage-meta] {
-    margin-block: 0.5rem 0;
+  /* The strip's entries follow one another and wrap, each a full touch target. */
+  [data-mono-stage-strip],
+  [data-mono-stage-aside],
+  [data-stage-index] {
+    grid-template-columns: minmax(0, 1fr);
   }
-  [data-mono-stage-title] {
-    font-size: min(calc(9 * var(--u)), 15cqi, var(--stage-word-limit));
+  [data-mono-stage-strip] > [data-mono-stage-aside],
+  [data-mono-stage-strip] > [data-mono-stage-meta] {
+    grid-column: 1;
+  }
+  [data-mono-stage-strip] > [data-mono-stage-meta] {
+    display: flex;
+  }
+  /* The count says enough on a phone; the words after it would each take a row. They stay in the
+     link's spoken name, which reads the same at every width. */
+  [data-stage-index-label]:has(.mono-count) + [data-stage-index-detail] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  [data-stage-index] ol,
+  [data-mono-stage-strip] dl {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: calc(1.25 * var(--u));
   }
 }
 

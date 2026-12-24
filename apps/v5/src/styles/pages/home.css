@@ -29,6 +29,13 @@
   gap: 0.75rem 1.5rem;
 }
 
+.studio-home a {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
 [data-home-hero] .maker-hero-actions a {
   font-size: 0.875rem;
 }
@@ -47,16 +54,8 @@
   flex-shrink: 0;
 }
 
-.maker-hero-project:hover strong {
+.maker-hero-index:hover {
   color: hsl(var(--brand));
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25rem;
-}
-
-:root[data-theme="santi020k-dark"] .maker-hero-project:hover strong,
-:root[data-theme="santi020k-dark"] .maker-hero-index:hover {
-  color: hsl(var(--accent));
 }
 
 .maker-hero-project > span {
@@ -70,6 +69,18 @@
   line-height: 1.5;
 }
 
+.maker-hero-project:hover strong {
+  color: hsl(var(--brand));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25rem;
+}
+
+:root[data-theme="santi020k-dark"] .maker-hero-project:hover strong,
+:root[data-theme="santi020k-dark"] .maker-hero-index:hover {
+  color: hsl(var(--accent));
+}
+
 .maker-hero-project strong + span {
   display: block;
   margin-top: 0.25rem;
@@ -77,10 +88,6 @@
   font-size: 0.75rem;
   line-height: 1.7;
   letter-spacing: -0.015em;
-}
-
-.maker-hero-index:hover {
-  color: hsl(var(--brand));
 }
 
 @container home-hero (width < 60rem) {
@@ -475,6 +482,11 @@
   }
 }
 
+.studio-eyebrow > span:first-child {
+  color: var(--studio-emphasis, currentColor);
+  font-variant-numeric: tabular-nums;
+}
+
 [data-client-navigation] [data-home-hero] h1 > span,
 [data-client-navigation] [data-home-hero] [data-hero-plate],
 [data-client-navigation] [data-home-hero] [data-hero-plate]::before,
@@ -551,22 +563,10 @@
   }
 }
 
-.studio-eyebrow > span:first-child {
-  color: var(--studio-emphasis, currentColor);
-  font-variant-numeric: tabular-nums;
-}
-
 .studio-text-link svg {
   width: 1.125rem;
   height: 1.125rem;
   flex-shrink: 0;
-}
-
-.studio-home a {
-  transition:
-    color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
 }
 
 .studio-home a:focus-visible {

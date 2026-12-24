@@ -1,25 +1,29 @@
 ---
 /**
- * Independent projects as a stack of full-width covers, after the reference studio's work
- * list: each card sticks under the bar while the next one slides over it. The cover fills
- * the card, with a running (nn) index, the short description at its foot, and a paper chip
- * with the name and the year mark, as on the home page's client work. Covers are always dark
- * (generate-project-images.mjs), so the white copy reads on every one. On short screens and
- * in print the cards simply follow one another. The first card of each stack lifts Lumen's
- * curtain as it enters, and every cover drifts gently inside its frame as it passes (Lumen's
- * Parallax, at the gentle drift: ±3% under a fixed 1.08 zoom). Both rest without JavaScript,
- * scroll-driven animation support, or with reduced motion.
- * Styles live in styles/pages/projects.css.
+ * Independent projects as a stack of product posters, after the reference studio's work list:
+ * each card takes its project's own color, sets the name at display size, and carries the real
+ * product: its website in a browser window beside its app, or the same site, on a phone. The cards stick under the bar while the next one
+ * slides over, and every covered card leaves its name and year in view as a colored tab, so a
+ * chapter ends with all of its projects on one screen.
+ *
+ * The motion is CSS alone (styles/pages/projects.css): one view timeline on the list tells each
+ * card when it lands and when the next one covers it. Every card says what it opens in words, on
+ * touch screens too, where no pointer label follows the finger: in the strip on narrow posters,
+ * where the copy has no height to spare, and beside the arrow on wide ones. The words repeat the
+ * link's purpose, so they stay out of its accessible name, which keeps the name, year and copy. Without scroll-driven animations, and with
+ * reduced motion, the cards simply cover one another; on short screens, with enlarged text, and
+ * in print they follow one another in a plain column.
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
-import Parallax from '@santi020k/lumen-astro/components/Parallax'
-import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
+import { getProjectDetailCover } from '@/data/project-detail-cover'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { getPortfolioPath } from '@/utils/links'
+import { getProjectPosterInk } from '@/utils/project-brand'
 import { getProjectCoverForUsage } from '@/utils/project-cover'
 
 interface Props {
@@ -35,64 +39,78 @@ const { labelledBy, projects, start = 0 } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = pageTranslator(locale)
 
-const cards = projects.map((project, index) => ({
-  id: project.id,
-  cover: getProjectCoverForUsage(project.data.coverImage, 'hero'),
-  // The cover's own dark field: the card shows it while the cover loads, and narrow cards
-  // extend it below the cover for the copy.
-  surface: project.data.brand.surface,
-  description: project.data.cardDescription ?? project.data.description,
-  href: localizePath(getPortfolioPath(project.id), locale),
-  index: String(start + index + 1).padStart(2, '0'),
-  lang: project.data.contentLocale,
-  title: project.data.title,
-  year: project.data.startingDate.getUTCFullYear()
-}))
+const cards = projects.map((project, index) => {
+  const { brand, cardDescription, contentLocale, coverImage, description, startingDate, title } = project.data
+  const scene = getProjectDetailCover(project)
+  const onPhone = scene?.layout === 'mobile'
+
+  return {
+    description: cardDescription ?? description,
+    href: localizePath(getPortfolioPath(project.id), locale),
+    index: String(start + index + 1).padStart(2, '0'),
+    lang: contentLocale,
+    phone: onPhone ? scene.primary.src : scene?.companion?.src,
+    // A project without a desktop capture shows its cover in the window instead.
+    screen: scene && !onPhone ? scene.primary.src : getProjectCoverForUsage(coverImage, 'hero'),
+    style: [
+      `--i: ${index}`,
+      `--chars: ${title.length}`,
+      `--word: ${Math.max(...title.split(/\s+/u).map(word => word.length))}`,
+      `--poster: ${brand.primary}`,
+      `--poster-ink: ${getProjectPosterInk(brand.primary)}`,
+      `--poster-surface: ${brand.surface}`
+    ].join('; '),
+    title,
+    watch: scene?.layout === 'responsive' ? scene.watch : undefined,
+    year: startingDate.getUTCFullYear()
+  }
+})
 ---
 
 {cards.length > 0 && (
-  <ol aria-labelledby={labelledBy} data-project-stack>
-    {cards.map((card, index) => {
-      const surface = `--card-surface: ${card.surface}`
-      const content = (
-        <Fragment>
-          {card.cover && (
-            <Parallax clip data-project-card-media from={-3} to={3} zoom={1.08}>
-              <Image
-                alt=""
-                src={card.cover}
-                widths={[640, 960, 1280, 1600, 2400]}
-                sizes="(min-width: 120rem) 80vw, (min-width: 100rem) 92rem, 96vw"
-                loading="lazy"
-              />
-            </Parallax>
-          )}
+  <ol aria-labelledby={labelledBy} data-project-stack style={`--count: ${cards.length}`}>
+    {cards.map(card => (
+      <li data-project-stack-item style={card.style}>
+        <a data-mono-cursor={t('page.viewCaseStudy')} data-project-card href={card.href}>
           <span aria-hidden="true" data-project-card-index>({card.index})</span>
-          <div data-project-card-foot>
-            <div class="mono-chip" data-project-card-chip>
-              <h3 lang={card.lang}>{card.title}</h3>
-              <YearMark year={card.year} />
-            </div>
+          <h3 data-project-card-name lang={card.lang}>{card.title}</h3>
+          <span data-project-card-year><YearMark year={card.year} /></span>
+          <span aria-hidden="true" data-project-card-cue>{t('page.viewCaseStudy')} <ArrowExchange direction="right" /></span>
+          <div data-project-card-copy>
             <p data-project-card-description lang={card.lang}>{card.description}</p>
+            <span aria-hidden="true" data-project-card-action>
+              <span data-project-card-action-label>{t('page.viewCaseStudy')}</span>
+              <span data-project-card-arrow><ArrowExchange direction="right" /></span>
+            </span>
           </div>
-        </Fragment>
-      )
-
-      return (
-        <li data-project-stack-item>
-          <a data-mono-cursor={t('page.viewCaseStudy')} data-project-card href={card.href}>
-            {/* Only the first card lifts a curtain: it enters over the sheet. The rest slide over
-                the card before them, so they arrive whole. */}
-            {index === 0 ? (
-              <ScrollReveal animation="curtain" class="mono-frame" data-project-card-frame duration="scene" style={surface}>
-                {content}
-              </ScrollReveal>
-            ) : (
-              <div class="mono-frame" data-project-card-frame style={surface}>{content}</div>
-            )}
-          </a>
-        </li>
-      )
-    })}
+          <div data-project-card-media>
+            <div data-project-card-scene data-phone={card.phone ? '' : undefined}>
+              {card.screen && (
+                <div data-project-card-window>
+                  <span data-project-card-bar><span /><span /><span /></span>
+                  <Image
+                    alt=""
+                    src={card.screen}
+                    widths={[480, 720, 960, 1280, 1920]}
+                    sizes="(min-width: 60rem) 50vw, (min-width: 44rem) 73vw, calc(100vw - 4.5rem)"
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              {card.phone && (
+                <div data-project-card-phone>
+                  <Image alt="" src={card.phone} widths={[240, 360, 480, 720]} sizes="(min-width: 60rem) 16vw, (min-width: 44rem) 19vw, calc(29vw - 2rem)" loading="lazy" />
+                </div>
+              )}
+              {card.watch && (
+                <div data-project-card-watch>
+                  <Image alt="" src={card.watch} widths={[160, 320, 416]} sizes="(min-width: 60rem) 8vw, (min-width: 44rem) 11vw, calc(18vw - 1.25rem)" loading="lazy" />
+                </div>
+              )}
+            </div>
+          </div>
+        </a>
+      </li>
+    ))}
   </ol>
 )}

@@ -14,7 +14,7 @@ export const travelNotesSchema = z.object({
   visitedWhen: z.string().trim().default(''),
   highlights: z.array(z.string().trim().min(1)).default([]),
   wouldReturn: z.enum(['yes', 'maybe', 'no']).nullable().default(null),
+  /** Slug of a published article about this country, linked from its page. */
+  guide: z.string().trim().min(1).optional(),
   language: z.enum(locales).default('en')
 })
-
-export type TravelNotes = z.infer<typeof travelNotesSchema>

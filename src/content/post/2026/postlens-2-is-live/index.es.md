@@ -1,10 +1,11 @@
 ---
 title: "PostLens 2 ya está disponible: un estudio fotográfico más completo"
+seoTitle: "PostLens 2: un estudio fotográfico más completo"
 description: "PostLens 2 está disponible para iPhone y iPad con edición enfocada, retoque local y planificación privada. Publicar en Instagram espera la aprobación de Meta."
 cardDescription: "PostLens 2 ya está en iPhone y iPad. Esto puedes usar hoy y esta es la razón por la que la publicación directa en Instagram sigue sin estar disponible."
 coverImage:
   alt: "Marcos horizontales morados conducen a una foto terminada, con una pequeña puerta de cristal cerrada al final de una conexión separada."
-sourceHash: "12aa9248567e"
+sourceHash: "e8b26c99d26b"
 ---
 
 **PostLens 2 ya está disponible para iPhone y iPad.**

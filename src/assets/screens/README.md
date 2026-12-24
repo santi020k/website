@@ -1,48 +1,62 @@
 # Site screenshots
 
-The home page uses these screens as decorative tiles in `MonoHero.astro`. Case studies
-reuse them with English and Spanish descriptions in `src/data/project-detail-cover.ts`.
+The home page uses project screens in `MonoBuilds.astro`. Case studies reuse them
+with English and Spanish descriptions in `src/data/project-detail-cover.ts`.
 Local builds can preview designs that differ from the public site. Keep the public links
 and release information separate from the preview.
 
 ## Local captures from December 2026
 
-Serve the static build in the sibling repository on localhost. Use Playwright with Chrome,
-reduced motion and a fresh profile. Wait for the fonts and visible images. Capture the first
-viewport at 1440×810 (2×) or 390×844 (3×) and resize to 1920px or 780px wide in WebP at
-quality 85. Use dark mode unless indicated below. Captured December 15 unless noted. The build paths start in the parent folder.
+Serve the static build in the sibling repository on localhost. Use Playwright with Chromium,
+reduced motion and a fresh profile. Wait for the fonts and visible images, then capture the
+first viewport. Every project uses the same two sizes, in WebP at quality 85:
+
+- Desktop: 1440×900 (2×), resized to 1920px wide, in dark mode.
+- Phone: 390×844 (3×), resized to 780px wide. Show the app when the project has one. Otherwise
+  show the same page in light mode, or in dark mode when the site has no light version.
+
+The build paths start in the parent folder. Captures are from December 16 unless noted.
 
 | Asset prefix | Local build | Views |
 | --- | --- | --- |
-| `aaronmgz` | `aaronmgz/apps/web/dist` | Dino Navidad preview. Spanish home and English phone at `/en/`. Only the opening scene. |
-| `auth` | `auth/apps/website/dist` | Home with the two app identities at 1600×900. |
-| `between-contractions` | `betweencontractions/apps/website/dist` | Orbit preview. English home in light mode at 1504×846 and Spanish phone timer at `/es/app/`. |
+| `aaronmgz` | `aaronmgz/apps/web/dist` | Dino Navidad preview in Spanish, on both sizes. Only the opening scene. |
+| `astro-doctor` | `astro-doctor/apps/docs/dist` | Home. |
+| `auth` | `auth/apps/website/dist` | Home with the two app identities. |
+| `between-contractions` | `betweencontractions/apps/website/dist` | Orbit home. The phone is the iPhone app in the simulator, in light mode with no contractions. The watch is the Apple Watch app at 416×496. |
+| `commitprompt` | <https://commitprompt.santi020k.com/> | Home of the released 2.0.0 site. |
 | `coolstead` | `coolstead/apps/website/dist/client` | Home with the cooling module. |
 | `dep-beacon` | `dep-beacon/apps/docs/dist` | Home with the lighthouse. |
-| `doppel` | `doppel/website/dist` | Home with the work and personal Dock badges at 1248×702. |
-| `edge` | `edge/apps/website/dist` | Dark home and light phone with the orange diamond, December 19. |
-| `el-culto` | `el-culto/apps/web/dist` | Fede and Lito on the Spanish home at 1728×972 and English phone at `/en/`, both in light mode. |
-| `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home at 1440×900 and Atlas dashboard at 1440×810, both at quality 80. |
-| `og` | `og/apps/web/dist` | Product preset on the home page at 1600×900 and on the phone. |
-| `pawl` | `pawl/apps/docs/dist` | Home with the installation tabs under the wheel at 1600×900. |
-| `quality` | `quality/apps/site/.astro-dist` | Quality 3 home in dark mode at 1312×738 and phone in light mode. |
-| `roadscore` | `roadscore/apps/web/dist` | Cruise preview. Desktop home and mobile game start screen at `/app/`. |
-| `site` | `site/apps/website/dist` | Dark home and light phone with the indigo page mark, December 19. |
+| `doppel` | `doppel/website/dist` | Home with the two badged Chrome icons. Build with `DOPPEL_PUBLISHED_VERSION` set. |
+| `edge` | `edge/apps/website/dist` | Home with the orange diamond, December 19. |
+| `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. |
+| `pawl` | `pawl/apps/docs/dist` | Home. The opening stays dark in both modes. |
+| `postlens` | `post-lens/apps/website/dist` | Light home. Its phone is the editor in `src/content/project/postlens/`. |
+| `quality` | <https://quality.santi020k.com/> | Home of the released Quality 4 site with the example run, December 23. |
+| `react-js-colombia` | `react-js-colombia/dist` | English home with the finished 2027, December 24. The site has no light version. |
+| `roadscore` | `roadscore/apps/web/.browser-test-dist` | Home. The phone is the game's start screen at `/app/`, from December 15. |
+| `santi020k-theme` | <https://theme.santi020k.com/> | Phone only. |
+| `site` | `site/apps/website/dist` | Home with the indigo page mark, December 19. |
+| `tilde` | `tilde/site/dist` | Home with the v0.5.0 install command and live `src/cache.rs` report. |
+| `vdiff` | `vdiff/apps/website/dist` | Home with the comparison slider on December 20. Both screens show the local site preview. |
 
-The galleries in `src/content/project/` have their own captures. Lumen pairs the light
-Atlas workspace with the iPhone release checklist from its Apple playground. PostLens
-uses the gallery and editor from the local iOS simulator with generated sample photos.
+The Stickers gallery in `src/content/project/stickers/` follows the same two sizes. Its phone
+shows Noah's “¡Al parque!” sticker.
+
+`el-culto` (December 15, 1728×972) and `og` (December 15, 1600×900) keep their earlier
+captures. Retake `og` at the sizes above when its redesign is finished.
+
+The PostLens and Lumen galleries in `src/content/project/` have their own captures, from the
+iOS simulator and the Apple playground.
 
 ## Earlier captures
 
 | Asset | Source |
 | --- | --- |
-| `astro-doctor-home.webp` | <https://doctor.santi020k.com/> from the local Pulse build on Dec 13, 2026. |
 | `pads-home.webp` | <https://pads.com.co/> on Nov 25, 2026 at 1440×900 in dark mode, WebP quality 80. |
-| `santi020k-theme-home.webp` | <https://theme.santi020k.com/> from the local Parallel build on Dec 15, 2026. |
+| `santi020k-theme-home.webp` | <https://theme.santi020k.com/> (v5.0.1) on Dec 16, 2026 at 1440×900 in dark mode. |
 
-The wall reuses the Void and X Games screenshots from their project folders. Void.GG
+The case studies use the Void and X Games screenshots from their project folders. Void.GG
 opens behind an age confirmation, and the archived X Games site was unreachable from the
-capture environment. Smith Commerce appears only as its cover, by request.
+capture environment. Use only the cover for Smith Commerce on the home page, by request.
 
 Recapture when a site's first screen changes noticeably.

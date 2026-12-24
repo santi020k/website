@@ -7,14 +7,15 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import CountryShape from '@/components/pages/travel/CountryShape.astro'
+import { getCountryShape } from '@/components/pages/travel/country-shape'
 import PageLayout from '@/layouts/Base.astro'
 
 import '@/styles/pages/travel-country.css'
 import '@/styles/prose.css'
 
-import Parallax from '@santi020k/lumen-astro/components/Parallax'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
@@ -24,6 +25,10 @@ import { getLocale, localeLanguage, localizePath, sharedTranslator } from '@/i18
 import { countryTranslator } from '@/i18n/country-copy'
 import { pageTranslator } from '@/i18n/page-copy'
 import { getLocalizedTravelCountries, getLocalizedVisitLabel } from '@/i18n/travel'
+import { getCachedPosts } from '@/utils/content'
+import { localizePost } from '@/utils/content-translations'
+import { getPostPath } from '@/utils/links'
+import { getPostSlug } from '@/utils/posts'
 
 export const getStaticPaths = (async () =>
   (await getCountryNotebooks()).map(({ country, entry }) => ({
@@ -51,13 +56,32 @@ const { Content } = await render(entry)
 const hasNarrative = Boolean(entry.body?.replace(/<!--[\s\S]*?-->/gu, '').trim())
 const hasNotes = Boolean(notes.summary || hasNarrative || notes.highlights.length || notes.visitedWhen)
 const personalLanguage = localeLanguage(notes.language)
+// The stage leaves out the score and the return until the notebook has them.
 const score =
-  notes.score === null ? t('notRated') : t('scoreValue', { score: new Intl.NumberFormat(locale).format(notes.score) })
-const wouldReturn = notes.wouldReturn === null ? t('missing') : t(`return.${notes.wouldReturn}`)
+  notes.score === null ? undefined : t('scoreValue', { score: new Intl.NumberFormat(locale).format(notes.score) })
+const wouldReturn = notes.wouldReturn === null ? undefined : t(`return.${notes.wouldReturn}`)
+const guideSource = notes.guide
+  ? (await getCachedPosts()).find(post => getPostSlug(post.id) === notes.guide)
+  : undefined
+
+if (notes.guide && !guideSource) throw new Error(`${entry.id}: no published article matches guide "${notes.guide}".`)
+
+const guide = guideSource && (await localizePost(guideSource, locale))
 const allCountriesHref = `${localizePath('/travel/', locale)}#travel-countries`
 // The next and previous notebooks follow the data order, the same order as the atlas card.
 const slugByCode = new Map((await getCountryNotebooks()).map(({ country: { code }, entry: { id } }) => [code, id]))
 const position = countries.findIndex(item => item.code === country.code)
+
+// The opening: this country's outline in front, between its neighbors in the atlas.
+const stageCards = [-3, -2, -1, 0, 1, 2, 3].flatMap(offset => {
+  const item = countries[(position + offset + countries.length) % countries.length]
+  const outline = item && getCountryShape(item.code)
+  const slug = item && slugByCode.get(item.code)
+
+  return item && outline
+    ? [{ href: offset !== 0 && slug ? localizePath(`/travel/${slug}/`, locale) : undefined, label: item.name, outline }]
+    : []
+})
 
 const adjacentCountries = [
   { kicker: page('page.nextCountry'), offset: 1, direction: 'right' as const },
@@ -97,17 +121,15 @@ const meta = {
     <MonoStage headingId="country-heading" label={`${t('notebook')} · ${country.code}`} title={country.name}>
       <p>{t('introduction')}</p>
       <Fragment slot="actions">
-        <a class="mono-pill" href={allCountriesHref}><RollText>{t('allCountries')}</RollText> <ArrowExchange direction="left" /></a>
+        <a class="mono-pill" href={allCountriesHref}><ArrowExchange direction="left" /> <RollText>{t('allCountries')}</RollText></a>
       </Fragment>
-      <div slot="aside" data-country-cover>
-        <Parallax data-country-cover-shape from={-8} to={4} zoom={1.1}><CountryShape code={country.code} /></Parallax>
-      </div>
-      <dl slot="meta" data-country-facts>
+      <dl slot="aside" data-country-facts>
         <div><dt>{page('v6.profile.travel.visitsColumn')}</dt><dd>{getLocalizedVisitLabel(country, locale)}</dd></div>
         <div><dt>{page('v6.profile.travel.placesColumn')}</dt><dd>{country.places.length}</dd></div>
-        <div><dt>{t('score')}</dt><dd data-country-score data-rated={notes.score !== null}>{score}</dd></div>
-        <div><dt>{t('return')}</dt><dd>{wouldReturn}</dd></div>
+        {score && <div><dt>{t('score')}</dt><dd data-country-score>{score}</dd></div>}
+        {wouldReturn && <div><dt>{t('return')}</dt><dd data-country-return>{wouldReturn}</dd></div>}
       </dl>
+      <StageFan slot="scene" cards={stageCards} shape="photo" />
     </MonoStage>
 
     <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-country-sheet data-mono-sheet-end>
@@ -141,6 +163,12 @@ const meta = {
       <section class="mono-shell" aria-labelledby="country-experience-heading" data-country-experience>
         <MonoHeading headingId="country-experience-heading" label={country.name} size="statement" title={t('experience')}>
           <p>{t('perspective')}</p>
+          {guide && (
+            <a class="mono-text-link" data-country-guide href={localizePath(getPostPath(guide.id), locale)}>
+              <span lang={guide.data.contentLocale === locale ? undefined : guide.data.contentLocale}>{guide.data.title}</span>
+              <ArrowExchange direction="right" />
+            </a>
+          )}
         </MonoHeading>
 
         {/* A description list can only hold its dt/dd groups, so the reveal wraps it. */}

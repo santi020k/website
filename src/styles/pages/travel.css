@@ -6,61 +6,9 @@
  * and the stories invitation. The map keeps its own styles (pages/travel/TravelMap.astro).
  * ─────────────────────────────────────────────────────────────────────────── */
 
-/* Stage: three counts from the notebook data, under the label. */
-[data-travel-counts] {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem var(--mono-gutter);
-  max-width: calc(34 * var(--u));
-  margin: clamp(1.25rem, 4vh, calc(2.5 * var(--u))) 0 0;
-}
-
-[data-travel-counts] > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: start;
-  gap: 0.5rem;
-  min-width: 0;
-  padding-top: 0.875rem;
-  border-top: 1px solid hsl(var(--ink));
-}
-
-[data-travel-counts] dt {
-  color: hsl(var(--ink-soft));
-  font-size: calc(0.8125 * var(--u));
-  line-height: 1.4;
-}
-
-[data-travel-counts] dd {
-  margin: 0;
-  color: hsl(var(--ink));
-  font-size: clamp(2.5rem, 4.5vw, calc(4.25 * var(--u)));
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-}
-
-/* Keep all three figures together and give the longer first label more room on phones. */
-@container mono-stage (width < 30rem) {
-  [data-travel-counts] {
-    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
-    column-gap: 0.75rem;
-    margin-top: 0.5rem;
-  }
-}
-
-@container mono-stage (width < 19rem) {
-  [data-travel-counts] {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.75rem;
-  }
-  [data-travel-counts] > div {
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-    text-align: end;
-  }
+/* The counts share their lowercase labels with running text. */
+[data-travel-counts] dt::first-letter {
+  text-transform: uppercase;
 }
 
 /* ─── Atlas: a night band that rises over the stage on its own arc ──────────── */
@@ -211,12 +159,12 @@
   color: hsl(var(--brand));
 }
 
-[data-travel-row]:hover [data-travel-country-link] {
-  color: hsl(var(--brand));
-}
-
 [data-travel-country-link]:focus-visible {
   outline: none;
+}
+
+[data-travel-row]:hover [data-travel-country-link] {
+  color: hsl(var(--brand));
 }
 
 [data-travel-row]:has([data-travel-country-link]:focus-visible) {
@@ -537,6 +485,11 @@
   pointer-events: none;
 }
 
+/* Neighboring rows share one rule. */
+[data-travel-stories-link] + [data-travel-stories-link]::after {
+  border-top: 0;
+}
+
 [data-travel-stories-link][data-mono-row-fill]::before {
   inset: 0;
 }
@@ -622,9 +575,6 @@
 }
 
 /* ─── Themes, preferences, print ────────────────────────────────────────────── */
-:root[data-theme="santi020k-dark"] [data-travel-counts] > div {
-  border-top-color: hsl(var(--line));
-}
 
 /* On the dark stage the night band needs a faint rim to show its arc, as the footer has. */
 :root[data-theme="santi020k-dark"] [data-travel-band] {

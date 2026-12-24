@@ -20,7 +20,7 @@ or dependencies before implementing them. Reports about separate products belong
 
 ## Local setup
 
-Use Node.js `>=24.0.0` and `pnpm@11.28.13`, as pinned in `package.json`.
+Use Node.js `>=24.0.0` and `pnpm@12.30.1`, as pinned in `package.json`.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -68,7 +68,8 @@ Follow Conventional Commits and the repository's Commitprompt rules. Keep each c
 and complete the [pull request template](.github/pull_request_template.md), including validation
 and visual evidence where relevant. Do not weaken lint, type, audit, or accessibility gates.
 
-The v4 redesign is integrated on `release/v4.0.0`; coordinate release-bound contributions with
-its maintainer. Production changes require reviewed pull requests into `main`. Release metadata
-uses Changesets; follow the [deployment runbook](docs/deployment.md) for the exact versioning,
-GitHub workflow, production smoke checks, and rollback boundaries.
+Release-bound work is integrated on the active `release/*` branch named in `AGENTS.md`; coordinate
+with its maintainer. Production changes require reviewed pull requests into `main`. Release
+metadata uses change files and `quality release` (`pnpm changeset` adds one); follow the
+[deployment runbook](docs/deployment.md) for the exact versioning, GitHub workflow, production
+smoke checks, and rollback boundaries.

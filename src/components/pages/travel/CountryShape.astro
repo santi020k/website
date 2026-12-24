@@ -7,18 +7,16 @@ import { getCountryShape } from './country-shape'
 
 interface Props {
   code: string
-  class?: string | undefined
   [key: `data-${string}`]: string | boolean | undefined
 }
 
-const { class: className, code, ...attributes } = Astro.props
+const { code, ...attributes } = Astro.props
 const shape = getCountryShape(code)
 ---
 
 {shape && (
   <svg
     aria-hidden="true"
-    class:list={[className]}
     data-country-shape={code}
     focusable="false"
     preserveAspectRatio="xMidYMid meet"

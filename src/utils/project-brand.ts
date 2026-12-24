@@ -47,9 +47,8 @@ const hexToRgb = (value: string): RgbColor => {
   }
 }
 
-const rgbToHex = ({ blue, green, red }: RgbColor) => `#${[red, green, blue]
-  .map(channel => Math.round(channel).toString(16).padStart(2, '0'))
-  .join('')}`
+const rgbToHex = ({ blue, green, red }: RgbColor) =>
+  `#${[red, green, blue].map(channel => Math.round(channel).toString(16).padStart(2, '0')).join('')}`
 
 const rgbToHsl = ({ blue, green, red }: RgbColor): HslColor => {
   const r = red / 255
@@ -62,15 +61,15 @@ const rgbToHsl = ({ blue, green, red }: RgbColor): HslColor => {
 
   if (delta === 0) return { hue: 0, lightness, saturation: 0 }
 
-  const saturation = delta / (1 - Math.abs((2 * lightness) - 1))
+  const saturation = delta / (1 - Math.abs(2 * lightness - 1))
   let hue: number
 
   if (max === r) hue = ((g - b) / delta) % 6
-  else if (max === g) hue = ((b - r) / delta) + 2
-  else hue = ((r - g) / delta) + 4
+  else if (max === g) hue = (b - r) / delta + 2
+  else hue = (r - g) / delta + 4
 
   return {
-    hue: ((hue * 60) + 360) % 360,
+    hue: (hue * 60 + 360) % 360,
     lightness,
     saturation
   }
@@ -83,9 +82,7 @@ const getRelativeLuminance = ({ blue, green, red }: RgbColor) => {
     return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4
   }
 
-  return (0.2126 * toLinearChannel(red)) +
-    (0.7152 * toLinearChannel(green)) +
-    (0.0722 * toLinearChannel(blue))
+  return 0.2126 * toLinearChannel(red) + 0.7152 * toLinearChannel(green) + 0.0722 * toLinearChannel(blue)
 }
 
 export const getProjectColorContrast = (first: string, second: string) => {
@@ -97,20 +94,22 @@ export const getProjectColorContrast = (first: string, second: string) => {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
+/** Night or white, whichever reads better over a field of the project's own color. */
+export const getProjectPosterInk = (color: string) =>
+  getProjectColorContrast(color, '#0a0a0a') >= getProjectColorContrast(color, '#ffffff') ? '#0a0a0a' : '#ffffff'
+
 const mixRgb = (color: RgbColor, target: RgbColor, amount: number): RgbColor => ({
-  blue: color.blue + ((target.blue - color.blue) * amount),
-  green: color.green + ((target.green - color.green) * amount),
-  red: color.red + ((target.red - color.red) * amount)
+  blue: color.blue + (target.blue - color.blue) * amount,
+  green: color.green + (target.green - color.green) * amount,
+  red: color.red + (target.red - color.red) * amount
 })
 
 export const getReadableProjectColor = (color: string, background: string) => {
   const normalizedColor = normalizeHex(color)
   const normalizedBackground = normalizeHex(background)
 
-  if (
-    getProjectColorContrast(normalizedColor, normalizedBackground) >=
-    MINIMUM_PROJECT_TEXT_CONTRAST
-  ) return normalizedColor
+  if (getProjectColorContrast(normalizedColor, normalizedBackground) >= MINIMUM_PROJECT_TEXT_CONTRAST)
+    return normalizedColor
 
   const source = hexToRgb(normalizedColor)
   const backgroundLuminance = getRelativeLuminance(hexToRgb(normalizedBackground))
@@ -119,30 +118,25 @@ export const getReadableProjectColor = (color: string, background: string) => {
   for (let amount = 0.05; amount <= 1; amount += 0.05) {
     const candidate = rgbToHex(mixRgb(source, target, amount))
 
-    if (
-      getProjectColorContrast(candidate, normalizedBackground) >=
-      MINIMUM_PROJECT_TEXT_CONTRAST
-    ) return candidate
+    if (getProjectColorContrast(candidate, normalizedBackground) >= MINIMUM_PROJECT_TEXT_CONTRAST) return candidate
   }
 
   return backgroundLuminance > 0.45 ? '#000000' : '#ffffff'
 }
 
-export const getProjectGradientMinimumContrast = (
-  first: string,
-  second: string,
-  background: string
-) => {
+export const getProjectGradientMinimumContrast = (first: string, second: string, background: string) => {
   const firstRgb = hexToRgb(first)
   const secondRgb = hexToRgb(second)
   const normalizedBackground = normalizeHex(background)
 
-  return Math.min(...Array.from({ length: GRADIENT_CONTRAST_SAMPLES + 1 }, (_, index) => {
-    const amount = index / GRADIENT_CONTRAST_SAMPLES
-    const sample = rgbToHex(mixRgb(firstRgb, secondRgb, amount))
+  return Math.min(
+    ...Array.from({ length: GRADIENT_CONTRAST_SAMPLES + 1 }, (_, index) => {
+      const amount = index / GRADIENT_CONTRAST_SAMPLES
+      const sample = rgbToHex(mixRgb(firstRgb, secondRgb, amount))
 
-    return getProjectColorContrast(sample, normalizedBackground)
-  }))
+      return getProjectColorContrast(sample, normalizedBackground)
+    })
+  )
 }
 
 export const getReadableProjectGradientColors = (
@@ -157,7 +151,8 @@ export const getReadableProjectGradientColors = (
   if (
     getProjectGradientMinimumContrast(readableFirst, readableSecond, normalizedBackground) >=
     MINIMUM_PROJECT_TEXT_CONTRAST
-  ) return [readableFirst, readableSecond]
+  )
+    return [readableFirst, readableSecond]
 
   const backgroundLuminance = getRelativeLuminance(hexToRgb(normalizedBackground))
   const target = backgroundLuminance > 0.45 ? '#000000' : '#ffffff'
@@ -172,7 +167,8 @@ export const getReadableProjectGradientColors = (
     if (
       getProjectGradientMinimumContrast(candidateFirst, candidateSecond, normalizedBackground) >=
       MINIMUM_PROJECT_TEXT_CONTRAST
-    ) return [candidateFirst, candidateSecond]
+    )
+      return [candidateFirst, candidateSecond]
   }
 
   return [target, target]

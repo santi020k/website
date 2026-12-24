@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://santi020k.com/">
-    <img src="./public/og/pages/index.webp" alt="Santiago Molina — Engineering Leader and Full-Stack Architect" width="1200" height="630">
+    <img src="./public/og/pages/index.webp" alt="Santiago Molina — Engineering Leader and Full-Stack Architect" width="1200">
   </a>
 </p>
 
@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://github.com/santi020k/website/actions/workflows/build.yml"><img src="https://github.com/santi020k/website/actions/workflows/build.yml/badge.svg" alt="Website quality gate"></a>
   <a href="https://github.com/santi020k/website/actions/workflows/codeql.yml"><img src="https://github.com/santi020k/website/actions/workflows/codeql.yml/badge.svg" alt="CodeQL security analysis"></a>
-  <a href="./docs/lumen-integration.md"><img src="https://img.shields.io/badge/Lumen-6-620AE6?style=flat-square" alt="Built with Lumen 6"></a>
+  <a href="./docs/lumen-integration.md"><img src="https://img.shields.io/badge/Lumen-7-620AE6?style=flat-square" alt="Built with Lumen 7"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-source--available-orange?style=flat-square" alt="Source-available license"></a>
 </p>
 
@@ -76,7 +76,7 @@ _Project artwork generated from this repository._
 | Foundation                    | What it does here                                                                                    |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Astro 7 + TypeScript**      | Static pages, typed content collections, Markdown/MDX, and View Transitions.                         |
-| **Lumen 6 + Tailwind CSS v4** | Accessible Astro primitives, shared semantic tokens, and site-owned editorial composition.           |
+| **Lumen 7 + Tailwind CSS v4** | Accessible Astro primitives, shared semantic tokens, and site-owned editorial composition.           |
 | **Native JavaScript**         | Search, filtering, sharing, and progressive enhancement without a frontend framework runtime.        |
 | **Cloudflare Pages**          | Production deployment from reviewed `main`, with versioned redirects, caching, and security headers. |
 
@@ -85,18 +85,18 @@ Architecture notes, content authoring rules, search, and date handling are colle
 
 ### Developer tools used here
 
-| Project                                                                                                     | Its boundary here                                                                      |
-| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [Lumen UI](https://github.com/santi020k/lumen)                                                              | Astro components, semantic tokens, motion, and public styling hooks.                   |
-| [Santi020k Theme](https://github.com/santi020k/santi020k-theme)                                             | Shared brand tokens and canonical product URLs.                                        |
-| [OG](https://github.com/santi020k/og)                                                                       | Generated social artwork, versioned manifests, and metadata audits.                    |
-| [Pawl](https://github.com/santi020k/pawl)                                                                   | Biome lint and format rules from one standard, with a ratchet that fails new findings. |
-| [Quality](https://github.com/santi020k/quality) / [Commitprompt](https://github.com/santi020k/commitprompt) | Quality v2 hooks, impact shadow plans, and validated Conventional Commits.             |
-| [Astro Doctor](https://github.com/santi020k/astro-doctor)                                                   | Changed-code diagnostics in pull requests.                                             |
+| Project                                                                                                     | Its boundary here                                                                                    |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [Lumen UI](https://github.com/santi020k/lumen)                                                              | Astro components, semantic tokens, motion, and public styling hooks.                                 |
+| [Santi020k Theme](https://github.com/santi020k/santi020k-theme)                                             | Shared brand tokens and canonical product URLs.                                                      |
+| [OG](https://github.com/santi020k/og)                                                                       | Generated social artwork, versioned manifests, and metadata audits.                                  |
+| [Pawl](https://github.com/santi020k/pawl)                                                                   | Biome lint and format rules from one standard, with a ratchet that fails new findings.               |
+| [Quality](https://github.com/santi020k/quality) / [Commitprompt](https://github.com/santi020k/commitprompt) | Quality 4 hooks, impact shadow plans, and validated Conventional Commits.                            |
+| [Astro Doctor](https://github.com/santi020k/astro-doctor)                                                   | Template checks for every Astro app, with a baseline, and changed-code diagnostics in pull requests. |
 
 ## Run it locally
 
-Use **Node.js 24+** and **pnpm 11.28.13**, as declared in `package.json`.
+Use **Node.js 24+** and **pnpm 12.30.1**, as declared in `package.json`.
 
 ```bash
 git clone https://github.com/santi020k/website.git

@@ -17,6 +17,7 @@ import { buildContentSitemapMetadata } from './src/config/content-sitemap'
 import { defaultLocale, locales, stripLocale } from './src/i18n'
 import { codeHighlightingOptions } from './src/plugins/code-highlighting'
 import { externalLinkRel } from './src/plugins/external-link-rel'
+import { postcssHoverPress } from './src/plugins/postcss-hover-press'
 import { rehypeArticleChecklists } from './src/plugins/rehype-article-checklists'
 import { rehypeArticleFigures } from './src/plugins/rehype-article-figures'
 import { rehypeArticleHeadings } from './src/plugins/rehype-article-headings'
@@ -85,6 +86,9 @@ export default defineConfig({
     }),
     mdx()
   ],
+  // Astro's Sharp service, plus crops around a percentage focus point. Astro hashes this name into
+  // every image URL, so it is an alias rather than a path that changes with the checkout.
+  image: { service: { entrypoint: '@/plugins/focus-image-service' } },
   markdown: {
     syntaxHighlight: false,
 
@@ -174,6 +178,8 @@ export default defineConfig({
         }
       }
     },
+    // Hover styles apply to real pointers; touch screens get the same look while a finger is down.
+    css: { postcss: { plugins: [postcssHoverPress()] } },
     plugins: [tailwindcss()]
   },
   env: {

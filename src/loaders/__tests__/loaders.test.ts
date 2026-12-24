@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { projectLookup, selectProjects } from '../projects'
-import { sortTalks, withPublishedPostCount } from '../speaking'
+import { sortTalks } from '../speaking'
 
 describe('project selection', () => {
   const projects = [{ id: 'void' }, { id: 'pads/index' }, { id: 'xgames' }]
@@ -30,18 +30,6 @@ describe('speaking talks', () => {
 
     expect(sortTalks(talks).map(talk => talk.id)).toEqual(['d', 'c', 'a', 'b'])
   })
-
-  test('replaces only the published-writing highlight with the live post count', () => {
-    const highlights = [
-      { label: 'Talks', value: '8' },
-      { label: 'Published writing', value: '0' }
-    ]
-
-    expect(withPublishedPostCount(highlights, 'Published writing', 42)).toEqual([
-      { label: 'Talks', value: '8' },
-      { label: 'Published writing', value: '42' }
-    ])
-  })
 })
 
 describe('résumé skill groups', () => {
@@ -57,7 +45,7 @@ describe('résumé skill groups', () => {
     const groups = getResumeSkillGroups(pageTranslator('es'), technology => evidence.get(getTechnologySlug(technology)))
     const skills = new Map(groups.flatMap(group => group.skills).map(skill => [skill.label, skill.href]))
 
-    expect(groups).toHaveLength(3)
+    expect(groups).toHaveLength(4)
     expect(skills.get('React.js')).toBe('/technologies/react-js/')
     expect(skills.get('REST')).toBe('/portfolio/xgames/')
     expect(skills.get('Next.js')).toBeUndefined()

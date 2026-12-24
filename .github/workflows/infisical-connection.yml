@@ -12,15 +12,7 @@ jobs:
     name: Verify Infisical OIDC
     runs-on: ubuntu-latest
     steps:
-      - name: Authenticate and fetch development secrets
-        uses: Infisical/secrets-action@d2e351f16c6ca20d17c85e6c992e04bdeb64e87d # v1.0.18
+      - uses: santi020k/quality/actions/check-infisical@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
-          method: oidc
           identity-id: ${{ vars.INFISICAL_IDENTITY_ID }}
           project-slug: ${{ vars.INFISICAL_PROJECT_SLUG }}
-          env-slug: dev
-          secret-path: /
-          recursive: true
-
-      - name: Confirm connection
-        run: echo "Infisical OIDC authentication completed successfully."

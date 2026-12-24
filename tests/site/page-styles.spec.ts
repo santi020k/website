@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-// Each route's v6 opening grid: the home stage, the about stage, the /work/ stage, and MonoStage.
+// Each route's v6 opening grid: the home stage and MonoStage.
 const pages = [
   { route: '/', selector: '[data-mono-hero-grid]' },
-  { route: '/about/', selector: '[data-about-stage-grid]' },
-  { route: '/work/', selector: '[data-work-stage-inner]' },
+  { route: '/about/', selector: '[data-mono-stage-grid]' },
+  { route: '/work/', selector: '[data-mono-stage-grid]' },
   { route: '/history/', selector: '[data-mono-stage-grid]' }
 ]
 

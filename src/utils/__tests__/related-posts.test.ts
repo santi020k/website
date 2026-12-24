@@ -8,6 +8,7 @@ interface MockPost {
     draft: boolean
     seriesId?: string
     canonicalUrl?: string
+    syndicatedUrl?: string
   }
 }
 
@@ -18,7 +19,8 @@ const { getCollectionMock } = vi.hoisted(() => ({
 vi.mock('astro:content', () => ({ getCollection: getCollectionMock }))
 
 const post = (id: string, overrides: Partial<MockPost['data']> = {}): MockPost => ({
-  id, data: { tags: ['typescript'], publishDate: new Date('2026-01-01T12:00:00Z'), draft: false, ...overrides }
+  id,
+  data: { tags: ['typescript'], publishDate: new Date('2026-01-01T12:00:00Z'), draft: false, ...overrides }
 })
 
 describe('fresh related writing', () => {
@@ -45,10 +47,20 @@ describe('fresh related writing', () => {
       post('unrelated', { tags: ['travel'] })
     ])
     const { getRelatedPosts } = await import('../content')
-    const options = { currentPostId: 'current', excludeSeriesId: 'current-series', limit: 2, tags: ['typescript', 'auth'] }
+    const options = {
+      currentPostId: 'current',
+      excludeSeriesId: 'current-series',
+      limit: 2,
+      tags: ['typescript', 'auth']
+    }
 
-    expect((await getRelatedPosts(options)).map(p => p.id)).toEqual(['2024/already-recommended/index.md', 'more-related'])
-    expect((await getRelatedPosts({ ...options, excludeUrls: ['/blog/already-recommended/'] })).map(p => p.id)).toEqual(['more-related', 'newer'])
+    expect((await getRelatedPosts(options)).map(p => p.id)).toEqual([
+      '2024/already-recommended/index.md',
+      'more-related'
+    ])
+    expect((await getRelatedPosts({ ...options, excludeUrls: ['/blog/already-recommended/'] })).map(p => p.id)).toEqual(
+      ['more-related', 'newer']
+    )
   })
 
   test('matches local paths and exact canonical destinations despite queries, fragments, encoding, or trailing slashes', async () => {
@@ -59,12 +71,34 @@ describe('fresh related writing', () => {
     ])
     const { getRelatedPosts } = await import('../content')
 
-    expect((await getRelatedPosts({ currentPostId: 'current',
-      tags: ['typescript'],
-      excludeUrls: [
-        'https://santi020k.com/blog/%6cocal?source=ledger#context',
-        'https://medium.com/@author/canonical/?source=ledger#context'
-      ] })).map(p => p.id)).toEqual(['remaining'])
+    expect(
+      (
+        await getRelatedPosts({
+          currentPostId: 'current',
+          tags: ['typescript'],
+          excludeUrls: [
+            'https://santi020k.com/blog/%6cocal?source=ledger#context',
+            'https://medium.com/@author/canonical/?source=ledger#context'
+          ]
+        })
+      ).map(p => p.id)
+    ).toEqual(['remaining'])
+  })
+
+  test('matches the Medium copy of an article that stays canonical here', async () => {
+    getCollectionMock.mockResolvedValue([
+      post('syndicated', { syndicatedUrl: 'https://medium.com/@author/syndicated' }),
+      post('remaining')
+    ])
+    const { getRelatedPosts } = await import('../content')
+    const options = { currentPostId: 'current', tags: ['typescript'] }
+
+    expect((await getRelatedPosts(options)).map(p => p.id)).toEqual(['syndicated', 'remaining'])
+    expect(
+      (await getRelatedPosts({ ...options, excludeUrls: ['https://medium.com/@author/syndicated?source=ledger'] })).map(
+        p => p.id
+      )
+    ).toEqual(['remaining'])
   })
 
   test.each([
@@ -73,15 +107,15 @@ describe('fresh related writing', () => {
     'https://santi020k.com/es/blog/guide/',
     'https://santi020k.com/%65s/blog/%67uide/?source=ledger#context'
   ])('deduplicates same-origin Spanish recommendations before limiting: %s', async href => {
-    getCollectionMock.mockResolvedValue([
-      post('guide', { tags: ['typescript', 'auth'] }),
-      post('remaining')
-    ])
+    getCollectionMock.mockResolvedValue([post('guide', { tags: ['typescript', 'auth'] }), post('remaining')])
 
     const { getRelatedPosts } = await import('../content')
 
-    expect((await getRelatedPosts({ currentPostId: 'current', tags: ['typescript', 'auth'], limit: 1, excludeUrls: [href] }))
-      .map(p => p.id)).toEqual(['remaining'])
+    expect(
+      (
+        await getRelatedPosts({ currentPostId: 'current', tags: ['typescript', 'auth'], limit: 1, excludeUrls: [href] })
+      ).map(p => p.id)
+    ).toEqual(['remaining'])
   })
 
   test('keeps foreign locale paths distinct while matching their exact canonical destination', async () => {
@@ -93,34 +127,50 @@ describe('fresh related writing', () => {
     const { getRelatedPosts } = await import('../content')
     const options = { currentPostId: 'current', tags: ['typescript'], limit: 3 }
 
-    expect((await getRelatedPosts({ ...options,
-      excludeUrls: [
-        'https://example.com/es/blog/guide/',
-        'https://example.com/blog/translated/',
-        'https://example.com/es/blog/local/',
-        '/estate/blog/local/'
-      ] })).map(p => p.id)).toEqual(['foreign', 'foreign-spanish', 'local'])
-    expect((await getRelatedPosts({ ...options,
-      excludeUrls: [
-        'https://example.com/es/blog/translated/?source=ledger#context'
-      ] })).map(p => p.id)).toEqual(['foreign', 'local'])
+    expect(
+      (
+        await getRelatedPosts({
+          ...options,
+          excludeUrls: [
+            'https://example.com/es/blog/guide/',
+            'https://example.com/blog/translated/',
+            'https://example.com/es/blog/local/',
+            '/estate/blog/local/'
+          ]
+        })
+      ).map(p => p.id)
+    ).toEqual(['foreign', 'foreign-spanish', 'local'])
+    expect(
+      (
+        await getRelatedPosts({
+          ...options,
+          excludeUrls: ['https://example.com/es/blog/translated/?source=ledger#context']
+        })
+      ).map(p => p.id)
+    ).toEqual(['foreign', 'local'])
   })
 
   test('does not confuse foreign URLs, archives, topic indexes, or malformed URLs with article destinations', async () => {
     getCollectionMock.mockResolvedValue([post('guide')])
     const { getRelatedPosts } = await import('../content')
 
-    expect((await getRelatedPosts({ currentPostId: 'current',
-      tags: ['typescript'],
-      excludeUrls: [
-        'https://example.com/blog/guide/',
-        '/v4/blog/guide/',
-        '/blog/tags/guide/',
-        '/blog/series/guide/',
-        'https://[',
-        '/blog/%ZZ/',
-        'javascript:alert(1)'
-      ] })).map(p => p.id)).toEqual(['guide'])
+    expect(
+      (
+        await getRelatedPosts({
+          currentPostId: 'current',
+          tags: ['typescript'],
+          excludeUrls: [
+            'https://example.com/blog/guide/',
+            '/v4/blog/guide/',
+            '/blog/tags/guide/',
+            '/blog/series/guide/',
+            'https://[',
+            '/blog/%ZZ/',
+            'javascript:alert(1)'
+          ]
+        })
+      ).map(p => p.id)
+    ).toEqual(['guide'])
   })
 
   test('never fills slots with drafts, scheduled posts, or unrelated articles, even in development', async () => {
@@ -142,21 +192,27 @@ describe('related topic context', () => {
   test('represents both displayed recommendations in the source topic order', async () => {
     const { getRelatedTopics } = await import('../content')
 
-    expect(getRelatedTopics(['accessibility', 'playwright', 'testing', 'developer-experience'], [
-      post('delivery', { tags: ['testing', 'developer-experience'] }),
-      post('doctor', { tags: ['accessibility', 'developer-experience'] })
-    ])).toEqual(['accessibility', 'testing'])
+    expect(
+      getRelatedTopics(
+        ['accessibility', 'playwright', 'testing', 'developer-experience'],
+        [
+          post('delivery', { tags: ['testing', 'developer-experience'] }),
+          post('doctor', { tags: ['accessibility', 'developer-experience'] })
+        ]
+      )
+    ).toEqual(['accessibility', 'testing'])
   })
 
   test('deduplicates topics and fills a spare connection only from displayed posts', async () => {
     const { getRelatedTopics } = await import('../content')
 
-    expect(getRelatedTopics(['react', 'react', 'typescript', 'auth', 'unrelated'], [
-      post('one', { tags: ['react', 'typescript', 'extra'] }),
-      post('two', { tags: ['react', 'auth'] })
-    ])).toEqual(['react', 'typescript'])
-    expect(getRelatedTopics(['react', 'unrelated'], [post('one', { tags: ['react'] })]))
-      .toEqual(['react'])
+    expect(
+      getRelatedTopics(
+        ['react', 'react', 'typescript', 'auth', 'unrelated'],
+        [post('one', { tags: ['react', 'typescript', 'extra'] }), post('two', { tags: ['react', 'auth'] })]
+      )
+    ).toEqual(['react', 'typescript'])
+    expect(getRelatedTopics(['react', 'unrelated'], [post('one', { tags: ['react'] })])).toEqual(['react'])
   })
 
   test('does not invent connections for missing or unrelated recommendations', async () => {

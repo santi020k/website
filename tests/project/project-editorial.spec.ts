@@ -165,6 +165,7 @@ test('shared compositions retain inline code, resource links and product qualifi
     'PhotoKit',
     'PhotosPicker',
     'Vision',
+    'Core ML',
     'Core Image',
     'StoreKit'
   ])

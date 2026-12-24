@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const kind of ['blog', 'portfolio'] as const) {
+for (const kind of ['blog', 'portfolio', 'work'] as const) {
   test(`${kind} previews stay outside the active row and still with reduced motion`, async ({ page, hasTouch }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -15,8 +15,8 @@ for (const kind of ['blog', 'portfolio'] as const) {
     await row.focus()
     await expect(row).toHaveCSS('outline-style', 'solid')
     if (hasTouch) {
-      if (kind === 'blog') await expect(cover).toBeHidden()
-      else await expect(cover).toHaveCSS('position', 'relative')
+      if (kind === 'portfolio') await expect(cover).toHaveCSS('position', 'relative')
+      else await expect(cover).toBeHidden()
       return
     }
     await expect(cover).toHaveCSS('opacity', '1')

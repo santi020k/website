@@ -3,7 +3,7 @@ title: "Between Contractions"
 description: "Creé un temporizador de contracciones tranquilo que prioriza la privacidad para web, iOS, Android, relojes, widgets y coordinación opcional con la pareja en tiempo real."
 cardDescription: "Un temporizador de contracciones tranquilo y privado. Registra cada contracción, revisa tu ritmo y comparte el momento con tu pareja."
 coverImage:
-  alt: "Between Contractions en letras crema sobre fondo ciruela, con una onda color durazno en la w y un punto a juego sobre la i"
+  alt: "El icono de Between Contractions: una onda blanca dentro de un círculo abierto con un punto color durazno, sobre un fondo frambuesa"
 impactMetrics: ["Entregué un temporizador bilingüe para navegador, teléfono, reloj, widget y escritorio", "Mantuve el temporizador principal gratuito, sin anuncios, sin cuenta y con prioridad local", "Separé Partner Sync opcional del historial privado de contracciones del dispositivo"]
 focusAreas:
   - label: "Medición tranquila"
@@ -13,7 +13,7 @@ focusAreas:
   - label: "Partner Sync"
     description: "Coordinación opcional junto al núcleo sin conexión"
 relatedWritingLabels: ["Notas de ingeniería", "Historia del producto"]
-sourceHash: "f23a0d9b1270"
+sourceHash: "ccf9eca1aa29"
 ---
 
 import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
@@ -145,7 +145,7 @@ para las funciones compartidas explícitas, separado del temporizador principal 
   <dt>Apple</dt>
   <dd>
 
-`Swift`, `SwiftUI`, `SwiftData`, `WidgetKit`, `WatchConnectivity` e integraciones nativas del sistema.
+`Swift`, `SwiftUI`, `SwiftData`, `WidgetKit`, `ActivityKit`, `App Intents`, `WatchConnectivity`, `CloudKit` y `StoreKit`.
 
   </dd>
 </div>
@@ -154,7 +154,7 @@ para las funciones compartidas explícitas, separado del temporizador principal 
   <dt>Android</dt>
   <dd>
 
-`Kotlin`, `Jetpack Compose`, `Room`, `Glance` y `Wear OS`.
+`Kotlin`, `Jetpack Compose`, `Room`, `Hilt`, `Glance`, `Wear OS`, `Google Play Billing` y `Firebase Cloud Messaging`.
 
   </dd>
 </div>

@@ -49,7 +49,7 @@ test.describe('localized collection structured data', () => {
     for (const { route, cards, link } of [
       {
         route: '/projects/',
-        cards: '[data-project-stack-item], #archive [data-portfolio-rows] > li',
+        cards: '[data-project-stack-item], :is(#community, #archive) [data-portfolio-rows] > li',
         link: '[data-project-card], [data-portfolio-row]'
       },
       { route: '/work/', cards: '[data-work-row-item]', link: '[data-work-row]' },

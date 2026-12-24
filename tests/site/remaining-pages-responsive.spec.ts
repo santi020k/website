@@ -31,11 +31,14 @@ const openWithTextSize = async (page: Page, route: string, fontSize = '200%') =>
   })
 }
 
-// Both Tailwind and Lumen provide screen-reader-only labels; they are not visible copy.
+// Both Tailwind and Lumen provide screen-reader-only labels; they are not visible copy. Neither are
+// the stage labels a container query hides on phones with the same fully closed clip.
 // Topic rows and article tables scroll intentionally and have separate keyboard coverage.
 const expectVisibleCopyOnScreen = async (root: Locator) => {
   const clipped = await root.evaluate(element => {
     const failures: string[] = []
+    const isScreenReaderOnly = (copy: Element | null): boolean =>
+      copy !== null && (getComputedStyle(copy).clipPath === 'inset(50%)' || isScreenReaderOnly(copy.parentElement))
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
     let node = walker.nextNode()
     while (node) {
@@ -48,7 +51,8 @@ const expectVisibleCopyOnScreen = async (root: Locator) => {
         text &&
         !inScrollingRegion &&
         parent?.checkVisibility() &&
-        !parent.closest('.sr-only, .ui-sr-only, script, style, [hidden], [data-read-pill]')
+        !parent.closest('.sr-only, .ui-sr-only, script, style, [hidden], [data-read-pill]') &&
+        !isScreenReaderOnly(parent)
       ) {
         const range = document.createRange()
         range.selectNodeContents(node)
@@ -316,7 +320,7 @@ for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/work/')
-    const broken = await page.locator('.work-heading, [data-work-row-title]').evaluateAll(headings => {
+    const broken = await page.locator('#work-heading, [data-work-row-title]').evaluateAll(headings => {
       const words = ['Selected', 'work', 'Smith', 'Commerce']
       return headings.flatMap(heading => {
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
@@ -378,7 +382,7 @@ for (const [width, layout] of [
 }
 
 for (const width of [1024, 1440]) {
-  test(`Speaking keeps its speaker profile row above the desktop title at ${width}px`, async ({ page }) => {
+  test(`Speaking keeps its speaker profile row under the desktop title at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/speaking/', '100%')
@@ -386,9 +390,28 @@ for (const width of [1024, 1440]) {
     const profile = await page.getByRole('complementary', { name: 'Speaker profile' }).boundingBox()
     expect(heading).not.toBeNull()
     expect(profile).not.toBeNull()
-    // The profile is the stage's meta row: it spans the sheet under the column marks, above the title.
-    expect((profile?.y ?? Number.POSITIVE_INFINITY) + (profile?.height ?? 0)).toBeLessThanOrEqual(heading?.y ?? 0)
+    // The profile stands in the stage's strip: it spans the column marks, under the title.
+    expect(profile?.y ?? 0).toBeGreaterThanOrEqual((heading?.y ?? Number.POSITIVE_INFINITY) + (heading?.height ?? 0))
     expect(profile?.width).toBeGreaterThanOrEqual((heading?.width ?? Number.POSITIVE_INFINITY) - 1)
+    await expectVisibleCopyOnScreen(page.locator('main'))
+  })
+}
+
+for (const route of ['/projects/', '/portfolio/', '/blog/', '/speaking/', '/work-with-me/', '/es/projects/']) {
+  test(`${route} names the page before its index and actions on a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await openWithTextSize(page, route, '100%')
+
+    const stage = page.locator('[data-mono-stage]').first()
+    const title = await stage.getByRole('heading', { level: 1 }).boundingBox()
+    const firstLink = await stage.getByRole('link').first().boundingBox()
+
+    expect(title).not.toBeNull()
+    expect(firstLink).not.toBeNull()
+    // The whole title fits the first screen, above every link in the stage.
+    expect((title?.y ?? Number.POSITIVE_INFINITY) + (title?.height ?? 0)).toBeLessThanOrEqual(firstLink?.y ?? 0)
+    expect(title?.y).toBeLessThan(844 / 2)
     await expectVisibleCopyOnScreen(page.locator('main'))
   })
 }

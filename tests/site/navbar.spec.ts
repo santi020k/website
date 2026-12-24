@@ -280,6 +280,46 @@ test('the phone menu labels only the exact route as Current', async ({ page }) =
   await expect(navigation.locator('a[href="/about/"] .site-mobile-nav-current')).toBeVisible()
 })
 
+test('the phone menu stays open while the page finishes loading', async ({ page }) => {
+  let releaseImages: (() => void) | undefined
+  const imagesReady = new Promise<void>(resolve => {
+    releaseImages = resolve
+  })
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.route(/\.(?:avif|jpe?g|png|webp)$/u, async route => {
+    await imagesReady
+    await route.continue()
+  })
+
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await openMobileMenu(page)
+    expect(await page.evaluate(() => document.readyState)).toBe('interactive')
+    // The browser fires `pageshow` after `load`, once Astro has reported the page as loaded.
+    const loaded = page.evaluate(
+      () =>
+        new Promise<void>(resolve => {
+          window.addEventListener(
+            'pageshow',
+            () => {
+              requestAnimationFrame(() => resolve())
+            },
+            { once: true }
+          )
+        })
+    )
+
+    releaseImages?.()
+    await loaded
+    // A closing menu says so at once, before it slides away.
+    expect(await page.locator('[data-mobile-nav-toggle]').getAttribute('aria-expanded')).toBe('true')
+    await expect(page.locator('#mobile-nav')).toBeVisible()
+  } finally {
+    releaseImages?.()
+  }
+})
+
 test('the open menu keeps header utilities and close reachable by keyboard', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })

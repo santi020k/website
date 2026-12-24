@@ -1,9 +1,10 @@
-import { getLumenIcon, type LumenIconName, type LumenIconNode } from '@santi020k/lumen-core'
+import { getLumenIcon, type LumenIconName } from '@santi020k/lumen-core/icons'
 import type { Element, ElementContent, Root } from 'hast'
 import type { Plugin } from 'unified'
 
 import { articleTranslator } from '../i18n/article-copy'
 import { arrowSymbolId } from '../utils/arrow-sprite'
+import { element, iconNode, text } from './hast'
 
 interface Reference {
   paragraph: Element
@@ -20,16 +21,6 @@ const referenceLabels = {
   'Another series': 'article.references.anotherSeries'
 } as const
 
-const element = (tagName: string, properties: Element['properties'], children: ElementContent[]): Element => ({
-  type: 'element', tagName, properties, children
-})
-
-const text = (value: string): ElementContent => ({ type: 'text', value })
-
-const iconNode = ([tagName, attributes, children = []]: LumenIconNode): Element => element(
-  tagName, { ...attributes }, children.map(iconNode)
-)
-
 const iconAttributes = {
   ariaHidden: 'true',
   focusable: 'false',
@@ -41,20 +32,28 @@ const iconAttributes = {
   viewBox: '0 0 24 24'
 }
 
-const icon = (name: LumenIconName): Element => element('svg', { ...iconAttributes }, getLumenIcon(name)?.node.map(iconNode) ?? [])
+const icon = (name: LumenIconName): Element =>
+  element('svg', { ...iconAttributes }, getLumenIcon(name)?.node.map(iconNode) ?? [])
 
 // Reference the base layout's shared arrow symbol (ArrowSprite) instead of repeating its paths.
-const arrowGlyph = (direction: 'right' | 'up-right'): Element => element('svg', { ...iconAttributes }, [
-  element('use', { href: `#${arrowSymbolId(direction)}` }, [])
-])
+const arrowGlyph = (direction: 'right' | 'up-right'): Element =>
+  element('svg', { ...iconAttributes }, [element('use', { href: `#${arrowSymbolId(direction)}` }, [])])
 
 // Match ArrowExchange's decorative track for Markdown-generated links.
-const arrowExchange = (direction: 'right' | 'up-right'): Element => element('span', {
-  ariaHidden: 'true', dataArrowExchange: direction
-}, [element('span', { dataArrowTrack: '' }, [
-  element('span', { dataArrowGlyph: '' }, [arrowGlyph(direction)]),
-  element('span', { dataArrowGlyph: '', dataArrowIncoming: '' }, [arrowGlyph(direction)])
-])])
+const arrowExchange = (direction: 'right' | 'up-right'): Element =>
+  element(
+    'span',
+    {
+      ariaHidden: 'true',
+      dataArrowExchange: direction
+    },
+    [
+      element('span', { dataArrowTrack: '' }, [
+        element('span', { dataArrowGlyph: '' }, [arrowGlyph(direction)]),
+        element('span', { dataArrowGlyph: '', dataArrowIncoming: '' }, [arrowGlyph(direction)])
+      ])
+    ]
+  )
 
 const readReference = (paragraph: Element): Reference | undefined => {
   // Only explicitly labeled standalone references opt in.
@@ -67,7 +66,10 @@ const readReference = (paragraph: Element): Reference | undefined => {
 
   if (!link.children.every(child => child.type === 'text')) return
 
-  const label = link.children.map(child => child.value).join('').trim()
+  const label = link.children
+    .map(child => child.value)
+    .join('')
+    .trim()
   const href = link.properties.href
 
   if (typeof href !== 'string' || !/^(?:\/(?!\/)|https?:\/\/)/u.test(href)) return
@@ -107,10 +109,13 @@ const readReference = (paragraph: Element): Reference | undefined => {
 }
 
 const createLedger = (
-  references: Reference[], label: string, ariaLabel: string, t: ReturnType<typeof articleTranslator>
+  references: Reference[],
+  label: string,
+  ariaLabel: string,
+  t: ReturnType<typeof articleTranslator>
 ): Element => {
   const rows = references.map(({ link, kind, title, source }) => {
-    const titleContent = [text(title)]
+    const titleContent: ElementContent[] = [text(title)]
 
     if (source) titleContent.push(element('span', { dataReferenceSource: '' }, [text(source)]))
 
@@ -125,16 +130,22 @@ const createLedger = (
     return element('li', {}, [link])
   })
 
-  return element('nav', {
-    ariaLabel, className: ['not-prose'], dataArticleReferences: ''
-  }, [
-    element('div', { dataReferenceHeader: '' }, [
-      element('p', {}, [text(label)]),
-      element('span', { ariaHidden: 'true', dataReferenceRule: '' }, []),
-      icon('waypoints')
-    ]),
-    element('ul', { role: 'list' }, rows)
-  ])
+  return element(
+    'nav',
+    {
+      ariaLabel,
+      className: ['not-prose'],
+      dataArticleReferences: ''
+    },
+    [
+      element('div', { dataReferenceHeader: '' }, [
+        element('p', {}, [text(label)]),
+        element('span', { ariaHidden: 'true', dataReferenceRule: '' }, []),
+        icon('waypoints')
+      ]),
+      element('ul', { role: 'list' }, rows)
+    ]
+  )
 }
 
 /** Reuse one static ledger for opening references and explicitly authored closing series connections. */
@@ -150,7 +161,12 @@ export const rehypeArticleReferences: Plugin<[], Root> = () => (tree, file) => {
   const closing = last?.type === 'element' ? readReference(last) : undefined
 
   if (closing?.kind === 'Another series') {
-    const connection = createLedger([closing], t('article.references.relatedReading'), t('article.references.relatedReading'), t)
+    const connection = createLedger(
+      [closing],
+      t('article.references.relatedReading'),
+      t('article.references.relatedReading'),
+      t
+    )
 
     connection.properties.dataSeriesConnection = ''
 
@@ -167,7 +183,9 @@ export const rehypeArticleReferences: Plugin<[], Root> = () => (tree, file) => {
   })
 
   const recommendations = [...references, ...(closing?.kind === 'Another series' ? [closing] : [])]
-  const recommendationUrls = recommendations.flatMap(({ kind, link }) => kind !== 'Repository' && typeof link.properties.href === 'string' ? [link.properties.href] : [])
+  const recommendationUrls = recommendations.flatMap(({ kind, link }) =>
+    kind !== 'Repository' && typeof link.properties.href === 'string' ? [link.properties.href] : []
+  )
 
   if (recommendationUrls.length > 0) {
     file.data.astro ??= { frontmatter: {} }
@@ -179,9 +197,19 @@ export const rehypeArticleReferences: Plugin<[], Root> = () => (tree, file) => {
 
   if (references.length === 0) return
 
-  const order: Record<Reference['kind'], number> = { 'Related guide': 0, Repository: 1, 'Earlier article': 2, 'Another series': 3 }
+  const order: Record<Reference['kind'], number> = {
+    'Related guide': 0,
+    Repository: 1,
+    'Earlier article': 2,
+    'Another series': 3
+  }
   const paragraphs = new Set(references.map(reference => reference.paragraph))
-  const ledger = createLedger(references.sort((a, b) => order[a.kind] - order[b.kind]), t('article.references.withGuide'), t('article.references.ariaLabel'), t)
+  const ledger = createLedger(
+    references.sort((a, b) => order[a.kind] - order[b.kind]),
+    t('article.references.withGuide'),
+    t('article.references.ariaLabel'),
+    t
+  )
 
   tree.children = tree.children.filter(node => node.type !== 'element' || !paragraphs.has(node))
 

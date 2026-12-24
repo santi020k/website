@@ -341,13 +341,10 @@ test('viewer controls reconnect after client navigation and Back', async ({ page
 
   await viewer.getByRole('button', { name: /^View larger:/u }).click()
   await viewer.getByRole('button', { name: 'Close', exact: true }).click()
-  await Promise.all([
-    waitForPageLoad(page, '/portfolio/void/'),
-    page
-      .locator('[data-case-related-list]')
-      .getByRole('link', { name: /^Void\.GG\b/u })
-      .click()
-  ])
+  const related = page.locator('[data-case-related-card]').first()
+  const destination = (await related.getAttribute('href')) ?? ''
+
+  await Promise.all([waitForPageLoad(page, destination), related.click()])
   await expect(page.locator('[data-product-previews] project-preview-viewer')).toHaveCount(0)
   await Promise.all([waitForPageLoad(page, route), page.goBack()])
   await viewer.getByRole('button', { name: /^View larger:/u }).click()

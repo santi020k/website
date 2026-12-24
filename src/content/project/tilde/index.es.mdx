@@ -1,0 +1,220 @@
+---
+title: "Tilde"
+seoTitle: "Tilde: corrector ortográfico para código y documentación"
+description: "Creé un corrector ortográfico nativo en Rust para código fuente y documentación. tilde 0.5.0 se distribuye como un solo binario con 10 diccionarios de código integrados, 33 idiomas instalables y un importador de cspell para la terminal y CI."
+cardDescription: "Un corrector ortográfico rápido que lee código. Un binario en Rust con diccionarios integrados, 33 idiomas instalables y salida para CI."
+impactMetrics: [
+  "Revisa 129 archivos (~45 000 líneas) en 0.05 segundos sin caché, 37 veces más rápido que cspell en el mismo repositorio",
+  "Integra 10 diccionarios FST compilados y admite 33 idiomas instalables verificados con SHA-512 sin necesidad de Node",
+  "Distribuye binarios con suma de comprobación verificada para macOS, Linux y Windows con salida legible, JSON y anotaciones de GitHub"
+  ]
+coverImage:
+  alt: "El icono de tilde: un cursor de bloque de terminal blanco con borde inferior ondulado y una t monoespaciada en azul cobalto sobre un fondo cobalto"
+focusAreas:
+  - label: "Revisión pensada para código"
+    description: "Divide camelCase y acrónimos mientras omite URLs, hashes y secuencias de escape"
+  - label: "35 idiomas"
+    description: "Dos variantes de inglés integradas y 33 idiomas instalables en caché local"
+  - label: "CI sin dependencias"
+    description: "Un solo binario nativo en Rust con salida legible, JSON y anotaciones de GitHub"
+relatedWritingLabels: ["Notas de lanzamiento", "Integración con Quality"]
+sourceHash: "35765c25db13"
+---
+
+import ProjectArchitectureBrief from '@/components/project/ProjectArchitectureBrief.astro'
+import ProjectCapabilityEntry from '@/components/project/ProjectCapabilityEntry.astro'
+import ProjectCapabilitySpread from '@/components/project/ProjectCapabilitySpread.astro'
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPrincipleClose from '@/components/project/ProjectPrincipleClose.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+{/* cspell:words col·lecció cspell FST kwargs lecció Prefrences Reqest TrieXv3 */}
+
+<ProjectContextLead projectId="tilde" headingId="a-spell-checker-that-reads-code">
+
+## Un corrector ortográfico que lee código
+
+Creé `tilde` porque la revisión ortográfica era el último paso lento y dependiente de Node en repositorios donde todo lo demás ya corría de forma nativa dentro de [Quality](/es/portfolio/quality/).
+
+Los errores en el código fuente rara vez se parecen a los de un texto normal. Se esconden dentro de identificadores como `getUserPrefrences` y `HTTPReqestError`, rodeados de URLs, resúmenes SHA, colores hexadecimales y secuencias de escape. Detectarlos bien exige un analizador que entienda cómo se escribe el código y diccionarios que sigan la extensión de cada archivo.
+
+El nombre viene del propio signo `~`: en un diccionario reemplaza la palabra que se define y, debajo de una palabra, una fila de ellos te invita a mirar otra vez. El icono dibuja un cursor de bloque de terminal cuyo borde inferior se ondula en esa misma tilde ortográfica, con una `t` monoespaciada recortada en el centro.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Funciones", href: "#what-i-built" },
+    { label: "Aspectos técnicos", href: "#technical-highlights" },
+    { label: "Resultados", href: "#results" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="tilde"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Objetivos
+
+</ProjectSectionHeading>
+
+<ProjectIntentBrief labelledBy="goals">
+
+<li>
+
+**Hacer la revisión ortográfica tan rápida que pueda ejecutarse en todas partes** sin esperar el arranque de Node ni cachés calientes.
+
+</li>
+
+<li>
+
+**Leer el código como código** dividiendo `camelCase`, acrónimos y palabras compuestas mientras ignora tokens generados por máquinas.
+
+</li>
+
+<li>
+
+**Mantener las verificaciones estrictamente sin conexión** mientras deja 33 idiomas adicionales a un comando verificado de distancia cuando un repositorio los necesita.
+
+</li>
+
+<li>
+
+**Ofrecer una salida clara desde `cspell`** con importación automática de configuración, directivas en comentarios compatibles e informes honestos sobre todo lo que no se tradujo.
+
+</li>
+
+</ProjectIntentBrief>
+
+<ProjectSectionHeading>
+
+### Qué construí
+
+</ProjectSectionHeading>
+
+<ProjectCapabilitySpread labelledBy="what-i-built">
+
+<ProjectCapabilityEntry number={1} title={"Tokenización pensada para código"}>
+
+divide identificadores en `camelCase` y secuencias de acrónimos (`parseHTMLNode`, `HTTPReqestError`), reconoce plurales de acrónimos (`URLs`) y compuestos (`pageerror`), y omite URLs, correos, UUIDs, valores hexadecimales, cadenas base64 y claves aleatorias.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={2} title={"Diez diccionarios integrados"}>
+
+incrusta `en`, `en-gb`, `software`, `web`, `npm`, `rust`, `swift`, `kotlin`, `python` y `shell` dentro del propio binario. `software` se aplica siempre y los diccionarios de cada lenguaje se activan según la extensión del archivo, de modo que `kwargs` pasa en Python sin contaminar Markdown.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={3} title={"33 idiomas instalables en 0.5.0"}>
+
+desde vasco y catalán hasta alemán, noruego, portugués, español y vietnamita. `tilde add es` instala un idioma y lo añade a `tilde.toml`, `tilde install` prepara la caché del equipo o de CI, y `tilde languages` muestra disponibilidad y licencias.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={4} title={"Configuración por alcance y sobrescrituras"}>
+
+con un archivo `tilde.toml` opcional que usa sintaxis `.gitignore`, filtros de `[files]` para incluir, excluir o revisar archivos ocultos, políticas de `require-accents`, listas propias o archivos `trie` de `cspell`, y bloques `[[overrides]]` que reemplazan `languages` por carpeta.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={5} title={"Migración desde cspell"}>
+
+mediante `tilde import`, que convierte configuraciones de `cspell` y scripts de `package.json` en `tilde.toml`, conserva la política de acentos, sigue respetando los comentarios `cspell:` junto a `tilde:` e informa cada opción que quedó fuera.
+
+</ProjectCapabilityEntry>
+
+<ProjectCapabilityEntry number={6} title={"Salida legible para CI y Quality"}>
+
+con `--format human` (con sugerencias a una edición de distancia), `--format github` para anotaciones en pull requests, `--format json` con un resumen final que permite detectar salidas truncadas, y `tilde words` para revisar palabras desconocidas por frecuencia.
+
+</ProjectCapabilityEntry>
+
+</ProjectCapabilitySpread>
+
+<ProjectSectionHeading>
+
+### Aspectos técnicos
+
+</ProjectSectionHeading>
+
+<ProjectArchitectureBrief>
+
+<div>
+  <dt>Transductores de estados finitos compilados</dt>
+  <dd>
+
+Los diccionarios integrados e instalables se compilan en conjuntos `fst` compactos. Las listas grandes que superan los cien millones de formas se compilan en lotes comprimidos y se combinan sin agotar la memoria.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Descargas verificadas, revisiones sin red</dt>
+  <dd>
+
+Cada versión fija una versión exacta de `@cspell/dict-*` y su suma SHA-512 por idioma. `tilde install` descarga directo del registro de npm sin Node y guarda los archivos `.fst` en caché para todos tus repositorios; `tilde check` nunca usa la red y sale con código `2` si falta un idioma.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Análisis con ruta rápida</dt>
+  <dd>
+
+Los archivos se recorren en paralelo respetando `.gitignore` y omitiendo binarios. Las expresiones regulares de exclusión y los filtros de texto de máquina solo corren en archivos que tienen candidatos desconocidos, así que los archivos limpios terminan rápido.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Rust seguro y binarios portables</dt>
+  <dd>
+
+Escrito en Rust 2024 con `unsafe_code = "forbid"`, distribuye binarios verificados con SHA-256 para macOS, Linux y Windows mediante `install.sh` o `cargo install --tag v0.5.0 --locked`.
+
+  </dd>
+</div>
+
+<div>
+  <dt>Soporte para acentos y variantes regionales</dt>
+  <dd>
+
+Permite exigir u omitir acentos (`require-accents = false`), sugiere correcciones acentuadas, lee completas palabras catalanas con punto volado como `col·lecció`, y resuelve códigos locales o nombres de `cspell` como `de_DE`, `no` y `sr-Latn-RS`.
+
+  </dd>
+</div>
+
+</ProjectArchitectureBrief>
+
+<ProjectSectionHeading>
+
+### Resultados
+
+</ProjectSectionHeading>
+
+- **0.05 segundos en 129 archivos** (~45 000 líneas) del repositorio de `quality` sin caché, frente a 1.85 segundos de `cspell`.
+- **35 idiomas compatibles en `0.5.0`** (2 variantes de inglés integradas y 33 idiomas instalables con suma verificada) sin llevar Node a repositorios que no usan JavaScript.
+- **Integración nativa con Quality**: Quality 4 detecta `tilde.toml` automáticamente, y Quality 3 lo ejecuta como tarea con anotaciones de GitHub.
+- **Migración transparente desde `cspell`** con `tilde import`, manteniendo funcionando desde el primer día los comentarios existentes.
+
+<ProjectSectionHeading>
+
+### Por qué importa
+
+</ProjectSectionHeading>
+
+<ProjectPrincipleClose lead={"Un corrector ortográfico solo se queda activo cuando termina antes de que notes que corrió."}>
+
+Si revisar la ortografía exige instalar otro entorno de ejecución o esperar dos segundos en cada commit, los equipos terminan apagándolo en silencio.
+
+</ProjectPrincipleClose>
+
+`tilde` convierte la ortografía en una sola comprobación nativa que entiende identificadores, respeta varios idiomas dentro del mismo repositorio y encaja directo en los hooks locales y en CI.

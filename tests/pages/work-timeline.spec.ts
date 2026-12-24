@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { highlight } from '../helpers/touch'
 
 const companies = [
   'Smith Commerce',
@@ -135,11 +136,13 @@ test('the career rows answer hover and keyboard focus', async ({ page, browserNa
   const resting = await title.evaluate(element => getComputedStyle(element).color)
   const neighbourResting = await neighbour.evaluate(element => getComputedStyle(element).color)
 
-  await links.nth(2).hover()
+  const release = await highlight(links.nth(2))
+
   await expect.poll(() => title.evaluate(element => getComputedStyle(element).color)).not.toBe(resting)
   // The other rows step back while one is read.
   await expect.poll(() => neighbour.evaluate(element => getComputedStyle(element).color)).not.toBe(neighbourResting)
 
+  await release()
   await page.mouse.move(0, 0)
   await links.nth(2).focus()
   await expect(links.nth(2)).toHaveCSS('outline-style', 'solid')

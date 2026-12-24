@@ -21,7 +21,7 @@ small choices that every application had to rediscover.
 That system now includes [Lumen UI](/portfolio/lumen-ui/),
 [`@santi020k/eslint-config-basic`](/portfolio/eslint-config-basic/),
 [Quality](/portfolio/quality/), [Astro Doctor](/blog/astro-doctor-announcement/),
-[Commitprompt](https://github.com/santi020k/commitprompt), [Dep Beacon](/portfolio/dep-beacon/),
+[Commitprompt](/portfolio/commitprompt/), [Dep Beacon](/portfolio/dep-beacon/),
 [`@santi020k/og`](/portfolio/og/), [Santi020k Theme](/portfolio/santi020k-theme/), and a public,
 experimental authentication package that is still being validated in real applications.
 

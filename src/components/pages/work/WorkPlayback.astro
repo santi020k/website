@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets'
+/**
+ * The career replay on /work/'s night band: every role as a bar on one time axis, a playhead, a
+ * year on odometer reels, and a spotlight on the role in play. On larger screens with motion
+ * allowed, it fills the screen and holds still while the scroll plays the career forward, one
+ * role at a time (work-playback.ts); then the sheet with the toolkit climbs over it. Phones play it once
+ * when it comes into view; reduced motion and no JavaScript show the finished chart with the
+ * current role in the spotlight. The board repeats what the rows above say, so assistive
+ * technology hears one caption and reads the rows instead.
+ */
+import type { CollectionEntry } from 'astro:content'
+
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import { getLocale } from '@/i18n'
+import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
+import { pageTranslator } from '@/i18n/page-copy'
+import {
+  accentOnNight,
+  axisPosition,
+  byCareerStart,
+  careerAxis,
+  careerDuration,
+  labelSide
+} from '@/loaders/career-playback'
+import { getFormattedDate } from '@/utils/date'
+
+import '@/styles/components/work-playback.css'
+
+interface Props {
+  /** Professional entries already localized for the page. */
+  projects: CollectionEntry<'project'>[]
+  /** The id of the section the skip link moves to. */
+  skipTo: string
+}
+
+const { projects, skipTo } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = pageTranslator(locale)
+const tc = collectionTranslator(locale)
+const dateLocale = locale === 'es' ? 'es-419' : 'en-US'
+const now = new Date()
+const monthYear = (date: Date) =>
+  getFormattedDate(date, { day: undefined, month: 'short', year: 'numeric' }, dateLocale)
+const shortYear = (date: Date) => `’${String(date.getUTCFullYear()).slice(-2)}`
+
+const ordered = byCareerStart(
+  projects.map(project => ({ end: project.data.endingDate, project, start: project.data.startingDate }))
+)
+const axis = careerAxis(ordered, now)
+
+const roles = ordered.map(({ end, project, start }, index) => {
+  const from = axisPosition(start, axis)
+  const to = axisPosition(end ?? now, axis)
+
+  return {
+    accent: accentOnNight(project.data.brand),
+    company: project.data.title,
+    duration: careerDuration(start, end ?? now, locale),
+    from,
+    index: String(index + 1).padStart(2, '0'),
+    lang: project.data.contentLocale,
+    mark: project.data.coverImage?.mark,
+    metric: project.data.impactMetrics[0],
+    role: project.data.role ? localizeCollectionSource(locale, project.data.role) : tc('collection.engineer'),
+    side: labelSide(to),
+    span: `${monthYear(start)} – ${end ? monthYear(end) : tc('collection.present')}`,
+    to,
+    years: `${shortYear(start)}–${end ? shortYear(end) : t('work.playback.today')}`
+  }
+})
+
+const last = roles.at(-1)
+const total = String(roles.length).padStart(2, '0')
+const firstYear = axis.ticks[0]?.year ?? now.getUTCFullYear()
+const nowYear = now.getUTCFullYear()
+const century = String(nowYear).slice(0, -2)
+const digits = Array.from({ length: 10 }, (_, digit) => digit)
+const month = new Intl.DateTimeFormat(dateLocale, { month: 'long', timeZone: 'UTC' }).format(now)
+---
+
+{last && (
+  <figure
+    aria-labelledby="work-playback-caption"
+    data-axis-end={axis.end}
+    data-axis-start={axis.start}
+    data-locale={dateLocale}
+    data-work-playback
+    style={`--roles: ${roles.length}; --playback-tint: ${last.accent}`}
+  >
+    <figcaption id="work-playback-caption" class="sr-only">
+      {t('work.playback.caption', { count: roles.length, start: firstYear })}
+    </figcaption>
+    <div data-work-playback-sticky>
+      <div class="mono-shell" data-work-playback-board style="--t: 1">
+        <div data-work-playback-head>
+          <p class="mono-kicker" aria-hidden="true"><span class="mono-label">{t('work.playback.label')}</span></p>
+          <span data-work-playback-hint aria-hidden="true">
+            <span data-work-playback-wheel></span>
+            {t('work.playback.hint')}
+          </span>
+          <span data-work-playback-count aria-hidden="true"><span data-work-playback-current>{total}</span> / {total}</span>
+          <a class="mono-text-link" data-text-link data-work-playback-skip href={`#${skipTo}`}>
+            <span data-text-link-label><RollText>{t('work.playback.skip')}</RollText></span>
+            <ArrowExchange direction="down" />
+          </a>
+          <button class="mono-text-link" data-text-link data-work-playback-replay type="button">
+            <span data-text-link-label><RollText>{t('work.playback.replay')}</RollText></span>
+            <ArrowExchange direction="right" />
+          </button>
+        </div>
+
+        <div aria-hidden="true" data-pagefind-ignore data-work-playback-visual>
+          <div data-work-playback-spotlight>
+            <p data-work-playback-clock>
+              <span data-work-playback-year>
+                <span data-work-playback-century>{century}</span>
+                {[Math.floor((nowYear % 100) / 10), nowYear % 10].map(digit => (
+                  <span data-work-playback-reel style={`--d: ${digit}`}>
+                    <span>{digits.map(value => <span>{value}</span>)}</span>
+                  </span>
+                ))}
+                <span data-work-playback-period>.</span>
+              </span>
+              <span data-work-playback-month>{month}</span>
+            </p>
+
+            <ol data-work-playback-cards>
+              {roles.map(role => (
+                <li data-active={role === last ? '' : undefined} data-work-playback-card style={`--accent: ${role.accent}`}>
+                  <span data-work-playback-mark>
+                    {role.mark ? <Image alt="" height={96} loading="lazy" src={role.mark} width={96} /> : <span>{role.company.slice(0, 1)}</span>}
+                  </span>
+                  <span data-work-playback-index>({role.index})</span>
+                  <p data-work-playback-company lang={role.lang}>{role.company}</p>
+                  <p data-work-playback-role>{role.role}</p>
+                  <p data-work-playback-span>
+                    <span>{role.span}</span>
+                    <span data-work-playback-duration>{role.duration}</span>
+                  </p>
+                  {role.metric && <p data-work-playback-metric lang={role.lang}>{role.metric}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div data-work-playback-chart>
+            <ol data-work-playback-axis>
+              {axis.ticks.map(tick => (
+                <li data-tail={tick.at > 0.92 ? 'near' : tick.at > 0.76 ? 'late' : undefined} style={`--at: ${tick.at}`}><span>{tick.year}</span></li>
+              ))}
+              <li data-work-playback-today style="--at: 1"><span>{t('work.playback.today')}</span></li>
+            </ol>
+            <ol data-work-playback-bars>
+              {roles.map(role => (
+                <li
+                  data-active={role === last ? '' : undefined}
+                  data-from={role.from}
+                  data-side={role.side}
+                  data-work-playback-bar
+                  style={`--from: ${role.from}; --to: ${role.to}; --accent: ${role.accent}`}
+                >
+                  <span data-work-playback-track><span data-work-playback-fill></span></span>
+                  <span data-work-playback-label lang={role.lang}>{role.company} <span data-work-playback-years>{role.years}</span></span>
+                </li>
+              ))}
+            </ol>
+            <span data-work-playback-playhead></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+)}
+
+<script>
+  import './work-playback'
+</script>

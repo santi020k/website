@@ -20,7 +20,7 @@ test('the stage names Santiago and keeps the statement, disciplines, and actions
   await expect(hero.getByRole('link', { name: 'Let’s talk', exact: true })).toHaveAttribute('href', '/work-with-me/')
   await expect(hero.getByRole('link', { name: 'See selected work' })).toHaveAttribute('href', '/portfolio/')
   await expect(hero.getByRole('img', { name: 'Santiago Molina holding his baby son.' })).toBeVisible()
-  // The scroll cue is for wide stages: home.css removes it once the stage is narrower than 36rem,
+  // The scroll cue is for wide stages: home.css removes it once the stage is narrower than 44rem,
   // where the phone layout stacks the name under the introduction.
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(hero.locator('[data-mono-hero-scroll]')).toBeHidden()
@@ -60,7 +60,7 @@ test('the sheet connects real work, writing, and contact destinations', async ({
   await expect(work.getByRole('link', { name: 'View all work' })).toHaveAttribute('href', '/work/')
 
   await expect(page.locator('#home-stats > li')).toHaveCount(4)
-  await expect(page.locator('#home-stats [data-ui-animated-number-output]')).toHaveText(['12+', '14', '-75%', '100+'])
+  await expect(page.locator('#home-stats [data-ui-animated-number-output]')).toHaveText(['12+', '16', '-75%', '100+'])
 
   const builds = page.locator('[data-home-showcase="projects"] [data-showcase-row] a')
 
@@ -245,6 +245,43 @@ test('the name rises at full opacity and rests without motion', async ({ page })
   await expect(page.locator('[data-mono-home] [data-ui-reveal-group] > *').first()).toHaveCSS('opacity', '1')
 })
 
+test('the shrunken hero reveals a wall of full-frame illustrations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+
+  const wall = page.locator('[data-hero-mosaic]')
+  const columns = wall.locator('[data-hero-column]')
+
+  await expect(wall).toBeVisible()
+  await expect(wall).toHaveAttribute('aria-hidden', 'true')
+  await expect(columns).toHaveCount(4)
+  await expect(wall.locator('[data-hero-tile]:not(:has(> img:only-child[alt=""]))')).toHaveCount(0)
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: 'instant' }))
+
+  // Sample the exposed edges as the tracks keep drifting behind the card.
+  await expect
+    .poll(() =>
+      columns.evaluateAll(tracks => {
+        const card = document.querySelector('[data-home-hero]')?.getBoundingClientRect()
+        if (!card) return false
+
+        return [tracks.at(0), tracks.at(-1)].every(track =>
+          [...(track?.querySelectorAll('img') ?? [])].some(image => {
+            const { left, right, top, bottom } = image.getBoundingClientRect()
+            const exposed = Math.max(card.left - left, right - card.right)
+
+            return image.naturalWidth > 0 && exposed > image.width / 2 && top < card.bottom && bottom > card.top
+          })
+        )
+      })
+    )
+    .toBe(true)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(wall).toBeHidden()
+})
+
 test('sections ease in as they enter and are settled once read', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 1280, height: 800 })
@@ -338,6 +375,8 @@ test.describe('the home without JavaScript', () => {
       await expect(page.locator(section)).toBeVisible()
     }
 
+    // The cards stack, so later ones cover the first on the way back up. Reach it from the top.
+    await page.goto('/')
     await page.locator('[data-home-showcase="work"] [data-showcase-row] a').first().click()
     await expect(page).toHaveURL(/\/portfolio\/[\w-]+\/$/u)
   })

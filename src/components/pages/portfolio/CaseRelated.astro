@@ -1,25 +1,25 @@
 ---
 /**
  * Related case studies, after the reference studio's "Related Works": covers side by side, each
- * with its name and year mark underneath and the role in soft ink. The whole card is one link,
- * named by its title. Each cover lifts Lumen's curtain as it enters, and on fine pointers the
+ * with its name and year mark underneath, then what it is (the role on professional work) and what
+ * it has in common with this project. The whole card is one link, named by that copy. Each cover lifts Lumen's curtain as it enters, and on fine pointers the
  * crosshair opens into the "View case study" pill.
  * Styles live in styles/pages/case-study.css.
  */
 import { Image } from 'astro:assets'
-import type { CollectionEntry } from 'astro:content'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 
 import YearMark from '@/components/atoms/YearMark.astro'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import type { RelatedProject } from '@/utils/content'
 import { getPortfolioPath } from '@/utils/links'
 import { getProjectCoverForUsage } from '@/utils/project-cover'
 
 interface Props {
   /** Entries already localized for the page. */
-  projects: CollectionEntry<'project'>[]
+  projects: RelatedProject[]
   /** Accessible name of the list, such as the id of the section heading. */
   labelledBy?: string | undefined
 }
@@ -29,12 +29,19 @@ const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const tp = pageTranslator(locale)
 
-const cards = projects.map(project => ({
+const list = new Intl.ListFormat(locale, { type: 'conjunction' })
+
+const cards = projects.map(({ project, sharedTechnologies }) => ({
   id: project.id,
   cover: getProjectCoverForUsage(project.data.coverImage, 'hero'),
   href: localizePath(getPortfolioPath(project.id), locale),
   lang: project.data.contentLocale,
-  role: project.data.role ? localizeCollectionSource(locale, project.data.role) : t('collection.engineering'),
+  // "Creator" says nothing between two personal projects, so those introduce themselves instead.
+  summary:
+    project.data.kind === 'work'
+      ? { text: localizeCollectionSource(locale, project.data.role ?? t('collection.engineering')) }
+      : { lang: project.data.contentLocale, text: project.data.cardDescription ?? project.data.description },
+  shared: list.format(sharedTechnologies.slice(0, 2)),
   surface: project.data.brand.surface,
   title: project.data.title,
   year: project.data.startingDate.getUTCFullYear()
@@ -68,7 +75,8 @@ const cards = projects.map(project => ({
             <h3 data-case-related-title lang={card.lang}>{card.title}</h3>
             <YearMark year={card.year} />
           </span>
-          <span data-case-related-role>{card.role}</span>
+          <span data-case-related-role lang={card.summary.lang}>{card.summary.text}</span>
+          {card.shared && <span data-case-related-shared>{t('collection.inCommon', { technologies: card.shared })}</span>}
         </a>
       </li>
     ))}

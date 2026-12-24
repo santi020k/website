@@ -104,7 +104,7 @@ test.describe('View transitions', () => {
         await expect(page.locator('body')).toHaveAttribute('data-client-navigation', '')
 
         const entranceAnimations = await page
-          .locator('#main .animate-slide-up, #main .animate-reveal-lcp, .site-header [data-site-logo-prompt]')
+          .locator('.site-header [data-site-logo-prompt]')
           .evaluateAll(elements => elements.map(element => getComputedStyle(element).animationName))
 
         expect(entranceAnimations.length).toBeGreaterThan(0)
@@ -349,8 +349,8 @@ test.describe('View transitions', () => {
     await page.goto('/blog/')
     for (const [path, heading] of [
       // v6 stage titles close on the brand stop.
-      ['react', 'React.'],
-      ['typescript', 'TypeScript.']
+      ['developer-tools', 'Developer tools.'],
+      ['developer-experience', 'Developer experience.']
     ] as const) {
       await page.locator(`[data-blog-tag-filter] a[href="/blog/tags/${path}/"]`).press('Enter')
       await expect(page).toHaveURL(`/blog/tags/${path}/`)

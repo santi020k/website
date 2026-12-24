@@ -19,8 +19,10 @@ import { type CollectionEntry, getCollection } from 'astro:content'
 
 import { stripLocale } from '../i18n'
 
-import { getPostPath } from './links'
+import { getPostPath, getTechnologySlug } from './links'
 import { assertUniquePostPaths } from './posts'
+import { getProjectSection } from './project-section'
+import { createRelatedness } from './relatedness'
 
 /** Share pending build loads and retry failures; development always asks Astro for fresh content. */
 const cacheCollection = <Entry>(load: () => Promise<Entry[]>) => {
@@ -64,8 +66,7 @@ export const getCachedSeries = cacheCollection(() =>
 
 type ProjectWritingSelection = NonNullable<CollectionEntry<'project'>['data']['relatedWriting']>[number]
 export type ProjectStory =
-  | { label: string; post: CollectionEntry<'post'> }
-  | Extract<ProjectWritingSelection, { url: string }>
+  { label: string; post: CollectionEntry<'post'> } | Extract<ProjectWritingSelection, { url: string }>
 
 /** Curated project reading, always excluding unpublished local posts, including in dev. */
 export const getProjectWriting = async (selections: CollectionEntry<'project'>['data']['relatedWriting'] = []) => {
@@ -109,9 +110,22 @@ const readingDestination = (href: string): string | undefined => {
   }
 }
 
+/** Published projects whose case study lists the post as related writing, the most relevant first. */
+export const getPostProjects = async (postId: string): Promise<CollectionEntry<'project'>[]> =>
+  (await getCachedProjects())
+    .filter(
+      ({ data }) =>
+        !data.draft &&
+        data.relatedWriting?.some(selection => 'post' in selection && selection.post.id === postId) === true
+    )
+    .sort(
+      (a, b) =>
+        b.data.relevanceWeight - a.data.relevanceWeight || b.data.startingDate.getTime() - a.data.startingDate.getTime()
+    )
+
 /**
- * Returns posts that share at least one tag with the given tag list,
- * scored and sorted by number of shared tags then by publish date.
+ * Returns the posts closest to the current one. Posts about the same project come first, then posts
+ * sharing the most distinctive topics, then the newest. Every result shares at least one tag.
  * Excludes unpublished posts, the current post, and optional series/recommendation destinations.
  */
 export const getRelatedPosts = async ({
@@ -127,36 +141,48 @@ export const getRelatedPosts = async ({
   limit?: number
   tags: string[]
 }): Promise<CollectionEntry<'post'>[]> => {
-  const posts = await getCachedPosts()
-  const tagSet = new Set(tags)
   const now = new Date()
+  const posts = (await getCachedPosts()).filter(({ data }) => !data.draft && data.publishDate <= now)
+  const { score } = createRelatedness(posts.map(post => post.data.tags))
+  const tagSet = new Set(tags)
+  const companions = new Set(
+    (await getPostProjects(currentPostId)).flatMap(({ data }) =>
+      (data.relatedWriting ?? []).flatMap(selection => ('post' in selection ? [selection.post.id] : []))
+    )
+  )
   const excluded = new Set(excludeUrls.map(readingDestination).filter(url => url !== undefined))
 
-  return posts
-    .filter(p => {
-      if (p.id === currentPostId) return false
+  return (
+    posts
+      .filter(p => {
+        if (p.id === currentPostId) return false
 
-      if (p.data.draft || p.data.publishDate > now) return false
+        if (excludeSeriesId && p.data.seriesId === excludeSeriesId) return false
 
-      if (excludeSeriesId && p.data.seriesId === excludeSeriesId) return false
+        if (
+          [getPostPath(p.id), p.data.canonicalUrl, p.data.syndicatedUrl].some(href => {
+            if (!href) return false
 
-      if (
-        [getPostPath(p.id), ...(p.data.canonicalUrl ? [p.data.canonicalUrl] : [])].some(href => {
-          const destination = readingDestination(href)
+            const destination = readingDestination(href)
 
-          return destination !== undefined && excluded.has(destination)
-        })
+            return destination !== undefined && excluded.has(destination)
+          })
+        )
+          return false
+
+        return p.data.tags.some(t => tagSet.has(t))
+      })
+      // Posts carry few tags, so only a clear difference in topic outranks a newer article.
+      .map(p => ({ companion: companions.has(p.id), post: p, score: Math.round(score(tags, p.data.tags) * 20) }))
+      .sort(
+        (a, b) =>
+          Number(b.companion) - Number(a.companion) ||
+          b.score - a.score ||
+          b.post.data.publishDate.getTime() - a.post.data.publishDate.getTime()
       )
-        return false
-
-      return p.data.tags.some(t => tagSet.has(t))
-    })
-    .map(p => ({ post: p, sharedTags: p.data.tags.filter(t => tagSet.has(t)).length }))
-    .sort(
-      (a, b) => b.sharedTags - a.sharedTags || b.post.data.publishDate.getTime() - a.post.data.publishDate.getTime()
-    )
-    .slice(0, limit)
-    .map(item => item.post)
+      .slice(0, limit)
+      .map(item => item.post)
+  )
 }
 
 /** Explain the displayed recommendations with at most two real shared topics. */
@@ -181,44 +207,51 @@ export const getRelatedTopics = (
   return uniqueTags.filter(tag => selected.has(tag))
 }
 
+export interface RelatedProject {
+  project: CollectionEntry<'project'>
+  /** Technologies both projects use, the most distinctive first. */
+  sharedTechnologies: string[]
+}
+
 /**
- * Returns projects related by type and shared technologies.
- * Falls back to same-type projects even when no technology overlaps.
- * Personal tools link to other personal tools only.
+ * Returns the projects that continue the section the reader is in: an archived project leads to the
+ * rest of the archive, an app to other apps, client work to client work. Within a section, the same
+ * purpose comes first, then the closest stack, then the newest. Other sections of the same kind only
+ * fill the places left, with current projects ahead of archived ones. Personal tools stay in their
+ * own section so tools for others never appear under “More personal tools”.
  */
-export const getRelatedProjects = async ({
-  currentProjectId,
-  limit = 3,
-  technologies,
-  kind
-}: {
-  currentProjectId: string
-  limit?: number
-  technologies: string[]
-  kind?: CollectionEntry<'project'>['data']['kind']
-}): Promise<CollectionEntry<'project'>[]> => {
+export const getRelatedProjects = async (current: CollectionEntry<'project'>, limit = 2): Promise<RelatedProject[]> => {
   const projects = await getCachedProjects()
-  const technologySet = new Set(technologies)
-  const current = projects.find(project => project.id === currentProjectId)
+  const stack = (project: CollectionEntry<'project'>) => project.data.technologies.map(getTechnologySlug)
+  const { score, shared } = createRelatedness(projects.map(stack))
+  const currentStack = stack(current)
+  const section = getProjectSection(current.data)
 
   return projects
-    .filter(project => {
-      if (project.id === currentProjectId) return false
+    .filter(project => project.id !== current.id && project.data.kind === current.data.kind)
+    .filter(project => section !== 'personal-tools' || getProjectSection(project.data) === section)
+    .map(project => {
+      const projectStack = stack(project)
 
-      if (kind && project.data.kind !== kind) return false
-      if (current?.data.purpose === 'personal-tools' && project.data.purpose !== 'personal-tools') return false
-
-      return true
+      return {
+        project,
+        active: project.data.status === 'active',
+        sameSection: getProjectSection(project.data) === section,
+        samePurpose: project.data.purpose === current.data.purpose,
+        score: score(currentStack, projectStack),
+        sharedTechnologies: shared(currentStack, projectStack).flatMap(
+          slug => project.data.technologies.find(technology => getTechnologySlug(technology) === slug) ?? []
+        )
+      }
     })
-    .map(project => ({
-      project,
-      sharedTechnologies: project.data.technologies.filter(technology => technologySet.has(technology)).length
-    }))
     .sort(
       (a, b) =>
-        b.sharedTechnologies - a.sharedTechnologies ||
+        Number(b.sameSection) - Number(a.sameSection) ||
+        Number(b.active) - Number(a.active) ||
+        Number(b.samePurpose) - Number(a.samePurpose) ||
+        b.score - a.score ||
         b.project.data.startingDate.getTime() - a.project.data.startingDate.getTime()
     )
     .slice(0, limit)
-    .map(item => item.project)
+    .map(({ project, sharedTechnologies }) => ({ project, sharedTechnologies }))
 }

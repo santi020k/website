@@ -28,7 +28,8 @@ const post: CollectionEntry<'post'> = {
     updatedDate: undefined,
     tags: ['typescript'],
     postType: 'Article',
-    canonicalUrl: 'https://example.com/original/'
+    canonicalUrl: 'https://example.com/original/',
+    syndicatedUrl: 'https://medium.com/@author/copy'
   }
 }
 
@@ -94,6 +95,7 @@ describe('translated content ownership', () => {
       draft: true,
       publishDate: post.data.publishDate,
       canonicalUrl: post.data.canonicalUrl,
+      syndicatedUrl: post.data.syndicatedUrl,
       tags: ['typescript']
     })
     expect(post.body).toBe('English body')

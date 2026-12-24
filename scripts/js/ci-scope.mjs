@@ -21,7 +21,7 @@ export const classifyPaths = paths => {
 export const validationSteps = scripts =>
   Object.entries({
     'verify:quality':
-      'pnpm run test:ci && npm-run-all --silent --serial spellcheck lint check lint:md lint:content check:cv test test:motion',
+      'pnpm run test:ci && npm-run-all --silent --serial spellcheck lint lint:astro check lint:md lint:content check:cv test test:motion',
     lint: 'pawl check',
     check: 'pnpm run check:current && pnpm run check:apps'
   }).every(([key, value]) => scripts[key] === value)
@@ -29,6 +29,7 @@ export const validationSteps = scripts =>
         ['run', 'test:ci'],
         ['run', 'spellcheck'],
         ['run', 'lint'],
+        ['run', 'lint:astro'],
         ['exec', 'astro', 'sync'],
         ['run', 'check:current'],
         ['run', 'lint:md'],
@@ -42,7 +43,7 @@ export const validationSteps = scripts =>
 /** @param {NodeJS.ProcessEnv} env */
 const fullEvent = env =>
   Boolean(env.GITHUB_EVENT_NAME && env.GITHUB_EVENT_NAME !== 'pull_request') ||
-  /^(release\/|changeset-release\/)/u.test(env.GITHUB_HEAD_REF ?? '')
+  /^release\//u.test(env.GITHUB_HEAD_REF ?? '')
 
 /** @param {{cwd: string, base: string, head: string, env: NodeJS.ProcessEnv}} options */
 const readPaths = ({ cwd, base, head, env }) => {

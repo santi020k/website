@@ -1,10 +1,10 @@
 ---
 
 title: "Cómo obtuve mi residencia en Paraguay, de temporal a permanente"
-seoTitle: "Residencia en Paraguay en 2026: de temporal a permanente, paso a paso"
+seoTitle: "Residencia en Paraguay en 2026: de temporal a permanente"
 description: "Paraguay es mi segundo hogar. Obtuve allí la residencia temporal en 2023 y la permanente en 2025. Estos son los pasos, los documentos y los aranceles oficiales con las reglas actuales, revisados en noviembre de 2026."
 coverImage: { alt: "Una pila de tres tarjetas en blanco con un sello redondo encima inicia un camino sinuoso que pasa bajo un arco lila bajo, cruza dos discos y termina en un arco violeta más alto con una luz verde" }
-sourceHash: "1ba7ceda874b"
+sourceHash: "68242ad4d569"
 ---
 
 <!-- cspell:words apostilled carmengimenez Eligio escribanía Gimenez -->

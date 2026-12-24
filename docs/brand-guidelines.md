@@ -111,13 +111,14 @@ canvas and text colors. The wordmark ends with a violet period.
 | Scale proportionally with `width` and `height` attributes | Stretch, rotate, or distort |
 | Maintain clear space on all sides | Crop or crowd the mark |
 | Use `--brand-solid` for the header tile | Recolor the tile to match a project |
+| Exchange the tile's white and violet on social posters where violet falls below 3:1 | Use the light mark where the violet tile is already legible |
 | Wrap in an `<a>` with `aria-label` when used as a home link | Add drop shadows, borders, or glows |
 
 ---
 
 ## 3. Color System
 
-The palette follows Lumen 6's `santi020k-light` and `santi020k-dark` appearances on
+The palette follows Lumen 7's `santi020k-light` and `santi020k-dark` appearances on
 `<html>`, generated from the shared Theme website palette. The selective Astro foundation and santi020k theme styles own
 colors; `src/styles/partials/base.css` declares the font faces. Site-only shapes, shadows, and
 animation tokens live in `src/styles/partials/tokens.css`. See [theming](theming.md).
@@ -233,10 +234,15 @@ from the alpha channel. After replacing a source logo, regenerate its project co
 ReactJS Colombia keeps its original circular badge, with stray pixels outside the badge removed
 from the alpha channel. Keep its internal colors and artwork intact when cleaning the source.
 
-Auth retains its original vector lock. Quality uses the original vector from
-`apps/site/public/logo.svg` in the Quality repository so both stay sharp at larger sizes.
+Auth retains its original vector lock. Quality uses the Diamond Check tile from
+`apps/site/public/favicon.svg` in the Quality repository so both stay sharp at larger sizes.
 Dep Beacon uses the Echo icon from `packages/vscode-dep-beacon/resources/icon.svg` in the
 Dep Beacon repository. The portfolio covers and product film share this SVG.
+
+The Doppel and vdiff case studies use the Mac app icons. Copy Doppel’s
+`Sources/DoppelCore/Resources/app-icon.svg` into its project folder as `logo.svg`. For vdiff,
+copy `apps/vdiff/resources/icon.svg` as `logo.svg` and set its width and height to 824 and its
+`viewBox` to `100 100 824 824` to remove the Dock padding. Both tiles then fill the same square.
 
 Project colors must stay scoped to a project surface. Do not recolor global navigation, shared
 buttons, or the Santi020k logo to match the current project.
@@ -359,12 +365,12 @@ opens with, not what it says about itself.
 | Size | 1200 × 630 px |
 | Format | Optimized WebP (Satori, Resvg, and Sharp) |
 | Content | The `>_` mark and wordmark, a parenthetical label, and a poster title; no description text |
-| Media | Blog, series, and project covers in a frame; stacked covers on blog indexes; travel photos on /travel/; the home portrait on Home, About, and Work with me |
-| Contrast | Ink on the lavender stage, or white on night, legible at thumbnail size |
+| Media | Blog and series covers in a frame; a project's real website on its brand color, or its cover in a frame without a capture; stacked covers on blog indexes; travel photos on /travel/; the home portrait on Home, About, and Work with me |
+| Contrast | Ink on the whitesmoke stage, white on night, or night or white on a project's color, legible at thumbnail size |
 | Typography | Inter at `opsz` 32 / 600 for titles and 14 / 500 for labels, drawn as paths |
 | Validation | `pnpm run check:og`, deterministic comparison, and post-build SEO audit |
 
-Each card's `display` names its layout (`stage`, `cover`, `home`, `portrait`, or `night`), label,
+Each card's `display` names its layout (`stage`, `cover`, `poster`, `stack`, `home`, `portrait`, or `night`), label,
 title, optional soft second line, and optional count. Page metadata (title, description, alt text)
 stays in the route manifest and is unaffected by the shorter card copy.
 
@@ -849,7 +855,7 @@ All internal links use trailing slashes.
 | `src/site.config.ts` | Site-wide metadata — title, description, author, nav links |
 | `src/content.config.ts` | Content collection schemas (Zod) |
 | `src/utils/project-brand.ts` | Scoped project palette variables and contrast-safe derived colors |
-| `src/types.ts` | Shared TypeScript types including `Badge` variants |
+| `src/types/index.ts` | Shared TypeScript types including `Badge` variants |
 | `src/components/atoms/ThemeToggle.astro` | Dark mode toggle |
 | `src/components/layout/SiteHeader.astro` | Responsive header with mobile navigation |
 | `src/components/layout/SiteFooter.astro` | Footer with social links and version |

@@ -59,7 +59,7 @@ The header defaults include:
 - **`/fonts/*`** and **`/og/manifest.json`** → browser revalidation.
 - **`/og/*.webp`** → 1 year `immutable`.
 - **`/sw.js`** → `Cache-Control: public, max-age=0, must-revalidate` so service worker updates propagate.
-- **HTML / `/feed.xml` / `/feed.json` / `/sitemap*.xml`** → `CDN-Cache-Control: s-maxage=3600, stale-while-revalidate=86400` so the edge stays fresh while keeping browser caches conservative.
+- **HTML / `/feed.xml` / `/feed.json` / `/sitemap*.xml`** → `CDN-Cache-Control: s-maxage=3600, stale-while-revalidate=86400` so the edge stays fresh. Browsers reuse an HTML page for five minutes (`max-age=300`) and revalidate the rest.
 
 Editing those defaults: update [`public/_headers`](../public/_headers) and [`public/_redirects`](../public/_redirects) directly. Do not maintain a separate `vercel.json` — the project no longer targets Vercel.
 
@@ -162,7 +162,9 @@ reports from `*.santi020k.com` pages, drops query strings, and writes one log li
 to Workers Logs (kept seven days). It stores nothing else. Setup, once:
 
 1. From `workers/csp-report/`, run `npx wrangler deploy` and note the `workers.dev` URL (or add a
-   route such as `csp-report.santi020k.com`).
+   route such as `csp-report.santi020k.com`). Later deployments run the same command through
+   `quality deploy run --target csp-report` from the repository root, which also records them;
+   the **Deploy** workflow notes when the Worker changed since its last recorded deployment.
 2. In the Cloudflare Pages project, set the `CSP_REPORT_URL` build variable to that URL and
    redeploy. `curl -sI https://santi020k.com/` then shows `report-to csp` and
    `Reporting-Endpoints`.
@@ -184,7 +186,9 @@ The site uses GitHub Flow and has one production branch:
    Path filters select the required jobs. The browser and Lighthouse jobs reuse the production build.
 3. Merge the approved pull request once. Cloudflare Pages deploys `main`;
    GitHub Actions does not repeat the pull-request suite after the merge.
-4. Confirm the Cloudflare Pages production deployment completed successfully.
+4. The **Deploy** workflow confirms the production deployment (see
+   [deployments with Quality](#deployments-with-quality)): the key routes answer,
+   `/release.json` names the merged commit, and the live metadata passes `santi-og inspect`.
 5. Smoke-check key routes in production:
    - `/`
    - `/blog/`
@@ -195,40 +199,70 @@ The site uses GitHub Flow and has one production branch:
    - `/feed.xml`
    - `/offline/`
 
+<a id="deployments-with-quality"></a>
+#### Deployments with Quality
+
+The `deploy` section of `quality.yml` names two targets and the files each is made from: `site`
+(the root site, `apps/v5`, the frozen archives and their build scripts) and `csp-report`
+(`workers/csp-report/`). Root manifests, the lockfile and Turbo settings count for both.
+Documentation, tests, workflows and change files deploy nothing. `quality deploy plan` compares
+each target with its last `production-site` or `production-csp-report` GitHub deployment.
+
+On every push to `main`, the **Deploy** workflow plans, and when the site changed, it runs
+`quality deploy run --target site`. Every build ends by writing `dist/release.json` with the commit
+it came from (Cloudflare's `CF_PAGES_COMMIT_SHA`, `GITHUB_SHA`, or `git rev-parse HEAD`). Quality
+waits up to 30 minutes until the key routes answer and `https://santi020k.com/release.json` names
+the commit, records the deployment, and Quality's `inspect-metadata` Action checks the live home
+page and the first sitemap pages. If a check fails, the deployment is not recorded and the next
+push deploys the site again. Run the workflow by hand with **force** to redeploy an unchanged
+site, for example after changing a Cloudflare build variable.
+
+While Cloudflare Pages' Git integration still deploys every push to `main`, the workflow only
+waits for that deployment. To build only the commits that change the site:
+
+1. In Cloudflare Pages, turn off automatic production deployments for `main`.
+2. Add the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret (scheduled publishing uses it too).
+3. Set the `CLOUDFLARE_PAGES_GIT_DEPLOYS` repository variable to `false`.
+
+The `site` step then asks the deploy hook for a build of `main`. The first plan finds no recorded
+deployment, so it deploys the site and reports the Worker as pending. If production is already
+current, record it from the deployed commit first with `quality deploy record --target site`.
+
 Protect `main` in the GitHub repository settings. Require a pull request and the
 `Quality gate` status check before merging. The
 [release checklist](release-checklist.md) names the active branch and the checks
 required for its pull request.
 
-Website versions and GitHub Releases are managed with Changesets:
+Website versions and GitHub Releases are managed with `quality release`, configured in the
+`release` section of `quality.yml`:
 
-1. Run `pnpm changeset` in a pull request that should produce a release, choose
-   the semantic version impact, and commit the generated Markdown file.
-2. After one or more changesets reach `main`, the **Release** workflow opens or
-   updates a single `chore(release): version website` pull request.
-3. Review and merge that pull request. Changesets updates `package.json` and
-   `CHANGELOG.md`; the workflow then creates the matching `vX.Y.Z` tag and
-   GitHub Release from that exact `main` commit.
+1. Run `pnpm changeset` (`quality release add`) in a pull request that should produce a release,
+   choose the semantic version impact, and commit the generated Markdown file in `.changeset/`.
+   `quality release status` shows the version the pending files produce, and the **Release**
+   workflow's preview job writes it to the pull request's run summary.
+2. After change files reach `main`, the **Release** workflow runs `quality release pr`. It
+   versions them on `release/next` and opens or updates a single release pull request. Quality
+   owns that branch and force-pushes it, so do not commit there. While another `release/*` pull
+   request is open, such as a release candidate branch, it waits.
+3. Review and merge that pull request. It updates `package.json` and `CHANGELOG.md`; the
+   workflow's `quality release publish` step then creates the matching `vX.Y.Z` tag and GitHub
+   Release from the commit that declares the version.
 
-The pinned Changesets action takes its authentication token through the `github-token`
-input, including the existing `CHANGESETS_TOKEN` fallback. It supplies that token to the
-version script itself; a separate `GITHUB_TOKEN` environment override can conflict with
-its input. With the default token, GitHub creates release pull-request checks in an
-approval-required state; a repository writer must choose **Approve workflows to run**.
-The existing custom-token path can start these checks without that approval. See
+GitHub holds the checks of a pull request that a workflow opened until someone approves them, so
+`quality release pr` starts the required `build.yml` and `pr-title.yml` workflows on
+`release/next` itself (`release.checks`). With a `RELEASE_TOKEN` secret, or the older
+`CHANGESETS_TOKEN`, the checks start by themselves. If a check did not start, select
+**Approve workflows to run** on the pull request. See
 [GitHub token workflow behavior](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs).
 
-The release concurrency group preserves the active run but uses GitHub's default single
-pending slot. A newer push can replace a pending version-bump run. If that happens, or
-if a release run fails, rerun the original **Release** run for the merged version-bump
-commit after resolving the cause.
-That preserves its original before/after version comparison and tag provenance. A fresh
-manual dispatch only processes pending Changesets; it does not recreate the skipped
-push-based version detection. Never move an existing version tag to a later commit.
-See the [Changesets token input](https://github.com/changesets/action/tree/ae32849d5ba541f9ae29e40e22a623bc13562f51#inputs)
-and [GitHub concurrency policy](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+Running a release step again is safe: `quality release publish` reads the tag and the GitHub
+Release of each version before it writes, so a finished release changes nothing and an interrupted
+one continues. A version already tagged on an earlier commit that declares it, like v5.4.0 inside
+v6.0.0, is left alone. A tag on a commit that declares another version fails the run. Never move an
+existing version tag to a later commit. See
+[Quality releases](https://quality.santi020k.com/releases/).
 
-Documentation, test, and CI-only pull requests do not need a changeset unless
+Documentation, test, and CI-only pull requests do not need a change file unless
 they should appear in a release. GitHub Releases remain deployment markers, not
 a second deployment gate, and the workflow never publishes the private website
 package to npm.
@@ -257,10 +291,10 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 ## Current release integration
 
-The active branch is `release/v6.3.0`. It combines the v6.2.1 fixes with the Pawl and Snake
-changes on `main` (`e91fdadc`). The
+The active branch is `release/v6.4.0`. It contains `main` (`fb58dba8`), including the v6.3.0 work
+that has not been versioned yet. The
 [release checklist](release-checklist.md) records its scope and gates. The current site uses
-published Lumen 6 packages and the santi020k theme. The historical sites retain
+published Lumen 7 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
 committed lockfile using Node 24 and the pnpm version in `package.json`. Regenerate
 social cards and résumé downloads when their inputs change.
@@ -278,7 +312,7 @@ Use the rollback procedure below if production smoke checks fail.
 
 ## Pre-release local validation
 
-- `pnpm run verify:fast` — lint, Astro type-check, content checks, unit tests, and a build. Runs on `pre-push` to keep daily pushes fast.
+- `pnpm run verify:fast` — lint, Astro type-check, content checks, unit tests, and a build. Use this while editing. The pre-push hook runs the full suite below plus dependency and workflow checks.
 - `pnpm run ci:verify` — runs `verify:full`, including coverage, the production
   build, Lighthouse CI and stable Chromium. Run on the final release revision.
 - `pnpm run audit` — audits production and development dependencies at moderate
@@ -310,8 +344,8 @@ elements (`dom-size-insight`).
 `pnpm run lighthouse:full` runs the full configuration.
 The manual workflow uses read-only permissions and retains diagnostic artifacts.
 
-When another checkout owns Playwright's default preview port, keep that server
-running and select an unused port for the gate, for example:
+The Git hook asks the OS for a free preview port. For a standalone run, set
+`PW_PREVIEW_PORT=0` for the same behavior or choose a specific port.
 
 ```bash
 PW_PREVIEW_PORT=4460 pnpm run ci:verify
@@ -336,12 +370,11 @@ mix another run's results.
 
 If a production regression is detected:
 
-1. Promote the previous healthy Cloudflare Pages production deployment. The current
-   production deployment is v6.2.0, `a9a4d48e-e7be-4856-acde-72ac6cc26fb8` from commit
-   `1fe83713` (<https://a9a4d48e.private-website-5zr.pages.dev>); promote it for a regression
-   in the next release. For a regression in v6.2.0 itself, use the v6.1.0 deployment
-   `718bdc6b-1fb3-48aa-afb8-7541588cb956` from commit `4a20e6f2`
-   (<https://718bdc6b.private-website-5zr.pages.dev>).
+1. Promote the previous healthy Cloudflare Pages production deployment. For a regression in the
+   release that follows v6.2.0, promote `9ef809de-72c7-43f7-a837-b7da535c2ee8` from commit
+   `fb58dba8` (<https://9ef809de.private-website-5zr.pages.dev>), the last deployment before it.
+   The v6.2.0 deployment is `a9a4d48e-e7be-4856-acde-72ac6cc26fb8` from commit `1fe83713`
+   (<https://a9a4d48e.private-website-5zr.pages.dev>).
    Select the deployment by ID; published version tags are never moved.
 2. Re-run the release smoke checks against the restored deployment.
 3. Prepare a revert or fix through a reviewed pull request and validate the

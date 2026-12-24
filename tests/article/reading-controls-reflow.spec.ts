@@ -85,7 +85,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           await expectControlsFit(
             page.locator('main [data-slot="button-link"]:visible, main [data-gallery-control]:visible')
           )
-          const browse = page.getByRole('link', { name: 'Browse all projects', exact: true })
+          const browse = page.getByRole('link', { name: 'Browse developer tools', exact: true })
 
           await page.keyboard.press('Tab')
           await browse.focus()
@@ -93,7 +93,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           await expect(browse).toHaveCSS('outline-style', 'solid')
           await expect(browse).toHaveCSS('outline-width', '2px')
           await browse.press('Enter')
-          await expect(page).toHaveURL('/projects/')
+          await expect(page).toHaveURL('/projects/#developer-tools')
         })
 
         test('article actions fit and the series title has one continuous focus outline', async ({ page }) => {

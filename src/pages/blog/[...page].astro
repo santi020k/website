@@ -9,6 +9,8 @@ import RollText from '@/components/atoms/RollText.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
 import NewsletterSignup from '@/components/molecules/NewsletterSignup.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import BlogLatest from '@/components/pages/blog/BlogLatest.astro'
 import BlogPager from '@/components/pages/blog/BlogPager.astro'
 import BlogPostIndex from '@/components/pages/blog/BlogPostIndex.astro'
@@ -21,6 +23,7 @@ import { getCachedPosts } from '@/utils/content'
 import { localizePost } from '@/utils/content-translations'
 import { getPostPath } from '@/utils/links'
 import { BLOG_ARCHIVE_PAGE_SIZE } from '@/utils/pagination'
+import { fanFromCenter } from '@/utils/stage-fan'
 import { getAllTags, getBlogBrowseTags } from '@/utils/tags'
 
 import '@/styles/pages/blog-indexes.css'
@@ -30,6 +33,7 @@ import { getSeriesSummaries } from '@/data/series'
 import { getFeedPath, getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
+import { postStageCards } from '@/loaders/stage-cards'
 import { createAuthorSchema, siteConfig } from '@/site.config'
 
 const locale = getLocale(Astro.url.pathname)
@@ -69,6 +73,9 @@ const allPosts = await getCachedPosts()
 const oldestYear = Math.min(...allPosts.map(post => post.data.publishDate.getFullYear()), new Date().getFullYear())
 const currentYear = new Date().getFullYear()
 const stageLabel = `${p('v6.blog.label')} ${oldestYear === currentYear ? currentYear : `${oldestYear}–${currentYear}`}`
+
+// The opening: the newest covers of this archive page, the latest one in the middle.
+const stageCards = fanFromCenter(postStageCards(posts, locale))
 
 const stageIndex = [
   ...(latestPost ? [{ href: '#blog-latest', label: t('collection.latestPost') }] : []),
@@ -112,6 +119,7 @@ const blogListSchema = {
     description: isFirstPage ?
       archiveDescription :
       t('pagination.description', { description: archiveDescription, page: page.currentPage, total: page.lastPage }),
+    ...(isFirstPage ? { seoTitle: t('collection.blogSearchTitle') } : {}),
     structuredData: blogListSchema,
     title: isFirstPage ?
       t('collection.personalBlogSantiagoMolina') :
@@ -127,18 +135,13 @@ const blogListSchema = {
           <a class="mono-text-link" data-text-link href={localizePath('/blog/tags/', locale)}><span data-text-link-label><RollText>{t('collection.browseTopics')}</RollText></span> <ArrowExchange direction="right" /></a>
           <a class="mono-text-link" data-text-link href={localizePath('/blog/series/', locale)}><span data-text-link-label><RollText>{t('collection.followASeries')}</RollText></span> <ArrowExchange direction="right" /></a>
         </Fragment>
-        <nav slot="aside" aria-label={p('page.onThisPage')} data-blog-stage-index>
-          <ol>
-            {stageIndex.map(({ href, label }, index) => (
-              <li><a href={href}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> <RollText>{label}</RollText></a></li>
-            ))}
-          </ol>
-        </nav>
+        <StageIndex slot="aside" items={stageIndex} label={p('page.onThisPage')} />
         <Fragment slot="meta">
           <span>{page.total} {t('collection.posts7')} · {t('collection.latestFirst')}</span>
           <span>{allTagsData.length} {t('collection.topics7')} · {activeSeries.length} {t('collection.series').toLocaleLowerCase(locale)}</span>
           <a class="mono-text-link" data-blog-stage-feed href={getFeedPath(locale)}><RollText>{s('newsletter.rssFeed')}</RollText> <ArrowExchange direction="up-right" /></a>
         </Fragment>
+        <StageFan slot="scene" cards={stageCards} shape="cover" />
       </MonoStage>
     ) :
     (
@@ -149,11 +152,16 @@ const blogListSchema = {
         title={t('collection.writingArchive')}
       >
         <p>{t('blog.pageDescription', { page: page.currentPage, total: page.lastPage })}</p>
-        <p>{t(page.data.length === 1 ? 'blog.articlePosition' : 'blog.articleRange', { start: page.start + 1, end: page.end + 1, total: page.total })}</p>
         <Fragment slot="actions">
-          <a class="mono-pill" href={localizePath('/blog/', locale)}><RollText>{t('collection.backToLatestPosts')}</RollText> <ArrowExchange direction="left" /></a>
+          <a class="mono-pill" href={localizePath('/blog/', locale)}><ArrowExchange direction="left" /> <RollText>{t('collection.backToLatestPosts')}</RollText></a>
           <a class="mono-text-link" data-text-link href={localizePath('/blog/tags/', locale)}><span data-text-link-label><RollText>{t('collection.browseTopics')}</RollText></span> <ArrowExchange direction="right" /></a>
         </Fragment>
+        <Fragment slot="meta">
+          <span>{t(page.data.length === 1 ? 'blog.articlePosition' : 'blog.articleRange', { start: page.start + 1, end: page.end + 1, total: page.total })}</span>
+          <span>{allTagsData.length} {t('collection.topics7')} · {activeSeries.length} {t('collection.series').toLocaleLowerCase(locale)}</span>
+          <a class="mono-text-link" data-blog-stage-feed href={getFeedPath(locale)}><RollText>{s('newsletter.rssFeed')}</RollText> <ArrowExchange direction="up-right" /></a>
+        </Fragment>
+        <StageFan slot="scene" cards={stageCards} shape="cover" />
       </MonoStage>
     )}
 

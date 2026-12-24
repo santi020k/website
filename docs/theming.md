@@ -1,6 +1,6 @@
 # Theming: Lumen santi020k appearance
 
-The current website uses Lumen 6's named `santi020k-light` and `santi020k-dark`
+The current website uses Lumen 7's named `santi020k-light` and `santi020k-dark`
 appearances. The selective `@santi020k/lumen-astro/styles/themes/santi020k.css` import
 loads this palette and its editorial component styling alongside `styles/foundation.css`. Lumen generates the colors from the shared
 `@santi020k/theme/site.css` source; do not import a second color palette over it.
@@ -83,8 +83,9 @@ import { fontFamily, staticAssets } from '@santi020k/theme'
 - The header, motion studio, social cards and app icons share `assets/logos/logo-square.svg`.
   Browser icons use the wider gap in `assets/favicons/favicon.svg`. Run `pnpm run generate:icons`
   to reproduce the public files.
-- A versioned pnpm patch supplies those two Parallel drawings to Theme 3.0.0. Remove the
-  patch when the pinned package ships both drawings. The v5 archive stays on Theme 2.
+- Versioned pnpm patches supply those two Parallel drawings to Theme 5.0.1 for the current site
+  and to Theme 3.0.0 for the motion studio. Remove each patch when its pinned package ships both
+  drawings. The v5 archive stays on Theme 2.
 - Direct `@santi020k/theme/assets/...` imports are preferred for Vite/Astro-managed image URLs.
 - `import.meta.resolve('@santi020k/theme/assets/...')` is preferred in Node scripts that need filesystem paths for Sharp or Satori.
 

@@ -40,6 +40,7 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(skills.getByRole('heading', { level: 3 })).toHaveText([
       'Languages',
       'Front-End',
+      'Native & mobile',
       'Back-End',
       'DevOps & Architecture'
     ])
@@ -114,7 +115,7 @@ test('Resume print keeps inline roles and a compact impact list', async ({ page 
   await page.emulateMedia({ media: 'print' })
   const skills = page.locator('[data-resume-skills]')
 
-  await expect(skills.locator(':scope > div')).toHaveCount(4)
+  await expect(skills.locator(':scope > div')).toHaveCount(5)
   expect(await skills.evaluate(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length)).toBe(2)
   for (const heading of await skills.getByRole('heading', { level: 3 }).all()) {
     await expect(heading).toBeVisible()

@@ -69,23 +69,6 @@ const meta = {
     subtitle={`${t('page.pageNotFound')}.`}
     title="404"
   >
-    <div slot="aside" aria-hidden="true" data-not-found-number>
-      {/* Lazy loading lets the browser skip the variant hidden by the site's theme. */}
-      {Object.entries(artwork).map(([theme, image]) => (
-        <Image
-          src={image}
-          alt=""
-          data-artwork={theme}
-          widths={[336, 440, 672, 880, 1374]}
-          sizes="auto, (max-width: 52rem) min(77vw, 21rem), 27.5rem"
-          format="webp"
-          quality={86}
-          loading="lazy"
-          fetchpriority="high"
-        />
-      ))}
-    </div>
-
     <p>{t('page.thisPageDriftedOutOfOrbit')}</p>
     <p>{t('page.theRouteMayHaveChangedOr')}</p>
 
@@ -104,6 +87,23 @@ const meta = {
       </p>
       <p data-not-found-code>{t('error.pageNotFound')}</p>
     </Fragment>
+
+    <div slot="scene" aria-hidden="true" data-not-found-number>
+      {/* Lazy loading lets the browser skip the variant hidden by the site's theme. */}
+      {Object.entries(artwork).map(([theme, image]) => (
+        <Image
+          src={image}
+          alt=""
+          data-artwork={theme}
+          widths={[336, 440, 672, 880, 1374]}
+          sizes="auto, (max-width: 52rem) 92vw, 46vw"
+          format="webp"
+          quality={86}
+          loading="lazy"
+          fetchpriority="high"
+        />
+      ))}
+    </div>
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet>

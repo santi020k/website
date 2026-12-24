@@ -9,6 +9,7 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import DetailStage from '@/components/molecules/DetailStage.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import CaseClose from '@/components/pages/portfolio/CaseClose.astro'
 import CaseContents from '@/components/pages/portfolio/CaseContents.astro'
@@ -19,19 +20,21 @@ import ProjectCaseStudy from '@/components/project/ProjectCaseStudy.astro'
 import ProjectStoryPair from '@/components/project/ProjectStoryPair.astro'
 import BaseLayout from '@/layouts/Base.astro'
 
-import { getProjectWriting } from '@/utils/content'
+import { getProjectWriting, type RelatedProject } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { getProjectBrandStyle } from '@/utils/project-brand'
+import { getProjectIdentityMark } from '@/utils/project-cover'
 import { getProjectPrimaryDestination } from '@/utils/project-destinations'
 import {
   getProjectNotesDescription,
   getProjectNotesLabel,
-  getProjectRelatedHeading,
   getProjectStageLabel,
   getProjectTypeLabel
 } from '@/utils/project-meta'
 import { addProjectReadingBrief } from '@/utils/project-reading-brief'
+import { getProjectSection, projectSections } from '@/utils/project-section'
 import { getSocialImageURL } from '@/utils/social-image'
+import { getStageChapters } from '@/utils/stage-chapters'
 import { preserveHeadingIds } from '@/utils/translated-headings'
 
 import '@/styles/prose.css'
@@ -54,7 +57,7 @@ interface Props {
   headingIds: ReadonlyMap<string, string>
   headings: MarkdownHeading[]
   project: CollectionEntry<'project'>
-  relatedProjects?: CollectionEntry<'project'>[]
+  relatedProjects?: RelatedProject[]
 }
 
 const { translated, headingIds, headings, project, relatedProjects = [] } = Astro.props
@@ -63,7 +66,9 @@ const narrative = addProjectReadingBrief(
   locale
 )
 const relatedWriting = await getProjectWriting(project.data.relatedWriting)
-const relatedWork = await Promise.all(relatedProjects.map(related => localizeProject(related, locale)))
+const relatedWork = await Promise.all(
+  relatedProjects.map(async related => ({ ...related, project: await localizeProject(related.project, locale) }))
+)
 const metaTitle =
   project.data.seoTitle ??
   `${project.data.title} · ${project.data.role ? localizeCollectionSource(locale, project.data.role) : t('shared.project')}`
@@ -80,25 +85,27 @@ const socialImage = getSocialImageURL(
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const sameAs = [project.data.githubUrl, project.data.liveDemoUrl].filter(Boolean)
 const projectTypeLabel = getProjectTypeLabel(project.data.kind)
-const { kind, endingDate, draft, status } = project.data
+const { kind, endingDate, draft, stage, status } = project.data
 const archived = kind === 'project' && status === 'archived'
-const projectStageLabel = getProjectStageLabel(kind, endingDate, draft, status)
+const projectStageLabel = getProjectStageLabel(kind, endingDate, draft, status, stage)
 const projectNotesLabel = getProjectNotesLabel(project.data.kind)
 const projectNotesDescription = getProjectNotesDescription(project.data.kind)
-const personalTool = !archived && project.data.purpose === 'personal-tools'
-const projectRelatedHeading = personalTool
-  ? t('collection.morePersonalTools')
-  : localizeCollectionSource(locale, getProjectRelatedHeading(project.data.kind))
+// The related projects continue the section this one is listed in, so the heading and link name it.
+const section = projectSections[getProjectSection(project.data)]
 const caseStudy = project.data.caseStudy
 const hasProductPreviews =
   Boolean(project.data.previews) && headings.some(heading => heading.slug === 'inside-the-product')
+// The stage lists the story's first chapters, one under each column mark. The product previews
+// already have a link beside the introduction.
+const chapters = getStageChapters(headings, { skip: hasProductPreviews ? ['inside-the-product'] : [] }).map(
+  ({ slug, text }) => ({ href: `#${slug}`, label: text, lang: project.data.contentLocale })
+)
 const destination = getProjectPrimaryDestination(project.data)
 // The stage's destinations nav is a landmark, so it renders only when it has a link to offer.
 const hasStageDestinations =
   Boolean(destination) || hasProductPreviews || Boolean(project.data.liveDemoUrl && project.data.githubUrl)
 const cover = getProjectDetailCover(project)
-const { logo, mark } = project.data.coverImage ?? {}
-const identity = mark && mark.width === mark.height ? mark : logo
+const identity = getProjectIdentityMark(project.data.coverImage)
 const hasCover = Boolean(cover)
 // The stage label carries the type and the span in full years, like "(Career 2014–2026)".
 const startYear = project.data.startingDate.getUTCFullYear()
@@ -146,15 +153,9 @@ const parentPage = (() => {
 
 const returnPage = (() => {
   if (archived) return { name: t('collection.archivedProjects'), url: localizePath('/projects/#archive', locale) }
-  if (personalTool)
-    return { name: t('collection.personalTools'), url: localizePath('/projects/#personal-tools', locale) }
+  if (project.data.purpose === 'personal-tools')
+    return { name: t('collection.personalTools'), url: localizePath(section.path, locale) }
   return parentPage
-})()
-
-const browseLabel = (() => {
-  if (personalTool) return t('collection.browsePersonalTools')
-  if (project.data.kind === 'community') return t('portfolio.browseCommunity')
-  return t('collection.browseAll', { collection: parentPage.name.toLowerCase() })
 })()
 
 const breadcrumbs = [
@@ -208,6 +209,9 @@ const breadcrumbs = [
           </nav>
         )}
       </Fragment>
+      {chapters.length > 0 && (
+        <div data-mono-stage-aside><StageIndex items={chapters} label={t('collection.onThisPage')} /></div>
+      )}
     </DetailStage>
 
     {cover && <CaseCover cover={cover} />}
@@ -250,10 +254,10 @@ const breadcrumbs = [
 
       {relatedWork.length > 0 && (
         <section aria-labelledby="related-work" class="mono-shell" data-case-related>
-          <MonoHeading headingId="related-work" label={t('collection.relatedWork')} size="statement" title={projectRelatedHeading}>
-            {project.data.kind !== 'community' && <p>{t('collection.selectedWorkConnectedBySharedTechnologies')}</p>}
-            <a class="mono-text-link" href={personalTool ? returnPage.url : parentPage.url}>
-              <RollText>{browseLabel}</RollText>
+          <MonoHeading headingId="related-work" label={t('collection.relatedWork')} size="statement" title={t(section.heading)}>
+            {section.intro && <p>{t(section.intro)}</p>}
+            <a class="mono-text-link" href={localizePath(section.path, locale)}>
+              <RollText>{t(section.browse)}</RollText>
               <ArrowExchange direction="right" />
             </a>
           </MonoHeading>

@@ -31,7 +31,7 @@ previews:
       title: "The same foundations on iPhone"
       caption: "Choose a target date, confirm the accessibility review, then request a final review or save a draft. SwiftUI controls follow the same color and spacing rules as the web dashboard."
 impactMetrics: ["Connects web and native interfaces through shared tokens and explicit component contracts", "Combines accessible controls, charts, maps, and operational layouts with platform-native authoring", "Supports design and AI workflows through Figma resources, an agent skill, MCP, and a machine-readable registry"]
-technologies: ["Astro", "React.js", "Web Components", "TypeScript", "CSS", "Tailwind CSS", "Accessibility", "Design Systems", "Figma", "Model Context Protocol", "AI-assisted Development", "Vitest", "Playwright", "Turborepo", "pnpm", "NPM", "Developer Documentation", "Open Source"]
+technologies: ["Astro", "React.js", "Web Components", "TypeScript", "CSS", "Tailwind CSS", "Accessibility", "Design Systems", "Figma", "Model Context Protocol", "AI-assisted Development", "Vitest", "Playwright", "Turborepo", "pnpm", "NPM", "Developer Documentation", "Open Source", "React Native", "Expo", "Swift", "SwiftUI", "Kotlin", "Jetpack Compose", "Rust", "Dioxus", "GPUI", "Tauri", "Pawl"]
 coverImage:
   src: "./cover.webp"
   horizontal: "./cover-horizontal.webp"
@@ -86,6 +86,7 @@ import ProjectIntentBrief from '@/components/project/ProjectIntentBrief.astro'
 I built Lumen UI to carry a consistent visual language across products while preserving each
 platform's way of building. Astro, React, and standards-based Web Components share web contracts;
 React Native, SwiftUI, and Jetpack Compose extend the foundations into native interfaces.
+In Rust, Dioxus components and GPUI themes use the same tokens.
 
 Shared tokens and explicit component contracts connect the system. Framework adapters own their
 rendering and interaction: progressive enhancement for Astro, components and hooks for React,
@@ -165,7 +166,7 @@ reveal groups, animated numbers, and layout motion with stable content and reduc
 
 <ProjectCapabilityEntry number={5} title="Native foundations">
 
-React Native, SwiftUI, and Compose adapters, alongside focused WidgetKit and Wear OS surfaces that respect their host platforms.
+React Native, SwiftUI, and Compose adapters, alongside Dioxus components, GPUI themes, a Tauri recipe, and focused WidgetKit and Wear OS surfaces that respect their host platforms.
 
 </ProjectCapabilityEntry>
 
@@ -235,7 +236,7 @@ A local build, a published package, a store build, and physical-device accessibi
 </ProjectSectionHeading>
 
 <ProjectConsumerTrail
-  introduction="I use Lumen 6 on this site through its Astro adapter, core package, and CLI."
+  introduction="I use Lumen 7 on this site through its Astro adapter, core package, and CLI."
   responsibility="Reading layouts compose shared progress, copy actions, and navigation primitives. The website keeps its editorial styling, search, content ordering, and travel data."
   examples={[
     { label: 'Travel notebook', href: '/travel/', description: 'The travel notebook uses', component: 'WorldMap' },

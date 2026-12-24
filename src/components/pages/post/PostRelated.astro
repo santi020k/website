@@ -4,7 +4,8 @@
  * studio's related stories: large cards (the cover beside the date and type, the title, the
  * excerpt, and a read-more pill) that stick under the bar and stack over one another as the page
  * scrolls. The whole card is one link target through the title's stretched link, so each card
- * is a single tab stop named by its title. Styles live in styles/pages/post.css.
+ * is a single tab stop named by its title. When a case study lists the article, the heading links
+ * back to that project with its icon. Styles live in styles/pages/post.css.
  */
 
 import { Image } from 'astro:assets'
@@ -15,10 +16,11 @@ import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import { getLocale, localeLanguage, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
-import { getRelatedPosts, getRelatedTopics } from '@/utils/content'
-import { localizePost } from '@/utils/content-translations'
+import { getPostProjects, getRelatedPosts, getRelatedTopics } from '@/utils/content'
+import { localizePost, localizeProject } from '@/utils/content-translations'
 import { getFormattedDate } from '@/utils/date'
-import { getPostPath, getTagPath } from '@/utils/links'
+import { getPortfolioPath, getPostPath, getTagPath } from '@/utils/links'
+import { getProjectIdentityMark } from '@/utils/project-cover'
 import { getReadingTime } from '@/utils/reading-time'
 import { getBlogTopicLabel } from '@/utils/tags'
 
@@ -58,6 +60,9 @@ const relatedPosts = await getRelatedPosts({
 
 const relatedTopics = getRelatedTopics(tags, relatedPosts)
 const posts = await Promise.all(relatedPosts.map(post => localizePost(post, locale)))
+const postProjects = await Promise.all(
+  (await getPostProjects(currentPostId)).map(project => localizeProject(project, locale))
+)
 const hubHref = localizePath(belongsToDeveloperExperienceHub ? '/developer-experience/' : '/blog/', locale)
 const hubLabel = belongsToDeveloperExperienceHub
   ? t('collection.exploreTheDeveloperExperienceGuide')
@@ -68,6 +73,25 @@ const hubLabel = belongsToDeveloperExperienceHub
   <section class="mono-shell" aria-labelledby="related-writing" data-post-related>
     <MonoHeading count={posts.length} headingId="related-writing" label={page('v6.post.related.label')} title={t('collection.relatedWriting')}>
       <p>{t('collection.keepReadingInTheSameThread')}</p>
+      {postProjects.length > 0 && (
+        <div data-related-projects>
+          <p id="related-projects-label">{t('collection.projectsBehindThisArticle')}</p>
+          <ul aria-labelledby="related-projects-label" data-related-project-list>
+            {postProjects.map(project => {
+              const mark = getProjectIdentityMark(project.data.coverImage)
+
+              return (
+                <li>
+                  <a href={localizePath(getPortfolioPath(project.id), locale)} lang={project.data.contentLocale}>
+                    {mark && <Image alt="" src={mark} height={56} loading="lazy" />}
+                    <span>{project.data.title}</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )}
       {relatedTopics.length > 0 && (
         <div data-related-topic-context>
           <p>{t('collection.connectedThrough')}</p>

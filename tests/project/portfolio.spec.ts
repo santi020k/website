@@ -7,6 +7,7 @@ import {
   PROJECT_LIGHT_CANVAS
 } from '../../src/utils/project-brand'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { highlight } from '../helpers/touch'
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
 
 const openProjectContents = async (page: Page) => {
@@ -161,7 +162,7 @@ test.describe('Portfolio page', () => {
 
   test('index should have the correct title and list sections', async ({ page }) => {
     await page.goto('/portfolio/')
-    await expect(page).toHaveTitle(/Portfolio/)
+    await expect(page).toHaveTitle('Santiago Molina — Portfolio and Case Studies | santi020k')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
     const sections = page.locator('[data-portfolio-group]')
@@ -215,8 +216,9 @@ test.describe('Portfolio page', () => {
     expect(timelineRowCount).toBeGreaterThan(0)
     await expect(timelineRows.first()).toHaveAttribute('data-work-row-item', 'current')
     await expect(timelineRows.first()).toContainText('May 2025 – Present')
-    // The rows are text-first: the covers live in the gallery above them.
-    await expect(timelineRows.locator('img')).toHaveCount(0)
+    // Each row has its mark and its cover preview, both decorative beside the company's name.
+    await expect(timelineRows.locator('[data-work-row-mark] img[alt=""]')).toHaveCount(await timelineRows.count())
+    await expect(timelineRows.locator('[data-work-row-thumb] img[alt=""]')).toHaveCount(await timelineRows.count())
 
     const activeRowGeometry = await timelineRows.first().evaluate(row => {
       const link = row.querySelector('a')
@@ -242,7 +244,7 @@ test.describe('Portfolio page', () => {
     const title = activeLink.locator('[data-work-row-title]')
     const restingColor = await title.evaluate(element => getComputedStyle(element).color)
 
-    await activeLink.hover()
+    await highlight(activeLink)
     await expect.poll(async () => title.evaluate(element => getComputedStyle(element).color)).not.toBe(restingColor)
   })
 
@@ -375,7 +377,7 @@ test.describe('Portfolio page', () => {
     await expectImageLoaded(projectHero)
     await expectImageLoaded(phone)
 
-    await expectImageAspectRatio(projectHero, 16 / 9)
+    await expectImageAspectRatio(projectHero, 16 / 10)
     await expectImageAspectRatio(phone, 780 / 1688)
 
     // Related case studies (CaseRelated) frame their 16:9 covers at 4:3 on every width.

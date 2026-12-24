@@ -22,8 +22,8 @@ test('Spanish contact intake composes and retries a localized draft without send
   // v6 opens on the shared studio stage: the parenthetical label above "Conversemos.".
   await expect(page.locator('[data-mono-stage-lead] .mono-kicker')).toHaveText('Trabajemos juntos')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Conversemos.')
-  await expect(page.locator('[data-contact-index]')).toContainText('Formas de trabajar')
-  await expect(page.locator('[data-contact-index] a[href="#ways-to-work"]')).toBeVisible()
+  await expect(page.locator('[data-stage-index]')).toContainText('Formas de trabajar')
+  await expect(page.locator('[data-stage-index] a[href="#ways-to-work"]')).toBeVisible()
   await expect(page.locator('[data-contact-resume]')).toHaveAttribute('href', '/es/resume/')
   await expect(page.locator('[data-result-label]')).toHaveText([
     'Meses o menos hasta el lanzamiento',

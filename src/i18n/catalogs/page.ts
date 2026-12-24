@@ -188,10 +188,10 @@ export const pageMessages = {
     es: 'Los proyectos que se llevan la mayor parte de mi atención en esta temporada.'
   },
   'now.site.category': { en: 'This site', es: 'Este sitio' },
-  'now.site.title': { en: 'santi020k.com 5.3', es: 'santi020k.com 5.3' },
+  'now.site.title': { en: 'santi020k.com 6', es: 'santi020k.com 6' },
   'now.site.body': {
-    en: 'A Spanish edition with its own feeds, scheduled publishing, and a stricter security policy, on its way to production.',
-    es: 'Una edición en español con sus propios feeds, publicación programada y una política de seguridad más estricta, en camino a producción.'
+    en: 'The monochrome redesign is live in English and Spanish. Now I’m refreshing the project pages and publishing more about how each one was built.',
+    es: 'El rediseño monocromo ya está en línea en inglés y español. Ahora estoy renovando las páginas de proyectos y publicando más sobre cómo hice cada uno.'
   },
   'now.site.link': { en: 'See how the site evolved', es: 'Ver cómo evolucionó el sitio' },
   'now.lumen.category': { en: 'Design system', es: 'Sistema de diseño' },
@@ -262,7 +262,6 @@ export const pageMessages = {
   },
   'about.life.eyebrow': { en: 'Outside work', es: 'Fuera del trabajo' },
   'about.life.title': { en: 'Life beyond the screen.', es: 'La vida fuera de la pantalla.' },
-  'home.life.eyebrow': { en: 'Outside the editor', es: 'Fuera del editor' },
   'home.life.description': {
     en: 'New cities, long walks with my dogs, and a camera roll full of small discoveries. A few things that keep me curious.',
     es: 'Ciudades nuevas, paseos largos con mis perros y una galería llena de pequeños descubrimientos. Algunas cosas que alimentan mi curiosidad.'
@@ -307,8 +306,8 @@ export const pageMessages = {
   'home.film.close': { en: 'Close film', es: 'Cerrar video' },
   'home.film.transcriptLabel': { en: 'Read the visual transcript', es: 'Leer la descripción del video' },
   'home.film.transcript': {
-    en: 'I build products. Lumen UI: shared components, a task entered in a real web interface, and native design foundations. PostLens: open Filters, apply Vibrant, and compare the edited landscape with the original. Quality, Astro Doctor, Dep Beacon, OG, ESLint Config Basic, Auth, Commitprompt, and Theme support the work behind the products. Built by Santiago. santi020k.com. Instrumental music; no speech. Development captures use sample content.',
-    es: 'Creo productos. Lumen UI: componentes compartidos, una tarea escrita en una interfaz web real y bases de diseño nativo. PostLens: abrir Filtros, aplicar Vibrant y comparar el paisaje editado con el original. Quality, Astro Doctor, Dep Beacon, OG, ESLint Config Basic, Auth, Commitprompt y Theme respaldan el trabajo detrás de los productos. Creado por Santiago. santi020k.com. Música instrumental, sin voz. Las capturas de desarrollo usan contenido de ejemplo.'
+    en: 'A violet key with Santiago’s terminal mark lights up. In Lumen UI, someone types “Ship thoughtful products” into a task field. The view widens to show the Atlas dashboard, then an iPhone release checklist. In PostLens, the Vibrant filter deepens the blue of a mountain lake. The edit alternates with the original. Shutter clicks reveal the lake, a sunset and a coastal village. Eight keys show Quality, Astro Doctor, Dep Beacon, OG, ESLint Config Basic, Auth, Commitprompt and Theme. The violet key rises above the words “Santiago Molina” and “santi020k.com”. The demos use sample data and generated photos. Instrumental music and keyboard sounds play without speech.',
+    es: 'Se ilumina una tecla violeta con el símbolo de terminal de Santiago. En Lumen UI, alguien escribe «Ship thoughtful products» en el campo de una tarea. La vista se amplía para mostrar el panel de Atlas y luego aparece una lista de revisión en un iPhone. En PostLens, el filtro Vibrant intensifica el azul de un lago de montaña. La edición se alterna con la foto original. Con los clics de una cámara aparecen el lago, un atardecer y un pueblo costero. Ocho teclas muestran Quality, Astro Doctor, Dep Beacon, OG, ESLint Config Basic, Auth, Commitprompt y Theme. La tecla violeta se eleva sobre «Santiago Molina» y «santi020k.com». Las demostraciones usan datos de ejemplo y fotos generadas. Se oye música instrumental y tecleo, sin voz.'
   },
   'home.film.openFile': { en: 'Open the video file', es: 'Abrir el archivo de video' },
   'home.film.chapters': { en: 'Film chapters', es: 'Partes del video' },
@@ -338,6 +337,13 @@ export const pageMessages = {
   },
   'home.mono.work.action': { en: 'View all work', es: 'Ver todo el trabajo' },
   'home.mono.work.cursor': { en: 'View case study', es: 'Ver caso de estudio' },
+  'home.mono.work.glance': { en: 'Work at a glance', es: 'Experiencia de un vistazo' },
+  'home.mono.work.skip': { en: 'Skip past the work', es: 'Saltar la experiencia' },
+  'home.mono.work.crowd.figure': { en: 'Millions', es: 'Millones' },
+  'home.mono.work.crowd.result': {
+    en: 'Live stream access by region, on a platform for millions of fans',
+    es: 'Transmisiones en vivo según la región, en una plataforma para millones de fans'
+  },
   'home.mono.about.label': { en: 'Who I am', es: 'Quién soy' },
   'home.mono.about.statement': {
     en: 'I lead engineering teams and build the systems they ship on: commerce platforms, native apps, and the tools that make good work repeatable.',
@@ -405,6 +411,10 @@ export const pageMessages = {
     es: 'Roles, consultoría, charlas o un producto que necesita otra mirada. Cuéntame qué estás construyendo.'
   },
   'home.mono.contact.start': { en: 'Start a conversation', es: 'Iniciar una conversación' },
+  'home.mono.contact.route': {
+    en: 'Leads to a short brief that you send on WhatsApp. Prefer email or a call? Both are below.',
+    es: 'Lleva a un breve resumen que envías por WhatsApp. ¿Prefieres correo o una llamada? Ambos están abajo.'
+  },
   'home.mono.contact.banner': {
     en: 'Building products. Shaping teams. Let’s make something useful together.',
     es: 'Construyendo productos. Formando equipos. Hagamos algo útil juntos.'
@@ -427,8 +437,7 @@ export const pageMessages = {
   'about.talks.year': { en: 'Year', es: 'Año' },
   'work.mono.label': { en: 'Career', es: 'Carrera profesional' },
   'work.mono.title': { en: 'Selected work', es: 'Trabajo destacado' },
-  'work.mono.gallery': { en: 'Case studies by role', es: 'Casos de estudio por rol' },
-  'work.mono.cursor': { en: 'View case study', es: 'Ver caso de estudio' },
+  'work.mono.paths': { en: 'Browse the work page', es: 'Explorar la página de trabajo' },
   'nav.about': sharedMessages['nav.about'],
   'nav.home': sharedMessages['nav.home'],
   'nav.resume': sharedMessages['nav.resume'],
@@ -438,6 +447,15 @@ export const pageMessages = {
   'nav.work': sharedMessages['nav.work'],
   'work.chapterExperience': { en: 'Experience', es: 'Experiencia' },
   'work.chapterToolkit': { en: 'Toolkit', es: 'Herramientas' },
+  'work.playback.label': { en: 'Replay', es: 'Recorrido' },
+  'work.playback.caption': {
+    en: 'A replay of {count} roles from {start} to today, drawn as bars on one time axis. The list before it has every role with its dates and case study.',
+    es: 'Un recorrido por {count} roles desde {start} hasta hoy, dibujados como barras sobre una misma línea de tiempo. La lista anterior tiene cada rol con sus fechas y su caso de estudio.'
+  },
+  'work.playback.hint': { en: 'Scroll to replay', es: 'Desplázate para reproducir' },
+  'work.playback.skip': { en: 'Skip to the toolkit', es: 'Ir a las herramientas' },
+  'work.playback.replay': { en: 'Replay the timeline', es: 'Repetir el recorrido' },
+  'work.playback.today': { en: 'Today', es: 'Hoy' },
   'metrics.marconeAccessibility': {
     en: "100% accessibility score on Marcone's rebuilt storefront",
     es: '100% de accesibilidad en la tienda reconstruida de Marcone'
@@ -708,6 +726,7 @@ export const pageMessages = {
     es: 'Una mirada a lo que me importa, dónde puedo ayudar y por qué los detalles cuentan.'
   },
   'page.backEnd': { en: 'Back-End', es: 'Backend' },
+  'page.backendAndEdge': { en: 'Backend & edge', es: 'Backend y edge' },
   'page.backHome': { en: 'Back home', es: 'Volver al inicio' },
   'page.basedIn': { en: 'Based in', es: 'Desde' },
   'page.beforeChoosingTools': { en: 'before choosing tools', es: 'antes de elegir herramientas' },
@@ -1014,7 +1033,6 @@ export const pageMessages = {
     es: 'Explora los países y lugares en el cuaderno de viajes de abajo. El mapa interactivo necesita JavaScript.'
   },
   'page.exploreAstroDoctor': { en: 'Explore Astro Doctor', es: 'Explorar Astro Doctor' },
-  'page.exploreExperience': { en: 'Explore experience', es: 'Explorar experiencia' },
   'page.exploreLumenUi': { en: 'Explore Lumen UI', es: 'Explorar Lumen UI' },
   'page.exploreMyHomeCountryAndThe': {
     en: 'Explore my home country and the countries I have visited',
@@ -1208,8 +1226,8 @@ export const pageMessages = {
     es: 'Vivo en Medellín, Colombia (UTC−5), y trabajo en remoto con equipos de todo el mundo. Mi horario coincide plenamente con los husos horarios de América del Norte y del Sur.'
   },
   'page.iMCollectingTheStoriesBehind': {
-    en: 'I’m collecting the stories behind these journeys. Travel posts will join my blog as I finish writing them.',
-    es: 'Estoy reuniendo las historias de estos viajes. Los artículos se sumarán al blog a medida que los termine.'
+    en: 'I’m collecting the stories behind these journeys. Start with the residency guide. Travel posts will join my blog as I finish writing them.',
+    es: 'Estoy reuniendo las historias de estos viajes. Empieza por la guía de residencia. Los artículos se sumarán al blog a medida que los termine.'
   },
   'page.iMFromColombiaThisIs': {
     en: 'I’m from Colombia. This is where my story begins.',
@@ -1371,9 +1389,10 @@ export const pageMessages = {
     es: 'Nada se pierde. Cada puerta sigue abierta.'
   },
   'page.notJustTheCode': { en: 'not just the code', es: 'además del código' },
-  'page.numbersIndicateTheProfessionalProjectsUsing': {
-    en: 'Numbers indicate the professional projects using each technology.',
-    es: 'Los números indican cuántos proyectos profesionales usan cada tecnología.'
+  'page.nativeAndMobile': { en: 'Native & mobile', es: 'Nativo y móvil' },
+  'page.numbersIndicateTheProjectsUsing': {
+    en: 'Numbers count every project that lists each technology, from client work to my own products.',
+    es: 'Los números cuentan todos los proyectos que usan cada tecnología, desde trabajo para clientes hasta productos propios.'
   },
   'page.october282026': { en: 'October 28, 2026', es: '28 de octubre de 2026' },
   'page.offline': { en: 'Offline', es: 'Sin conexión' },
@@ -1413,7 +1432,6 @@ export const pageMessages = {
     en: 'or choose another contact option below.',
     es: 'o elige otra opción de contacto abajo.'
   },
-  'page.otherTools': { en: 'Other tools', es: 'Otras herramientas' },
   'page.otherWaysToReachMe': { en: 'Other ways to reach me', es: 'Otras formas de contactarme' },
   'page.overTime': { en: 'over time.', es: 'a través del tiempo.' },
   'page.pageNotFound': { en: 'Page not found', es: 'Página no encontrada' },
@@ -1529,7 +1547,6 @@ export const pageMessages = {
     es: 'Artículos públicos sobre experiencia de desarrollo, herramientas, arquitectura y flujos de trabajo relacionados con mis charlas.'
   },
   'page.publicRecord': { en: 'Public record', es: 'Registro público' },
-  'page.publishedArticles': { en: 'Published articles', es: 'Artículos publicados' },
   'page.publishedArticlesConnectedToDeveloperExperience': {
     en: 'Published articles connected to developer experience, engineering quality, testing, and automation.',
     es: 'Artículos publicados sobre experiencia de desarrollo, calidad de ingeniería, pruebas y automatización.'
@@ -1540,6 +1557,7 @@ export const pageMessages = {
     en: 'Put AI coding tools to work without losing control of quality, review, and delivery.',
     es: 'Aprovecha las herramientas de programación con IA sin perder el control de la calidad, las revisiones y las entregas.'
   },
+  'page.qualityAndDelivery': { en: 'Quality & delivery', es: 'Calidad y entrega' },
   'page.qualitySystems': { en: 'Quality systems', es: 'Sistemas de calidad' },
   'page.questions': { en: 'Questions', es: 'Preguntas' },
   'page.questionsOrPermissions': { en: 'Questions or permissions', es: 'Preguntas o permisos' },
@@ -1551,8 +1569,8 @@ export const pageMessages = {
     es: 'Arquitectura de React y TypeScript en lugar de las interfaces heredadas de jQuery'
   },
   'page.reactAndTypescriptAtTheCenter': {
-    en: 'React and TypeScript at the center. Backend, mobile, testing, and delivery tools to fit the problem.',
-    es: 'React y TypeScript como base. Backend, móvil, pruebas y herramientas de entrega según el problema.'
+    en: 'React and TypeScript at the center, with native apps, edge services, and the tools that test and ship them.',
+    es: 'React y TypeScript como base, junto con apps nativas, servicios en el edge y las herramientas para probarlos y publicarlos.'
   },
   'page.reactHooks': { en: 'React Hooks', es: 'Hooks de React' },
   'speaking.communityDescription': {
@@ -1563,6 +1581,7 @@ export const pageMessages = {
   'page.readMoreRecommendations': { en: 'Read more recommendations', es: 'Leer más recomendaciones' },
   'page.readTheApproach': { en: 'Read the approach', es: 'Leer el enfoque' },
   'page.readTheArticles': { en: 'Read the articles', es: 'Leer los artículos' },
+  'page.paraguayResidencyGuide': { en: 'Residency in Paraguay', es: 'Residencia en Paraguay' },
   'page.readTheBlog': { en: 'Read the blog', es: 'Leer el blog' },
   'page.readTheCaseStudies': { en: 'Read the case studies', es: 'Leer los casos de estudio' },
   'page.readTheCommunityStory': { en: 'Read the community story', es: 'Leer la historia de la comunidad' },
@@ -1709,7 +1728,6 @@ export const pageMessages = {
   },
   'page.spanishNativeEnglishC1': { en: 'Spanish (native), English (C1).', es: 'Español (nativo), inglés (C1).' },
   'page.speakerProfile': { en: 'Speaker profile', es: 'Perfil del ponente' },
-  'page.speakingAndAmpCommunity': { en: 'Speaking &amp; Community', es: 'Charlas y comunidad' },
   'page.speakingAndCommunity': { en: 'Speaking & Community', es: 'Charlas y comunidad' },
   'page.speakingFormats': { en: 'Speaking formats', es: 'Formatos de charlas' },
   'page.speakingHistory': { en: 'Speaking history', es: 'Historial de charlas' },
@@ -1982,7 +2000,6 @@ export const pageMessages = {
     en: 'To the fullest extent permitted by applicable law, Santiago Molina is not responsible for indirect, incidental, or consequential loss arising from use of, inability to use, or reliance on this site or linked third-party services. Nothing in these terms excludes liability that cannot lawfully be excluded.',
     es: 'En la máxima medida permitida por la ley aplicable, Santiago Molina no responde por pérdidas indirectas, incidentales o consecuentes derivadas del uso, la imposibilidad de uso o la confianza en este sitio o servicios externos enlazados. Estos términos no excluyen responsabilidades que legalmente no puedan excluirse.'
   },
-  'page.travelAndAmpLifeAbroad': { en: 'Travel &amp; life abroad', es: 'Viajes y vida en el extranjero' },
   'page.travelAndLifeAbroad': { en: 'Travel & Life Abroad', es: 'Viajes y vida en el extranjero' },
   'page.travelAndLifeAbroad7': { en: 'Travel & life abroad', es: 'Viajes y vida en el extranjero' },
   'page.tryAgainAnytime': { en: 'Try again anytime', es: 'Reintenta cuando quieras' },
@@ -2107,8 +2124,8 @@ export const pageMessages = {
   'page.workshops': { en: 'Workshops', es: 'Talleres' },
   'page.workWithSantiagoMolina': { en: 'Work with Santiago Molina', es: 'Trabaja con Santiago Molina' },
   'page.workWithSantiagoMolinaTalksRoles': {
-    en: 'Work with Santiago Molina — Talks, Roles, and Engineering Help',
-    es: 'Trabaja con Santiago Molina — Charlas, roles y apoyo de ingeniería'
+    en: 'Work with Santiago Molina — Talks, Roles, Engineering Help',
+    es: 'Trabaja con Santiago Molina — Charlas, roles e ingeniería'
   },
   'page.worldwide': { en: 'worldwide', es: 'en todo el mundo' },
   'page.writeAMessage': { en: 'Write a message', es: 'Escribir un mensaje' },

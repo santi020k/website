@@ -14,7 +14,7 @@ const highlights = [
   {
     label: 'Team leadership',
     source: { href: '/portfolio/void/#what-i-led', label: 'Void.GG · What I led' },
-    value: '14',
+    value: '16',
     unit: 'people',
     description: 'Largest cross-functional team led across product, design, frontend, and backend.'
   },

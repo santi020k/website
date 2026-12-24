@@ -1,0 +1,39 @@
+{
+  "$schema": "https://doctor.santi020k.com/schema/baseline.json",
+  "version": 2,
+  "generatedAt": "2026-12-18T00:58:29.416Z",
+  "entries": [
+    {
+      "fingerprint": "apps/motion/src/components/BrandBookend.astro\u0000astro-doctor/no-set-html\u0000warning\u0000dangerousHtml",
+      "count": 1
+    },
+    {
+      "fingerprint": "apps/motion/src/components/ProductFilm.astro\u0000astro-doctor/no-blocking-script\u0000warning\u0000blockingScript",
+      "count": 1
+    },
+    {
+      "fingerprint": "apps/motion/src/components/ProductFilm.astro\u0000astro-doctor/no-set-html\u0000warning\u0000dangerousHtml",
+      "count": 1
+    },
+    {
+      "fingerprint": "apps/motion/src/pages/[format].astro\u0000astro-doctor/use-astro-image\u0000warning\u0000useAstroImage",
+      "count": 2
+    },
+    {
+      "fingerprint": "apps/v5/src/components/molecules/SectionHeader.astro\u0000astro-doctor/prefer-class-list\u0000warning\u0000preferClassList",
+      "count": 1
+    },
+    {
+      "fingerprint": "src/layouts/Post.astro\u0000astro-doctor/no-set-html\u0000warning\u0000dangerousHtml",
+      "count": 2
+    },
+    {
+      "fingerprint": "src/layouts/Projects.astro\u0000astro-doctor/no-set-html\u0000warning\u0000dangerousHtml",
+      "count": 1
+    },
+    {
+      "fingerprint": "src/pages/404.astro\u0000astro-doctor/no-conflicting-image-priority\u0000warning\u0000conflictingImagePriority",
+      "count": 1
+    }
+  ]
+}

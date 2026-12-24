@@ -73,7 +73,7 @@ for (const prefix of ['', '/es']) {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(`${prefix}/blog/`)
-    const guide = page.locator('[data-blog-stage-index]')
+    const guide = page.locator('[data-mono-stage] [data-stage-index]')
     const links = guide.getByRole('link')
     const rows = () => links.evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().top)))
 

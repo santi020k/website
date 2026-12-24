@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { requireValue } from '../helpers/assertions'
 import { waitForReadingRuntime } from '../helpers/rendering'
 
 const article = '/blog/playwright-accessibility-checks-that-teams-keep-running/'
@@ -16,11 +17,15 @@ test('an incoming section link clears the companion and keeps the selected chapt
   const holder = page.locator('[data-post-mobile-toc]')
 
   await expect(holder.locator('[data-toc-current]')).toHaveText('Test the whole dialog focus cycle')
-  await expect.poll(() => page.locator(section).evaluate(element => {
-    const summary = document.querySelector('[data-toc-summary]')
+  await expect
+    .poll(() =>
+      page.locator(section).evaluate(element => {
+        const summary = document.querySelector('[data-toc-summary]')
 
-    return summary !== null && element.getBoundingClientRect().top >= summary.getBoundingClientRect().bottom
-  })).toBe(true)
+        return summary !== null && element.getBoundingClientRect().top >= summary.getBoundingClientRect().bottom
+      })
+    )
+    .toBe(true)
   await expect(holder.locator('[data-toc-opener]')).not.toHaveAttribute('open')
 })
 
@@ -44,7 +49,9 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(holder.locator('[data-toc-count]')).toHaveText('3 of 6')
     const before = await page.locator(section).evaluate(element => element.getBoundingClientRect().top)
 
-    await summary.click()
+    // Press the bar where it is, as a reader does. In WebKit, `click()` first scrolls the page itself.
+    const bar = requireValue(await summary.boundingBox())
+    await page.mouse.click(bar.x + bar.width / 2, bar.y + bar.height / 2)
     await expect(opener).toHaveAttribute('open')
     expect(await page.locator(section).evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(before, 0)
     await holder.locator(`a[href="${nextSection}"]`).click()
@@ -52,11 +59,13 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(opener).not.toHaveAttribute('open')
     await expect(page.locator(nextSection)).toBeFocused()
     await expect(holder.locator('[data-toc-count]')).toHaveText('5 of 6')
-    expect(await page.locator(nextSection).evaluate(element => {
-      const companion = document.querySelector('[data-toc-summary]')
+    expect(
+      await page.locator(nextSection).evaluate(element => {
+        const companion = document.querySelector('[data-toc-summary]')
 
-      return companion !== null && element.getBoundingClientRect().top >= companion.getBoundingClientRect().bottom
-    })).toBe(true)
+        return companion !== null && element.getBoundingClientRect().top >= companion.getBoundingClientRect().bottom
+      })
+    ).toBe(true)
     await summary.focus()
     await page.keyboard.press('Enter')
     await page.keyboard.press('Escape')
@@ -72,6 +81,41 @@ for (const theme of ['light', 'dark'] as const) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 }
+
+test('the companion sits right under the header, stays short, and does not move the page when focused', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(article)
+  await waitForReadingRuntime(page)
+  await page.evaluate(() => document.fonts.ready)
+  const holder = page.locator('[data-post-mobile-toc]')
+  const summary = holder.locator('[data-toc-summary]')
+
+  await page.locator(section).evaluate(element => {
+    element.scrollIntoView({ behavior: 'instant' })
+  })
+  await expect(holder.locator('[data-toc-current]')).toHaveText('Test the whole dialog focus cycle')
+  const bar = await summary.evaluate(element => {
+    const { bottom, top } = element.getBoundingClientRect()
+    const header = document.querySelector('.site-header-shell')?.getBoundingClientRect().bottom ?? 0
+
+    return { bottom, gap: top - header }
+  })
+
+  expect(bar.gap).toBeGreaterThanOrEqual(0)
+  expect(bar.gap).toBeLessThanOrEqual(12)
+  expect(bar.bottom).toBeLessThanOrEqual(844 / 5)
+  const before = await page.locator(section).evaluate(element => element.getBoundingClientRect().top)
+
+  await summary.focus()
+  await expect(summary).toBeFocused()
+  expect(await page.locator(section).evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(before, 0)
+
+  // A phone on its side has no room for the header and the bar together.
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(holder).not.toHaveAttribute('data-companion-sticky')
+})
 
 for (const size of [100, 200]) {
   test(`contents remain usable with ${size}% text and a small viewport`, async ({ page }) => {
@@ -89,7 +133,8 @@ for (const size of [100, 200]) {
     const lastLink = holder.getByRole('link').last()
 
     await lastLink.focus()
-    await expect(lastLink).toBeInViewport({ ratio: 1 })
+    // WebKit scrolls by whole pixels, so a fraction of one can stay outside.
+    await expect(lastLink).toBeInViewport({ ratio: 0.99 })
     await page.keyboard.press('Enter')
     await expect(holder.locator('[data-toc-opener]')).not.toHaveAttribute('open')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

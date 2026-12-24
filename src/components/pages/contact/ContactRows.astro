@@ -36,16 +36,14 @@ interface Props {
   size?: 'compact' | 'large'
   /** `stacked` keeps the label over its kicker at every width, for rows in a half column. */
   layout?: 'auto' | 'stacked'
-  class?: string | undefined
 }
 
-const { class: className, layout = 'auto', rows, size = 'large' } = Astro.props
+const { layout = 'auto', rows, size = 'large' } = Astro.props
 ---
 
 <RevealGroup
   as="ol"
   animation="slide-up"
-  class:list={[className]}
   data-contact-rows
   data-layout={layout === 'stacked' ? 'stacked' : undefined}
   data-size={size}

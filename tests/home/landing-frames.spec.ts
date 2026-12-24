@@ -1,11 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
-// /work/ opens on the full-bleed Monochrome stage instead (tests/pages/work-gallery.spec.ts).
-// In v6 each landing opens on a studio stage that runs under the transparent bar: the
-// About stage on /about/ and the shared MonoStage elsewhere.
+// /work/ opens on the full-bleed Monochrome stage instead (tests/pages/work-stage.spec.ts).
+// In v6 each landing opens on the shared MonoStage, which runs under the transparent bar.
 const routes = ['/about/', '/projects/', '/blog/']
-const stage = '[data-about-stage], [data-mono-stage]'
+const stage = '[data-mono-stage]'
 const viewports = [
   { width: 320, fontSize: 16 },
   { width: 375, fontSize: 16 },
@@ -62,7 +61,10 @@ for (const route of routes) {
               heading: bounds(heading),
               portrait: portrait ? bounds(portrait) : null,
               overflows: frame.scrollWidth > frame.clientWidth || heading.scrollWidth > heading.clientWidth,
-              controls: [...frame.querySelectorAll('a, button')].map(bounds)
+              // The scene's cards are a picture of the page, outside the tab order.
+              controls: [...frame.querySelectorAll('a, button')]
+                .filter(control => !control.closest('[data-stage-fan]'))
+                .map(bounds)
             }
           })
 
@@ -90,12 +92,12 @@ for (const route of routes) {
       })
 
       if (route === '/about/' && width <= 768) {
-        // The meta row with the portrait sits above the poster title at every width.
+        // The title leads; the portrait introduces Santiago in the facts under it at every width.
         test(`about portrait stays clear of the title at ${width}px with ${fontSize}px text in ${theme}`, async ({
           page
         }) => {
           const geometry = await prepareFrame(page)
-          expect(geometry.portrait?.bottom).toBeLessThanOrEqual(geometry.heading.top)
+          expect(geometry.portrait?.top).toBeGreaterThanOrEqual(geometry.heading.bottom)
         })
       }
 

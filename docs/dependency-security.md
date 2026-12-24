@@ -31,8 +31,8 @@ packages coordinated when updating them; do not suppress the advisory.
 
 [`renovate.json`](../renovate.json) configures Renovate for the pnpm catalogs: one monthly pull
 request for minor and patch releases that are at least seven days old, with Astro, Vitest and
-Playwright grouped separately, TypeScript held below 7, and the per-generation Lumen pins left to
-manual updates. It takes effect once the Renovate GitHub app is installed for the repository.
+Playwright grouped separately, the `typescript` alias held below 7, and the per-generation Lumen
+pins left to manual updates. It takes effect once the Renovate GitHub app is installed for the repository.
 Dependabot continues to open security updates and GitHub Actions updates.
 
 The November 12, 2026 review raised Pagefind to 1.6.0, Turbo to 2.11.10, and Vitest with its UI
@@ -46,6 +46,29 @@ On November 13, 2026, Astro moved from 7.3.6 to 7.4.7 for
 crashes with that beta on any platform. An override pins that runtime to the stable 1.11.3. Remove
 it once `@emnapi/runtime` 2 is stable. The same review raised the `basic-ftp` override to 6.2.4
 and added `hono` 4.13.16 and `@hono/node-server` 2.1.6 overrides for the motion app.
+
+## December 23, 2026: parse5, domutils and selector parser advisories
+
+<!-- cspell:ignore domutils gpjh gfww -->
+
+The audit reported eight advisories, all denial of service through crafted or deeply nested markup or
+selectors. They reach only development and build tooling, which reads this repository's own files;
+the deployed site is static output and includes none of these packages.
+
+- **parse5 7.0.0 to 8.1.0**
+  ([GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84)): Astro Doctor and the
+  Solid lint plugin pin older copies. `parse5@>=7 <8.1.1` resolves to 8.1.1, the version every other
+  consumer already uses.
+- **domutils before 4.1.0** (six advisories, such as
+  [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf)): SVGO reaches it through
+  css-select 6, which accepts only domutils 3. `svgo>css-select` resolves to 7.0.0, the first release
+  built on domutils 4.
+- **postcss-selector-parser before 7.1.8**
+  ([GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738)): the existing override
+  now selects 7.1.8.
+
+Remove each override once its parent requires a patched version. Validate with the frozen install,
+dependency audit, lint, Astro Doctor and a production build, which runs SVGO on the site's icons.
 
 ## November 25, 2026 review
 
@@ -82,6 +105,67 @@ Held back on purpose: TypeScript stays on 6.0.3 (see below), `@types/node` stays
 Node 24 runtime, and the archived v1 to v4 sites keep Lumen 4.4.0. The v3 and v4 archives keep
 Theme 2.0.1 through the `archive` catalog, because Theme 3 changes the monospace font and bundles its
 own Montserrat faces.
+
+## December 18, 2026: TypeScript 7
+
+`tsc` now runs TypeScript 7.1.2 through the `typescript-7` catalog entry, so `check:current`
+type-checks the build scripts with the native compiler. TypeScript 7 has no JavaScript API, and
+`astro check` (`@astrojs/check` 0.9 accepts only TypeScript 5 or 6), `@astrojs/ts-plugin` and knip
+still load it, so `typescript` resolves to Microsoft's TypeScript 6 package
+(`@typescript/typescript6`). Its binary is `tsc6`, so the two compilers do not clash. Drop the alias
+once those tools support 7. The scripts type-check without changes under TypeScript 7.
+
+Playwright moved to 1.66.1, now outside pnpm's minimum release age, so the 1.66.0 release-age
+exceptions are removed. Lighthouse CI moved to 0.18.0, which runs Lighthouse 13.9.0, and Vitest's
+catalog floor to 5.1.2. A fresh resolution moved `@astrojs/astro2tsx` to 0.1.6, which depends on
+`@napi-rs/wasm-runtime` 1.2.7 and pins `@emnapi/runtime` 2.0.0-beta.3 itself. The
+`@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime` override no longer matched anything and is removed;
+`astro check` passes with that runtime for the current site, v5 and the motion studio. The
+holds below still apply, and `pnpm run audit` still reports the two moderate minimatch advisories
+reached through Astro Doctor's ESLint, which this change does not touch.
+
+## December 18, 2026 review
+
+Astro moved to 7.5.2, Turbo to 2.11.17, `@iconify-json/tabler` to 1.2.52 and the workspace to
+pnpm 12.30.1. Playwright 1.66.1 was published less than a day earlier, inside pnpm's minimum release
+age, so `@playwright/test` stays on 1.66.0 for now. Biome stays on 2.6.10, the version pawl 1.0.0
+declares. The holds below still apply.
+
+## December 16, 2026 review
+
+Every catalog entry moved to its newest release, and the workspace moved from pnpm 11.28.13 to
+pnpm 12.29.0. ESLint was already gone; pawl remains the only lint and format gate.
+
+- pawl and `@santi020k/pawl-policy` moved to 1.0.0, which declares Biome 2.6.10, so Biome moved
+  from 2.6.8 to 2.6.10 rather than to the newest 2.6.11. `pawl sync` regenerated `biome.json` and
+  `.pawl/biome-overrides.json`. Biome 2.6.10 also reads nested CSS selectors in
+  `style/noDescendingSpecificity`, so the same stylesheets, the frozen v5 archive included,
+  reported 222 findings of that rule, 199 more than the baseline recorded under 2.6.8. All of them
+  are fixed without changing what renders. A rule moved only past rules that cannot style the same
+  element with the same property at equal specificity. Rules that always lose to an identical later
+  selector were removed, two identical rules were merged, and five selectors gained `:where()` where
+  no other rule styles those elements. The one intended change: the comments summary in articles
+  now takes the brand color on hover and focus, as its links already did, because a more specific
+  base selector no longer blocks that rule. `pawl baseline` records the smaller count.
+- Quality moved from 2.1.0 to 3.0.0: `.quality-version`, the installer and `setup-pnpm` commits in
+  the workflows, and a `pawl` task in `quality.yml` that Quality 3 reads with the `pawl-json`
+  parser. Astro Doctor's Action moved from v1 to v2.
+- Theme 5.0.1 replaces Theme 3 for the current site. Its Shiki themes use the neutral palette, so
+  article code blocks change color. The Parallel patch carries over unchanged. The motion studio
+  keeps Lumen 4.4.0 and Theme 3 through the `motion` catalog so its films keep their look.
+- Lighthouse CI 0.17.0 depends on chrome-launcher 1.2.3, which no longer pulls rimraf 3 or glob 7,
+  so the `@lhci/cli>chrome-launcher` override is removed.
+- Other notable moves: Astro 7.5.1, MDX 8.2.0, `@astrojs/sitemap` 3.7.8, cspell 10.7.0, jsdom
+  31.3.0, Turbo 2.11.14, Vitest 5.1.2, HyperFrames 0.10.46, Changesets CLI 3.2.0 and
+  `@changesets/changelog-github` 2.0.1. Changelog GitHub 2 drops summary-line overrides; no
+  changeset here uses them.
+- HyperFrames 0.10 reads the soundtrack with FFprobe during `check:composition`, so that command
+  now needs FFmpeg installed, as renders already did.
+
+Held back on purpose: TypeScript stays on 6.0.3 because `@astrojs/check` 0.9 accepts only
+TypeScript 5 or 6, `@types/node` stays on 24 to match the Node 24 runtime, and the v5 archive keeps
+Lumen 5.3.0 and Theme 2.0.1. The tests that load jsdom 31.3 need Node 24: on Node 22, its undici
+and `@exodus/bytes` dependencies fail.
 
 ## Previous dependency review
 
@@ -315,9 +399,10 @@ Both patches keep the original call when the old API exists. glob 7 reads minima
 former regular expressions and cannot walk patterns on minimatch 11. Its only chain
 was Lighthouse CI's chrome-launcher 0.13.4 through rimraf 3, and Lighthouse CI uses
 that launcher only to find installed Chrome builds; Lighthouse launches Chrome with
-its own chrome-launcher 1.2.2. `@lhci/cli>chrome-launcher` resolves to 0.15.2, which
+its own chrome-launcher 1.2.2. `@lhci/cli>chrome-launcher` resolved to 0.15.2, which
 offers the same lookup and deletes profiles with Node's `fs`, removing rimraf 3,
-glob 7, and inflight from the graph.
+glob 7, and inflight from the graph. Lighthouse CI 0.17 depends on chrome-launcher 1.2.3
+directly, so the December 16, 2026 review removed that override.
 
 `scripts/js/__tests__/dependency-security.test.ts` checks that both patched plugins
 still match their option globs. Before and after the change, ESLint lints the same

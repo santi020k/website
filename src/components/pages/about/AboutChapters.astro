@@ -1,9 +1,10 @@
 ---
-import { getImage } from 'astro:assets'
+import { getImage, Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
+import { getSceneLight, projectIllustrations } from '@/data/project-illustrations'
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { getPortfolioPath } from '@/utils/links'
@@ -30,20 +31,41 @@ const ordered = [...chapters].sort(
 )
 const firstYear = ordered[0] ? yearOf(ordered[0].project.data.startingDate) : undefined
 
-// Art direction: the landscape cover fills the large desktop panels; the portrait cover keeps
-// narrow cards tall. Both keep the whole logo in frame.
+// A chapter leads with its miniature scene, cropped around the subject on narrow, tall cards. The
+// role's own logo stands on an object in it, as a second picture in the same crop that lights up
+// when the panel arrives (about-signs.ts). A scene without that picture carries the brand mark in
+// its corner. Until a chapter has a scene its brand covers stand in: the landscape
+// one on the large desktop panels and the portrait one on tall cards, with the whole logo in frame.
+// A tall card loads its picture already cropped to the card (plugins/focus-image-service.ts), so a
+// phone never downloads the sides of a landscape scene; the light takes the same crop.
+const tallCard = {
+  fit: 'cover' as const,
+  format: 'webp' as const,
+  height: 900,
+  loading: 'lazy' as const,
+  sizes: 'min(84vw, 26rem)',
+  width: 675,
+  widths: [360, 540, 675]
+}
 const reel = await Promise.all(
   ordered.map(async chapter => {
     const cover = chapter.project.data.coverImage
-    const wideSource = cover?.horizontal ?? cover?.src
-    const tallSource = cover?.vertical ?? cover?.background ?? wideSource
+    const scene = projectIllustrations.get(chapter.project.id)
+    const wideSource = scene?.src ?? cover?.horizontal ?? cover?.src
+    const tallSource = scene?.src ?? cover?.vertical ?? cover?.background ?? wideSource
 
-    const [wide, tall] = await Promise.all([
+    const lightSource = scene && getSceneLight(chapter.project.id)
+
+    const [wide, light] = await Promise.all([
       wideSource ? getImage({ src: wideSource, format: 'webp', widths: [640, 960, 1280, 1600, 1920] }) : undefined,
-      tallSource ? getImage({ src: tallSource, format: 'webp', widths: [360, 540, 720, 1080] }) : undefined
+      lightSource ? getImage({ src: lightSource, format: 'webp', widths: [640, 960, 1280, 1600] }) : undefined
     ])
 
-    return { ...chapter, fallbackSize: tallSource, tall: tall ?? wide, wide }
+    const mark = scene && !light ? cover?.mark : undefined
+
+    const position = `${scene?.focus ?? 50}% 50%`
+
+    return { ...chapter, light, lightSource, mark, position, scene, tallSource, wide }
   })
 )
 ---
@@ -59,7 +81,7 @@ const reel = await Promise.all(
 
       <div data-about-chapters-viewport>
         <ol data-about-chapters-track>
-          {reel.map(({ context, fallbackSize, label, project, tall, wide }, index) => {
+          {reel.map(({ context, label, light, lightSource, mark, position, project, scene, tallSource, wide }, index) => {
             const start = yearOf(project.data.startingDate)
             const end = project.data.endingDate ? yearOf(project.data.endingDate) : undefined
             const impact = project.data.impactMetrics[0]
@@ -70,25 +92,26 @@ const reel = await Promise.all(
                 style={`--chapter-surface: ${project.data.brand.surface}; --chapter-accent: ${project.data.brand.primary}`}
               >
                 <a data-mono-cursor={t('page.viewCaseStudy')} href={localizePath(getPortfolioPath(project.id), pageLocale)}>
-                  <div data-about-chapter-frame>
-                    {tall && (
+                  <div
+                    data-about-chapter-frame
+                    data-scene={scene ? '' : undefined}
+                    style={scene ? `--scene-focus: ${scene.focus ?? 50}%` : undefined}
+                  >
+                    {tallSource && (
                       <picture>
                         {wide && <source media="(min-width: 64rem)" srcset={wide.srcSet.attribute} sizes="(min-width: 64rem) 58vw" />}
-                        <img
-                          alt=""
-                          data-about-chapter-art
-                          src={tall.src}
-                          srcset={tall.srcSet.attribute}
-                          sizes="min(84vw, 26rem)"
-                          width={fallbackSize?.width}
-                          height={fallbackSize?.height}
-                          loading={index < 2 ? 'eager' : 'lazy'}
-                          decoding="async"
-                        />
+                        <Image {...tallCard} alt="" data-about-chapter-art position={position} src={tallSource} />
+                      </picture>
+                    )}
+                    {lightSource && (
+                      <picture>
+                        {light && <source media="(min-width: 64rem)" srcset={light.srcSet.attribute} sizes="58vw" />}
+                        <Image {...tallCard} alt="" data-about-chapter-light position={position} src={lightSource} />
                       </picture>
                     )}
                     <span data-about-chapter-year aria-hidden="true"><YearMark year={start} /></span>
                     <span data-about-chapter-index aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    {mark && <Image alt="" data-about-chapter-mark height={96} loading="lazy" src={mark} width={96} />}
                   </div>
                   <div data-about-chapter-copy>
                     <div data-about-chapter-head>
@@ -124,6 +147,8 @@ const reel = await Promise.all(
 <script>
   // The desktop pin and sideways travel (GSAP), loaded only where the chapters band renders.
   import './about-rail'
+  // The logo in each scene comes on when its panel arrives.
+  import './about-signs'
 
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return

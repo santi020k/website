@@ -54,6 +54,7 @@ liveDemoUrl: "https://example.com"                   # Optional, must be valid U
 githubUrl: "https://github.com/user/repo"            # Optional, must be valid URL
 kind: "work"                                         # Required: "work", "project", or "community"
 draft: false                                         # Optional, default false
+stage: "prototype"                                   # Optional, for a project with no public release yet
 seoTitle: "Custom SEO Title"                         # Optional
 seoDescription: "Custom meta description for SEO"    # Optional
 technologies: [

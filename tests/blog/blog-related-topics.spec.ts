@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { linkCursor } from '../helpers/assertions'
+import { highlight } from '../helpers/touch'
 
 for (const locale of ['en', 'es'] as const) {
   const prefix = locale === 'es' ? '/es' : ''
@@ -12,9 +13,9 @@ for (const locale of ['en', 'es'] as const) {
   test(`${locale} articles lead the archive before pagination and related topics`, async ({ page, browserName }) => {
     for (const archive of [
       { path: 'gaming', posts: 2, continuation: '[data-topic-guide-catalog]', middle: [] },
-      { path: 'developer-tools', posts: 10, continuation: '[data-topic-guide-catalog]', middle: [] },
+      { path: 'open-source', posts: 12, continuation: '[data-topic-guide-catalog]', middle: [] },
       { path: 'developer-experience', posts: 12, continuation: '[data-pager-number]', middle: ['data-split-pager'] },
-      { path: 'developer-experience/2', posts: 4, continuation: '[data-pager-number]', middle: ['data-split-pager'] },
+      { path: 'developer-experience/2', posts: 7, continuation: '[data-pager-number]', middle: ['data-split-pager'] },
       { path: 'typescript/2', posts: 1, continuation: '[data-pager-number]', middle: ['data-split-pager'] }
     ]) {
       await page.goto(`${prefix}/blog/tags/${archive.path}/`)
@@ -52,7 +53,7 @@ for (const locale of ['en', 'es'] as const) {
         'CI/CD',
         'ESLint'
       ])
-      await expect(related.locator('[data-blog-chip-count]')).toHaveText(['10', '9', '7', '8'])
+      await expect(related.locator('[data-blog-chip-count]')).toHaveText(['13', '12', '8', '9'])
       await expect(related.locator('[aria-current]')).toHaveCount(0)
       await expect(related.locator('a[href$="/developer-experience/"]')).toHaveCount(0)
       expect(
@@ -72,8 +73,8 @@ for (const locale of ['en', 'es'] as const) {
     await expect(page.locator('[data-topic-archive-count] dt').first()).toHaveText(
       locale === 'es' ? 'artículos' : 'posts'
     )
-    await expect(page.locator('[data-topic-archive-count] dd').first()).toHaveText('9')
-    await expect(page.locator('[data-blog-row]')).toHaveCount(9)
+    await expect(page.locator('[data-topic-archive-count] dd').first()).toHaveText('12')
+    await expect(page.locator('[data-blog-row]')).toHaveCount(12)
   })
 
   for (const theme of ['light', 'dark'] as const) {
@@ -98,13 +99,15 @@ for (const locale of ['en', 'es'] as const) {
       const initialShadow = await link.evaluate(element => getComputedStyle(element).boxShadow)
       const initialSurface = await link.evaluate(element => getComputedStyle(element).backgroundColor)
 
-      await count.hover()
+      const release = await highlight(link)
+
       for (const target of [link, label, count]) await expect(target).toHaveCSS('cursor', linkCursor(browserName))
       // Hover draws the chip's ring in ink but never fills it, so it can't pass for the current topic.
       await expect(link).not.toHaveCSS('box-shadow', initialShadow)
       await expect(link).not.toHaveCSS('box-shadow', 'none')
       await expect(link).toHaveCSS('background-color', initialSurface)
       expect(await link.boundingBox()).toEqual(initialBox)
+      await release()
       await page.locator('[data-topic-guide-catalog]').focus()
       await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
       await expect(link).toBeFocused()

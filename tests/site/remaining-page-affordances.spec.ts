@@ -217,15 +217,8 @@ for (const width of [390, 1440]) {
 }
 
 // History lists six eras (v1–v6). The v6 stage keeps them as one indexed column at every width.
-const historyChapterColumns = [
-  [640, 1],
-  [768, 1],
-  [840, 1],
-  [959, 1]
-] as const
-
-for (const [width, columns] of historyChapterColumns) {
-  test(`history arranges its six chapter links in ${columns} column at ${width}px`, async ({ page }) => {
+for (const width of [640, 768, 840, 959]) {
+  test(`history wraps its six chapter links in reading order at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openWithTextSize(page, '/history/', 100)
@@ -233,31 +226,25 @@ for (const [width, columns] of historyChapterColumns) {
     const links = chapters.getByRole('link')
 
     await expect(links).toHaveCount(6)
-    const layout = await links.evaluateAll((elements, count) => {
+    const layout = await links.evaluateAll(elements => {
       const bounds = elements.map(element => element.getBoundingClientRect())
-      const rows = Array.from({ length: Math.ceil(bounds.length / count) }, (_, index) =>
-        bounds.slice(index * count, (index + 1) * count)
-      )
-      // The centered links have different heights when a date wraps. Each row must
-      // share a band, but its top edges need not match.
-      const bands = rows.map(row => ({
-        bottom: Math.max(...row.map(rect => rect.bottom)),
-        overlap: Math.min(...row.map(rect => rect.bottom)) - Math.max(...row.map(rect => rect.top)),
-        top: Math.min(...row.map(rect => rect.top))
-      }))
+      const pairs = bounds.slice(1).map((rect, index) => ({ current: rect, previous: bounds[index] ?? rect }))
 
       return {
-        columnStarts: new Set(bounds.map(rect => Math.round(rect.left))).size,
+        // Each link follows the one before it, on its row or on the next one.
+        inOrder: pairs.every(
+          ({ current, previous }) => current.left >= previous.right || current.top >= previous.bottom - 1
+        ),
         right: Math.max(...bounds.map(rect => rect.right)),
-        rowOverlap: Math.min(...bands.map(band => band.overlap)),
-        rowsStack: bands.every((band, index) => band.top >= (bands[index - 1]?.bottom ?? band.top) - 1)
+        rows: new Set(bounds.map(rect => Math.round(rect.top))).size,
+        shortest: Math.min(...bounds.map(rect => rect.height))
       }
-    }, columns)
+    })
     const bounds = requireValue(await chapters.boundingBox())
 
-    expect(layout.columnStarts).toBe(columns)
-    expect(layout.rowOverlap).toBeGreaterThan(0)
-    expect(layout.rowsStack).toBe(true)
+    expect(layout.inOrder).toBe(true)
+    expect(layout.rows).toBeLessThan(6)
+    expect(layout.shortest).toBeGreaterThanOrEqual(44)
     // Index rows hug their labels and never run past the navigation.
     expect(layout.right).toBeLessThanOrEqual(bounds.x + bounds.width + 1)
   })

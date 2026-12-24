@@ -2,6 +2,8 @@ import '../../components/pages/home/home-product-film'
 
 import { afterEach, beforeEach, describe, expect, type MockInstance, test, vi } from 'vitest'
 
+import { poseOver } from '../../components/pages/home/home-film-flight'
+
 const mountFilm = () => {
   const root = document.createElement('home-product-film')
 
@@ -41,7 +43,10 @@ describe('product film lifecycle', () => {
   let pause: MockInstance<HTMLMediaElement['pause']>
 
   beforeEach(() => {
-    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false })))
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: false }))
+    )
     load = vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => undefined)
     play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
     pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined)
@@ -134,9 +139,12 @@ describe('product film lifecycle', () => {
   test('ignores a playback rejection that settles after the reader leaves', async () => {
     let rejectPlayback: ((reason: Error) => void) | undefined
 
-    play.mockImplementation(() => new Promise<void>((_resolve, reject) => {
-      rejectPlayback = reject
-    }))
+    play.mockImplementation(
+      () =>
+        new Promise<void>((_resolve, reject) => {
+          rejectPlayback = reject
+        })
+    )
 
     const { opener, video, retry } = mountFilm()
 
@@ -147,5 +155,26 @@ describe('product film lifecycle', () => {
     await Promise.resolve()
 
     expect(retry.hidden).toBe(true)
+  })
+})
+
+describe('product film flight', () => {
+  test('lays a film of the same shape over its frame without a crop', () => {
+    const frame = { left: 32, top: 120, width: 1376, height: 774 }
+    const film = { left: 176, top: 134, width: 1088, height: 612 }
+
+    expect(poseOver(frame, film, 10)).toEqual({
+      transform: `translate(0px, 67px) scale(${1376 / 1088})`
+    })
+  })
+
+  test('crops a portrait film to its landscape frame', () => {
+    const frame = { left: 20, top: 400, width: 350, height: 196 }
+    const film = { left: 20, top: 160, width: 350, height: 436 }
+
+    expect(poseOver(frame, film, 10)).toEqual({
+      transform: 'translate(0px, 120px) scale(1)',
+      clipPath: 'inset(120px 0px round 10px)'
+    })
   })
 })

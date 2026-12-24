@@ -7,10 +7,19 @@ import { expect, test } from '@playwright/test'
 import { getPostPath } from '../../src/utils/links'
 
 const content = path.resolve('src/content/project')
+// A draft article has no page yet, so its project links to it only once it is published.
+const isDraftPost = (id: string) => {
+  const folder = path.resolve('src/content/post', id)
+  const file = readdirSync(folder).find(name => /^index\.mdx?$/u.test(name)) ?? 'index.md'
+
+  return /^draft: true$/mu.test(readFileSync(path.join(folder, file), 'utf8'))
+}
 const curated = readdirSync(content).flatMap(id => {
   const body = readFileSync(path.join(content, id, 'index.mdx'), 'utf8')
   const references = [...body.matchAll(/^ *- (post|url): "([^"]+)"$/gmu)].flatMap(([, field, value]) =>
-    value ? [{ destination: field === 'url' ? value : getPostPath(value), external: field === 'url' }] : []
+    value && (field === 'url' || !isDraftPost(value))
+      ? [{ destination: field === 'url' ? value : getPostPath(value), external: field === 'url' }]
+      : []
   )
 
   return references.length && !/^draft: true$/mu.test(body) ? [{ id, references }] : []

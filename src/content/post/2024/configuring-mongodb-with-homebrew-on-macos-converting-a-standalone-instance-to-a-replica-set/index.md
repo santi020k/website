@@ -7,7 +7,7 @@ tags: ["developer-tools", "macos"]
 coverImage:
   alt: "One database cylinder on its own base leads to three identical cylinders on a shared base, linked by a green ring"
   src: "./cover.webp"
-canonicalUrl: "https://towardsdev.com/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set-482623476dcf"
+syndicatedUrl: "https://towardsdev.com/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set-482623476dcf"
 originalPublication:
   name: "Towards Dev"
   url: "https://towardsdev.com"

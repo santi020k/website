@@ -17,14 +17,14 @@ if (project?.data.notesLayout !== 'context-lead') {
 }
 
 const label = getProjectNotesLabel(project.data.kind)
-const { kind, endingDate, draft, status } = project.data
-const stage = getProjectStageLabel(kind, endingDate, draft, status)
+const { kind, endingDate, draft, stage, status } = project.data
+const stageLabel = getProjectStageLabel(kind, endingDate, draft, status, stage)
 ---
 
 <section aria-labelledby={headingId} class="not-prose" data-project-context-lead>
   <div data-context-meta>
     <p data-context-label>{localizeCollectionSource(getLocale(Astro.url.pathname), label)}</p>
-    <p>{localizeCollectionSource(getLocale(Astro.url.pathname), stage)}</p>
+    <p>{localizeCollectionSource(getLocale(Astro.url.pathname), stageLabel)}</p>
   </div>
   <slot />
 </section>

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
-// /projects/ stacks every independent project as one full-width cover card (ProjectStack.astro),
+// /projects/ stacks every independent project as one full-width product poster (ProjectStack.astro),
 // grouped into purpose chapters that the stage's aside links to.
 const categories = [
   { id: 'developer-tools', title: 'Developer tools', kicker: 'For builders' },
@@ -35,7 +35,7 @@ for (const width of [320, 375, 768, 1440]) {
       await project.focus()
       await expect(project).toBeFocused()
       await expect(project).toHaveAttribute('href', /\/portfolio\/.+\/$/)
-      const image = projects.first().locator('img')
+      const image = projects.first().locator('[data-project-card-window] img')
       await expect
         .poll(() =>
           image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)
@@ -106,12 +106,14 @@ test('product-first cards keep concise copy and lead to the case study', async (
   await expect(postlens.locator('[data-project-card-description]')).toHaveText(
     'A private photo studio for iPhone and iPad. Choose your best shots, refine them, and compose layouts ready to share.'
   )
-  await expect(postlens.locator('[data-project-card-chip] h3')).toHaveAttribute('lang', 'en')
+  await expect(postlens.locator('h3[data-project-card-name]')).toHaveAttribute('lang', 'en')
   await expect(postlens.locator('[data-project-card-index]')).toHaveAttribute('aria-hidden', 'true')
-  await expect(postlens.locator('[data-project-card-frame]')).toHaveAttribute('style', /--card-surface: #/u)
+  await expect(postlens).toHaveAttribute('style', /--poster: #[\da-f]{6}; --poster-ink: #/u)
   // Keep titles and descriptions in accessible HTML, outside the artwork.
-  await expect(postlens.locator('img')).toHaveAttribute('src', /cover-horizontal/u)
-  await expect(postlens.locator('img')).toHaveAttribute('alt', '')
+  // The poster shows the website in a window and the app on a phone.
+  await expect(postlens.locator('[data-project-card-window] img[alt=""]')).toHaveCount(1)
+  await expect(postlens.locator('[data-project-card-phone] img[alt=""]')).toHaveCount(1)
+  await expect(postlens.locator('img:not([alt=""])')).toHaveCount(0)
 
   // Keep the complete case-study description independent of its short card copy.
   await project.click()
@@ -168,7 +170,8 @@ test('cards stay single internal links and the GitHub destination opens a protec
   await page.goto('/projects/')
   // v6 cards carry no per-project destination links: each card is one link to its case study.
   const cards = page.locator('[data-project-card]')
-  await expect(cards).toHaveCount(17)
+  // 20 personal projects and the two community stories.
+  await expect(cards).toHaveCount(22)
   for (const card of await cards.all()) {
     await expect(card).not.toHaveAttribute('target', '_blank')
     await expect(card).toHaveAttribute('href', /^\/portfolio\/[\da-z-]+\/$/u)
@@ -203,4 +206,54 @@ test('cards stay single internal links and the GitHub destination opens a protec
   expect(await popup.evaluate(() => window.opener === null)).toBe(true)
   await popup.close()
   await expect(page).toHaveURL(/\/projects\/$/u)
+})
+
+for (const { prefix, label } of [
+  { prefix: '', label: 'Community' },
+  { prefix: '/es', label: 'Comunidad' }
+]) {
+  test(`${prefix}/projects/ leads from the stage to both community stories`, async ({ page }) => {
+    await page.goto(`${prefix}/projects/`)
+    const jump = page.locator('[data-mono-stage]').getByRole('link', { name: label, exact: true })
+    await jump.focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(`${prefix}/projects/#community`)
+
+    const section = page.getByRole('region', { name: label, exact: true })
+    await expect(section).toBeFocused()
+    const posters = section.locator('a[data-project-card]')
+    await expect(posters).toHaveCount(2)
+    // Both communities show their website on a desktop and on a phone, like every other project.
+    await expect(posters.locator('[data-project-card-window] img')).toHaveCount(2)
+    await expect(posters.locator('[data-project-card-phone] img')).toHaveCount(2)
+    await expect(section.getByRole('link', { name: /^ReactJS Colombia /u })).toHaveAttribute(
+      'href',
+      `${prefix}/portfolio/react-js-colombia/`
+    )
+
+    const elCulto = section.getByRole('link', { name: /^El Culto /u })
+    await expect(elCulto).toHaveAttribute('href', `${prefix}/portfolio/el-culto/`)
+    await elCulto.press('Enter')
+    await expect(page).toHaveURL(`${prefix}/portfolio/el-culto/`)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('El Culto.')
+  })
+}
+
+test('project cards end at their product when motion is reduced on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/projects/')
+
+  const cards = page.locator('a[data-project-card]')
+  const emptySpace = await cards.evaluateAll(items =>
+    items.map(card => {
+      const screens = [...card.querySelectorAll('[data-project-card-window], [data-project-card-phone]')]
+      const foot = Math.max(...screens.map(screen => screen.getBoundingClientRect().bottom))
+
+      return card.getBoundingClientRect().bottom - foot
+    })
+  )
+
+  expect(emptySpace.length).toBeGreaterThan(0)
+  expect(Math.max(...emptySpace)).toBeLessThan(80)
 })

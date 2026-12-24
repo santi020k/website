@@ -150,7 +150,8 @@ test.describe('JSON Feed', () => {
     expect(feed.items[0]).toHaveProperty('url')
     expect(feed.items[0]).toHaveProperty('image')
     expect(feed.items[0]).toHaveProperty('date_published')
-    expect(feed.items.some(item => typeof item.external_url === 'string')).toBe(true)
+    // Every article is original here, so readers never get sent to the copy on Medium.
+    expect(feed.items.filter(item => item.external_url !== undefined)).toEqual([])
     // The full article, the same HTML as the RSS feed's content:encoded.
     expect(feed.items.every(item => typeof item.content_html === 'string' && item.content_html.length > 500)).toBe(true)
   })

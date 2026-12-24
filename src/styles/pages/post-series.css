@@ -3,10 +3,9 @@
 /* Styles used only by a blog series overview (src/pages/blog/series/[slug].astro, which /es/
  * reuses). The series index has its own route and stylesheet.
  *
- * v6 series: the MonoStage composition (components/mono-page.css) with the series label and a
- * way back to every series at the left, the description, cadence, and the first article as a
- * pill at the right, the dots, the length and reading estimate, and the poster title with the
- * article count. One white sheet follows with the preface beside its focus areas, the articles
+ * v6 series: the shared MonoStage with the article count beside the title, the description,
+ * cadence, and first article at the right, a way back to every series, the length and reading
+ * estimate, and the first covers in reading order. One white sheet follows with the preface beside its focus areas, the articles
  * in reading order as numbered index rows, and the reading bridge as big explore rows
  * (styles/pages/post-explore.css). */
 
@@ -15,13 +14,16 @@
   max-width: calc(30 * var(--u));
 }
 
-[data-series-entry] [data-mono-stage-aside] {
-  margin-top: 0.25rem;
-}
-
 [data-series-entry] [data-mono-stage-aside] .mono-text-link,
 [data-series-entry] [data-mono-stage-actions] .mono-text-link {
   text-decoration: none;
+}
+
+[data-focus-row] > [data-arrow-exchange] {
+  align-self: center;
+  width: 1rem;
+  height: 1rem;
+  color: hsl(var(--ink-soft));
 }
 
 [data-series-entry] .mono-text-link [data-arrow-exchange] {
@@ -76,20 +78,20 @@
   text-wrap: balance;
 }
 
-[data-series-preface-body] > p:first-of-type {
-  color: hsl(var(--ink));
-  font-size: clamp(1.125rem, 1.5vw, calc(1.3125 * var(--u)));
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: -0.02em;
-}
-
 [data-series-preface-body] p {
   margin: 0;
 }
 
 [data-series-preface-body] p + p {
   margin-top: 1rem;
+}
+
+[data-series-preface-body] > p:first-of-type {
+  color: hsl(var(--ink));
+  font-size: clamp(1.125rem, 1.5vw, calc(1.3125 * var(--u)));
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
 }
 
 [data-series-reader-note] {
@@ -168,13 +170,6 @@
   line-height: 1.35;
   letter-spacing: -0.02em;
   transition: color 200ms ease;
-}
-
-[data-focus-row] > [data-arrow-exchange] {
-  align-self: center;
-  width: 1rem;
-  height: 1rem;
-  color: hsl(var(--ink-soft));
 }
 
 a[data-focus-row]:is(:hover, :focus-visible) :is([data-focus-name], [data-arrow-exchange]) {
@@ -408,11 +403,4 @@ a[data-focus-row]:focus-visible {
   [data-series-chapter]:has(a:focus-visible) {
     outline-color: Highlight;
   }
-}
-
-/* The title's count sits on the cap height of the last line rather than in the gap above it, so
-   a wrapped title never runs it into the line before. */
-[data-series-entry] [data-mono-stage-title] .mono-count {
-  position: relative;
-  top: 0.85em;
 }

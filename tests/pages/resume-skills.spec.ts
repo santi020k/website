@@ -4,16 +4,22 @@ import { expect, test } from '@playwright/test'
 const labels = [
   'React.js',
   'Next.js',
-  'React Native',
   'Astro',
   'TypeScript',
   'Tailwind CSS',
   'Redux',
   'TanStack Query',
   'Radix UI',
+  'React Native',
+  'Expo',
+  'SwiftUI',
+  'Swift',
+  'Jetpack Compose',
+  'Kotlin',
   'Node.js',
   'Express.js',
   'NestJS',
+  'Hono',
   'REST',
   'GraphQL',
   'PostgreSQL',
@@ -21,6 +27,8 @@ const labels = [
   'PHP',
   'Ruby on Rails',
   'AWS',
+  'Cloudflare Workers',
+  'Cloudflare D1',
   'Docker',
   'CI/CD',
   'GitHub Actions',
@@ -37,7 +45,7 @@ for (const theme of ['light', 'dark'] as const) {
     const links = skills.getByRole('link')
 
     await expect(links).toHaveText(labels)
-    await expect(skills.getByRole('list')).toHaveCount(3)
+    await expect(skills.getByRole('list')).toHaveCount(4)
     await expect(skills.getByText('Spanish (native), English (C1).')).toBeVisible()
     // A technology from one project links to that case study (src/data/project.ts).
     await expect(skills.getByRole('link', { name: 'REST', exact: true })).toHaveAttribute('href', '/portfolio/xgames/')
@@ -122,9 +130,10 @@ test('Both resume print variants retain the original skill paragraphs', async ({
     await expect(skills.getByRole('link')).toHaveCount(0)
     await expect(skills.getByRole('paragraph')).toHaveText([
       'Spanish (native), English (C1).',
-      'React.js, Next.js, React Native, Astro, TypeScript, Tailwind CSS, Redux, TanStack Query, Radix UI.',
-      'Node.js, Express.js, NestJS, REST, GraphQL, PostgreSQL, MongoDB, PHP, Ruby on Rails.',
-      'AWS, Docker, CI/CD, GitHub Actions, System Design, Microservices, Turborepo.'
+      'React.js, Next.js, Astro, TypeScript, Tailwind CSS, Redux, TanStack Query, Radix UI.',
+      'React Native, Expo, SwiftUI, Swift, Jetpack Compose, Kotlin.',
+      'Node.js, Express.js, NestJS, Hono, REST, GraphQL, PostgreSQL, MongoDB, PHP, Ruby on Rails.',
+      'AWS, Cloudflare Workers, Cloudflare D1, Docker, CI/CD, GitHub Actions, System Design, Microservices, Turborepo.'
     ])
     expect(await skills.evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length)).toBe(2)
   }

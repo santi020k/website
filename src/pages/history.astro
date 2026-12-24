@@ -7,8 +7,9 @@ import RollText from '@/components/atoms/RollText.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageFan from '@/components/molecules/StageFan.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
-import ProfileIndex from '@/components/pages/profile/ProfileIndex.astro'
 import PageLayout from '@/layouts/Base.astro'
 
 import '@/styles/pages/profile.css'
@@ -51,6 +52,12 @@ const formatDate = (date: string) =>
     year: 'numeric',
     timeZone: 'UTC'
   }).format(new Date(`${date}T12:00:00Z`))
+// The opening: every era in order, with the live site in front.
+const stageCards = [...eras].reverse().map(era => ({
+  href: `#${era.id}`,
+  image: imageFor(era.id, 'desktop'),
+  label: era.id.toUpperCase()
+}))
 const yearOf = (date: string) => Number(date.slice(0, 4))
 // Archived sites are separate documents with their own script policy, so they load in full.
 const archiveNavigation = { 'data-astro-reload': '' }
@@ -71,7 +78,7 @@ const meta = {
     <Fragment slot="actions">
       <a class="mono-pill" href="#versions"><RollText>{t('page.exploreTheVersions')}</RollText><ArrowExchange direction="down" /></a>
     </Fragment>
-    <ProfileIndex
+    <StageIndex
       slot="aside"
       items={[...eras].reverse().map(era => ({ href: `#${era.id}`, label: era.id.toUpperCase(), detail: formatDate(era.date), current: era.current }))}
       label={t('page.jumpToADesignEra')}
@@ -80,6 +87,7 @@ const meta = {
       <span>{t('v6.profile.history.chapters', { count: eras.length })} {t('page.stillBeingWritten')}</span>
       <span>{t('history.currentPeriod')}</span>
     </Fragment>
+    <StageFan slot="scene" cards={stageCards} front="last" shape="window" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-history-sheet data-mono-sheet-end>

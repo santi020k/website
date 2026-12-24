@@ -26,11 +26,6 @@
   letter-spacing: -0.073em;
 }
 
-.about-hero h1 > span {
-  display: block;
-  color: var(--about-accent);
-}
-
 .about-link svg {
   width: 1rem;
   height: 1rem;
@@ -39,12 +34,6 @@
 .about-link:hover {
   color: var(--about-accent);
   text-decoration-color: currentColor;
-}
-
-.about-page a:focus-visible,
-.about-page button:focus-visible {
-  outline: 2px solid var(--about-accent);
-  outline-offset: 5px;
 }
 
 .about-availability > span {
@@ -106,10 +95,6 @@
   font-size: 0.6875rem;
   line-height: 1.7;
   letter-spacing: 0;
-}
-
-.about-portrait [data-about-portrait-location] > span:last-child {
-  color: hsl(var(--ink-soft));
 }
 
 .about-portrait [data-about-portrait-location]::before {
@@ -244,6 +229,16 @@
   letter-spacing: -0.025em;
 }
 
+.about-life-footer > span {
+  color: hsl(var(--ink-soft));
+  font-size: 0.8125rem;
+}
+
+.about-hero h1 > span {
+  display: block;
+  color: var(--about-accent);
+}
+
 @container about-page (width < 53.125rem) {
   .about-stats {
     grid-template-columns: minmax(0, 1fr);
@@ -341,28 +336,16 @@
   text-decoration: none;
 }
 
+.about-page a:focus-visible,
+.about-page button:focus-visible {
+  outline: 2px solid var(--about-accent);
+  outline-offset: 5px;
+}
+
 .about-guide a > [aria-hidden] {
   color: var(--about-accent);
   font-size: 0.6875rem;
   line-height: 1.8;
-}
-
-.about-guide a > span:last-child {
-  min-width: 0;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-
-.about-guide a:hover > span:last-child {
-  color: var(--about-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
-}
-
-.about-page .about-guide a:focus-visible {
-  outline-color: var(--about-accent);
 }
 
 @container about-page (width <= 30rem) {
@@ -396,17 +379,6 @@
   color: hsl(var(--ink-soft));
   font-size: 0.9375rem;
   line-height: 1.85;
-}
-
-.about-story-copy p:first-child {
-  color: hsl(var(--ink));
-  font-size: 1.25rem;
-  line-height: 1.7;
-  letter-spacing: -0.03em;
-}
-
-.about-story-copy p + p {
-  margin-top: 1.25rem;
 }
 
 .about-working-modes h3 {
@@ -461,6 +433,10 @@
   color: hsl(var(--ink-soft));
   font-size: 0.9375rem;
   line-height: 1.85;
+}
+
+.about-story-copy p + p {
+  margin-top: 1.25rem;
 }
 
 @container about-working-modes (width < 18.75rem) {
@@ -524,6 +500,13 @@
   line-height: 1.85;
 }
 
+.about-story-copy p:first-child {
+  color: hsl(var(--ink));
+  font-size: 1.25rem;
+  line-height: 1.7;
+  letter-spacing: -0.03em;
+}
+
 .about-lanes .about-lane-fit {
   grid-column: 3;
   padding-top: 0.875rem;
@@ -549,6 +532,24 @@
   line-height: 1.8;
 }
 
+.about-guide a > span:last-child {
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.about-portrait [data-about-portrait-location] > span:last-child {
+  color: hsl(var(--ink-soft));
+}
+
+.about-guide a:hover > span:last-child {
+  color: var(--about-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
 .about-lanes [data-about-lane-source] a {
   display: flex;
   align-items: center;
@@ -562,6 +563,23 @@
   line-height: 1.8;
   text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.about-page [data-principle-source] a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding-block: 0.5625rem;
+  color: var(--about-accent);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  text-decoration: none;
+}
+
+.about-page .about-guide a:focus-visible {
+  outline-color: var(--about-accent);
 }
 
 .about-lanes [data-about-lane-source] a:hover {
@@ -653,20 +671,7 @@
   line-height: 1.8;
 }
 
-.about-page [data-principle-source] a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 4rem;
-  padding-block: 0.5625rem;
-  color: var(--about-accent);
-  font-size: 0.75rem;
-  line-height: 1.65;
-  text-decoration: none;
-}
-
-.about-page [data-principle-source] svg {
+:where(.about-page) [data-principle-source] svg {
   flex-shrink: 0;
 }
 
@@ -749,11 +754,6 @@
   line-height: 1.7;
 }
 
-.about-life-footer > span {
-  color: hsl(var(--ink-soft));
-  font-size: 0.8125rem;
-}
-
 #about-recommendations [data-testimonial][data-slot="card"] {
   display: flex;
   flex-direction: column;
@@ -775,9 +775,12 @@
   margin-bottom: 1rem;
 }
 
-#about-recommendations [data-testimonial-quote] svg {
-  width: 1.75rem;
-  height: 1.75rem;
+.about-next [data-about-explore-copy] > p:last-child {
+  max-width: 29rem;
+  margin-top: 1rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+  line-height: 1.85;
 }
 
 #about-recommendations [data-testimonial] blockquote p {
@@ -868,14 +871,6 @@
   color: var(--about-accent);
 }
 
-.about-next [data-about-explore-copy] > p:last-child {
-  max-width: 29rem;
-  margin-top: 1rem;
-  color: hsl(var(--ink-soft));
-  font-size: 0.875rem;
-  line-height: 1.85;
-}
-
 .about-next nav {
   min-width: 0;
 }
@@ -928,6 +923,11 @@
 
 .about-explore-link svg {
   color: var(--about-accent);
+}
+
+#about-recommendations [data-testimonial-quote] svg {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .about-explore-link:hover strong,

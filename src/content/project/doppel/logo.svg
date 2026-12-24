@@ -1,7 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Doppel">
-  <rect width="64" height="64" rx="14" fill="#6329D9"/>
-  <g fill="#fff">
-    <path d="M9 11h14a16 16 0 0 1 15 10h-9a9 9 0 0 0-6-3h-7v18H9Z"/>
-    <path fill-rule="evenodd" d="M22 26h15a15 15 0 0 1 0 30H22Zm7 7v16h8a8 8 0 0 0 0-16Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="824" height="824" viewBox="100 100 824 824" role="img" aria-label="Doppel">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".08" y2="1">
+      <stop offset="0" stop-color="#8550ff"/>
+      <stop offset=".5" stop-color="#6d29e3"/>
+      <stop offset="1" stop-color="#5520bc"/>
+    </linearGradient>
+    <linearGradient id="lavender" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#e0ceff"/>
+      <stop offset=".5" stop-color="#c4a9ff"/>
+      <stop offset="1" stop-color="#b397fa"/>
+    </linearGradient>
+    <linearGradient id="pearl" x1=".2" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#faf9ff"/>
+      <stop offset="1" stop-color="#e8defa"/>
+    </linearGradient>
+    <linearGradient id="overlap" x1="0" y1="0" x2=".32" y2="1">
+      <stop offset="0" stop-color="#c5aaff"/>
+      <stop offset=".5" stop-color="#9667ff"/>
+      <stop offset="1" stop-color="#7641ed"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".26" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".32"/>
+    </linearGradient>
+    <filter id="lift" x="-35%" y="-35%" width="170%" height="190%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#140335" flood-opacity=".25"/>
+    </filter>
+    <rect id="left" x="215" y="291" width="350" height="452" rx="63" transform="rotate(-18 390 517)"/>
+    <rect id="right" x="459" y="291" width="350" height="452" rx="63" transform="rotate(18 634 517)"/>
+    <clipPath id="left-clip"><use xlink:href="#left"/></clipPath>
+  </defs>
+  <path fill="url(#tile)"
+        d="M385 100H639C732 100 785 100 839 137C875 162 902 200 915 247C924 282 924 328 924 385V639
+           C924 732 924 785 887 839C862 875 824 902 777 915C742 924 696 924 639 924H385
+           C292 924 239 924 185 887C149 862 122 824 109 777C100 742 100 696 100 639V385
+           C100 292 100 239 137 185C162 149 200 122 247 109C282 100 328 100 385 100Z"/>
+  <g filter="url(#lift)">
+    <use xlink:href="#left" fill="url(#lavender)"/>
+    <use xlink:href="#right" fill="url(#pearl)"/>
+    <g clip-path="url(#left-clip)"><use xlink:href="#right" fill="url(#overlap)"/></g>
+    <g fill="none" stroke="url(#rim)" stroke-width="4">
+      <use xlink:href="#left"/>
+      <use xlink:href="#right"/>
+    </g>
   </g>
 </svg>

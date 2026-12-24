@@ -82,7 +82,6 @@ export const resumeSourcePaths = [
   'src/styles/partials/animations.css',
   'src/styles/partials/base.css',
   'src/styles/partials/footer.css',
-  'src/styles/partials/home-hero.css',
   'src/styles/partials/mono.css',
   'src/styles/partials/nav.css',
   'src/styles/partials/remaining-pages.css',
@@ -90,7 +89,6 @@ export const resumeSourcePaths = [
   'src/styles/partials/ui.css',
   'src/styles/partials/utilities.css',
   'src/styles/partials/view-transitions.css',
-  'src/styles/partials/work.css',
   ...resumeProjectFiles.map(file => `src/content/project/${file}`)
 ].sort()
 
@@ -112,7 +110,7 @@ export const getResumeSourceHash = async (root = projectRoot) => {
     hash.update('\0')
 
     if (sourcePath === 'package.json') {
-      // Changesets updates the version without changing the résumé render inputs.
+      // A release updates the version without changing the résumé render inputs.
       /** @type {unknown} */
       const manifest = JSON.parse(content.toString('utf8'))
 

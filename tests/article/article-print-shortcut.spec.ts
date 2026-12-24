@@ -1,6 +1,8 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
+import { highlight } from '../helpers/touch'
+
 const guide = '/blog/playwright-accessibility-checks-that-teams-keep-running/'
 const standalone = '/blog/astro-doctor-announcement/'
 const medium = '/blog/atomic-module-component-structure-for-react/'
@@ -86,10 +88,12 @@ for (const theme of ['light', 'dark'] as const) {
     const icon = button.locator('svg')
 
     await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-    await button.hover()
+    const release = await highlight(button)
+
     await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await expect(button.locator('[data-print-label]')).toHaveCSS('text-decoration-line', 'underline')
     await expect(icon).toHaveCSS('transform', 'none')
+    await release()
     await page.mouse.move(0, 0)
     await button.press('Tab')
     await button.focus()
