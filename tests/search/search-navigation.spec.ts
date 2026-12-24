@@ -1,5 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
+import { waitForComponents } from '../helpers/rendering'
+
 const searchEntries = [
   { title: 'Astro guide Alpha', path: '/about/' },
   { title: 'Astro guide Bravo', path: '/work/' },
@@ -17,13 +19,15 @@ const navigateToAbout = async (page: Page) => {
   const menuToggle = page.locator('[data-mobile-nav-toggle]')
 
   if (await menuToggle.isVisible()) await menuToggle.click()
-  await page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: /About$/u }).click()
+  await page
+    .getByRole('navigation', { name: 'Main menu' })
+    .getByRole('link', { name: /About$/u })
+    .click()
 }
 
 // Safari uses Option-Tab to include links and buttons in keyboard navigation.
-const tabKeys = (browserName: string) => browserName === 'webkit' ?
-  { next: 'Alt+Tab', previous: 'Alt+Shift+Tab' } :
-  { next: 'Tab', previous: 'Shift+Tab' }
+const tabKeys = (browserName: string) =>
+  browserName === 'webkit' ? { next: 'Alt+Tab', previous: 'Alt+Shift+Tab' } : { next: 'Tab', previous: 'Shift+Tab' }
 
 // Some engines add the scrollable result list as its own tab stop.
 const tabTo = async (page: Page, target: Locator, key: string) => {
@@ -122,13 +126,16 @@ test('following a result clears the query before its close animation and keeps B
 
   // Read the source URL in the same event turn as activation, before an Astro
   // page swap or the close animation can finish. Fast navigations must be safe.
-  const queryAfterActivation = await page.locator('[data-site-search-result]').first().evaluate(link => {
-    if (!(link instanceof HTMLAnchorElement)) throw new Error('Missing search result link')
+  const queryAfterActivation = await page
+    .locator('[data-site-search-result]')
+    .first()
+    .evaluate(link => {
+      if (!(link instanceof HTMLAnchorElement)) throw new Error('Missing search result link')
 
-    link.click()
+      link.click()
 
-    return new URL(window.location.href).searchParams.get('q')
-  })
+      return new URL(window.location.href).searchParams.get('q')
+    })
 
   expect(queryAfterActivation).toBeNull()
   await expect(page).toHaveURL(/\/about\/$/u)
@@ -166,9 +173,13 @@ test('a delayed native close leaves the destination query intact before a page s
     if (!(dialog instanceof HTMLDialogElement)) throw new Error('Missing search dialog')
 
     const closed = new Promise<string>(resolve => {
-      dialog.addEventListener('close', () => {
-        resolve(window.location.href)
-      }, { once: true })
+      dialog.addEventListener(
+        'close',
+        () => {
+          resolve(window.location.href)
+        },
+        { once: true }
+      )
     })
 
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
@@ -186,7 +197,14 @@ test('a delayed native close leaves the destination query intact before a page s
 })
 
 const newTabActivations = [
-  { activation: 'click', activate: (page: Page) => page.locator('[data-site-search-result]').first().click({ modifiers: ['ControlOrMeta'] }) },
+  {
+    activation: 'click',
+    activate: (page: Page) =>
+      page
+        .locator('[data-site-search-result]')
+        .first()
+        .click({ modifiers: ['ControlOrMeta'] })
+  },
   { activation: 'keyboard', activate: (page: Page) => page.locator('#site-search-input').press('ControlOrMeta+Enter') }
 ]
 
@@ -243,11 +261,14 @@ for (const composition of [
   test(`Enter confirms ${composition.name} without opening a result`, async ({ page }) => {
     await page.goto('/')
     await openSearch(page)
-    await page.locator('#site-search-input').evaluate((input, init) => {
-      for (const key of ['ArrowDown', 'Escape', 'Enter']) {
-        input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init }))
-      }
-    }, { isComposing: composition.isComposing, keyCode: composition.keyCode })
+    await page.locator('#site-search-input').evaluate(
+      (input, init) => {
+        for (const key of ['ArrowDown', 'Escape', 'Enter']) {
+          input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init }))
+        }
+      },
+      { isComposing: composition.isComposing, keyCode: composition.keyCode }
+    )
     await expect(page.locator('#site-search-dialog')).toBeVisible()
     await expect(page.locator('[data-site-search-result]').first()).toHaveAttribute('data-site-search-active', 'true')
     expect(new URL(page.url()).searchParams.get('q')).toBe('Astro')
@@ -259,11 +280,18 @@ for (const composition of [
 test('a canceled result activation leaves the search open', async ({ page }) => {
   await page.goto('/')
   await openSearch(page)
-  await page.locator('[data-site-search-result]').first().evaluate(link => {
-    link.addEventListener('click', event => {
-      event.preventDefault()
-    }, { once: true })
-  })
+  await page
+    .locator('[data-site-search-result]')
+    .first()
+    .evaluate(link => {
+      link.addEventListener(
+        'click',
+        event => {
+          event.preventDefault()
+        },
+        { once: true }
+      )
+    })
   await page.locator('[data-site-search-result]').first().click()
   await expect(page.locator('#site-search-dialog')).toBeVisible()
   expect(new URL(page.url()).searchParams.get('q')).toBe('Astro')
@@ -305,7 +333,12 @@ test('arrow keys wrap a focused result at both ends of the list', async ({ page,
   await expect(results.last()).toBeFocused()
   await expectHighlighted(page, 3)
 
-  for (const [key, index] of [['ArrowDown', 0], ['ArrowUp', 3], ['ArrowUp', 2], ['ArrowDown', 3]] as const) {
+  for (const [key, index] of [
+    ['ArrowDown', 0],
+    ['ArrowUp', 3],
+    ['ArrowUp', 2],
+    ['ArrowDown', 3]
+  ] as const) {
     await page.keyboard.press(key)
     await expect(results.nth(index)).toBeFocused()
     await expectHighlighted(page, index)
@@ -336,6 +369,7 @@ test('arrow keys in the input wrap the highlight while focus stays in the input'
 
 test('arrow keys on other dialog buttons keep their native behavior', async ({ page }) => {
   await page.goto('/')
+  await waitForComponents(page)
   await openSearch(page)
 
   for (const selector of ['[data-site-search-close]', '[data-site-search-input-clear]']) {
@@ -343,9 +377,10 @@ test('arrow keys on other dialog buttons keep their native behavior', async ({ p
 
     await button.focus()
 
-    const canceled = await button.evaluate(element => !element.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
-    ))
+    const canceled = await button.evaluate(
+      element =>
+        !element.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }))
+    )
 
     expect(canceled).toBe(false)
     await page.keyboard.press('ArrowDown')

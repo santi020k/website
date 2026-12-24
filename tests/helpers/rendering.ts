@@ -20,6 +20,18 @@ export const waitForImages = async (images: Locator) => {
     .toBe(true)
 }
 
+/**
+ * Wait until Lumen's components answer keys themselves. Until a component's script arrives, Lumen
+ * holds the first arrow key pressed on its buttons and sends it again once the script is ready.
+ */
+export const waitForComponents = (page: Page) =>
+  page.evaluate(async () => {
+    const lumenWindow = window as Window & { LumenInitUiPrimitives?: (scope: ParentNode) => Promise<void> }
+
+    if (!lumenWindow.LumenInitUiPrimitives) throw new Error('Expected the Lumen runtime on the page')
+    await lumenWindow.LumenInitUiPrimitives(document)
+  })
+
 /** Wait for Lumen's reading controllers before measuring geometry for a scripted scroll. */
 export const waitForReadingRuntime = async (page: Page) => {
   // The runtime initializes code overflow cues before document navigation. This

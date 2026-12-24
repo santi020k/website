@@ -135,20 +135,22 @@ test('Spanish contact receipt keeps noindex with localized recovery navigation',
   await expect(page.locator('main a[href="/es/work-with-me/#start"]').first()).toBeVisible()
 })
 
-test('Spanish translations of syndicated articles have local canonicals and retain attribution', async ({ page }) => {
-  await page.goto('/es/blog/atomic-module-component-structure-for-react/')
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    'href',
-    'https://santi020k.com/es/blog/atomic-module-component-structure-for-react/'
-  )
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /^index, follow/u)
-  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0)
-  const response = await page.request.get('/sitemap.xml')
-  const sitemap = await response.text()
+for (const [language, path] of [
+  ['English', '/blog/atomic-module-component-structure-for-react/'],
+  ['Spanish', '/es/blog/atomic-module-component-structure-for-react/']
+] as const) {
+  test(`a syndicated article is canonical here in ${language} and links to its copy`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://santi020k.com${path}`)
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /\bindex, follow\b/u)
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3)
+    await expect(page.locator('a[data-article-utility][href^="https://medium.com/@santi020k/"]')).toBeVisible()
+    const response = await page.request.get('/sitemap.xml')
+    const sitemap = await response.text()
 
-  expect(sitemap).toContain('https://santi020k.com/es/blog/atomic-module-component-structure-for-react/')
-  expect(sitemap).not.toContain('<loc>https://santi020k.com/blog/atomic-module-component-structure-for-react/</loc>')
-})
+    expect(sitemap).toContain(`<loc>https://santi020k.com${path}</loc>`)
+  })
+}
 
 test('language switching preserves the live query and fragment before the client router reads the link', async ({
   page
