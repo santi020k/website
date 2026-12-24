@@ -3,7 +3,7 @@ title: "Workscene: cambiar de contexto a nivel de ventana"
 description: "Por qué construí Workscene, una aplicación nativa para macOS que organiza ventanas individuales en espacios de trabajo por proyecto con API públicas, distribuciones adaptables y automatización que respeta la privacidad."
 coverImage:
   alt: "Un montón desordenado de mosaicos con forma de ventana en tres tonos junto a tres bandejas, cada una con un mosaico de cada tono, y un contorno cian alrededor de la bandeja más cercana"
-sourceHash: "afe9a88c86da"
+sourceHash: "d5d5853ed4d6"
 ---
 
 La mayor parte de mi trabajo ocurre dentro de un pequeño conjunto de aplicaciones.
@@ -140,11 +140,11 @@ Workscene es una aplicación nativa, pero el producto completo también incluye:
 - pruebas de accesibilidad y de navegador para el sitio web
 - diagnósticos que respetan la privacidad
 
-La descarga directa y el cask de Homebrew instalan la misma aplicación completa. La responsabilidad de actualizar depende del método de instalación: Sparkle para instalaciones directas y Homebrew para instalaciones mediante cask.
+La descarga directa y el cask de Homebrew estaban preparados para instalar la misma aplicación completa. La responsabilidad de actualizar dependía del método de instalación: Sparkle para instalaciones directas y Homebrew para instalaciones mediante cask.
 
-Ese detalle evita que dos sistemas de actualización compitan por la misma copia.
+Ese detalle servía para evitar que dos sistemas de actualización compitieran por la misma copia.
 
-El sitio del producto ya está publicado, mientras que la primera versión pública de la aplicación todavía pasa por las comprobaciones de firma y distribución. La descarga, el canal de Sparkle y el cask de Homebrew llegarán con esa versión.
+Archivé Workscene en diciembre de 2026, antes de la primera versión pública de la aplicación, así que la descarga, el canal de Sparkle y el cask de Homebrew nunca llegaron al público. El sitio del producto sigue en línea y muestra hasta dónde llegó.
 
 ## El contexto es más útil que la identidad de la aplicación
 

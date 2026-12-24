@@ -1,17 +1,17 @@
 ---
 title: "Cinco generaciones de un mismo sitio web: qué cambió en la v5"
 seoTitle: "Cinco generaciones de un sitio web: qué cambió en la v5"
-description: "Cómo se publicó el rediseño editorial de la v5 mientras cuatro versiones anteriores del sitio seguían en línea como archivos mantenidos y sin indexar."
+description: "Cómo se publicó el rediseño editorial de la v5 mientras cuatro versiones anteriores del sitio seguían en línea como archivos sin indexar."
 coverImage:
   alt: "Cinco losas de página redondeadas sobre un mismo pedestal: la del frente, sólida e iluminada, y las cuatro de atrás conservadas bajo vitrinas de vidrio"
-sourceHash: "d1e204cdfdf9"
+sourceHash: "adcc8320974a"
 ---
 
 La mayoría de los rediseños eliminan el sitio anterior. El nuevo lo reemplaza, las capturas viejas terminan en una carpeta y un año después nadie recuerda cómo funcionaba la navegación.
 
-Con la v5 hice lo contrario. El sitio actual vive en la raíz, y los cuatro diseños que lo precedieron siguen en línea desde `/v1/` hasta `/v4/`. Puedes abrir la [historia del sitio](/es/history/) y recorrer los cinco.
+Con la v5 hice lo contrario. El sitio nuevo ocupó la raíz, y los cuatro diseños que lo precedieron siguieron en línea desde `/v1/` hasta `/v4/`. Desde entonces, la v6 reemplazó a la v5, que ahora vive en `/v5/`. Puedes abrir la [historia del sitio](/es/history/) y recorrer los seis.
 
-Esto es lo que cambió en la v5 y lo que cuesta mantener en marcha las generaciones anteriores.
+Esto es lo que cambió en la v5 y lo que costó mantener en marcha las generaciones anteriores.
 
 ## Qué es la v5
 
@@ -27,15 +27,17 @@ La v4.0.0 se publicó el 8 de octubre de 2026. Tenía preparada una versión 4.1
 
 ## La regla del archivo: congelar el diseño, mantener el software
 
-Los sitios archivados no son capturas de pantalla. Cada uno es una aplicación de Astro funcional en `apps/`, que se compila junto con el sitio actual y se ensambla en un único despliegue estático.
+Los sitios archivados no son capturas de pantalla. En la v5, cada uno era una aplicación de Astro funcional en `apps/`, que se compilaba junto con el sitio actual y se ensamblaba en un único despliegue estático.
 
-La regla que adopté tiene dos mitades.
+La regla que adopté tenía dos mitades.
 
 **El diseño y el contenido quedan congelados.** Un archivo conserva su composición, sus textos y sus recursos de la fecha de la instantánea. No traslado artículos nuevos ni el lenguaje visual actual a una época anterior.
 
-**El software se mantiene.** Cada archivo usa el mismo catálogo de dependencias y el mismo lockfile que el sitio actual. No restauro un lockfile viejo para conservar el aspecto de algo. Si una actualización del framework cambia el resultado, corrijo el archivo para que mantenga su apariencia original con las dependencias actuales.
+**El software se mantenía.** Cada archivo usaba el mismo catálogo de dependencias y el mismo lockfile que el sitio actual. No restauraba un lockfile viejo para conservar el aspecto de algo. Si una actualización del framework cambiaba el resultado, corregía el archivo para que mantuviera su apariencia original con las dependencias actuales.
 
-Esa segunda mitad importa más de lo que parece. Un lockfile congelado es una lista creciente de dependencias sin parches. Mantener los archivos en versiones actuales significa que una sola auditoría cubre todo lo que despliego.
+Esa segunda mitad importaba más de lo que parece. Un lockfile congelado es una lista creciente de dependencias sin parches. Mantener los archivos en versiones actuales significaba que una sola auditoría cubría todo lo que desplegaba.
+
+La v6 cambió la segunda mitad. Las versiones v1 a v4 ahora se guardan como sus páginas finales ya compiladas, así que no se compilan con el sitio ni reciben actualizaciones de dependencias. La v5 es el único archivo que sigue siendo una aplicación funcional.
 
 Las etiquetas de versión están curadas. La v3, la v4 y la v5 corresponden a versiones publicadas reales. La v1 y la v2 son etiquetas de época que asigné después a dos instantáneas estables, y la página de historia lo dice.
 
@@ -53,9 +55,9 @@ Las reparaciones de accesibilidad están permitidas y siguen la misma idea que l
 
 ## El costo
 
-Mantener cinco sitios no es gratis, y prefiero ser específico al respecto.
+Mantener cinco sitios no fue gratis, y prefiero ser específico al respecto.
 
-La compilación completa de producción tarda unos 22 minutos, y la mayor parte de ese tiempo se va en los archivos. El resultado de cada archivo se guarda en caché, así que una recompilación que no toca una época la reproduce en menos de un segundo. Una compilación en frío sigue pagando la cuenta completa.
+En la v5, la compilación completa de producción tardaba unos 22 minutos, y la mayor parte de ese tiempo se iba en los archivos. El resultado de cada archivo se guardaba en caché, así que una recompilación que no tocaba una época la reproducía en menos de un segundo. Una compilación en frío seguía pagando la cuenta completa. Desde la v6, solo la v5 se compila junto al sitio actual.
 
 El despliegue también es grande. Los formatos de imagen antiguos y los recursos duplicados entre generaciones se acumulan, y reducirlos está en mi lista.
 
@@ -71,4 +73,4 @@ No quería maquetas de mi propia historia. Si una captura se ve anticuada, de es
 
 Sí, con una condición: decide la regla antes de empezar. «Diseño congelado, software mantenido» respondió casi todas las preguntas que surgieron, desde si corregir un error de foco en la v1 hasta si una página antigua del boletín debía mostrar números nuevos.
 
-Si estás por reemplazar un sitio que te importa, considera mantener accesible el anterior. Ponle una etiqueta clara, mantenlo fuera de los resultados de búsqueda y conserva sus dependencias al día. Es un mejor registro que una carpeta de capturas.
+Si estás por reemplazar un sitio que te importa, considera mantener accesible el anterior. Ponle una etiqueta clara, mantenlo fuera de los resultados de búsqueda y conserva sus dependencias al día mientras lo sigas compilando. Es un mejor registro que una carpeta de capturas.

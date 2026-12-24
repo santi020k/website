@@ -1,6 +1,6 @@
 ---
 title: "Five Generations of One Website: What v5 Changed"
-description: "How the v5 editorial redesign shipped while four earlier versions of the site stayed online as maintained, non-indexed archives."
+description: "How the v5 editorial redesign shipped while four earlier versions of the site stayed online as non-indexed archives."
 publishDate: "2026-12-23T11:00:00.000Z"
 coverImage:
   alt: "Five rounded page slabs on one shared plinth, the front one solid and lit and the four behind it preserved under glass cases"
@@ -11,9 +11,9 @@ postType: "Case Study"
 
 Most redesigns delete the previous site. The new one replaces it, the old screenshots end up in a folder, and a year later nobody remembers how the navigation used to work.
 
-For v5 I did the opposite. The current site lives at the root, and the four designs that came before it are still online at `/v1/` through `/v4/`. You can open the [website history](/history/) and walk through all five.
+For v5 I did the opposite. The new site took the root, and the four designs that came before it stayed online at `/v1/` through `/v4/`. v6 has since replaced v5, which now lives at `/v5/`. You can open the [website history](/history/) and walk through all six.
 
-This is what v5 changed, and what it costs to keep the older generations running.
+This is what v5 changed, and what it cost to keep the older generations running.
 
 ## What v5 is
 
@@ -29,15 +29,17 @@ v4.0.0 was published on October 8, 2026. I had a v4.1 release prepared, and inst
 
 ## The archive rule: freeze the design, maintain the software
 
-The archived sites are not screenshots. Each one is a working Astro app in `apps/`, built with the current site and assembled into one static deployment.
+The archived sites are not screenshots. In v5, each one was a working Astro app in `apps/`, built with the current site and assembled into one static deployment.
 
-The rule I settled on has two halves.
+The rule I settled on had two halves.
 
 **Design and content are frozen.** An archive keeps its layout, its copy, and its assets from the snapshot date. I do not backport new articles or the current visual language into an old era.
 
-**Software is maintained.** Every archive uses the same dependency catalog and lockfile as the current site. I do not restore an old lockfile to preserve how something looked. If a framework upgrade changes the output, I fix the archive so it keeps its original appearance on current dependencies.
+**Software was maintained.** Every archive used the same dependency catalog and lockfile as the current site. I did not restore an old lockfile to preserve how something looked. If a framework upgrade changed the output, I fixed the archive so it kept its original appearance on current dependencies.
 
-That second half matters more than it sounds. A frozen lockfile is a growing list of unpatched dependencies. Keeping the archives on current versions means one audit covers everything I deploy.
+That second half mattered more than it sounds. A frozen lockfile is a growing list of unpatched dependencies. Keeping the archives on current versions meant one audit covered everything I deployed.
+
+v6 changed the second half. v1 through v4 are now stored as their final built pages, so they no longer build with the site or receive dependency updates. v5 is the only archive that is still a working app.
 
 The version labels are curated. v3, v4, and v5 match real release versions. v1 and v2 are era labels I assigned afterwards to two stable snapshots, and the history page says so.
 
@@ -55,9 +57,9 @@ Accessibility repairs are allowed, and they follow the same idea as the software
 
 ## The cost
 
-Keeping five sites is not free, and I would rather be specific about it.
+Keeping five sites was not free, and I would rather be specific about it.
 
-The full production build takes about 22 minutes, and most of that time goes to the archives. Each archive's output is cached, so a rebuild that does not touch an era replays it in under a second. A cold build still pays the whole bill.
+In v5, the full production build took about 22 minutes, and most of that time went to the archives. Each archive's output was cached, so a rebuild that did not touch an era replayed it in under a second. A cold build still paid the whole bill. Since v6, only v5 builds next to the current site.
 
 The deployment is also large. Old image formats and duplicated assets across generations add up, and that is on my list to reduce.
 
@@ -73,4 +75,4 @@ I did not want mockups of my own history. If a capture looks dated, that is the 
 
 Yes, with one condition: decide the rule before you start. "Frozen design, maintained software" answered almost every question that came up, from whether to fix a focus bug in v1 to whether an old newsletter page should show new issues.
 
-If you are about to replace a site you care about, consider keeping the old one reachable. Give it a clear label, keep it out of search results, and keep its dependencies current. It is a better record than a folder of screenshots.
+If you are about to replace a site you care about, consider keeping the old one reachable. Give it a clear label, keep it out of search results, and keep its dependencies current for as long as you still build it. It is a better record than a folder of screenshots.

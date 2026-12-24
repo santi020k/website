@@ -6,6 +6,7 @@ other guides in `docs/` for current work.
 
 | Record | Covers |
 | --- | --- |
+| [v6.3.0 release](v6.3-release-readiness.md) | The v6.3.0 work, projects and phone navigation release on Lumen 7 (December 24, 2026): validation, deployment, and smoke checks. |
 | [v6.2.0 release](v6.2-release-readiness.md) | The v6.2.0 move to Lumen 6 (December 7, 2026): validation, deployment, smoke checks, and accepted gaps. |
 | [v6.0.0 release](v6-release-readiness.md) | The v6.0.0 Monochrome release (November 28, 2026): gates, validation, deployment, and accepted gaps. |
 | [v5.0.0 readiness](v5-release-readiness.md) | Consolidation of `release/v5.0.0` and each integrated follow-up, with its validation. |

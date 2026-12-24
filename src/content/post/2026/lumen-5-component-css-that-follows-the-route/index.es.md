@@ -3,7 +3,7 @@ title: "Lumen 5: CSS de componentes que sigue a la ruta"
 description: "Qué cambió cuando este sitio pasó a Lumen 5: estilos por componente, un runtime asíncrono, puntos de estilo públicos y las comprobaciones que hice antes de quitar la hoja de estilos completa."
 coverImage:
   alt: "Una pista curva pasa por tres plataformas redondas que sostienen solo unas pocas piezas pequeñas cada una, con un bloque grande apartado al inicio"
-sourceHash: "7014bb0eefa2"
+sourceHash: "9988a14c638c"
 ---
 
 Una biblioteca de componentes suele distribuir una sola hoja de estilos. La importas una vez y cada página recibe los estilos de todos los componentes, incluidos los que nunca muestra.
@@ -88,9 +88,9 @@ La salvedad es que ahora una página carga varias hojas de estilos más pequeña
 
 ## Los archivos se quedaron donde estaban
 
-Los sitios archivados v3 y v4 siguen usando Lumen 4 con su paleta original; v1 y v2 son anteriores a Lumen. Lumen 5 renovó las paletas predeterminadas, y un archivo no debería cambiar de color porque el sitio actual se actualizó.
+Los sitios archivados v3 y v4 se quedaron en Lumen 4 con su paleta original; v1 y v2 son anteriores a Lumen. Lumen 5 renovó las paletas predeterminadas, y un archivo no debería cambiar de color porque el sitio actual se actualizó.
 
-El workspace fija ambas versiones una junto a la otra, de modo que el sitio actual y los archivos resuelven versiones mayores distintas de los mismos paquetes.
+El workspace fijaba ambas versiones una junto a la otra, de modo que el sitio actual y los archivos resolvían versiones mayores distintas de los mismos paquetes. Desde la v6 de este sitio, la v3 y la v4 se guardan como páginas ya compiladas, así que conservan esa paleta sin instalar Lumen.
 
 ## Si vas a actualizar
 

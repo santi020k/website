@@ -1,14 +1,22 @@
 import { expect, test } from '@playwright/test'
 
+import { waitForComponents } from '../helpers/rendering'
+
 test('search artwork does not repeat the result title in its accessible name', async ({ page }) => {
-  await page.route('**/search-index.json', route => route.fulfill({ json: [{
-    title: 'Astro guide',
-    path: '/about/',
-    description: 'Practical notes.',
-    tags: [],
-    type: 'post',
-    coverUrl: '/favicon.webp'
-  }] }))
+  await page.route('**/search-index.json', route =>
+    route.fulfill({
+      json: [
+        {
+          title: 'Astro guide',
+          path: '/about/',
+          description: 'Practical notes.',
+          tags: [],
+          type: 'post',
+          coverUrl: '/favicon.webp'
+        }
+      ]
+    })
+  )
   await page.goto('/?q=Astro')
   const result = page.locator('[data-site-search-result]')
 
@@ -69,7 +77,9 @@ test('one-letter and mark-only queries stay below the minimum in any normalizati
 
   await input.press('Enter')
   await expect(page).toHaveURL(/\/about\/$/)
-  expect(await page.evaluate(() => window.localStorage.getItem('site-search-recent'))).toBe(JSON.stringify([twoLetters]))
+  expect(await page.evaluate(() => window.localStorage.getItem('site-search-recent'))).toBe(
+    JSON.stringify([twoLetters])
+  )
 })
 
 test('a one-letter deep link does not open search or request the index', async ({ page }) => {
@@ -108,10 +118,12 @@ test('a delayed deep-link index renders the latest query and is reused after nav
   await page.route('**/search-index.json', async route => {
     requestCount += 1
     await indexReady
-    await route.fulfill({ json: [
-      { title: 'Astro guide', path: '/about/', description: 'First topic', tags: [], type: 'post' },
-      { title: 'React guide', path: '/work/', description: 'Second topic', tags: [], type: 'post' }
-    ] })
+    await route.fulfill({
+      json: [
+        { title: 'Astro guide', path: '/about/', description: 'First topic', tags: [], type: 'post' },
+        { title: 'React guide', path: '/work/', description: 'Second topic', tags: [], type: 'post' }
+      ]
+    })
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/?q=Astro')
@@ -138,6 +150,9 @@ test('repeated search close requests cannot close a newly reopened dialog', asyn
   await trigger.click()
   await expect(dialog).toBeVisible()
   await page.locator('#site-search-input').fill('Astro')
+  // Lumen holds clicks in a dialog until its code has loaded, then repeats them. The clicks below
+  // must run in order, so wait for that code first.
+  await waitForComponents(page)
 
   const reopened = await page.evaluate(() => {
     const close = document.querySelector('[data-site-search-close]')
@@ -145,8 +160,12 @@ test('repeated search close requests cannot close a newly reopened dialog', asyn
     const triggerButton = document.querySelector('[data-site-search-trigger]')
     const searchDialog = document.getElementById('site-search-dialog')
 
-    if (!(close instanceof HTMLButtonElement) || !(panel instanceof HTMLElement) ||
-      !(triggerButton instanceof HTMLButtonElement) || !(searchDialog instanceof HTMLDialogElement)) {
+    if (
+      !(close instanceof HTMLButtonElement) ||
+      !(panel instanceof HTMLElement) ||
+      !(triggerButton instanceof HTMLButtonElement) ||
+      !(searchDialog instanceof HTMLDialogElement)
+    ) {
       throw new Error('Missing search controls')
     }
 
@@ -176,13 +195,15 @@ for (const modifier of ['Control', 'Meta'] as const) {
     await page.locator('#site-search-input').fill('Astro')
     await page.locator('#site-search-input').evaluate((input, key) => {
       input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
-      input.dispatchEvent(new KeyboardEvent('keydown', {
-        key: 'k',
-        ctrlKey: key === 'Control',
-        metaKey: key === 'Meta',
-        bubbles: true,
-        cancelable: true
-      }))
+      input.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'k',
+          ctrlKey: key === 'Control',
+          metaKey: key === 'Meta',
+          bubbles: true,
+          cancelable: true
+        })
+      )
     }, modifier)
     await page.clock.runFor(600)
     await expect(page.locator('#site-search-dialog')).toBeVisible()
@@ -210,9 +231,13 @@ test('a bare slash from the page or a focused link leaves search closed and the 
   const link = page.locator('a[href="#main"]').first()
 
   // dispatchEvent returns false only when a listener called preventDefault.
-  expect(await link.evaluate(element => [document.body, element].map(target => target.dispatchEvent(
-    new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true })
-  )))).toEqual([true, true])
+  expect(
+    await link.evaluate(element =>
+      [document.body, element].map(target =>
+        target.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true }))
+      )
+    )
+  ).toEqual([true, true])
 
   await page.keyboard.press('/')
   await expect(page.locator('#site-search-dialog')).not.toHaveAttribute('open')

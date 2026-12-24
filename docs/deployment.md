@@ -251,8 +251,10 @@ Website versions and GitHub Releases are managed with `quality release`, configu
 GitHub holds the checks of a pull request that a workflow opened until someone approves them, so
 `quality release pr` starts the required `build.yml` and `pr-title.yml` workflows on
 `release/next` itself (`release.checks`). With a `RELEASE_TOKEN` secret, or the older
-`CHANGESETS_TOKEN`, the checks start by themselves. If a check did not start, select
-**Approve workflows to run** on the pull request. See
+`CHANGESETS_TOKEN`, the checks start by themselves. The rules of `main` also require a CodeQL
+result, and for v6.3.0 a scan dispatched on `release/next` did not satisfy them. Without one of those
+tokens, review the pull request and select **Approve workflows to run**; it stays blocked until those
+runs pass. See
 [GitHub token workflow behavior](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs).
 
 Running a release step again is safe: `quality release publish` reads the tag and the GitHub
@@ -291,9 +293,8 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 ## Current release integration
 
-The active branch is `release/v6.4.0`. It contains `main` (`fb58dba8`), including the v6.3.0 work
-that has not been versioned yet. The
-[release checklist](release-checklist.md) records its scope and gates. The current site uses
+v6.3.0 is published and no release branch is active. Start the next one from `main`, and record its
+scope and gates in the [release checklist](release-checklist.md). The current site uses
 published Lumen 7 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
 committed lockfile using Node 24 and the pnpm version in `package.json`. Regenerate
@@ -370,11 +371,11 @@ mix another run's results.
 
 If a production regression is detected:
 
-1. Promote the previous healthy Cloudflare Pages production deployment. For a regression in the
-   release that follows v6.2.0, promote `9ef809de-72c7-43f7-a837-b7da535c2ee8` from commit
-   `fb58dba8` (<https://9ef809de.private-website-5zr.pages.dev>), the last deployment before it.
-   The v6.2.0 deployment is `a9a4d48e-e7be-4856-acde-72ac6cc26fb8` from commit `1fe83713`
-   (<https://a9a4d48e.private-website-5zr.pages.dev>).
+1. Promote the previous healthy Cloudflare Pages production deployment. The v6.3.0 deployment is
+   `c930556f-fc85-425b-a5c3-cb81242f6adb` from commit `ecba59d0`
+   (<https://c930556f.private-website-5zr.pages.dev>). For a regression in v6.3.0 itself, promote
+   `9ef809de-72c7-43f7-a837-b7da535c2ee8` from commit `fb58dba8`
+   (<https://9ef809de.private-website-5zr.pages.dev>), the last deployment before it.
    Select the deployment by ID; published version tags are never moved.
 2. Re-run the release smoke checks against the restored deployment.
 3. Prepare a revert or fix through a reviewed pull request and validate the
