@@ -367,6 +367,8 @@ test.describe('the home without JavaScript', () => {
       await expect(page.locator(section)).toBeVisible()
     }
 
+    // The cards stack, so later ones cover the first on the way back up. Reach it from the top.
+    await page.goto('/')
     await page.locator('[data-home-showcase="work"] [data-showcase-row] a').first().click()
     await expect(page).toHaveURL(/\/portfolio\/[\w-]+\/$/u)
   })
