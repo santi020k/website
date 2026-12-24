@@ -8,8 +8,6 @@ import { fileURLToPath } from 'node:url'
 
 import { expect, test } from 'vitest'
 
-import { gitEnvironment } from '../ci-scope.mjs'
-
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const require = createRequire(import.meta.url)
 const turbo = join(dirname(require.resolve('turbo/package.json')), 'bin/turbo')
@@ -37,7 +35,8 @@ const hashes = (value: unknown): Map<string, string> => {
 
 test('resolved runtime changes invalidate actual static Turbo task hashes', () => {
   const directory = mkdtempSync(join(tmpdir(), 'website-task-runtime-'))
-  const env = gitEnvironment(process.env)
+  // A Git hook exports GIT_DIR and similar variables, which would redirect the fixture repository.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
 
   try {
     // Manifests resolve the real workspace dependency graph without copying built artifacts.

@@ -240,24 +240,12 @@ The [release checklist](release-checklist.md) lists the remaining publication ga
 
 ## Affected static checks
 
-Ordinary pull requests limited to current `src/` files run the workspace lint (one pawl pass
-covers every app), current-site types, every unit and motion test, spelling,
-Markdown/content/CV checks and scope regressions. Historical application type checks stay in
-the full lane.
-Production builds still include every historical site, assembly and audits;
-browser and Lighthouse validation remain unchanged. Shared packages, assets,
-configuration and unknown files select all checks. Release branches, pushes,
-manual runs and missing Git history select full validation.
+`quality impact plan` reads `quality-impact.json` and decides whether a pull request can change
+the built site. A pull request limited to `docs/`, `README.md`, `AGENTS.md` or change files runs
+the workspace lint, spelling, Markdown and workflow tests, and skips the build, browser tests and
+Lighthouse. Everything else runs `pnpm run verify:quality` and the full build. Turbo replays the
+type checks of historical sites and the motion studio when they have not changed. Release
+branches, manual runs, unknown paths and missing Git history select every check.
 
-`CI_BASE_SHA=<base> pnpm ci:check` compares the merge base and local changes;
-`pnpm ci:check --full` runs `verify:quality`. `pnpm verify:full` retains complete
-release coverage. Revert the selector or use these full commands for recovery.
-
-A local Node 24 benchmark at `e4ed4ca1` compared a current-site source edit in
-separate fixtures with remote caching disabled. The cold pair was 259.30 seconds
-full versus 95.79 seconds affected (63.1% lower). Two alternating warm pairs were
-373.59/102.00 and 270.36/78.93 seconds full/affected; their medians were
-321.98/90.46 seconds (71.9% lower). Full-run timings varied with host load.
-These samples measure only the static lane, exclude installation, and predate
-the subsequent article scroll-cue and Projects integration. They do not predict
-hosted CI duration or savings for the unchanged build, Lighthouse, and browser jobs.
+`quality impact plan --base origin/main` shows the selection for your committed changes.
+`pnpm verify:full` retains complete release coverage.

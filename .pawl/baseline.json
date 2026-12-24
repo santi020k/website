@@ -694,11 +694,6 @@
     "scripts/js/__tests__/check-webmentions.test.ts": {
       "pawl/format": 1
     },
-    "scripts/js/__tests__/ci-change-detection.test.ts": {
-      "biome:suspicious/noTemplateCurlyInString": 2,
-      "no-await-in-loop": 2,
-      "pawl/format": 1
-    },
     "scripts/js/__tests__/cloudflare-redirects.test.ts": {
       "pawl/format": 1
     },
@@ -773,9 +768,6 @@
     "scripts/js/capture-website-history.mjs": {
       "max-depth": 1,
       "no-await-in-loop": 2
-    },
-    "scripts/js/check-ci.mjs": {
-      "pawl/format": 1
     },
     "scripts/js/check-resume-pdf.mjs": {
       "@typescript-eslint/no-unsafe-return": 1,
@@ -2575,11 +2567,6 @@
     },
     "scripts/js/__tests__/check-webmentions.test.ts": {
       "assertions": 21,
-      "skipped": 0,
-      "masks": 0
-    },
-    "scripts/js/__tests__/ci-change-detection.test.ts": {
-      "assertions": 5,
       "skipped": 0,
       "masks": 0
     },

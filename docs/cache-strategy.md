@@ -210,12 +210,11 @@ Lighthouse, documentation and fresh dependency audit. Shared or unknown paths se
 full graph. Build consumers follow their prerequisites. Quality plans commands;
 it does not execute them or deploy this site.
 
-CI saves a plan bound to the checked-out commit in a separate parallel shadow
-job. Release branches and manual runs request the full graph. This job must pass
-the final gate, but the plan does not replace the established checks. Regression
+CI plans the checked-out commit first, and the other jobs read whether the site must be built.
+Release branches and manual runs request the full graph. This job must pass the final gate, which
+accepts a skipped build, browser suite or Lighthouse only when the plan leaves the site out. Regression
 fixtures cover source changes, dependency propagation, renames, deletions,
-lockfile changes, unknown paths and missing Git baselines. Compare shadow plans with
-full runs before qualifying further selective execution.
+lockfile changes, unknown paths and missing Git baselines.
 
 Rollback: revert the archive cache and workflow changes, or force Turbo tasks with
 `node scripts/js/build-sites.mjs --force` to rebuild every site.
