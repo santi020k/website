@@ -92,7 +92,11 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
 - **Header**: transparent over each opening and a blurred canvas bar after scrolling.
   On hover a small dot slides in from the left and pushes the link along; the current
   section keeps a brand dot. Links show collection counts for Work, Projects, and Blog. Utilities are round; contact is a black pill. The menu
-  toggle draws two rules. Without JavaScript the bar stays opaque.
+  toggle draws two rules that cross into the close mark. Without JavaScript the bar stays opaque.
+- **Phone menu**: an opaque sheet kept behind the bar. It slides down with its rows already set
+  while the page blurs behind it, and slides back up to close. A link in it turns violet and the
+  menu stays while its page loads, then slides away over the new page, so the page being left never
+  comes back. Only transforms and opacity move, and reduced motion opens and closes it at once.
 - **Logo**: the Parallel `>_` mark (32px, 30px on phones) and "santi020k." in Inter.
   The prompt fills half the tile vertically. Its cursor follows the angle of the lower
   chevron arm. The name stays at 0.55 of the tile in font size.
@@ -120,6 +124,14 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
 - **Hover roll**: `RollText` wraps short labels in links and pills; on hover the words
   slide up and a text-shadow twin rises into place, so the label is read once. Fine
   pointers only, single-line, never in forced colors.
+- **Press**: what a finger gets in place of hover. Touch browsers keep `:hover` after a tap and
+  light rows that are only scrolled past, so write `:hover` as usual and
+  `src/plugins/postcss-hover-press.ts` limits it to real pointers and gives touch the same look
+  through `data-pressed`. `src/utils/touch-press.ts` sets that attribute after 120ms, drops it as
+  soon as the finger scrolls, and keeps a tapped link lit until its page arrives. A press lands in
+  120ms and eases away at the control's own pace. Controls whose hover is a pointer-only flourish
+  (row fills, text links, cards, the logo) take their press from `src/styles/partials/touch.css`: a
+  light wash, violet text, or a slight dim, never movement.
 - **Search**: the header's dialog (`components/search/`) on the canvas, with "(Site index)",
   a pill field with an ink focus ring, and "(Labels)" for groups and result types. Each open
   replays its opening: the title rises letter by letter in masks, the label and copy fade

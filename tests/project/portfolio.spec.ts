@@ -7,6 +7,7 @@ import {
   PROJECT_LIGHT_CANVAS
 } from '../../src/utils/project-brand'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
+import { highlight } from '../helpers/touch'
 import { shouldRunVisualSnapshots } from '../helpers/visual-regression'
 
 const openProjectContents = async (page: Page) => {
@@ -243,7 +244,7 @@ test.describe('Portfolio page', () => {
     const title = activeLink.locator('[data-work-row-title]')
     const restingColor = await title.evaluate(element => getComputedStyle(element).color)
 
-    await activeLink.hover()
+    await highlight(activeLink)
     await expect.poll(async () => title.evaluate(element => getComputedStyle(element).color)).not.toBe(restingColor)
   })
 

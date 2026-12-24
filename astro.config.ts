@@ -17,6 +17,7 @@ import { buildContentSitemapMetadata } from './src/config/content-sitemap'
 import { defaultLocale, locales, stripLocale } from './src/i18n'
 import { codeHighlightingOptions } from './src/plugins/code-highlighting'
 import { externalLinkRel } from './src/plugins/external-link-rel'
+import { postcssHoverPress } from './src/plugins/postcss-hover-press'
 import { rehypeArticleChecklists } from './src/plugins/rehype-article-checklists'
 import { rehypeArticleFigures } from './src/plugins/rehype-article-figures'
 import { rehypeArticleHeadings } from './src/plugins/rehype-article-headings'
@@ -174,6 +175,8 @@ export default defineConfig({
         }
       }
     },
+    // Hover styles apply to real pointers; touch screens get the same look while a finger is down.
+    css: { postcss: { plugins: [postcssHoverPress()] } },
     plugins: [tailwindcss()]
   },
   env: {

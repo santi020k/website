@@ -289,6 +289,7 @@ const cloudflareBeacon =
       import { finishOpeningsOnKeyboardFocus } from '@/utils/opening-focus'
       import { keepPressedRevealsInPlace } from '@/utils/reveal-press'
       import { siteRouteMotion } from '@/utils/route-motion'
+      import { trackTouchPresses } from '@/utils/touch-press'
 
       let anchoringFrame = 0
       let followsFragment = false
@@ -302,6 +303,8 @@ const cloudflareBeacon =
       keepPressedRevealsInPlace(document)
       // Keyboard focus inside main finishes the page opening, so it never lands on unpainted content.
       finishOpeningsOnKeyboardFocus(document)
+      // Fingers get the hover styles as a press, without lighting rows that are only scrolled past.
+      trackTouchPresses(document)
 
       // Keyboard focus can still be scrolling the outgoing page. Stop that
       // animation before loading the next document so queued compositor updates

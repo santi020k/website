@@ -1,0 +1,55 @@
+/* ─── Touch ─────────────────────────────────────────────────────────────────────
+   How the site answers a finger. `src/utils/touch-press.ts` marks the control being tapped with
+   `data-pressed`, and the hover styles across the site answer to it as they do to a pointer
+   (src/plugins/postcss-hover-press.ts). This file sets the pace of a press and covers the
+   controls whose hover is a pointer-only flourish. A press is color and light, never movement.
+   ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Quick repeated taps, such as paging a carousel, never zoom the page. Pinching still does. */
+@layer base {
+  a,
+  button,
+  summary,
+  label,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/* A press lands at once and eases away at the control's own pace once the finger lifts. */
+:root [data-pressed][data-pressed],
+:root [data-pressed][data-pressed]::before,
+:root [data-pressed][data-pressed]::after,
+:root [data-pressed][data-pressed] *,
+:root [data-pressed][data-pressed] *::before,
+:root [data-pressed][data-pressed] *::after {
+  transition-duration: 120ms;
+  transition-delay: 0s;
+}
+
+:is(a[data-text-link], .mono-text-link, .site-mobile-nav-link, [data-travel-country-link])[data-pressed] {
+  color: hsl(var(--brand));
+}
+
+a[data-text-link][data-pressed] > [data-text-link-label] {
+  background-size: 100% 1px;
+}
+
+/* The lockup and links already set in violet dim instead. */
+.site-header-brand[data-pressed],
+:is(p, h2, h3, h4, footer) a[data-pressed]:not([data-text-link]) {
+  opacity: 0.6;
+}
+
+/* Cards that lift or lean toward a pointer dim as one surface. */
+a[data-mono-cursor][data-pressed]:not([data-index-row], [data-mono-row-fill]) {
+  opacity: 0.8;
+}
+
+/* Rows that fill under a pointer take a light wash of the same shape, with their text unchanged. */
+[data-mono-row-fill]:is([data-pressed], :has([data-pressed]))::before {
+  background: hsl(var(--ink));
+  opacity: 0.07;
+  transform: none;
+  transition: opacity 120ms ease;
+}

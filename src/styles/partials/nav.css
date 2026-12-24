@@ -466,45 +466,32 @@
   }
 }
 
-@keyframes mobile-nav-panel-in {
+/* The menu is a sheet kept behind the bar: it slides down out of it with its rows already set, and
+   back up into it, while the panel crops whatever is still tucked away. The sheet stays opaque, so
+   the page never shows through, and only a transform moves, so a phone stays smooth while a page
+   loads. */
+@keyframes mobile-nav-sheet-in {
   from {
-    opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-100%);
   }
+}
+
+@keyframes mobile-nav-sheet-out {
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(-100%);
   }
 }
 
-@keyframes mobile-nav-panel-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
+[data-mobile-nav-panel] {
+  overflow: clip;
 }
 
-[data-mobile-nav-panel]:not([hidden]) {
-  animation: mobile-nav-panel-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+[data-mobile-nav-panel]:not([hidden]) [data-mobile-nav-surface] {
+  animation: mobile-nav-sheet-in 420ms var(--ui-ease-emphasized) backwards;
 }
 
-[data-mobile-nav-panel][data-nav-closing] {
-  animation: mobile-nav-panel-out 180ms ease both;
-}
-
-@keyframes mobile-nav-row-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+[data-mobile-nav-panel][data-nav-closing] [data-mobile-nav-surface] {
+  animation: mobile-nav-sheet-out 240ms cubic-bezier(0.5, 0, 0.2, 1) both;
 }
 
 @keyframes nav-backdrop-in {
@@ -525,16 +512,11 @@
   }
 }
 
-[data-mobile-nav-panel]:not([hidden], [data-nav-closing]) [data-mobile-nav-link] {
-  animation: mobile-nav-row-in 180ms ease both;
-  animation-delay: calc(40ms + var(--nav-item-index, 0) * 20ms);
-}
-
 [data-mobile-nav-backdrop]:not([hidden]) {
-  animation: nav-backdrop-in 280ms ease both;
+  animation: nav-backdrop-in 320ms ease both;
 }
 [data-nav-closing] [data-mobile-nav-backdrop] {
-  animation: nav-backdrop-out 180ms ease both;
+  animation: nav-backdrop-out 240ms ease both;
 }
 
 @media (min-width: 640px) {
@@ -763,9 +745,8 @@
   .site-nav-contact-arrow {
     transition: none;
   }
-  [data-mobile-nav-panel]:not([hidden]),
-  [data-mobile-nav-panel][data-nav-closing],
-  [data-mobile-nav-panel]:not([hidden], [data-nav-closing]) [data-mobile-nav-link],
+  [data-mobile-nav-panel]:not([hidden]) [data-mobile-nav-surface],
+  [data-mobile-nav-panel][data-nav-closing] [data-mobile-nav-surface],
   [data-mobile-nav-backdrop]:not([hidden]) {
     animation: none;
   }
@@ -1272,24 +1253,35 @@ body:has([data-travel-selection]:not([hidden])) .back-to-top-button.is-visible {
   color: hsl(var(--ink));
 }
 
-/* Two parallel rules, as in the reference studio bar; the close icon replaces them. */
+/* Two parallel rules, as in the reference studio bar. Opening the menu brings them together and
+   crosses them into the close mark; closing parts them again. */
 @utility site-menu-lines {
+  --menu-line: 1.5px;
+  --menu-line-gap: 0.3125rem;
+  --menu-line-meet: calc((var(--menu-line-gap) + var(--menu-line)) / 2);
   display: grid;
   width: 1.5rem;
-  gap: 0.3125rem;
+  gap: var(--menu-line-gap);
 }
 
 .site-menu-lines > span {
   display: block;
-  height: 1.5px;
+  height: var(--menu-line);
   border-radius: 1px;
   background: currentcolor;
-  transition: transform 280ms var(--ease-mono);
+  transition: transform 320ms var(--ease-mono);
 }
 
 .site-mobile-nav-toggle:hover .site-menu-lines > span:last-child {
-  transform: scaleX(0.6);
-  transform-origin: right;
+  transform: translateX(20%) scaleX(0.6);
+}
+
+.site-mobile-nav-toggle[aria-expanded="true"] .site-menu-lines > span:first-child {
+  transform: translateY(var(--menu-line-meet)) rotate(45deg) scaleX(0.8);
+}
+
+.site-mobile-nav-toggle[aria-expanded="true"] .site-menu-lines > span:last-child {
+  transform: translateY(calc(-1 * var(--menu-line-meet))) rotate(-45deg) scaleX(0.8);
 }
 
 .site-mobile-nav-surface {

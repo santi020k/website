@@ -22,3 +22,4 @@
  * `.prose` utility into every page whenever content mentions the word "prose". */
 
 @import "./partials/remaining-pages.css";
+@import "./partials/touch.css";

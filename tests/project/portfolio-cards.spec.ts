@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+import { highlight } from '../helpers/touch'
+
 // Nine client roles, twenty active builds and two communities. Archived builds live on /projects/.
 const caseStudyCount = 9 + 20 + 2
 
@@ -101,7 +103,8 @@ for (const theme of ['light', 'dark']) {
       const restingBounds = await row.boundingBox()
       const restingColor = await title.evaluate(element => getComputedStyle(element).color)
 
-      await row.hover()
+      const release = await highlight(row)
+
       await row.evaluate(async element => {
         await Promise.all(element.getAnimations({ subtree: true }).map(animation => animation.finished))
       })
@@ -115,6 +118,7 @@ for (const theme of ['light', 'dark']) {
         .analyze()
 
       expect(audit.violations).toEqual([])
+      await release()
       await page.mouse.move(0, 0)
       await page.keyboard.press('Tab')
       await row.focus()
