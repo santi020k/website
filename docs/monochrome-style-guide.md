@@ -21,21 +21,22 @@ decoration is limited to fine rules, parenthetical labels, and one curve.
 ## Tokens
 
 The site uses Lumen’s named santi020k palettes. `src/styles/partials/tokens.css` deepens
-light-mode ink and the success and warning colors for readable text.
+light-mode ink for poster-scale type.
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| `--canvas` | white | `#0a0a0a` |
-| `--surface` (stage) | whitesmoke, 96% | 8% |
-| `--line` | 89% | 20% |
-| `--ink` | `#0a0a0a` | 85% gray |
-| `--brand` | `267 77% 42%` | `262 87% 76%` |
-| `--accent` | `270 57% 44%` | `262 87% 76%` |
-| `--brand-solid` | `267 80% 38%` | `262 87% 46%` |
-| `--success` | `134 61% 29%` | `167 23% 59%` |
-| `--warning` | `36 85% 31%` | `40 77% 60%` |
+| `--canvas` | `#fafafa` | `#141414` |
+| `--surface` (stage) | whitesmoke, 95% | 12% |
+| `--line` | 87% | 22% |
+| `--ink` | `#0a0a0a` | 78% gray |
+| `--brand` | `265 39% 45%` | `260 77% 79%` |
+| `--accent` | `265 40% 43%` | `260 77% 79%` |
+| `--brand-solid` | `265 43% 39%` | `263 38% 45%` |
+| `--success` | `146 37% 30%` | `147 24% 62%` |
+| `--warning` | `34 64% 31%` | `36 52% 64%` |
 
-The footer always uses the night tokens, whatever the page theme.
+The footer and other night sections keep the site's own night tokens (`#0a0a0a`), whatever the
+page theme; on dark pages they sit a step darker than the canvas.
 
 ## Typography
 

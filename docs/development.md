@@ -7,7 +7,7 @@ in [AGENTS.md](../AGENTS.md).
 ## Architecture notes
 
 The [Lumen integration guide](lumen-integration.md) maps the components in use, application-owned
-controllers, public styling contracts, and upgrade checks. The current site uses the `lumen6` catalog:
+controllers, public styling contracts, and upgrade checks. The current site uses the `lumen7` catalog:
 `@santi020k/lumen`, `@santi020k/lumen-astro`, and `@santi020k/lumen-core` 6.0.0. The archived
 `apps/v5` keeps the `lumen5` catalog (5.3.0); the historical sites and motion studio retain the
 default 4.4.0 catalog.

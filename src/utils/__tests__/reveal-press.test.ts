@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
 import { keepPressedRevealsInPlace } from '../reveal-press'
 
-// Mirrors Lumen 6's reveal controller: focus entering a bound reveal finishes it without animation.
+// Mirrors Lumen's reveal controller (7.0): focus entering a bound reveal finishes it without animation.
 const finishOnFocus = (reveal: HTMLElement) => {
   reveal.addEventListener('focusin', () => {
     reveal.classList.add('is-revealed')

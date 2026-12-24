@@ -1,20 +1,20 @@
 ---
+import { getLumenIcon } from '@santi020k/lumen-core/icons'
 import { arrowDirections, arrowSymbolId } from '@/utils/arrow-sprite'
-
-import { getLumenIcon } from '@santi020k/lumen-core'
 
 // Lumen's own arrow geometry, defined once per page. ArrowExchange draws two glyphs per arrow,
 // so archive pages with hundreds of links would otherwise repeat the same paths each time.
 const symbols = arrowDirections.map(direction => {
   const icon = getLumenIcon(`arrow-${direction}`)
 
-  const paths = icon?.node.map(([tagName, attributes]) => {
-    if (tagName !== 'path' || typeof attributes.d !== 'string') {
-      throw new Error(`arrow-${direction} must contain only paths to be shared as a symbol.`)
-    }
+  const paths =
+    icon?.node.map(([tagName, attributes]) => {
+      if (tagName !== 'path' || typeof attributes.d !== 'string') {
+        throw new Error(`arrow-${direction} must contain only paths to be shared as a symbol.`)
+      }
 
-    return attributes.d
-  }) ?? []
+      return attributes.d
+    }) ?? []
 
   if (paths.length === 0) throw new Error(`Lumen has no arrow-${direction} icon.`)
 

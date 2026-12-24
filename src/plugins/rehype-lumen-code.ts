@@ -1,4 +1,4 @@
-import { getLumenIcon, type LumenIconNode } from '@santi020k/lumen-core'
+import { getLumenIcon, type LumenIconNode } from '@santi020k/lumen-core/icons'
 import type { Element, ElementContent, Root, RootContent, Text } from 'hast'
 import type { Plugin } from 'unified'
 import type { Node } from 'unist'
@@ -25,20 +25,18 @@ const classNames = (node: Element): string[] => {
 const dataProperty = (node: Element, property: string): unknown => {
   const kebabName = `data-${property}`
 
-  const camelName = `data${property.replaceAll(/-([a-z])/gu, (_, letter: string) => letter.toUpperCase())
+  const camelName = `data${property
+    .replaceAll(/-([a-z])/gu, (_, letter: string) => letter.toUpperCase())
     .replace(/^./u, letter => letter.toUpperCase())}`
 
   return Reflect.get(node.properties, kebabName) ?? Reflect.get(node.properties, camelName)
 }
 
-const isElement = (node: Node): node is Element => node.type === 'element' &&
-  'tagName' in node &&
-  'properties' in node &&
-  'children' in node
+const isElement = (node: Node): node is Element =>
+  node.type === 'element' && 'tagName' in node && 'properties' in node && 'children' in node
 
-const isPrettyCodeFigure = (node: Node): node is Element => isElement(node) &&
-  node.tagName === 'figure' &&
-  dataProperty(node, 'rehype-pretty-code-figure') !== undefined
+const isPrettyCodeFigure = (node: Node): node is Element =>
+  isElement(node) && node.tagName === 'figure' && dataProperty(node, 'rehype-pretty-code-figure') !== undefined
 
 const nodeText = (node: RootContent | ElementContent): string => {
   if (node.type === 'text') return node.value
@@ -48,54 +46,59 @@ const nodeText = (node: RootContent | ElementContent): string => {
   return ''
 }
 
-const copyIcon = () => element('svg', {
-  ariaHidden: 'true',
-  className: ['ui-icon__svg', 'lucide-copy', 'ui-code__copy-icon'],
-  fill: 'none',
-  focusable: 'false',
-  height: '1em',
-  stroke: 'currentColor',
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  strokeWidth: '2',
-  viewBox: '0 0 24 24',
-  width: '1em',
-  xmlns: 'http://www.w3.org/2000/svg'
-}, [
-  element('rect', { height: '14', rx: '2', ry: '2', width: '14', x: '8', y: '8' }),
-  element('path', { d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' })
-])
+const copyIcon = () =>
+  element(
+    'svg',
+    {
+      ariaHidden: 'true',
+      className: ['ui-icon__svg', 'lucide-copy', 'ui-code__copy-icon'],
+      fill: 'none',
+      focusable: 'false',
+      height: '1em',
+      stroke: 'currentColor',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      strokeWidth: '2',
+      viewBox: '0 0 24 24',
+      width: '1em',
+      xmlns: 'http://www.w3.org/2000/svg'
+    },
+    [
+      element('rect', { height: '14', rx: '2', ry: '2', width: '14', x: '8', y: '8' }),
+      element('path', { d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' })
+    ]
+  )
 
-const checkIcon = () => element('svg', {
-  ariaHidden: 'true',
-  className: ['ui-icon__svg', 'lucide-check', 'ui-code__check-icon'],
-  fill: 'none',
-  focusable: 'false',
-  height: '1em',
-  stroke: 'currentColor',
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  strokeWidth: '2',
-  viewBox: '0 0 24 24',
-  width: '1em',
-  xmlns: 'http://www.w3.org/2000/svg'
-}, [
-  element('path', { d: 'M20 6 9 17l-5-5' })
-])
+const checkIcon = () =>
+  element(
+    'svg',
+    {
+      ariaHidden: 'true',
+      className: ['ui-icon__svg', 'lucide-check', 'ui-code__check-icon'],
+      fill: 'none',
+      focusable: 'false',
+      height: '1em',
+      stroke: 'currentColor',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      strokeWidth: '2',
+      viewBox: '0 0 24 24',
+      width: '1em',
+      xmlns: 'http://www.w3.org/2000/svg'
+    },
+    [element('path', { d: 'M20 6 9 17l-5-5' })]
+  )
 
 const getCodeMetadata = (figure: Element) => {
-  const title = figure.children.find(child => (
-    child.type === 'element' &&
-    dataProperty(child, 'rehype-pretty-code-title') !== undefined
-  ))
+  const title = figure.children.find(
+    child => child.type === 'element' && dataProperty(child, 'rehype-pretty-code-title') !== undefined
+  )
 
   const pre = figure.children.find(child => child.type === 'element' && child.tagName === 'pre')
 
-  const language = (
-    title?.type === 'element' ? dataProperty(title, 'language') : undefined
-  ) ?? (
-    pre?.type === 'element' ? dataProperty(pre, 'language') : undefined
-  )
+  const language =
+    (title?.type === 'element' ? dataProperty(title, 'language') : undefined) ??
+    (pre?.type === 'element' ? dataProperty(pre, 'language') : undefined)
 
   return {
     label: title ? nodeText(title).trim() : '',
@@ -107,9 +110,7 @@ const getCodeMetadata = (figure: Element) => {
 const getCodeElement = (figure: Element): Element | undefined => {
   const { pre } = getCodeMetadata(figure)
 
-  const code = pre?.children.find(child => (
-    child.type === 'element' && child.tagName === 'code'
-  ))
+  const code = pre?.children.find(child => child.type === 'element' && child.tagName === 'code')
 
   return code?.type === 'element' ? code : undefined
 }
@@ -120,27 +121,33 @@ const COPY_LABEL = 'Copy code to clipboard'
 const COPIED_LABEL = 'Code copied to clipboard'
 const COPY_ERROR_LABEL = 'Could not copy code. Select and copy it manually.'
 
-const iconNode = ([tagName, attributes, children = []]: LumenIconNode): Element => element(
-  tagName, { ...attributes }, children.map(iconNode)
-)
+const iconNode = ([tagName, attributes, children = []]: LumenIconNode): Element =>
+  element(tagName, { ...attributes }, children.map(iconNode))
 
-const codeIcon = (name = 'code-xml'): Element => element('svg', {
-  ariaHidden: 'true',
-  dataCodeFolioIcon: '',
-  fill: 'none',
-  focusable: 'false',
-  stroke: 'currentColor',
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  strokeWidth: '2',
-  viewBox: '0 0 24 24'
-}, getLumenIcon(name)?.node.map(iconNode) ?? [])
+const codeIcon = (name = 'code-xml'): Element =>
+  element(
+    'svg',
+    {
+      ariaHidden: 'true',
+      dataCodeFolioIcon: '',
+      fill: 'none',
+      focusable: 'false',
+      stroke: 'currentColor',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      strokeWidth: '2',
+      viewBox: '0 0 24 24'
+    },
+    getLumenIcon(name)?.node.map(iconNode) ?? []
+  )
 
 const createHeader = (language: string, label: string, folio: boolean, copyValue?: string): Element => {
   const metadata: ElementContent[] = []
 
   if (language || folio) {
-    metadata.push(element('span', { className: ['ui-code__language'], dataProseCodeLanguage: '' }, [text(language || 'Code')]))
+    metadata.push(
+      element('span', { className: ['ui-code__language'], dataProseCodeLanguage: '' }, [text(language || 'Code')])
+    )
   }
 
   if (label) {
@@ -148,32 +155,40 @@ const createHeader = (language: string, label: string, folio: boolean, copyValue
   }
 
   return element('figcaption', { className: ['ui-code__header'] }, [
-    folio ?
-      codeIcon() :
-      element('span', { ariaHidden: 'true', className: ['ui-code__dots'] }, [
-        element('span', { className: ['ui-code__dot', 'ui-code__dot--red'] }),
-        element('span', { className: ['ui-code__dot', 'ui-code__dot--yellow'] }),
-        element('span', { className: ['ui-code__dot', 'ui-code__dot--green'] })
-      ]),
+    folio
+      ? codeIcon()
+      : element('span', { ariaHidden: 'true', className: ['ui-code__dots'] }, [
+          element('span', { className: ['ui-code__dot', 'ui-code__dot--red'] }),
+          element('span', { className: ['ui-code__dot', 'ui-code__dot--yellow'] }),
+          element('span', { className: ['ui-code__dot', 'ui-code__dot--green'] })
+        ]),
     element('span', { className: ['ui-code__meta'] }, metadata),
-    element('button', {
-      ariaLabel: COPY_LABEL,
-      className: ['ui-code__copy'],
-      dataCopyCopiedLabel: COPIED_LABEL,
-      dataCopyErrorLabel: COPY_ERROR_LABEL,
-      dataCopyLabel: COPY_LABEL,
-      dataCopyValue: copyValue,
-      dataState: 'idle',
-      dataUiCodeCopy: '',
-      title: COPY_LABEL,
-      type: 'button'
-    }, [copyIcon(), checkIcon(), ...(folio ?
+    element(
+      'button',
+      {
+        ariaLabel: COPY_LABEL,
+        className: ['ui-code__copy'],
+        dataCopyCopiedLabel: COPIED_LABEL,
+        dataCopyErrorLabel: COPY_ERROR_LABEL,
+        dataCopyLabel: COPY_LABEL,
+        dataCopyValue: copyValue,
+        dataState: 'idle',
+        dataUiCodeCopy: '',
+        title: COPY_LABEL,
+        type: 'button'
+      },
       [
-        element('span', { dataSlot: 'copy-idle' }, [text('Copy')]),
-        element('span', { dataSlot: 'copy-copied', hidden: true }, [text('Copied')]),
-        element('span', { dataSlot: 'copy-error', hidden: true }, [text('Copy failed')])
-      ] :
-      [])])
+        copyIcon(),
+        checkIcon(),
+        ...(folio
+          ? [
+              element('span', { dataSlot: 'copy-idle' }, [text('Copy')]),
+              element('span', { dataSlot: 'copy-copied', hidden: true }, [text('Copied')]),
+              element('span', { dataSlot: 'copy-error', hidden: true }, [text('Copy failed')])
+            ]
+          : [])
+      ]
+    )
   ])
 }
 
@@ -190,10 +205,11 @@ interface Options {
 const FOLD_AFTER_LINES = 24
 const PREVIEW_LINES = 12
 
-const codeSource = (code: Element): string => code.children
-  .filter(child => isElement(child) && dataProperty(child, 'line') !== undefined)
-  .map(nodeText)
-  .join('\n')
+const codeSource = (code: Element): string =>
+  code.children
+    .filter(child => isElement(child) && dataProperty(child, 'line') !== undefined)
+    .map(nodeText)
+    .join('\n')
 
 const createExampleFold = (pre: Element, lineCount: number): Element[] => {
   const preview = structuredClone(pre)
@@ -225,9 +241,16 @@ const createExampleFold = (pre: Element, lineCount: number): Element[] => {
 
   pre.properties.dataCodeComplete = ''
 
-  const region = (content: Element, properties: Element['properties'] = {}) => element('div', {
-    dataCodeFoldRegion: '', dataUiScrollCue: '', ...properties
-  }, [content, createLumenScrollCue(undefined, 'Scroll horizontally to read more')])
+  const region = (content: Element, properties: Element['properties'] = {}) =>
+    element(
+      'div',
+      {
+        dataCodeFoldRegion: '',
+        dataUiScrollCue: '',
+        ...properties
+      },
+      [content, createLumenScrollCue(undefined, 'Scroll horizontally to read more')]
+    )
 
   return [
     element('details', { dataExampleFold: '', dataUiCollapsible: '' }, [
@@ -243,7 +266,11 @@ const createExampleFold = (pre: Element, lineCount: number): Element[] => {
 }
 
 const convertFigure = (
-  figure: Element, exampleNumber: number, folio: boolean, imported?: ImportedCodeMetadata, scrollCue = folio
+  figure: Element,
+  exampleNumber: number,
+  folio: boolean,
+  imported?: ImportedCodeMetadata,
+  scrollCue = folio
 ): void => {
   const metadata = getCodeMetadata(figure)
   const { language, pre } = metadata
@@ -279,20 +306,23 @@ const convertFigure = (
 
     pre.properties.dataCodeExample = ''
 
-    pre.properties.ariaLabel = imported?.codeLabel ?? `Code example ${exampleNumber}: ${label || language || 'plain text'}`
+    pre.properties.ariaLabel =
+      imported?.codeLabel ?? `Code example ${exampleNumber}: ${label || language || 'plain text'}`
   }
 
   figure.children = [
     createHeader(language, label, folio, imported?.copyValue ?? (fold ? source : undefined)),
-    ...figure.children.flatMap(child => (
-      fold && child === pre ? createExampleFold(pre, lineCount) : [child]
-    )).filter(child => (
-      child.type !== 'element' ||
-      dataProperty(child, 'rehype-pretty-code-title') === undefined
-    )),
-    ...(scrollCue && pre && !fold ?
-      [createLumenScrollCue(imported ? undefined : `article-code-scroll-cue-${exampleNumber}`, 'Scroll horizontally to read more')] :
-      [])
+    ...figure.children
+      .flatMap(child => (fold && child === pre ? createExampleFold(pre, lineCount) : [child]))
+      .filter(child => child.type !== 'element' || dataProperty(child, 'rehype-pretty-code-title') === undefined),
+    ...(scrollCue && pre && !fold
+      ? [
+          createLumenScrollCue(
+            imported ? undefined : `article-code-scroll-cue-${exampleNumber}`,
+            'Scroll horizontally to read more'
+          )
+        ]
+      : [])
   ]
 }
 
@@ -303,9 +333,8 @@ const packageManager = (figure: Element): string | undefined => {
   return /^(bun|npm|pnpm|yarn)(?=\s)/u.exec(command)?.[1]
 }
 
-const isOrParagraph = (node: RootContent | undefined): boolean => node?.type === 'element' &&
-  node.tagName === 'p' &&
-  nodeText(node).trim().toLowerCase() === 'or'
+const isOrParagraph = (node: RootContent | undefined): boolean =>
+  node?.type === 'element' && node.tagName === 'p' && nodeText(node).trim().toLowerCase() === 'or'
 
 const nextContentIndex = (children: RootContent[], start: number): number => {
   for (let index = start; index < children.length; index += 1) {
@@ -320,29 +349,49 @@ const nextContentIndex = (children: RootContent[], start: number): number => {
 const createCodeTabs = (figures: [Element, Element], labels: [string, string]): Element => {
   const values = labels.map(label => label.toLowerCase())
 
-  return element('div', {
-    className: ['ui-tabs', 'ui-code-tabs'],
-    dataInitialValue: values.at(0) ?? '',
-    dataPackageManagerCodeTabs: '',
-    dataSlot: 'code-tabs',
-    dataUiTabs: ''
-  }, [
-    element('div', {
-      ariaLabel: 'Package manager',
-      dataPackageManagerTablist: '',
-      role: 'tablist'
-    }, labels.map((label, index) => element('button', {
-      ariaSelected: index === 0 ? 'true' : 'false',
-      dataValue: values.at(index) ?? '',
-      role: 'tab',
-      type: 'button'
-    }, [text(label)]))),
-    ...figures.map((figure, index) => element('div', {
-      dataValue: values.at(index) ?? '',
-      hidden: index > 0,
-      role: 'tabpanel'
-    }, [figure]))
-  ])
+  return element(
+    'div',
+    {
+      className: ['ui-tabs', 'ui-code-tabs'],
+      dataInitialValue: values.at(0) ?? '',
+      dataPackageManagerCodeTabs: '',
+      dataSlot: 'code-tabs',
+      dataUiTabs: ''
+    },
+    [
+      element(
+        'div',
+        {
+          ariaLabel: 'Package manager',
+          dataPackageManagerTablist: '',
+          role: 'tablist'
+        },
+        labels.map((label, index) =>
+          element(
+            'button',
+            {
+              ariaSelected: index === 0 ? 'true' : 'false',
+              dataValue: values.at(index) ?? '',
+              role: 'tab',
+              type: 'button'
+            },
+            [text(label)]
+          )
+        )
+      ),
+      ...figures.map((figure, index) =>
+        element(
+          'div',
+          {
+            dataValue: values.at(index) ?? '',
+            hidden: index > 0,
+            role: 'tabpanel'
+          },
+          [figure]
+        )
+      )
+    ]
+  )
 }
 
 const trimLineWhitespace = (children: ElementContent[]): ElementContent[] => {
@@ -375,9 +424,7 @@ const splitInlinePackageAlternatives = (parent: Root | Element): void => {
 
     const code = getCodeElement(child)
 
-    const separatorIndex = code?.children.findIndex(line => (
-      /^#\s*or$/iu.test(nodeText(line).trim())
-    )) ?? -1
+    const separatorIndex = code?.children.findIndex(line => /^#\s*or$/iu.test(nodeText(line).trim())) ?? -1
 
     if (!code || separatorIndex < 0) continue
 
@@ -397,9 +444,7 @@ const splitInlinePackageAlternatives = (parent: Root | Element): void => {
 
     if (!firstManager || !secondManager || firstManager === secondManager) continue
 
-    parent.children.splice(
-      index, 1, createCodeTabs([first, second], [firstManager, secondManager])
-    )
+    parent.children.splice(index, 1, createCodeTabs([first, second], [firstManager, secondManager]))
   }
 }
 
@@ -424,7 +469,9 @@ const groupChildren = (parent: Root | Element): void => {
     if (!firstManager || !secondManager || firstManager === secondManager) continue
 
     parent.children.splice(
-      index, secondIndex - index + 1, createCodeTabs([first, second], [firstManager, secondManager])
+      index,
+      secondIndex - index + 1,
+      createCodeTabs([first, second], [firstManager, secondManager])
     )
   }
 }
@@ -445,21 +492,23 @@ const groupPackageManagerAlternatives = (tree: Root): void => {
  * Adapts Rehype Pretty Code output to Lumen's Code and CodeTabs public DOM
  * contracts while retaining Shiki's syntax-highlighted children.
  */
-export const rehypeLumenCode: Plugin<[Options?], Root> = (options = {}) => (tree, file) => {
-  // Imported files are literal examples, not authored package-manager alternatives.
-  if (!options.imported) groupPackageManagerAlternatives(tree)
+export const rehypeLumenCode: Plugin<[Options?], Root> =
+  (options = {}) =>
+  (tree, file) => {
+    // Imported files are literal examples, not authored package-manager alternatives.
+    if (!options.imported) groupPackageManagerAlternatives(tree)
 
-  const sourcePath = file.history.at(-1)?.replace(/\\/gu, '/') ?? ''
-  const isArticle = Boolean(options.imported) || /(?:^|\/)src\/content\/post\//u.test(sourcePath)
-  let exampleNumber = 0
+    const sourcePath = file.history.at(-1)?.replace(/\\/gu, '/') ?? ''
+    const isArticle = Boolean(options.imported) || /(?:^|\/)src\/content\/post\//u.test(sourcePath)
+    let exampleNumber = 0
 
-  visit(tree, 'element', (node, _index, parent) => {
-    if (!isPrettyCodeFigure(node)) return
+    visit(tree, 'element', (node, _index, parent) => {
+      if (!isPrettyCodeFigure(node)) return
 
-    exampleNumber += 1
+      exampleNumber += 1
 
-    const isTabPanel = parent?.type === 'element' && parent.properties.role === 'tabpanel'
+      const isTabPanel = parent?.type === 'element' && parent.properties.role === 'tabpanel'
 
-    convertFigure(node, exampleNumber, isArticle && !isTabPanel, options.imported, isArticle)
-  })
-}
+      convertFigure(node, exampleNumber, isArticle && !isTabPanel, options.imported, isArticle)
+    })
+  }

@@ -91,17 +91,17 @@ catalogs:
   motion:
     "@santi020k/lumen-astro": 4.4.0
     "@santi020k/theme": ^3.0.0
-  lumen6:
-    "@santi020k/lumen": 6.1.0
-    "@santi020k/lumen-astro": 6.1.0
-    "@santi020k/lumen-core": 6.1.0
+  lumen7:
+    "@santi020k/lumen": 7.0.0
+    "@santi020k/lumen-astro": 7.0.0
+    "@santi020k/lumen-core": 7.0.0
 minimumReleaseAgeExclude:
   - "@santi020k/pawl@1.1.0"
   - "@santi020k/pawl-policy@1.1.0"
   - "@santi020k/pawl-eslint@1.1.0"
-  - "@santi020k/lumen@5.3.0 || 6.1.0"
-  - "@santi020k/lumen-astro@5.3.0 || 6.1.0"
-  - "@santi020k/lumen-core@5.3.0 || 6.1.0"
+  - "@santi020k/lumen@5.3.0 || 7.0.0"
+  - "@santi020k/lumen-astro@5.3.0 || 7.0.0"
+  - "@santi020k/lumen-core@5.3.0 || 7.0.0"
   - "@santi020k/og@2.0.1"
   - "@santi020k/theme@5.0.1"
   - "@santi020k/theme-core@5.0.1"

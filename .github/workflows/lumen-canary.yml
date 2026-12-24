@@ -121,7 +121,7 @@ jobs:
           const manifest = JSON.parse(await readFile('package.json', 'utf8'))
           for (const [name, tarball] of Object.entries(candidates)) {
             const dependencies = name === '@santi020k/lumen' ? manifest.devDependencies : manifest.dependencies
-            if (dependencies[name] !== 'catalog:lumen6') throw new Error(`Unexpected root dependency for ${name}`)
+            if (dependencies[name] !== 'catalog:lumen7') throw new Error(`Unexpected root dependency for ${name}`)
             dependencies[name] = tarball
           }
           for (const [parent, version] of [['lumen-astro', process.env.ASTRO_VERSION], ['lumen', process.env.LUMEN_VERSION]]) {
@@ -136,7 +136,17 @@ jobs:
       - name: Diagnose the Lumen integration
         run: |
           rm -rf .lumen-candidate
-          pnpm exec lumen doctor src
+          # The doctor reads every workspace. The archived v5 site stays on Lumen 5.3, where its
+          # older imports are correct, so only errors outside it block the canary.
+          pnpm exec lumen doctor --json > "$RUNNER_TEMP/lumen-doctor.json" || true
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+
+          const { findings } = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/lumen-doctor.json', 'utf8'))
+          const blocking = findings.filter(({ file, severity }) => severity === 'error' && !file?.startsWith('apps/v5/'))
+          for (const { file, message, rule } of blocking) console.error(`${file} ${rule}: ${message}`)
+          if (blocking.length > 0) process.exit(1)
+          NODE
 
       - name: Verify resolved adapter, umbrella, and core versions
         env:

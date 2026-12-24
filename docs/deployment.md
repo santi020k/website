@@ -294,7 +294,7 @@ browser dependency installation, with a 40-minute limit on the test step.
 The active branch is `release/v6.3.0`. It combines the v6.2.1 fixes with the Pawl and Snake
 changes on `main` (`e91fdadc`). The
 [release checklist](release-checklist.md) records its scope and gates. The current site uses
-published Lumen 6 packages and the santi020k theme. The historical sites retain
+published Lumen 7 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
 committed lockfile using Node 24 and the pnpm version in `package.json`. Regenerate
 social cards and résumé downloads when their inputs change.

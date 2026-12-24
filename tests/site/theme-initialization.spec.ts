@@ -60,7 +60,7 @@ for (const { savedTheme, blockedMethod, expectedStoredTheme } of [
       await toggle.click()
       await expect(root).toHaveAttribute('data-theme', 'santi020k-light')
       await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-      await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 100%)')
+      await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 98%)')
 
       await page
         .getByRole('navigation', { name: 'Main menu' })
@@ -77,7 +77,7 @@ for (const { savedTheme, blockedMethod, expectedStoredTheme } of [
       await toggle.click()
       await expect(root).toHaveAttribute('data-theme', 'santi020k-dark')
       await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-      await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 4%)')
+      await expect(chromeColor).toHaveAttribute('content', 'hsl(0 0% 8%)')
 
       releaseMotion()
       await expect(root).toHaveAttribute('data-test-theme-ready', 'true')

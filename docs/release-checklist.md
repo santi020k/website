@@ -11,7 +11,7 @@ navigation and browser fixes from [#180](https://github.com/santi020k/website/pu
 the Pawl announcement and Snake archive already on `main`. It brings the Parallel identity,
 new bilingual articles and projects, a community collection and responsive layouts to the site.
 `release/v6.4.0` adds the refreshed project screens, the Commitprompt 2 case study and the move to
-Quality 4, Tilde, OG 2 and Astro Doctor 2. Releases now use `quality release`: close the old
+Lumen 7, Quality 4, Tilde, OG 2 and Astro Doctor 2. Releases now use `quality release`: close the old
 [Changesets version PR](https://github.com/santi020k/website/pull/183) without merging once this
 branch lands, and the Release workflow opens the `release/next` pull request instead.
 

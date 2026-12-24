@@ -5,9 +5,10 @@ import { fileURLToPath } from 'node:url'
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url))
 const assetsMarker = 'const BUILD_ASSETS = []'
-const revisionMarker = 'const BUILD_REVISION = \'development\''
-// Unused lazy chunks emitted by @santi020k/lumen-astro/runtime that no page loads.
-const unusedAssetPattern = /(?:^|\/)phone-(?:input|formatting)\.[^/]+\.js$/u
+const revisionMarker = "const BUILD_REVISION = 'development'"
+// Unused lazy chunks emitted by @santi020k/lumen-astro/runtime that no page loads: the phone
+// field, its number formatting, and one `<country>.generated` chunk per phone flag.
+const unusedAssetPattern = /(?:^|\/)(?:phone-(?:input|formatting)|[a-z]{2}\.generated)\.[^/]+\.js$/u
 
 /** @param {string} [root] */
 export const generateOfflineWorker = async (root = projectRoot) => {
@@ -32,7 +33,13 @@ export const generateOfflineWorker = async (root = projectRoot) => {
 
   const hash = createHash('sha256').update(template)
 
-  for (const file of ['index.html', 'es/index.html', 'offline/index.html', 'es/offline/index.html', ...assets.map(asset => join('_astro', asset))]) {
+  for (const file of [
+    'index.html',
+    'es/index.html',
+    'offline/index.html',
+    'es/offline/index.html',
+    ...assets.map(asset => join('_astro', asset))
+  ]) {
     hash.update(file.split(sep).join('/')).update('\0')
 
     hash.update(await readFile(join(dist, file))).update('\0')
