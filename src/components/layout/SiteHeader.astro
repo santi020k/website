@@ -315,8 +315,6 @@ class SiteHeaderMobileNav extends HTMLElement {
 
     document.addEventListener('astro:before-swap', this.handleAstroSwap)
 
-    document.addEventListener('astro:page-load', this.handleAstroLoad)
-
     this.sync()
   }
 
@@ -346,8 +344,6 @@ class SiteHeaderMobileNav extends HTMLElement {
     document.removeEventListener('astro:before-preparation', this.handleAstroPreparation)
 
     document.removeEventListener('astro:before-swap', this.handleAstroSwap)
-
-    document.removeEventListener('astro:page-load', this.handleAstroLoad)
 
     this.toggleScrollLock(false)
   }
@@ -476,8 +472,10 @@ class SiteHeaderMobileNav extends HTMLElement {
     }
   }
 
-  handlePageShow = () => {
-    this.closeMenu({ restoreFocus: false })
+  // Each page brings its own header, closed. Only a page the browser kept in memory can come back with
+  // the menu open. Closing on every load would also shut a menu opened while pictures still arrive.
+  handlePageShow = (event: PageTransitionEvent) => {
+    if (event.persisted) this.closeMenu({ restoreFocus: false })
   }
 
   // A link in the menu leads straight to its page: the menu stays while that page loads, then
@@ -499,10 +497,6 @@ class SiteHeaderMobileNav extends HTMLElement {
     const clear = () => document.documentElement.removeAttribute('data-menu-navigation')
 
     event.viewTransition.finished.then(clear, clear)
-  }
-
-  handleAstroLoad = () => {
-    this.closeMenu({ restoreFocus: false })
   }
 
   updatePanelPosition() {
