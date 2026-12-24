@@ -17,25 +17,29 @@ afterEach(() => {
   rmSync(root, { recursive: true, force: true })
 })
 
-const runContentLint = () => spawnSync(process.execPath, [join(process.cwd(), 'scripts/js/content-lint.mjs')], {
-  cwd: root,
-  encoding: 'utf8'
-})
+const runContentLint = () =>
+  spawnSync(process.execPath, [join(process.cwd(), 'scripts/js/content-lint.mjs')], {
+    cwd: root,
+    encoding: 'utf8'
+  })
 
 describe('country content lint', () => {
   test('accepts unanswered country notes without duplicated title and description', () => {
-    writeFileSync(join(root, 'src/content/country/japan.md'), [
-      '---',
-      'code: JP',
-      'score: null',
-      'summary: \'\'',
-      'visitedWhen: \'\'',
-      'highlights: []',
-      'wouldReturn: null',
-      'language: en',
-      '---',
-      '<!-- Add personal notes here. -->'
-    ].join('\n'))
+    writeFileSync(
+      join(root, 'src/content/country/japan.md'),
+      [
+        '---',
+        'code: JP',
+        'score: null',
+        "summary: ''",
+        "visitedWhen: ''",
+        'highlights: []',
+        'wouldReturn: null',
+        'language: en',
+        '---',
+        '<!-- Add personal notes here. -->'
+      ].join('\n')
+    )
 
     const result = runContentLint()
 
@@ -67,5 +71,21 @@ describe('country content lint', () => {
     expect(result.status).toBe(1)
     expect(result.stderr).toContain('title must be between 3 and 100 characters')
     expect(result.stderr).toContain('description must be between 20 and 320 characters')
+  })
+
+  test('accepts two-letter product names for projects only', () => {
+    const entry = (title: string) => `---\ntitle: ${title}\ndescription: A description long enough to pass.\n---\n`
+
+    mkdirSync(join(root, 'src/content/project/og'), { recursive: true })
+    mkdirSync(join(root, 'src/content/project/x'), { recursive: true })
+    writeFileSync(join(root, 'src/content/project/og/index.mdx'), entry('OG'))
+    writeFileSync(join(root, 'src/content/project/x/index.mdx'), entry('X'))
+    writeFileSync(join(root, 'src/content/series/example.md'), entry('OG'))
+
+    const { stderr } = runContentLint()
+
+    expect(stderr).not.toMatch(/og\/index\.mdx: title must be/u)
+    expect(stderr).toMatch(/x\/index\.mdx: title must be between 2 and 100 characters/u)
+    expect(stderr).toMatch(/example\.md: title must be between 3 and 100 characters/u)
   })
 })
