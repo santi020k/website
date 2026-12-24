@@ -4,16 +4,11 @@ One page for the release in flight. The [deployment runbook](deployment.md) expl
 evidence from earlier releases lives in [`docs/archive/`](archive/README.md). Record new evidence in the
 pull request rather than growing a log here.
 
-## Current release: v6.3.0
+## Current release: none in flight
 
-`release/v6.3.0` builds on [v6.2.0](archive/v6.2-release-readiness.md). It includes the reading,
-navigation and browser fixes from [#180](https://github.com/santi020k/website/pull/180) and
-the Pawl announcement and Snake archive already on `main`. It brings the Parallel identity,
-new bilingual articles and projects, a community collection and responsive layouts to the site.
-`release/v6.4.0` adds the refreshed project screens, the Commitprompt 2 case study and the move to
-Lumen 7, Quality 4, Tilde, OG 2 and Astro Doctor 2. Releases now use `quality release`: close the old
-[Changesets version PR](https://github.com/santi020k/website/pull/183) without merging once this
-branch lands, and the Release workflow opens the `release/next` pull request instead.
+v6.3.0 was published on December 24, 2026; its evidence is in the
+[v6.3.0 record](archive/v6.3-release-readiness.md). When the next release branch starts from `main`,
+name it here with its scope.
 
 ### Carried forward
 
@@ -24,6 +19,12 @@ branch lands, and the Release workflow opens the `release/next` pull request ins
   due posts (see [deployment](deployment.md#future-dated-content)).
 - [ ] Install the Renovate GitHub app for the repository (see
   [dependency security](dependency-security.md)).
+- [ ] Let Cloudflare serve Chromium's page prefetches. It answers them with 503 and
+  `cf-speculation-refused: prefetch refused: not eligible`, while pages carry
+  `cf-cache-status: DYNAMIC`, so links on production open without the warm-up they were built for.
+- [ ] Restore the position when a reader goes Back to `/about/` on desktop. On v6.3.0 a reader who
+  left at 14,972px returned to 11,564px, in Chromium and WebKit alike.
+- [ ] Update the Spanish Smith Commerce case study, which is behind its English source.
 
 ### Before the pull request
 

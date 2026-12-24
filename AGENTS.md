@@ -10,9 +10,9 @@ shell (palette, Inter typography, header, footer, and fixed guides) that every r
 v6.1.0 (tag `v6.1.0` on `4a20e6f2`, December 6, 2026) added the Paraguayan residency guide and the
 post-launch search fixes. v6.2.0 (tag `v6.2.0` on `1fe83713`, December 7, 2026) moved the site to
 Lumen 6 with the neutral palette, refreshed the work history, and added Lumen's Open light artwork.
-The active release branch is `release/v6.4.0`. It holds the v6.3.0 work merged into `main` (#185),
-which has not been versioned yet, the refreshed project screens, the Commitprompt 2 case study and
-the move to Lumen 7, Quality 4, Tilde, OG 2 and Astro Doctor 2. Follow
+v6.3.0 (tag `v6.3.0` on `ecba59d0`, December 24, 2026) rebuilt the work, projects and phone
+navigation and moved the site to Lumen 7, Quality 4, Tilde, OG 2 and Astro Doctor 2. No release
+branch is active; start the next one from `main`. Follow
 [`docs/monochrome-style-guide.md`](docs/monochrome-style-guide.md) for every route and the shell.
 The v5 design is frozen into `apps/v5` and `/history/` lists v6 as the current chapter. Preserve
 the v5 design in `apps/v5`; v1–v4 are frozen builds in `packages/website-history/archives/`
