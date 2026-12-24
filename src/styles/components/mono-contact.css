@@ -20,22 +20,15 @@
   container: home-contact / inline-size;
 }
 
-/* The panel closes the page, so browsers can leave its layout and its drifting glow alone until it
-   comes near. The height is above the panel's own at any width: nothing but the footer follows it,
-   and a reader who returns to the end of the page never finds the page too short. Sections further
-   up can't do the same without moving that reader. */
-@media screen {
-  [data-mono-contact] {
-    content-visibility: auto;
-    contain-intrinsic-height: auto 96rem;
-  }
-}
-
+/* Browsers can leave the drifting glow undrawn and at rest until the panel comes near. Only the glow:
+   it takes its size from the panel, so the page keeps its height. Skipping the whole panel needs a
+   guess at its height, and the footer then moves when a reader first lands on it. */
 [data-mono-contact-glow] {
   position: absolute;
   z-index: -1;
   inset: 0;
   overflow: hidden;
+  content-visibility: auto;
 }
 
 [data-mono-contact-glow] span {

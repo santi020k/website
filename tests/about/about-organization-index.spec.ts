@@ -87,53 +87,58 @@ for (const width of [390, 1000, 1440]) {
   })
 }
 
-// A band held by `position: fixed` counts as a layout shift of the whole screen when it starts and
-// stops, although nothing moves for the reader. A sticky band doesn't. Only Chromium reports shifts;
-// elsewhere this checks that the band holds.
-test('the desktop band holds still while its rail passes, without a layout shift', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/about/')
-  await expect(page.locator('[data-about-chapters]')).toHaveAttribute('data-pinned', '')
-  await page.evaluate(() => document.fonts.ready)
+test.describe('Organization band with a mouse', () => {
+  // The band only pins for a mouse or trackpad; phones and tablets scroll the panels as a column.
+  test.use({ hasTouch: false, isMobile: false })
 
-  const { held, shift } = await page.evaluate(async () => {
-    const band = document.querySelector('[data-about-chapters-pin]')
-    let framesHeld = 0
-    let total = 0
+  // A band held by `position: fixed` counts as a layout shift of the whole screen when it starts and
+  // stops, although nothing moves for the reader. A sticky band doesn't. Only Chromium reports shifts;
+  // elsewhere this checks that the band holds.
+  test('the desktop band holds still while its rail passes, without a layout shift', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/about/')
+    await expect(page.locator('[data-about-chapters]')).toHaveAttribute('data-pinned', '')
+    await page.evaluate(() => document.fonts.ready)
 
-    const count = (entries: readonly PerformanceEntry[]) => {
-      for (const entry of entries) if ('value' in entry && typeof entry.value === 'number') total += entry.value
-    }
-    const observer = new PerformanceObserver(list => {
-      count(list.getEntries())
-    })
+    const { held, shift } = await page.evaluate(async () => {
+      const band = document.querySelector('[data-about-chapters-pin]')
+      let framesHeld = 0
+      let total = 0
 
-    observer.observe({ buffered: true, type: 'layout-shift' })
-
-    await new Promise<void>(resolve => {
-      const step = (remaining: number) => {
-        if (band && Math.abs(band.getBoundingClientRect().top) <= 1) framesHeld += 1
-        if (remaining > 0) window.scrollBy({ behavior: 'instant', top: 100 })
-
-        requestAnimationFrame(() => {
-          // Two frames more, so the last step has been painted.
-          if (remaining < -1) resolve()
-          else step(remaining - 1)
-        })
+      const count = (entries: readonly PerformanceEntry[]) => {
+        for (const entry of entries) if ('value' in entry && typeof entry.value === 'number') total += entry.value
       }
+      const observer = new PerformanceObserver(list => {
+        count(list.getEntries())
+      })
 
-      step(120)
+      observer.observe({ buffered: true, type: 'layout-shift' })
+
+      await new Promise<void>(resolve => {
+        const step = (remaining: number) => {
+          if (band && Math.abs(band.getBoundingClientRect().top) <= 1) framesHeld += 1
+          if (remaining > 0) window.scrollBy({ behavior: 'instant', top: 100 })
+
+          requestAnimationFrame(() => {
+            // Two frames more, so the last step has been painted.
+            if (remaining < -1) resolve()
+            else step(remaining - 1)
+          })
+        }
+
+        step(120)
+      })
+      count(observer.takeRecords())
+
+      return { held: framesHeld, shift: total }
     })
-    count(observer.takeRecords())
 
-    return { held: framesHeld, shift: total }
+    expect(held).toBeGreaterThan(30)
+    expect(shift).toBeLessThan(0.05)
+    await expect(page.locator('[data-about-chapters-current]')).toHaveText(
+      String(selectedOrganizations.length).padStart(2, '0')
+    )
   })
-
-  expect(held).toBeGreaterThan(30)
-  expect(shift).toBeLessThan(0.05)
-  await expect(page.locator('[data-about-chapters-current]')).toHaveText(
-    String(selectedOrganizations.length).padStart(2, '0')
-  )
 })
 
 test('every logo is lit from the start with reduced motion', async ({ page }) => {

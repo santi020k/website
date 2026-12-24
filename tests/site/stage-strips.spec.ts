@@ -80,6 +80,8 @@ for (const route of ['/blog/designing-eslint-packages-teams-actually-adopt/', '/
 
 test('the resume opens on the grid of the other stages', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
+  // The name rises into place on load, so measure it at rest.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/resume/')
   await page.evaluate(() => document.fonts.ready)
   const layout = await page.locator('[data-resume-header]').evaluate(element => {

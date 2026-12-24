@@ -386,35 +386,39 @@ test.describe('film flight', () => {
     })
   }
 
-  test('keeps the layout still while the film loads and the page behind it locked', async ({ page }) => {
-    let releaseMedia: (() => void) | undefined
-    const mediaReady = new Promise<void>(resolve => {
-      releaseMedia = resolve
+  test.describe('with a mouse wheel', () => {
+    test.use({ hasTouch: false, isMobile: false })
+
+    test('keeps the layout still while the film loads and the page behind it locked', async ({ page }) => {
+      let releaseMedia: (() => void) | undefined
+      const mediaReady = new Promise<void>(resolve => {
+        releaseMedia = resolve
+      })
+
+      await page.route('**/media/products/santi020k-products.mp4', async route => {
+        await mediaReady
+        await route.continue()
+      })
+      await page.goto('/')
+      await page.locator('[data-film-open]').click()
+      const video = page.locator('[data-film-video]')
+      const box = () => page.locator('[data-film-screen]').boundingBox()
+
+      try {
+        await expect(video).toHaveJSProperty('controls', true)
+        const loading = await box()
+        const scroll = await page.evaluate(() => window.scrollY)
+
+        await page.mouse.move(24, 450)
+        await page.mouse.wheel(0, 600)
+        releaseMedia?.()
+        await expect(page.locator('[data-film-error]')).toBeEmpty()
+        expect(await box()).toEqual(loading)
+        expect(await page.evaluate(() => window.scrollY)).toBe(scroll)
+      } finally {
+        releaseMedia?.()
+      }
     })
-
-    await page.route('**/media/products/santi020k-products.mp4', async route => {
-      await mediaReady
-      await route.continue()
-    })
-    await page.goto('/')
-    await page.locator('[data-film-open]').click()
-    const video = page.locator('[data-film-video]')
-    const box = () => page.locator('[data-film-screen]').boundingBox()
-
-    try {
-      await expect(video).toHaveJSProperty('controls', true)
-      const loading = await box()
-      const scroll = await page.evaluate(() => window.scrollY)
-
-      await page.mouse.move(24, 450)
-      await page.mouse.wheel(0, 600)
-      releaseMedia?.()
-      await expect(page.locator('[data-film-error]')).toBeEmpty()
-      expect(await box()).toEqual(loading)
-      expect(await page.evaluate(() => window.scrollY)).toBe(scroll)
-    } finally {
-      releaseMedia?.()
-    }
   })
 })
 
