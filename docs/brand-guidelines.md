@@ -855,7 +855,7 @@ All internal links use trailing slashes.
 | `src/site.config.ts` | Site-wide metadata — title, description, author, nav links |
 | `src/content.config.ts` | Content collection schemas (Zod) |
 | `src/utils/project-brand.ts` | Scoped project palette variables and contrast-safe derived colors |
-| `src/types.ts` | Shared TypeScript types including `Badge` variants |
+| `src/types/index.ts` | Shared TypeScript types including `Badge` variants |
 | `src/components/atoms/ThemeToggle.astro` | Dark mode toggle |
 | `src/components/layout/SiteHeader.astro` | Responsive header with mobile navigation |
 | `src/components/layout/SiteFooter.astro` | Footer with social links and version |

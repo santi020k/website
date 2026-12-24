@@ -59,7 +59,7 @@ the v5 design in `apps/v5`; v1–v4 are frozen builds in `packages/website-histo
 | `src/pages/` | File-based routes (`.astro`, `.ts` for API) |
 | `src/i18n/` | Bilingual (`en` / `es`) message catalogs and locale helpers |
 | `src/utils/` | Shared TypeScript utilities |
-| `src/types/` | Shared TypeScript type modules (`src/types.ts` re-exports) |
+| `src/types/` | Shared TypeScript type modules (`src/types/index.ts` re-exports) |
 | `tests/<area>/` | Playwright specs grouped by area (`article/`, `project/`, `search/`, `site/`, …) |
 | `apps/v5` | The preserved v5 site, built and assembled under `/v5/` |
 | `packages/website-history/archives/` | Frozen builds of earlier eras, unpacked under `/v1/`–`/v4/` |

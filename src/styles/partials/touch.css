@@ -46,6 +46,11 @@ a[data-mono-cursor][data-pressed]:not([data-index-row], [data-mono-row-fill]) {
   opacity: 0.8;
 }
 
+/* A stage card stands in front of its neighbors, so it dims without turning transparent. */
+a[data-stage-card-face][data-pressed] {
+  filter: brightness(0.85);
+}
+
 /* Rows that fill under a pointer take a light wash of the same shape, with their text unchanged. */
 [data-mono-row-fill]:is([data-pressed], :has([data-pressed]))::before {
   background: hsl(var(--ink));

@@ -6,7 +6,7 @@
  * and previous countries as large rows.
  * ─────────────────────────────────────────────────────────────────────────── */
 
-[data-country-score][data-rated="true"] {
+[data-country-score] {
   color: hsl(var(--brand));
 }
 
@@ -361,7 +361,7 @@
 }
 
 /* ─── Themes, preferences, print ────────────────────────────────────────────── */
-:root[data-theme="santi020k-dark"] [data-country-score][data-rated="true"] {
+:root[data-theme="santi020k-dark"] [data-country-score] {
   color: hsl(var(--accent));
 }
 

@@ -2,6 +2,8 @@ import type { CollectionEntry } from 'astro:content'
 import type { ImageMetadata } from 'astro'
 import { describe, expect, test } from 'vitest'
 
+import { getSignedScene, projectIllustrations } from '@/data/project-illustrations'
+
 import { posterStageCards, postStageCards, projectStageCards, windowStageCards } from '../stage-cards'
 
 type Post = CollectionEntry<'post'>
@@ -44,10 +46,13 @@ describe('stage cards', () => {
     expect(cards).toEqual([{ href: '/portfolio/unknown/', image: horizontal }])
   })
 
-  test('uses only upright covers for posters', () => {
+  test('shows the scene of each role around its subject, and never a brand cover', () => {
     const vertical = picture('/vertical.webp')
-    const cards = posterStageCards([project('upright', { vertical }), project('flat', { horizontal: vertical })], 'en')
+    const cards = posterStageCards([project('datagran', { vertical }), project('unknown', { vertical })], 'en')
 
-    expect(cards).toEqual([{ href: '/portfolio/upright/', image: vertical }])
+    expect(cards).toHaveLength(1)
+    expect(cards[0]).toMatchObject({ href: '/portfolio/datagran/', style: '--card-focus: 80%' })
+    expect(cards[0]?.image).toEqual(getSignedScene('datagran'))
+    expect(cards[0]?.image).not.toEqual(projectIllustrations.get('datagran')?.src)
   })
 })

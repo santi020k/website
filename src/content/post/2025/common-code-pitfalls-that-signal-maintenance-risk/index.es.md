@@ -1,9 +1,10 @@
 ---
 title: "Problemas comunes del código que advierten riesgos de mantenimiento"
+seoTitle: "Problemas del código que advierten riesgos de mantenimiento"
 description: "Las señales del código que suelen anticipar un mayor costo de mantenimiento antes de que el equipo sienta todo su impacto."
 coverImage:
   alt: "Un muro bajo de bloques apilados con dos grietas que brillan en coral, una esquina astillada y una pequeña cuña que sostiene una sección inclinada"
-sourceHash: "83bfa495ca27"
+sourceHash: "586b146ae3bc"
 ---
 
 La mayoría de las bases de código no se vuelven difíciles de mantener de un día para otro. Se deterioran poco a poco. Las señales aparecen temprano, pero los equipos suelen normalizarlas porque el código todavía «funciona».

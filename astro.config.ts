@@ -86,6 +86,9 @@ export default defineConfig({
     }),
     mdx()
   ],
+  // Astro's Sharp service, plus crops around a percentage focus point. Astro hashes this name into
+  // every image URL, so it is an alias rather than a path that changes with the checkout.
+  image: { service: { entrypoint: '@/plugins/focus-image-service' } },
   markdown: {
     syntaxHighlight: false,
 

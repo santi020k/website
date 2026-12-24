@@ -55,6 +55,7 @@ validates both the Astro `country` collection and `pnpm run lint:content`.
 | `visitedWhen` | Optional context in your own words, such as a remembered month or several trips. Leave `''` when unknown; do not infer dates from visit counts. |
 | `highlights` | A YAML list of your highlights. Keep `[]` until you have something to add; each item must contain text. |
 | `wouldReturn` | `yes`, `maybe`, or `no`; leave `null` when unanswered. These display as a personal return preference. |
+| `guide` | Optional slug of a published article about the country, such as `how-i-got-my-paraguayan-residency`. The country page links to it, and the build fails when the article is missing. |
 | `language` | `en` or `es`, matching the language of your summary, highlights, visit context, and narrative. |
 
 Write longer notes in Markdown after the closing `---`, replacing the authoring comment. Use

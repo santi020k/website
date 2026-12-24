@@ -36,7 +36,7 @@ import { countryTranslator } from '../../src/i18n/country-copy.ts'
 import { localizePageSource, pageTranslator } from '../../src/i18n/page-copy.ts'
 import { sharedTranslator } from '../../src/i18n/shared-copy.ts'
 import { getLocalizedTravelCountries } from '../../src/i18n/travel.ts'
-import { isIndexedArchive } from '../../src/utils/archive-indexing.ts'
+import { isIndexedArchive, isIndexedTechnology } from '../../src/utils/archive-indexing.ts'
 import { parseContentDate } from '../../src/utils/content-date.ts'
 import { BLOG_ARCHIVE_PAGE_SIZE } from '../../src/utils/pagination.ts'
 import { getProjectColorContrast, getProjectPosterInk, getReadableProjectColor } from '../../src/utils/project-brand.ts'
@@ -1155,7 +1155,7 @@ export const collectCards = async () => {
       /** @param {Locale} locale */
       const display = locale => archiveDisplay({ count, label: 'Technology', name: technology }, locale)
 
-      if (!isIndexedArchive(count)) thinArchivePathnames.add(pathname)
+      if (!isIndexedTechnology(count)) thinArchivePathnames.add(pathname)
 
       displayBuilders.set(output, display)
 

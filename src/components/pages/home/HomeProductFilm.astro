@@ -59,45 +59,48 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
     <track kind="captions" src="/media/products/captions-es.vtt" srclang="es" label="Español" default={locale === 'es'} />
   </template>
   <Dialog id="home-product-film" data-film-dialog aria-labelledby="home-product-film-title">
-    <div data-film-heading>
-      <div data-film-heading-copy>
+    <div aria-hidden="true" data-film-scrim></div>
+    <div data-film-theatre>
+      <div data-film-heading>
         <p class="mono-kicker" data-film-kicker>
           <span class="mono-label">{t('home.mono.showreel.label')} {year}</span>
           <span data-film-kicker-time>{t('home.film.duration')}</span>
         </p>
         <DialogTitle id="home-product-film-title">{t('home.film.title')}<span aria-hidden="true" data-film-period>.</span></DialogTitle>
       </div>
-      <DialogClose autofocus variant="ghost" aria-label={t('home.film.close')}>
-        <Icon name="x" class="size-5" />
-      </DialogClose>
-    </div>
-    <div data-film-screen>
-      <video data-film-video data-src={videoUrl} data-portrait-src="/media/products/santi020k-products-portrait.mp4" controls playsinline preload="none" data-poster="/media/products/poster.webp" data-portrait-poster="/media/products/poster-portrait.webp" width="1920" height="1080" tabindex="0" aria-label={t('home.film.title')} />
-    </div>
-    <div data-film-feedback>
-      <p data-film-error role="status" aria-atomic="true"></p>
-      <button class="mono-pill" data-film-retry data-tone="paper" hidden type="button"><RollText>{t('home.film.retry')}</RollText></button>
-    </div>
-    <div data-film-footer>
-      <ol aria-label={t('home.film.chapters')} data-film-chapters>
-        {chapters.map((chapter, index) => (
-          <li>
-            <button data-film-seek={chapter.at} type="button">
-              <span aria-hidden="true" data-film-chapter-index>({String(index + 1).padStart(2, '0')})</span>
-              <span>{chapter.label}</span>
-              <span data-film-chapter-time>{clock(chapter.at)}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <a data-film-file href={videoUrl}>
-        <RollText>{t('home.film.openFile')}</RollText>
-        <ArrowExchange direction="up-right" />
-      </a>
-      <details>
-        <summary>{t('home.film.transcriptLabel')}</summary>
-        <p>{t('home.film.transcript')}</p>
-      </details>
+      <div data-film-exit>
+        <DialogClose autofocus variant="ghost" aria-label={t('home.film.close')}>
+          <Icon name="x" class="size-5" />
+        </DialogClose>
+      </div>
+      <div data-film-screen>
+        <video data-film-video data-src={videoUrl} data-portrait-src="/media/products/santi020k-products-portrait.mp4" controls playsinline preload="none" data-poster="/media/products/poster.webp" data-portrait-poster="/media/products/poster-portrait.webp" width="1920" height="1080" tabindex="0" aria-label={t('home.film.title')} />
+        <div data-film-feedback>
+          <p data-film-error role="status" aria-atomic="true"></p>
+          <button class="mono-pill" data-film-retry data-tone="paper" hidden type="button"><RollText>{t('home.film.retry')}</RollText></button>
+        </div>
+      </div>
+      <div data-film-footer>
+        <ol aria-label={t('home.film.chapters')} data-film-chapters>
+          {chapters.map((chapter, index) => (
+            <li>
+              <button data-film-seek={chapter.at} type="button">
+                <span aria-hidden="true" data-film-chapter-index>({String(index + 1).padStart(2, '0')})</span>
+                <span data-film-chapter-label>{chapter.label}</span>
+                <span data-film-chapter-time>{clock(chapter.at)}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <details>
+          <summary>{t('home.film.transcriptLabel')}</summary>
+          <p>{t('home.film.transcript')}</p>
+        </details>
+        <a data-film-file href={videoUrl}>
+          <RollText>{t('home.film.openFile')}</RollText>
+          <ArrowExchange direction="up-right" />
+        </a>
+      </div>
     </div>
   </Dialog>
 </home-product-film>
@@ -196,66 +199,65 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
     }
   }
 
-  /* The film opens on a night panel, like the contact panel and the film itself: the
-     (Showreel) label, the title at display size with the violet period, a glass close button,
-     the film, then its chapters, the file, and the transcript. */
+  /* The film opens in a night theatre that fills the screen, like the page's other night
+     sections: the (Showreel) label, the title with the violet period, the film, and its chapters
+     share the film's edges. The dialog is the scroller and the scrim is its night, so both can
+     move apart from each other. The flight between the page and the theatre is home-film-flight.ts. */
+  /* The page keeps its scroll position and width; a classic scrollbar's gutter joins the night. */
+  :global(html:has([data-film-dialog][open])) { overflow: hidden; scrollbar-gutter: stable; background: var(--color-mono-night); }
   [data-film-dialog] {
     --film-soft: hsl(0 0% 100% / 0.7);
-    --film-line: hsl(0 0% 100% / 0.14);
-    --film-gutter: clamp(0.75rem, 2.2vw, 1.75rem);
-    --film-glow: radial-gradient(52rem 24rem at 8% -8rem, hsl(262 83% 58% / 0.3), transparent 70%);
+    --film-line: hsl(0 0% 100% / 0.16);
     inset: 0;
     translate: none;
     transform: none;
-    width: min(76rem, calc(100% - 2rem));
+    width: 100%;
     max-width: none;
-    max-height: calc(100dvh - 2rem);
-    margin: auto;
-    padding: 0 var(--film-gutter) clamp(0.5rem, 1.6vw, 1.25rem);
-    overflow: auto;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden auto;
     overscroll-behavior: contain;
-    border: 1px solid var(--film-line);
-    border-radius: var(--radius-mono);
-    background:
-      var(--film-glow),
-      radial-gradient(44rem 26rem at 104% 112%, hsl(286 70% 46% / 0.2), transparent 70%),
-      var(--color-mono-night);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: #fff;
-    box-shadow: 0 3rem 6rem -2rem hsl(258 60% 3% / 0.75);
+    box-shadow: none;
     color-scheme: dark;
-    transition:
-      opacity 320ms ease,
-      translate 720ms var(--ease-mono),
-      overlay 720ms ease allow-discrete,
-      display 720ms ease allow-discrete;
+    opacity: 1;
+    transition: none;
   }
-  [data-film-dialog]:not([open]) { opacity: 0; translate: 0 1.5rem; }
-  @starting-style {
-    [data-film-dialog][open] { opacity: 0; translate: 0 1.5rem; }
+  [data-film-dialog]::backdrop { background: transparent; backdrop-filter: none; }
+  [data-film-dialog][open] { display: grid; }
+  [data-film-scrim] {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(70vmax 46vmax at 0% 0%, hsl(262 83% 58% / 0.2), transparent 70%),
+      radial-gradient(70vmax 46vmax at 100% 100%, hsl(286 70% 46% / 0.16), transparent 70%),
+      var(--color-mono-night);
+    pointer-events: none;
   }
-  [data-film-dialog]::backdrop {
-    background: color-mix(in srgb, var(--color-mono-night) 82%, transparent);
-    backdrop-filter: blur(14px) saturate(1.15);
-  }
-  [data-film-dialog][open] { display: block; }
-  [data-film-dialog]:has([data-film-video][data-format='portrait']) { width: min(30rem, calc(100% - 1rem)); }
 
-  /* The heading stays at the top of the panel while the chapters, file, and transcript scroll
-     under it, so the close button is always within reach. It repeats the panel's top glow,
-     which sits at the same place in both boxes, so the seam never shows. */
-  [data-film-heading] {
-    position: sticky;
-    z-index: 1;
-    top: 0;
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-inline: calc(-1 * var(--film-gutter));
-    padding: clamp(1rem, 2vw, 1.5rem) var(--film-gutter) clamp(0.875rem, 1.6vw, 1.25rem);
-    background: var(--film-glow), var(--color-mono-night);
+  /* As wide as the film can be while the heading and the chapters still fit one screen. */
+  [data-film-theatre] {
+    --film-fit: calc((100dvh - 18rem) * 16 / 9);
+    container: film-theatre / inline-size;
+    position: relative;
+    display: grid;
+    grid-template: auto auto auto / minmax(0, 1fr);
+    gap: clamp(1rem, 2.4dvh, 1.5rem);
+    width: min(100% - 2 * var(--mono-gutter), var(--mono-measure), max(34rem, var(--film-fit)));
+    margin: auto;
+    padding-block: clamp(1rem, 3dvh, 2rem);
   }
-  [data-film-heading-copy] { min-width: 0; }
+  [data-film-theatre]:has([data-film-video][data-format='portrait']) {
+    --film-fit: calc((100dvh - 21rem) * 4 / 5);
+    width: min(100% - 2 * var(--mono-gutter), max(16rem, var(--film-fit)));
+  }
+
+  [data-film-heading] { grid-area: 1 / 1; min-width: 0; padding-inline-end: 4.25rem; }
   [data-film-kicker] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; margin: 0 0 0.5rem; color: hsl(0 0% 100% / 0.82); }
   [data-film-kicker] .mono-label::before,
   [data-film-kicker] .mono-label::after { color: var(--color-mono-violet); }
@@ -265,15 +267,17 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
     padding: 0;
     border: 0;
     color: #fff;
-    font: 600 clamp(1.75rem, 3.4vw, 3.25rem)/0.95 var(--font-sans);
+    font: 600 clamp(1.625rem, 4.8cqi, 3.25rem)/0.98 var(--font-sans);
     letter-spacing: -0.05em;
-    text-wrap: pretty;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
   [data-film-heading] :global([data-slot='dialog-title'])::after { content: none; }
   [data-film-period] { color: var(--color-mono-violet); }
-  [data-film-heading] :global(button) {
-    flex: none;
+
+  /* The close button spans every row, so it stays within reach while a small screen scrolls. */
+  [data-film-exit] { position: sticky; z-index: 2; top: 1rem; grid-area: 1 / 1 / -1 / -1; place-self: start end; }
+  [data-film-exit] :global(button) {
     display: grid;
     place-items: center;
     width: 3rem;
@@ -282,64 +286,81 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
     padding: 0;
     border: 1px solid hsl(0 0% 100% / 0.2);
     border-radius: 50%;
-    background: hsl(0 0% 100% / 0.06);
+    background: hsl(0 0% 12% / 0.9);
     color: #fff;
     box-shadow: none;
     transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease;
   }
-  [data-film-heading] :global(button:is(:hover, :focus-visible)) { border-color: #fff; background: #fff; color: var(--color-mono-night); }
-  [data-film-heading] :global(button:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
-  [data-film-heading] :global(button svg) { transition: rotate 560ms var(--ease-mono); }
-  [data-film-heading] :global(button:is(:hover, :focus-visible) svg) { rotate: 90deg; }
+  [data-film-exit] :global(button:is(:hover, :focus-visible)) { border-color: #fff; background: #fff; color: var(--color-mono-night); }
+  [data-film-exit] :global(button:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+  [data-film-exit] :global(button svg) { transition: rotate 560ms var(--ease-mono); }
+  [data-film-exit] :global(button:is(:hover, :focus-visible) svg) { rotate: 90deg; }
 
+  /* The same crop and corners as the frame on the page, so the film keeps its shape in flight. */
   [data-film-screen] {
-    display: grid;
-    justify-items: center;
+    position: relative;
+    grid-area: 2 / 1;
     overflow: clip;
-    border-radius: calc(var(--radius-mono) - 0.375rem);
-    background: hsl(250 38% 5%);
-    box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.08);
+    border-radius: var(--radius-mono);
+    background: var(--color-mono-night) center / cover no-repeat;
   }
-  /* Sized by the viewport's height too, so the heading, the film, and its chapters fit one screen. */
-  [data-film-video] { display: block; width: min(100%, calc((100dvh - 20rem) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; background: hsl(250 38% 5%); }
-  [data-film-video][data-format='portrait'] { width: min(100%, 52dvh); aspect-ratio: 4 / 5; }
+  [data-film-video] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  [data-film-video][data-format='portrait'] { aspect-ratio: 4 / 5; }
 
-  [data-film-feedback] { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; padding-top: 0.875rem; }
-  [data-film-feedback]:has([data-film-error]:empty) { display: none; }
-  [data-film-error] { flex: 1 1 15rem; margin: 0; color: var(--film-soft); font-size: 0.875rem; }
-  [data-film-retry] { max-width: 100%; }
+  /* Loading and errors sit on the film, so the layout never moves when they come and go. */
+  [data-film-feedback] { position: absolute; inset: 0; display: grid; align-content: start; justify-items: start; gap: 1rem; padding: 1rem; pointer-events: none; }
+  [data-film-error] { margin: 0; color: #fff; font: 500 0.8125rem/1.5 var(--font-sans); }
+  [data-film-error]:not(:empty) { max-width: 26rem; padding: 0.375rem 0.875rem; border-radius: 1rem; background: hsl(0 0% 4% / 0.82); }
+  [data-film-retry] { max-width: 100%; pointer-events: auto; }
   [data-film-retry][hidden] { display: none; }
+  [data-film-feedback]:has([data-film-retry]:not([hidden])) { place-content: center; justify-items: center; background: hsl(0 0% 4% / 0.82); text-align: center; }
+  [data-film-feedback]:has([data-film-retry]:not([hidden])) [data-film-error] { padding: 0; background: none; font-size: 1rem; }
 
   [data-film-footer] {
+    grid-area: 3 / 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.25rem 1.5rem;
-    padding-top: 0.75rem;
+    align-items: start;
+    gap: 0.5rem 1.5rem;
     color: var(--film-soft);
     font: 500 0.875rem/1.5 var(--font-sans);
   }
-  [data-film-chapters] { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 0 -0.875rem; padding: 0; list-style: none; }
+  /* The chapters are the film's timeline: each rule fills while its part plays. */
+  [data-film-chapters] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+    gap: 0.5rem clamp(0.5rem, 1.6cqi, 1rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
   [data-film-chapters] button {
-    display: inline-flex;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.5rem;
+    gap: 0 0.5rem;
+    width: 100%;
     min-height: 2.75rem;
-    padding: 0.625rem 0.875rem;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    background: transparent;
+    padding: 0.75rem 0 0.375rem;
+    border: 0;
+    background: none;
     color: var(--film-soft);
     font: inherit;
     letter-spacing: -0.01em;
+    text-align: start;
     cursor: pointer;
-    transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease;
+    transition: color 280ms ease;
   }
-  [data-film-chapters] button:hover { color: #fff; border-color: var(--film-line); }
-  [data-film-chapters] button[data-active] { border-color: var(--film-line); background: hsl(0 0% 100% / 0.08); color: #fff; }
-  [data-film-chapters] button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  [data-film-chapters] button::before,
+  [data-film-chapters] button::after { position: absolute; inset: 0 0 auto; height: 2px; border-radius: 1px; background: var(--film-line); content: ""; transition: background-color 280ms ease; }
+  [data-film-chapters] button::after { background: var(--color-mono-violet); transform: scaleX(var(--film-played, 0)); transform-origin: 0 50%; transition: transform 280ms linear; }
+  [data-film-chapters] button:is(:hover, [data-active]) { color: #fff; }
+  [data-film-chapters] button:hover::before { background: hsl(0 0% 100% / 0.4); }
+  [data-film-chapters] button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 0.25rem; }
   [data-film-chapter-index] { color: var(--color-mono-violet); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
-  [data-film-chapter-time] { color: hsl(0 0% 100% / 0.5); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  [data-film-chapter-time] { margin-inline-start: auto; color: hsl(0 0% 100% / 0.6); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 
   /* The studio link rule: a faint line under the label, and a full one that draws across it. */
   [data-film-file] { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: #fff; text-decoration: none; }
@@ -354,7 +375,7 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
   [data-film-file] :global(svg) { width: 0.875rem; height: 0.875rem; flex: none; }
   [data-film-file]:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-  [data-film-footer] details { grid-column: 1 / -1; min-width: 0; margin-top: 0.375rem; border-top: 1px solid var(--film-line); }
+  [data-film-footer] details { min-width: 0; }
   [data-film-footer] summary {
     display: flex;
     align-items: center;
@@ -381,34 +402,51 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
   [data-film-footer] summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   [data-film-footer] details p { max-width: 70ch; margin: 0 0 0.75rem; color: var(--film-soft); }
 
-  /* Narrow screens keep the chapters on one row that scrolls sideways, so the film still fits. */
-  @media (width < 40rem) {
-    [data-film-footer] { grid-template-columns: minmax(0, 1fr); }
-    [data-film-chapters] { flex-wrap: nowrap; margin-left: 0; overflow-x: auto; scrollbar-width: none; }
-    [data-film-chapters] li { flex: none; }
-    [data-film-chapters] button { padding-inline: 0.75rem; white-space: nowrap; }
-    [data-film-chapters] li:first-child button { padding-left: 0; }
+  /* Narrow theatres stack the label under its number and time, and the file under the transcript. */
+  @container film-theatre (width < 34rem) {
+    [data-film-footer] { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    [data-film-chapter-label] { order: 1; flex-basis: 100%; }
+    [data-film-file] { justify-self: start; }
+  }
+
+  /* While the film flies, the text around it rises in turn; a close clears it first. */
+  @keyframes film-rise {
+    from { opacity: 0; transform: translateY(0.875rem); }
+  }
+  @keyframes film-turn-in {
+    from { opacity: 0; transform: scale(0.6) rotate(-90deg); }
+  }
+  @keyframes film-fade-in {
+    from { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-film-dialog][open]:not([data-film-closing]) [data-film-kicker] { animation: film-rise 640ms var(--ease-mono) 240ms backwards; }
+    [data-film-dialog][open]:not([data-film-closing]) [data-film-heading] :global([data-slot='dialog-title']) { animation: film-rise 720ms var(--ease-mono) 300ms backwards; }
+    [data-film-dialog][open]:not([data-film-closing]) [data-film-exit] { animation: film-turn-in 620ms var(--ease-mono) 340ms backwards; }
+    [data-film-dialog][open]:not([data-film-closing]) [data-film-footer] { animation: film-rise 720ms var(--ease-mono) 400ms backwards; }
+    /* A film that starts right away never shows its loading label. */
+    [data-film-error]:not(:empty) { animation: film-fade-in 320ms ease 600ms backwards; }
+    [data-film-heading], [data-film-exit], [data-film-feedback], [data-film-footer] { transition: opacity 180ms ease; }
+    [data-film-closing] :is([data-film-heading], [data-film-exit], [data-film-feedback], [data-film-footer]) { opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     [data-film-control],
     home-product-film[data-variant='reel'] [data-film-control],
     home-product-film[data-variant='reel'] [data-film-play],
-    [data-film-heading] :global(button),
-    [data-film-heading] :global(button svg),
+    [data-film-exit] :global(button),
+    [data-film-exit] :global(button svg),
     [data-film-chapters] button,
+    [data-film-chapters] button::before,
+    [data-film-chapters] button::after,
     [data-film-file] :global([data-roll]),
     [data-film-footer] summary::before { transition: none; }
-    [data-film-dialog] { transition: opacity 200ms ease, overlay 200ms ease allow-discrete, display 200ms ease allow-discrete; }
-    [data-film-dialog]:not([open]) { translate: none; }
-    @starting-style {
-      [data-film-dialog][open] { translate: none; }
-    }
   }
   @media (forced-colors: active) {
     [data-film-control] { border-color: ButtonText; }
     [data-film-play] { border: 1px solid ButtonText; }
-    [data-film-dialog] { border-color: CanvasText; }
-    [data-film-chapters] button[data-active] { border-color: Highlight; }
+    [data-film-screen] { outline: 1px solid CanvasText; }
+    [data-film-chapters] button::before { background: CanvasText; }
+    [data-film-chapters] button::after { background: Highlight; }
     [data-film-footer] summary::before { background: none; outline: 1px solid CanvasText; }
   }
 </style>

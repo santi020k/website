@@ -20,6 +20,17 @@
   container: home-contact / inline-size;
 }
 
+/* The panel closes the page, so browsers can leave its layout and its drifting glow alone until it
+   comes near. The height is above the panel's own at any width: nothing but the footer follows it,
+   and a reader who returns to the end of the page never finds the page too short. Sections further
+   up can't do the same without moving that reader. */
+@media screen {
+  [data-mono-contact] {
+    content-visibility: auto;
+    contain-intrinsic-height: auto 96rem;
+  }
+}
+
 [data-mono-contact-glow] {
   position: absolute;
   z-index: -1;
@@ -160,6 +171,16 @@
 [data-mono-contact-actions] .mono-pill {
   width: 100%;
   margin-bottom: 0.5rem;
+}
+
+/* The conversation's destination under its pill, and a pointer to the other ways below. */
+[data-mono-contact-route] {
+  max-width: 34ch;
+  margin: -0.125rem 0 0.375rem;
+  color: hsl(0 0% 100% / 0.82);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 [data-mono-contact-link] {

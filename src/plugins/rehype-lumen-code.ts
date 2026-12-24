@@ -1,18 +1,11 @@
-import { getLumenIcon, type LumenIconNode } from '@santi020k/lumen-core/icons'
-import type { Element, ElementContent, Root, RootContent, Text } from 'hast'
+import { getLumenIcon } from '@santi020k/lumen-core/icons'
+import type { Element, ElementContent, Root, RootContent } from 'hast'
 import type { Plugin } from 'unified'
 import type { Node } from 'unist'
 import { visit } from 'unist-util-visit'
 
+import { element, iconNode, text } from './hast'
 import { createLumenScrollCue } from './lumen-scroll-cue'
-
-const element = (
-  tagName: string,
-  properties: Element['properties'] = {},
-  children: ElementContent[] = []
-): Element => ({ children, properties, tagName, type: 'element' })
-
-const text = (value: string): Text => ({ type: 'text', value })
 
 const classNames = (node: Element): string[] => {
   const value = node.properties.className
@@ -120,9 +113,6 @@ const getCodeElement = (figure: Element): Element | undefined => {
 const COPY_LABEL = 'Copy code to clipboard'
 const COPIED_LABEL = 'Code copied to clipboard'
 const COPY_ERROR_LABEL = 'Could not copy code. Select and copy it manually.'
-
-const iconNode = ([tagName, attributes, children = []]: LumenIconNode): Element =>
-  element(tagName, { ...attributes }, children.map(iconNode))
 
 const codeIcon = (name = 'code-xml'): Element =>
   element(

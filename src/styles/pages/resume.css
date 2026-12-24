@@ -7,8 +7,9 @@
  * v6 studio CV, screen only. The markup keeps its print classes and the print contract in the
  * page's \3c style> block, which scripts/js/generate-resume-pdf.mjs turns into the PDFs; every
  * rule here sits inside `@media screen`, so print and the PDFs are unchanged by this design.
- * On screen: a whitesmoke stage that slides under the bar (label, summary, contacts, the two
- * download pills, the column marks, and the name at poster scale with its role in soft ink), then
+ * On screen: a whitesmoke stage that slides under the bar on the studio stages' grid (the label and
+ * the name at poster scale over its role in soft ink, the summary and the two download pills in the
+ * fourth column, and the contacts under the column marks), then
  * a white sheet that rises on the shared arc with the section index, the roles as table-like
  * rows with labeled columns (Years / Company / Role) and year marks, and the skills as a
  * dense index. `#main` prefixes outrank the older `.remaining-pages` rules. */
@@ -46,7 +47,8 @@
     align-items: start;
     gap: 0 var(--mono-gutter);
     margin: calc(-1 * var(--hero-header)) 0 0;
-    padding: calc(var(--hero-header) + clamp(1.5rem, 6vh, 4rem)) var(--resume-inset) calc(var(--mono-arc-max) + 1.5rem);
+    padding: calc(var(--hero-header) + clamp(1.5rem, 5vh, 3.25rem)) var(--resume-inset)
+      calc(var(--mono-arc-max) + 1.5rem);
     background: hsl(var(--surface));
   }
 
@@ -55,8 +57,9 @@
     max-width: 100%;
   }
 
-  /* The identity's children join the stage grid, so the name can close it at poster size. */
-  #main [data-resume-identity] {
+  /* The children of the identity and the contacts join the stage grid: the markup keeps the print
+     order, and the stage places each part. */
+  #main :is([data-resume-identity], [data-resume-contacts]) {
     display: contents;
   }
 
@@ -81,7 +84,7 @@
   }
 
   #main [data-resume-identity] > p:first-child {
-    grid-column: 1 / 3;
+    grid-column: 1 / 4;
     grid-row: 1;
     margin: 0;
     color: hsl(var(--ink));
@@ -117,26 +120,33 @@
   }
 
   #main [data-resume-header] [data-resume-summary] {
-    grid-column: 3 / 5;
-    grid-row: 1;
-    max-width: calc(36 * var(--u));
+    grid-column: 4;
+    grid-row: 1 / span 2;
     margin: 0;
     color: hsl(var(--ink));
-    font-size: clamp(1.25rem, 1.75vw, calc(1.625 * var(--u)));
+    font-size: calc(1.125 * var(--u));
     font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
     text-wrap: pretty;
   }
 
+  /* Sized like MonoStage's one-line titles (components/mono-page.css): fifteen letters across three
+     columns. */
   #main [data-resume-header] [data-resume-name] {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    margin: 0;
+    --resume-name-measure: calc(
+      (min(100cqi, var(--mono-measure)) - 5 * var(--mono-gutter)) *
+      0.75 +
+      2 *
+      var(--mono-gutter)
+    );
+    grid-column: 1 / 4;
+    grid-row: 2;
+    margin: var(--u) 0 0;
     color: hsl(var(--ink));
-    font-size: min(calc(9 * var(--u)), 10.5cqi);
+    font-size: min(calc(11 * var(--u)), var(--resume-name-measure) / 7.5);
     font-weight: 600;
-    line-height: 0.9;
+    line-height: 0.96;
     letter-spacing: -0.055em;
     overflow-wrap: break-word;
   }
@@ -148,46 +158,39 @@
   }
 
   #main [data-resume-header] p[data-resume-role] {
-    grid-column: 1 / -1;
-    grid-row: 5;
-    margin: calc(0.75 * var(--u)) 0 0;
+    grid-column: 1 / 4;
+    grid-row: 3 / span 2;
+    margin: calc(1.25 * var(--u)) 0 0;
     color: hsl(var(--ink-soft));
-    font-size: clamp(1.375rem, 3.2vw, calc(3.25 * var(--u)));
+    font-size: clamp(1.375rem, 3vw, calc(2.75 * var(--u)));
     font-weight: 500;
     line-height: 1.05;
     letter-spacing: -0.04em;
     text-wrap: balance;
   }
 
-  /* Contacts at the left, under the label; the downloads at the right, under the summary. */
-  #main [data-resume-contacts] {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-row: 2;
-    grid-template-columns: subgrid;
-    align-items: start;
-    margin: clamp(2rem, 5vh, calc(3.5 * var(--u))) 0 0;
-    padding: 0;
-    border: 0;
-    color: hsl(var(--ink));
-    font-size: calc(0.875 * var(--u));
-    text-align: start;
-  }
-
+  /* The contacts stand under the column marks, one each; the downloads follow the summary. */
   #main [data-resume-contacts] > * {
     min-width: 0;
     margin: 0;
+    text-align: start;
   }
 
   #main [data-resume-contacts] > p:not(:last-child) {
-    grid-column: 1 / 3;
+    display: flex;
+    grid-row: 6;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: calc(0.25 * var(--u));
+    color: hsl(var(--ink));
+    font-size: calc(0.875 * var(--u));
     font-weight: 500;
     line-height: 1.5;
+    letter-spacing: -0.01em;
   }
 
   #main [data-resume-contacts] > p:nth-child(4) {
-    color: hsl(var(--ink-muted));
-    font-weight: 400;
+    color: hsl(var(--ink-soft));
   }
 
   #main [data-resume-index] a {
@@ -214,18 +217,19 @@
   #main [data-resume-contacts] [data-resume-downloads] {
     display: flex;
     flex-wrap: wrap;
-    grid-column: 3 / 5;
-    grid-row: 1;
+    grid-column: 4;
+    grid-row: 3;
     align-items: center;
     align-self: start;
     justify-content: flex-start;
-    gap: calc(0.75 * var(--u));
+    gap: calc(0.5 * var(--u));
     width: auto;
+    margin-top: calc(1.25 * var(--u));
   }
 
   #main [data-resume-downloads] .mono-pill {
     min-height: calc(3 * var(--u));
-    padding-inline: min(calc(1.5 * var(--u)), 5vw);
+    padding-inline: min(calc(1.25 * var(--u)), 5vw);
     font-size: calc(0.875 * var(--u));
   }
 
@@ -240,11 +244,11 @@
   }
 
   #main [data-resume-contacts] > p:last-child {
-    grid-column: 3 / 5;
-    grid-row: 2 / span 2;
+    grid-column: 4;
+    grid-row: 4;
     align-self: start;
     max-width: calc(30 * var(--u));
-    padding-top: 0.75rem;
+    margin-top: calc(0.75 * var(--u));
     color: hsl(var(--ink-muted));
     font-size: calc(0.8125 * var(--u));
     line-height: 1.5;
@@ -253,9 +257,9 @@
   #main [data-resume-stage-dots] {
     display: grid;
     grid-column: 1 / -1;
-    grid-row: 3;
+    grid-row: 5;
     grid-template-columns: subgrid;
-    margin-block: clamp(2.5rem, 6vh, calc(4.5 * var(--u))) clamp(1.25rem, 3vh, calc(2 * var(--u)));
+    margin-top: clamp(2rem, 5vh, calc(3 * var(--u)));
   }
 
   /* Column marks: the `_` of the `>_` mark, the last one the brand caret, as on the home and
@@ -268,47 +272,90 @@
     transform-origin: 0 50%;
   }
 
-  @container resume (width < 52rem) {
-    #main [data-resume-header] {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    #main [data-resume-identity] > p:first-child,
-    #main [data-resume-header] [data-resume-summary] {
-      grid-column: 1;
-      grid-row: auto;
-    }
-    #main [data-resume-header] [data-resume-summary] {
-      margin-top: 1.75rem;
-    }
-    #main [data-resume-contacts] {
-      grid-row: auto;
-      grid-template-columns: minmax(0, 1fr);
-    }
-    #main [data-resume-contacts] > p:not(:last-child),
-    #main [data-resume-contacts] [data-resume-downloads],
-    #main [data-resume-contacts] > p:last-child {
-      grid-column: 1;
-      grid-row: auto;
-    }
-    #main [data-resume-contacts] [data-resume-downloads] {
-      order: -1;
-      margin-bottom: 1.5rem;
-    }
-    #main [data-resume-contacts] > p:last-child {
-      order: -1;
-      margin: -0.75rem 0 1.5rem;
-      padding-top: 0;
-    }
-    #main [data-resume-stage-dots] {
-      display: none;
+  /* The name takes the whole measure, and the summary and downloads share the row under the role. */
+  @container resume (width < 72rem) {
+    #main [data-resume-header] :is([data-resume-identity] > p:first-child, [data-resume-name], p[data-resume-role]) {
+      grid-column: 1 / -1;
     }
     #main [data-resume-header] [data-resume-name] {
-      grid-row: auto;
-      margin-top: 2.5rem;
-      font-size: min(calc(9 * var(--u)), 19cqi);
+      --resume-name-measure: calc(100cqi - 2 * var(--mono-gutter));
     }
     #main [data-resume-header] p[data-resume-role] {
+      grid-row: 3;
+    }
+    #main [data-resume-header] [data-resume-summary] {
+      grid-column: 1 / 3;
+      grid-row: 4 / span 2;
+      margin-top: calc(2 * var(--u));
+    }
+    #main [data-resume-contacts] [data-resume-downloads] {
+      grid-column: 3 / 5;
+      grid-row: 4;
+      margin-top: calc(2 * var(--u));
+    }
+    #main [data-resume-contacts] > p:last-child {
+      grid-column: 3 / 5;
+      grid-row: 5;
+    }
+    #main [data-resume-stage-dots] {
+      grid-row: 6;
+    }
+  }
+
+  /* Tablets: the contacts take the page's halves, two by two. */
+  @container resume (width >= 52rem) and (width < 72rem) {
+    #main [data-resume-contacts] > p:not(:last-child) {
+      grid-row: 7;
+      grid-column: 1 / 3;
+    }
+    #main [data-resume-contacts] > p:is(:nth-child(2), :nth-child(4)):not(:last-child) {
+      grid-column: 3 / 5;
+    }
+    #main [data-resume-contacts] > p:is(:nth-child(3), :nth-child(4)):not(:last-child) {
+      grid-row: 8;
+      margin-top: 0;
+    }
+  }
+
+  /* One column, in the reading order of the other stages: the summary, the downloads, and the
+     contacts under the marks. */
+  @container resume (width < 52rem) {
+    #main [data-resume-header] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    #main
+      [data-resume-header]
+      :is(
+        [data-resume-identity] > *,
+        [data-resume-name],
+        p[data-resume-role],
+        [data-resume-summary],
+        [data-resume-contacts] > *,
+        [data-resume-stage-dots]
+      ) {
       grid-row: auto;
+      grid-column: 1 / -1;
+    }
+    #main [data-resume-header] [data-resume-name] {
+      font-size: min(calc(8 * var(--u)), 15cqi);
+    }
+    #main [data-resume-contacts] :is([data-resume-downloads], [data-resume-downloads] + p) {
+      order: 1;
+    }
+    #main [data-resume-contacts] [data-resume-downloads] {
+      margin-top: calc(1.25 * var(--u));
+    }
+    #main [data-resume-stage-dots] {
+      order: 2;
+      margin-top: 1.75rem;
+    }
+    #main [data-resume-contacts] > p:not(:last-child) {
+      grid-row: auto;
+      grid-column: 1 / -1;
+      order: 3;
+    }
+    #main [data-resume-contacts] > p:not(:first-child):not(:last-child) {
+      margin-top: 0;
     }
   }
 
@@ -905,6 +952,11 @@
   /* ─── Themes and preferences ──────────────────────────────────────────────── */
   :root[data-theme="santi020k-dark"] #main [data-resume-header] {
     background: hsl(var(--canvas));
+  }
+
+  /* The stop takes the violet the other stages use on dark. */
+  :root[data-theme="santi020k-dark"] #main [data-resume-header] [data-resume-name]::after {
+    color: hsl(var(--brand));
   }
 
   :root[data-theme="santi020k-dark"] #main [data-resume-sheet] {

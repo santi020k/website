@@ -5,6 +5,6 @@ test.describe('Retired content calendar route', () => {
     await page.goto('/blog/content-calendar/')
 
     await expect(page).toHaveURL(/\/blog\/$/)
-    await expect(page).toHaveTitle(/Personal Blog/)
+    await expect(page).toHaveTitle('Santiago Molina’s Blog: Software, Tools and Life | santi020k')
   })
 })

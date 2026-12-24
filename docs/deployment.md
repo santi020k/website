@@ -59,7 +59,7 @@ The header defaults include:
 - **`/fonts/*`** and **`/og/manifest.json`** → browser revalidation.
 - **`/og/*.webp`** → 1 year `immutable`.
 - **`/sw.js`** → `Cache-Control: public, max-age=0, must-revalidate` so service worker updates propagate.
-- **HTML / `/feed.xml` / `/feed.json` / `/sitemap*.xml`** → `CDN-Cache-Control: s-maxage=3600, stale-while-revalidate=86400` so the edge stays fresh while keeping browser caches conservative.
+- **HTML / `/feed.xml` / `/feed.json` / `/sitemap*.xml`** → `CDN-Cache-Control: s-maxage=3600, stale-while-revalidate=86400` so the edge stays fresh. Browsers reuse an HTML page for five minutes (`max-age=300`) and revalidate the rest.
 
 Editing those defaults: update [`public/_headers`](../public/_headers) and [`public/_redirects`](../public/_redirects) directly. Do not maintain a separate `vercel.json` — the project no longer targets Vercel.
 

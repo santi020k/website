@@ -85,8 +85,35 @@ test('the outcome arrow needs no fallback web font', async ({ page }) => {
   expect(fonts).not.toContainEqual(expect.stringMatching(/\/montserrat-.*\.woff2$/u))
 })
 
+test('an arrow in running text loads the small symbol face instead of Montserrat', async ({ page }) => {
+  await page.goto('/portfolio/')
+  await expect(page.getByRole('main').getByText('→').first()).toBeAttached()
+  await page.evaluate(() => document.fonts.ready)
+
+  const fonts = () => page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name))
+
+  await expect.poll(fonts).toContainEqual(expect.stringMatching(/\/inter-symbols-[^/]*\.woff2$/u))
+  expect(await fonts()).not.toContainEqual(expect.stringMatching(/\/montserrat-.*\.woff2$/u))
+})
+
+test('archived project marks load near the size they are drawn at', async ({ page }) => {
+  await page.goto('/projects/')
+
+  const marks = page.locator('img[data-archive-mark]')
+
+  await expect(marks).not.toHaveCount(0)
+
+  const attributes = await marks.evaluateAll(all =>
+    all.map(mark => `${mark.getAttribute('width')} ${mark.getAttribute('srcset')}`)
+  )
+
+  for (const mark of attributes) expect(mark).toMatch(/^56 .* 2x/u)
+})
+
 test('primary pages are prefetched only after the page has loaded and painted', async ({ page }) => {
   await page.goto('/blog/')
+  // The world map makes Travel the heaviest page, so it waits for a hover or focus.
+  await expect(page.locator('a[data-warm-prefetch][href="/travel/"]')).toHaveCount(0)
 
   // A prefetch appears in the resource timeline once its response has arrived. The header's
   // warmed links name the primary pages: Astro fetches them with <link rel="prefetch"> where the

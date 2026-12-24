@@ -57,7 +57,7 @@ for (const theme of ['light', 'dark'] as const) {
     const links = index.getByRole('link')
 
     await expect(hero.getByRole('heading', { level: 1 })).toHaveText('React.js In practice.')
-    await expect(links).toHaveText(['(01)Work experience(7), 7', '(02)Projects(6), 6', '(03)Community(1), 1'])
+    await expect(links).toHaveText(['(01)Work experience(7)7', '(02)Projects(6)6', '(03)Community(1)1'])
     await expect(hero.locator('[data-mono-stage-copy]')).toContainText(
       '14 entries across professional work, independent projects, and community.'
     )
@@ -78,7 +78,7 @@ for (const theme of ['light', 'dark'] as const) {
         const overflowing = await hero.evaluate(element => {
           const bounds = element.getBoundingClientRect()
 
-          // The scene's cards are decorative and run off the stage's edges.
+          // The scene's cards run past the edges by design, so only the copy has to fit.
           return [...element.querySelectorAll('h1, p, a:not([data-stage-card-face])')]
             .filter(copy => {
               const range = document.createRange()

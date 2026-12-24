@@ -17,10 +17,9 @@ import { fanFromCenter } from '@/utils/stage-fan'
 
 import '@/styles/pages/portfolio.css'
 
-import { projectIllustrations } from '@/data/project-illustrations'
+import { getSignedScene } from '@/data/project-illustrations'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
-import { pageTranslator } from '@/i18n/page-copy'
 import { CAREER_START_YEAR } from '@/site.config'
 
 const locale = getLocale(Astro.url.pathname)
@@ -76,9 +75,9 @@ const collections = [
 const stageCards = fanFromCenter(
   allProjects
     .flatMap(({ id }) => {
-      const illustration = projectIllustrations.get(id)
+      const image = getSignedScene(id)
 
-      return illustration ? [{ href: localizePath(getPortfolioPath(id), locale), image: illustration.src }] : []
+      return image ? [{ href: localizePath(getPortfolioPath(id), locale), image }] : []
     })
     .slice(0, 5)
 )
@@ -99,6 +98,7 @@ const breadcrumbs = [
   meta={{
     breadcrumbs,
     description: t('collection.selectedClientSystemsProductWorkOpen'),
+    seoTitle: t('collection.portfolioSearchTitle'),
     title: t('collection.selectedPortfolioSantiagoMolina')
   }}
 >
@@ -128,7 +128,7 @@ const breadcrumbs = [
       <span>{t('collection.problemDecisionsOutcome')}</span>
       <span>{t(caseStudyCount === 1 ? 'portfolio.selectedCaseStudy' : 'portfolio.selectedCaseStudies', { count: caseStudyCount })}</span>
     </Fragment>
-    <StageFan slot="scene" cards={stageCards} cursor={pageTranslator(locale)('page.viewCaseStudy')} shape="cover" />
+    <StageFan slot="scene" cards={stageCards} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-portfolio-sheet>

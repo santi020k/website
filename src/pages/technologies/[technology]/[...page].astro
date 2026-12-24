@@ -14,7 +14,7 @@ import { createTechnologyWriting, getTechnologyFirstYears } from '@/components/p
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PageLayout from '@/layouts/Base.astro'
 
-import { isIndexedArchive } from '@/utils/archive-indexing'
+import { isIndexedTechnology } from '@/utils/archive-indexing'
 import { getCachedPosts, getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
 import { collectionDateSortProjects, collectionRelevanceSortProjects } from '@/utils/date'
@@ -167,10 +167,10 @@ const technologyListSchema = createProjectCollectionSchema(
 const meta = {
   breadcrumbs,
   description: t('technology.description', { technology }),
-  noindex: !isIndexedArchive(page.total),
+  noindex: !isIndexedTechnology(page.total),
   // Thin archives stay out of search indexes and share the Technologies index card.
   ogImage: getSocialImageURL(
-    localizePath(isIndexedArchive(page.total) ? getTechnologyPath(technology) : '/technologies/', locale),
+    localizePath(isIndexedTechnology(page.total) ? getTechnologyPath(technology) : '/technologies/', locale),
     Astro.site,
     undefined,
     ogManifest
@@ -209,7 +209,7 @@ const meta = {
         ) :
         <span>{page.total} {page.total === 1 ? t('collection.entry') : t('collection.entries')}</span>}
     </Fragment>
-    <StageFan slot="scene" cards={stageCards} cursor={p('page.viewCaseStudy')} shape="cover" />
+    <StageFan slot="scene" cards={stageCards} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

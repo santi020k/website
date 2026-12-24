@@ -26,13 +26,12 @@ interface Props {
   rowHook?: string | undefined
   /** The list's accessible name, usually the section heading's id. */
   labelledBy?: string | undefined
-  id?: string | undefined
 }
 
-const { id, items, labelledBy, rowHook } = Astro.props
+const { items, labelledBy, rowHook } = Astro.props
 ---
 
-<RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90} id={id} aria-labelledby={labelledBy} data-profile-rows>
+<RevealGroup as="ol" animation="slide-up" distance="lg" duration="scene" stagger={90} aria-labelledby={labelledBy} data-profile-rows>
   {items.map(({ body, category, href, linkLabel, title }, index) => (
     <li data-mono-row-fill data-profile-row {...(rowHook ? { [rowHook]: '' } : {})}>
       <span data-profile-row-index data-mono-row-accent aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>

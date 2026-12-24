@@ -17,18 +17,29 @@ for (const route of ['/work/', '/es/work/']) {
     expect(count).toBeGreaterThan(0)
 
     // The rows are the only list of roles: outside the toolkit, whose chips cite a technology's
-    // one project, nothing else on the page repeats a link to a case study.
+    // one project, and the stage's cards, nothing else on the page repeats a link to a case study.
     const destinations = await rows.evaluateAll(links => links.map(link => link.getAttribute('href')))
     const everyCaseStudy = await page
       .locator('#main a[href*="/portfolio/"]:not([href*="#"])')
       .evaluateAll(links =>
-        links.filter(link => !link.closest('[data-work-toolkit]')).map(link => link.getAttribute('href'))
+        links
+          .filter(link => !link.closest('[data-work-toolkit], [data-stage-fan]'))
+          .map(link => link.getAttribute('href'))
       )
 
     expect(new Set(destinations).size).toBe(count)
     expect(everyCaseStudy).toEqual(destinations)
     for (const destination of destinations)
       expect(destination).toMatch(new RegExp(`^${route.replace('work/', '')}portfolio/[\\w-]+/$`, 'u'))
+
+    // The cards are a picture of the rows: a pointer can open one, and nothing else reaches it.
+    const scene = page.locator('[data-mono-stage] [data-stage-fan]')
+    const cards = await scene.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')))
+
+    await expect(scene).toHaveAttribute('aria-hidden', 'true')
+    await expect(scene.locator('a:not([tabindex="-1"])')).toHaveCount(0)
+    expect(cards.length).toBeGreaterThan(0)
+    expect(destinations).toEqual(expect.arrayContaining(cards))
 
     await expect(page.locator('site-guides')).toHaveCount(1)
     await expectNoUnexpectedAccessibilityViolations(page)

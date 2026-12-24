@@ -138,7 +138,7 @@ test.describe('Blog page', () => {
 
   test('personal topics lead to their posts and preserve navigation back to the mixed feed', async ({ page }) => {
     await page.goto('/blog/')
-    await expect(page).toHaveTitle(/Personal Blog/)
+    await expect(page).toHaveTitle('Santiago Molina’s Blog: Software, Tools and Life | santi020k')
 
     const filter = page.getByRole('group', { name: 'Filter by topic' })
     // The e-reader firmware post moved from the retired reading tag to hardware.

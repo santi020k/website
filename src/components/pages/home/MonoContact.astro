@@ -58,7 +58,9 @@ const periodOffset = splitLumenText(titleWords, { by: 'char' }).count
       <ScrollReveal animation="slide-up" data-mono-contact-card duration="scene" style="--ui-reveal-distance: 6.25rem">
         <p data-mono-contact-description>{t('home.mono.contact.description')}</p>
         <div data-mono-contact-actions>
-          <a class="mono-pill" data-tone="paper" href={localizePath(`${siteConfig.contact.workWithMe}#start`, pageLocale)}><RollText>{t('home.mono.contact.start')}</RollText></a>
+          <a aria-describedby="home-contact-route" class="mono-pill" data-tone="paper" href={localizePath(`${siteConfig.contact.workWithMe}#start`, pageLocale)}><RollText>{t('home.mono.contact.start')}</RollText></a>
+          {/* Where the conversation goes, before the reader commits to it, and where the other ways are. */}
+          <p data-mono-contact-route id="home-contact-route">{t('home.mono.contact.route')}</p>
           <a data-mono-contact-link href={siteConfig.contact.calendar} rel="noopener noreferrer" target="_blank">
             <RollText>{t('page.bookACall')}</RollText>
             <ArrowExchange direction="up-right" />

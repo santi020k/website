@@ -1,8 +1,8 @@
-import { getFormattedDate } from './date'
-
 type ProjectType = 'community' | 'project' | 'work' | undefined
 
-export type ProjectStatus = 'Active' | 'Completed' | 'Draft'
+export type ProjectStatus = 'Active' | 'Completed' | 'Draft' | 'Prototype'
+
+type ProjectStage = 'prototype' | undefined
 
 // Content dates are UTC calendar dates, so local getters would shift them in negative offsets.
 export const getMonthDifference = (startDate: Date, endDate: Date): number => {
@@ -43,38 +43,32 @@ const PROJECT_TYPE_META = {
 
 export const getProjectTypeLabel = (type: ProjectType): string => PROJECT_TYPE_META[key(type)].typeLabel
 
-export const getProjectStatusLabel = (draft: boolean, endingDate?: Date): ProjectStatus => {
+export const getProjectStatusLabel = (draft: boolean, endingDate?: Date, stage?: ProjectStage): ProjectStatus => {
   if (draft) return 'Draft'
+  if (endingDate) return 'Completed'
 
-  return endingDate ? 'Completed' : 'Active'
+  return stage === 'prototype' ? 'Prototype' : 'Active'
 }
 
 export const getProjectStageLabel = (
   type: ProjectType,
   endingDate?: Date,
   draft = false,
-  status?: 'active' | 'archived'
+  status?: 'active' | 'archived',
+  stage?: ProjectStage
 ): string => {
   const meta = PROJECT_TYPE_META[key(type)]
 
   if (draft) return `Draft ${meta.typeLabel.toLowerCase()}`
   if (status === 'archived') return 'Archived'
+  if (endingDate) return meta.stageCompleted
 
-  return endingDate ? meta.stageCompleted : meta.stageActive
+  return stage === 'prototype' ? 'Prototype' : meta.stageActive
 }
 
 export const getProjectNotesLabel = (type: ProjectType): string => PROJECT_TYPE_META[key(type)].notesLabel
 
 export const getProjectNotesDescription = (type: ProjectType): string => PROJECT_TYPE_META[key(type)].notesDescription
-
-export const getProjectTimelineLabel = (startingDate: Date, endingDate?: Date): string => {
-  const startLabel = getFormattedDate(startingDate, { day: undefined, month: 'short', year: 'numeric' })
-  const endLabel = endingDate
-    ? getFormattedDate(endingDate, { day: undefined, month: 'short', year: 'numeric' })
-    : 'Present'
-
-  return `${startLabel} - ${endLabel}`
-}
 
 export const getProjectDateRangeLabel = (startingDate: Date, endingDate?: Date): string => {
   const startYear = startingDate.getUTCFullYear()
@@ -83,17 +77,4 @@ export const getProjectDateRangeLabel = (startingDate: Date, endingDate?: Date):
   if (!endYear || startYear === endYear) return String(startYear)
 
   return `${startYear} - ${endYear}`
-}
-
-export const getProjectDurationLabel = (startingDate: Date, endingDate?: Date): string => {
-  const totalMonths = getMonthDifference(startingDate, endingDate ?? new Date())
-
-  if (totalMonths < 12) return `${totalMonths} mo`
-
-  const years = Math.floor(totalMonths / 12)
-  const months = totalMonths % 12
-
-  if (months === 0) return `${years} yr${years === 1 ? '' : 's'}`
-
-  return `${years} yr${years === 1 ? '' : 's'} ${months} mo`
 }

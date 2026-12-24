@@ -13,10 +13,15 @@ interface Props {
   headingId?: string
   id?: string
   legacyId?: string
+  /**
+   * What the figures compare and the author's part in them, in words the case study already
+   * states, such as the baseline a before-and-after score starts from. Shown under the list.
+   */
+  note?: string | undefined
   projectId: string
 }
 
-const { attribution, contextLinks = [], headingId = 'sidebar-outcomes', id, legacyId, projectId } = Astro.props
+const { attribution, contextLinks = [], headingId = 'sidebar-outcomes', id, legacyId, note, projectId } = Astro.props
 const project = await getLocalizedProject(projectId, getLocale(Astro.url.pathname))
 
 if (!project) throw new Error(`Project ${projectId} must exist before rendering its outcomes.`)
@@ -62,6 +67,7 @@ const rows = outcomes.map(summary => ({ ...getProjectOutcomeDisplay(summary), su
         </li>
       ))}
     </ul>
+    {note && <p data-outcome-note>{note}</p>}
     {contextLinks.length > 0 && (
       <nav data-outcome-trail aria-label={exploreLabel}>
         <span>{exploreLabel}</span>
@@ -106,6 +112,7 @@ const rows = outcomes.map(summary => ({ ...getProjectOutcomeDisplay(summary), su
   [data-project-outcomes] [data-outcome-kind='written'] { grid-template-columns: 1.25rem minmax(0, 1fr); align-items: start; gap: 0.75rem; }
   [data-outcome-dot] { width: 0.5rem; height: 0.5rem; margin-top: 0.5625rem; border-radius: 50%; background: hsl(var(--brand-solid)); }
   [data-project-outcomes] [data-outcome-kind='written'] p { color: hsl(var(--ink)); font-size: 1.0625rem; font-weight: 500; line-height: 1.5; letter-spacing: -0.015em; }
+  [data-project-outcomes] [data-outcome-note] { max-width: 42rem; padding-top: 0.875rem; font-size: 0.875rem; line-height: 1.6; }
   [data-outcome-trail] { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: 0.75rem 0; letter-spacing: normal; }
   [data-outcome-trail] > span { color: hsl(var(--ink-soft)); font-size: 0.8125rem; line-height: 1.6; }
   [data-outcome-link][data-slot='link'] { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; min-width: 0; color: hsl(var(--ink)); font-size: 0.875rem; line-height: 1.5; font-weight: 500; text-decoration: none; }

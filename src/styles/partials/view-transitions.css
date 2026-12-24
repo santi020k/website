@@ -209,12 +209,6 @@ html[data-astro-transition]
   }
 }
 
-/* Leave first-load entrances intact. This marker lasts for the destination
-   document, so finishing a transition cannot restart its entrance animations. */
-[data-client-navigation] :is(.animate-reveal-lcp) {
-  animation: none;
-}
-
 /* The header logo's entrance is keyed to first loads in nav.css ("Logo"). */
 
 @media (prefers-reduced-motion: reduce) {

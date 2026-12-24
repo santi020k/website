@@ -1,12 +1,15 @@
 /**
- * The /about/ chapters band pins on desktop while its rail travels sideways: the counter
+ * The /about/ chapters band holds still on desktop while its rail travels sideways: the counter
  * follows the chapter nearest the reading line, the band leans toward that chapter's brand
  * surface, each panel opens from a letterbox as it enters, and each cover drifts against the
- * track (AboutChapters.astro). GSAP's ScrollTrigger also runs on the home stage and in /work/'s
- * replay. Below 64rem, on devices with a coarse pointer, with reduced motion, or without
+ * track (AboutChapters.astro). CSS holds the band with `position: sticky` (about.css); a
+ * ScrollTrigger pin would switch it to `position: fixed`, which browsers count as a layout shift
+ * of the whole screen. GSAP's ScrollTrigger also runs on the home stage and in /work/'s replay.
+ * Below 64rem, on devices with a coarse pointer, with reduced motion, or without
  * JavaScript, the band uses the native horizontal scroller (about.css).
  */
 import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
+import { warmSequenceImages } from '@/utils/sequence-image-warmup'
 
 const all = <T extends Element = HTMLElement>(selector: string, scope: ParentNode = document): T[] => [
   ...scope.querySelectorAll<T>(selector)
@@ -83,11 +86,21 @@ const pinChapters = () => {
     if (bar) bar.style.transform = `scaleX(${progress})`
   }
 
+  // The page scroll that carries the rail from its first chapter to its last (about.css). It is
+  // measured before ScrollTrigger reads the page, so the triggers below the band count it.
+  const reserveTravel = () => {
+    section.style.setProperty('--chapters-travel', `${distance()}px`)
+  }
+
   section.dataset.pinned = ''
+  reserveTravel()
+  ScrollTrigger.addEventListener('refreshInit', reserveTravel)
   cleanups.push(() => {
+    ScrollTrigger.removeEventListener('refreshInit', reserveTravel)
     delete section.dataset.pinned
     restoreNativeFocus()
 
+    section.style.removeProperty('--chapters-travel')
     section.style.removeProperty('--chapter-tint')
   })
 
@@ -98,18 +111,26 @@ const pinChapters = () => {
       update(this.progress(), Boolean(this.scrollTrigger?.isActive))
     },
     scrollTrigger: {
-      trigger: pin,
-      start: 'top top',
+      // The section, not the band: a band that already sticks reports where it is held.
+      trigger: section,
+      start: () => `top+=${Number.parseFloat(getComputedStyle(section).paddingTop)} top`,
       end: () => `+=${distance()}`,
-      // <main> is a flex column, where ScrollTrigger would otherwise skip the pin spacing.
-      pin: true,
-      pinSpacing: true,
       scrub: 0.8,
-      anticipatePin: 1,
       invalidateOnRefresh: true,
       onToggle: self => {
         update(self.animation?.progress() ?? 0, self.isActive)
       }
+    }
+  })
+
+  // The panels wait beyond the band's clipped edge, where a lazy picture only starts to load as it
+  // slides in. Load them all once the band comes on screen.
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'top bottom',
+    once: true,
+    onEnter: () => {
+      warmSequenceImages(rail)
     }
   })
 
@@ -146,7 +167,7 @@ const pinChapters = () => {
 
   for (const card of cards) {
     const frame = card.querySelector('[data-about-chapter-frame]')
-    const art = card.querySelector('[data-about-chapter-art]')
+    const art = card.querySelectorAll('[data-about-chapter-art], [data-about-chapter-light]')
     const copy = card.querySelector('[data-about-chapter-copy]')
     const entering = { trigger: card, containerAnimation: travel, start: 'left right', end: 'left 68%', scrub: true }
 
@@ -163,7 +184,7 @@ const pinChapters = () => {
       gsap.fromTo(copy, { opacity: 0, x: 48 }, { opacity: 1, x: 0, ease: 'none', scrollTrigger: { ...entering } })
     }
 
-    if (art) {
+    if (art.length > 0) {
       gsap.fromTo(
         art,
         { xPercent: -5 },

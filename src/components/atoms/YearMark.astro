@@ -8,18 +8,16 @@
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
 
 interface Props {
-  class?: string
-  period?: boolean
   year: number
 }
 
-const { class: className, period = true, year } = Astro.props
+const { year } = Astro.props
 const text = String(year)
 const century = text.slice(0, -2)
 const lastTwo = year % 100
 ---
 
-<span class={className} data-year-mark>
+<span data-year-mark>
   <span class="sr-only">{text}</span>
   <span aria-hidden="true" data-pagefind-ignore data-year-mark-glyphs>
     <span data-year-mark-century>{century}</span>
@@ -30,6 +28,6 @@ const lastTwo = year % 100
       value={lastTwo}
       variant="odometer"
     />
-    {period && <span data-year-mark-period>.</span>}
+    <span data-year-mark-period>.</span>
   </span>
 </span>

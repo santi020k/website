@@ -14,10 +14,12 @@ interface Props {
   id: string
   title: string
   caption?: string
+  /** Match the headings around the viewer, so the closed dialog keeps the page outline in order. */
+  titleAs?: 'h2' | 'h3' | 'h4'
   source: { kind: 'asset'; src: string; alt: string; width: number } | { kind: 'article'; index: number }
 }
 
-const { id, title, caption, source } = Astro.props
+const { id, title, caption, source, titleAs = 'h2' } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
 
@@ -62,7 +64,7 @@ const viewportLabels = {
 
   <Dialog aria-labelledby={`${id}-title`} data-gallery-dialog id={id}>
     <div data-gallery-heading>
-      <DialogTitle id={`${id}-title`}>{title}</DialogTitle>
+      <DialogTitle as={titleAs} id={`${id}-title`}>{title}</DialogTitle>
       <DialogClose autofocus data-gallery-control variant="outline">
         <Icon name="x" class="size-4" />{t('shared.close')}
       </DialogClose>

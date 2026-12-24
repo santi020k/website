@@ -2,8 +2,9 @@
 
 /* ─── Case studies: /portfolio/<slug>/ (and /es/) ─────────────────────────────
  * The frame around the MDX story, after the reference studio's project page:
- *   - the stage: the way back, the title at display size, and beside its foot the type and
- *     years, the introduction, and the destinations; it hangs into the cover on a lower arc;
+ *   - the stage: the way back with the type and years, the name at poster size, the project's
+ *     mark over the introduction and the destinations in the fourth column, and the story's
+ *     first chapters under the column marks; it hangs into the cover on a lower arc;
  *   - the cover, edge to edge between the two curves (the cover band, mono-page.css);
  *   - a white sheet: the focus areas as a large numbered list beside the facts as ruled rows,
  *     the case-study ledger, then the story in the right half beside a large sticky index of
@@ -16,20 +17,21 @@
 
 [data-case] {
   --u: var(--mono-rem);
-  --case-rail: calc(17 * var(--u));
-  --case-measure: calc(48 * var(--u));
 }
 
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
 [data-case-mark] {
-  grid-column: 1 / -1;
-  width: clamp(2.625rem, 4cqi, calc(3.5 * var(--u)));
+  grid-row: 1;
+  grid-column: -2;
+  align-self: center;
+  width: clamp(2.75rem, 4cqi, calc(3.5 * var(--u)));
   height: auto;
-  margin-block: clamp(-1.5rem, -1.5cqi, -0.5rem) clamp(1rem, 1.5cqi, 1.5rem);
 }
 
-[data-case-stage]:not([data-mono-stage-hang]) {
-  padding-bottom: calc(var(--mono-arc-max) + clamp(3rem, 6vw, 5rem));
+@container mono-stage (width < 72rem) {
+  [data-case-mark] {
+    justify-self: end;
+  }
 }
 
 [data-case-actions] {

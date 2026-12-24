@@ -1,3 +1,22 @@
+import { FilmFlight } from './home-film-flight'
+
+interface FlightParts {
+  dialog: HTMLDialogElement
+  opener: HTMLButtonElement
+  video: HTMLVideoElement
+  pause: () => void
+  signal: AbortSignal
+}
+
+const usedPointer = (event: Event) => event instanceof MouseEvent && event.detail > 0
+
+// Safari marks every scripted focus as a keyboard one, which lights the control up after a click.
+const focusQuietly = (element: HTMLElement) => {
+  element.blur()
+
+  element.focus({ focusVisible: false, preventScroll: true })
+}
+
 // Measure once on entry, before playback. A resize should never restart the loop or fetch a second file.
 const previewSource = (loop: HTMLVideoElement) => {
   const { src, largeSrc, av1Src } = loop.dataset
@@ -102,6 +121,8 @@ class HomeProductFilm extends HTMLElement {
 
         if (fileLink) fileLink.href = source
 
+        this.#showArtwork()
+
         if (video.ended) video.currentTime = 0
 
         play()
@@ -160,16 +181,26 @@ class HomeProductFilm extends HTMLElement {
       video.addEventListener(
         'timeupdate',
         () => {
-          const reached = chapters.filter(chapter => video.currentTime + 0.25 >= Number(chapter.dataset.filmSeek))
-          const current = reached.at(-1)
+          const starts = chapters.map(chapter => Number(chapter.dataset.filmSeek))
+          const current = starts.filter(start => video.currentTime + 0.25 >= start).length - 1
 
-          for (const chapter of chapters) chapter.toggleAttribute('data-active', chapter === current)
+          for (const [index, chapter] of chapters.entries()) {
+            const start = starts[index] ?? 0
+            const length = (starts[index + 1] ?? video.duration) - start
+            const played = length > 0 ? (video.currentTime - start) / length : 0
+
+            chapter.toggleAttribute('data-active', index === current)
+
+            chapter.style.setProperty('--film-played', String(Math.min(1, Math.max(0, played))))
+          }
         },
         { signal }
       )
     }
 
     dialog.addEventListener('close', pause, { signal })
+
+    this.#bindFlight({ dialog, opener, video, pause, signal })
 
     document.addEventListener('astro:before-swap', pause, { signal })
 
@@ -187,6 +218,127 @@ class HomeProductFilm extends HTMLElement {
       )
       this.#watchLoop(loop, dialog, signal)
     }
+  }
+
+  // The film flies with the artwork of its frame, which is already decoded, until its own poster or
+  // first frame paints over it.
+  #showArtwork() {
+    const artwork = this.querySelector<HTMLImageElement>('[data-film-artwork] img')
+    const screen = this.querySelector<HTMLElement>('[data-film-screen]')
+
+    if (artwork?.currentSrc && screen) screen.style.backgroundImage = `url("${artwork.currentSrc}")`
+  }
+
+  // Lumen opens and closes the dialog at once. With motion allowed, the film flies out of its frame
+  // on the way in, and every way out (the button, Escape, the night around the film) flies it back
+  // before the dialog closes. A second Escape is not cancelable, so it always closes at once.
+  #bindFlight({ dialog, opener, video, pause, signal }: FlightParts) {
+    const frame = this.querySelector<HTMLElement>('[data-film-artwork]')
+    const screen = this.querySelector<HTMLElement>('[data-film-screen]')
+    const scrim = this.querySelector<HTMLElement>('[data-film-scrim]')
+
+    if (!frame || !screen || !scrim) return
+
+    const flight = new FilmFlight(frame, screen, scrim)
+    let openedByPointer = false
+    let pressedNight = false
+
+    // The native controls stay out of the way while the film moves.
+    const enter = async () => {
+      video.controls = false
+
+      if (openedByPointer && document.activeElement instanceof HTMLElement) focusQuietly(document.activeElement)
+
+      await flight.open()
+
+      if (!dialog.hasAttribute('data-film-closing')) video.controls = true
+    }
+
+    const leave = async (byPointer: boolean) => {
+      if (dialog.hasAttribute('data-film-closing')) return
+
+      pause()
+
+      dialog.setAttribute('data-film-closing', '')
+
+      video.controls = false
+
+      await flight.close()
+
+      if (dialog.open) dialog.close()
+
+      if (byPointer) focusQuietly(opener)
+    }
+
+    const intercept = (event: Event) => {
+      if (!event.cancelable || !FilmFlight.allowed) return
+
+      event.preventDefault()
+
+      void leave(usedPointer(event))
+    }
+
+    opener.addEventListener(
+      'click',
+      event => {
+        openedByPointer = usedPointer(event)
+      },
+      { capture: true, signal }
+    )
+
+    // The attribute changes inside showModal(), so this runs before the dialog's first paint.
+    const opening = new MutationObserver(() => {
+      if (dialog.open && FilmFlight.allowed) void enter()
+    })
+
+    opening.observe(dialog, { attributes: true, attributeFilter: ['open'] })
+
+    dialog.addEventListener(
+      'cancel',
+      event => {
+        if (event.target === dialog) intercept(event)
+      },
+      { signal }
+    )
+
+    dialog.querySelector('[data-ui-dialog-close]')?.addEventListener('click', intercept, { capture: true, signal })
+
+    dialog.addEventListener(
+      'pointerdown',
+      event => {
+        pressedNight = event.target === dialog
+      },
+      { signal }
+    )
+
+    dialog.addEventListener(
+      'click',
+      event => {
+        if (!pressedNight || event.target !== dialog) return
+
+        if (FilmFlight.allowed) void leave(true)
+        else dialog.close()
+      },
+      { signal }
+    )
+
+    dialog.addEventListener(
+      'close',
+      () => {
+        flight.cancel()
+
+        dialog.removeAttribute('data-film-closing')
+
+        video.controls = true
+      },
+      { signal }
+    )
+
+    signal.addEventListener('abort', () => {
+      opening.disconnect()
+
+      flight.cancel()
+    })
   }
 
   // The showreel's silent loop loads the first time the frame is in view on a wide screen with

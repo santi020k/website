@@ -17,6 +17,8 @@
 import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import { splitLumenText } from '@santi020k/lumen-core'
 
+import { measureStageTitle } from '@/utils/stage-title'
+
 import '@/styles/components/mono-page.css'
 
 interface Props {
@@ -67,23 +69,13 @@ const accessibleTitle = subtitle === undefined ? title : `${title} ${subtitle}`
 const titleLetters = splitLumenText(titleBody, { by: 'char' }).count
 const subtitleLetters = subtitleBody === undefined ? 0 : splitLumenText(subtitleBody, { by: 'char' }).count
 const opening = { by: 'char', duration: 'scene', maxDelay: 500, stagger: 20, trigger: still ? 'none' : 'load' } as const
-// The title is sized to its measure: from the longest line, so each one stays whole beside the
-// introduction, and from the longest word, so a long Spanish word never leaves the stage.
-const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
-const lengthOf = (text: string) => Array.from(graphemes.segment(text)).length
-const lines = [title.trim(), subtitle ?? '']
-const longestWord = Math.max(...lines.flatMap(line => line.split(/\s+/u)).map(lengthOf), 4)
-// A long title without a second line breaks in two by itself.
-const [titleLength = 0, subtitleLength = 0] = lines.map(lengthOf)
-const longestLine = Math.max(
-  subtitle === undefined && titleLength > 18 ? titleLength / 2 + 2 : titleLength,
-  subtitleLength
-)
 // A title on a line of its own sets larger than one that shares the stage with a second line.
-const isOneLine = subtitle === undefined && titleLength <= 18
+const { isOneLine, longestLine, longestWord } = measureStageTitle(title, { subtitle })
 const hasAside = Astro.slots.has('aside')
 const hasActions = Astro.slots.has('actions')
 const hasMeta = Astro.slots.has('meta')
+// The marks head the strip's columns, so a stage with nothing to list leaves them out.
+const hasStrip = hasAside || hasMeta
 const hasIntro = Astro.slots.has('default')
 const hasScene = Astro.slots.has('scene')
 ---
@@ -124,9 +116,9 @@ const hasScene = Astro.slots.has('scene')
       </div>
     )}
 
-    <div aria-hidden="true" data-mono-stage-dots><span /><span /><span /><span /></div>
+    {hasStrip && <div aria-hidden="true" data-mono-stage-dots><span /><span /><span /><span /></div>}
 
-    {(hasAside || hasMeta) && (
+    {hasStrip && (
       <div data-mono-stage-strip>
         {hasAside && <div data-mono-stage-aside><slot name="aside" /></div>}
         {hasMeta && <div data-mono-stage-meta><slot name="meta" /></div>}

@@ -21,11 +21,9 @@ interface Props {
   start?: number
   /** The heading that names the list. */
   labelledBy?: string | undefined
-  /** Row titles use h3 under a section h2. */
-  headingLevel?: 'h2' | 'h3'
 }
 
-const { headingLevel = 'h3', labelledBy, posts, start = 0 } = Astro.props
+const { labelledBy, posts, start = 0 } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 
@@ -65,7 +63,7 @@ const rows = posts.map((post, index) => {
     >
       {rows.map(row => (
         <li data-blog-index-item>
-          <IndexRow kind="blog" href={row.href} title={row.title} titleId={`${row.id}-title`} headingLevel={headingLevel} lang={row.lang}>
+          <IndexRow kind="blog" href={row.href} title={row.title} titleId={`${row.id}-title`} lang={row.lang}>
             <span slot="caption" data-index-caption>
               {row.type}{row.draft && <> · <strong>{t('collection.draft')}</strong></>} · <span data-blog-row-time>{row.readingTime}</span>
             </span>

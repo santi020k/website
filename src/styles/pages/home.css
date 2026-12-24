@@ -373,25 +373,32 @@
   }
 }
 
-@container home-hero (width < 36rem) {
+/* Phones and narrow windows (below 704px at the default text size): one column, so the
+   introduction keeps a full line instead of a squeezed half. The disciplines follow it as one
+   line of text at a readable size, not as a second column. */
+@container home-hero (width < 44rem) {
   [data-mono-hero-grid] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto auto;
   }
   [data-mono-hero-disciplines] {
-    display: grid;
+    display: flex;
     grid-row: 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.25rem var(--mono-gutter);
+    flex-wrap: wrap;
+    gap: 0.25rem 0.625rem;
+    max-width: 34rem;
     margin-top: 1.75rem;
   }
   [data-mono-hero-disciplines] li {
-    color: hsl(var(--ink-soft));
-    font-size: 0.8125rem;
-    line-height: 1.4;
+    color: hsl(var(--ink));
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
-  [data-mono-hero-disciplines] li:last-child {
-    grid-column: 1 / -1;
+  /* The dot trails each item, so a wrapped line never starts with one. */
+  [data-mono-hero-disciplines] li:not(:last-child)::after {
+    margin-left: 0.625rem;
+    color: hsl(var(--brand));
+    content: "·" / "";
   }
   [data-mono-hero-intro] {
     grid-column: 1;
@@ -421,7 +428,7 @@
 
 /* Tighten the gaps on short phones without shrinking either action's touch target. */
 @media (height < 46rem) {
-  @container home-hero (width < 36rem) {
+  @container home-hero (width < 44rem) {
     [data-mono-hero-description],
     [data-mono-hero-actions] {
       margin-top: 0.75rem;
@@ -776,7 +783,7 @@
   max-width: 16rem;
   margin-top: 0.875rem;
   color: hsl(var(--ink-soft));
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 

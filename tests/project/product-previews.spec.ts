@@ -179,3 +179,15 @@ test.describe('Product previews without client JavaScript', () => {
     })
   }
 })
+
+for (const path of ['/portfolio/smith-commerce/', '/es/portfolio/lumen-ui/']) {
+  test(`${path} never skips a heading level, closed preview dialogs included`, async ({ page }) => {
+    await page.goto(path)
+    const levels = await page
+      .locator('main :is(h1, h2, h3, h4, h5, h6)')
+      .evaluateAll(headings => headings.map(heading => Number(heading.tagName.slice(1))))
+
+    expect(levels.length).toBeGreaterThan(5)
+    expect(levels.filter((level, index) => level > (levels[index - 1] ?? 0) + 1)).toEqual([])
+  })
+}

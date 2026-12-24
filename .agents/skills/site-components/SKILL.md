@@ -6,7 +6,7 @@ description: Choose an existing Astro composition (feature folders, shared atoms
 # Site components
 
 Use this reference when choosing an existing composition for this Astro website.
-Read `docs/sculpted-style-guide.md` before visual work and inspect each component's
+Read `docs/monochrome-style-guide.md` before visual work and inspect each component's
 current `Props` interface before using it.
 
 ## Structure
@@ -47,6 +47,7 @@ Data a page needs is loaded and shaped in `src/loaders/`, not in the page's fron
 | Mobile reading contents wrapper | `article/ReadingChapterOpener.astro` |
 | Supporting page opening (stage) | `molecules/MonoStage.astro` |
 | Chapter index in a stage's `aside` | `molecules/StageIndex.astro` |
+| Article and case-study opening | `molecules/DetailStage.astro` (`pages/post/PostStage.astro` fills it for articles) |
 | Fan of cards in a stage's `scene` | `molecules/StageFan.astro` (cards from `src/loaders/stage-cards.ts`) |
 | Article listings | `pages/blog/BlogPostIndex.astro` (newest post: `pages/blog/BlogLatest.astro`) |
 | Case study index | `pages/portfolio/PortfolioRows.astro` |

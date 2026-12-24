@@ -1,23 +1,13 @@
-import { getLumenIcon, type LumenIconNode } from '@santi020k/lumen-core/icons'
-import type { Element, ElementContent, Root } from 'hast'
+import { getLumenIcon } from '@santi020k/lumen-core/icons'
+import type { Root } from 'hast'
 import type { Plugin } from 'unified'
 import { visit } from 'unist-util-visit'
 
-const element = (tagName: string, properties: Element['properties'], children: ElementContent[]): Element => ({
-  type: 'element',
-  tagName,
-  properties,
-  children
-})
-
-const iconNode = ([tagName, attributes, children = []]: LumenIconNode): Element =>
-  element(tagName, { ...attributes }, children.map(iconNode))
+import { element, getArticlePath, iconNode } from './hast'
 
 /** Give article quotations a decorative margin without changing their authored content. */
 export const rehypeArticleQuotes: Plugin<[], Root> = () => (tree, file) => {
-  const sourcePath = file.history.at(-1)?.replace(/\\/gu, '/')
-
-  if (!sourcePath || !/(?:^|\/)src\/content\/post\//u.test(sourcePath) || /(?:^|\/)apps\//u.test(sourcePath)) return
+  if (!getArticlePath(file)) return
 
   visit(tree, 'element', node => {
     if (node.tagName !== 'blockquote' || node.properties.dataArticleQuote !== undefined) return

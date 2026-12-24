@@ -262,7 +262,6 @@ export const pageMessages = {
   },
   'about.life.eyebrow': { en: 'Outside work', es: 'Fuera del trabajo' },
   'about.life.title': { en: 'Life beyond the screen.', es: 'La vida fuera de la pantalla.' },
-  'home.life.eyebrow': { en: 'Outside the editor', es: 'Fuera del editor' },
   'home.life.description': {
     en: 'New cities, long walks with my dogs, and a camera roll full of small discoveries. A few things that keep me curious.',
     es: 'Ciudades nuevas, paseos largos con mis perros y una galería llena de pequeños descubrimientos. Algunas cosas que alimentan mi curiosidad.'
@@ -338,6 +337,8 @@ export const pageMessages = {
   },
   'home.mono.work.action': { en: 'View all work', es: 'Ver todo el trabajo' },
   'home.mono.work.cursor': { en: 'View case study', es: 'Ver caso de estudio' },
+  'home.mono.work.glance': { en: 'Work at a glance', es: 'Experiencia de un vistazo' },
+  'home.mono.work.skip': { en: 'Skip past the work', es: 'Saltar la experiencia' },
   'home.mono.work.crowd.figure': { en: 'Millions', es: 'Millones' },
   'home.mono.work.crowd.result': {
     en: 'Live stream access by region, on a platform for millions of fans',
@@ -410,6 +411,10 @@ export const pageMessages = {
     es: 'Roles, consultoría, charlas o un producto que necesita otra mirada. Cuéntame qué estás construyendo.'
   },
   'home.mono.contact.start': { en: 'Start a conversation', es: 'Iniciar una conversación' },
+  'home.mono.contact.route': {
+    en: 'Leads to a short brief that you send on WhatsApp. Prefer email or a call? Both are below.',
+    es: 'Lleva a un breve resumen que envías por WhatsApp. ¿Prefieres correo o una llamada? Ambos están abajo.'
+  },
   'home.mono.contact.banner': {
     en: 'Building products. Shaping teams. Let’s make something useful together.',
     es: 'Construyendo productos. Formando equipos. Hagamos algo útil juntos.'
@@ -1221,8 +1226,8 @@ export const pageMessages = {
     es: 'Vivo en Medellín, Colombia (UTC−5), y trabajo en remoto con equipos de todo el mundo. Mi horario coincide plenamente con los husos horarios de América del Norte y del Sur.'
   },
   'page.iMCollectingTheStoriesBehind': {
-    en: 'I’m collecting the stories behind these journeys. Travel posts will join my blog as I finish writing them.',
-    es: 'Estoy reuniendo las historias de estos viajes. Los artículos se sumarán al blog a medida que los termine.'
+    en: 'I’m collecting the stories behind these journeys. Start with the residency guide. Travel posts will join my blog as I finish writing them.',
+    es: 'Estoy reuniendo las historias de estos viajes. Empieza por la guía de residencia. Los artículos se sumarán al blog a medida que los termine.'
   },
   'page.iMFromColombiaThisIs': {
     en: 'I’m from Colombia. This is where my story begins.',
@@ -1542,7 +1547,6 @@ export const pageMessages = {
     es: 'Artículos públicos sobre experiencia de desarrollo, herramientas, arquitectura y flujos de trabajo relacionados con mis charlas.'
   },
   'page.publicRecord': { en: 'Public record', es: 'Registro público' },
-  'page.publishedArticles': { en: 'Published articles', es: 'Artículos publicados' },
   'page.publishedArticlesConnectedToDeveloperExperience': {
     en: 'Published articles connected to developer experience, engineering quality, testing, and automation.',
     es: 'Artículos publicados sobre experiencia de desarrollo, calidad de ingeniería, pruebas y automatización.'
@@ -1577,6 +1581,7 @@ export const pageMessages = {
   'page.readMoreRecommendations': { en: 'Read more recommendations', es: 'Leer más recomendaciones' },
   'page.readTheApproach': { en: 'Read the approach', es: 'Leer el enfoque' },
   'page.readTheArticles': { en: 'Read the articles', es: 'Leer los artículos' },
+  'page.paraguayResidencyGuide': { en: 'Residency in Paraguay', es: 'Residencia en Paraguay' },
   'page.readTheBlog': { en: 'Read the blog', es: 'Leer el blog' },
   'page.readTheCaseStudies': { en: 'Read the case studies', es: 'Leer los casos de estudio' },
   'page.readTheCommunityStory': { en: 'Read the community story', es: 'Leer la historia de la comunidad' },
@@ -1723,7 +1728,6 @@ export const pageMessages = {
   },
   'page.spanishNativeEnglishC1': { en: 'Spanish (native), English (C1).', es: 'Español (nativo), inglés (C1).' },
   'page.speakerProfile': { en: 'Speaker profile', es: 'Perfil del ponente' },
-  'page.speakingAndAmpCommunity': { en: 'Speaking &amp; Community', es: 'Charlas y comunidad' },
   'page.speakingAndCommunity': { en: 'Speaking & Community', es: 'Charlas y comunidad' },
   'page.speakingFormats': { en: 'Speaking formats', es: 'Formatos de charlas' },
   'page.speakingHistory': { en: 'Speaking history', es: 'Historial de charlas' },
@@ -1996,7 +2000,6 @@ export const pageMessages = {
     en: 'To the fullest extent permitted by applicable law, Santiago Molina is not responsible for indirect, incidental, or consequential loss arising from use of, inability to use, or reliance on this site or linked third-party services. Nothing in these terms excludes liability that cannot lawfully be excluded.',
     es: 'En la máxima medida permitida por la ley aplicable, Santiago Molina no responde por pérdidas indirectas, incidentales o consecuentes derivadas del uso, la imposibilidad de uso o la confianza en este sitio o servicios externos enlazados. Estos términos no excluyen responsabilidades que legalmente no puedan excluirse.'
   },
-  'page.travelAndAmpLifeAbroad': { en: 'Travel &amp; life abroad', es: 'Viajes y vida en el extranjero' },
   'page.travelAndLifeAbroad': { en: 'Travel & Life Abroad', es: 'Viajes y vida en el extranjero' },
   'page.travelAndLifeAbroad7': { en: 'Travel & life abroad', es: 'Viajes y vida en el extranjero' },
   'page.tryAgainAnytime': { en: 'Try again anytime', es: 'Reintenta cuando quieras' },
@@ -2121,8 +2124,8 @@ export const pageMessages = {
   'page.workshops': { en: 'Workshops', es: 'Talleres' },
   'page.workWithSantiagoMolina': { en: 'Work with Santiago Molina', es: 'Trabaja con Santiago Molina' },
   'page.workWithSantiagoMolinaTalksRoles': {
-    en: 'Work with Santiago Molina — Talks, Roles, and Engineering Help',
-    es: 'Trabaja con Santiago Molina — Charlas, roles y apoyo de ingeniería'
+    en: 'Work with Santiago Molina — Talks, Roles, Engineering Help',
+    es: 'Trabaja con Santiago Molina — Charlas, roles e ingeniería'
   },
   'page.worldwide': { en: 'worldwide', es: 'en todo el mundo' },
   'page.writeAMessage': { en: 'Write a message', es: 'Escribir un mensaje' },

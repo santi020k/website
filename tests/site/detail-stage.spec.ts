@@ -9,6 +9,14 @@ const details = [
     destination: '/about/'
   },
   {
+    // A package name is longer than a phone; it breaks after its scope.
+    route: '/blog/eslint-config-basic-version-2/',
+    title: 'What Is New in @santi020k/eslint-config-basic v2.0',
+    summary: 'one-package setup',
+    collection: '/blog/',
+    destination: '/about/'
+  },
+  {
     route: '/portfolio/lumen-ui/',
     title: 'Lumen UI.',
     summary: 'shared design foundations',
@@ -61,6 +69,89 @@ for (const { route, title, summary, collection, destination } of details) {
   }
 }
 
+for (const { route, title } of details) {
+  test(`detail opening on ${route} shares the studio grid`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+    const stage = page.locator('[data-detail-stage]')
+
+    await expect(stage.getByRole('heading', { level: 1 })).toHaveAccessibleName(title)
+    const layout = await stage.evaluate(element => {
+      const box = (selector: string) => {
+        const part = element.querySelector(selector)
+        if (!part) throw new TypeError(`Expected ${selector} on the stage`)
+        return part.getBoundingClientRect()
+      }
+      const marks = [...element.querySelectorAll('[data-mono-stage-dots] > span')].map(mark =>
+        Math.round(mark.getBoundingClientRect().left)
+      )
+      const heading = box('h1')
+      const intro = box('[data-mono-stage-intro]')
+      const strip = box('[data-mono-stage-strip]')
+      const cover = document.querySelector('[data-mono-cover-band]')?.getBoundingClientRect()
+
+      return {
+        coverInView: cover !== undefined && cover.top < innerHeight,
+        introUnderLastMark: Math.abs(intro.left - (marks[3] ?? 0)) <= 1,
+        marks: marks.length,
+        stripUnderBoth: strip.top >= heading.bottom && strip.top >= intro.bottom,
+        titleBesideIntro: heading.right <= intro.left && heading.top < intro.bottom,
+        titleUnderFirstMark: Math.abs(heading.left - (marks[0] ?? 0)) <= 1
+      }
+    })
+
+    expect(layout).toEqual({
+      coverInView: true,
+      introUnderLastMark: true,
+      marks: 4,
+      stripUnderBoth: true,
+      titleBesideIntro: true,
+      titleUnderFirstMark: true
+    })
+  })
+}
+
+test('a case study lists its first chapters under the column marks', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/portfolio/lumen-ui/')
+  const chapters = page.locator('[data-case-stage]').getByRole('navigation', { name: 'On this page', exact: true })
+  const links = chapters.getByRole('link')
+
+  await expect(links).toHaveCount(4)
+  // The product previews keep their own link beside the introduction.
+  await expect(chapters.locator('a[href="#inside-the-product"]')).toHaveCount(0)
+  const entries = await links.evaluateAll(items =>
+    items.map(item => ({
+      found: document.querySelectorAll(`[data-case-story] h3${item.getAttribute('href')}`).length,
+      top: Math.round(item.getBoundingClientRect().top)
+    }))
+  )
+
+  expect(entries.map(({ found }) => found)).toEqual([1, 1, 1, 1])
+  expect(new Set(entries.map(({ top }) => top)).size).toBe(1)
+  await links.nth(1).click()
+  await expect(page).toHaveURL(/\/portfolio\/lumen-ui\/#goals$/u)
+  await expect(page.locator('[data-case-story] h3#goals')).toBeInViewport()
+})
+
+for (const [route, chapters] of [
+  ['/portfolio/datagran/', ['Outcomes', 'Core challenge', 'What I led', 'Product context']],
+  ['/es/portfolio/datagran/', undefined],
+  ['/portfolio/tedx-medellin/', ['Outcome summary', 'Core challenge', 'What I owned', 'Tech stack']]
+] as const) {
+  test(`the stage of ${route} names the outcomes once`, async ({ page }) => {
+    await page.goto(route)
+    const links = page.locator('[data-case-stage] [data-stage-index] a')
+
+    await expect(links).toHaveCount(4)
+    if (chapters) await expect(links.locator('[data-stage-index-label]')).toHaveText([...chapters])
+    const ids = await links.evaluateAll(items => items.map(item => item.getAttribute('href') ?? ''))
+
+    expect(ids.filter(id => /outcome|result/u.test(id))).toHaveLength(1)
+  })
+}
+
 for (const [slug, screens] of [
   ['aaronmgz', ['desktop', 'phone']],
   ['auth', ['desktop', 'phone']],
@@ -75,6 +166,7 @@ for (const [slug, screens] of [
   ['pawl', ['desktop', 'phone']],
   ['postlens', ['desktop', 'phone']],
   ['quality', ['desktop', 'phone']],
+  ['react-js-colombia', ['desktop', 'phone']],
   ['roadscore', ['desktop', 'phone']],
   ['stickers', ['desktop', 'phone']],
   ['tilde', ['desktop', 'phone']],
@@ -130,7 +222,7 @@ for (const [slug, screens] of [
   }
 }
 
-for (const slug of ['datagran', 'justbit', 'nebular', 'optic-power', 'react-js-colombia', 'tedx-medellin']) {
+for (const slug of ['datagran', 'justbit', 'nebular', 'optic-power', 'tedx-medellin']) {
   for (const [prefix, width] of [
     ['/es', 320],
     ['', 1440]

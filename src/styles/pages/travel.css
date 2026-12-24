@@ -485,6 +485,11 @@
   pointer-events: none;
 }
 
+/* Neighboring rows share one rule. */
+[data-travel-stories-link] + [data-travel-stories-link]::after {
+  border-top: 0;
+}
+
 [data-travel-stories-link][data-mono-row-fill]::before {
   inset: 0;
 }

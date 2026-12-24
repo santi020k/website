@@ -1,5 +1,6 @@
 ---
 title: "Building RoadScore: An Offline Road-Trip Game for One Shared Phone"
+seoTitle: "Building RoadScore: An Offline Road-Trip Game"
 description: "How I designed RoadScore around a co-pilot, an offline catalog, flexible trip sessions, and privacy boundaries that keep game data on the device."
 publishDate: "4 Sep 2026"
 tags: ["product-engineering", "mobile", "architecture", "gaming", "accessibility"]

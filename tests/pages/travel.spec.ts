@@ -198,6 +198,10 @@ for (const theme of ['light', 'dark'] as const) {
     await waitForFonts(page)
     const invitation = page.getByRole('region', { name: 'More than places on a map.' })
     await expect(invitation).toContainText('Travel posts will join my blog as I finish writing them.')
+    await expect(invitation.getByRole('link', { name: 'Residency in Paraguay' })).toHaveAttribute(
+      'href',
+      '/blog/how-i-got-my-paraguayan-residency/'
+    )
     const blogLink = invitation.getByRole('link', { name: 'Read the blog' })
     await blogLink.focus()
     await expect(blogLink).toBeFocused()

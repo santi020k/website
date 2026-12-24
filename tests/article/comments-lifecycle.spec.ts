@@ -200,8 +200,8 @@ test('direct comments fragments and client navigation open the disclosure', asyn
 
     link.href = href
     link.textContent = 'Open article comments'
-    // The v6 footer rises over the end of main, so author the link in the opening stage.
-    document.querySelector('main [data-mono-stage]')?.appendChild(link)
+    // The footer covers the end of main and the cards the stage's foot, so it goes by the title.
+    document.querySelector('main [data-mono-stage-grid]')?.appendChild(link)
   }, `${path}#comments`)
   await page.getByRole('link', { name: 'Open article comments', exact: true }).click()
   await expect(page).toHaveURL(`${path}#comments`)
@@ -227,8 +227,8 @@ test('a comments fragment on the current article opens the fold', async ({ page 
 
     link.href = '#comments'
     link.textContent = 'Read article comments'
-    // The v6 footer rises over the end of main, so author the link in the opening stage.
-    document.querySelector('main [data-mono-stage]')?.appendChild(link)
+    // The footer covers the end of main and the cards the stage's foot, so it goes by the title.
+    document.querySelector('main [data-mono-stage-grid]')?.appendChild(link)
   })
   await page.getByRole('link', { name: 'Read article comments', exact: true }).click()
   await expect(page.locator('[data-discussion-fold]')).toHaveAttribute('open')

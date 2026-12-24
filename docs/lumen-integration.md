@@ -370,11 +370,10 @@ composition and content reports belong in this repository. Security reports foll
 
 These stay app-owned by design rather than migrating to a Lumen primitive:
 
-- `src/components/atoms/Button.astro` / `ButtonLink.astro` wrap Lumen's `Button`/`ButtonLink` to
-  keep the site's `primary`/`secondary`/`ghost`/`inline` action vocabulary. `Button` maps it to a
-  Lumen variant plus the `data-site-action` hook; `ButtonLink` uses Lumen's `unstyled` variant with
-  the matching `btn-*` utility from `src/styles/partials/utilities.css`. Neither adds a pointer
-  effect or client script.
+- `src/components/atoms/ButtonLink.astro` wraps Lumen's `ButtonLink` to keep the site's
+  `primary`/`secondary`/`ghost`/`inline` action vocabulary. It uses Lumen's `unstyled` variant with
+  the matching `btn-*` utility from `src/styles/partials/utilities.css`, and adds no pointer effect
+  or client script.
 - The header search trigger (Lumen `Button`, `size="icon"`) and `ThemeToggle` keep Lumen's
   semantics and behavior. `src/styles/partials/nav.css` replaces their default glass, glow, and
   hover-lift styling with the sculpted header action treatment and the shared header focus
@@ -494,11 +493,6 @@ These stay app-owned by design rather than migrating to a Lumen primitive:
   standalone Related series link. Its Markdown link title supplies the series name;
   the closing row says Another series under Related reading, while Continuation fold
   keeps the actual next chapter. This adds no component, controller, or duplicated style.
-- Archive `Pagination` composes Split pager with public `Pagination`, inherit-style
-  `Link`, unstyled `ButtonLink`, and decorative `Icon` components. Site-owned data
-  attributes provide the ruled layout, circular numbers, and prominent next action.
-  Native URLs, `aria-current`, previous/next relationships, endpoint placeholders,
-  and the existing page-gap utility remain intact without client JavaScript.
 - `ShareButtons` composes Dispatch sleeve with Lumen `Card`, `Button`, and `Icon`:
   an invitation beside the main action and three native social links in a tinted footer.
   It keeps native sharing on supported coarse-pointer devices and clipboard copying

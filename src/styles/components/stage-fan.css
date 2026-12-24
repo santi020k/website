@@ -103,12 +103,6 @@
     rotate(calc(var(--fan-q) * var(--fan-tilt) * var(--fan-open) * 1.4));
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-stage-card] {
-    transition: translate 520ms var(--ease-mono);
-  }
-}
-
 /* A phone shows the front card and the edges of its neighbors, all of them larger. */
 @container mono-stage (width < 52rem) {
   [data-stage-fan] {
@@ -156,7 +150,6 @@
   display: block;
   overflow: clip;
   border-radius: clamp(0.5rem, 1cqi, 1.125rem);
-  background: hsl(var(--surface));
   box-shadow:
     0 0 0 1px hsl(var(--ink) / 0.08),
     0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.4);
@@ -166,6 +159,8 @@
   display: block;
   width: 100%;
   height: auto;
+  /* A hovered picture grows away from the bar above it. */
+  transform-origin: 50% 0;
 }
 
 [data-stage-fan="cover"] img {
@@ -176,6 +171,13 @@
 [data-stage-fan="photo"] img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
+}
+
+/* A wide scene, cropped around its subject. */
+[data-stage-fan="poster"] img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: var(--card-focus, 50%) 50%;
 }
 
 /* A window's title bar, or the name over a picture. */
@@ -361,9 +363,20 @@
   }
 }
 
+/* A card stays where it stands: lifting one would show the corner its neighbor covers. Its
+   picture grows inside the frame instead. */
 @media (hover: hover) and (pointer: fine) {
-  [data-stage-card]:has(> a:hover) {
-    translate: 0 -1cqi;
+  a[data-stage-card-face]:hover :is(img, svg) {
+    scale: 1.05;
+  }
+  a[data-stage-card-face]:hover [data-stage-card-note] {
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-stage-card-face] :is(img, svg) {
+    transition: scale 720ms var(--ease-mono);
   }
 }
 

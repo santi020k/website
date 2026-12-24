@@ -16,24 +16,13 @@ export const localizeTalk = (locale: Locale, data: TalkData): TalkData => ({
 })
 
 /** Newest first. Talks known only by year sort at that year's end; `order` breaks ties. */
-export const sortTalks = <T extends Pick<TalkData, 'date' | 'order' | 'year'>>(talks: readonly T[]): T[] => [...talks].sort((a, b) => {
-  const aSortDate = a.date?.valueOf() ?? Date.UTC(a.year, 11, 31)
-  const bSortDate = b.date?.valueOf() ?? Date.UTC(b.year, 11, 31)
+export const sortTalks = <T extends Pick<TalkData, 'date' | 'order' | 'year'>>(talks: readonly T[]): T[] =>
+  [...talks].sort((a, b) => {
+    const aSortDate = a.date?.valueOf() ?? Date.UTC(a.year, 11, 31)
+    const bSortDate = b.date?.valueOf() ?? Date.UTC(b.year, 11, 31)
 
-  return (bSortDate - aSortDate) || (a.order - b.order)
-})
+    return bSortDate - aSortDate || a.order - b.order
+  })
 
-export const getSpeakingTalks = async (locale: Locale) => sortTalks(
-  (await getCollection('talk', ({ data }) => !data.draft)).map(({ data }) => localizeTalk(locale, data))
-)
-
-/** The published-writing highlight counts live posts instead of a fixed number. */
-export const withPublishedPostCount = <T extends { label: string, value: string }>(
-  highlights: readonly T[],
-  publishedWritingLabel: string,
-  postCount: number
-): T[] => {
-  const value = String(postCount)
-
-  return highlights.map(highlight => highlight.label === publishedWritingLabel ? { ...highlight, value } : highlight)
-}
+export const getSpeakingTalks = async (locale: Locale) =>
+  sortTalks((await getCollection('talk', ({ data }) => !data.draft)).map(({ data }) => localizeTalk(locale, data)))

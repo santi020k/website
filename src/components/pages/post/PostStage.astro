@@ -22,7 +22,7 @@ const { post } = Astro.props
 const locale = getLocale(Astro.url.pathname)
 const t = collectionTranslator(locale)
 const shared = sharedTranslator(locale)
-const { canonicalUrl, contentLocale, description, postType, publishDate, tags, title, updatedDate } = post.data
+const { contentLocale, description, postType, publishDate, syndicatedUrl, tags, title, updatedDate } = post.data
 const { minutes, words } = getReadingStats(post.body)
 const seriesContext = await getSeriesContext(post, locale)
 const typeLabel = localizeCollectionSource(locale, postType)
@@ -50,22 +50,35 @@ const hasCover = Boolean(post.data.coverImage)
   lang={contentLocale}
   title={title}
 >
-  <Fragment slot="actions">
-    {canonicalUrl && (
+  <div slot="actions" data-post-stage-aside>
+    <p data-cover-byline data-post-stage-byline>
+      <span>{t('collection.writtenBy')}</span>
+      <a class="p-author h-card" href={localizePath('/about/', locale)} rel="author">{siteConfig.author}</a>
+    </p>
+
+    {seriesContext && (
+      <div data-series-byline>
+        <p data-hero-series-position>
+          {t('series.from')} · {t('series.position', { position: seriesContext.position, total: seriesContext.total })}
+        </p>
+        <a data-hero-series-link href={localizePath(getSeriesPath(seriesContext.series.id), locale)}>
+          <span lang={seriesContext.series.data.contentLocale === locale ? undefined : seriesContext.series.data.contentLocale}>{seriesContext.series.data.title}</span>
+          <ArrowExchange direction="right" data-hero-series-arrow />
+        </a>
+      </div>
+    )}
+
+    {syndicatedUrl && (
       <div data-article-utilities data-post-stage-actions>
-        <a class="mono-text-link" data-article-utility href={canonicalUrl} rel="noopener noreferrer" target="_blank">
+        <a class="mono-text-link" data-article-utility href={syndicatedUrl} rel="noopener noreferrer" target="_blank">
           <span data-publication-label><RollText>{shared('shared.readOnMedium')}</RollText></span>
           <ArrowExchange direction="up-right" />
         </a>
       </div>
     )}
-  </Fragment>
-  <p data-cover-byline data-post-stage-byline>
-    <span>{t('collection.writtenBy')}</span>
-    <a class="p-author h-card" href={localizePath('/about/', locale)} rel="author">{siteConfig.author}</a>
-  </p>
+  </div>
 
-  <div data-mono-stage-meta data-publication-imprint data-post-stage-meta data-has-series={seriesContext ? '' : undefined}>
+  <div data-mono-stage-meta data-publication-imprint data-post-stage-meta>
     <dl data-publication-dates data-post-fact>
       <div data-publication-field="published">
         <dt><span class="mono-label">{t('collection.published')}</span></dt>
@@ -111,18 +124,6 @@ const hasCover = Boolean(post.data.coverImage)
             ))}
           </ul>
         </nav>
-      </div>
-    )}
-
-    {seriesContext && (
-      <div data-series-byline data-post-fact>
-        <p data-hero-series-position>
-          {t('series.from')} · {t('series.position', { position: seriesContext.position, total: seriesContext.total })}
-        </p>
-        <a data-hero-series-link href={localizePath(getSeriesPath(seriesContext.series.id), locale)}>
-          <span lang={seriesContext.series.data.contentLocale === locale ? undefined : seriesContext.series.data.contentLocale}>{seriesContext.series.data.title}</span>
-          <ArrowExchange direction="right" data-hero-series-arrow />
-        </a>
       </div>
     )}
   </div>

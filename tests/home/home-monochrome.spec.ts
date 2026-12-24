@@ -20,7 +20,7 @@ test('the stage names Santiago and keeps the statement, disciplines, and actions
   await expect(hero.getByRole('link', { name: 'Let’s talk', exact: true })).toHaveAttribute('href', '/work-with-me/')
   await expect(hero.getByRole('link', { name: 'See selected work' })).toHaveAttribute('href', '/portfolio/')
   await expect(hero.getByRole('img', { name: 'Santiago Molina holding his baby son.' })).toBeVisible()
-  // The scroll cue is for wide stages: home.css removes it once the stage is narrower than 36rem,
+  // The scroll cue is for wide stages: home.css removes it once the stage is narrower than 44rem,
   // where the phone layout stacks the name under the introduction.
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(hero.locator('[data-mono-hero-scroll]')).toBeHidden()

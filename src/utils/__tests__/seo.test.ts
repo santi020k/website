@@ -20,23 +20,30 @@ describe('serializeStructuredData', () => {
 
 describe('createSeoTitle', () => {
   test('keeps the site title unchanged on the homepage', () => {
-    expect(
-      createSeoTitle('Santiago Molina | santi020k', 'Santiago Molina | santi020k')
-    ).toBe('Santiago Molina | santi020k')
+    expect(createSeoTitle('Santiago Molina | santi020k', 'Santiago Molina | santi020k')).toBe(
+      'Santiago Molina | santi020k'
+    )
   })
 
   test('removes a duplicated author suffix before branding', () => {
-    expect(
-      createSeoTitle(
-        'Software Engineering Blog — Santiago Molina', 'Santiago Molina | santi020k'
-      )
-    ).toBe('Software Engineering Blog | santi020k')
+    expect(createSeoTitle('Software Engineering Blog — Santiago Molina', 'Santiago Molina | santi020k')).toBe(
+      'Software Engineering Blog | santi020k'
+    )
   })
 
   test('preserves long authored titles without cutting off the subject', () => {
     const title = 'Authentication and Authorization in Next.js Applications with Supabase'
 
-    expect(createSeoTitle(title, 'Santiago Molina | santi020k')).toBe(`${title} | santi020k`)
+    expect(createSeoTitle(title, 'Santiago Molina | santi020k')).toBe(title)
+  })
+
+  test('keeps the brand up to 60 characters and leaves it out beyond that', () => {
+    const longestBranded = 'a'.repeat(48)
+    const branded = createSeoTitle(longestBranded, 'Santiago Molina | santi020k')
+
+    expect(branded).toBe(`${longestBranded} | santi020k`)
+    expect(branded).toHaveLength(60)
+    expect(createSeoTitle(`${longestBranded}a`, 'Santiago Molina | santi020k')).toBe(`${longestBranded}a`)
   })
 
   test.each([
@@ -44,8 +51,9 @@ describe('createSeoTitle', () => {
     'Shipping macOS Tools with a Homebrew Tap | santi020k',
     'Shipping macOS Tools with a Homebrew Tap - Santiago Molina'
   ])('normalizes whitespace and applies the brand once: %s', title => {
-    expect(createSeoTitle(title, 'Santiago Molina | santi020k'))
-      .toBe('Shipping macOS Tools with a Homebrew Tap | santi020k')
+    expect(createSeoTitle(title, 'Santiago Molina | santi020k')).toBe(
+      'Shipping macOS Tools with a Homebrew Tap | santi020k'
+    )
   })
 })
 
@@ -57,14 +65,14 @@ describe('createSeoDescription', () => {
   })
 
   test('preserves complete descriptions longer than a typical search snippet', () => {
-    const description = 'Built and scaled the official X Games digital platform — a high-traffic sports media site serving millions of fans — with real-time live streaming, geo-based access control, and a programmatic ad infrastructure powered by Google Ad Manager.'
+    const description =
+      'Built and scaled the official X Games digital platform — a high-traffic sports media site serving millions of fans — with real-time live streaming, geo-based access control, and a programmatic ad infrastructure powered by Google Ad Manager.'
 
     expect(createSeoDescription(description)).toBe(description)
   })
 
   test('normalizes whitespace without changing the wording', () => {
-    expect(createSeoDescription('  A guide to\n  repository checks.  '))
-      .toBe('A guide to repository checks.')
+    expect(createSeoDescription('  A guide to\n  repository checks.  ')).toBe('A guide to repository checks.')
   })
 
   test('does not invent content for an empty description', () => {

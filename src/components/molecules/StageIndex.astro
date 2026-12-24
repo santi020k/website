@@ -36,7 +36,7 @@ const { items, label } = Astro.props
       <li>
         <a data-current={current ? '' : undefined} href={href}>
           <span aria-hidden="true" data-stage-index-number>({String(index + 1).padStart(2, '0')})</span>
-          <span data-stage-index-label lang={lang}><RollText>{itemLabel}</RollText>{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}{countLabel && <span class="sr-only">, {countLabel}</span>}</span>
+          <span data-stage-index-label lang={lang}><RollText>{itemLabel}</RollText>{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}{countLabel && <span class="sr-only">{detail ? `${countLabel},` : countLabel}</span>}</span>
           {detail && <span data-stage-index-detail>{detail}</span>}
         </a>
       </li>

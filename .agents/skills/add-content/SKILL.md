@@ -9,7 +9,7 @@ Use this skill when you need to create a new content entry in the `src/content/`
 
 ## Prerequisite
 
-Check the collection schema defined in `src/content/config.ts` to ensure you provide all required fields.
+Check the collection schema defined in `src/content.config.ts` to ensure you provide all required fields.
 
 ## Steps
 

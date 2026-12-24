@@ -104,7 +104,7 @@ test.describe('View transitions', () => {
         await expect(page.locator('body')).toHaveAttribute('data-client-navigation', '')
 
         const entranceAnimations = await page
-          .locator('#main .animate-slide-up, #main .animate-reveal-lcp, .site-header [data-site-logo-prompt]')
+          .locator('.site-header [data-site-logo-prompt]')
           .evaluateAll(elements => elements.map(element => getComputedStyle(element).animationName))
 
         expect(entranceAnimations.length).toBeGreaterThan(0)

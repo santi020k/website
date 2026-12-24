@@ -117,7 +117,7 @@ const counters = [
       <div><dt>{posts.length === 1 ? t('collection.post') : t('collection.posts7')}</dt><dd>{posts.length}</dd></div>
     </dl>
     <a slot="meta" class="mono-text-link" data-text-link data-topic-return href={localizePath('/blog/', locale)}><ArrowExchange direction="left" /> <span data-text-link-label><RollText>{t('collection.backToBlog')}</RollText></span></a>
-    <StageFan slot="scene" cards={stageCards} cursor={t('collection.browseTopics')} shape="cover" />
+    <StageFan slot="scene" cards={stageCards} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

@@ -26,18 +26,17 @@ interface Props {
    * `poster`, or a square `tile`.
    */
   shape: 'cover' | 'photo' | 'poster' | 'tile' | 'window'
-  /** What the pointer label says over a card, on pages with guides. */
-  cursor?: string | undefined
   /** The card that stands in front: the middle one, or the last one in a chronological row. */
   front?: 'center' | 'last'
 }
 
-const { cards, cursor, front = 'center', shape } = Astro.props
+const { cards, front = 'center', shape } = Astro.props
 
 const sizes = {
   cover: '(min-width: 52rem) 26vw, 62vw',
   photo: '(min-width: 52rem) 18vw, 40vw',
-  poster: '(min-width: 52rem) 15vw, 34vw',
+  // A wide scene in a tall crop, so the file is wider than its card.
+  poster: '(min-width: 52rem) 35vw, 86vw',
   tile: '1px',
   window: '(min-width: 52rem) 27vw, 66vw'
 }[shape]
@@ -56,7 +55,6 @@ const hasBar = (card: StageCard) => shape === 'window' || Boolean(card.image && 
       return (
         <li data-stage-card data-after={place.after ? '' : undefined} data-far={place.far ? '' : undefined} data-lead={place.front ? '' : undefined} style={place.style}>
           <Tag
-            data-mono-cursor={card.href ? cursor : undefined}
             data-stage-card-face
             href={card.href}
             style={card.style}

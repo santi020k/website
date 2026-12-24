@@ -160,7 +160,9 @@ export const getRelatedPosts = async ({
         if (excludeSeriesId && p.data.seriesId === excludeSeriesId) return false
 
         if (
-          [getPostPath(p.id), ...(p.data.canonicalUrl ? [p.data.canonicalUrl] : [])].some(href => {
+          [getPostPath(p.id), p.data.canonicalUrl, p.data.syndicatedUrl].some(href => {
+            if (!href) return false
+
             const destination = readingDestination(href)
 
             return destination !== undefined && excluded.has(destination)

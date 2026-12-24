@@ -2759,7 +2759,7 @@
       "masks": 0
     },
     "src/loaders/__tests__/loaders.test.ts": {
-      "assertions": 9,
+      "assertions": 8,
       "skipped": 0,
       "masks": 0
     },
@@ -2969,7 +2969,7 @@
       "masks": 0
     },
     "src/utils/__tests__/project-meta.test.ts": {
-      "assertions": 41,
+      "assertions": 36,
       "skipped": 0,
       "masks": 0
     },

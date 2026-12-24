@@ -20,14 +20,6 @@
   --ui-code-token-keyword: var(--ui-code-inline-fg);
 }
 
-@utility ui-collapsible {
-  @apply rounded-2xl border border-line/40 bg-surface/45 px-4 py-3;
-
-  & summary {
-    @apply cursor-pointer font-semibold text-ink;
-  }
-}
-
 @utility ui-tabs {
   @apply grid gap-4;
 

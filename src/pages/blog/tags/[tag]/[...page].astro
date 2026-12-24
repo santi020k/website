@@ -131,7 +131,7 @@ const closeRows = [
       <div><dt>{t(postCount === 1 ? 'collection.post' : 'collection.posts7')}</dt><dd>{postCount}</dd></div>
       {relatedTags.length > 0 && <div><dt>{t('topic.related')}</dt><dd>{relatedTags.length}</dd></div>}
     </dl>
-    <StageFan slot="scene" cards={fanFromCenter(postStageCards(posts, locale))} cursor={t('collection.readArticle')} shape="cover" />
+    <StageFan slot="scene" cards={fanFromCenter(postStageCards(posts, locale))} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>

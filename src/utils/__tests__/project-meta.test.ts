@@ -3,12 +3,11 @@ import { describe, expect, test } from 'vitest'
 import { collectionTranslator } from '@/i18n/collection-copy'
 
 import {
+  getMonthDifference,
   getProjectDateRangeLabel,
-  getProjectDurationLabel,
   getProjectNotesLabel,
   getProjectStageLabel,
   getProjectStatusLabel,
-  getProjectTimelineLabel,
   getProjectTypeLabel
 } from '../project-meta'
 import { getProjectSection, projectSections } from '../project-section'
@@ -53,6 +52,13 @@ describe('getProjectStageLabel', () => {
     expect(getProjectStageLabel('project', new Date(), false, 'archived')).toBe('Archived')
   })
 
+  test('labels an ongoing prototype until it is archived or completed', () => {
+    expect(getProjectStageLabel('project', undefined, false, 'active', 'prototype')).toBe('Prototype')
+    expect(getProjectStageLabel('project', undefined, false, 'archived', 'prototype')).toBe('Archived')
+    expect(getProjectStageLabel('project', new Date(), false, 'active', 'prototype')).toBe('Completed project')
+    expect(getProjectStageLabel('project', undefined, true, 'active', 'prototype')).toBe('Draft personal project')
+  })
+
   test('returns "Completed work" for work with end date', () => {
     expect(getProjectStageLabel('work', new Date())).toBe('Completed work')
   })
@@ -79,6 +85,12 @@ describe('getProjectStatusLabel', () => {
   test('returns Active or Completed for published projects', () => {
     expect(getProjectStatusLabel(false)).toBe('Active')
     expect(getProjectStatusLabel(false, new Date())).toBe('Completed')
+  })
+
+  test('returns Prototype only while the project is ongoing', () => {
+    expect(getProjectStatusLabel(false, undefined, 'prototype')).toBe('Prototype')
+    expect(getProjectStatusLabel(false, new Date(), 'prototype')).toBe('Completed')
+    expect(getProjectStatusLabel(true, undefined, 'prototype')).toBe('Draft')
   })
 })
 
@@ -117,24 +129,6 @@ describe('related work heading', () => {
   })
 })
 
-// ─── getProjectTimelineLabel ──────────────────────────────────────────────────
-
-describe('getProjectTimelineLabel', () => {
-  test('shows "Present" when no end date is given', () => {
-    const start = new Date('2022-01-01')
-    expect(getProjectTimelineLabel(start)).toContain('Present')
-  })
-
-  test('includes both start and end dates when provided', () => {
-    const start = new Date('2021-06-15T12:00:00Z')
-    const end = new Date('2023-09-15T12:00:00Z')
-    const label = getProjectTimelineLabel(start, end)
-    expect(label).toContain('2021')
-    expect(label).toContain('2023')
-    expect(label).toContain(' - ')
-  })
-})
-
 // ─── getProjectDateRangeLabel ─────────────────────────────────────────────────
 
 describe('getProjectDateRangeLabel', () => {
@@ -160,58 +154,17 @@ describe('getProjectDateRangeLabel', () => {
   })
 })
 
-// ─── getProjectDurationLabel ──────────────────────────────────────────────────
+// ─── getMonthDifference ───────────────────────────────────────────────────────
 
-describe('getProjectDurationLabel', () => {
-  test('returns duration in months when less than 12 months', () => {
-    const start = new Date('2023-01-01')
-    const end = new Date('2023-06-01')
-    const label = getProjectDurationLabel(start, end)
-    expect(label).toMatch(/\d+ mo/)
-  })
-
-  test('returns duration in years when exactly 12 months', () => {
-    // getMonthDifference adds +1 when endDate.getUTCDate() >= startDate.getUTCDate(),
-    // so to land on exactly 12 the end day must be strictly before the start day.
-    const start = new Date('2022-06-15T12:00:00Z')
-    const end = new Date('2023-06-14T12:00:00Z')
-    const label = getProjectDurationLabel(start, end)
-    expect(label).toBe('1 yr')
-  })
-
-  test('returns duration in years and months when not evenly divisible', () => {
-    const start = new Date('2021-06-15T12:00:00Z')
-    const end = new Date('2022-08-15T12:00:00Z')
-    const label = getProjectDurationLabel(start, end)
-    expect(label).toContain('yr')
-    expect(label).toContain('mo')
-  })
-
-  test('returns "yr" (not "yrs") for exactly 1 year', () => {
-    const start = new Date('2022-06-15T12:00:00Z')
-    const end = new Date('2023-06-15T12:00:00Z')
-    expect(getProjectDurationLabel(start, end)).toContain('1 yr')
-    expect(getProjectDurationLabel(start, end)).not.toContain('1 yrs')
-  })
-
-  test('returns "yrs" for more than 1 year with no leftover months', () => {
-    // End day must be strictly before start day so getMonthDifference doesn't add +1
-    const start = new Date('2020-06-15T12:00:00Z')
-    const end = new Date('2023-06-14T12:00:00Z')
-    expect(getProjectDurationLabel(start, end)).toBe('3 yrs')
-  })
-
+describe('getMonthDifference', () => {
+  // The end day counts as worked, so the same day of the next month starts another month.
   test.each([
-    { start: '2020-03-01T00:00:00.000Z', end: '2020-03-31T00:00:00.000Z', expected: '1 mo' },
-    { start: '2020-01-01T00:00:00.000Z', end: '2020-12-01T00:00:00.000Z', expected: '1 yr' }
-  ])('counts UTC calendar months from $start to $end', ({ start, end, expected }) => {
-    expect(getProjectDurationLabel(new Date(start), new Date(end))).toBe(expected)
-  })
-
-  test('uses the current date when no end date is provided (minimum 1 mo)', () => {
-    // Started just now — should return at least "1 mo"
-    const start = new Date()
-    const label = getProjectDurationLabel(start)
-    expect(label).toMatch(/mo|yr/)
+    { start: '2020-03-01T00:00:00.000Z', end: '2020-03-31T00:00:00.000Z', expected: 1 },
+    { start: '2020-01-01T00:00:00.000Z', end: '2020-12-01T00:00:00.000Z', expected: 12 },
+    { start: '2022-06-15T12:00:00.000Z', end: '2023-06-14T12:00:00.000Z', expected: 12 },
+    { start: '2022-06-15T12:00:00.000Z', end: '2023-06-15T12:00:00.000Z', expected: 13 },
+    { start: '2021-06-15T12:00:00.000Z', end: '2022-08-15T12:00:00.000Z', expected: 15 }
+  ])('counts $expected UTC calendar months from $start to $end', ({ start, end, expected }) => {
+    expect(getMonthDifference(new Date(start), new Date(end))).toBe(expected)
   })
 })

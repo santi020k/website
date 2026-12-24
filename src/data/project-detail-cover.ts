@@ -32,6 +32,8 @@ import PawlPhone from '@/assets/screens/pawl-phone.webp'
 import PostLens from '@/assets/screens/postlens-home.webp'
 import Quality from '@/assets/screens/quality-home.webp'
 import QualityPhone from '@/assets/screens/quality-phone.webp'
+import ReactColombia from '@/assets/screens/react-js-colombia-home.webp'
+import ReactColombiaPhone from '@/assets/screens/react-js-colombia-phone.webp'
 import RoadScore from '@/assets/screens/roadscore-home.webp'
 import RoadScorePhone from '@/assets/screens/roadscore-phone.webp'
 import Theme from '@/assets/screens/santi020k-theme-home.webp'
@@ -292,6 +294,19 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
         src: QualityPhone,
         en: 'The mobile layout in light mode with the terminal output below the introduction.',
         es: 'Versión móvil en modo claro con el resultado de la terminal debajo de la introducción.'
+      }
+    }
+  ],
+  [
+    'react-js-colombia',
+    {
+      src: ReactColombia,
+      en: 'Yellow, blue and red dots form 2027 above “The next community doesn’t have a name yet.”',
+      es: 'Puntos amarillos, azules y rojos forman 2027 sobre el titular en inglés de la próxima comunidad.',
+      companion: {
+        src: ReactColombiaPhone,
+        en: 'The mobile page splits 2027 into two rows in the colors of the Colombian flag.',
+        es: 'La versión móvil divide 2027 en dos filas con los colores de la bandera de Colombia.'
       }
     }
   ],

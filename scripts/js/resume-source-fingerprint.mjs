@@ -82,7 +82,6 @@ export const resumeSourcePaths = [
   'src/styles/partials/animations.css',
   'src/styles/partials/base.css',
   'src/styles/partials/footer.css',
-  'src/styles/partials/home-hero.css',
   'src/styles/partials/mono.css',
   'src/styles/partials/nav.css',
   'src/styles/partials/remaining-pages.css',

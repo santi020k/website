@@ -28,10 +28,11 @@ The build paths start in the parent folder. Captures are from December 16 unless
 | `dep-beacon` | `dep-beacon/apps/docs/dist` | Home with the lighthouse. |
 | `doppel` | `doppel/website/dist` | Home with the two badged Chrome icons. Build with `DOPPEL_PUBLISHED_VERSION` set. |
 | `edge` | `edge/apps/website/dist` | Home with the orange diamond, December 19. |
-| `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. The 1440×810 Atlas dashboard was captured for the original home page wall. |
+| `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. |
 | `pawl` | `pawl/apps/docs/dist` | Home. The opening stays dark in both modes. |
 | `postlens` | `post-lens/apps/website/dist` | Light home. Its phone is the editor in `src/content/project/postlens/`. |
 | `quality` | <https://quality.santi020k.com/> | Home of the released Quality 4 site with the example run, December 23. |
+| `react-js-colombia` | `react-js-colombia/dist` | English home with the finished 2027, December 24. The site has no light version. |
 | `roadscore` | `roadscore/apps/web/.browser-test-dist` | Home. The phone is the game's start screen at `/app/`, from December 15. |
 | `santi020k-theme` | <https://theme.santi020k.com/> | Phone only. |
 | `site` | `site/apps/website/dist` | Home with the indigo page mark, December 19. |

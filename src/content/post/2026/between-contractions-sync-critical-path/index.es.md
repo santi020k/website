@@ -1,9 +1,10 @@
 ---
 title: "Between Contractions: sincronización en pareja con prioridad local"
+seoTitle: "Between Contractions: sincronización en pareja"
 description: "Cómo diseñé Partner Sync opcional y multiplataforma sin hacer que un contador de contracciones dependa de la red, una cuenta o una base central de historiales."
 coverImage:
   alt: "Un teléfono, una tableta y un reloj llevan cada uno su propio temporizador pequeño, unidos en el suelo por un tenue lazo coral de línea discontinua"
-sourceHash: "04cb0d7a6d6d"
+sourceHash: "e66cb9c7c876"
 ---
 
 El requisito más importante de un contador de contracciones no es la sincronización.

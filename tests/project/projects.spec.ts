@@ -67,10 +67,9 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(navigation.getByRole('link')).toHaveCount(categories.length)
       for (const category of categories) {
         const count = await page.locator(`#${category.id} [data-project-card]`).count()
-        // A narrow index shows the counts without their short descriptions. The rolling label is a
-        // box of its own, so its name can end in a space.
         const link = navigation.getByRole('link', {
-          name: new RegExp(`^${category.title} ?, ${count} ${count === 1 ? 'project' : 'projects'}$`, 'u')
+          name: `${category.title} ${count} ${count === 1 ? 'project' : 'projects'}, ${category.kicker}`,
+          exact: true
         })
         await expect(link).toHaveAttribute('href', `#${category.id}`)
         await expect(link).not.toHaveAttribute('target', '_blank')
@@ -171,7 +170,8 @@ test('cards stay single internal links and the GitHub destination opens a protec
   await page.goto('/projects/')
   // v6 cards carry no per-project destination links: each card is one link to its case study.
   const cards = page.locator('[data-project-card]')
-  await expect(cards).toHaveCount(20)
+  // 20 personal projects and the two community stories.
+  await expect(cards).toHaveCount(22)
   for (const card of await cards.all()) {
     await expect(card).not.toHaveAttribute('target', '_blank')
     await expect(card).toHaveAttribute('href', /^\/portfolio\/[\da-z-]+\/$/u)
@@ -221,7 +221,11 @@ for (const { prefix, label } of [
 
     const section = page.getByRole('region', { name: label, exact: true })
     await expect(section).toBeFocused()
-    await expect(section.locator('[data-portfolio-row]')).toHaveCount(2)
+    const posters = section.locator('a[data-project-card]')
+    await expect(posters).toHaveCount(2)
+    // Both communities show their website on a desktop and on a phone, like every other project.
+    await expect(posters.locator('[data-project-card-window] img')).toHaveCount(2)
+    await expect(posters.locator('[data-project-card-phone] img')).toHaveCount(2)
     await expect(section.getByRole('link', { name: /^ReactJS Colombia /u })).toHaveAttribute(
       'href',
       `${prefix}/portfolio/react-js-colombia/`

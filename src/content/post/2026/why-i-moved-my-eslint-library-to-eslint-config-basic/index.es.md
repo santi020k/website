@@ -1,9 +1,10 @@
 ---
 title: "Por qué migré mi biblioteca de ESLint a @santi020k/eslint-config-basic"
+seoTitle: "Por qué migré mi biblioteca de ESLint a eslint-config-basic"
 description: "Por qué dejé obsoleto @santi020k/eslint-config-santi020k en favor de un monorepo componible, con paquetes más claros, mejor documentación y una DX más sólida."
 coverImage:
   alt: "Una losa grande se divide en cinco partes, y cinco piezas más pequeñas se alzan sobre bases separadas junto a un libro cerrado, unidas a la losa por una línea ámbar"
-sourceHash: "28abe7d00b63"
+sourceHash: "e8dad7cffb2a"
 ---
 
 La versión 1.0 de [`@santi020k/eslint-config-basic`](https://www.npmjs.com/package/@santi020k/eslint-config-basic) ya está disponible y, con ella, dejo oficialmente atrás [`@santi020k/eslint-config-santi020k`](https://www.npmjs.com/package/@santi020k/eslint-config-santi020k).

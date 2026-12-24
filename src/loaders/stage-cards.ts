@@ -1,5 +1,6 @@
 import type { CollectionEntry } from 'astro:content'
 import { getProjectDetailCover } from '@/data/project-detail-cover'
+import { getSignedScene, projectIllustrations } from '@/data/project-illustrations'
 import type { Locale } from '@/i18n'
 import { localizePath } from '@/i18n'
 import { getPortfolioPath, getPostPath } from '@/utils/links'
@@ -49,10 +50,18 @@ export const projectStageCards = (projects: readonly Project[], locale: Locale, 
     })
     .slice(0, size)
 
-/** The upright brand covers, for a row of client marks. */
+/** The projects that have a miniature scene, each signed with its logo and cropped tall around its subject. */
 export const posterStageCards = (projects: readonly Project[], locale: Locale): StageCard[] =>
-  projects.flatMap(({ data, id }) =>
-    data.coverImage?.vertical
-      ? [{ href: localizePath(getPortfolioPath(id), locale), image: data.coverImage.vertical }]
+  projects.flatMap(({ id }) => {
+    const scene = projectIllustrations.get(id)
+
+    return scene
+      ? [
+          {
+            href: localizePath(getPortfolioPath(id), locale),
+            image: getSignedScene(id) ?? scene.src,
+            style: `--card-focus: ${scene.focus ?? 50}%`
+          }
+        ]
       : []
-  )
+  })

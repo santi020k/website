@@ -231,10 +231,11 @@ test.describe('navigation warm-up', () => {
     })
     await page.goto('/blog/')
 
-    const primaryPages = ['/', '/about/', '/work/', '/projects/', '/travel/', '/work-with-me/']
+    const primaryPages = ['/', '/about/', '/work/', '/projects/', '/work-with-me/']
     const prefetched = () => [...requestedPages]
 
-    // Every primary page except the current one, each once.
+    // Every primary page except the current one, each once. Travel carries the world map and waits
+    // for a hover or focus, so it isn't requested here.
     await expect.poll(prefetched).toEqual(expect.arrayContaining(primaryPages))
     expect(prefetched()).toHaveLength(primaryPages.length)
   })

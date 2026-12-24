@@ -82,6 +82,12 @@ const stageCards = [
   LakeAndIslands
 ].map(image => ({ image }))
 
+// The one travel guide that is already out comes before the blog.
+const storyLinks = [
+  { href: '/blog/how-i-got-my-paraguayan-residency/', label: t('page.paraguayResidencyGuide') },
+  { href: '/blog/', label: t('page.readTheBlog') }
+]
+
 const meta = {
   breadcrumbs: [
     { name: t('nav.home'), url: localizePath('/', pageLocale) },
@@ -187,11 +193,13 @@ const meta = {
         <h2 id="travel-stories-heading">{t('page.moreThanPlaces')} {t('page.onAMap')}</h2>
         <p>{t('page.iMCollectingTheStoriesBehind')}</p>
       </RevealGroup>
-      <a data-travel-stories-link data-mono-row-fill href={localizePath('/blog/', pageLocale)}>
-        <span data-travel-stories-index data-mono-row-accent aria-hidden="true">(01)</span>
-        <span data-travel-stories-label><RollText>{t('page.readTheBlog')}</RollText></span>
-        <span data-travel-stories-arrow><ArrowExchange direction="up-right" /></span>
-      </a>
+      {storyLinks.map(({ href, label }, index) => (
+        <a data-travel-stories-link data-mono-row-fill href={localizePath(href, pageLocale)}>
+          <span data-travel-stories-index data-mono-row-accent aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+          <span data-travel-stories-label><RollText>{label}</RollText></span>
+          <span data-travel-stories-arrow><ArrowExchange direction="up-right" /></span>
+        </a>
+      ))}
     </section>
   </div>
   <MonoContact />

@@ -325,11 +325,6 @@
 }
 
 @media print {
-  /* The contact line may not have scrubbed in before printing, so its words print at rest. */
-  [data-legal-sheet] .motion-word {
-    opacity: 1 !important;
-  }
-
   [data-legal-index],
   [data-legal-related] {
     display: none;

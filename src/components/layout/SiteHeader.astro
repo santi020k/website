@@ -136,14 +136,15 @@ href={localizePath('/', locale)}
 
         {/* Primary pages prefetch once each page has loaded and the browser is idle (Base.astro;
             the mobile menu repeats these URLs), so moving between them never waits on the network
-            and the warm-up never competes with the page being opened. Their order is also the
+            and the warm-up never competes with the page being opened. Travel carries the world map,
+            by far the heaviest page, so it waits for a hover or focus. Their order is also the
             route map: Base pans between sections the way this row reads. */}
         <nav aria-label={t('shared.mainMenu')} class="site-desktop-nav">
           {navigationLinks.map((link: SiteLink) => (
             <a
               aria-current={getAriaCurrent(link.path)}
               class="site-desktop-nav-link"
-              data-warm-prefetch
+              data-warm-prefetch={stripLocale(link.path) === '/travel/' ? undefined : ''}
               data-ui-route-section
               href={link.path}
             >

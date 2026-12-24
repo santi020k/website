@@ -45,6 +45,8 @@ const archivedSlugs = [
   'eslint-config-santi020k'
 ]
 const showcaseCount = publishedGroups.reduce((total, group) => total + group.projects.length, 0)
+// Community work uses the same posters and stays outside the count of personal projects.
+const posterCount = showcaseCount + communitySlugs.length
 
 const collectionSchema = z.object({
   '@type': z.literal('CollectionPage'),
@@ -77,7 +79,8 @@ test('purpose groups, community work and the archive show each entry once and ma
     })
   )
 
-  const cards = page.locator('[data-project-stack-item]')
+  await expect(page.locator('[data-project-stack-item]')).toHaveCount(posterCount)
+  const cards = page.locator('[data-project-purpose-group] [data-project-stack-item]')
   await expect(cards).toHaveCount(showcaseCount)
   await expect(cards.first().getByRole('heading')).toHaveText('Lumen UI')
   // An archived project leaves the posters for the archive list.
@@ -89,7 +92,7 @@ test('purpose groups, community work and the archive show each entry once and ma
     .locator('[data-project-card]')
     .evaluateAll(links => links.map(link => (link instanceof HTMLAnchorElement ? link.pathname : '')))
   const communityDestinations = await page
-    .locator('#community [data-portfolio-row]')
+    .locator('#community a[data-project-card]')
     .evaluateAll(links => links.map(link => link.getAttribute('href')))
   expect(communityDestinations).toEqual(communitySlugs.map(id => `/portfolio/${id}/`))
   const archivedDestinations = await page
@@ -129,6 +132,19 @@ for (const prefix of ['', '/es']) {
     await expect(page.locator('[data-context-meta]')).toContainText(label)
   })
 
+  test(`vdiff is labeled as a prototype at ${prefix}/portfolio/vdiff/`, async ({ page }) => {
+    await page.goto(`${prefix}/portfolio/vdiff/`)
+    const label = prefix ? 'Prototipo' : 'Prototype'
+    await expect(page.locator('[data-case-status="live"]')).toHaveText(label)
+    await expect(page.locator('[data-context-meta]')).toContainText(label)
+    await expect(page.locator('[data-project-context-lead]')).toContainText(
+      prefix ? 'todavía no se puede descargar' : 'isn’t available to download yet'
+    )
+    await expect(page.locator('[data-case-links] a[href="https://vdiff.santi020k.com/"]')).toHaveText(
+      prefix ? 'Visitar Vdiff' : 'Visit Vdiff'
+    )
+  })
+
   test(`the archived game links to the arcade from ${prefix}/portfolio/`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(`${prefix}/portfolio/`)
@@ -163,7 +179,7 @@ test('purpose links support keyboard navigation and retain all projects', async 
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/projects\/#apps$/u)
   await expect(page.getByRole('region', { name: 'Apps', exact: true })).toBeFocused()
-  await expect(page.locator('[data-project-stack-item]')).toHaveCount(showcaseCount)
+  await expect(page.locator('[data-project-stack-item]')).toHaveCount(posterCount)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
@@ -209,7 +225,7 @@ test.describe('without JavaScript', () => {
       const tools = page.getByRole('region', { name: toolsLabel, exact: true })
       await expect(tools.getByRole('heading', { name: 'Santi020k Auth', level: 3 })).toBeVisible()
       const cards = page.locator('[data-project-stack-item]')
-      await expect(cards).toHaveCount(showcaseCount)
+      await expect(cards).toHaveCount(posterCount)
       // Each card is one link named by its title, year, and description; the pointer label
       // ("View case study") is localized with the page.
       await Promise.all(

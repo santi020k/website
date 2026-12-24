@@ -253,7 +253,7 @@ test.describe('Speaking page', () => {
     await expect(communitySection.getByText('Co-Organizer')).toBeVisible()
     await expect(communitySection.getByRole('link', { name: /Visit the community/i })).toHaveAttribute(
       'href',
-      /meetup\.com/
+      'https://react.santi020k.com/en/'
     )
     await expect(communitySection.getByRole('link', { name: /Read the community story/i })).toHaveAttribute(
       'href',

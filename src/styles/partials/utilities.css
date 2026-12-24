@@ -47,23 +47,14 @@
 @utility page-flow {
   --page-flow-gap: 3rem;
   gap: var(--page-flow-gap);
-  &[data-page-spacing="generous"] {
-    --page-flow-gap: 4rem;
-  }
   @media (width >= 40rem) {
     --page-flow-gap: 3.5rem;
   }
   @media (width >= 64rem) {
     --page-flow-gap: 4rem;
-    &[data-page-spacing="generous"] {
-      --page-flow-gap: 5rem;
-    }
   }
   @media (width >= 96rem) {
     --page-flow-gap: 4.5rem;
-    &[data-page-spacing="generous"] {
-      --page-flow-gap: 6rem;
-    }
   }
 }
 
@@ -361,19 +352,6 @@
 .btn-primary .site-action-arrow {
   color: hsl(var(--ink));
   background: hsl(var(--surface));
-}
-
-[data-site-action="primary"] {
-  @apply btn-primary;
-}
-[data-site-action="secondary"] {
-  @apply btn-secondary;
-}
-[data-site-action="ghost"] {
-  @apply btn-ghost;
-}
-[data-site-action="inline"] {
-  @apply btn-inline;
 }
 
 /* Standalone text actions keep their icons and animate only the label rule. */

@@ -37,7 +37,7 @@ const independentProjects = await Promise.all(
 )
 const archivedProjects = independentProjects.filter(project => project.data.status === 'archived')
 const sideProjects = independentProjects.filter(project => project.data.status === 'active')
-// Community work sits beside the software: its own rows, outside the poster count and the toolkit.
+// Community work sits beside the software: the same posters, outside the project count and the toolkit.
 const communityProjects = await Promise.all(
   allProjects.filter(p => p.data.kind === 'community').map(project => localizeProject(project, locale))
 )
@@ -124,6 +124,7 @@ const projectsListSchema = createProjectCollectionSchema(
   meta={{
     breadcrumbs,
     description: t('collection.independentAppsDeveloperToolsAndExperiments'),
+    seoTitle: t('collection.projectsSearchTitle'),
     structuredData: projectsListSchema,
     title: t('collection.sideProjectsSantiagoMolina')
   }}
@@ -162,7 +163,7 @@ const projectsListSchema = createProjectCollectionSchema(
       <span>{t('collection.fromDeveloperFoundationsToEverydayApps')}</span>
       <span>{t('project.personalCount', { count: projectCount })}</span>
     </Fragment>
-    <StageFan slot="scene" cards={stageCards} cursor={tp('page.viewCaseStudy')} shape="window" />
+    <StageFan slot="scene" cards={stageCards} shape="window" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-projects-page>
@@ -188,7 +189,7 @@ const projectsListSchema = createProjectCollectionSchema(
           <p>{t('portfolio.communitySummary')}</p>
           <a class="mono-text-link" href={localizePath('/speaking/', locale)}><RollText>{t('collection.speakingAndCommunity')}</RollText> <ArrowExchange direction="right" /></a>
         </MonoHeading>
-        <PortfolioRows labelledBy="community-heading" projects={communityProjects} />
+        <ProjectStack labelledBy="community-heading" projects={communityProjects} start={projectCount} />
       </section>
     )}
 

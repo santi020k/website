@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { projectLookup, selectProjects } from '../projects'
-import { sortTalks, withPublishedPostCount } from '../speaking'
+import { sortTalks } from '../speaking'
 
 describe('project selection', () => {
   const projects = [{ id: 'void' }, { id: 'pads/index' }, { id: 'xgames' }]
@@ -29,18 +29,6 @@ describe('speaking talks', () => {
     ]
 
     expect(sortTalks(talks).map(talk => talk.id)).toEqual(['d', 'c', 'a', 'b'])
-  })
-
-  test('replaces only the published-writing highlight with the live post count', () => {
-    const highlights = [
-      { label: 'Talks', value: '8' },
-      { label: 'Published writing', value: '0' }
-    ]
-
-    expect(withPublishedPostCount(highlights, 'Published writing', 42)).toEqual([
-      { label: 'Talks', value: '8' },
-      { label: 'Published writing', value: '42' }
-    ])
   })
 })
 

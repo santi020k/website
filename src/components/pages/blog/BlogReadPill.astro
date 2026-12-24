@@ -17,15 +17,14 @@ import { pageTranslator } from '@/i18n/page-copy'
 interface Props {
   /** Touch screens show only the round arrow, for dense rows. */
   compact?: boolean
-  label?: string | undefined
 }
 
-const { compact = false, label } = Astro.props
+const { compact = false } = Astro.props
 const t = pageTranslator(getLocale(Astro.url.pathname))
 ---
 
 <span aria-hidden="true" data-read-pill={compact ? 'compact' : ''}>
-  <span data-read-pill-label>{label ?? t('v6.blog.readMore')}</span>
+  <span data-read-pill-label>{t('v6.blog.readMore')}</span>
   <span data-read-pill-icon>
     <span data-read-pill-plus />
     <ArrowExchange direction="up-right" />

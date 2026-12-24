@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets'
 /**
  * Professional experience in reverse chronological order, linked to the full case studies.
- * Each row carries the brand mark its role has in the career replay below, and its cover as
- * the hover preview the writing and case study indexes share.
+ * Each row carries the brand mark its role has in the career replay below, and its scene, or its
+ * cover until it has one, as the hover preview the writing and case study indexes share.
  */
 import type { CollectionEntry } from 'astro:content'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
@@ -11,6 +11,7 @@ import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import YearMark from '@/components/atoms/YearMark.astro'
 import IndexHeader from '@/components/molecules/IndexHeader.astro'
 import IndexRow from '@/components/molecules/IndexRow.astro'
+import { getSignedScene } from '@/data/project-illustrations'
 import { getLocale, localizePath } from '@/i18n'
 import { collectionTranslator, localizeCollectionSource } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -36,7 +37,7 @@ const rows = projects.map(project => {
 
   return {
     company: title,
-    cover: project.data.coverImage?.horizontal ?? project.data.coverImage?.src,
+    cover: getSignedScene(project.id) ?? project.data.coverImage?.horizontal ?? project.data.coverImage?.src,
     description: project.data.description,
     end: endingDate ? { iso: endingDate.toISOString().slice(0, 10), label: monthYear(endingDate) } : undefined,
     href: localizePath(getPortfolioPath(project.id), locale),

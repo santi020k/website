@@ -9,6 +9,7 @@ import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import DetailStage from '@/components/molecules/DetailStage.astro'
 import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import CaseClose from '@/components/pages/portfolio/CaseClose.astro'
 import CaseContents from '@/components/pages/portfolio/CaseContents.astro'
@@ -33,6 +34,7 @@ import {
 import { addProjectReadingBrief } from '@/utils/project-reading-brief'
 import { getProjectSection, projectSections } from '@/utils/project-section'
 import { getSocialImageURL } from '@/utils/social-image'
+import { getStageChapters } from '@/utils/stage-chapters'
 import { preserveHeadingIds } from '@/utils/translated-headings'
 
 import '@/styles/prose.css'
@@ -83,9 +85,9 @@ const socialImage = getSocialImageURL(
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const sameAs = [project.data.githubUrl, project.data.liveDemoUrl].filter(Boolean)
 const projectTypeLabel = getProjectTypeLabel(project.data.kind)
-const { kind, endingDate, draft, status } = project.data
+const { kind, endingDate, draft, stage, status } = project.data
 const archived = kind === 'project' && status === 'archived'
-const projectStageLabel = getProjectStageLabel(kind, endingDate, draft, status)
+const projectStageLabel = getProjectStageLabel(kind, endingDate, draft, status, stage)
 const projectNotesLabel = getProjectNotesLabel(project.data.kind)
 const projectNotesDescription = getProjectNotesDescription(project.data.kind)
 // The related projects continue the section this one is listed in, so the heading and link name it.
@@ -93,6 +95,11 @@ const section = projectSections[getProjectSection(project.data)]
 const caseStudy = project.data.caseStudy
 const hasProductPreviews =
   Boolean(project.data.previews) && headings.some(heading => heading.slug === 'inside-the-product')
+// The stage lists the story's first chapters, one under each column mark. The product previews
+// already have a link beside the introduction.
+const chapters = getStageChapters(headings, { skip: hasProductPreviews ? ['inside-the-product'] : [] }).map(
+  ({ slug, text }) => ({ href: `#${slug}`, label: text, lang: project.data.contentLocale })
+)
 const destination = getProjectPrimaryDestination(project.data)
 // The stage's destinations nav is a landmark, so it renders only when it has a link to offer.
 const hasStageDestinations =
@@ -202,6 +209,9 @@ const breadcrumbs = [
           </nav>
         )}
       </Fragment>
+      {chapters.length > 0 && (
+        <div data-mono-stage-aside><StageIndex items={chapters} label={t('collection.onThisPage')} /></div>
+      )}
     </DetailStage>
 
     {cover && <CaseCover cover={cover} />}

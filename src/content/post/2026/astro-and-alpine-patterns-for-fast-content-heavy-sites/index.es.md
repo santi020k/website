@@ -1,9 +1,10 @@
 ---
 title: "Patrones de Astro y Alpine para sitios rápidos con mucho contenido"
+seoTitle: "Patrones de Astro y Alpine para sitios con mucho contenido"
 description: "Los patrones de Astro y Alpine.js que mantienen rápidos los sitios con mucho contenido sin renunciar a los detalles interactivos que les dan un acabado cuidado."
 coverImage:
   alt: "Una losa de página ancha y blanca, con bloques lisos en relieve, donde solo un interruptor, un botón y un control deslizante destacan en violeta luminoso"
-sourceHash: "1bb348ad0173"
+sourceHash: "cfd2d475e763"
 ---
 
 Astro no envía JavaScript de forma predeterminada. Alpine añade interactividad con un tamaño pequeño y un propósito definido. Juntos encajan muy bien en sitios con mucho contenido, siempre que los patrones se mantengan bajo control.

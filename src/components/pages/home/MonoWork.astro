@@ -9,6 +9,13 @@
  * The motion is CSS alone (styles/components/home-shelf.css): one view timeline on the track
  * slides each panel over the one before it. Without scroll-driven animations, with reduced
  * motion, on short screens, or with enlarged text, the panels are a plain grid of cards.
+ *
+ * While the shelf holds the screen, the scroll takes several screens to pass it, so a short index
+ * above it names every role with its result and links each case study, and a skip link moves past
+ * the shelf to the next section. Both show only while the shelf is pinned; the plain grid is
+ * already one screen of cards. Every panel says what it opens, on touch screens too, where no
+ * pointer label follows the finger. Those words repeat the link's purpose, so they stay out of its
+ * accessible name.
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
@@ -47,6 +54,7 @@ const roles = projects.map((project, index) => {
 
   return {
     href: localizePath(getPortfolioPath(project.id), pageLocale),
+    index: String(index + 1).padStart(2, '0'),
     figure: isCrowd ? undefined : getResultFigure(impactMetrics[0]),
     lang: contentLocale,
     mark: getProjectIdentityMark(coverImage),
@@ -80,6 +88,25 @@ const roles = projects.map((project, index) => {
       </RevealGroup>
     </div>
 
+    <div class="mono-shell" data-mono-work-glance>
+      <nav aria-label={t('home.mono.work.glance')}>
+        <ol>
+          {roles.map(role => (
+            <li>
+              <a href={role.href}>
+                <span aria-hidden="true" data-mono-work-glance-index>({role.index})</span>
+                <span data-mono-work-glance-name lang={role.lang}>{role.title}</span>
+                {/* A space keeps the name and result apart in the link's accessible name. */}
+                {role.metric && ' '}
+                {role.metric && <span data-mono-work-glance-result lang={role.metricLang}>{role.metric}</span>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <a class="mono-text-link" data-mono-work-skip href="#home-about"><RollText>{t('home.mono.work.skip')}</RollText> <ArrowExchange direction="down" /></a>
+    </div>
+
     <div class="mono-shell" data-mono-shelf-track style={`--count: ${roles.length}`}>
       <ol data-mono-shelf>
         {roles.map(role => (
@@ -91,7 +118,10 @@ const roles = projects.map((project, index) => {
               </span>
               <div data-mono-shelf-body>
                 <span data-mono-shelf-year><YearMark year={role.year} /></span>
-                <span data-mono-shelf-arrow><ArrowExchange direction="right" /></span>
+                <span aria-hidden="true" data-mono-shelf-action>
+                  <span data-mono-shelf-action-label>{t('page.viewCaseStudy')}</span>
+                  <span data-mono-shelf-arrow><ArrowExchange direction="right" /></span>
+                </span>
                 <div data-mono-shelf-media data-scene={role.scene}>
                   <div data-mono-shelf-scene>
                     {role.scene && <MonoWorkScene scene={role.scene} />}

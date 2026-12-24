@@ -1,9 +1,10 @@
-import { getLumenIcon, type LumenIconName, type LumenIconNode } from '@santi020k/lumen-core/icons'
+import { getLumenIcon, type LumenIconName } from '@santi020k/lumen-core/icons'
 import type { Element, ElementContent, Root } from 'hast'
 import type { Plugin } from 'unified'
 
 import { articleTranslator } from '../i18n/article-copy'
 import { arrowSymbolId } from '../utils/arrow-sprite'
+import { element, iconNode, text } from './hast'
 
 interface Reference {
   paragraph: Element
@@ -19,18 +20,6 @@ const referenceLabels = {
   'Earlier article': 'article.references.earlierArticle',
   'Another series': 'article.references.anotherSeries'
 } as const
-
-const element = (tagName: string, properties: Element['properties'], children: ElementContent[]): Element => ({
-  type: 'element',
-  tagName,
-  properties,
-  children
-})
-
-const text = (value: string): ElementContent => ({ type: 'text', value })
-
-const iconNode = ([tagName, attributes, children = []]: LumenIconNode): Element =>
-  element(tagName, { ...attributes }, children.map(iconNode))
 
 const iconAttributes = {
   ariaHidden: 'true',
@@ -126,7 +115,7 @@ const createLedger = (
   t: ReturnType<typeof articleTranslator>
 ): Element => {
   const rows = references.map(({ link, kind, title, source }) => {
-    const titleContent = [text(title)]
+    const titleContent: ElementContent[] = [text(title)]
 
     if (source) titleContent.push(element('span', { dataReferenceSource: '' }, [text(source)]))
 

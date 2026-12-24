@@ -84,6 +84,17 @@
     color 280ms ease;
 }
 
+/* What the panel opens, in words beside the arrow, so touch screens read it too. */
+[data-mono-shelf-action] {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
 [data-mono-work-card]:is(:hover, :focus-visible) [data-mono-shelf-arrow] {
   background: var(--color-mono-paper);
   color: var(--color-mono-night);
@@ -229,12 +240,93 @@
   }
 }
 
+/* ─── At a glance, and the way past the shelf ─────────────────────────────── */
+/* Shown only while the shelf is pinned (below); the plain grid needs neither. */
+[data-mono-work-glance] {
+  display: none;
+}
+
+[data-mono-work-glance] ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--mono-gutter);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--ink));
+  list-style: none;
+}
+
+[data-mono-work-glance] ol a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 0.25rem 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.875rem 0;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+[data-mono-work-glance] ol a:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 2px;
+}
+
+[data-mono-work-glance-index] {
+  grid-row: span 2;
+  color: hsl(var(--brand));
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5rem;
+}
+
+[data-mono-work-glance-name] {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.02em;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease;
+}
+
+[data-mono-work-glance] ol a:is(:hover, :focus-visible) [data-mono-work-glance-name] {
+  text-decoration-color: currentColor;
+}
+
+[data-mono-work-glance-result] {
+  grid-column: 2;
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+[data-mono-work-skip] {
+  margin-top: 0.75rem;
+}
+
+@container home-content (width < 52rem) {
+  [data-mono-work-glance] ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mono-work-glance] li {
+    border-bottom: 1px solid hsl(var(--line));
+  }
+  [data-mono-work-glance] ol a {
+    padding-block: 0.75rem;
+  }
+}
+
 /* ─── The shelf: screens with room, at a regular text size ────────────────── */
 @supports (animation-timeline: view()) {
   @media screen and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
     @container home-content (width >= 20rem) and (
       not (((width < 30rem) and (width > calc(100svh - 17rem))) or ((width < 64rem) and (width > 100svh)))
     ) {
+      [data-mono-work-glance] {
+        display: block;
+        margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+      }
       [data-mono-shelf-track] {
         --shelf-top: calc(1.25rem + 4rem * var(--mono-bar-zoom));
         --shelf-height: calc(100svh - var(--shelf-top) - 1.25rem);
@@ -470,7 +562,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-mono-shelf-arrow] {
+  [data-mono-shelf-arrow],
+  [data-mono-work-glance-name] {
     transition: none;
   }
 }

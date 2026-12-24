@@ -7,12 +7,14 @@ const articles = [
   {
     name: 'series',
     path: '/blog/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library/',
-    destination: 'https://towardsdev.com/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library-3a4cbc1993a7'
+    destination:
+      'https://towardsdev.com/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library-3a4cbc1993a7'
   },
   {
     name: 'standalone',
     path: '/blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set/',
-    destination: 'https://towardsdev.com/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set-482623476dcf'
+    destination:
+      'https://towardsdev.com/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set-482623476dcf'
   }
 ] as const
 const layouts = [
@@ -27,9 +29,12 @@ test.use({ reducedMotion: 'reduce' })
 
 for (const article of articles) {
   for (const layout of layouts) {
-    const canonical = layout.locale === 'es' ? `https://santi020k.com/es${article.path}` : article.destination
+    const canonical = `https://santi020k.com${layout.locale === 'es' ? '/es' : ''}${article.path}`
 
-    test(`${article.name} imprint fits ${layout.width}px at ${layout.size}% in ${layout.theme}/${layout.locale}`, async ({ page, browserName }) => {
+    test(`${article.name} imprint fits ${layout.width}px at ${layout.size}% in ${layout.theme}/${layout.locale}`, async ({
+      page,
+      browserName
+    }) => {
       await page.setViewportSize({ width: layout.width, height: 1000 })
       await page.addInitScript(theme => {
         localStorage.setItem('theme', theme)
@@ -41,26 +46,41 @@ for (const article of articles) {
       }, layout.size)
       const credit = page.locator('[data-article-publication]')
       const publisher = credit.getByRole('link', { name: 'Towards Dev', exact: true })
-      const original = credit.getByRole('link', { name: layout.locale === 'es' ? 'Leer original' : 'Read original', exact: true })
+      const original = credit.getByRole('link', {
+        name: layout.locale === 'es' ? 'Leer original' : 'Read original',
+        exact: true
+      })
 
       await expect(credit).toHaveCount(1)
-      await expect(credit).toHaveAccessibleName(layout.locale === 'es' ? 'Publicación original' : 'Original publication')
-      await expect(credit.locator('[data-publication-platform]')).toHaveText(layout.locale === 'es' ? 'En Medium' : 'On Medium')
+      await expect(credit).toHaveAccessibleName(
+        layout.locale === 'es' ? 'Publicación original' : 'Original publication'
+      )
+      await expect(credit.locator('[data-publication-platform]')).toHaveText(
+        layout.locale === 'es' ? 'En Medium' : 'On Medium'
+      )
       await expect(publisher).toHaveAttribute('href', 'https://towardsdev.com')
       await expect(original).toHaveAttribute('href', article.destination)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical)
       await expect(page.locator('[data-article-prose]')).not.toContainText('was originally published in')
-      await expect(page.locator('[data-article-prose]')).not.toContainText('where people are continuing the conversation')
+      await expect(page.locator('[data-article-prose]')).not.toContainText(
+        'where people are continuing the conversation'
+      )
       await credit.scrollIntoViewIfNeeded()
       for (const link of [publisher, original]) {
         await expect(link).toHaveAttribute('target', '_blank')
         await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-        expect(await link.evaluate(element => {
-          const rect = element.getBoundingClientRect()
+        expect(
+          await link.evaluate(element => {
+            const rect = element.getBoundingClientRect()
 
-          return rect.height >= 44 && rect.left >= 0 && rect.right <= innerWidth &&
-            element.scrollWidth <= element.clientWidth + 1
-        })).toBe(true)
+            return (
+              rect.height >= 44 &&
+              rect.left >= 0 &&
+              rect.right <= innerWidth &&
+              element.scrollWidth <= element.clientWidth + 1
+            )
+          })
+        ).toBe(true)
       }
       const fits = await credit.evaluate(element => {
         const creditFits = element.scrollWidth <= element.clientWidth + 1
@@ -80,14 +100,19 @@ for (const article of articles) {
     })
   }
 
-  test(`${article.name} imprint joins the print references and remains available without JavaScript`, async ({ browser }) => {
+  test(`${article.name} imprint joins the print references and remains available without JavaScript`, async ({
+    browser
+  }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 672, height: 1000 } })
     const page = await context.newPage()
 
     await page.goto(article.path)
     const credit = page.locator('[data-article-publication]')
 
-    await expect(credit.getByRole('link', { name: 'Read original', exact: true })).toHaveAttribute('href', article.destination)
+    await expect(credit.getByRole('link', { name: 'Read original', exact: true })).toHaveAttribute(
+      'href',
+      article.destination
+    )
     for (const marker of await credit.locator('[data-print-reference]').all()) await expect(marker).toBeHidden()
     await page.emulateMedia({ media: 'print' })
     await expect(credit).toBeVisible()
@@ -101,9 +126,14 @@ for (const article of articles) {
       const reference = page.locator(href ?? '#missing-reference')
 
       await expect(reference).toBeVisible()
-      await expect(reference.locator('a')).toHaveAttribute('href', index === 0 ? 'https://towardsdev.com/' : article.destination)
+      await expect(reference.locator('a')).toHaveAttribute(
+        'href',
+        index === 0 ? 'https://towardsdev.com/' : article.destination
+      )
     }
-    const hrefs = await page.locator('[data-article-print-references] li > a').evaluateAll(links => links.map(link => link.getAttribute('href')))
+    const hrefs = await page
+      .locator('[data-article-print-references] li > a')
+      .evaluateAll(links => links.map(link => link.getAttribute('href')))
 
     expect(new Set(hrefs).size).toBe(hrefs.length)
     expect(await credit.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true)

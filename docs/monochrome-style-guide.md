@@ -216,10 +216,15 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    chooses the 1920px or 3072px loop according to the frame's width in physical pixels.
    The control moves below the poster when enlarged type needs
    more space. It opens the full film with sound and captions in
-   a night panel: the "(Showreel)" label and duration, the title at display size with the
-   violet period, a glass close button, the film sized to fit one screen, numbered chapters
-   that jump to Lumen UI, PostLens, and the tools (the playing one is marked), the file link
-   with the studio underline, and the transcript behind a drawn plus;
+   a night theatre that fills the screen: the film flies out of its frame on the page into place
+   while the night fades in behind it, then the text around it rises. Every way out (the button,
+   Escape, the night beside the film) flies it back into the frame before the dialog closes, and
+   reduced motion opens and closes at once (`home-film-flight.ts`). The "(Showreel)" label and
+   duration, the title with the violet period, a round close button, the film, and its footer share
+   the film's edges, sized so all of it fits one screen. The chapters (Lumen UI, PostLens, and the
+   tools) are the film's timeline: each jumps to its part, and its rule fills in violet as it
+   plays. Loading and errors sit on the film, so nothing shifts. The transcript opens behind a drawn
+   plus beside the file link with the studio underline;
    numbered services; a dated writing index; recommendations; and questions.
 3. **Contact**: a night panel with a slow violet glow drawn in CSS (sharp at any width),
    "Let's talk." at poster scale with a violet period, the portrait with his son in a frame, a
@@ -265,7 +270,7 @@ lifts is cleared by its failsafe.
 ## Work
 
 The studio page shape in four moves: the `MonoStage` opening (`Selected work.`, the career span,
-a numbered index of the two chapters, and the client covers in a fan); a white sheet with the
+a numbered index of the two chapters, and the roles' miniature scenes in a fan); a white sheet with the
 numbers and the experience rows; a night band where the career replays; and a second sheet that
 climbs over the finished replay with the toolkit and the ways on. The rows come first, so a
 visitor reaches roles and case studies within two screens, and they end on the first role, where
@@ -297,8 +302,8 @@ same career:
 - **Experience rows:** `pages/work/WorkTimeline.astro`: the résumé's
   (Years) / (Company) / (Role) columns as linked rows: the year mark and dates, the company
   with its main technologies, the role and summary, and a round arrow. The brand mark from the
-  replay's spotlight closes the company column, and the role's cover floats as the hover
-  preview, so the rows and the board read as one career. Hover and focus
+  replay's spotlight closes the company column, and the role's scene (its cover until it has
+  one) floats as the hover preview, so the rows and the board read as one career. Hover and focus
   follow `/portfolio/`'s rows (the company turns violet, the arrow fills and turns, the other
   rows step back); the crosshair opens "View case study". Under 60rem the copy moves under
   the company; under 36rem the row is one column.
@@ -314,12 +319,18 @@ same career:
    fourth column. The seven sections stand under the column marks, followed by a row of
    facts: portrait, name and handle, and role; place; the coding and professional years, as
    on the home stage; and LinkedIn and GitHub. The scene is a fan of photographs and
-   community artwork with Santiago in the middle.
+   scenes from Santiago's own products, with him in the middle. The roles' scenes wait for the
+   chapters below, so no picture shows twice.
 2. **Chapters** (`#about-organizations`): a night band that rises over the stage on its own
    arc and flattens. The organizations appear in chronological order as large panels. Each
-   panel shows the project's cover (the landscape cover from 64rem, the portrait cover
-   below, both keeping the whole logo in frame), a big year mark and the chapter number
-   set in difference blending so they read on light and dark covers, then the span, the
+   panel leads with the role's miniature scene, and the role's real logo stands on an object in
+   it: a departure board, a rooftop sign, a rocket, a box. The logo is its own transparent picture
+   over the plain scene. It waits unlit and comes on like a sign, with one blink, when its panel
+   arrives (`about-signs.ts`); without JavaScript or with reduced motion it is lit from the start.
+   A shade at the top carries the big year mark and the chapter
+   number. Tall cards crop the scene around its subject and logo (`focus` in
+   `src/data/project-illustrations.ts`). A role without a scene keeps its brand cover, with the
+   year in difference blending. Under the panel come the span, the
    name, the role, the context, the project's first impact metric marked with its brand
    accent, and a link to the case study. On desktop the band pins and a rail moves
    sideways: the heading is the opening panel, then each chapter, sized from the viewport
@@ -389,18 +400,23 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   take three of the four columns, and the introduction and actions take the fourth. The four
   column marks head the strip below: the `aside` under the first three and the `meta` facts
   under the last. Four entries, or seven and more, fill the row, so the facts take a row of
-  their own. The `scene` slot stands behind the curve of the sheet. The title follows its
+  their own. A stage without a strip has no marks. The `scene` slot stands behind the curve of the sheet. The title follows its
   longest word and line, so Spanish titles still fit, and a one-line title is set larger.
 - `StageIndex`: the numbered links in the `aside`, with an optional count and a short detail.
+  Numbers belong to links: plain facts, as on the legal pages and offline, carry a violet dot.
+- Facts are answers. A country notebook shows its score and whether Santiago would return only
+  once he has written them, never a placeholder.
 - `StageFan`: the scene. Cards stand on the arc and close into a level row while the scroll
   flattens the curve. Each page shows what it holds: product windows (projects, developer
-  experience), post covers (blog, topics, series), client covers (work), talk titles as
+  experience), post covers (blog, topics, series), the roles' miniature scenes (work), talk titles as
   posters (speaking), brand marks (technologies), photographs (about, travel, contact),
   country outlines (travel notebooks), and earlier home pages (history). The cards repeat
   links from the sections below, so they stay hidden from assistive technology and out of
   the tab order; portraits carry `alt`, which exposes them. Choose cards in
   `src/loaders/stage-cards.ts` and place the first ones in the middle with `fanFromCenter`:
-  a phone keeps only the middle three. Reduced motion shows the open fan.
+  a phone keeps only the middle three. Reduced motion shows the open fan. A hovered card stays
+  in place while its picture grows inside the frame: a lift would show the corner its neighbor
+  covers, and a pointer label would hide the card's own name.
 - Legal pages, offline, and the sent page stay typographic. 404 stands its artwork on the curve.
 - `MonoHeading`: a section label, a display title with a count, and an aside on the baseline.
   The longest word fits the space left after the gutters and the aside. Below 52rem the
@@ -412,12 +428,12 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   actions, and meta follow, and the column marks type in before the last one blinks as the
   caret. It covers `MonoStage`, the article stage, the case-study stage, and the series stage.
   Below 64rem the title rises whole too (`mono-copy-rise`): it is the largest text on a phone, so it paints with the first frame. Below 52rem the
-  marks stay as four across, like home on phones; the article stage swaps them for its meta
-  hairline there.
+  marks stay as four across, like home on phones.
 - Below 72rem the introduction and actions follow the title. Below 52rem the index wraps in rows
   of 44px targets and shows counts without their details.
-- `/resume/` is the PDF source: its stage has the same column
-  marks and a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for
+- `/resume/` is the PDF source, so `resume.css` lays its stage out on the same grid for the screen
+  only: the name and role across three columns, the summary and downloads in the fourth, and the
+  contacts under the column marks. It has a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for
   the greeting and skips client navigation and reduced motion.
 - Every content route closes the same way: the last sheet takes `data-mono-sheet-end` and
   hangs into `MonoContact`, and the footer rises over the panel. That covers the blog and its
@@ -472,32 +488,42 @@ foot on the shared one, so the cover reads as a window between two curves.
   stays square under the bar. Without a cover, leave all three hang attributes off and the
   sheet rises over the stage as on every other studio page.
 - Articles run their 16:9 scene across the full width and fade its edges into the band.
-  Case studies place a small identity mark above the name. `CaseCover` uses a 16:9 desktop
+  Case studies place a small identity mark over the introduction. `CaseCover` uses a 16:9 desktop
   viewport, a phone, or a pair of screens for product captures. The screens drift together
   with sharp edges and no zoom. Only the primary image gets high loading priority.
 - When a product capture is unavailable, use a full-bleed illustration of the work.
   Store the 1600 × 900 WebP in `src/assets/project-illustrations/` and add English and
-  Spanish descriptions to `src/data/project-illustrations.ts`. Keep the subject near the
+  Spanish descriptions to `src/data/project-illustrations.ts`. A client's logo is never
+  generated: place its own `mark.svg` on an object in the scene, in that object's perspective and
+  light, and store the result in `signed/` (used on `/work/` and `/portfolio/`) and the logo alone,
+  on a transparent 1600 × 900 picture, in `lights/` (used on `/about/`). Keep the subject near the
   centre for phone crops and the two curves. `getProjectDetailCover` gives real captures
   precedence if they become available. Index and sharing artwork stay independent.
   Dark themes give both curves the footer's faint rim.
-- `DetailStage` puts the way back and the type above a rule, then centres the title and
-  introduction. Articles keep their punctuation. Projects and professional work share
-  a coloured full stop, a year range, and links to their destinations. At 96rem and up
-  the case-study title spans three columns and the introduction occupies the fourth.
-- **Case study** (`layouts/Projects.astro`, `styles/pages/case-study.css`) opens the sheet
-  with numbered focus areas beside the facts in ruled rows. The case-study ledger follows,
-  then the story in the right half beside a large sticky index of its
-  chapters in the left, on the page's centre axis; the related case studies as covers
+- `DetailStage` sets both on the studio stage's grid: the way back and the type over the title,
+  the title across three columns, the introduction in the fourth, and a strip under the column
+  marks. The marks, the title, and the strip share their edges at every width. Articles keep
+  their punctuation; projects and professional work share a coloured full stop, a year range,
+  and links to their destinations. `measureStageTitle` (`src/utils/stage-title.ts`) sizes the
+  title: a project's name like a studio title, an article's sentence a step smaller, on two
+  lines or on three when it is long.
+- **Case study** (`layouts/Projects.astro`, `styles/pages/case-study.css`) lists the story's
+  first four chapters in the strip (`StageIndex`), naming the outcomes once
+  (`src/utils/stage-chapters.ts`), and opens the sheet with numbered focus
+  areas beside the facts in ruled rows. The case-study ledger follows, then the story in the
+  right half beside a large sticky index of its chapters in the left, on the page's centre
+  axis; the related case studies as covers
   (`CaseRelated`) with the year mark. They continue the section the reader came from
   (`utils/project-section.ts`): archived projects lead to the archive, apps to apps, and the
   heading and link name that section. The project components the story uses speak the same
   voice: (Labels), ink rules, (nn) indexes, figures at display size, no cards.
-- **Article** (`layouts/Post.astro`, `PostStage`, `styles/pages/post.css`): one centred column
-  (breadcrumb, label, title, summary, byline, a row of publication facts, topic chips), the
-  cover band, the prose between the quiet index and an open margin, and related writing as
-  story cards that stick under the bar and stack over one another. Posts about the same project
-  come first, then the closest topics; the heading links back to the project with its icon.
+- **Article** (`layouts/Post.astro`, `PostStage`, `styles/pages/post.css`): the byline, the
+  series, and the original publication under the summary; the dates, the reading time, and the
+  topic chips under the marks (on phones the dates take a line, and the reading time shares the
+  next with the print action); the cover band, the prose between the quiet index and an open
+  margin, and related writing as story cards that stick under the bar and stack over one
+  another. Posts about the same project come first, then the closest topics; the heading links
+  back to the project with its icon.
 
 ## Social cards
 

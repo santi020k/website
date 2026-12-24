@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 
@@ -327,4 +327,110 @@ test('the close control stays reachable while reading the transcript on a narrow
   await close.click()
   await expect(dialog).toBeHidden()
   await expect(opener).toBeFocused()
+})
+
+test.describe('film flight', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' }, viewport: { width: 1440, height: 900 } })
+
+  const exits = {
+    'the close button': page => page.locator('[data-film-dialog] [data-ui-dialog-close]').click(),
+    Escape: page => page.keyboard.press('Escape'),
+    'the night around the film': page => page.mouse.click(24, 450)
+  } satisfies Record<string, (page: Page) => Promise<void>>
+
+  for (const [name, exit] of Object.entries(exits)) {
+    test(`flies the film back into its frame on ${name}`, async ({ page }) => {
+      await page.goto('/')
+      const opener = page.locator('[data-film-open]')
+      const dialog = page.locator('[data-film-dialog]')
+      const video = page.locator('[data-film-video]')
+
+      await opener.scrollIntoViewIfNeeded()
+      await opener.click()
+      await expect(dialog).toBeVisible()
+      await expect(video).toHaveJSProperty('controls', true)
+
+      // Record the film's last pose before the dialog leaves the top layer.
+      await page.evaluate(() => {
+        const element = document.querySelector<HTMLDialogElement>('[data-film-dialog]')
+        const screen = document.querySelector('[data-film-screen]')
+        const close = element?.close.bind(element)
+
+        if (!element || !screen || !close) return
+
+        element.close = () => {
+          const film = screen.getBoundingClientRect()
+          const frame = document.querySelector('[data-film-artwork]')?.getBoundingClientRect()
+
+          element.dataset.landing = JSON.stringify({
+            closing: element.hasAttribute('data-film-closing'),
+            offset: frame
+              ? Math.max(...(['left', 'top', 'width'] as const).map(edge => Math.abs(film[edge] - frame[edge])))
+              : null
+          })
+          close()
+        }
+      })
+      await exit(page)
+      await expect(video).toHaveJSProperty('paused', true)
+      await expect(dialog).toBeHidden()
+      const landing = JSON.parse((await dialog.getAttribute('data-landing')) ?? '{}')
+
+      expect(landing.closing).toBe(true)
+      expect(landing.offset).toBeLessThanOrEqual(1)
+      await expect(dialog).not.toHaveAttribute('data-film-closing')
+      await expect(opener).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(dialog).toBeVisible()
+      await expect(video).toHaveJSProperty('controls', true)
+    })
+  }
+
+  test('keeps the layout still while the film loads and the page behind it locked', async ({ page }) => {
+    let releaseMedia: (() => void) | undefined
+    const mediaReady = new Promise<void>(resolve => {
+      releaseMedia = resolve
+    })
+
+    await page.route('**/media/products/santi020k-products.mp4', async route => {
+      await mediaReady
+      await route.continue()
+    })
+    await page.goto('/')
+    await page.locator('[data-film-open]').click()
+    const video = page.locator('[data-film-video]')
+    const box = () => page.locator('[data-film-screen]').boundingBox()
+
+    try {
+      await expect(video).toHaveJSProperty('controls', true)
+      const loading = await box()
+      const scroll = await page.evaluate(() => window.scrollY)
+
+      await page.mouse.move(24, 450)
+      await page.mouse.wheel(0, 600)
+      releaseMedia?.()
+      await expect(page.locator('[data-film-error]')).toBeEmpty()
+      expect(await box()).toEqual(loading)
+      expect(await page.evaluate(() => window.scrollY)).toBe(scroll)
+    } finally {
+      releaseMedia?.()
+    }
+  })
+})
+
+test('the film opens and closes at once with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.locator('[data-film-open]').click()
+  const dialog = page.locator('[data-film-dialog]')
+
+  await expect(dialog).toBeVisible()
+  expect(await dialog.evaluate(element => element.querySelector('[data-film-screen]')?.getAnimations().length)).toBe(0)
+  expect(
+    await dialog.evaluate(element => {
+      element.querySelector<HTMLButtonElement>('[data-ui-dialog-close]')?.click()
+
+      return element.hasAttribute('open')
+    })
+  ).toBe(false)
 })

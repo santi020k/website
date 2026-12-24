@@ -113,6 +113,17 @@
   max-width: 100%;
 }
 
+/* In the narrow fourth column a long label wraps beside its arrow, which never stands on a line alone. */
+@container mono-stage (width >= 72rem) {
+  [data-mono-stage-actions] > .mono-pill {
+    flex-wrap: nowrap;
+    text-align: start;
+  }
+  [data-mono-stage-actions] > .mono-pill > [data-arrow-exchange] {
+    flex-shrink: 0;
+  }
+}
+
 [data-mono-stage-dots] {
   position: relative;
   display: grid;
@@ -211,6 +222,11 @@
   overflow-wrap: anywhere;
 }
 
+/* The rolling label keeps the baseline of the number and the detail beside it. */
+[data-stage-index-label] [data-roll] {
+  vertical-align: baseline;
+}
+
 [data-stage-index] .mono-count {
   font-size: 0.75em;
   line-height: 1;
@@ -289,6 +305,13 @@
     align-items: start;
     column-gap: var(--mono-gutter);
   }
+}
+
+/* Facts alone in the strip keep the line of a link standing beside them. */
+[data-mono-stage-meta]:only-child > :where(span) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 /* A name, a place, a pair of dates: the first line in ink, what follows it in soft ink. */
@@ -414,9 +437,15 @@
   [data-mono-stage-strip] > [data-mono-stage-meta] {
     display: flex;
   }
-  /* The count says enough on a phone; the words after it would each take a row. */
+  /* The count says enough on a phone; the words after it would each take a row. They stay in the
+     link's spoken name, which reads the same at every width. */
   [data-stage-index-label]:has(.mono-count) + [data-stage-index-detail] {
-    display: none;
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   [data-stage-index] ol,
   [data-mono-stage-strip] dl {

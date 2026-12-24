@@ -13,8 +13,8 @@ import Santiago from '@/assets/photos/home/santiago-with-son-calm.webp'
 import BalloonsAtSunrise from '@/assets/photos/travel/balloons-at-sunrise.webp'
 import RuinsAndPeak from '@/assets/photos/travel/ruins-and-peak.webp'
 import Coolstead from '@/assets/project-illustrations/coolstead.webp'
-import Justbit from '@/assets/project-illustrations/justbit.webp'
-import ReactJsColombia from '@/assets/project-illustrations/react-js-colombia.webp'
+import PostLens from '@/assets/project-illustrations/postlens.webp'
+import RoadScore from '@/assets/project-illustrations/roadscore.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoStage from '@/components/molecules/MonoStage.astro'
@@ -35,7 +35,7 @@ const t = pageTranslator(pageLocale)
 const socials = siteConfig.socialLinks.filter(({ label }) => label === 'LinkedIn' || label === 'GitHub')
 const index = chapters.map(({ id, label }) => ({ href: `#${id}`, label }))
 
-const stageCards = [BalloonsAtSunrise, Coolstead, RuinsAndPeak, Santiago, ReactJsColombia, Justbit, LastLight].map(
+const stageCards = [BalloonsAtSunrise, RoadScore, RuinsAndPeak, Santiago, PostLens, Coolstead, LastLight].map(
   image => ({ image })
 )
 ---

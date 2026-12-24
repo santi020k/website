@@ -31,11 +31,14 @@ const openWithTextSize = async (page: Page, route: string, fontSize = '200%') =>
   })
 }
 
-// Both Tailwind and Lumen provide screen-reader-only labels; they are not visible copy.
+// Both Tailwind and Lumen provide screen-reader-only labels; they are not visible copy. Neither are
+// the stage labels a container query hides on phones with the same fully closed clip.
 // Topic rows and article tables scroll intentionally and have separate keyboard coverage.
 const expectVisibleCopyOnScreen = async (root: Locator) => {
   const clipped = await root.evaluate(element => {
     const failures: string[] = []
+    const isScreenReaderOnly = (copy: Element | null): boolean =>
+      copy !== null && (getComputedStyle(copy).clipPath === 'inset(50%)' || isScreenReaderOnly(copy.parentElement))
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
     let node = walker.nextNode()
     while (node) {
@@ -48,7 +51,8 @@ const expectVisibleCopyOnScreen = async (root: Locator) => {
         text &&
         !inScrollingRegion &&
         parent?.checkVisibility() &&
-        !parent.closest('.sr-only, .ui-sr-only, script, style, [hidden], [data-read-pill]')
+        !parent.closest('.sr-only, .ui-sr-only, script, style, [hidden], [data-read-pill]') &&
+        !isScreenReaderOnly(parent)
       ) {
         const range = document.createRange()
         range.selectNodeContents(node)

@@ -162,7 +162,7 @@ test.describe('Portfolio page', () => {
 
   test('index should have the correct title and list sections', async ({ page }) => {
     await page.goto('/portfolio/')
-    await expect(page).toHaveTitle(/Portfolio/)
+    await expect(page).toHaveTitle('Santiago Molina — Portfolio and Case Studies | santi020k')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
     const sections = page.locator('[data-portfolio-group]')

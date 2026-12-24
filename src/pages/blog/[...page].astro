@@ -119,6 +119,7 @@ const blogListSchema = {
     description: isFirstPage ?
       archiveDescription :
       t('pagination.description', { description: archiveDescription, page: page.currentPage, total: page.lastPage }),
+    ...(isFirstPage ? { seoTitle: t('collection.blogSearchTitle') } : {}),
     structuredData: blogListSchema,
     title: isFirstPage ?
       t('collection.personalBlogSantiagoMolina') :
@@ -140,7 +141,7 @@ const blogListSchema = {
           <span>{allTagsData.length} {t('collection.topics7')} · {activeSeries.length} {t('collection.series').toLocaleLowerCase(locale)}</span>
           <a class="mono-text-link" data-blog-stage-feed href={getFeedPath(locale)}><RollText>{s('newsletter.rssFeed')}</RollText> <ArrowExchange direction="up-right" /></a>
         </Fragment>
-        <StageFan slot="scene" cards={stageCards} cursor={t('collection.readArticle')} shape="cover" />
+        <StageFan slot="scene" cards={stageCards} shape="cover" />
       </MonoStage>
     ) :
     (
@@ -151,12 +152,16 @@ const blogListSchema = {
         title={t('collection.writingArchive')}
       >
         <p>{t('blog.pageDescription', { page: page.currentPage, total: page.lastPage })}</p>
-        <p>{t(page.data.length === 1 ? 'blog.articlePosition' : 'blog.articleRange', { start: page.start + 1, end: page.end + 1, total: page.total })}</p>
         <Fragment slot="actions">
-          <a class="mono-pill" href={localizePath('/blog/', locale)}><RollText>{t('collection.backToLatestPosts')}</RollText> <ArrowExchange direction="left" /></a>
+          <a class="mono-pill" href={localizePath('/blog/', locale)}><ArrowExchange direction="left" /> <RollText>{t('collection.backToLatestPosts')}</RollText></a>
           <a class="mono-text-link" data-text-link href={localizePath('/blog/tags/', locale)}><span data-text-link-label><RollText>{t('collection.browseTopics')}</RollText></span> <ArrowExchange direction="right" /></a>
         </Fragment>
-        <StageFan slot="scene" cards={stageCards} cursor={t('collection.readArticle')} shape="cover" />
+        <Fragment slot="meta">
+          <span>{t(page.data.length === 1 ? 'blog.articlePosition' : 'blog.articleRange', { start: page.start + 1, end: page.end + 1, total: page.total })}</span>
+          <span>{allTagsData.length} {t('collection.topics7')} · {activeSeries.length} {t('collection.series').toLocaleLowerCase(locale)}</span>
+          <a class="mono-text-link" data-blog-stage-feed href={getFeedPath(locale)}><RollText>{s('newsletter.rssFeed')}</RollText> <ArrowExchange direction="up-right" /></a>
+        </Fragment>
+        <StageFan slot="scene" cards={stageCards} shape="cover" />
       </MonoStage>
     )}
 

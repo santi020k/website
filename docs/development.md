@@ -44,8 +44,8 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
   generates an archive, and personal topics (travel, gaming, hardware) stay first in the filters.
   Add a topic only when at least two posts will use it, and map any tag you retire in
   `retired` so its old URL redirects. A technology gets an archive once two projects use it;
-  one project's technology links to that case study. Topics and technologies with fewer than
-  three entries stay reachable but out of search indexes.
+  one project's technology links to that case study. Topics with fewer than three
+  entries and technologies with fewer than five stay reachable but out of search indexes.
   Each topic archive links to up to four related topics, ranked by shared published articles
   across all its pages. Counts describe the destination's complete archive, not an intersection.
 - **Travel:** Lumen `WorldMap` connects country visit counts with personal notes. Follow the
@@ -110,8 +110,11 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
   bypass the service-worker cache and revalidate through HTTP across deployments.
 - **Reading metadata:** cards, article headers, and structured data share `src/utils/reading-time.ts`;
   the retired Markdown plugin no longer writes unused frontmatter.
+- **Copies on other sites:** set `syndicatedUrl` to link a copy of the article, such as the one on
+  Medium. This site stays the canonical page, so point the copy's own canonical link here too. Use
+  `canonicalUrl` only when another site is the original: it takes the page out of the sitemap.
 - **Original publication credits:** imported articles can set `originalPublication.name`, `url`,
-  and `platform` alongside their HTTP(S) `canonicalUrl`. The shared Publication imprint replaces
+  and `platform` alongside their HTTP(S) `syndicatedUrl`. The shared Publication imprint replaces
   repeated publication boilerplate, preserves both source links, and includes them in print
   Reference notes. Leave this metadata absent when the article has no explicit publisher credit.
 - **Content dates:** write frontmatter dates as `2026-09-04` or `4 Sep 2026`; both mean that calendar

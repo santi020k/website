@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 import { requireValue } from '../helpers/assertions'
+import { waitForReadingRuntime } from '../helpers/rendering'
 
 const ARTICLE = '/blog/designing-eslint-packages-teams-actually-adopt/'
 const NEXT_ARTICLE = '/blog/eslint-config-basic-version-2/'
@@ -121,6 +122,7 @@ const openArticle = async (page: Page, clipboard: ClipboardStub) => {
   await stubClipboard(page, clipboard)
   await page.clock.install()
   await page.goto(ARTICLE)
+  await waitForReadingRuntime(page)
 
   const button = page.locator('#copy-link-btn')
 

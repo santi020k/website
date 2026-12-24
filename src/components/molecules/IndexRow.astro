@@ -13,18 +13,17 @@ interface Props {
   title: string
   lang: string
   cursor?: string
-  headingLevel?: 'h2' | 'h3'
   titleId?: string
 }
 
-const { cursor, headingLevel: Title = 'h3', href, kind, lang, title, titleId } = Astro.props
+const { cursor, href, kind, lang, title, titleId } = Astro.props
 // Preserve the collection hooks used by navigation, transitions and the archive layouts.
 const hook = (part = '') => ({ [`data-${kind}-row${part}`]: '' })
 ---
 
 <a data-index-row={kind} data-mono-cursor={cursor} href={href} {...hook()}>
   <div data-index-main data-blog-row-main={kind === 'blog' ? '' : undefined} data-work-row-company={kind === 'work' ? '' : undefined}>
-    <Title data-index-title id={titleId} lang={lang} {...hook('-title')}>{title}</Title>
+    <h3 data-index-title id={titleId} lang={lang} {...hook('-title')}>{title}</h3>
     <slot name="caption" />
     {Astro.slots.has('mark') && (
       <span aria-hidden="true" data-index-mark {...hook('-mark')}><slot name="mark" /></span>

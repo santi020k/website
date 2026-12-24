@@ -7,7 +7,10 @@
  * chapter ends with all of its projects on one screen.
  *
  * The motion is CSS alone (styles/pages/projects.css): one view timeline on the list tells each
- * card when it lands and when the next one covers it. Without scroll-driven animations, and with
+ * card when it lands and when the next one covers it. Every card says what it opens in words, on
+ * touch screens too, where no pointer label follows the finger: in the strip on narrow posters,
+ * where the copy has no height to spare, and beside the arrow on wide ones. The words repeat the
+ * link's purpose, so they stay out of its accessible name, which keeps the name, year and copy. Without scroll-driven animations, and with
  * reduced motion, the cards simply cover one another; on short screens, with enlarged text, and
  * in print they follow one another in a plain column.
  */
@@ -72,9 +75,13 @@ const cards = projects.map((project, index) => {
           <span aria-hidden="true" data-project-card-index>({card.index})</span>
           <h3 data-project-card-name lang={card.lang}>{card.title}</h3>
           <span data-project-card-year><YearMark year={card.year} /></span>
+          <span aria-hidden="true" data-project-card-cue>{t('page.viewCaseStudy')} <ArrowExchange direction="right" /></span>
           <div data-project-card-copy>
             <p data-project-card-description lang={card.lang}>{card.description}</p>
-            <span aria-hidden="true" data-project-card-arrow><ArrowExchange direction="right" /></span>
+            <span aria-hidden="true" data-project-card-action>
+              <span data-project-card-action-label>{t('page.viewCaseStudy')}</span>
+              <span data-project-card-arrow><ArrowExchange direction="right" /></span>
+            </span>
           </div>
           <div data-project-card-media>
             <div data-project-card-scene data-phone={card.phone ? '' : undefined}>

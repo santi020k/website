@@ -1,12 +1,10 @@
 ---
-import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
-
 import LumenButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
 import { getLocale, localizePath } from '@/i18n'
 
 interface Props {
-  ariaLabel?: string
   className?: string
   href: string
   newTab?: boolean
@@ -14,19 +12,10 @@ interface Props {
   variant?: 'ghost' | 'inline' | 'primary' | 'secondary'
 }
 
-const {
-  ariaLabel,
-  className = '',
-  href,
-  newTab = false,
-  showArrow = false,
-  variant = 'primary'
-} = Astro.props
-
+const { className = '', href, newTab = false, showArrow = false, variant = 'primary' } = Astro.props
 ---
 
 <LumenButtonLink
-  aria-label={ariaLabel}
   class:list={[
     variant === 'primary' && 'btn-primary',
     variant === 'secondary' && 'btn-secondary',

@@ -1,9 +1,10 @@
 ---
 title: "Cómo construí el ecosistema de herramientas de desarrollo de santi020k"
+seoTitle: "Cómo construí las herramientas de desarrollo de santi020k"
 description: "Cómo Lumen, ESLint Config Basic, Quality, Astro Doctor, Commitprompt, Dep Beacon, OG, Theme y Auth forman un sistema práctico para mis proyectos."
 coverImage:
   alt: "Una bandeja con nueve piezas separadas en una cuadrícula de tres por tres, cada una con una forma simple distinta, y una luz cian que recorre los canales entre ellas"
-sourceHash: "3b9442a22623"
+sourceHash: "b3bfa4795bf0"
 ---
 
 No me propuse construir un ecosistema.

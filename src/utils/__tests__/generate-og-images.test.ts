@@ -150,8 +150,10 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     const thinArchives = [
       '/blog/tags/alpine/',
       '/technologies/actionlint/',
+      '/technologies/homebrew/',
       '/es/blog/tags/alpine/',
-      '/es/technologies/actionlint/'
+      '/es/technologies/actionlint/',
+      '/es/technologies/homebrew/'
     ]
 
     expect(thinArchives.filter(thin => pathnames.has(thin))).toEqual([])
@@ -253,7 +255,9 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     const postCard = cards.find(
       card => card.route?.pathname === '/blog/deterministic-open-graph-images-without-design-lock-in/'
     )
-    const projectCard = cards.find(card => card.route?.pathname === '/portfolio/react-js-colombia/')
+    // Datagran has no product capture, so its card keeps the landscape cover.
+    const projectCard = cards.find(card => card.route?.pathname === '/portfolio/datagran/')
+    const communityCard = cards.find(card => card.route?.pathname === '/portfolio/react-js-colombia/')
     const projectAliases = projectCard && 'aliases' in projectCard ? projectCard.aliases : undefined
     const imageFreeLayouts = cards
       .filter(card => !(card.data.display as CardDisplay).image && !(card.data.display as CardDisplay).images?.length)
@@ -262,9 +266,11 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     expect(postCard?.data.coverImagePath).toMatch(/cover\.webp$/u)
     expect(projectCard?.data.coverImagePath).toMatch(/cover-horizontal\.webp$/u)
     expect(projectCard?.data.display).toMatchObject({ layout: 'cover' })
-    expect((projectCard?.data.display as CardDisplay | undefined)?.label).toMatch(/^Community work \d{2}(?:–\d{2})?©$/u)
-    expect(projectCard?.output).toBe('portfolio/react-js-colombia-logo.webp')
-    expect(projectAliases).toContain('portfolio/react-js-colombia.webp')
+    expect((communityCard?.data.display as CardDisplay | undefined)?.label).toMatch(
+      /^Community work \d{2}(?:–\d{2})?©$/u
+    )
+    expect(projectCard?.output).toBe('portfolio/datagran-logo.webp')
+    expect(projectAliases).toContain('portfolio/datagran.webp')
     expect(new Set(imageFreeLayouts)).toEqual(new Set(['stage']))
   })
 

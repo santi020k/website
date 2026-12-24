@@ -1,5 +1,5 @@
 ---
-/** Project rows for the portfolio index, archive and related work. */
+/** Project rows for the portfolio index and the projects archive: a table-like list with column labels. */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
@@ -17,16 +17,13 @@ import { getProjectCoverForUsage, getProjectIdentityMark } from '@/utils/project
 interface Props {
   /** Entries already localized for the page. */
   projects: CollectionEntry<'project'>[]
-  /** `index` (default): table-like rows with column labels. `related`: fewer, larger rows. */
-  variant?: 'index' | 'related'
-  /** Show the first impact metric as an outcome column; on by default for the index. */
+  /** Show the first impact metric as an outcome column; on by default. */
   showOutcome?: boolean | undefined
   /** Accessible name of the list, such as the id of the section heading. */
   labelledBy?: string | undefined
 }
 
-const { labelledBy, projects, showOutcome: outcomeProp, variant = 'index' } = Astro.props
-const showOutcome = outcomeProp ?? variant === 'index'
+const { labelledBy, projects, showOutcome = true } = Astro.props
 // Short lists stagger in as one group; a long index reveals each row as it enters instead, so
 // rows far below the fold never play their entrance unseen.
 const staggered = projects.length <= 12
@@ -43,10 +40,7 @@ const rows = projects.map((project, index) => {
     index: String(index + 1).padStart(2, '0'),
     lang: project.data.contentLocale,
     // Archived rows lead with the same icon as the case study and the hover cover.
-    mark:
-      variant === 'index' && project.data.status === 'archived'
-        ? getProjectIdentityMark(project.data.coverImage)
-        : undefined,
+    mark: project.data.status === 'archived' ? getProjectIdentityMark(project.data.coverImage) : undefined,
     outcome: project.data.impactMetrics[0],
     role: project.data.role ? localizeCollectionSource(locale, project.data.role) : t('collection.engineering'),
     title: project.data.title,
@@ -56,15 +50,13 @@ const rows = projects.map((project, index) => {
 ---
 
 {rows.length > 0 && (
-  <div data-index-list data-portfolio-rows-wrap data-variant={variant} data-outcome={showOutcome ? '' : undefined}>
-    {variant === 'index' && (
-      <IndexHeader
-        kind="portfolio"
-        date={tp('v6.portfolio.year')}
-        title={t('shared.project')}
-        description={showOutcome ? t('collection.outcome') : t('collection.role')}
-      />
-    )}
+  <div data-index-list data-portfolio-rows-wrap data-outcome={showOutcome ? '' : undefined}>
+    <IndexHeader
+      kind="portfolio"
+      date={tp('v6.portfolio.year')}
+      title={t('shared.project')}
+      description={showOutcome ? t('collection.outcome') : t('collection.role')}
+    />
     {(() => {
       const items = rows.map(row => {
         const link = (
@@ -79,7 +71,7 @@ const rows = projects.map((project, index) => {
             )}
             <Fragment slot="stamp">
               {row.mark
-                ? <Image alt="" class="size-14 object-contain" data-archive-mark data-portfolio-row-index src={row.mark} />
+                ? <Image alt="" class="size-14 object-contain" data-archive-mark data-portfolio-row-index src={row.mark} width={56} densities={[1, 2, 3]} loading="lazy" />
                 : <span aria-hidden="true" data-portfolio-row-index>({row.index})</span>}
               <span data-portfolio-row-year><YearMark year={row.year} /></span>
             </Fragment>

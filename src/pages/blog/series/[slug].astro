@@ -141,7 +141,7 @@ const bridge = [
       <span data-series-entry-count>{t(postCount === 1 ? 'series.connectedArticle' : 'series.connectedArticles', { count: postCount })}</span>
       <span>{t('series.readingEstimate', { minutes: readingMinutes })}</span>
     </Fragment>
-    <StageFan slot="scene" cards={stageCards} cursor={t('collection.readArticle')} shape="cover" />
+    <StageFan slot="scene" cards={stageCards} shape="cover" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-series-sheet data-mono-sheet-end>

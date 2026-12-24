@@ -91,8 +91,10 @@ for (const { locale, prefix, japan, notRated, allCountries } of locales) {
       const pathname = `${prefix}/travel/${slug}/`
       const card = ogManifest.routes[pathname]?.images.find(image => image.primary)
       await page.goto(pathname)
-      await expect(page.locator('[data-country-score]')).toHaveText(score)
-      await expect(page.locator('[data-country-score]')).toHaveAttribute('data-rated', String(notes.score !== null))
+      // The stage shows the score and the return once the notebook has them, never a placeholder.
+      await expect(page.locator('[data-country-score]')).toHaveText(notes.score === null ? [] : [score])
+      await expect(page.locator('[data-country-return]')).toHaveCount(notes.wouldReturn === null ? 0 : 1)
+      await expect(page.locator('[data-country-facts]')).not.toContainText(notRated)
       await expect(page.locator('h1')).toHaveCount(1)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://santi020k.com${pathname}`)
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
@@ -128,11 +130,16 @@ for (const { locale, prefix, japan, notRated, allCountries } of locales) {
     for (const place of country.places) {
       await expect(page.locator('[data-country-places]')).toContainText(place)
     }
+    await expect(page.locator('[data-country-guide]')).toHaveAttribute(
+      'href',
+      `${prefix}/blog/how-i-got-my-paraguayan-residency/`
+    )
     await page.getByRole('link', { name: allCountries, exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`${prefix}/travel/#travel-countries$`, 'u'))
     await expect(page.locator('#travel-countries')).toBeInViewport()
     await page.locator('#country-co h3 a').click()
     await expect(page).toHaveURL(new RegExp(`${prefix}/travel/colombia/$`, 'u'))
+    await expect(page.locator('[data-country-guide]')).toHaveCount(0)
     await expect(page.locator('[data-country-notebook]')).toContainText(
       locale === 'en' ? 'Home country' : 'País de origen'
     )
@@ -174,7 +181,7 @@ for (const theme of ['light', 'dark'] as const) {
     }, theme)
     await waitForFonts(page)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Estados Unidos')
-    await expect(page.locator('[data-country-score]')).toBeVisible()
+    await expect(page.locator('[data-country-facts]')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   })
 }

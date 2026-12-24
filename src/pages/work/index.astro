@@ -144,7 +144,7 @@ const chapters = [
   }
 ]
 
-// Every client and role in the order it happened, so the row ends on today.
+// The scene of each role in the order it happened, so the row runs toward today.
 const stageCards = posterStageCards([...workProjects].reverse(), pageLocale)
 
 const breadcrumbs = [
@@ -188,7 +188,7 @@ const workListSchema = createProjectCollectionSchema(
       <a class="mono-text-link" data-text-link href={siteConfig.contact.linkedin} rel="noopener noreferrer" target="_blank"><span data-text-link-label><RollText>LinkedIn</RollText></span> <ArrowExchange /></a>
     </Fragment>
     <StageIndex slot="aside" items={chapters} label={t('work.mono.paths')} />
-    <StageFan slot="scene" cards={stageCards} cursor={t('page.viewCaseStudy')} shape="poster" />
+    <StageFan slot="scene" cards={stageCards} shape="poster" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-work-opening>

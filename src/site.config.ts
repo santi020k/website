@@ -6,7 +6,6 @@ import type { SiteConfig, SiteLink } from './types/site'
 export const CAREER_START_YEAR = 2014
 /** First websites, built at school at 13. Story copy only; never an experience figure. */
 export const CODING_START_YEAR = 2008
-export const WRITING_START_YEAR = 2017
 
 const whatsappPhone = '573507990136'
 
@@ -102,7 +101,6 @@ export const sameAsProfiles: string[] = [
 export const AUTHOR_JOB_TITLE = 'Engineering Leader & Full-Stack Architect'
 
 export const YEARS_OF_EXPERIENCE = `${new Date().getFullYear() - CAREER_START_YEAR}+`
-export const YEARS_OF_WRITING = `${new Date().getFullYear() - WRITING_START_YEAR}+`
 
 const defaultSiteUrl = new URL('https://santi020k.com/')
 

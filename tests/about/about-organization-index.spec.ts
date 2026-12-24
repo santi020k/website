@@ -70,6 +70,81 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
+// The last panel rests at a different place in each layout: under the thumb on a phone, beside the
+// one before it on a tablet, and at the end of the pinned rail on a desktop.
+for (const width of [390, 1000, 1440]) {
+  test(`the logo in each scene waits unlit and comes on when its panel arrives at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/about/')
+    const last = page.locator('[data-about-chapter]').last()
+    const light = last.locator('[data-about-chapter-light]')
+
+    await expect(light).toHaveCSS('opacity', '0')
+    await page.keyboard.press('Tab')
+    await last.getByRole('link').focus()
+    await expect(last.locator('[data-about-chapter-frame]')).toHaveAttribute('data-sign', 'lit')
+    await expect(light).toHaveCSS('opacity', '1')
+  })
+}
+
+// A band held by `position: fixed` counts as a layout shift of the whole screen when it starts and
+// stops, although nothing moves for the reader. A sticky band doesn't. Only Chromium reports shifts;
+// elsewhere this checks that the band holds.
+test('the desktop band holds still while its rail passes, without a layout shift', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/about/')
+  await expect(page.locator('[data-about-chapters]')).toHaveAttribute('data-pinned', '')
+  await page.evaluate(() => document.fonts.ready)
+
+  const { held, shift } = await page.evaluate(async () => {
+    const band = document.querySelector('[data-about-chapters-pin]')
+    let framesHeld = 0
+    let total = 0
+
+    const count = (entries: readonly PerformanceEntry[]) => {
+      for (const entry of entries) if ('value' in entry && typeof entry.value === 'number') total += entry.value
+    }
+    const observer = new PerformanceObserver(list => {
+      count(list.getEntries())
+    })
+
+    observer.observe({ buffered: true, type: 'layout-shift' })
+
+    await new Promise<void>(resolve => {
+      const step = (remaining: number) => {
+        if (band && Math.abs(band.getBoundingClientRect().top) <= 1) framesHeld += 1
+        if (remaining > 0) window.scrollBy({ behavior: 'instant', top: 100 })
+
+        requestAnimationFrame(() => {
+          // Two frames more, so the last step has been painted.
+          if (remaining < -1) resolve()
+          else step(remaining - 1)
+        })
+      }
+
+      step(120)
+    })
+    count(observer.takeRecords())
+
+    return { held: framesHeld, shift: total }
+  })
+
+  expect(held).toBeGreaterThan(30)
+  expect(shift).toBeLessThan(0.05)
+  await expect(page.locator('[data-about-chapters-current]')).toHaveText(
+    String(selectedOrganizations.length).padStart(2, '0')
+  )
+})
+
+test('every logo is lit from the start with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/about/')
+  const lights = page.locator('[data-about-chapter-light]')
+
+  await expect(lights).toHaveCount(selectedOrganizations.length)
+  expect(await lights.evaluateAll(all => all.every(light => getComputedStyle(light).opacity === '1'))).toBe(true)
+})
+
 test.describe('Organization chapters without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 

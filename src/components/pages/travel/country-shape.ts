@@ -1,5 +1,7 @@
 import { lumenWorldMapCountries } from '@santi020k/lumen-core/world-map-data'
 
+import { compactPath } from '@/utils/compact-path'
+
 /**
  * A country's silhouette from the same Natural Earth geometry the atlas draws, cropped to its
  * main landmass: the largest outline plus any nearby ones (Hokkaido and Kyushu stay with Honshu,
@@ -91,7 +93,7 @@ export const getCountryShape = (code: string): CountryShape | undefined => {
   const round = (value: number) => Math.round(value * 100) / 100
 
   const shape = {
-    path: kept.map(({ outline }) => outline.trim()).join(''),
+    path: compactPath(kept.map(({ outline }) => outline.trim()).join('')),
     viewBox: [bounds.x0 - padding, bounds.y0 - padding, width + padding * 2, height + padding * 2].map(round).join(' ')
   }
 

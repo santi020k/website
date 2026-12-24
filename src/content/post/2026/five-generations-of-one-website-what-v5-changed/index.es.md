@@ -1,9 +1,10 @@
 ---
 title: "Cinco generaciones de un mismo sitio web: qué cambió en la v5"
+seoTitle: "Cinco generaciones de un sitio web: qué cambió en la v5"
 description: "Cómo se publicó el rediseño editorial de la v5 mientras cuatro versiones anteriores del sitio seguían en línea como archivos mantenidos y sin indexar."
 coverImage:
   alt: "Cinco losas de página redondeadas sobre un mismo pedestal: la del frente, sólida e iluminada, y las cuatro de atrás conservadas bajo vitrinas de vidrio"
-sourceHash: "a997255291d9"
+sourceHash: "d1e204cdfdf9"
 ---
 
 La mayoría de los rediseños eliminan el sitio anterior. El nuevo lo reemplaza, las capturas viejas terminan en una carpeta y un año después nadie recuerda cómo funcionaba la navegación.
