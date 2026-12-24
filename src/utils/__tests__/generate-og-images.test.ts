@@ -347,7 +347,7 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
       cards.find(card => card.route?.pathname === pathname)?.data.display as CardDisplay | undefined
 
     expect(display('/portfolio/astro-doctor/')?.title).toBe('Astro Doctor.')
-    expect(display('/portfolio/eslint-config-basic/')?.accent).toMatch(/^#[\da-f]{6}$/u)
+    expect(display('/portfolio/eslint-config-santi020k/')?.accent).toMatch(/^#[\da-f]{6}$/u)
     expect(display('/portfolio/eslint-config-basic/')?.title).toBe('ESLint Config Basic.')
     expect(display('/es/portfolio/eslint-config-basic/')?.title).toBe('ESLint Config Basic.')
     expect(display('/blog/series/eslint-in-practice/')?.title).toBe('ESLint in Practice.')
