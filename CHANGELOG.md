@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.4.0
+
+### Minor Changes
+
+- Shorten four project names in English and Spanish. Quality, Stickers, OG and Auth no longer repeat santi020k on the site, and Auth has a fuller title for search results. Sharing a case study on X or WhatsApp now sends its full title. ([#193](https://github.com/santi020k/website/pull/193))
+
+### Patch Changes
+
+- Refresh the archived project pages in English and Spanish. Unsaid, Nomad Counter, File Manager and ESLint Config Basic have new screenshots, and both ESLint config pages say that the packages are archived. ([#193](https://github.com/santi020k/website/pull/193))
+
 ## 6.3.0
 
 ### Minor Changes
