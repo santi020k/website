@@ -1,5 +1,4 @@
 ---
-import Particles from '@santi020k/lumen-astro/components/Particles'
 import MonoAbout from '@/components/pages/home/MonoAbout.astro'
 import MonoBuilds from '@/components/pages/home/MonoBuilds.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
@@ -134,7 +133,6 @@ const meta = {
     <MonoServices />
     <MonoWriting posts={latestPosts} />
     <MonoVoices faq={homeFaq} />
-    <Particles data-mono-bubbles data-particles-bg density="high" />
   </div>
-  <MonoContact />
+  <MonoContact dots />
 </PageLayout>

@@ -297,6 +297,20 @@ test('sections ease in as they enter and are settled once read', async ({ page }
   await expect(services).toHaveCSS('opacity', '1')
 })
 
+test('one field of dots drifts behind the closing contact panel, on home only', async ({ page }) => {
+  const field = page.locator('[data-mono-contact] [data-mono-contact-dots]')
+
+  await page.goto('/')
+  await expect(page.locator('.ui-dot-field')).toHaveCount(1)
+  await field.scrollIntoViewIfNeeded()
+  await expect(field).toHaveAttribute('data-dots', 'live')
+  await expect(field).toHaveCSS('pointer-events', 'none')
+
+  await page.goto('/work/')
+  await expect(page.locator('[data-mono-contact]')).toHaveCount(1)
+  await expect(page.locator('.ui-dot-field, .ui-particles')).toHaveCount(0)
+})
+
 test('the fixed guides are decorative and never take input', async ({ page }) => {
   await page.goto('/')
 
