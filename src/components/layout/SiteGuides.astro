@@ -166,6 +166,8 @@
 </style>
 
 <script>
+  import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
+
   const FOLLOW = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
   const INTERACTIVE = 'a[href], button, [role="button"], input, select, textarea, summary, label'
 
@@ -193,7 +195,7 @@
     typeTimer = 0
 
     connectedCallback() {
-      if (!window.matchMedia(FOLLOW).matches) return
+      if (!window.matchMedia(FOLLOW).matches || isMotionPaused()) return
 
       this.vertical = this.querySelector('[data-site-guide="vertical"]')
       this.horizontal = this.querySelector('[data-site-guide="horizontal"]')
@@ -240,6 +242,16 @@
       this.idleTimer = 0
       clearInterval(this.typeTimer)
       this.typeTimer = 0
+    }
+
+    restart() {
+      this.disconnectedCallback()
+      this.removeAttribute('data-live')
+      this.removeAttribute('data-away')
+
+      for (const guide of [this.vertical, this.horizontal, this.pointer]) guide?.style.removeProperty('transform')
+
+      this.connectedCallback()
     }
 
     move(event: PointerEvent) {
@@ -351,4 +363,9 @@
   }
 
   if (!customElements.get('site-guides')) customElements.define('site-guides', SiteGuides)
+
+  // Pausing motion puts the still guides back at the centre; resuming lets them follow again.
+  onMotionToggle(() => {
+    for (const guides of document.querySelectorAll<SiteGuides>('site-guides')) guides.restart()
+  })
 </script>

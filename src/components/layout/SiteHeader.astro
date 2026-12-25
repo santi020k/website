@@ -254,8 +254,7 @@ variant="unstyled"
 import { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
 import { stripLocale } from '@/i18n'
-
-const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+import { prefersReducedMotion } from '@/utils/motion-preference'
 
 class SiteHeaderMobileNav extends HTMLElement {
   isOpen = false

@@ -1,6 +1,7 @@
 import { getLocale } from '@/i18n'
 import type { SearchIndexEntry } from '@/types/search'
 import { createFullTextSearch } from '@/utils/full-text-search'
+import { prefersReducedMotion } from '@/utils/motion-preference'
 import { isSearchableQuery, rankSearchEntries, stepResultIndex } from '@/utils/search'
 
 import { t } from './copy'
@@ -14,7 +15,6 @@ import {
   getTrigger,
   isComposingKey,
   isEditableTarget,
-  prefersReducedMotion,
   setScrollLock,
   setStatusMessage,
   setTriggerExpanded

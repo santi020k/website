@@ -1,3 +1,5 @@
+import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
+
 import { FilmFlight } from './home-film-flight'
 
 interface FlightParts {
@@ -353,6 +355,7 @@ class HomeProductFilm extends HTMLElement {
       if (
         !visible ||
         !allowed.matches ||
+        isMotionPaused() ||
         connection?.saveData ||
         dialog.open ||
         document.visibilityState !== 'visible'
@@ -395,6 +398,8 @@ class HomeProductFilm extends HTMLElement {
     )
 
     allowed.addEventListener('change', sync, { signal })
+
+    onMotionToggle(sync, { signal })
 
     dialog.addEventListener('close', sync, { signal })
 

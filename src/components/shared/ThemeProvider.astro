@@ -87,6 +87,15 @@ document.addEventListener('click', event => {
 // initial setup
 setTheme(getUserPref())
 
+// The footer's MotionToggle saves a pause under Lumen's key; hold still from the first paint.
+try {
+  if (localStorage.getItem('lumen-motion') === 'paused') {
+    document.documentElement.setAttribute('data-ui-motion', 'reduce')
+  }
+} catch {
+  // Without storage the pause lasts until the next full page load.
+}
+
 // Apply the selected theme before Astro installs the destination root attributes.
 // Restoring it only after the swap can expose light colors for the first frame.
 document.addEventListener('astro:before-swap', event => {
@@ -100,6 +109,10 @@ document.addEventListener('astro:before-swap', event => {
   nextRoot.setAttribute('data-theme', theme)
 
   nextRoot.classList.toggle('dark', theme === 'santi020k-dark')
+
+  if (document.documentElement.getAttribute('data-ui-motion') === 'reduce') {
+    nextRoot.setAttribute('data-ui-motion', 'reduce')
+  }
 })
 
 // View Transitions hook to restore theme
