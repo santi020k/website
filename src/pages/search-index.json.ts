@@ -143,6 +143,8 @@ export const createSearchIndex = async (locale: Locale) => {
 
       return {
         description: project.data.description,
+        // A short name such as "OG" also answers to the fuller one in the browser tab.
+        ...(project.data.seoTitle ? { keywords: [project.data.seoTitle] } : {}),
         path: localizePath(getPortfolioPath(project.id), locale),
         tags: project.data.technologies,
         title: project.data.title,

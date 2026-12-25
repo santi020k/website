@@ -117,7 +117,7 @@ As a **co-organizer of React JS Colombia Meetup**, I actively contribute to the 
 **Author** · Mar 2024 – Present
 
 - Built a composable ESLint toolkit for JavaScript, TypeScript, React, Next.js, Astro, and more — rebuilt from scratch around ESLint's flat config format with optional per-framework packages and a strict mode for CI/CD pipelines
-- 229+ weekly npm downloads; adopted across personal, client, and shared codebases as a reusable expression of engineering standards teams can extend
+- More than 13,000 npm downloads
 
 ### @santi020k/eslint-config-santi020k
 **Author** · Mar 2024 – Present

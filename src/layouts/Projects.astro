@@ -246,7 +246,7 @@ const breadcrumbs = [
 
           <div data-case-closing>
             <ProjectStoryPair stories={relatedWriting} />
-            <ShareButtons title={project.data.title} url={canonicalURL.href} variant="colophon" />
+            <ShareButtons title={project.data.seoTitle ?? project.data.title} url={canonicalURL.href} variant="colophon" />
             <CaseClose hasProductPreviews={hasProductPreviews} parentPage={returnPage} project={project} />
           </div>
         </div>

@@ -293,8 +293,9 @@ browser dependency installation, with a 40-minute limit on the test step.
 
 ## Current release integration
 
-v6.3.0 is published and no release branch is active. Start the next one from `main`, and record its
-scope and gates in the [release checklist](release-checklist.md). The current site uses
+The active branch is `release/v6.4.0`. It starts from `main` (`83e10c76`), which already
+has the v6.3.0 closing work.
+The [release checklist](release-checklist.md) records its scope and gates. The current site uses
 published Lumen 7 packages and the santi020k theme. The historical sites retain
 their pinned Lumen versions, including Lumen 4.4.0 where applicable. Install from the
 committed lockfile using Node 24 and the pnpm version in `package.json`. Regenerate
@@ -371,8 +372,10 @@ mix another run's results.
 
 If a production regression is detected:
 
-1. Promote the previous healthy Cloudflare Pages production deployment. The v6.3.0 deployment is
-   `c930556f-fc85-425b-a5c3-cb81242f6adb` from commit `ecba59d0`
+1. Promote the previous healthy Cloudflare Pages production deployment. For v6.4.0 it is
+   `8f811354-2dbb-4816-95a2-3e0796ee6bb5` from commit `83e10c76`
+   (<https://8f811354.private-website-5zr.pages.dev>), the last one before that release. The v6.3.0
+   deployment is `c930556f-fc85-425b-a5c3-cb81242f6adb` from commit `ecba59d0`
    (<https://c930556f.private-website-5zr.pages.dev>). For a regression in v6.3.0 itself, promote
    `9ef809de-72c7-43f7-a837-b7da535c2ee8` from commit `fb58dba8`
    (<https://9ef809de.private-website-5zr.pages.dev>), the last deployment before it.

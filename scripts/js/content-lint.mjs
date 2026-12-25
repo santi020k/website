@@ -10,6 +10,7 @@ import { contentId, findMarkdownFiles, isFrontmatter, parseFrontmatter } from '.
 const CONTENT_ROOT = path.resolve('src/content')
 const COUNTRY_ROOT = path.resolve(CONTENT_ROOT, 'country')
 const POST_ROOT = path.resolve(CONTENT_ROOT, 'post')
+const PROJECT_ROOT = path.resolve(CONTENT_ROOT, 'project')
 const SERIES_ROOT = path.resolve(CONTENT_ROOT, 'series')
 const POST_COVER_HEIGHT = 900
 const POST_COVER_WIDTH = 1600
@@ -112,8 +113,11 @@ const validateFile = async filePath => {
   const description = String(frontmatter.description ?? '')
   const coverImage = frontmatter.coverImage
 
-  if (title.length < 3 || title.length > 100) {
-    errors.push(`${filePath}: title must be between 3 and 100 characters`)
+  // A project's title is its product name, which can be as short as "OG".
+  const minTitleLength = filePath.startsWith(`${PROJECT_ROOT}${path.sep}`) ? 2 : 3
+
+  if (title.length < minTitleLength || title.length > 100) {
+    errors.push(`${filePath}: title must be between ${minTitleLength} and 100 characters`)
   }
 
   if (description.length < 20 || description.length > 320) {

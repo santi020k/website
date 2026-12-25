@@ -223,7 +223,7 @@ test.describe('without JavaScript', () => {
       await navigation.getByRole('link', { name: new RegExp(toolsLabel, 'u') }).click()
       await expect(page).toHaveURL(`${prefix}/projects/#developer-tools`)
       const tools = page.getByRole('region', { name: toolsLabel, exact: true })
-      await expect(tools.getByRole('heading', { name: 'Santi020k Auth', level: 3 })).toBeVisible()
+      await expect(tools.getByRole('heading', { name: 'Auth', exact: true, level: 3 })).toBeVisible()
       const cards = page.locator('[data-project-stack-item]')
       await expect(cards).toHaveCount(posterCount)
       // Each card is one link named by its title, year, and description; the pointer label
@@ -236,9 +236,9 @@ test.describe('without JavaScript', () => {
           await expect(link).toHaveAccessibleName(new RegExp(`^${title} \\d{4} \\S`, 'u'))
         })
       )
-      await tools.getByRole('link', { name: /^Santi020k Auth \d{4} /u }).click()
+      await tools.getByRole('link', { name: /^Auth \d{4} /u }).click()
       await expect(page).toHaveURL(`${prefix}/portfolio/auth/`)
-      await expect(page.getByRole('heading', { level: 1 })).toContainText('Santi020k Auth')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^\s*Auth\.?\s*$/u)
     })
   }
 })
