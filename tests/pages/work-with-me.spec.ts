@@ -125,6 +125,38 @@ test.describe('Work with me', () => {
     )
   })
 
+  test('the send button shows only what the page knows about the handoff', async ({ page }) => {
+    await page.evaluate(() => {
+      window.open = () => null
+    })
+
+    const form = page.locator('form[data-whatsapp-intake]')
+    const send = form.getByRole('button', { name: 'Open WhatsApp' })
+    const arrow = send.locator('[data-arrow-exchange]')
+    const dots = send.locator('[data-intake-progress]')
+
+    await expect(arrow).toBeVisible()
+    await expect(dots).toBeHidden()
+
+    // No other tab took over: the arrow comes back, and the help under the button stays.
+    await send.click()
+    await expect(dots).toHaveAttribute('data-status', 'pending')
+    await expect(dots).toBeVisible()
+    await expect(arrow).toBeVisible()
+    await expect(dots).toBeHidden()
+    await expect(form.getByRole('link', { name: 'Try WhatsApp again' })).toBeVisible()
+
+    // WhatsApp took the focus: the dots settle into a check, until the draft changes.
+    await send.click()
+    await expect(dots).toHaveAttribute('data-status', 'pending')
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+    await expect(dots).toHaveAttribute('data-status', 'success')
+    await expect(arrow).toBeHidden()
+    await form.getByLabel(/Your name/).fill('Ana')
+    await expect(arrow).toBeVisible()
+    await expect(dots).toBeHidden()
+  })
+
   test('offers a complete native retry when the scripted popup is blocked', async ({ context, page }) => {
     await page.evaluate(() => {
       window.open = () => null
