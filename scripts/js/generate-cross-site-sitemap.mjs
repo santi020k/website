@@ -79,6 +79,66 @@ const sitemapSources = [
     origin: 'https://workscene.santi020k.com',
     required: false,
     sitemap: '/sitemap.xml'
+  },
+  {
+    name: 'Coolstead',
+    origin: 'https://coolstead.santi020k.com',
+    required: false,
+    sitemap: '/sitemap.xml'
+  },
+  {
+    name: 'Commitprompt',
+    origin: 'https://commitprompt.santi020k.com',
+    required: false,
+    sitemap: '/sitemap-index.xml'
+  },
+  {
+    name: 'Doppel',
+    origin: 'https://doppel.santi020k.com',
+    required: false,
+    sitemap: '/sitemap-index.xml'
+  },
+  {
+    name: 'Edge',
+    origin: 'https://edge.santi020k.com',
+    required: false,
+    sitemap: '/sitemap-index.xml'
+  },
+  {
+    name: 'Pawl',
+    origin: 'https://pawl.santi020k.com',
+    required: false,
+    sitemap: '/sitemap-index.xml'
+  },
+  {
+    name: 'Quality',
+    origin: 'https://quality.santi020k.com',
+    required: false,
+    sitemap: '/sitemap.xml'
+  },
+  {
+    name: 'Site',
+    origin: 'https://site.santi020k.com',
+    required: false,
+    sitemap: '/sitemap-index.xml'
+  },
+  {
+    name: 'Stickers',
+    origin: 'https://stickers.santi020k.com',
+    required: false,
+    sitemap: '/sitemap-index.xml'
+  },
+  {
+    name: 'Tilde',
+    origin: 'https://tilde.santi020k.com',
+    required: false,
+    sitemap: '/sitemap-index.xml'
+  },
+  {
+    name: 'vdiff',
+    origin: 'https://vdiff.santi020k.com',
+    required: false,
+    sitemap: '/sitemap.xml'
   }
 ]
 

@@ -3,7 +3,7 @@ title: "Lumen 4: de primitivas a flujos de producto"
 description: "Lo que agregó Lumen 4: gráficos más completos, espacios multimedia, movimiento, mejoras nativas y una migración deliberada desde v3."
 coverImage:
   alt: "Un núcleo modular luminoso conecta un gráfico de escritorio, un marco móvil y una pieza multimedia translúcida"
-sourceHash: "d1b3a32e70c4"
+sourceHash: "b6c913932170"
 ---
 
 Cuando abrí la solicitud de cambios de la versión Lumen 4, su tamaño era difícil de ignorar: más de 6.500 archivos modificados y unas 343.000 líneas añadidas.
@@ -96,7 +96,7 @@ Card se encarga del espacio entre sus partes y ya no recorta todo lo que sobresa
 
 La selección controlada también necesita una responsabilidad explícita: aceptar los cambios en el estado de la aplicación o elegir un valor predeterminado no controlado cuando ese sea el comportamiento previsto.
 
-La [guía de migración de v3 → v4](https://github.com/santi020k/lumen/blob/release/v4.0.0/docs/migrating-v3-to-v4.md) incluye una vista previa de CLI y ejemplos. Las reescrituras automáticas cubren patrones de código reconocidos; las props dinámicas, el CSS de la aplicación, las versiones nativas fijadas y las decisiones de comportamiento siguen necesitando revisión.
+La [guía de migración de v3 → v4](https://github.com/santi020k/lumen/blob/main/docs/migrating-v3-to-v4.md) incluye una vista previa de CLI y ejemplos. Las reescrituras automáticas cubren patrones de código reconocidos; las props dinámicas, el CSS de la aplicación, las versiones nativas fijadas y las decisiones de comportamiento siguen necesitando revisión.
 
 ## Mejores herramientas para las personas y los agentes que usan Lumen
 

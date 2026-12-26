@@ -134,7 +134,9 @@ test.describe('Blog page', () => {
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(new RegExp(`${latestHref}$`))
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', latestDescription)
+    // The article opens with the previewed summary; search results get a version short enough to show whole.
+    await expect(page.locator('[data-editorial-summary]')).toHaveText(latestDescription)
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{50,160}$/u)
   })
 
   test('personal topics lead to their posts and preserve navigation back to the mixed feed', async ({ page }) => {

@@ -7,6 +7,7 @@
  * stays in place of the form. Styles live in styles/pages/contact.css. Only the header rises
  * in as it scrolls into view: the fields never move, so motion can't delay typing.
  */
+import DotStatus from '@santi020k/lumen-astro/components/DotStatus'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
@@ -89,6 +90,7 @@ const isConsentLink = (part: string): part is keyof typeof consentLinks => Objec
       <button class="mono-pill" data-intake-submit type="submit">
         <RollText>{t('page.openWhatsapp')}</RollText>
         <ArrowExchange direction="up-right" />
+        <DotStatus data-intake-progress hidden size="sm" tone="inherit" />
       </button>
       <div data-intake-notes>
         <p data-intake-note>{t('page.opensWhatsappInANewTab')}</p>
@@ -115,6 +117,9 @@ const isConsentLink = (part: string): part is keyof typeof consentLinks => Objec
 <script>
   import { createIntakeIntroduction, getIntakeStatus } from '@/i18n/intake'
 
+  // How long (ms) the button waits for WhatsApp to take over before the arrow comes back.
+  const HANDOFF_WAIT = 3000
+
   const buildMessage = (form: HTMLFormElement) => {
     const topic = form.querySelector<HTMLInputElement>('input[name="topic"]:checked')
     const name = form.querySelector<HTMLInputElement>('[data-intake-name]')?.value.trim()
@@ -136,6 +141,8 @@ const isConsentLink = (part: string): part is keyof typeof consentLinks => Objec
       const status = form.querySelector<HTMLElement>('[data-intake-status]')
       const retry = form.querySelector<HTMLAnchorElement>('[data-intake-retry]')
       const phone = form.dataset.whatsappPhone
+      const arrow = form.querySelector<HTMLElement>('[data-intake-submit] [data-arrow-exchange]')
+      const dots = form.querySelector<HTMLElement>('[data-intake-progress]')
 
       if (!fallback || !handoff || !status || !retry || !phone) return
 
@@ -143,7 +150,65 @@ const isConsentLink = (part: string): part is keyof typeof consentLinks => Objec
         retry.href = `https://wa.me/${phone}?text=${encodeURIComponent(buildMessage(form))}`
       }
 
-      form.addEventListener('input', updateRetry)
+      let handoffWatch: AbortController | undefined
+      let handoffTimer = 0
+
+      // The button's dots say only what the page can see: pending while WhatsApp opens, and a check
+      // once it has. Nothing here knows whether the message was sent. No status brings the arrow back.
+      const showHandoff = (state?: 'pending' | 'success') => {
+        if (!arrow || !dots) return
+
+        if (state) dots.dataset.status = state
+
+        dots.hidden = !state
+
+        arrow.hidden = Boolean(state)
+      }
+
+      const stopWatching = () => {
+        handoffWatch?.abort()
+
+        window.clearTimeout(handoffTimer)
+      }
+
+      // WhatsApp opens in another tab or app, which hides this page or takes its focus. Browsers
+      // don't report a blocked tab, so without either signal the help under the button stays.
+      const watchHandoff = () => {
+        stopWatching()
+
+        handoffWatch = new AbortController()
+
+        const { signal } = handoffWatch
+
+        const confirmOpened = () => {
+          stopWatching()
+
+          showHandoff('success')
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) confirmOpened()
+        }, { signal })
+
+        window.addEventListener('blur', confirmOpened, { signal })
+
+        handoffTimer = window.setTimeout(() => {
+          stopWatching()
+
+          showHandoff()
+        }, HANDOFF_WAIT)
+
+        showHandoff('pending')
+      }
+
+      form.addEventListener('input', () => {
+        updateRetry()
+
+        // An edited draft hasn't been handed over yet.
+        stopWatching()
+
+        showHandoff()
+      })
 
       form.addEventListener('submit', event => {
         event.preventDefault()
@@ -154,6 +219,8 @@ const isConsentLink = (part: string): part is keyof typeof consentLinks => Objec
         handoff.hidden = false
 
         status.textContent = getIntakeStatus(form.dataset.intakeLocale === 'es' ? 'es' : 'en')
+
+        watchHandoff()
 
         window.open(retry.href, '_blank', 'noopener,noreferrer')
       })

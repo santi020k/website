@@ -131,9 +131,10 @@ test('Resume print keeps inline roles and a compact impact list', async ({ page 
     await expect(entry.locator('[data-resume-role-separator]')).toBeVisible()
     await expect(entry.locator('[data-resume-stack]')).toBeHidden()
     await expect(entry.getByRole('list')).toHaveCSS('list-style-type', 'disc')
+    // Entries stay whole and flow on, so no page ends early with room to spare.
     await expect(entry).toHaveCSS('break-inside', 'avoid')
+    await expect(entry).toHaveCSS('break-before', 'auto')
   }
-  await expect(entries.nth(2)).toHaveCSS('break-before', 'page')
   const community = page.locator('[data-resume-community-entry]')
 
   await expect(community).toHaveCount(1)

@@ -14,7 +14,7 @@ const copy = {
   sourceHash: z.string().regex(/^[\da-f]{12}$/u)
 }
 
-export const postTranslationSchema = z.strictObject(copy)
+export const postTranslationSchema = z.strictObject({ ...copy, seoDescription: text.optional() })
 
 export const projectTranslationSchema = z.strictObject({
   ...copy,

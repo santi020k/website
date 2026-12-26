@@ -1,0 +1,483 @@
+diff --git a/components/BackToTop.astro b/components/BackToTop.astro
+index f87d8d4..6a9e296 100644
+--- a/components/BackToTop.astro
++++ b/components/BackToTop.astro
+@@ -12,5 +12,8 @@ interface Props extends HTMLAttributes<'button'> {
+   /** CSS selector focused after activation, and before a focused button hides (for example `#main`). */
+   focusTarget?: string
+-  /** Scroll distance in pixels after which the button appears. Omit to keep it always visible. */
++  /**
++   * Scroll distance in pixels after which the button appears, fixed to the bottom end corner unless
++   * your styles place it elsewhere. Omit to keep it always visible where you write it.
++   */
+   revealAfter?: number
+ }
+diff --git a/components/DotField.astro b/components/DotField.astro
+new file mode 100644
+index 0000000..5bd3705
+--- /dev/null
++++ b/components/DotField.astro
+@@ -0,0 +1,49 @@
++---
++import type { HTMLAttributes } from 'astro/types'
++
++import '../styles/foundation.css'
++import '../styles/components/dot-field.css'
++
++import { type LumenDotDensity, type LumenDotTone, resolveLumenAstroProps } from '@santi020k/lumen-core'
++
++interface Props extends HTMLAttributes<'div'> {
++  /** Fills the parent and stays behind its content instead of wrapping content of its own. */
++  backdrop?: boolean
++  /** Keeps dots away from text and pictures. */
++  calm?: boolean
++  class?: string | null
++  className?: string
++  density?: LumenDotDensity
++  /** Lets the pointer push dots and clicks send ripples. */
++  interactive?: boolean
++  tone?: LumenDotTone
++}
++
++const {
++  backdrop = false,
++  calm = true,
++  class: classProp = '',
++  className = '',
++  density = 'medium',
++  interactive = true,
++  tone = 'brand',
++  ...rest
++} = Astro.props
++
++const { classList, passthrough } = resolveLumenAstroProps(rest, ['ui-dot-field'], classProp, className)
++---
++
++<div
++  class:list={classList}
++  data-backdrop={backdrop ? '' : undefined}
++  data-calm={String(calm)}
++  data-density={density}
++  data-interactive={String(interactive)}
++  data-slot="dot-field"
++  data-tone={tone}
++  data-ui-dots="field"
++  {...passthrough}
++>
++  <span aria-hidden="true" class="ui-dot-field__dots" data-slot="dot-field-dots"></span>
++  <slot />
++</div>
+diff --git a/components/DotShape.astro b/components/DotShape.astro
+new file mode 100644
+index 0000000..db47c85
+--- /dev/null
++++ b/components/DotShape.astro
+@@ -0,0 +1,47 @@
++---
++import type { HTMLAttributes } from 'astro/types'
++
++import '../styles/foundation.css'
++import '../styles/components/dot-shape.css'
++
++import { type LumenDotTone, normalizeLumenDotCount, resolveLumenAstroProps } from '@santi020k/lumen-core'
++
++interface Props extends HTMLAttributes<'span'> {
++  class?: string | null
++  className?: string
++  /** Exact number of dots, for example to show a count of people. Defaults to what the size needs. */
++  count?: number
++  /** Lets the pointer push the dots apart. */
++  interactive?: boolean
++  /** Names the shape. Needed for an SVG; text already names itself. */
++  label?: string
++  /** Text to draw in dots. Omit it and place one inline `<svg>` in the slot to draw a mark. */
++  text?: string
++  tone?: LumenDotTone
++}
++
++const {
++  class: classProp = '',
++  className = '',
++  count,
++  interactive = true,
++  label,
++  text,
++  tone = 'brand',
++  ...rest
++} = Astro.props
++
++const { classList, passthrough } = resolveLumenAstroProps(rest, ['ui-dot-shape'], classProp, className)
++---
++
++<span
++  aria-label={label}
++  class:list={classList}
++  data-count={normalizeLumenDotCount(count)}
++  data-interactive={interactive ? '' : undefined}
++  data-slot="dot-shape"
++  data-tone={tone}
++  data-ui-dots="shape"
++  role={label === undefined ? undefined : 'img'}
++  {...passthrough}
++>{text === undefined ? <slot /> : <span class="ui-dot-shape__text" data-slot="dot-shape-text">{text}</span>}</span>
+diff --git a/components/DotStatus.astro b/components/DotStatus.astro
+new file mode 100644
+index 0000000..48610f6
+--- /dev/null
++++ b/components/DotStatus.astro
+@@ -0,0 +1,64 @@
++---
++import type { HTMLAttributes } from 'astro/types'
++
++import '../styles/foundation.css'
++import '../styles/components/dot-status.css'
++
++import {
++  createLumenDotStatusModel,
++  type LumenDotStatus,
++  type LumenDotStatusPattern,
++  type LumenDotStatusSize,
++  type LumenDotStatusTone,
++  resolveLumenAstroProps
++} from '@santi020k/lumen-core'
++
++interface Props extends HTMLAttributes<'span'> {
++  class?: string | null
++  className?: string
++  /** Announced text for the current status. Without it the indicator is decorative. */
++  label?: string
++  pattern?: LumenDotStatusPattern
++  size?: LumenDotStatusSize
++  status?: LumenDotStatus
++  /** `inherit` uses the text color, for buttons and other colored surfaces. */
++  tone?: LumenDotStatusTone
++}
++
++const {
++  class: classProp = '',
++  className = '',
++  label,
++  pattern = 'ripple',
++  size = 'md',
++  status = 'pending',
++  tone = 'semantic',
++  ...rest
++} = Astro.props
++
++const { grid, groups, steps } = createLumenDotStatusModel({ pattern, size })
++const { classList, passthrough } = resolveLumenAstroProps(rest, ['ui-dot-status'], classProp, className)
++---
++
++<span
++  class:list={classList}
++  data-pattern={pattern}
++  data-size={size}
++  data-slot="dot-status"
++  data-status={status}
++  data-tone={tone}
++  {...passthrough}
++>
++  <svg aria-hidden="true" focusable="false" style={{ '--ui-dot-steps': steps }} viewBox={`0 0 ${grid} ${grid}`}>
++    {groups.map(group => (
++      <path
++        d={group.d}
++        data-error={group.error ? '' : undefined}
++        data-rest={group.step < 0 ? '' : undefined}
++        data-success={group.success ? '' : undefined}
++        style={{ '--ui-dot-step': group.step }}
++      />
++    ))}
++  </svg>
++  {label !== undefined && <span class="ui-sr-only" role="status">{label}</span>}
++</span>
+diff --git a/components/DotSurface.astro b/components/DotSurface.astro
+new file mode 100644
+index 0000000..67e9607
+--- /dev/null
++++ b/components/DotSurface.astro
+@@ -0,0 +1,34 @@
++---
++import type { HTMLAttributes } from 'astro/types'
++
++import '../styles/foundation.css'
++import '../styles/components/dot-surface.css'
++
++import { type LumenDotSurfaceStatus, type LumenDotTone, resolveLumenAstroProps } from '@santi020k/lumen-core'
++
++interface Props extends HTMLAttributes<'div'> {
++  class?: string | null
++  className?: string
++  /** Text for assistive technology that says what the surface is doing, such as "Adding card". */
++  label?: string
++  /** `pending` scatters the surface, `ready` settles it into its content, `error` settles it in the danger color. */
++  status?: LumenDotSurfaceStatus
++  tone?: LumenDotTone
++}
++
++const { class: classProp = '', className = '', label, status = 'pending', tone = 'brand', ...rest } = Astro.props
++
++const { classList, passthrough } = resolveLumenAstroProps(rest, ['ui-dot-surface'], classProp, className)
++---
++
++<div
++  class:list={classList}
++  data-slot="dot-surface"
++  data-status={status}
++  data-tone={tone}
++  data-ui-dots="surface"
++  {...passthrough}
++>
++  <div class="ui-dot-surface__content" data-slot="dot-surface-content"><slot /></div>
++  <span class="ui-sr-only" data-slot="dot-surface-status" role="status">{label}</span>
++</div>
+diff --git a/components/MotionToggle.astro b/components/MotionToggle.astro
+new file mode 100644
+index 0000000..df9f36b
+--- /dev/null
++++ b/components/MotionToggle.astro
+@@ -0,0 +1,44 @@
++---
++import type { HTMLAttributes } from 'astro/types'
++
++import '../styles/foundation.css'
++import '../styles/components/motion-toggle.css'
++
++import { lumenMotionStorageKey, resolveLumenAstroProps } from '@santi020k/lumen-core'
++
++import Icon from './Icon.astro'
++
++interface Props extends HTMLAttributes<'button'> {
++  class?: string | null
++  className?: string
++  /** Accessible name. It stays the same in both states, because the pressed state carries the change. */
++  label?: string
++  /** localStorage key for the visitor's choice. */
++  storageKey?: string
++}
++
++const {
++  class: classProp = '',
++  className = '',
++  label = 'Pause motion',
++  storageKey = lumenMotionStorageKey,
++  type = 'button',
++  ...rest
++} = Astro.props
++
++const { classList, passthrough } = resolveLumenAstroProps(rest, ['ui-motion-toggle'], classProp, className)
++---
++
++<button
++  aria-pressed="false"
++  class:list={classList}
++  data-slot="motion-toggle"
++  data-storage-key={storageKey}
++  data-ui-motion-toggle
++  type={type}
++  {...passthrough}
++>
++  <span class="ui-sr-only">{label}</span>
++  <Icon aria-hidden="true" class="ui-motion-toggle__pause" data-slot="motion-toggle-pause" name="pause" />
++  <Icon aria-hidden="true" class="ui-motion-toggle__play" data-slot="motion-toggle-play" name="play" />
++</button>
+diff --git a/components/WorldMap.astro b/components/WorldMap.astro
+index 098738d..4cef456 100644
+--- a/components/WorldMap.astro
++++ b/components/WorldMap.astro
+@@ -29,5 +29,6 @@ interface Props extends HTMLAttributes<'figure'> {
+   zoomable?: boolean
+   zoomLabels?: Partial<LumenWorldMapZoomLabels>
+-  animated?: boolean
++  /** `assemble` gathers dots into the countries once and sends a ripple from each chosen country. */
++  animated?: boolean | 'assemble'
+   caption?: string
+   class?: string | null
+@@ -86,4 +87,5 @@ const { classList, passthrough } = resolveLumenAstroProps(rest, ['ui-world-map']
+   data-interactive={String(interactive)}
+   data-slot="world-map"
++  data-ui-dots={animated === 'assemble' ? 'map' : undefined}
+   data-ui-world-map
+   data-initial-view={initialView}
+diff --git a/runtime/controllers/dots.ts b/runtime/controllers/dots.ts
+new file mode 100644
+index 0000000..d0f1afe
+--- /dev/null
++++ b/runtime/controllers/dots.ts
+@@ -0,0 +1,30 @@
++import { bindLumenDots } from '@santi020k/lumen-core/dots'
++
++import { queryScope } from '../scope.js'
++
++const cleanups = new Map<HTMLElement, () => void>()
++
++/**
++ * Draws every Astro dot component in scope once and releases the ones that left the document. Only
++ * Astro markup carries `data-ui-dots`; React and Elements bind their own roots.
++ */
++const init = (scope: ParentNode): void => {
++  for (const [root, cleanup] of cleanups) {
++    if (root.isConnected) continue
++
++    cleanup()
++
++    cleanups.delete(root)
++  }
++
++  for (const root of queryScope(scope, '[data-ui-dots]'))
++    if (!cleanups.has(root)) cleanups.set(root, bindLumenDots(root))
++}
++
++const cleanup = (): void => {
++  for (const release of cleanups.values()) release()
++
++  cleanups.clear()
++}
++
++export const runtimeController = { cleanup, init }
+diff --git a/runtime/controllers/motion-toggle.ts b/runtime/controllers/motion-toggle.ts
+new file mode 100644
+index 0000000..005cc6c
+--- /dev/null
++++ b/runtime/controllers/motion-toggle.ts
+@@ -0,0 +1,77 @@
++import {
++  commitLumenMotionPause,
++  isLumenMotionPaused,
++  observeLumenMotionPause,
++  restoreLumenMotionPause
++} from '@santi020k/lumen-core'
++
++import { queryScope } from '../scope.js'
++
++const selector = '[data-ui-motion-toggle]'
++const boundControls = new Map<HTMLElement, AbortController>()
++const observedRoots = new Map<HTMLElement, () => void>()
++
++const syncControls = (root: HTMLElement): void => {
++  const paused = String(isLumenMotionPaused(root))
++
++  for (const control of root.ownerDocument.querySelectorAll(selector)) control.setAttribute('aria-pressed', paused)
++}
++
++const init = (scope: ParentNode): void => {
++  for (const [control, abort] of boundControls) {
++    if (control.isConnected) continue
++
++    abort.abort()
++
++    boundControls.delete(control)
++  }
++
++  for (const control of queryScope(scope, selector)) {
++    const root = control.ownerDocument.documentElement
++
++    // A page swap replaces the root's attributes, so every run puts the saved pause back.
++    restoreLumenMotionPause(root, { storageKey: control.dataset.storageKey })
++
++    syncControls(root)
++
++    // The root is the source of truth, so toggles from every adapter agree.
++    if (!observedRoots.has(root))
++      observedRoots.set(
++        root,
++        observeLumenMotionPause(root, () => {
++          syncControls(root)
++        })
++      )
++
++    if (boundControls.has(control)) continue
++
++    const abort = new AbortController()
++
++    boundControls.set(control, abort)
++
++    control.addEventListener(
++      'click',
++      event => {
++        if (event.defaultPrevented) return
++
++        commitLumenMotionPause(root, !isLumenMotionPaused(root), {
++          source: control,
++          storageKey: control.dataset.storageKey
++        })
++      },
++      { signal: abort.signal }
++    )
++  }
++}
++
++const cleanup = (): void => {
++  for (const abort of boundControls.values()) abort.abort()
++
++  boundControls.clear()
++
++  for (const stop of observedRoots.values()) stop()
++
++  observedRoots.clear()
++}
++
++export const runtimeController = { cleanup, init }
+diff --git a/runtime/features.ts b/runtime/features.ts
+index 3046946..df850f0 100644
+--- a/runtime/features.ts
++++ b/runtime/features.ts
+@@ -511,4 +511,14 @@ export const runtimeFeatures: readonly LumenRuntimeFeature[] = [
+       }))
+   },
++  {
++    name: 'dots',
++    selector: '[data-ui-dots]',
++    load: () => import('./controllers/dots.js').then(m => m.runtimeController)
++  },
++  {
++    name: 'motion-toggle',
++    selector: '[data-ui-motion-toggle]',
++    load: () => import('./controllers/motion-toggle.js').then(m => m.runtimeController)
++  },
+   {
+     name: 'marquee-velocity',
+diff --git a/styles/components/dot-field.css b/styles/components/dot-field.css
+new file mode 100644
+index 0000000..18d680e
+--- /dev/null
++++ b/styles/components/dot-field.css
+@@ -0,0 +1,3 @@
++/* Generated by scripts/generate-component-css.mjs; edit canonical CSS and registry/web-css.json. */
++@layer theme, base, lumen.tokens, lumen.base, components, lumen.components, lumen.glass, utilities;
++@import "@santi020k/lumen-core/styles/components/dot-field.css";
+diff --git a/styles/components/dot-shape.css b/styles/components/dot-shape.css
+new file mode 100644
+index 0000000..38a2e26
+--- /dev/null
++++ b/styles/components/dot-shape.css
+@@ -0,0 +1,3 @@
++/* Generated by scripts/generate-component-css.mjs; edit canonical CSS and registry/web-css.json. */
++@layer theme, base, lumen.tokens, lumen.base, components, lumen.components, lumen.glass, utilities;
++@import "@santi020k/lumen-core/styles/components/dot-shape.css";
+diff --git a/styles/components/dot-status.css b/styles/components/dot-status.css
+new file mode 100644
+index 0000000..16e6051
+--- /dev/null
++++ b/styles/components/dot-status.css
+@@ -0,0 +1,3 @@
++/* Generated by scripts/generate-component-css.mjs; edit canonical CSS and registry/web-css.json. */
++@layer theme, base, lumen.tokens, lumen.base, components, lumen.components, lumen.glass, utilities;
++@import "@santi020k/lumen-core/styles/components/dot-status.css";
+diff --git a/styles/components/dot-surface.css b/styles/components/dot-surface.css
+new file mode 100644
+index 0000000..2fbd42c
+--- /dev/null
++++ b/styles/components/dot-surface.css
+@@ -0,0 +1,3 @@
++/* Generated by scripts/generate-component-css.mjs; edit canonical CSS and registry/web-css.json. */
++@layer theme, base, lumen.tokens, lumen.base, components, lumen.components, lumen.glass, utilities;
++@import "@santi020k/lumen-core/styles/components/dot-surface.css";
+diff --git a/styles/components/motion-toggle.css b/styles/components/motion-toggle.css
+new file mode 100644
+index 0000000..beb12cf
+--- /dev/null
++++ b/styles/components/motion-toggle.css
+@@ -0,0 +1,3 @@
++/* Generated by scripts/generate-component-css.mjs; edit canonical CSS and registry/web-css.json. */
++@layer theme, base, lumen.tokens, lumen.base, components, lumen.components, lumen.glass, utilities;
++@import "@santi020k/lumen-core/styles/components/motion-toggle.css";

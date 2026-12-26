@@ -15,8 +15,17 @@ import { ogManifest } from '@/data/og-manifest'
 import { getFeedPath, getLocale, hasTranslation, localeLanguage, localeOg, localizePath, stripLocale } from '@/i18n'
 import { collectionTranslator } from '@/i18n/collection-copy'
 import { pageTranslator } from '@/i18n/page-copy'
-import { AUTHOR_JOB_TITLE, createSchemaEntityId, sameAsProfiles, siteConfig } from '@/site.config'
+import {
+  AUTHOR_JOB_TITLE,
+  authorAddress,
+  authorLanguages,
+  createAuthorSchema,
+  createSchemaEntityId,
+  sameAsProfiles,
+  siteConfig
+} from '@/site.config'
 import type { SiteMeta } from '@/types/site'
+import { getProfileImageUrl } from '@/utils/profile-image'
 import { createSeoDescription, createSeoTitle, serializeStructuredData } from '@/utils/seo'
 import { getSocialImageURL } from '@/utils/social-image'
 
@@ -110,6 +119,7 @@ const transform = (tags: readonly MetadataTag[]) =>
 
 const structuredDataJsonLd = structuredData ? serializeStructuredData(structuredData) : null
 const isHomePage = basePath === '/'
+const profileImageUrl = await getProfileImageUrl(Astro.site)
 
 const websiteJsonLd = serializeJsonLd(
   webSiteSchema(
@@ -226,9 +236,13 @@ const breadcrumbsJsonLd =
   set:html={serializeJsonLd(personSchema({
     id: createSchemaEntityId('person', Astro.site),
     name: siteConfig.author,
-    url: new URL(localizePath('/about/', locale), Astro.site ?? 'https://santi020k.com/').href
+    // One address for both languages, because the node keeps one @id.
+    url: createAuthorSchema(Astro.site).url
   }, {
     alternateName: 'santi020k',
+    image: profileImageUrl,
+    address: authorAddress,
+    knowsLanguage: authorLanguages,
     jobTitle: locale === 'es' ? tPage('page.engineeringLeaderAndFullStackArchitect') : AUTHOR_JOB_TITLE,
     description: locale === 'es' ? tPage('page.santiagoMolinaKnownOnlineAsSanti020k') : siteConfig.description,
     sameAs: sameAsProfiles,

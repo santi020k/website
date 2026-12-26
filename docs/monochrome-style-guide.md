@@ -23,17 +23,17 @@ decoration is limited to fine rules, parenthetical labels, and one curve.
 The site uses Lumen’s named santi020k palettes. `src/styles/partials/tokens.css` deepens
 light-mode ink for poster-scale type.
 
-| Role | Light | Dark |
-| --- | --- | --- |
-| `--canvas` | `#fafafa` | `#141414` |
-| `--surface` (stage) | whitesmoke, 95% | 12% |
-| `--line` | 87% | 22% |
-| `--ink` | `#0a0a0a` | 78% gray |
-| `--brand` | `265 39% 45%` | `260 77% 79%` |
-| `--accent` | `265 40% 43%` | `260 77% 79%` |
-| `--brand-solid` | `265 43% 39%` | `263 38% 45%` |
-| `--success` | `146 37% 30%` | `147 24% 62%` |
-| `--warning` | `34 64% 31%` | `36 52% 64%` |
+| Role                | Light           | Dark          |
+| ------------------- | --------------- | ------------- |
+| `--canvas`          | `#fafafa`       | `#141414`     |
+| `--surface` (stage) | whitesmoke, 95% | 12%           |
+| `--line`            | 87%             | 22%           |
+| `--ink`             | `#0a0a0a`       | 78% gray      |
+| `--brand`           | `265 39% 45%`   | `260 77% 79%` |
+| `--accent`          | `265 40% 43%`   | `260 77% 79%` |
+| `--brand-solid`     | `265 43% 39%`   | `263 38% 45%` |
+| `--success`         | `146 37% 30%`   | `147 24% 62%` |
+| `--warning`         | `34 64% 31%`    | `36 52% 64%`  |
 
 The footer and other night sections keep the site's own night tokens (`#0a0a0a`), whatever the
 page theme; on dark pages they sit a step darker than the canvas.
@@ -45,13 +45,13 @@ Inter Variable with optical sizing (`opsz`) and weight axes, served locally from
 Montserrat stays as the fallback for other scripts. Social images use static Inter instances
 (see [Social cards](#social-cards)).
 
-| Role | Size | Weight | Tracking |
-| --- | --- | --- | --- |
-| Home name (wide) | `min(12.25 × --mono-rem, 11.5cqi)` | 600 | −0.06em, line height 0.8 |
-| Display titles (`mono-title`) | 3–7.5rem | 600 | −0.05em, line height 0.92 |
-| Statements (`mono-statement`) | 1.75–3.25rem | 500 | −0.035em |
-| Labels (`mono-kicker`) | 0.8125rem | 500 | −0.005em |
-| Body | 0.875–0.9375rem | 400 | −0.006em |
+| Role                          | Size                               | Weight | Tracking                  |
+| ----------------------------- | ---------------------------------- | ------ | ------------------------- |
+| Home name (wide)              | `min(12.25 × --mono-rem, 11.5cqi)` | 600    | −0.06em, line height 0.8  |
+| Display titles (`mono-title`) | 3–7.5rem                           | 600    | −0.05em, line height 0.92 |
+| Statements (`mono-statement`) | 1.75–3.25rem                       | 500    | −0.035em                  |
+| Labels (`mono-kicker`)        | 0.8125rem                          | 500    | −0.005em                  |
+| Body                          | 0.875–0.9375rem                    | 400    | −0.006em                  |
 
 Display sizes use container units so enlarged text and narrow screens never clip a
 word. Heading tracking on v5 routes was scaled by 0.62 when the typeface changed.
@@ -156,10 +156,13 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   end of the page even when the footer is shorter than the viewport. A faint rim keeps the arc legible over night
   sections. Reduced motion, no JavaScript, and short pages whose footer is visible on load
   get the settled footer; keyboard focus inside it settles the content, so a focused link
-  is never clipped.
+  is never clipped. Lumen's `MotionToggle` sits beside the version and pauses every animation on
+  the site (see [Pausing motion](#pausing-motion)).
 - **Zero** is the felt ferret holding the violet underscore from the terminal mark.
   On the 404 page he peeks through the zero. The numerals are charcoal in the light
-  theme and neutral gray in the dark theme. The heading keeps the complete number
+  theme and neutral gray in the dark theme. Loose dots (Lumen's `DotShape`) gather into the
+  number first, then fade as he looks out; without JavaScript, with motion held still, and in
+  forced colors he is there from the start. The heading keeps the complete number
   for screen readers, print, and forced colors. In the
   footer he sleeps beside the résumé link. He appears beside “Zero results” only
   when a search returns no matches. He also hides behind the back-to-top button: he peeks
@@ -269,6 +272,21 @@ sections pan in menu order while the brand dot glides to the chosen link, opened
 over the page they came from, and going back reverses the move. All of it is progressive:
 content is fully visible without JavaScript and with reduced motion, and a greeting that never
 lifts is cleared by its failsafe.
+
+### Pausing motion
+
+The footer's `MotionToggle` marks the root with `data-ui-motion="reduce"` and saves the choice as
+`lumen-motion` in local storage. `ThemeProvider.astro` applies it before the first paint and
+carries it across client navigation, and Lumen stops every CSS animation and transition. The rest
+is the site's part:
+
+- Scripts use `src/utils/motion-preference.ts`: `prefersReducedMotion()` covers the system setting
+  and the pause, and `onMotionToggle()` starts or stops a scene when the visitor changes their mind.
+- CSS that gives a scene more room to scroll (pinned stages, the home shelf and flight) adds
+  `:root:not([data-ui-motion="reduce"])`, so a paused page never leaves a long, empty track.
+
+A paused page looks like the reduced-motion one. The toggle hides when the system already reduces
+motion.
 
 ## Work
 
@@ -439,7 +457,8 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   contacts under the column marks. It has a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for
   the greeting and skips client navigation and reduced motion.
 - Every content route closes the same way: the last sheet takes `data-mono-sheet-end` and
-  hangs into `MonoContact`, and the footer rises over the panel. That covers the blog and its
+  hangs into `MonoContact`, and the footer rises over the panel. Only home passes `dots`, which
+  puts one violet `DotField` behind the panel. Keep one large field of dots per page. That covers the blog and its
   topics and series, articles, technologies, history, travel and its countries, `/work/`,
   and the case studies. On articles the after-sheet (related posts, newsletter, explore)
   continues the sheet with a flat top, so it carries the lower arc instead; articles hide

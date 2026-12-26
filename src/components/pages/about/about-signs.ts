@@ -3,6 +3,8 @@
  * phone column alike. Without JavaScript or with reduced motion the logos are lit from the start
  * (styles/pages/about.css).
  */
+import { isMotionPaused, onMotionToggle, prefersReducedMotion } from '@/utils/motion-preference'
+
 let observer: IntersectionObserver | null = null
 
 /** Most of the panel is on screen, or it fills most of a screen that is too short to hold it. */
@@ -17,7 +19,7 @@ const stop = () => {
 const start = () => {
   stop()
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (prefersReducedMotion()) return
 
   const arrivals = new IntersectionObserver(
     entries => {
@@ -44,7 +46,12 @@ const start = () => {
 }
 
 document.addEventListener('astro:page-load', start)
-document.addEventListener('astro:before-swap', stop)
+// A pause lights the signs that were still waiting, as reduced motion does from the start.
+onMotionToggle(() => {
+  if (!isMotionPaused()) return
 
-// Keeps the names above local to this file.
-export {}
+  stop()
+
+  for (const sign of document.querySelectorAll('[data-sign="waiting"]')) sign.setAttribute('data-sign', 'lit')
+})
+document.addEventListener('astro:before-swap', stop)

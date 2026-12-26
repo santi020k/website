@@ -1,9 +1,10 @@
 ---
 title: "Un comando de calidad para repositorios con varios lenguajes"
 description: "Cómo construí una CLI nativa que coordina analizadores de Rust, Swift, Android, Kotlin, JavaScript y Astro sin perder las fortalezas de cada ecosistema."
+seoDescription: "Cómo construí una CLI nativa que coordina analizadores de Rust, Swift, Android, Kotlin, JavaScript y Astro sin perder las fortalezas de cada ecosistema."
 coverImage:
   alt: "Un botón grande se conecta mediante líneas cian con seis pedestales, cada uno con una herramienta de forma distinta"
-sourceHash: "25a2944ac8e4"
+sourceHash: "3a947ff7954c"
 ---
 
 <!-- cspell:words Clippy detekt ktlint SARIF -->

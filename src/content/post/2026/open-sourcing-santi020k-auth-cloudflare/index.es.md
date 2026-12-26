@@ -1,10 +1,11 @@
 ---
 title: "Abrir el código de autenticación sin compartir cuentas"
 description: "Por qué hice público @santi020k/auth-cloudflare, cómo reutiliza políticas de códigos por correo y passkeys entre aplicaciones, y dónde termina ese límite compartido."
+seoDescription: "Por qué hice público @santi020k/auth-cloudflare, cómo reutiliza políticas de códigos y passkeys entre aplicaciones y dónde termina ese límite."
 cardDescription: "Una base reutilizable de autenticación para aplicaciones Cloudflare, con códigos por correo, passkeys y cuentas separadas para cada producto."
 coverImage:
   alt: "Tres arcos idénticos sobre bases separadas, cada uno con su propia caja cerrada, unidos por líneas verdes a una plantilla de vidrio con forma de arco sobre ellos"
-sourceHash: "902fc5dacb45"
+sourceHash: "2664a8f93403"
 ---
 
 Hoy hice público el repositorio [`santi020k/auth`](https://github.com/santi020k/auth) y publiqué [`@santi020k/auth-cloudflare`](https://www.npmjs.com/package/@santi020k/auth-cloudflare) como paquete experimental `0.x`.

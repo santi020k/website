@@ -58,6 +58,11 @@
   background: radial-gradient(closest-side, hsl(250 90% 70% / 0.2), transparent);
 }
 
+/* The home page's dot field sits over the glow and under the copy, in the panel's violet. */
+[data-mono-contact-dots] {
+  --ui-dot-tone: 262 87% 76%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-mono-contact-glow] span {
     animation: mono-contact-drift 22s ease-in-out infinite alternate;

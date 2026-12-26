@@ -538,6 +538,14 @@ export const collectionMessages = {
   },
   'technology.collection': { en: '{name} technologies', es: 'Tecnologías de {name}' },
   'technology.title': { en: '{technology} · Technology', es: '{technology} · Tecnología' },
+  'technology.seoTitle': {
+    en: '{technology} projects by Santiago Molina',
+    es: '{technology}: proyectos de Santiago Molina'
+  },
+  'technology.indexSeoTitle': {
+    en: 'Santiago Molina — Capabilities & Technologies',
+    es: 'Santiago Molina — Capacidades y tecnologías'
+  },
   'collection.viewGithub': { en: 'View GitHub', es: 'Ver GitHub' },
   'collection.viewProductPreviews': { en: 'View product previews', es: 'Ver imágenes del producto' },
   'collection.viewWorkHistory': { en: 'View work history', es: 'Ver trayectoria laboral' },

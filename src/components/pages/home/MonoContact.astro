@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import DotField from '@santi020k/lumen-astro/components/DotField'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import SplitText from '@santi020k/lumen-astro/components/SplitText'
 import { splitLumenText } from '@santi020k/lumen-core'
@@ -14,12 +15,14 @@ import { pageTranslator } from '@/i18n/page-copy'
 import { siteConfig } from '@/site.config'
 
 interface Props {
+  /** Draws one dot field behind the panel; the home page closes on it. */
+  dots?: boolean
   /** A page that already shows the default portrait can close on another photograph. */
   portrait?: ImageMetadata | undefined
   portraitAlt?: string | undefined
 }
 
-const { portrait = DefaultPortrait, portraitAlt } = Astro.props
+const { dots = false, portrait = DefaultPortrait, portraitAlt } = Astro.props
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 const title = t('home.mono.contact.title')
@@ -31,6 +34,7 @@ const periodOffset = splitLumenText(titleWords, { by: 'char' }).count
 
 <section data-mono-contact aria-labelledby="home-contact-heading" data-home-contact>
   <div aria-hidden="true" data-mono-contact-glow><span /><span /><span /></div>
+  {dots && <DotField backdrop data-mono-contact-dots />}
   <div class="mono-shell" data-mono-contact-inner>
     <p class="mono-kicker" data-mono-contact-kicker><span class="mono-label">{t('home.mono.contact.label')}</span></p>
     <h2 aria-label={title} id="home-contact-heading" data-mono-contact-title>

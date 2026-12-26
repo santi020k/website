@@ -5,6 +5,7 @@
  * is Lumen or CSS. Below 64rem, with reduced motion, or without JavaScript, the stage stays a
  * plain opening and the mosaic never loads.
  */
+import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
 import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
 
 const all = <T extends Element = HTMLElement>(selector: string, scope: ParentNode = document): T[] => [
@@ -109,7 +110,7 @@ const start = () => {
 
   const wrap = document.querySelector<HTMLElement>('[data-hero-pin]')
 
-  if (!wrap) return
+  if (!wrap || isMotionPaused()) return
 
   media = gsap.matchMedia()
   media.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
@@ -134,4 +135,5 @@ const start = () => {
 }
 
 document.addEventListener('astro:page-load', start)
+onMotionToggle(start)
 document.addEventListener('astro:before-swap', stop)

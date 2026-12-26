@@ -49,15 +49,22 @@ test.describe('Article code block copy button', () => {
 
     expect(copied).toBe(code)
     // Pretty Code inserts a space on empty lines; numbers must never enter the snippet.
-    expect(copied?.split('\n').map(line => line.trim() ? line : '').join('\n')).toBe([
-      'export const ORDER_STATUS = {',
-      '  approved: \'approved\',',
-      '  pendingReview: \'pending_review\',',
-      '  rejected: \'rejected\'',
-      '} as const',
-      '',
-      'export type OrderStatus = typeof ORDER_STATUS[keyof typeof ORDER_STATUS]'
-    ].join('\n'))
+    expect(
+      copied
+        ?.split('\n')
+        .map(line => (line.trim() ? line : ''))
+        .join('\n')
+    ).toBe(
+      [
+        'export const ORDER_STATUS = {',
+        "  approved: 'approved',",
+        "  pendingReview: 'pending_review',",
+        "  rejected: 'rejected'",
+        '} as const',
+        '',
+        'export type OrderStatus = typeof ORDER_STATUS[keyof typeof ORDER_STATUS]'
+      ].join('\n')
+    )
 
     await page.clock.fastForward(2000)
     await expect(button).toHaveAttribute('data-state', 'idle')
@@ -85,7 +92,9 @@ test.describe('Article code block copy button', () => {
     await expect(button).toHaveAttribute('title', errorLabel)
     await expect(button.getByText('Copy failed', { exact: true })).toBeVisible()
 
-    const cardEdge = await page.locator('.prose-santi [data-ui-code]').first()
+    const cardEdge = await page
+      .locator('.prose-santi [data-ui-code]')
+      .first()
       .evaluate(element => element.getBoundingClientRect().right)
     const buttonEdge = await button.evaluate(element => element.getBoundingClientRect().right)
 
@@ -100,7 +109,9 @@ test.describe('Article code block copy button', () => {
 
 test.describe('Package-manager Tab folio', () => {
   for (const outcome of ['resolve', 'reject'] as const) {
-    test(`keeps ${outcome === 'resolve' ? 'success' : 'failure'} feedback usable with enlarged mobile text`, async ({ page }) => {
+    test(`keeps ${outcome === 'resolve' ? 'success' : 'failure'} feedback usable with enlarged mobile text`, async ({
+      page
+    }) => {
       await stubClipboard(page, outcome)
       await page.setViewportSize({ height: 900, width: 320 })
       await page.goto('/blog/development-workflow-with-husky-for-next-js-eslint-and-vitest-integration/')
@@ -113,15 +124,18 @@ test.describe('Package-manager Tab folio', () => {
       const panel = card.getByRole('tabpanel')
       const button = panel.locator('[data-ui-code-copy]')
 
+      // A key press before the page script binds the button does nothing.
+      await expect(button).toHaveAttribute('data-ui-copy-button-bound', 'true')
       await page.clock.install()
       await button.focus()
       await page.keyboard.press('Enter')
       await expect(button).toHaveAttribute('data-state', outcome === 'resolve' ? 'copied' : 'error')
-      await expect(button).toHaveAccessibleName(outcome === 'resolve' ?
-        'Code copied to clipboard' :
-        'Could not copy code. Select and copy it manually.')
-      expect(await button.evaluate(element => getComputedStyle(element, '::after').content))
-        .toContain(outcome === 'resolve' ? 'Copied' : 'Copy failed')
+      await expect(button).toHaveAccessibleName(
+        outcome === 'resolve' ? 'Code copied to clipboard' : 'Could not copy code. Select and copy it manually.'
+      )
+      expect(await button.evaluate(element => getComputedStyle(element, '::after').content)).toContain(
+        outcome === 'resolve' ? 'Copied' : 'Copy failed'
+      )
       await expect(button).toBeFocused()
 
       const layout = await button.evaluate(element => {
@@ -145,8 +159,9 @@ test.describe('Package-manager Tab folio', () => {
       expect(layout.width).toBeGreaterThanOrEqual(44)
       expect(layout.height).toBeGreaterThanOrEqual(44)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-      expect(await page.evaluate(() => localStorage.getItem('code-copy-test-value')))
-        .toBe(outcome === 'resolve' ? 'pnpm add --save-dev husky lint-staged' : null)
+      expect(await page.evaluate(() => localStorage.getItem('code-copy-test-value'))).toBe(
+        outcome === 'resolve' ? 'pnpm add --save-dev husky lint-staged' : null
+      )
 
       await page.clock.fastForward(2000)
       await expect(button).toHaveAttribute('data-state', 'idle')
