@@ -271,6 +271,7 @@ const cloudflareBeacon =
 
       import { bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
 
+      import { prepareChapterSwap } from '@/components/pages/about/chapter-layout'
       import { finishOpeningsOnKeyboardFocus } from '@/utils/opening-focus'
       import { catchUpRevealsOnFastScroll } from '@/utils/reveal-catch-up'
       import { keepPressedRevealsInPlace } from '@/utils/reveal-press'
@@ -384,6 +385,7 @@ const cloudflareBeacon =
           // History traversal restores a saved position; other navigations to a
           // hash let the browser follow the fragment before after-swap.
           followsFragment = event.navigationType !== 'traverse' && event.to.hash !== ''
+          if (event.navigationType === 'traverse' || followsFragment) prepareChapterSwap(event)
 
           if (
             event.navigationType === 'traverse' &&

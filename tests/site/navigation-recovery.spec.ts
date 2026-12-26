@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test'
 
 import { requireValue } from '../helpers/assertions'
 import { waitForComponents } from '../helpers/rendering'
-import { restingTopOnPage } from '../helpers/scroll'
+import { restingScrollY, restingTopOnPage } from '../helpers/scroll'
 
 const filterSelector = '[data-blog-tag-filter]'
 
@@ -137,6 +137,42 @@ const expectRelatedTopicsContained = async (page: Page, href: string, scrollY: n
   expect(fit).toEqual({ overflows: false, contained: true, scrollY })
   await expect(related.locator(`a[href="${href}"]`)).toHaveCount(0)
   await expect(related.locator('[aria-current]')).toHaveCount(0)
+}
+
+for (const { prefix, reload } of [
+  { prefix: '', reload: false },
+  { prefix: '/es', reload: true }
+]) {
+  test(`Back restores the reading position below the About chapters on ${prefix}/about/`, async ({
+    page,
+    isMobile
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(`${prefix}/about/`)
+    await expect(progress(page)).toHaveClass(/is-complete/u)
+    if (!isMobile) await expect(page.locator('[data-about-chapters]')).toHaveAttribute('data-pinned', '')
+
+    // On desktop this link sits beyond the end of the page until the chapters reserve their travel.
+    const blog = page.locator(`[data-about-explore-link][href="${prefix}/blog/"]`)
+
+    await blog.evaluate(link => link.scrollIntoView({ behavior: 'instant', block: 'center' }))
+    await blog.focus()
+    const departure = await restingScrollY(page)
+
+    await expect(blog).toBeInViewport({ ratio: 1 })
+    await blog.press('Enter')
+    await expect(page).toHaveURL(`${prefix}/blog/`)
+    await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition')
+
+    // A reload removes the About module's listeners. The router still has to restore the same place.
+    if (reload) await page.reload()
+
+    await armNavigation(page)
+    await page.goBack()
+    await settleNavigation(page, departure)
+    await expectSettledPosition(page, departure)
+    await expect(blog).toBeInViewport({ ratio: 1 })
+  })
 }
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
