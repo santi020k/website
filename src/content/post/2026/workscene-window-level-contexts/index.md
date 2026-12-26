@@ -144,11 +144,11 @@ Workscene is a native app, but the complete product also includes:
 - accessibility and browser testing for the website
 - privacy-safe diagnostics
 
-The direct download and Homebrew cask were set up to install the same complete app. Update ownership followed the install method: Sparkle for direct installs, Homebrew for cask installs.
+The direct download and Homebrew cask install the same complete app. I designed update ownership to follow the install method: Sparkle for direct installs, Homebrew for cask installs.
 
 That detail was there to prevent two update systems from fighting over the same copy.
 
-I archived Workscene in December 2026, before its first public app release, so the download, Sparkle feed, and Homebrew cask never reached the public. The product site is still online and shows how far it got.
+I archived Workscene in December 2026 and published the finished app as a [free download](https://workscene.santi020k.com/#download). It has every feature unlocked, and leaves out the trial, license activation, iCloud sync, and Sparkle updates, because no more versions are planned.
 
 ## Context is more useful than application identity
 
