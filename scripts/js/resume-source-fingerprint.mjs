@@ -26,6 +26,8 @@ export const resumeSourcePaths = [
   'src/components/atoms/ArrowSprite.astro',
   'src/components/atoms/BackToTop.astro',
   'src/components/atoms/ButtonLink.astro',
+  'src/components/atoms/CoverSkeleton.astro',
+  'src/components/atoms/cover-skeleton.ts',
   'src/components/atoms/RollText.astro',
   'src/components/atoms/ThemeToggle.astro',
   'src/components/molecules/LanguageSwitcher.astro',

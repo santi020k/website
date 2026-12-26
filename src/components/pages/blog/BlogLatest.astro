@@ -36,7 +36,7 @@ const cover = coverSource
 
 <section id="blog-latest" class="mono-shell" aria-labelledby="blog-latest-heading" data-blog-latest>
   <a data-latest-link href={localizePath(getPostPath(post.id), locale)}>
-    <ScrollReveal animation="curtain" class="mono-frame" data-blog-latest-frame duration="scene">
+    <ScrollReveal animation="curtain" class="mono-frame" data-blog-latest-frame data-loading-cover duration="scene">
       {cover ?
         (
           <Picture

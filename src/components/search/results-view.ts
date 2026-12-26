@@ -1,3 +1,4 @@
+import { SKELETON_DELAY_MS, showCoverSkeleton } from '@/components/atoms/cover-skeleton'
 import { getLocale, localizePath } from '@/i18n'
 import type { SearchIndexEntry } from '@/types/search'
 import { prefersReducedMotion } from '@/utils/motion-preference'
@@ -144,7 +145,7 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
 
   a.setAttribute('data-site-search-result', '')
 
-  const thumbHost = document.createElement('span')
+  const thumbHost = document.createElement('div')
 
   thumbHost.setAttribute('data-site-search-thumb-frame', '')
 
@@ -217,6 +218,7 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
     picture.appendChild(img)
 
     thumbHost.append(placeholder, picture)
+    showCoverSkeleton(thumbHost)
   } else {
     const ph = document.createElement('span')
 
@@ -297,7 +299,7 @@ export const renderLoadingState = (results: HTMLElement, message: string) => {
     const rows = results.querySelector('[data-search-skeleton]')
 
     // Reserve space immediately, but skip the dots entirely for fast responses.
-    window.setTimeout(() => rows?.classList.remove('invisible'), 220)
+    window.setTimeout(() => rows?.classList.remove('invisible'), SKELETON_DELAY_MS)
   }
 
   const label = results.querySelector('[data-site-search-loading-label]')

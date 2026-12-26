@@ -320,6 +320,10 @@ composition and content reports belong in this repository. Security reports foll
 - Search pairs `Skeleton pattern="dots"` with a translated loading message. In the WhatsApp button
   the `DotStatus` check means that WhatsApp opened. The page can't tell whether the message was
   sent, and browsers don't report a blocked tab, so there is no cross.
+- `CoverSkeleton.astro` holds one template for slow project thumbnails and article covers.
+  Put `data-loading-cover` on a positioned frame with one image. Search adds the same static dots
+  to thumbnails as it draws results. The image keeps its dimensions, priority and native loading
+  behavior. The dots disappear on load or error.
 - `MotionToggle` in the footer pauses motion everywhere. Site scripts follow it through
   `src/utils/motion-preference.ts`.
 - Repeated card and content grids use Lumen `RevealGroup` for selector-loaded, tokenized motion

@@ -511,6 +511,8 @@ foot on the shared one, so the cover reads as a window between two curves.
   stays square under the bar. Without a cover, leave all three hang attributes off and the
   sheet rises over the stage as on every other studio page.
 - Articles run their 16:9 scene across the full width and fade its edges into the band.
+  On slow connections a small patch of motionless dots fades out toward the edges of the
+  empty frame. Project thumbnails use the same treatment on the main screen only.
   Case studies place a small identity mark over the introduction. `CaseCover` uses a 16:9 desktop
   viewport, a phone, or a pair of screens for product captures. The screens drift together
   with sharp edges and no zoom. Only the primary image gets high loading priority.

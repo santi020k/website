@@ -86,7 +86,7 @@ const cards = projects.map((project, index) => {
           <div data-project-card-media>
             <div data-project-card-scene data-phone={card.phone ? '' : undefined}>
               {card.screen && (
-                <div data-project-card-window>
+                <div class="relative isolate" data-project-card-window data-loading-cover>
                   <span data-project-card-bar><span /><span /><span /></span>
                   <Image
                     alt=""

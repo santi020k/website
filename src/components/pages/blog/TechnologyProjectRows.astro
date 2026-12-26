@@ -64,7 +64,7 @@ const rows = projects.map(project => {
       {rows.map(row => (
         <li>
           <a data-technology-project href={row.href}>
-            <ScrollReveal animation="curtain" class="mono-frame" data-technology-project-frame duration="scene">
+            <ScrollReveal animation="curtain" class="mono-frame" data-technology-project-frame data-loading-cover duration="scene">
               {row.cover ?
                 <Image alt="" loading="lazy" sizes="(min-width: 64rem) 18rem, 40vw" src={row.cover} widths={[320, 480, 640]} /> :
                 <span aria-hidden="true"><YearMark year={row.year} /></span>}
@@ -90,7 +90,7 @@ const rows = projects.map(project => {
         <li>
           <ScrollReveal animation="slide-up" duration="scene" style="--ui-reveal-distance: 2.5rem">
             <a data-technology-project href={row.href}>
-              <ScrollReveal animation="curtain" class="mono-frame" data-technology-project-frame duration="scene">
+              <ScrollReveal animation="curtain" class="mono-frame" data-technology-project-frame data-loading-cover duration="scene">
                 {row.cover ?
                   <Image alt="" loading="lazy" sizes="(min-width: 64rem) 18rem, 40vw" src={row.cover} widths={[320, 480, 640]} /> :
                   <span aria-hidden="true"><YearMark year={row.year} /></span>}

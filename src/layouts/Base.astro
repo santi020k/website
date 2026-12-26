@@ -4,6 +4,7 @@ import { ClientRouter } from 'astro:transitions'
 
 import ArrowSprite from '@/components/atoms/ArrowSprite.astro'
 import BackToTop from '@/components/atoms/BackToTop.astro'
+import CoverSkeleton from '@/components/atoms/CoverSkeleton.astro'
 import SiteFooter from '@/components/layout/SiteFooter.astro'
 import SiteGuides from '@/components/layout/SiteGuides.astro'
 import SiteHeader from '@/components/layout/SiteHeader.astro'
@@ -221,6 +222,7 @@ const cloudflareBeacon =
     <SkipLink href="#main">{t('shared.skipToContent')}</SkipLink>
     <MonoPreloader />
     <ArrowSprite />
+    <CoverSkeleton />
 
     <div class="relative flex min-h-screen w-full flex-col overflow-x-clip">
       {backdrop === 'decorated' && (

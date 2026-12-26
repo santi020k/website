@@ -174,7 +174,7 @@ const breadcrumbs = [
          band crosses the viewport (Parallax). It is the page's largest image and shows with the
          first paint, so no curtain hides it once the runtime binds. -->
     {cover && (
-      <figure data-cover-art data-mono-cover-band data-post-cover>
+      <figure data-cover-art data-loading-cover data-mono-cover-band data-post-cover>
         <Parallax clip data-mono-cover-media data-post-cover-frame from={-3} to={3} zoom={1.08}>
           <Picture
             alt={cover.alt}

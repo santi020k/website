@@ -1,0 +1,40 @@
+---
+import Skeleton from '@santi020k/lumen-astro/components/Skeleton'
+---
+
+{/* One template for the page. Each frame keeps its original image and dimensions. */}
+<template data-cover-skeleton-template>
+  <div aria-hidden="true" data-cover-skeleton>
+    <Skeleton animation="none" height="100%" pattern="dots" />
+  </div>
+</template>
+
+<style>
+  [data-cover-skeleton] {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: min(86%, 32rem);
+    height: min(78%, 16rem);
+    margin: auto;
+    mask-image: radial-gradient(ellipse closest-side, var(--color-mono-night) 24%, transparent);
+    opacity: 0.54;
+    pointer-events: none;
+  }
+
+  @media print, (forced-colors: active) {
+    [data-cover-skeleton] { display: none; }
+  }
+</style>
+
+<script>
+  import { showCoverSkeleton } from './cover-skeleton'
+
+  // On a first visit astro:page-load waits for eager images, including the article cover.
+  const watchCovers = () => {
+    for (const frame of document.querySelectorAll('[data-loading-cover]')) showCoverSkeleton(frame)
+  }
+
+  watchCovers()
+  document.addEventListener('astro:after-swap', watchCovers)
+</script>
