@@ -142,10 +142,10 @@ test.describe('Speaking page', () => {
   test('should expose the complete speaker identity and loaded portrait', async ({ page }) => {
     const profile = page.getByRole('complementary', { name: 'Speaker profile' })
     await expect(profile.locator('[data-speaking-profile-name]')).toContainText('Santiago Molina @santi020k')
-    await expect(profile).toContainText('Engineering leader, full-stack architect, and ReactJS Colombia co-organizer.')
+    await expect(profile).toContainText('Lead Product Engineer and co-organizer of ReactJS Colombia.')
     await expect(profile.locator('dt')).toHaveText(['Community', 'Based in'])
     await expect(profile.locator('dd')).toHaveText(['Since 2017', 'Medellín'])
-    const portrait = profile.getByRole('img', { name: 'Santiago Molina, engineering leader and speaker' })
+    const portrait = profile.getByRole('img', { name: 'Santiago Molina holding his baby son.' })
     await expect(portrait).toBeVisible()
     await expect
       .poll(() =>

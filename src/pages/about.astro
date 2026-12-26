@@ -1,7 +1,6 @@
 ---
 import { getImage } from 'astro:assets'
-import ContactPortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
-import ProfilePortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
+import ProfilePortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
 import AboutApproach from '@/components/pages/about/AboutApproach.astro'
 import AboutChapters from '@/components/pages/about/AboutChapters.astro'
 import AboutExplore from '@/components/pages/about/AboutExplore.astro'
@@ -25,7 +24,6 @@ import { pageTranslator } from '@/i18n/page-copy'
 import { getLocalizedProfile } from '@/i18n/profile'
 import { projectLookup } from '@/loaders/projects'
 import {
-  AUTHOR_JOB_TITLE,
   createAuthorSchema,
   createWebsiteSchemaReference,
   sameAsProfiles,
@@ -62,8 +60,8 @@ const profileChapters = [
 
 const description =
   (pageLocale === 'es'
-    ? `Santiago Molina es líder de ingeniería y arquitecto full-stack en Medellín, con ${yearsOfExperience} años `
-    : `Santiago Molina is a Medellín-based engineering leader and full-stack architect with ${yearsOfExperience} years `) +
+    ? `Santiago Molina lidera equipos de ingeniería de producto desde Medellín. Lleva ${yearsOfExperience} años `
+    : `Santiago Molina is a lead product engineer in Medellín with ${yearsOfExperience} years `) +
   t('page.buildingProductsDeliverySystemsAndDeveloper')
 
 const breadcrumbs = [
@@ -81,7 +79,7 @@ const aboutPageSchema = {
   mainEntity: {
     ...createAuthorSchema(Astro.site),
     alternateName: 'santi020k',
-    jobTitle: AUTHOR_JOB_TITLE,
+    jobTitle: t('page.engineeringLeaderAndFullStackArchitect'),
     description,
     image: new URL(profileImage.src, Astro.site).href,
     knowsAbout: [
@@ -123,5 +121,5 @@ const meta = {
     <AboutVoices testimonials={testimonials} />
     <AboutExplore />
   </div>
-  <MonoContact portrait={ContactPortrait} portraitAlt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')} />
+  <MonoContact portrait={ProfilePortrait} portraitAlt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')} />
 </PageLayout>

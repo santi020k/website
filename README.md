@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://santi020k.com/">
-    <img src="./public/og/pages/index.webp" alt="Santiago Molina — Engineering Leader and Full-Stack Architect" width="1200">
+    <img src="./public/og/pages/index.webp" alt="Santiago Molina — Lead Product Engineer" width="1200">
   </a>
 </p>
 
@@ -25,8 +25,8 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-source--available-orange?style=flat-square" alt="Source-available license"></a>
 </p>
 
-I’m [Santiago Molina](https://github.com/santi020k), an engineering leader and full-stack
-architect. I build commerce platforms, native apps, and tools that help teams ship.
+I’m [Santiago Molina](https://github.com/santi020k), a lead product engineer in Medellín.
+I build full-stack web and mobile products, APIs, and developer tools.
 This site documents the work and the decisions behind it.
 
 **For developers:** [Architecture](#how-the-site-works) · [Local setup](#run-it-locally) ·
