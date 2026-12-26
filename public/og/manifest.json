@@ -78,8 +78,8 @@
           "height": 630,
           "output": "pages/blog.webp",
           "primary": true,
-          "url": "/og/pages/blog.webp?v=7a5b41b0c705",
-          "version": "7a5b41b0c705",
+          "url": "/og/pages/blog.webp?v=d5d3bf786438",
+          "version": "d5d3bf786438",
           "width": 1200
         }
       ],
@@ -1259,6 +1259,23 @@
       "pathname": "/blog/translating-a-personal-site-into-latin-american-spanish/",
       "title": "Translating a Personal Site into Latin American Spanish"
     },
+    "/blog/vdiff-visual-review-for-astro/": {
+      "alt": "What vdiff found in 0.03% of a page — Santiago Molina",
+      "description": "How I used vdiff on my Mac to review a Lumen change on this Astro site, from a three-letter difference in the menu to the routes I still needed to check.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "blog/vdiff-visual-review-for-astro.webp",
+          "primary": true,
+          "url": "/og/blog/vdiff-visual-review-for-astro.webp?v=8c79e1eb8d9b",
+          "version": "8c79e1eb8d9b",
+          "width": 1200
+        }
+      ],
+      "pathname": "/blog/vdiff-visual-review-for-astro/",
+      "title": "What vdiff found in 0.03% of a page"
+    },
     "/blog/what-changed-when-i-started-writing-architecture-notes-every-month/": {
       "alt": "What Changed When I Started Writing Architecture Notes Every Month — Santiago Molina",
       "description": "A year of monthly architecture notes changed how I review systems, how I catch drift, and how I explain decisions to the people who inherit them.",
@@ -1370,8 +1387,8 @@
           "height": 630,
           "output": "pages/blog--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--2.webp?v=ff32041465d1",
-          "version": "ff32041465d1",
+          "url": "/og/pages/blog--2.webp?v=d2c1343b022f",
+          "version": "d2c1343b022f",
           "width": 1200
         }
       ],
@@ -1387,8 +1404,8 @@
           "height": 630,
           "output": "pages/blog--3.webp",
           "primary": true,
-          "url": "/og/pages/blog--3.webp?v=abd11c45bc59",
-          "version": "abd11c45bc59",
+          "url": "/og/pages/blog--3.webp?v=c7b83cd51e6f",
+          "version": "c7b83cd51e6f",
           "width": 1200
         }
       ],
@@ -1404,8 +1421,8 @@
           "height": 630,
           "output": "pages/blog--4.webp",
           "primary": true,
-          "url": "/og/pages/blog--4.webp?v=666213f60085",
-          "version": "666213f60085",
+          "url": "/og/pages/blog--4.webp?v=dedcd14da07c",
+          "version": "dedcd14da07c",
           "width": 1200
         }
       ],
@@ -1421,13 +1438,30 @@
           "height": 630,
           "output": "pages/blog--5.webp",
           "primary": true,
-          "url": "/og/pages/blog--5.webp?v=30bdfb03369b",
-          "version": "30bdfb03369b",
+          "url": "/og/pages/blog--5.webp?v=1e801b4493c5",
+          "version": "1e801b4493c5",
           "width": 1200
         }
       ],
       "pathname": "/blog/5/",
       "title": "Blog · Page 5"
+    },
+    "/blog/6/": {
+      "alt": "Blog · Page 6 — Santiago Molina",
+      "description": "Notes on software, reading, gaming, and everyday discoveries by Santiago Molina.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/blog--6.webp",
+          "primary": true,
+          "url": "/og/pages/blog--6.webp?v=4e375a893940",
+          "version": "4e375a893940",
+          "width": 1200
+        }
+      ],
+      "pathname": "/blog/6/",
+      "title": "Blog · Page 6"
     },
     "/blog/tags/react/": {
       "alt": "React posts — Santiago Molina",
@@ -1540,8 +1574,8 @@
           "height": 630,
           "output": "pages/blog--tags--testing.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--testing.webp?v=70e74a3cac98",
-          "version": "70e74a3cac98",
+          "url": "/og/pages/blog--tags--testing.webp?v=e4b41cad9922",
+          "version": "e4b41cad9922",
           "width": 1200
         }
       ],
@@ -1574,8 +1608,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools.webp?v=e1e1dccd7bdb",
-          "version": "e1e1dccd7bdb",
+          "url": "/og/pages/blog--tags--developer-tools.webp?v=a8a0e5fb815f",
+          "version": "a8a0e5fb815f",
           "width": 1200
         }
       ],
@@ -1591,8 +1625,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools--2.webp?v=dd5e586d9ece",
-          "version": "dd5e586d9ece",
+          "url": "/og/pages/blog--tags--developer-tools--2.webp?v=c342fe184cca",
+          "version": "c342fe184cca",
           "width": 1200
         }
       ],
@@ -1829,8 +1863,8 @@
           "height": 630,
           "output": "pages/blog--tags--astro.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--astro.webp?v=eac83d7ade86",
-          "version": "eac83d7ade86",
+          "url": "/og/pages/blog--tags--astro.webp?v=0b1ea1c88f71",
+          "version": "0b1ea1c88f71",
           "width": 1200
         }
       ],
@@ -2798,8 +2832,8 @@
           "height": 630,
           "output": "portfolio/vdiff-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/vdiff-logo.webp?v=599e0887b40f",
-          "version": "599e0887b40f",
+          "url": "/og/portfolio/vdiff-logo.webp?v=6f64dc8230ee",
+          "version": "6f64dc8230ee",
           "width": 1200
         },
         {
@@ -2807,8 +2841,8 @@
           "height": 630,
           "output": "portfolio/vdiff.webp",
           "primary": false,
-          "url": "/og/portfolio/vdiff.webp?v=599e0887b40f",
-          "version": "599e0887b40f",
+          "url": "/og/portfolio/vdiff.webp?v=6f64dc8230ee",
+          "version": "6f64dc8230ee",
           "width": 1200
         }
       ],
@@ -3786,8 +3820,8 @@
           "height": 630,
           "output": "pages/es--blog.webp",
           "primary": true,
-          "url": "/og/pages/es--blog.webp?v=fbd9755af0d9",
-          "version": "fbd9755af0d9",
+          "url": "/og/pages/es--blog.webp?v=c390f4b349eb",
+          "version": "c390f4b349eb",
           "width": 1200
         }
       ],
@@ -4967,6 +5001,23 @@
       "pathname": "/es/blog/translating-a-personal-site-into-latin-american-spanish/",
       "title": "Cómo traduje un sitio personal al español latinoamericano · Español"
     },
+    "/es/blog/vdiff-visual-review-for-astro/": {
+      "alt": "Lo que vdiff encontró en el 0,03 % de una página · Español — Santiago Molina",
+      "description": "Así usé vdiff en mi Mac para revisar un cambio de Lumen en este sitio Astro, desde tres letras del menú hasta las rutas que me faltaba comprobar.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--blog--vdiff-visual-review-for-astro.webp",
+          "primary": true,
+          "url": "/og/pages/es--blog--vdiff-visual-review-for-astro.webp?v=2f139fb88462",
+          "version": "2f139fb88462",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/blog/vdiff-visual-review-for-astro/",
+      "title": "Lo que vdiff encontró en el 0,03 % de una página · Español"
+    },
     "/es/blog/what-changed-when-i-started-writing-architecture-notes-every-month/": {
       "alt": "Qué cambió cuando empecé a escribir notas de arquitectura cada mes · Español — Santiago Molina",
       "description": "Un año de notas mensuales de arquitectura cambió cómo reviso sistemas, detecto desviaciones y explico decisiones a quienes las heredan.",
@@ -5078,8 +5129,8 @@
           "height": 630,
           "output": "pages/es--blog--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--2.webp?v=8812c59540ba",
-          "version": "8812c59540ba",
+          "url": "/og/pages/es--blog--2.webp?v=98935a877d99",
+          "version": "98935a877d99",
           "width": 1200
         }
       ],
@@ -5095,8 +5146,8 @@
           "height": 630,
           "output": "pages/es--blog--3.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--3.webp?v=d533d2cf4dfa",
-          "version": "d533d2cf4dfa",
+          "url": "/og/pages/es--blog--3.webp?v=e2f78341ca2b",
+          "version": "e2f78341ca2b",
           "width": 1200
         }
       ],
@@ -5112,8 +5163,8 @@
           "height": 630,
           "output": "pages/es--blog--4.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--4.webp?v=7fb0d90f44f0",
-          "version": "7fb0d90f44f0",
+          "url": "/og/pages/es--blog--4.webp?v=000c97b7856a",
+          "version": "000c97b7856a",
           "width": 1200
         }
       ],
@@ -5129,13 +5180,30 @@
           "height": 630,
           "output": "pages/es--blog--5.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--5.webp?v=875002ea6bf3",
-          "version": "875002ea6bf3",
+          "url": "/og/pages/es--blog--5.webp?v=e016f013a8ba",
+          "version": "e016f013a8ba",
           "width": 1200
         }
       ],
       "pathname": "/es/blog/5/",
       "title": "Blog · Página 5 · Español"
+    },
+    "/es/blog/6/": {
+      "alt": "Blog · Página 6 · Español — Santiago Molina",
+      "description": "Notas de Santiago Molina sobre software, lectura, videojuegos y descubrimientos cotidianos.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--blog--6.webp",
+          "primary": true,
+          "url": "/og/pages/es--blog--6.webp?v=b284e02d7d69",
+          "version": "b284e02d7d69",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/blog/6/",
+      "title": "Blog · Página 6 · Español"
     },
     "/es/blog/tags/react/": {
       "alt": "Artículos sobre React · Español — Santiago Molina",
@@ -5248,8 +5316,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--testing.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--testing.webp?v=562786644cc1",
-          "version": "562786644cc1",
+          "url": "/og/pages/es--blog--tags--testing.webp?v=85e348141fcf",
+          "version": "85e348141fcf",
           "width": 1200
         }
       ],
@@ -5282,8 +5350,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=c199293abe5b",
-          "version": "c199293abe5b",
+          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=b9011d0d2778",
+          "version": "b9011d0d2778",
           "width": 1200
         }
       ],
@@ -5299,8 +5367,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools--2.webp?v=af1492885ee8",
-          "version": "af1492885ee8",
+          "url": "/og/pages/es--blog--tags--developer-tools--2.webp?v=7fc50427c874",
+          "version": "7fc50427c874",
           "width": 1200
         }
       ],
@@ -5537,8 +5605,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--astro.webp?v=760bd02197bd",
-          "version": "760bd02197bd",
+          "url": "/og/pages/es--blog--tags--astro.webp?v=e3cde2136624",
+          "version": "e3cde2136624",
           "width": 1200
         }
       ],
@@ -6200,8 +6268,8 @@
           "height": 630,
           "output": "pages/es--portfolio--vdiff.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--vdiff.webp?v=28d4ec731d5b",
-          "version": "28d4ec731d5b",
+          "url": "/og/pages/es--portfolio--vdiff.webp?v=64fcd1a1d291",
+          "version": "64fcd1a1d291",
           "width": 1200
         }
       ],

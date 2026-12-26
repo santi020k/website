@@ -132,13 +132,16 @@ for (const prefix of ['', '/es']) {
     await expect(page.locator('[data-context-meta]')).toContainText(label)
   })
 
-  test(`vdiff is labeled as a prototype at ${prefix}/portfolio/vdiff/`, async ({ page }) => {
+  test(`vdiff links to the Mac download and its article at ${prefix}/portfolio/vdiff/`, async ({ page }) => {
     await page.goto(`${prefix}/portfolio/vdiff/`)
-    const label = prefix ? 'Prototipo' : 'Prototype'
-    await expect(page.locator('[data-case-status="live"]')).toHaveText(label)
-    await expect(page.locator('[data-context-meta]')).toContainText(label)
-    await expect(page.locator('[data-project-context-lead]')).toContainText(
-      prefix ? 'todavía no se puede descargar' : 'isn’t available to download yet'
+    await expect(page.locator('[data-case-status="live"]')).toHaveText(prefix ? 'Activo' : 'Active')
+    await expect(page.locator('[data-context-meta]')).toContainText(prefix ? 'Proyecto activo' : 'Active project')
+    await expect(page.locator('[data-project-context-lead] a[href="https://vdiff.santi020k.com/#install"]')).toHaveText(
+      prefix ? 'Descarga vdiff para Mac' : 'Download vdiff for Mac'
+    )
+    await expect(page.locator('[data-project-story-pair] a')).toHaveAttribute(
+      'href',
+      `${prefix}/blog/vdiff-visual-review-for-astro/`
     )
     await expect(page.locator('[data-case-links] a[href="https://vdiff.santi020k.com/"]')).toHaveText(
       prefix ? 'Visitar Vdiff' : 'Visit Vdiff'
