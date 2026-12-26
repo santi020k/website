@@ -12,6 +12,8 @@ import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
 import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
 import { warmSequenceImages } from '@/utils/sequence-image-warmup'
 
+import { chapterRailMedia, pinChapterLayout } from './chapter-layout'
+
 const all = <T extends Element = HTMLElement>(selector: string, scope: ParentNode = document): T[] => [
   ...scope.querySelectorAll<T>(selector)
 ]
@@ -45,15 +47,17 @@ ScrollTrigger.addEventListener('refresh', restoreNativeFocus)
 
 const pinChapters = () => {
   const section = document.querySelector<HTMLElement>('[data-about-chapters]')
-  const pin = section?.querySelector<HTMLElement>('[data-about-chapters-pin]')
-  const rail = section?.querySelector<HTMLElement>('[data-about-chapters-rail]')
 
-  if (!section || !pin || !rail) return
+  if (!section) return
 
+  const layout = pinChapterLayout(section)
+
+  if (!layout) return
+
+  const { distance, pin, rail, reserveTravel } = layout
   const cards = all('[data-about-chapter]', rail)
   const current = section.querySelector<HTMLElement>('[data-about-chapters-current]')
   const bar = section.querySelector<HTMLElement>('[data-about-chapters-bar] > span')
-  const distance = () => Math.max(0, rail.scrollWidth - pin.clientWidth)
   let active = -1
 
   // The active chapter is the last one whose left edge has crossed the reading line.
@@ -87,14 +91,6 @@ const pinChapters = () => {
     if (bar) bar.style.transform = `scaleX(${progress})`
   }
 
-  // The page scroll that carries the rail from its first chapter to its last (about.css). It is
-  // measured before ScrollTrigger reads the page, so the triggers below the band count it.
-  const reserveTravel = () => {
-    section.style.setProperty('--chapters-travel', `${distance()}px`)
-  }
-
-  section.dataset.pinned = ''
-  reserveTravel()
   ScrollTrigger.addEventListener('refreshInit', reserveTravel)
   cleanups.push(() => {
     ScrollTrigger.removeEventListener('refreshInit', reserveTravel)
@@ -216,23 +212,20 @@ const start = () => {
   if (!document.querySelector('[data-about-chapters]') || isMotionPaused()) return
 
   media = gsap.matchMedia()
-  media.add(
-    '(min-width: 64rem) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)',
-    () => {
-      pinChapters()
+  media.add(chapterRailMedia, () => {
+    pinChapters()
 
-      // Fonts still loading change the cards' widths; measure the travel again once they land.
-      document.fonts.ready
-        .then(() => {
-          ScrollTrigger.refresh()
-        })
-        .catch(() => undefined)
+    // Fonts still loading change the cards' widths; measure the travel again once they land.
+    document.fonts.ready
+      .then(() => {
+        ScrollTrigger.refresh()
+      })
+      .catch(() => undefined)
 
-      return () => {
-        for (const cleanup of cleanups.splice(0)) cleanup()
-      }
+    return () => {
+      for (const cleanup of cleanups.splice(0)) cleanup()
     }
-  )
+  })
 }
 
 document.addEventListener('astro:page-load', start)
