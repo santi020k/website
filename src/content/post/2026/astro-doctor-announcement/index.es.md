@@ -1,9 +1,10 @@
 ---
 title: "Astro Doctor: un diagnóstico para bases de código Astro"
 description: "Por qué creé Astro Doctor: una CLI, un plugin de ESLint, una extensión de editor, una acción de GitHub y habilidades para agentes que detectan pronto los antipatrones de Astro."
+seoDescription: "Por qué creé Astro Doctor: CLI, plugin de ESLint, extensión de editor, acción de GitHub y habilidades para agentes que detectan pronto antipatrones de Astro."
 coverImage:
   alt: "Un estetoscopio apoya su campana sobre el bloque central de una losa de página, donde brilla un pequeño punto ámbar"
-sourceHash: "0399cd5e2116"
+sourceHash: "b68e279fd040"
 ---
 
 Astro ofrece una buena base: primero HTML estático y JavaScript solo cuando lo pides.

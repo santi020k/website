@@ -28,7 +28,6 @@ An earlier branch with the same name was merged in
 - [ ] Let Cloudflare serve Chromium's page prefetches. It answers them with 503 and
   `cf-speculation-refused: prefetch refused: not eligible`, while pages carry
   `cf-cache-status: DYNAMIC`, so links on production open without the warm-up they were built for.
-- [ ] Update the Spanish Smith Commerce case study, which is behind its English source.
 
 ### Before the pull request
 

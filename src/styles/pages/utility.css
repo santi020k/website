@@ -43,6 +43,7 @@
   }
 
   [data-not-found-number] {
+    position: relative;
     display: block;
     width: min(46cqi, calc(52 * var(--u)));
     /* The artwork leaves room under the floor shadow; the curve takes it. */
@@ -73,6 +74,52 @@
   [data-not-found-number] [data-artwork="dark"] {
     mix-blend-mode: lighten;
     filter: brightness(1.06);
+  }
+
+  /* The dots gather into the numerals first, then fade as Zero looks out. 404.astro moves the
+     number from no state, through "gathering", to "settled". */
+  [data-not-found-number] img {
+    transition: opacity 700ms ease;
+  }
+
+  /* Hold Zero back from the first paint, so he never shows up only to leave again. If the script
+     is late or fails, he arrives on his own and the script leaves him there. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :root:not([data-ui-motion="reduce"]) [data-not-found-number]:not([data-state="settled"]) img {
+      opacity: 0;
+      animation: not-found-arrive 700ms ease 3s forwards;
+    }
+  }
+
+  :root [data-not-found-number][data-state="gathering"] img {
+    opacity: 0;
+    animation: none;
+    transition: none;
+  }
+
+  [data-not-found-number] [data-not-found-dots] {
+    --ui-dot-shape-size: calc(100cqi / 7);
+    --ui-dot-tone: var(--ink);
+    position: absolute;
+    inset: 0;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 500ms ease 200ms,
+      visibility 0s 700ms;
+  }
+
+  [data-not-found-number][data-state="gathering"] [data-not-found-dots] {
+    visibility: visible;
+    opacity: 1;
+    transition: none;
+  }
+
+  [data-not-found-dots] > svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
   }
 
   :root[data-theme="santi020k-dark"] [data-not-found-number] [data-artwork="light"],
@@ -271,4 +318,10 @@
 /* Phones hyphenate headings (partials/base.css); poster titles are sized to fit their longest word. */
 [data-mono-stage-title] {
   hyphens: manual;
+}
+
+@keyframes not-found-arrive {
+  to {
+    opacity: 1;
+  }
 }

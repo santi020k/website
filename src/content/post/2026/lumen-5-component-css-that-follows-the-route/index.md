@@ -1,6 +1,7 @@
 ---
 title: "Lumen 5: Component CSS That Follows the Route"
 description: "What changed when this site moved to Lumen 5: per-component styles, an asynchronous runtime, public styling hooks, and the checks I ran before removing the full stylesheet."
+seoDescription: "What changed when this site moved to Lumen 5: per-component styles, an async runtime, styling hooks, and the checks before removing the full stylesheet."
 publishDate: "2026-12-23T14:00:00.000Z"
 coverImage:
   alt: "A curved track passes three round platforms that each hold only a few small component pieces, with one large block set aside at its start"

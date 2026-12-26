@@ -330,7 +330,9 @@ for (const width of [320, 390, 768, 1440, 1920]) {
     expect(hero.x).toBeCloseTo(0, 0)
     expect(hero.width).toBeCloseTo(width, 0)
     expect(viewport.width).toBeCloseTo(width, 0)
-    await expect(page.locator('[data-particles-bg]')).toBeHidden()
+    // The map is the page's one field of dots.
+    await expect(page.locator('[data-ui-world-map]')).toHaveAttribute('data-animated', 'assemble')
+    await expect(page.locator('.ui-particles, .ui-dot-field')).toHaveCount(0)
     await expect(page.locator('header a[href="/travel/"][aria-current="page"]').first()).toHaveCount(1)
     expect(controls.x).toBeGreaterThanOrEqual(viewport.x)
     expect(picker.y).toBeGreaterThanOrEqual(viewport.y + viewport.height)

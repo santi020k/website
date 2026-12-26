@@ -99,7 +99,7 @@ Card owns the spacing between its parts and no longer clips all overflow. That l
 
 Controlled selection also needs explicit ownership: accept changes into application state, or choose an uncontrolled default when that is the intended behavior.
 
-The [v3 → v4 migration guide](https://github.com/santi020k/lumen/blob/release/v4.0.0/docs/migrating-v3-to-v4.md) includes a CLI preview and examples. Automated rewrites cover recognized source patterns; dynamic props, application CSS, native pins, and behavioral decisions still need review.
+The [v3 → v4 migration guide](https://github.com/santi020k/lumen/blob/main/docs/migrating-v3-to-v4.md) includes a CLI preview and examples. Automated rewrites cover recognized source patterns; dynamic props, application CSS, native pins, and behavioral decisions still need review.
 
 ## Better tools for the people and agents using Lumen
 

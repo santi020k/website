@@ -32,7 +32,7 @@ test.describe('Speaking page', () => {
   })
 
   test('should have the correct title and main heading', async ({ page }) => {
-    await expect(page).toHaveTitle(/Speaking/)
+    await expect(page).toHaveTitle('Santiago Molina — Technical Talks & Workshops | santi020k')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   })
 

@@ -1,6 +1,7 @@
 ---
 title: "Open-sourcing authentication without sharing accounts"
 description: "Why I made @santi020k/auth-cloudflare public, how it reuses email-code and passkey policy across Cloudflare applications, and where the shared boundary deliberately ends."
+seoDescription: "Why I made @santi020k/auth-cloudflare public, how it shares email-code and passkey policy across Cloudflare apps, and where that boundary ends."
 cardDescription: "A reusable authentication foundation for Cloudflare apps, with email codes, passkeys, and separate accounts for every product."
 publishDate: "2026-09-25T13:00:00.000Z"
 coverImage:

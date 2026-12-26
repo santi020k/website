@@ -72,6 +72,11 @@ const resumeDateCreated = '2024-01-01T00:00:00.000Z'
 const resumeDescription = getResumeSummary(pageLocale, t, new Date().getFullYear() - CAREER_START_YEAR)
 const resumeDateModified = getGitLastModified(resumeHistoryPaths, resumeDateCreated)
 
+const breadcrumbs = [
+  { name: t('nav.home'), url: localizePath('/', pageLocale) },
+  { name: t('nav.resume'), url: localizePath('/resume/', pageLocale) }
+]
+
 const resumePageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -91,7 +96,9 @@ const resumePageSchema = {
   headerVariant="signature"
   mainClass="remaining-pages"
   meta={{
+    breadcrumbs,
     description: resumeDescription,
+    seoTitle: t('page.santiagoMolinaResumeAndCv'),
     structuredData: resumePageSchema,
     title: t('page.resumeAndCurriculumVitae')
   }}
@@ -587,7 +594,6 @@ data-resume-skills-print
     :global(footer),
     :global(.grid-fade),
     :global([data-slot="skip-link"]),
-    :global([data-particles-bg]),
     :global([data-site-search]),
     :global([data-print-hidden]),
     :global(.back-to-top-button) {
@@ -638,10 +644,6 @@ data-resume-skills-print
       column-gap: 1rem !important;
       margin-bottom: 0 !important;
       padding-bottom: 0.65rem !important;
-    }
-    :global([data-resume-entry]:nth-child(3)) {
-      break-before: page;
-      page-break-before: always;
     }
     :global(html[data-resume-variant='full'] [data-resume-full-only]) {
       display: block !important;

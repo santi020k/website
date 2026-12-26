@@ -138,8 +138,15 @@ const evidencePaths = [
   label: localizeCollectionSource(locale, path.title)
 }))
 
+const breadcrumbs = [
+  { name: t('nav.home'), url: localizePath('/', locale) },
+  { name: t('collection.technologies'), url: localizePath('/technologies/', locale) }
+]
+
 const meta = {
+  breadcrumbs,
   description: t('collection.browseSantiagoMolinaSCapabilitiesAnd'),
+  seoTitle: t('technology.indexSeoTitle'),
   title: t('collection.capabilitiesAndTechnologies')
 }
 ---

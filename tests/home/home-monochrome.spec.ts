@@ -60,7 +60,7 @@ test('the sheet connects real work, writing, and contact destinations', async ({
   await expect(work.getByRole('link', { name: 'View all work' })).toHaveAttribute('href', '/work/')
 
   await expect(page.locator('#home-stats > li')).toHaveCount(4)
-  await expect(page.locator('#home-stats [data-ui-animated-number-output]')).toHaveText(['12+', '16', '-75%', '100+'])
+  await expect(page.locator('#home-stats [data-ui-animated-number-output]')).toHaveText(['12+', '16', '60%', '100+'])
 
   const builds = page.locator('[data-home-showcase="projects"] [data-showcase-row] a')
 
@@ -295,6 +295,20 @@ test('sections ease in as they enter and are settled once read', async ({ page }
     element.scrollIntoView({ block: 'center' })
   })
   await expect(services).toHaveCSS('opacity', '1')
+})
+
+test('one field of dots drifts behind the closing contact panel, on home only', async ({ page }) => {
+  const field = page.locator('[data-mono-contact] [data-mono-contact-dots]')
+
+  await page.goto('/')
+  await expect(page.locator('.ui-dot-field')).toHaveCount(1)
+  await field.scrollIntoViewIfNeeded()
+  await expect(field).toHaveAttribute('data-dots', 'live')
+  await expect(field).toHaveCSS('pointer-events', 'none')
+
+  await page.goto('/work/')
+  await expect(page.locator('[data-mono-contact]')).toHaveCount(1)
+  await expect(page.locator('.ui-dot-field, .ui-particles')).toHaveCount(0)
 })
 
 test('the fixed guides are decorative and never take input', async ({ page }) => {

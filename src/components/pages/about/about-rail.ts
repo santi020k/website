@@ -8,6 +8,7 @@
  * Below 64rem, on devices with a coarse pointer, with reduced motion, or without
  * JavaScript, the band uses the native horizontal scroller (about.css).
  */
+import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
 import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
 import { warmSequenceImages } from '@/utils/sequence-image-warmup'
 
@@ -208,7 +209,7 @@ const stop = () => {
 const start = () => {
   stop()
 
-  if (!document.querySelector('[data-about-chapters]')) return
+  if (!document.querySelector('[data-about-chapters]') || isMotionPaused()) return
 
   media = gsap.matchMedia()
   media.add(chapterRailMedia, () => {
@@ -228,4 +229,5 @@ const start = () => {
 }
 
 document.addEventListener('astro:page-load', start)
+onMotionToggle(start)
 document.addEventListener('astro:before-swap', stop)

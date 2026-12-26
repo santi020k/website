@@ -25,6 +25,9 @@ describe('getResultFigure', () => {
     ['40% better API performance', { from: 0, suffix: '%', to: 40 }],
     ['56+ pull requests merged across two codebases', { from: 0, suffix: '+', to: 56 }],
     ['Más de 56 pull requests integrados en dos bases de código', { from: 0, suffix: '', to: 56 }],
+    ['More than 13,000 npm downloads', { from: 0, suffix: '', to: 13_000 }],
+    ['Más de 13.000 descargas de npm', { from: 0, suffix: '', to: 13_000 }],
+    ['Downloads grew from 1,000 to 13,000+', { from: 1000, suffix: '+', to: 13_000 }],
     ['Guided 2–3 mid and junior developers in parallel', { from: 0, suffix: '', to: 2 }]
   ])('reads %s', (result, figure) => {
     expect(getResultFigure(result)).toEqual(figure)

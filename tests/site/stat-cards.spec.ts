@@ -86,11 +86,11 @@ test('statistics retain word qualifiers, text values, and accessible animated nu
   // Topic archives close with reading paths instead of repeating archive statistics.
   await page.goto('/developer-experience/')
   const outcome = page.locator('[data-profile-stat]').filter({
-    has: page.locator('[data-profile-stat-label]', { hasText: 'Delivery outcome' })
+    has: page.locator('[data-profile-stat-label]', { hasText: 'Faster deployments' })
   })
 
-  await expect(outcome.locator('[data-ui-animated-number-output]')).toHaveText('−75%')
-  await expect(outcome.locator('[data-ui-animated-number] .ui-sr-only')).toHaveText('−75%')
+  await expect(outcome.locator('[data-ui-animated-number-output]')).toHaveText('60%')
+  await expect(outcome.locator('[data-ui-animated-number] .ui-sr-only')).toHaveText('60%')
 })
 
 test('archive summaries use the full row for their actual number of statistics', async ({ page }) => {

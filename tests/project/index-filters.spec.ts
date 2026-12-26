@@ -203,7 +203,7 @@ test.describe('Index filters', () => {
     await link.click()
 
     await expect(page).toHaveURL('/technologies/ci-cd/')
-    await expect(page).toHaveTitle('CI/CD · Technology | santi020k')
+    await expect(page).toHaveTitle('CI/CD projects by Santiago Molina | santi020k')
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('CI/CD In practice.')
 
     const response = await page.request.get('/og/manifest.json')

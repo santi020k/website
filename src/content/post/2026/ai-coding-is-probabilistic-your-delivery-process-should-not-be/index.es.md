@@ -2,9 +2,10 @@
 title: "Programar con IA es probabilístico. Tu proceso de entrega no debería serlo."
 seoTitle: "Programar con IA es probabilístico. Tu entrega, no."
 description: "La IA acelera los cambios de código, pero ESLint, las pruebas, las instantáneas y los controles de extremo a extremo evitan que su resultado probabilístico se convierta en un riesgo para producción."
+seoDescription: "La IA acelera los cambios de código, pero ESLint, las pruebas y los controles de extremo a extremo evitan que su resultado sea un riesgo para producción."
 coverImage:
   alt: "Tres masas irregulares caen hacia una fila de cuatro compuertas idénticas, tras las cuales un cubo regular descansa sobre una placa con una luz verde"
-sourceHash: "14ba1eee2942"
+sourceHash: "8ab14c538109"
 ---
 
 La IA está haciendo que los desarrolladores sean más rápidos.

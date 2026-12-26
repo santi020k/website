@@ -57,13 +57,5 @@
     "WEBSITE_ARCHIVE_BUILD_DATE",
     "WEBSITE_ARCHIVE_CACHE_IDENTITY"
   ],
-  "globalPassThroughEnv": [
-    "CI_BASE_SHA",
-    "CI_HEAD_SHA",
-    "GITHUB_EVENT_NAME",
-    "GITHUB_HEAD_REF",
-    "GITHUB_OUTPUT",
-    "PATH",
-    "PW_WORKERS"
-  ]
+  "globalPassThroughEnv": ["GITHUB_OUTPUT", "PATH", "PW_WORKERS"]
 }

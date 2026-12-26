@@ -1,5 +1,7 @@
 import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
+import { isMotionPaused } from '@/utils/motion-preference'
+
 export const chapterRailMedia =
   '(min-width: 64rem) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)'
 
@@ -33,6 +35,6 @@ export const prepareChapterSwap = (event: TransitionBeforeSwapEvent) => {
 
   event.swap = () => {
     swap()
-    if (document.documentElement.dataset.uiMotion !== 'reduce') pinChapterLayout(section)
+    if (!isMotionPaused()) pinChapterLayout(section)
   }
 }

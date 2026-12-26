@@ -179,6 +179,7 @@ export const sharedMessages = {
   },
   'shared.homeLinkLabel': { en: 'santi020k — Santiago Molina home', es: 'santi020k — Inicio de Santiago Molina' },
   'shared.websiteSource': { en: 'v{version} — Website source', es: 'v{version} — Código fuente del sitio' },
+  'shared.pauseMotion': { en: 'Pause motion', es: 'Pausar animaciones' },
   'shared.reportAnIssue': { en: 'Report an issue', es: 'Reportar un problema' },
   'shared.retry': { en: 'Retry', es: 'Reintentar' },
   'shared.scrollBackToTop': { en: 'Scroll back to top', es: 'Volver arriba, al inicio de la página' },
