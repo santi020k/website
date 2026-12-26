@@ -191,7 +191,8 @@ General design and audit references:
 - Do not stage files unless the user explicitly asks you to.
 - Run `commitprompt types --json`, `commitprompt scopes --json`, and
   `commitprompt instructions --json` to load the repository rules.
-- Pass all six structured fields to `commitprompt format --json`, then validate
+- Pass string fields type, scope, subject, body, breaking and issues to
+  `commitprompt format --json`, then validate
   the exact message with `commitprompt validate --json`.
 - Only run `commitprompt commit --yes --json` when the user explicitly
   authorizes a commit. Never stage unrelated files or bypass Git hooks.
@@ -228,3 +229,11 @@ General design and audit references:
   describes this change.
 - Pass the body from a file, such as `gh pr create --body-file`, instead of inlining
   it in the command.
+
+## Finding project skills
+
+Open the matching `SKILL.md` under `.agents/skills/`. Start with `brand-guidelines` and `site-components` for UI, `adding-projects` for portfolio entries, `add-content` for writing, `accessibility` for audits or `testing` for verification.
+
+## Local browser check
+
+Run `pnpm exec astro dev --ignore-lock --host 127.0.0.1 --port 4529` from the repository root. Open `http://127.0.0.1:4529` and confirm the page belongs to this checkout. The launch profile is in `.agents/launch.json`.
