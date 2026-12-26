@@ -1,0 +1,49 @@
+---
+title: "Lo que vdiff encontró en el 0,03 % de una página"
+description: "Así usé vdiff en mi Mac para revisar un cambio de Lumen en este sitio Astro, desde tres letras del menú hasta las rutas que me faltaba comprobar."
+coverImage:
+  alt: "Dos paneles de color marfil con bloques en relieve. El cuadrado pequeño es lila en el panel izquierdo y rosa en el derecho."
+sourceHash: "336f76e7dd68"
+---
+
+A la izquierda, el botón decía **Menu**. A la derecha, **MENU**. Habían cambiado tres letras y se veían apenas abrías el blog en el celular.
+
+En toda la página, solo había cambiado el 0,03 % de los píxeles. Si hubiera descartado los cambios por debajo del 0,1 %, se me habría pasado lo primero que ve quien entra al blog.
+
+Por eso creé vdiff, una app para Mac que me lleva directo a las partes de un sitio Astro que cambiaron. Con el botón a la vista, puedo decidir si dejo el texto en mayúsculas.
+
+## Probar una biblioteca en un sitio real
+
+El código que estaba modificando era de [Lumen UI](/es/portfolio/lumen-ui/). El menú que quería revisar estaba aquí, en otro repositorio. Antes de publicar el paquete, quería probar la nueva versión con las fuentes, los espacios y la navegación de este sitio.
+
+Si tengo los dos repositorios en la misma carpeta, puedo ejecutar este comando desde el de la biblioteca.
+
+```sh
+vdiff preview ../website
+```
+
+vdiff abre el sitio en Chrome con el paquete instalado desde npm y luego con mi versión local. Para cada par de capturas usa el mismo ancho de ventana. Esta comparación abarcó la portada, el blog y la página 404, cada una en móvil y en escritorio.
+
+## Dos paradas en una página larga
+
+La captura del blog en el celular medía 390 píxeles de ancho por 12 627 de alto. Si reducía la imagen para ver la página entera, apenas distinguía el botón del menú. Si la ampliaba para leerlo, me tocaba recorrer un buen trecho.
+
+![Dos versiones del blog para celular en vdiff. El botón de la esquina superior derecha dice Menu a la izquierda y MENU a la derecha.](../../../project/vdiff/compare.webp "La primera marca me lleva a la cabecera. La siguiente está al 83 % de la altura de la página.")
+
+vdiff detectó diferencias en tres zonas y agrupó los cambios cercanos en dos paradas. Pude saltar de la cabecera al segundo grupo y luego abrir las otras dos capturas de móvil para revisar el mismo botón.
+
+Imagina que agrego otro año de artículos debajo de ese menú. Habría más píxeles sin cambios y el porcentaje bajaría aún más. El botón seguiría ocupando el mismo espacio en la pantalla de tu celular.
+
+## Lo que quedó por fuera del «3 de 3»
+
+La galería mostraba seis capturas y **3 de 3** páginas. En la esquina superior derecha también figuraban **65 rutas omitidas** y **2 archivos sin asociar**.
+
+![La galería de vdiff muestra la portada, el blog y la página 404 en dos tamaños, con el botón Coverage encima de las seis capturas.](../../../project/vdiff/gallery.webp "Las tres páginas seleccionadas se cargaron bien. El informe de cobertura indica qué quedó por fuera de la selección.")
+
+Esa distinción importa cuando modifico un componente compartido. vdiff sigue las importaciones entre los componentes y las plantillas de Astro para identificar las páginas que los usan. Puede que a una ruta dinámica le falte una URL de ejemplo. Y un archivo que vdiff no logró asociar con ninguna página puede seguir en uso.
+
+Cuando hago un cambio en el propio sitio, empiezo con `vdiff analyze main` para ver qué páginas encontró antes de abrir Chrome. Si esperaba encontrar un artículo en la lista y no aparece, lo primero que reviso es **Coverage**. Luego ejecuto `vdiff compare main` para comparar mi copia de trabajo con `main` y revisar las capturas.
+
+Ya en el celular, yo tocaría **MENU**. La captura me muestra exactamente cómo se ve el menú cerrado. Para terminar la revisión, lo abriría, seguiría un enlace y volvería atrás para ver si sigo en el mismo punto de esa página tan larga.
+
+[Descarga vdiff para Mac](https://vdiff.santi020k.com/#install) o [conoce el proyecto y mira las capturas](/es/portfolio/vdiff/).

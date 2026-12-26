@@ -1,0 +1,51 @@
+---
+title: "What vdiff found in 0.03% of a page"
+description: "How I used vdiff on my Mac to review a Lumen change on this Astro site, from a three-letter difference in the menu to the routes I still needed to check."
+publishDate: "2026-12-26"
+tags: ["developer-tools", "astro", "testing"]
+coverImage:
+  src: "./cover.webp"
+  alt: "Two ivory panels with matching raised blocks. The small lilac square on the left panel is pink on the right."
+---
+
+On the left, the button said **Menu**. On the right, it said **MENU**. Three letters had changed, and you could see them the moment you opened the blog on a phone.
+
+Across the whole page, just 0.03% of the pixels had changed. If I’d set a rule to ignore anything under 0.1%, I’d have skipped the first thing a reader sees.
+
+That’s why I built vdiff, a Mac app that takes me straight to the parts of an Astro site that changed. I can decide whether the new label belongs there while I’m looking at it in context.
+
+## Trying a library change on a real site
+
+The code I was working on lived in [Lumen UI](/portfolio/lumen-ui/). The menu I cared about lived here, in another repository. I wanted to try the new version with this site’s fonts, spacing and navigation before publishing the package.
+
+With the two repositories side by side, I can run this from the library directory.
+
+```sh
+vdiff preview ../website
+```
+
+vdiff renders the site in Chrome with the package installed from npm, then again with my local build. It uses the same browser width for each pair. This comparison covered the home page, the blog and the 404 page, each at mobile and desktop widths.
+
+## Two stops on a long page
+
+The mobile blog capture was 390 pixels wide and 12,627 pixels tall. At a scale where I could see the entire page, I could barely make out the menu button. At a scale where I could read it, I had a lot of scrolling ahead of me.
+
+![Two mobile versions of the blog in vdiff. The top right button reads Menu on the left and MENU on the right.](../../../project/vdiff/compare.webp "The first marker takes me to the header. The next one is 83% of the way down the page.")
+
+vdiff found three areas where pixels differed and grouped nearby changes into two stops. I could jump straight from the header to the second group. Then I could open the other two mobile captures and check the same button.
+
+Imagine adding another year of articles below that menu. With more unchanged pixels on the page, the very same edit would score an even smaller percentage. The button would still take up just as much space on your phone.
+
+## What “3 of 3” left out
+
+The gallery showed six captures and **3 of 3** pages. In the top right corner, it also said **65 routes skipped** and **2 unmapped files**.
+
+![The vdiff gallery shows the home page, blog and 404 page at two widths, with a Coverage button above the six captures.](../../../project/vdiff/gallery.webp "All three selected pages rendered. The coverage report lists what fell outside that selection.")
+
+That distinction matters when I change a shared component. vdiff follows imports through Astro components and layouts to find pages that use them. A dynamic route may still need a sample URL. A file that vdiff couldn’t trace to a page may still be in use.
+
+For a change in the site itself, I start with `vdiff analyze main` to see which pages it found before opening Chrome. If I expected a particular article to be on that list and it’s missing, I check **Coverage** first. Then I run `vdiff compare main` to compare my working tree with `main` and inspect the captures.
+
+Back on my phone, I’d still tap **MENU**. The capture tells me exactly how the closed menu looks. To finish the review, I’d open it, follow a link and go back to see if I’m still at the same spot on that long page.
+
+[Download vdiff for Mac](https://vdiff.santi020k.com/#install) or [see the project and its screenshots](/portfolio/vdiff/).

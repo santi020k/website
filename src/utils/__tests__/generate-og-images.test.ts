@@ -12,6 +12,7 @@ import {
   pageDisplay
 } from '../../../scripts/js/generate-og-images.js'
 import { staticSocialPages } from '../../data/social-pages'
+import { BLOG_ARCHIVE_PAGE_SIZE } from '../pagination'
 
 interface SocialImageProps {
   coverImagePath?: string
@@ -187,8 +188,14 @@ describe('collectSpecs', { timeout: 15_000 }, () => {
     const cards = await collectCards()
     const pathnames = new Set(cards.map(card => card.route?.pathname))
 
-    expect(pathnames.has('/blog/5/')).toBe(true)
-    expect(pathnames.has('/blog/6/')).toBe(false)
+    const postCount = cards.filter(card => card.output.startsWith('blog/')).length
+    const lastPage = Math.ceil(postCount / BLOG_ARCHIVE_PAGE_SIZE)
+
+    expect(lastPage).toBeGreaterThan(1)
+    for (const prefix of ['', '/es']) {
+      expect(pathnames.has(`${prefix}/blog/${lastPage}/`)).toBe(true)
+      expect(pathnames.has(`${prefix}/blog/${lastPage + 1}/`)).toBe(false)
+    }
   })
 
   test('keeps refreshed social cards aligned with page metadata', async () => {
