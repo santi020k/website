@@ -26,7 +26,7 @@ import {
   describeResultAt,
   renderEmptyState,
   renderLoadingState,
-  renderRecoveryCard,
+  renderSearchState,
   syncResultSelection
 } from './results-view'
 import { createRowEntrances } from './row-entrances'
@@ -82,7 +82,7 @@ const appendBodyMatches = async (query: string, shown: SearchIndexEntry[], resul
   const hits = outcome.hits.slice(0, 8 - shown.length)
 
   if (shown.length === 0 && hits.length === 0 && !outcome.unavailable) {
-    renderRecoveryCard(results, 'empty')
+    renderSearchState(results, 'empty')
 
     setStatusMessage(t('shared.noMatchingResultsForQueryTry', { query }))
   }
@@ -163,7 +163,7 @@ const draw = (query: string) => {
   if (index.state === 'error') {
     selectedResultIndex = -1
 
-    renderRecoveryCard(results, 'error')
+    renderSearchState(results, 'error')
 
     setStatusMessage(t('shared.searchIsTemporarilyUnavailable'))
 
@@ -183,7 +183,7 @@ const draw = (query: string) => {
   if (matches.length === 0) {
     selectedResultIndex = -1
 
-    renderRecoveryCard(results, 'empty')
+    renderSearchState(results, 'empty')
 
     setStatusMessage(t('shared.noMatchingResultsForQueryTry', { query: trimmed }))
 

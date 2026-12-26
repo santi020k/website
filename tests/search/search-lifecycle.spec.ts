@@ -127,10 +127,15 @@ test('a delayed deep-link index renders the latest query and is reused after nav
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/?q=Astro')
+  const loading = page.locator('#site-search-results [data-slot="dot-status"]')
+
   await expect(page.locator('#site-search-status')).toHaveText('Loading search index.')
+  await expect(loading).toBeVisible()
+  await expect(loading.locator('svg')).toHaveAttribute('aria-hidden', 'true')
   await page.locator('#site-search-input').fill('React')
   releaseIndex?.()
   await expect(page.locator('[data-site-search-result-title]')).toHaveText('React guide')
+  await expect(loading).toHaveCount(0)
   await page.locator('#site-search-input').press('Enter')
   await expect(page).toHaveURL(/\/work\/$/u)
   await page.keyboard.press('Control+k')
@@ -305,6 +310,7 @@ test.describe('search index deadline', () => {
     await page.clock.runFor(1_000)
     await expect(status).toHaveText('Search is temporarily unavailable.')
     await expect(page.locator('[data-site-search-retry]')).toHaveCount(1)
+    await expect(page.locator('#site-search-results [data-slot="dot-status"]')).toHaveCount(0)
   })
 
   test('a stalled index body reaches the retry state', async ({ page }) => {

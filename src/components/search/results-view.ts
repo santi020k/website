@@ -56,7 +56,7 @@ export const describeResultAt = (results: HTMLElement, index: number, total: num
   return t('shared.titlePositionOfTotal', { title, position: index + 1, total })
 }
 
-export const renderRecoveryCard = (results: HTMLElement, kind: 'empty' | 'idle' | 'error') => {
+export const renderSearchState = (results: HTMLElement, kind: 'empty' | 'idle' | 'error' | 'loading') => {
   const template = document.querySelector(`[data-site-search-${kind}-template]`)
 
   if (template instanceof HTMLTemplateElement) results.replaceChildren(template.content.cloneNode(true))
@@ -75,7 +75,7 @@ export const renderEmptyState = (
   const items = hasRecentSearches ? recentSearches : popularTopics
 
   if (items.length === 0) {
-    renderRecoveryCard(results, 'idle')
+    renderSearchState(results, 'idle')
 
     setStatusMessage(t('shared.typeAtLeastTwoCharactersTo'))
 
@@ -291,20 +291,7 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
 }
 
 export const renderLoadingState = (results: HTMLElement, message: string) => {
-  results.innerHTML = `
-      <li class="
-        site-search-hint flex flex-col items-center justify-center gap-3
-        px-4 py-8 text-center
-      ">
-        <span class="relative flex h-8 w-8">
-          <span class="absolute inset-0 rounded-full border-2 border-line/30"></span>
-          <span
-            class="absolute inset-0 animate-spin rounded-full border-2 border-brand/60 border-t-transparent motion-reduce:animate-none"
-          ></span>
-        </span>
-        <span class="text-sm text-ink-soft" data-site-search-loading-label></span>
-      </li>
-    `
+  renderSearchState(results, 'loading')
 
   const label = results.querySelector('[data-site-search-loading-label]')
 

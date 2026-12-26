@@ -1,5 +1,6 @@
 ---
 import Button from '@santi020k/lumen-astro/components/Button'
+import DotStatus from '@santi020k/lumen-astro/components/DotStatus'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
@@ -28,6 +29,12 @@ const t = sharedTranslator(locale)
   </Button>
 
   <SearchDialog />
+  <template data-site-search-loading-template>
+    <li class="site-search-hint flex items-center justify-center gap-3 px-2 py-8 text-sm text-ink-soft">
+      <DotStatus pattern="scan" size="sm" />
+      <span class="min-w-0 wrap-anywhere" data-site-search-loading-label></span>
+    </li>
+  </template>
   <template data-site-search-empty-template>
     <SearchRecoveryState />
   </template>
