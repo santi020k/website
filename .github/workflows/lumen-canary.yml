@@ -123,6 +123,8 @@ jobs:
             const dependencies = name === '@santi020k/lumen' ? manifest.devDependencies : manifest.dependencies
             if (dependencies[name] !== 'catalog:lumen7') throw new Error(`Unexpected root dependency for ${name}`)
             dependencies[name] = tarball
+            // The candidate already includes the dots and motion controls backported to 7.0.
+            delete workspace.patchedDependencies[`${name}@${workspace.catalogs.lumen7[name]}`]
           }
           for (const [parent, version] of [['lumen-astro', process.env.ASTRO_VERSION], ['lumen', process.env.LUMEN_VERSION]]) {
             workspace.overrides[`@santi020k/${parent}@${version}>@santi020k/lumen-core`] = candidates['@santi020k/lumen-core']
