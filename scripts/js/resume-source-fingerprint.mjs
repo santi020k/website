@@ -2,13 +2,11 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join, relative, resolve as resolvePath } from 'node:path'
 
-import { resumeProjectIds } from '../../src/data/resume.ts'
+import { resumeProductIds, resumeProjectIds } from '../../src/data/resume.ts'
 
 const projectRoot = resolvePath(import.meta.dirname, '../..')
-// The résumé's projects come from one list, so the fingerprint can't miss a newly shown project.
-const resumeProjectFiles = Object.values(resumeProjectIds)
-  .flat()
-  .map(id => `${id}/index.mdx`)
+// Both the work history and the print-only product links read the project collection.
+const resumeProjectFiles = [...resumeProductIds, ...Object.values(resumeProjectIds).flat()].map(id => `${id}/index.mdx`)
 
 export const resumeSourcePaths = [
   'package.json',

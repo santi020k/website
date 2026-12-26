@@ -180,18 +180,18 @@ const staticSocialPages = [
   },
   {
     description:
-      `Engineering Leader & Full-Stack Architect with ${yearsOfExperience} years of ` +
-      'experience building resilient systems and scaling technical teams.',
+      `Lead Product Engineer with ${yearsOfExperience} years of ` +
+      'experience building full-stack web and mobile apps, APIs, and developer tools.',
     pathname: '/',
-    title: 'Engineering Leader & Full-Stack Architect',
+    title: 'Lead Product Engineer',
     badge: 'Homepage'
   },
   {
     description:
-      `Santiago Molina is a Medellín-based engineering leader and full-stack architect with ${yearsOfExperience} years ` +
-      'building products, delivery systems, and developer teams.',
+      `Santiago Molina is a lead product engineer in Medellín with ${yearsOfExperience} years ` +
+      'building web and mobile products for commerce, gaming, and media.',
     pathname: '/about/',
-    title: 'About Santiago Molina — Engineering Leader',
+    title: 'About Santiago Molina — Lead Product Engineer',
     badge: 'About'
   },
   {
@@ -250,7 +250,7 @@ const staticSocialPages = [
   },
   {
     description:
-      'Engineering leader and full-stack architect resume. Explore Santiago Molina’s professional experience, technical skills, and community leadership.',
+      'Explore Santiago Molina’s work as a lead product engineer across web and mobile, from APIs and user interfaces to technical leadership.',
     pathname: '/resume/',
     title: 'Resume & Curriculum Vitae',
     badge: 'Resume'
@@ -306,7 +306,7 @@ const staticSocialPages = [
   },
   {
     description:
-      'Invite Santiago Molina to speak, talk about an engineering role, or get help growing your team, adopting AI in engineering, and raising code quality.',
+      'Talk to Santiago Molina about a lead or staff product engineering role, a web or mobile project, a workshop, or a speaking invitation.',
     pathname: '/work-with-me/',
     title: 'Work with me',
     badge: 'Contact'
@@ -381,8 +381,8 @@ const authoredCopy = {
   calendarLabel: { en: 'Content calendar', es: 'Calendario de contenido' },
   calendarSubtitle: { en: 'on the blog.', es: 'en el blog.' },
   calendarTitle: { en: 'What comes next', es: 'Lo que viene' },
-  fullStackArchitect: { en: 'Full-stack architect.', es: 'Arquitecto full-stack.' },
-  leader: { en: 'Engineering leader.', es: 'Líder de ingeniería.' },
+  fullStackArchitect: { en: 'Web and mobile.', es: 'Web y móvil.' },
+  leader: { en: 'Lead Product Engineer.', es: 'Ingeniería de producto.' },
   notFound: { en: 'Page not found.', es: 'Página no encontrada.' },
   offline: { en: 'You’re offline.', es: 'Estás sin conexión.' },
   privacy: { en: 'Privacy.', es: 'Privacidad.' },

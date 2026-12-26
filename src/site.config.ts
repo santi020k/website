@@ -26,7 +26,7 @@ export const createWhatsAppHref = (message: string = whatsappMessages.default) =
 
 export const siteConfig: SiteConfig = {
   author: 'Santiago Molina',
-  availability: 'Available for tech lead, staff-level full-stack, and engineering leadership roles',
+  availability: 'Open to lead and staff product engineering roles across web and mobile',
   contact: {
     calendar: 'https://calendar.app.google/pQyPiv1yMViZUEcj8',
     email: 'hi@santi020k.com',
@@ -47,8 +47,8 @@ export const siteConfig: SiteConfig = {
     }
   },
   description:
-    'Engineering leader and full-stack architect helping teams modernize systems, automate delivery, and improve developer experience.',
-  headline: 'I help teams modernize systems, automate delivery, and improve developer experience.',
+    'Lead Product Engineer in Medellín building full-stack web and mobile apps, APIs, and tools for developers.',
+  headline: 'I build web and mobile products, from data models and APIs to the screens people use.',
   lang: 'en-US',
   location: 'Medellín, Colombia · Remote worldwide',
   ogLocale: 'en_US',
@@ -98,7 +98,7 @@ export const sameAsProfiles: string[] = [
   'https://x.com/santi020k'
 ].filter(Boolean)
 
-export const AUTHOR_JOB_TITLE = 'Engineering Leader & Full-Stack Architect'
+export const AUTHOR_JOB_TITLE = 'Lead Product Engineer'
 
 export const YEARS_OF_EXPERIENCE = `${new Date().getFullYear() - CAREER_START_YEAR}+`
 

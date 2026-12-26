@@ -207,15 +207,9 @@ test.describe('SEO — meta tags', () => {
     const title = await page.title()
 
     expect(title.length).toBeLessThanOrEqual(60)
-    await expect(page).toHaveTitle('Santiago Molina — Engineering Leader & Architect | santi020k')
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-      'content',
-      'Engineering Leader & Full-Stack Architect'
-    )
-    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
-      'content',
-      'Engineering Leader & Full-Stack Architect'
-    )
+    await expect(page).toHaveTitle('Santiago Molina — Lead Product Engineer | santi020k')
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Lead Product Engineer')
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Lead Product Engineer')
   })
 
   test('uses seoTitle only for the document title', async ({ page }) => {
@@ -232,7 +226,7 @@ test.describe('SEO — meta tags', () => {
     const priorityPages = [
       {
         path: '/',
-        title: 'Santiago Molina — Engineering Leader & Architect | santi020k'
+        title: 'Santiago Molina — Lead Product Engineer | santi020k'
       },
       {
         path: '/blog/flash-xteink-x4-international-firmware/',
@@ -268,7 +262,7 @@ test.describe('SEO — meta tags', () => {
       },
       {
         path: '/work/',
-        title: 'Santiago Molina — Engineering Leadership Work | santi020k'
+        title: 'Santiago Molina — Product Engineering Work | santi020k'
       },
       {
         path: '/blog/authentication-and-authorization-in-next-js-applications-with-supabase/',
@@ -550,7 +544,7 @@ test.describe('SEO — JSON-LD structured data', () => {
 
     expect(personSchema).toMatchObject({
       '@id': expect.stringMatching(/#person$/u),
-      jobTitle: expect.stringMatching(/\S/u),
+      jobTitle: 'Lead Product Engineer',
       name: 'Santiago Molina',
       url: 'https://santi020k.com/about/'
     })
@@ -561,7 +555,7 @@ test.describe('SEO — JSON-LD structured data', () => {
 
     expect(spanishPersonSchema).toMatchObject({
       '@id': expect.stringMatching(/#person$/u),
-      jobTitle: 'Líder de ingeniería y arquitecto full-stack',
+      jobTitle: 'Líder de ingeniería de producto',
       name: 'Santiago Molina',
       url: 'https://santi020k.com/es/about/'
     })

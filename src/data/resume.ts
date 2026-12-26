@@ -1,3 +1,6 @@
+/** The print edition links to these products and uses a short bilingual summary for each. */
+export const resumeProductIds = ['roadscore', 'postlens', 'lumen-ui'] as const
+
 /** Projects the résumé shows, by section. Their role, description and metrics are localized through the page catalog. */
 export const resumeProjectIds = {
   work: ['smith-commerce', 'xgames', 'void', 'optic-power'],
