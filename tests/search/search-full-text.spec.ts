@@ -22,6 +22,9 @@ const productionSecurityPolicy = async () => {
     .join(';')
 }
 
+// Vite adds ?import to the module URL in development.
+const isPagefindModule = (url: URL) => url.pathname === '/pagefind/pagefind.js'
+
 const entries = [
   { title: 'Primary guide', path: '/about/', description: 'A primary match.', tags: [], type: 'post' },
   { title: 'Body guide', path: '/work/', description: 'Separate details.', tags: [], type: 'project' }
@@ -33,7 +36,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('appends body matches once while retaining primary results and native keyboard navigation', async ({ page }) => {
-  await page.route('**/pagefind/pagefind.js', route =>
+  await page.route(isPagefindModule, route =>
     route.fulfill({
       contentType: 'application/javascript',
       body: `export async function debouncedSearch() { return { results: [
@@ -60,7 +63,7 @@ test('settles a lazy chunk failure without page errors and retains primary match
   const errors: string[] = []
 
   page.on('pageerror', error => errors.push(error.message))
-  await page.route('**/pagefind/pagefind.js', route =>
+  await page.route(isPagefindModule, route =>
     route.fulfill({
       contentType: 'application/javascript',
       body: 'export async function debouncedSearch() { throw new Error("chunk unavailable") }'
@@ -75,7 +78,7 @@ test('settles a lazy chunk failure without page errors and retains primary match
 })
 
 test('an unavailable body search does not claim that an unmatched query has no results', async ({ page }) => {
-  await page.route('**/pagefind/pagefind.js', route =>
+  await page.route(isPagefindModule, route =>
     route.fulfill({
       contentType: 'application/javascript',
       body: 'export async function debouncedSearch() { throw new Error("chunk unavailable") }'
@@ -91,7 +94,7 @@ test('an unavailable body search does not claim that an unmatched query has no r
 
 test('stale responses cannot replace newer queries or enter a new page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.route('**/pagefind/pagefind.js', route =>
+  await page.route(isPagefindModule, route =>
     route.fulfill({
       contentType: 'application/javascript',
       body: `export async function debouncedSearch(query) {
@@ -101,12 +104,15 @@ test('stale responses cannot replace newer queries or enter a new page', async (
     }`
     })
   )
-  await page.goto('/?q=older')
+  await page.goto('/?q=older', { waitUntil: 'domcontentloaded' })
   const input = page.locator('#site-search-input')
+  const loading = page.locator('#site-search-results [data-slot="dot-status"]')
 
   await expect(page.locator('#site-search-results')).toContainText('Searching article text…')
+  await expect(loading).toBeVisible()
   await input.fill('newer')
   await expect(page.locator('#site-search-results')).toHaveAttribute('data-site-search-state', 'settled')
+  await expect(loading).toHaveCount(0)
   await expect(page.locator('[data-site-search-result-description]')).toHaveText('newer')
   await expect(page.locator('html')).toHaveAttribute('data-old-search-complete', 'true')
   await expect(page.locator('[data-site-search-result-description]')).toHaveText('newer')

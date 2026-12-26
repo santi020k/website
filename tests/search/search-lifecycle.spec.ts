@@ -299,6 +299,8 @@ test.describe('search index deadline', () => {
   })
 
   test('a stalled index request reaches the retry state', async ({ page }) => {
+    // Page loading time must not count toward the nine seconds we advance below.
+    await page.clock.pauseAt(Date.now() + 60_000)
     await page.route('**/search-index.json', () => new Promise<void>(() => undefined))
     await page.goto('/?q=Astro')
 

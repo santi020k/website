@@ -138,7 +138,7 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   replays its opening: the title rises letter by letter in masks, the label and copy fade
   up, the close button turns in, and the field opens from its start like a typed line.
   A small `DotStatus` scans beside the loading message while the index or article text
-  loads. It disappears when results arrive and stays still with reduced motion.
+  loads. It stacks above longer messages on narrow screens and stays still with reduced motion.
   Rows rise in turn, but only the ones that were not already showing, so typing never
   replays the list (`row-entrances.ts`). The highlighted result, moved by pointer or keys,
   takes a violet row fill that rises from below, with paper text; its ringed "+" turns into
@@ -230,8 +230,9 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    numbered services; a dated writing index; recommendations; and questions.
 3. **Contact**: a night panel with a slow violet glow drawn in CSS (sharp at any width),
    "Let's talk." at poster scale with a violet period, the portrait with his son in a frame, a
-   glass card that slides in, and the banner line; the sheet hangs into it from above and
-   the footer rises over it below.
+   glass card that slides in, and the banner line. A faint violet `DotField` drifts beside the
+   heading on home only. It fades before the banner and ignores pointer movement and clicks.
+   The sheet hangs into the panel from above and the footer rises over it below.
 
 Motion is Lumen first. Section titles rise letter by letter with Lumen's `SplitText`, which
 splits headings only: statements, banners and other body copy rise whole with `ScrollReveal` or

@@ -5,9 +5,14 @@ The site runs on Lumen 7: `@santi020k/lumen`, `@santi020k/lumen-astro`, and
 `minimumReleaseAgeExclude` entries.
 The CLI is a development dependency; the adapter and Core remain runtime dependencies. The
 archived `apps/v5` keeps the `lumen5` catalog (5.3.0) and its core patch, and the motion studio
-keeps the default 4.4.0 catalog and its existing compatibility patch. Lumen 6 and later ship the dialog
-spacing fix the 5.3.0 patch carried, so the current site needs no patch. Import Lumen styles
-once from `src/styles/global.css`, mount the default export from
+keeps the default 4.4.0 catalog and its existing compatibility patch.
+
+Until Lumen 7.1 ships, `pnpm install --frozen-lockfile` applies the two 7.0.0 patches for dots
+and motion controls from `patches/`. This keeps local builds independent of a sibling checkout.
+When 7.1 is available, update all three `lumen7` pins and their release-age exceptions together,
+remove only the two 7.0.0 patches and their entries in `patchedDependencies`, and refresh the lockfile.
+
+Import Lumen styles once from `src/styles/global.css`, mount the default export from
 `@santi020k/lumen-astro/runtime` once in `src/layouts/Base.astro`, use public Lumen components
 instead of recreating their `ui-*` classes, and keep site-specific wrappers only when the published
 package lacks a required semantic contract.
@@ -646,8 +651,8 @@ Lumen 5 owns tab selection, storage, passive synchronization, and the scroll saf
 previously patched into 4.4.0. It settles cue visibility before scrolling, skips native
 scrolling for a fully visible trigger, and briefly suspends scroll anchoring during layout.
 It batches initial cue measurements and observes font load events once per document.
-The current site uses the unpatched v5 package. The 4.4.0 patch remains only for archived
-consumers. `tests/article/package-manager-scroll.spec.ts` covers distant synchronized groups.
+Lumen 7 retains these safeguards. Only the motion studio uses the 4.4.0 patch.
+`tests/article/package-manager-scroll.spec.ts` covers distant synchronized groups.
 
 ## V5 theme and runtime migration
 
@@ -716,7 +721,7 @@ The build clears Astro's generated content store so changes to Markdown adapters
 article markup instead of reusing HTML from the previous integration.
 
 The travel page consumes the public `WorldMap` and `lumen-core/world-map-data` exports
-from the published v5 packages. See the [travel editing guide](editorial/travel.md) for map data.
+from Lumen 7. See the [travel editing guide](editorial/travel.md) for map data.
 Its Map folio groups the original native picker and zoom controls inside the same map root,
 using a Lumen Card shell and decorative Icons. The website controls layout and DOM order;
 Lumen retains the existing nodes, event handlers, live zoom status, and selection behavior.
