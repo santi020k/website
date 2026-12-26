@@ -141,7 +141,7 @@ const blogListSchema = {
           <span>{allTagsData.length} {t('collection.topics7')} · {activeSeries.length} {t('collection.series').toLocaleLowerCase(locale)}</span>
           <a class="mono-text-link" data-blog-stage-feed href={getFeedPath(locale)}><RollText>{s('newsletter.rssFeed')}</RollText> <ArrowExchange direction="up-right" /></a>
         </Fragment>
-        <StageFan slot="scene" cards={stageCards} shape="cover" />
+        <StageFan slot="scene" cards={stageCards} loadingPreview shape="cover" />
       </MonoStage>
     ) :
     (
@@ -161,7 +161,7 @@ const blogListSchema = {
           <span>{allTagsData.length} {t('collection.topics7')} · {activeSeries.length} {t('collection.series').toLocaleLowerCase(locale)}</span>
           <a class="mono-text-link" data-blog-stage-feed href={getFeedPath(locale)}><RollText>{s('newsletter.rssFeed')}</RollText> <ArrowExchange direction="up-right" /></a>
         </Fragment>
-        <StageFan slot="scene" cards={stageCards} shape="cover" />
+        <StageFan slot="scene" cards={stageCards} loadingPreview shape="cover" />
       </MonoStage>
     )}
 

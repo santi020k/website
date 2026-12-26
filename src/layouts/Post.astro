@@ -5,6 +5,7 @@ import { WEBMENTION_API_KEY } from 'astro:env/server'
 import type { MarkdownHeading } from 'astro'
 
 import ArticleCodeRecovery from '@/components/article/ArticleCodeRecovery.astro'
+import ArticleCoverPreview from '@/components/article/ArticleCoverPreview.astro'
 import ArticleExampleFolds from '@/components/article/ArticleExampleFolds.astro'
 import ArticleFigureViewers from '@/components/article/ArticleFigureViewers.astro'
 import ArticlePublicationImprint from '@/components/article/ArticlePublicationImprint.astro'
@@ -93,7 +94,7 @@ const pageTargetUrl = new URL(stripLocale(Astro.url.pathname), Astro.site ?? 'ht
 
 const webmentions = WEBMENTION_API_KEY ? await fetchWebmentionsForTarget(pageTargetUrl, WEBMENTION_API_KEY) : []
 
-// The cover runs full-bleed between the stage and the sheet; Lumen's curtain lifts off it as it enters.
+// The cover runs full-bleed between the stage and the sheet.
 const cover = coverImage
   ? {
       ...getResponsiveImageDimensions(coverImage.src, 2400, [640, 960, 1280, 1600, 2000]),
@@ -174,8 +175,8 @@ const breadcrumbs = [
          band crosses the viewport (Parallax). It is the page's largest image and shows with the
          first paint, so no curtain hides it once the runtime binds. -->
     {cover && (
-      <figure data-cover-art data-loading-cover data-mono-cover-band data-post-cover>
-        <Parallax clip data-mono-cover-media data-post-cover-frame from={-3} to={3} zoom={1.08}>
+      <figure data-cover-art data-mono-cover-band data-post-cover>
+        <Parallax clip data-loading-cover data-mono-cover-media data-post-cover-frame from={-3} to={3} zoom={1.08}>
           <Picture
             alt={cover.alt}
             fallbackFormat="webp"
@@ -188,6 +189,7 @@ const breadcrumbs = [
             width={cover.width}
             widths={cover.widths}
           />
+          <ArticleCoverPreview src={cover.src} />
         </Parallax>
       </figure>
     )}

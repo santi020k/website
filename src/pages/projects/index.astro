@@ -163,7 +163,7 @@ const projectsListSchema = createProjectCollectionSchema(
       <span>{t('collection.fromDeveloperFoundationsToEverydayApps')}</span>
       <span>{t('project.personalCount', { count: projectCount })}</span>
     </Fragment>
-    <StageFan slot="scene" cards={stageCards} shape="window" />
+    <StageFan slot="scene" cards={stageCards} loadingPreview shape="window" />
   </MonoStage>
 
   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-projects-page>

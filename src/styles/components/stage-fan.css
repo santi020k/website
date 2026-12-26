@@ -155,6 +155,15 @@
     0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.4);
 }
 
+/* Keep the cards behind the leading image from showing through its dots. */
+[data-stage-card-face]:has([data-cover-skeleton]) {
+  background: hsl(var(--canvas));
+}
+
+[data-stage-card-face]:has([data-stage-card-bar]) [data-cover-skeleton] {
+  top: var(--card-bar);
+}
+
 [data-stage-card-face] img {
   display: block;
   width: 100%;

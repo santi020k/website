@@ -184,9 +184,10 @@ composition and content reports belong in this repository. Security reports foll
   collection preview data and preserves the legacy gallery fragment.
   `ProjectPreviewViewer` adapts project assets to the shared `GalleryViewer`, built with Lumen
   `Dialog`, `DialogTitle`, `DialogClose`, `MediaViewport`, `Button`, and `ButtonLink`. Lumen owns native modal controls and focus
-  return. The site custom element loads the full-size asset on demand, handles loading
-  and retry, and aborts listeners
-  on disconnection. The original-image link stays available until the public trigger
+  return. The site custom element loads the full-size asset on demand, handles retry and
+  aborts listeners on disconnection. It reserves the image ratio and keeps the controls
+  inert while the image loads. A slow screenshot replaces the dots with a short fade
+  unless the visitor has paused motion. The original-image link stays available until the public trigger
   binding is ready, preserving a useful no-JavaScript path. Modal shortcuts stay inside
   the viewer rather than opening site search above it.
   `ProjectComparison` reuses that viewer and its typed preview contract for Comparison
@@ -320,10 +321,15 @@ composition and content reports belong in this repository. Security reports foll
 - Search pairs `Skeleton pattern="dots"` with a translated loading message. In the WhatsApp button
   the `DotStatus` check means that WhatsApp opened. The page can't tell whether the message was
   sent, and browsers don't report a blocked tab, so there is no cross.
-- `CoverSkeleton.astro` holds one template for slow project thumbnails and article covers.
+- `CoverSkeleton.astro` holds one template for slow thumbnails and gallery previews.
   Put `data-loading-cover` on a positioned frame with one image. Search adds the same static dots
   to thumbnails as it draws results. The image keeps its dimensions, priority and native loading
-  behavior. The dots disappear on load or error.
+  behavior. The dots disappear on load or error. Only the Projects and Blog fans set
+  `loadingPreview`, which marks the front link.
+- Large article covers supply a local `ArticleCoverPreview` template. It gives Lumen
+  `DotImage` a 96px inline WebP sample of the same artwork. The still, noninteractive
+  dots share the picture's crop. Only a slow cover loads the drawing module. Its
+  `bindLumenDotImage` cleanup runs on load, error or navigation.
 - `MotionToggle` in the footer pauses motion everywhere. Site scripts follow it through
   `src/utils/motion-preference.ts`.
 - Repeated card and content grids use Lumen `RevealGroup` for selector-loaded, tokenized motion

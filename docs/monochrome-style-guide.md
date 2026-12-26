@@ -438,7 +438,8 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   `src/loaders/stage-cards.ts` and place the first ones in the middle with `fanFromCenter`:
   a phone keeps only the middle three. Reduced motion shows the open fan. A hovered card stays
   in place while its picture grows inside the frame: a lift would show the corner its neighbor
-  covers, and a pointer label would hide the card's own name.
+  covers, and a pointer label would hide the card's own name. On Projects and Blog,
+  only the front card shows a patch of still dots if its image loads slowly.
 - Legal pages, offline, and the sent page stay typographic. 404 stands its artwork on the curve.
 - `MonoHeading`: a section label, a display title with a count, and an aside on the baseline.
   The longest word fits the space left after the gutters and the aside. Below 52rem the
@@ -511,8 +512,9 @@ foot on the shared one, so the cover reads as a window between two curves.
   stays square under the bar. Without a cover, leave all three hang attributes off and the
   sheet rises over the stage as on every other studio page.
 - Articles run their 16:9 scene across the full width and fade its edges into the band.
-  On slow connections a small patch of motionless dots fades out toward the edges of the
-  empty frame. Project thumbnails use the same treatment on the main screen only.
+  After 220ms a slow cover shows a still dotted impression of its own artwork until
+  the picture arrives. Keep the smaller thumbnails and gallery previews neutral,
+  with a patch of dots fading toward the edges. Only the main screen of a pair gets dots.
   Case studies place a small identity mark over the introduction. `CaseCover` uses a 16:9 desktop
   viewport, a phone, or a pair of screens for product captures. The screens drift together
   with sharp edges and no zoom. Only the primary image gets high loading priority.

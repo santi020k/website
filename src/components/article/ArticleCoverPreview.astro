@@ -1,0 +1,54 @@
+---
+import DotImage from '@santi020k/lumen-astro/components/DotImage'
+import type { ImageMetadata } from 'astro'
+import sharp from 'sharp'
+
+interface Props {
+  src: ImageMetadata
+}
+
+const { src } = Astro.props
+// DotImage needs pixels before the real picture arrives. Sample the local artwork at
+// build time so the placeholder never competes with the high-priority cover request.
+const preview =
+  'fsPath' in src && typeof src.fsPath === 'string'
+    ? await sharp(src.fsPath).resize({ width: 96 }).webp({ quality: 45 }).toBuffer()
+    : undefined
+---
+
+{preview && (
+  <template data-cover-preview>
+    <DotImage
+      alt=""
+      aria-hidden="true"
+      data-cover-skeleton
+      data-ui-motion="reduce"
+      interactive={false}
+      loading="eager"
+      src={`data:image/webp;base64,${preview.toString('base64')}`}
+      variant="dots"
+    />
+  </template>
+)}
+
+<style>
+  /* The cover band stays dark in both themes. Match the crop of its Parallax sibling. */
+  [data-cover-skeleton] {
+    --canvas: 0 0% 4%;
+    --ui-dot-image-radius: 0;
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Keep the tiny image dotted even before the drawing module arrives. */
+  [data-cover-skeleton] :global(img) {
+    --gap: clamp(5px, 100cqi / 150, 9px);
+    mask: radial-gradient(circle, black 40%, transparent 55%) center / var(--gap) var(--gap);
+  }
+
+  @media print, (forced-colors: active) {
+    [data-cover-skeleton] { display: none; }
+  }
+</style>

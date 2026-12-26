@@ -10,7 +10,8 @@ export const showCoverSkeleton = (frame: Element) => {
   window.setTimeout(() => {
     if (!image.isConnected || image.complete || frame.querySelector('[data-cover-skeleton]')) return
 
-    const template = document.querySelector('[data-cover-skeleton-template]')
+    const preview = frame.querySelector('[data-cover-preview]')
+    const template = preview ?? document.querySelector('[data-cover-skeleton-template]')
 
     if (!(template instanceof HTMLTemplateElement)) return
 
@@ -18,10 +19,24 @@ export const showCoverSkeleton = (frame: Element) => {
 
     if (!(dots instanceof HTMLElement)) return
 
+    let release: (() => void) | undefined
     const clear = () => {
+      release?.()
       dots.remove()
       image.removeEventListener('load', clear)
       image.removeEventListener('error', clear)
+      document.removeEventListener('astro:before-swap', clear)
+    }
+
+    if (preview) {
+      // This short-lived DotImage owns its cleanup. Keep the page runtime from binding it twice.
+      delete dots.dataset.uiDots
+      document.addEventListener('astro:before-swap', clear)
+      void import('@santi020k/lumen-core/dots')
+        .then(({ bindLumenDotImage }) => {
+          if (dots.isConnected) release = bindLumenDotImage(dots)
+        })
+        .catch(() => undefined)
     }
 
     image.addEventListener('load', clear)
