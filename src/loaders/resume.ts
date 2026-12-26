@@ -47,6 +47,6 @@ export const getResumeSkillGroups = (t: PageTranslate, technologyHref: Technolog
 
 export const getResumeSummary = (locale: Locale, t: PageTranslate, years: number) =>
   (locale === 'es'
-    ? `Líder de ingeniería y arquitecto full-stack con más de ${years} años construyendo productos sólidos, `
-    : `Engineering leader and full-stack architect with ${years}+ years building resilient products, `) +
+    ? `Llevo más de ${years} años creando productos web y móviles. `
+    : `I’ve spent ${years}+ years building web and mobile products. `) +
   t('page.modernizingFrontendSystemsAndHelpingTeams')

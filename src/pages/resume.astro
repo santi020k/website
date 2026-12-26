@@ -8,6 +8,7 @@ import PageLayout from '@/layouts/Base.astro'
 import { getCachedProjects } from '@/utils/content'
 import { collectionDateSortProjects } from '@/utils/date'
 import { getGitLastModified } from '@/utils/git'
+import { getPortfolioPath } from '@/utils/links'
 
 import '@/styles/pages/resume.css'
 
@@ -16,10 +17,10 @@ import Icon from '@santi020k/lumen-astro/components/Icon'
 import Link from '@santi020k/lumen-astro/components/Link'
 
 import { createTechnologyLinks } from '@/data/project'
-import { resumeProjectIds } from '@/data/resume'
+import { resumeProductIds, resumeProjectIds } from '@/data/resume'
 import { getLocale, localizePath } from '@/i18n'
 import { localizePageSource, pageTranslator } from '@/i18n/page-copy'
-import { selectProjects } from '@/loaders/projects'
+import { projectLookup, selectProjects } from '@/loaders/projects'
 import { getResumeSkillGroups, getResumeSummary, resumeHistoryPaths } from '@/loaders/resume'
 import { AUTHOR_JOB_TITLE, CAREER_START_YEAR, createAuthorSchema, siteConfig } from '@/site.config'
 
@@ -29,6 +30,19 @@ const allProjects = (await getCachedProjects()).sort(collectionDateSortProjects)
 const workProjects = selectProjects(allProjects, resumeProjectIds.work, 'résumé')
 const earlierWork = selectProjects(allProjects, resumeProjectIds.earlier, 'résumé')
 const communityWork = selectProjects(allProjects, resumeProjectIds.community, 'résumé')
+
+// PDF readers do not have the site navigation. Include direct links to the product case studies.
+const productSummaries = {
+  roadscore: t('resume.products.roadscore'),
+  postlens: t('resume.products.postlens'),
+  'lumen-ui': t('resume.products.lumen')
+} satisfies Record<(typeof resumeProductIds)[number], string>
+const productFor = projectLookup(allProjects, 'résumé')
+const productWork = resumeProductIds.map(id => ({
+  name: productFor(id).data.title,
+  href: new URL(localizePath(getPortfolioPath(id), pageLocale), Astro.site).href,
+  summary: productSummaries[id]
+}))
 
 const resumeSections = [
   { id: 'resume-experience', label: t('shared.experience') },
@@ -252,6 +266,18 @@ data-resume-contact-icon
         ))}
       </ol>
     </nav>
+
+    <section class="mb-6 hidden print:block" data-resume-products>
+      <h2 class="mb-4 border-b border-line pb-2 text-2xl font-semibold">{t('resume.products')}</h2>
+      <ul class="space-y-3 text-sm" role="list">
+        {productWork.map(product => (
+          <li>
+            <a class="font-semibold underline" href={product.href}>{product.name}</a>
+            <span> — {product.summary}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <section
 id="resume-experience"

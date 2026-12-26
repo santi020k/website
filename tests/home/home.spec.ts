@@ -27,12 +27,13 @@ test('homepage has branded search metadata and main sections', async ({ page }) 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
-  await expect(page).toHaveTitle('Santiago Molina — Engineering Leader & Architect | santi020k')
+  await expect(page).toHaveTitle('Santiago Molina — Lead Product Engineer | santi020k')
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
     /Santiago Molina, known online as santi020k/
   )
   await expect(page.getByText(/Hey, I’m Santiago/)).toBeVisible()
+  await expect(page.locator('[data-mono-hero-description]')).toContainText('Lead Product Engineer')
 
   const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents()
   const homePageSchema = structuredData.find(schema => schema.includes('"@type":"WebPage"'))

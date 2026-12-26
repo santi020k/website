@@ -5,12 +5,12 @@ import { sharedMessages } from './shared.ts'
 /** Stable IDs; edit English wording without changing its key. */
 export const pageMessages = {
   'search.page.about': {
-    en: 'Engineering story, leadership philosophy, and personal background of Santiago Molina.',
-    es: 'Trayectoria en ingeniería, filosofía de liderazgo e historia personal de Santiago Molina.'
+    en: 'Santiago Molina’s path from building websites to leading product teams across web and mobile.',
+    es: 'La trayectoria de Santiago Molina, desde sus primeras páginas web hasta liderar equipos de producto web y móvil.'
   },
   'search.page.work': {
-    en: 'Career timeline, engineering leadership roles, and production systems delivered since 2014.',
-    es: 'Trayectoria profesional, roles de liderazgo en ingeniería y sistemas puestos en producción desde 2014.'
+    en: 'Full-stack product work and technical leadership in commerce, gaming, and sports media since 2014.',
+    es: 'Desarrollo full-stack y liderazgo técnico en productos de comercio, videojuegos y medios deportivos desde 2014.'
   },
   'search.page.projects': {
     en: 'Selected engineering case studies, open-source packages, and community initiatives.',
@@ -29,8 +29,8 @@ export const pageMessages = {
     es: 'Hoja de vida para imprimir, logros profesionales y descarga en PDF.'
   },
   'search.page.workWithMe': {
-    en: 'Get in touch about engineering leadership roles, architecture consulting, or speaking invitations.',
-    es: 'Ponte en contacto para conversar sobre roles de liderazgo en ingeniería, consultoría en arquitectura de software o invitaciones a dar charlas.'
+    en: 'Get in touch about product engineering roles, full-stack projects, or speaking invitations.',
+    es: 'Hablemos de roles de ingeniería de producto, proyectos full-stack o invitaciones a dar charlas.'
   },
   'search.page.history': {
     en: 'Interactive archive of every major version of santi020k.com from v1 to v5.',
@@ -226,10 +226,10 @@ export const pageMessages = {
   },
   'now.speaking.link': { en: 'See past talks', es: 'Ver charlas anteriores' },
   'now.consulting.category': { en: 'Roles and consulting', es: 'Roles y consultoría' },
-  'now.consulting.title': { en: 'Leadership and architecture', es: 'Liderazgo y arquitectura' },
+  'now.consulting.title': { en: 'Product engineering', es: 'Ingeniería de producto' },
   'now.consulting.body': {
-    en: 'Engineering leadership roles and architecture consulting for teams that want to ship with more confidence.',
-    es: 'Roles de liderazgo en ingeniería y consultoría de arquitectura para equipos que quieren entregar con más confianza.'
+    en: 'I join teams as a hands-on lead or staff engineer to build web and mobile products and the APIs they rely on.',
+    es: 'Me sumo a equipos como líder técnico o ingeniero staff para desarrollar productos web y móviles y las API que los conectan.'
   },
   'now.footnote': {
     en: 'This is a now page, an idea started by Derek Sivers.',
@@ -240,8 +240,8 @@ export const pageMessages = {
   'about.hero.craft': { en: 'Engineer. Maker.', es: 'Desarrollador. Creador.' },
   'about.hero.curiosity': { en: 'Always curious.', es: 'Siempre curioso.' },
   'about.hero.introduction': {
-    en: 'I’m Santiago Molina, an engineering leader and full-stack architect based in Medellín. I build products, improve the systems behind them, and help teams do their best work.',
-    es: 'Soy Santiago Molina, líder de ingeniería y arquitecto full-stack en Medellín. Creo productos, mejoro los sistemas que los hacen posibles y ayudo a los equipos a hacer su mejor trabajo.'
+    en: 'I’m Santiago Molina, a lead product engineer based in Medellín. I work with designers and engineers to decide what to build, then write the code that makes it work on the web and on mobile.',
+    es: 'Soy Santiago Molina y lidero equipos de ingeniería de producto desde Medellín. Junto con diseño e ingeniería decido qué construir y escribo el código que le da vida en la web y en el celular.'
   },
   'about.hero.portraitAlt': {
     en: 'Santiago Molina smiling and holding his baby son.',
@@ -294,8 +294,8 @@ export const pageMessages = {
   'home.hero.greeting': { en: 'Hey, I’m Santiago', es: 'Hola, soy Santiago' },
   'home.hero.title': { en: 'I build products.', es: 'Construyo productos.' },
   'home.hero.description': {
-    en: 'Engineering lead. Creator of Lumen UI and PostLens. I build commerce platforms, native apps, and tools that help teams ship.',
-    es: 'Líder de ingeniería. Creador de Lumen UI y PostLens. Construyo plataformas de comercio, apps nativas y herramientas que ayudan a los equipos a lanzar sus productos.'
+    en: 'Lead Product Engineer. I help teams decide what to build and write the APIs and interfaces for web and mobile apps.',
+    es: 'Lidero equipos de ingeniería de producto. Defino con ellos qué construir y desarrollo apps web y móviles, desde las API hasta las interfaces.'
   },
   'home.film.watch': { en: 'Watch the film', es: 'Ver el video' },
   'home.film.duration': { en: '30 seconds', es: '30 segundos' },
@@ -319,9 +319,9 @@ export const pageMessages = {
     es: 'No se pudo cargar el video. Reintenta o abre el archivo de video.'
   },
   'home.mono.hero.disciplines': { en: 'What I do', es: 'Lo que hago' },
-  'home.mono.hero.leadership': { en: 'Engineering leadership', es: 'Liderazgo de ingeniería' },
-  'home.mono.hero.architecture': { en: 'Full-stack architecture', es: 'Arquitectura full stack' },
-  'home.mono.hero.systems': { en: 'Design systems', es: 'Sistemas de diseño' },
+  'home.mono.hero.leadership': { en: 'Product engineering', es: 'Ingeniería de producto' },
+  'home.mono.hero.architecture': { en: 'Full-stack development', es: 'Desarrollo full-stack' },
+  'home.mono.hero.systems': { en: 'APIs and data', es: 'API y datos' },
   'home.mono.hero.native': { en: 'Native apps', es: 'Apps nativas' },
   'home.mono.hero.developerExperience': { en: 'Developer experience', es: 'Experiencia de desarrollo' },
   'home.mono.hero.base': { en: 'Based in Medellín, working worldwide', es: 'Desde Medellín, para todo el mundo' },
@@ -332,8 +332,8 @@ export const pageMessages = {
   'home.mono.work.label': { en: 'Client work', es: 'Trabajo con clientes' },
   'home.mono.work.title': { en: 'Work', es: 'Experiencia' },
   'home.mono.work.description': {
-    en: 'Commerce platforms, esports, and sports media, shaped with ambitious teams from the first architectural decision.',
-    es: 'Plataformas de comercio, esports y medios deportivos, construidos con equipos ambiciosos desde la primera decisión de arquitectura.'
+    en: 'I’ve helped shoppers find parts, fans watch live events, and players compete in tournaments. Here’s how those products came together.',
+    es: 'He ayudado a compradores a encontrar repuestos, a aficionados a ver eventos en vivo y a jugadores a competir en torneos. Así construimos esos productos.'
   },
   'home.mono.work.action': { en: 'View all work', es: 'Ver todo el trabajo' },
   'home.mono.work.cursor': { en: 'View case study', es: 'Ver caso de estudio' },
@@ -346,8 +346,8 @@ export const pageMessages = {
   },
   'home.mono.about.label': { en: 'Who I am', es: 'Quién soy' },
   'home.mono.about.statement': {
-    en: 'I lead engineering teams and build the systems they ship on: commerce platforms, native apps, and the tools that make good work repeatable.',
-    es: 'Lidero equipos de ingeniería y construyo los sistemas sobre los que entregan: plataformas de comercio, apps nativas y las herramientas que hacen repetible el buen trabajo.'
+    en: 'At X Games, I gave editors control over which stream fans could watch in each region. With PostLens, I built a photo editor that keeps your pictures on your device.',
+    es: 'En X Games, les di a los editores el control de las transmisiones por región. Con PostLens, creé un editor de fotos que mantiene tus imágenes en tu dispositivo.'
   },
   'home.mono.about.action': { en: 'More about me', es: 'Más sobre mí' },
   'home.mono.builds.label': { en: 'Independent builds', es: 'Proyectos propios' },
@@ -365,19 +365,19 @@ export const pageMessages = {
   'home.mono.services.label': { en: 'How I help', es: 'Cómo ayudo' },
   'home.mono.services.title': { en: 'Ways we can work together.', es: 'Formas de trabajar juntos.' },
   'home.mono.services.intro': {
-    en: 'Hands-on help for product teams, from the first architectural decision to the habits that keep shipping calm.',
-    es: 'Ayuda práctica para equipos de producto, desde la primera decisión de arquitectura hasta los hábitos que mantienen las entregas tranquilas.'
+    en: 'I work alongside product, design, and engineering teams from the first prototype through launch.',
+    es: 'Trabajo con equipos de producto, diseño e ingeniería desde el primer prototipo hasta el lanzamiento.'
   },
   'home.mono.services.action': { en: 'Work with me', es: 'Trabajemos juntos' },
   'home.mono.services.leadership': { en: 'Technical leadership', es: 'Liderazgo técnico' },
   'home.mono.services.leadershipDescription': {
-    en: 'Hands-on leadership for product teams: hiring, rituals, code review, and the release habits that keep quality high.',
-    es: 'Liderazgo práctico para equipos de producto: contratación, rituales, revisión de código y hábitos de entrega que mantienen alta la calidad.'
+    en: 'I help teams agree on a first release, review code, and work through the tradeoffs that affect customers.',
+    es: 'Ayudo al equipo a definir la primera versión, reviso código y analizo cómo afecta cada decisión a los clientes.'
   },
-  'home.mono.services.architecture': { en: 'Architecture', es: 'Arquitectura' },
+  'home.mono.services.architecture': { en: 'Full-stack development', es: 'Desarrollo full-stack' },
   'home.mono.services.architectureDescription': {
-    en: 'Front-end and full-stack architecture for commerce, media, and SaaS, from the first decision to the details people use every day.',
-    es: 'Arquitectura frontend y full stack para comercio, medios y SaaS, desde la primera decisión hasta los detalles que la gente usa a diario.'
+    en: 'I build web and mobile features with React, TypeScript, and Node.js, from the data model to the first tap.',
+    es: 'Desarrollo funciones web y móviles con React, TypeScript y Node.js, desde el modelo de datos hasta la primera interacción.'
   },
   'home.mono.services.systems': { en: 'Design systems', es: 'Sistemas de diseño' },
   'home.mono.services.systemsDescription': {
@@ -470,6 +470,19 @@ export const pageMessages = {
   },
   'speaking.attendeesLarge': { en: '~110 attendees', es: '~110 asistentes' },
   'history.currentPeriod': { en: '2026 — now', es: '2026 — hoy' },
+  'resume.products': { en: 'Products I built', es: 'Productos que creé' },
+  'resume.products.roadscore': {
+    en: 'Built a bilingual game with React Native and a Cloudflare Workers API. Passengers can keep playing offline when cell service drops.',
+    es: 'Creé un juego bilingüe con React Native y una API en Cloudflare Workers. Los pasajeros pueden seguir jugando sin señal.'
+  },
+  'resume.products.postlens': {
+    en: 'Built a SwiftUI photo editor for iPhone and iPad. Photo analysis runs on the device, so pictures stay private.',
+    es: 'Desarrollé un editor de fotos para iPhone y iPad con SwiftUI. Las fotos se analizan en el dispositivo para proteger su privacidad.'
+  },
+  'resume.products.lumen': {
+    en: 'Created a design system that shares tokens and accessible components across web and native apps.',
+    es: 'Creé un sistema de diseño que comparte tokens y componentes accesibles entre la web y las apps nativas.'
+  },
   'resume.conciseDownload': { en: '2-page resume', es: 'Currículum de 2 páginas' },
   'metrics.fewerBugs': {
     en: '30% fewer bugs after the front-end migration',
@@ -498,8 +511,8 @@ export const pageMessages = {
     es: 'Un equipo de TI de hasta seis personas al servicio de cientos de agentes'
   },
   'page.aboutSantiagoMolinaEngineeringLeader': {
-    en: 'About Santiago Molina — Engineering Leader',
-    es: 'Sobre Santiago Molina — Líder de ingeniería'
+    en: 'About Santiago Molina — Lead Product Engineer',
+    es: 'Sobre Santiago Molina — Ingeniería de producto'
   },
   'page.aBroaderEditorialSiteWithA': {
     en: 'A broader editorial site with a bold purple identity, writing, and dedicated spaces for work and personal projects.',
@@ -721,8 +734,8 @@ export const pageMessages = {
   'page.availabilityAndAccuracy': { en: 'Availability and accuracy', es: 'Disponibilidad y exactitud' },
   'page.availableFormats': { en: 'Available formats.', es: 'Formatos disponibles.' },
   'page.availableForTechLeadStaffLevel': {
-    en: 'Available for tech lead, staff-level full-stack, and engineering leadership roles',
-    es: 'Disponible para roles de tech lead, full-stack de nivel staff y liderazgo de ingeniería'
+    en: 'Open to lead and staff product engineering roles across web and mobile',
+    es: 'Disponible para roles de liderazgo técnico e ingeniería de producto a nivel staff en web y móvil'
   },
   'page.aWebsite': { en: 'A website,', es: 'Un sitio web,' },
   'page.aWorkingModelOfWhatI': {
@@ -783,8 +796,8 @@ export const pageMessages = {
   },
   'page.buildingAFamilyPlatform': { en: 'Building a family platform', es: 'Construir una plataforma familiar' },
   'page.buildingProductsDeliverySystemsAndDeveloper': {
-    en: 'building products, delivery systems, and developer teams.',
-    es: 'construyendo productos, sistemas de entrega y equipos de desarrollo.'
+    en: 'building web and mobile products for commerce, gaming, and media.',
+    es: 'desarrollando productos web y móviles para comercio, videojuegos y medios.'
   },
   'page.buildingSoftwareProductsDeliverySystemsAnd': {
     en: 'Building software products, delivery systems, and engineering practices across teams and platforms.',
@@ -837,8 +850,8 @@ export const pageMessages = {
   'page.client': { en: 'Client', es: 'Cliente' },
   'page.clients': { en: 'Clients', es: 'Clientes' },
   'page.clientAndProductWorkWhereArchitecture': {
-    en: 'Client and product work where architecture, team habits, and release quality had to improve together.',
-    es: 'Trabajo con clientes y productos donde la arquitectura, las prácticas del equipo y la calidad de las entregas debían mejorar juntas.'
+    en: 'The product decisions, code, and teamwork behind online stores, live broadcasts, and esports tournaments.',
+    es: 'Las decisiones de producto, el código y el trabajo en equipo detrás de tiendas en línea, transmisiones en vivo y torneos de esports.'
   },
   'page.clientWebAndroidAndCommerceWork': {
     en: 'Client web, Android, and commerce work across Rails, AngularJS, Java, and WordPress.',
@@ -990,28 +1003,28 @@ export const pageMessages = {
   'page.effective': { en: 'Effective', es: 'En vigor desde' },
   'page.email': { en: 'Email', es: 'Correo' },
   'page.enablement': { en: 'enablement', es: 'capacitación' },
-  'page.engineeringLead': { en: 'Engineering lead.', es: 'Líder de ingeniería.' },
-  'page.engineeringLeader': { en: 'Engineering Leader', es: 'Líder de ingeniería' },
+  'page.engineeringLead': { en: 'Lead Product Engineer.', es: 'Líder de ingeniería de producto.' },
+  'page.engineeringLeader': { en: 'Lead Product Engineer', es: 'Líder de ingeniería de producto' },
   'page.engineeringLeaderAndFullStackArchitect': {
-    en: 'Engineering Leader & Full-Stack Architect',
-    es: 'Líder de ingeniería y arquitecto full-stack'
+    en: 'Lead Product Engineer',
+    es: 'Líder de ingeniería de producto'
   },
   'page.engineeringLeaderAndFullStackArchitect7': {
-    en: 'Engineering leader and full-stack architect',
-    es: 'Líder de ingeniería y arquitecto full-stack'
+    en: 'Lead product engineer',
+    es: 'Líder de ingeniería de producto'
   },
   'page.engineeringLeaderFullStackArchitect': {
-    en: 'Engineering leader · full-stack architect',
-    es: 'Líder de ingeniería · arquitecto full-stack'
+    en: 'Lead Product Engineer · Full-stack web and mobile',
+    es: 'Líder de ingeniería de producto · Web y móvil'
   },
   'page.engineeringLeaderFullStackArchitectAnd': {
-    en: 'Engineering leader, full-stack architect, and community organizer.',
-    es: 'Líder de ingeniería, arquitecto full-stack y organizador de comunidades.'
+    en: 'Lead Product Engineer and co-organizer of ReactJS Colombia.',
+    es: 'Líder de ingeniería de producto y coorganizador de ReactJS Colombia.'
   },
   'page.engineeringLeadership': { en: 'Engineering leadership', es: 'Liderazgo de ingeniería' },
   'page.engineeringManagerAndHeadOfEngineering': {
-    en: 'Engineering manager and head of engineering',
-    es: 'Gerencia y dirección de ingeniería'
+    en: 'Full-stack web and mobile development',
+    es: 'Desarrollo full-stack para web y móvil'
   },
   'page.engineeringQuality': { en: 'Engineering quality', es: 'Calidad de ingeniería' },
   'page.engineeringRoles': { en: 'Engineering roles', es: 'Roles de ingeniería' },
@@ -1263,8 +1276,8 @@ export const pageMessages = {
     es: 'Presentar una idea y abrir la conversación.'
   },
   'page.inviteSantiagoMolinaToSpeakTalk': {
-    en: 'Invite Santiago Molina to speak, talk about an engineering role, or get help growing your team, adopting AI in engineering, and raising code quality.',
-    es: 'Invita a Santiago Molina a dar una charla, conversa sobre un rol de ingeniería o pide ayuda para hacer crecer tu equipo, adoptar IA y mejorar la calidad del código.'
+    en: 'Talk to Santiago Molina about a lead or staff product engineering role, a web or mobile project, a workshop, or a speaking invitation.',
+    es: 'Habla con Santiago Molina sobre un rol de ingeniería de producto, un proyecto web o móvil, un taller o una invitación a dar una charla.'
   },
   'page.iReplyOnWhatsappWithQuestions': {
     en: 'I reply on WhatsApp with questions or a time to talk. You can also book a call directly.',
@@ -1364,8 +1377,8 @@ export const pageMessages = {
     es: 'Modernización que respeta la presión de las entregas'
   },
   'page.modernizingFrontendSystemsAndHelpingTeams': {
-    en: 'modernizing frontend systems, and helping teams deliver with confidence.',
-    es: 'modernizando sistemas frontend y ayudando a los equipos a entregar con confianza.'
+    en: 'I build APIs and interfaces with Node.js, TypeScript, and React.',
+    es: 'Desarrollo API e interfaces con Node.js, TypeScript y React.'
   },
   'page.moreThanOnePlace': { en: 'more than one place.', es: 'más de un lugar.' },
   'page.moreThanPlaces': { en: 'More than places', es: 'Más que lugares' },
@@ -1631,20 +1644,20 @@ export const pageMessages = {
     es: 'El mismo creador. Distintos capítulos. Una colección de ideas que cambian, oficio que crece y los sitios que hicieron posible este.'
   },
   'page.santiagoMolinaEngineeringLeader': {
-    en: 'Santiago Molina — Engineering Leader',
-    es: 'Santiago Molina — Líder de ingeniería'
+    en: 'About Santiago Molina — Lead Product Engineer',
+    es: 'Sobre Santiago Molina — Ingeniería de producto'
   },
   'page.santiagoMolinaEngineeringLeaderAndArchitect': {
-    en: 'Santiago Molina — Engineering Leader & Architect',
-    es: 'Santiago Molina — Líder y arquitecto'
+    en: 'Santiago Molina — Lead Product Engineer',
+    es: 'Santiago Molina — Líder de ingeniería de producto'
   },
   'page.santiagoMolinaEngineeringLeadershipWork': {
-    en: 'Santiago Molina — Engineering Leadership Work',
-    es: 'Santiago Molina — Trabajo y liderazgo de ingeniería'
+    en: 'Santiago Molina — Product Engineering Work',
+    es: 'Santiago Molina — Experiencia en producto'
   },
   'page.santiagoMolinaKnownOnlineAsSanti020k': {
-    en: 'Santiago Molina, known online as santi020k, is an engineering leader and full-stack architect building modern systems and better developer experiences.',
-    es: 'Santiago Molina, conocido como santi020k, es líder de ingeniería y arquitecto full-stack. Construye sistemas modernos y mejores experiencias de desarrollo.'
+    en: 'Santiago Molina, known online as santi020k, is a lead product engineer in Medellín building full-stack web and mobile apps, APIs, and developer tools.',
+    es: 'Santiago Molina, conocido como santi020k, lidera la ingeniería de producto en equipos que crean apps web y móviles, API y herramientas de desarrollo.'
   },
   'page.santiagoMolinaResumeAndCv': {
     en: 'Santiago Molina — Resume & CV',
@@ -1817,12 +1830,12 @@ export const pageMessages = {
     es: 'Talleres de equipo y sesiones de construcción en vivo'
   },
   'page.techLeadAndStaffEngineerRoles': {
-    en: 'Tech lead and staff engineer roles',
-    es: 'Roles de tech lead e ingeniero staff'
+    en: 'Lead and staff product engineering roles',
+    es: 'Liderazgo técnico e ingeniería de producto a nivel staff'
   },
   'page.techLeadStaffLevelFullStack': {
-    en: 'Tech lead, staff-level full-stack, and engineering leadership roles, remote or hybrid from Medellín.',
-    es: 'Roles de tech lead, full-stack de nivel staff y liderazgo de ingeniería, en remoto o híbridos desde Medellín.'
+    en: 'I lead product teams and write code across the stack, from the first prototype to production. I work remotely or in a hybrid role from Medellín.',
+    es: 'Lidero equipos de producto y escribo código en todas las capas, del primer prototipo a producción. Trabajo en remoto o en modalidad híbrida desde Medellín.'
   },
   'page.technicalDirectionAndArchitecture': {
     en: 'Technical direction and architecture',
@@ -1852,8 +1865,8 @@ export const pageMessages = {
   'page.techTalks': { en: 'Tech talks', es: 'Charlas técnicas' },
   'page.techTalksAndWorkshops': { en: 'Tech talks and workshops', es: 'Charlas técnicas y talleres' },
   'page.techTalksAndWorkshopsFullTime': {
-    en: 'Tech talks and workshops, full-time tech lead and engineering leadership roles, and hands-on work with growing teams on AI adoption, code quality, and developer experience.',
-    es: 'Charlas y talleres técnicos, roles de tiempo completo como tech lead o líder de ingeniería, y trabajo práctico con equipos en crecimiento sobre adopción de IA, calidad del código y experiencia de desarrollo.'
+    en: 'I’m open to lead and staff product engineering roles, talks, and workshops on full-stack development, AI-assisted coding, and developer tools.',
+    es: 'Me interesan los roles de liderazgo técnico e ingeniería de producto a nivel staff, las charlas y los talleres sobre desarrollo full-stack, programación con IA y herramientas de desarrollo.'
   },
   'page.termsAndConditions': { en: 'Terms & Conditions', es: 'Términos y condiciones' },
   'page.termsAndConditionsForUsingSanti020k': {

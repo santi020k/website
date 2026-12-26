@@ -9,7 +9,7 @@ test.describe('About page', () => {
   })
 
   test('should have the correct title and main heading', async ({ page }) => {
-    await expect(page).toHaveTitle('Santiago Molina — Engineering Leader | santi020k')
+    await expect(page).toHaveTitle('About Santiago Molina — Lead Product Engineer | santi020k')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Engineer. Maker. Always curious.')
   })
 
@@ -25,7 +25,7 @@ test.describe('About page', () => {
 
   test('should contain key sections', async ({ page }) => {
     await expect(
-      page.locator('#main').getByText('Engineering leader · full-stack architect', { exact: true })
+      page.locator('#main').getByText('Lead Product Engineer · Full-stack web and mobile', { exact: true })
     ).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: /What I believe about engineering/i })).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: /What collaborators say about the work/i })).toBeVisible()

@@ -93,7 +93,7 @@ describe('studio OG card', () => {
       count: 24
     },
     {
-      label: 'Engineering leader · full-stack architect',
+      label: 'Lead Product Engineer · Full-stack web and mobile',
       layout: 'home',
       subtitle: 'Molina.',
       theme: 'night',
