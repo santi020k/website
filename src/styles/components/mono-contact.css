@@ -58,9 +58,12 @@
   background: radial-gradient(closest-side, hsl(250 90% 70% / 0.2), transparent);
 }
 
-/* The home page's dot field sits over the glow and under the copy, in the panel's violet. */
+/* Keep the canvas in the open space beside the heading and fade it before the closing line. */
 [data-mono-contact-dots] {
   --ui-dot-tone: 262 87% 76%;
+  inset: var(--contact-tuck) 0 35% 36%;
+  mask-image: radial-gradient(ellipse 78% 50% at 78% 50%, var(--color-mono-night) 20%, transparent);
+  opacity: 0.45;
 }
 
 @media (prefers-reduced-motion: no-preference) {

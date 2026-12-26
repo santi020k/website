@@ -34,7 +34,7 @@ const periodOffset = splitLumenText(titleWords, { by: 'char' }).count
 
 <section data-mono-contact aria-labelledby="home-contact-heading" data-home-contact>
   <div aria-hidden="true" data-mono-contact-glow><span /><span /><span /></div>
-  {dots && <DotField backdrop data-mono-contact-dots />}
+  {dots && <DotField backdrop data-mono-contact-dots interactive={false} />}
   <div class="mono-shell" data-mono-contact-inner>
     <p class="mono-kicker" data-mono-contact-kicker><span class="mono-label">{t('home.mono.contact.label')}</span></p>
     <h2 aria-label={title} id="home-contact-heading" data-mono-contact-title>

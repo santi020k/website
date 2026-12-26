@@ -315,10 +315,11 @@ composition and content reports belong in this repository. Security reports foll
 - `ArticleUpdateNote.astro` composes Lumen `Callout` and `Icon` for dated article
   updates. The author supplies its title and Markdown body in MDX. Its labeled aside
   and native links work without JavaScript; ordinary Markdown blockquotes are unchanged.
-- Dots come from Lumen: `WorldMap` with `animated="assemble"` on Travel, `DotShape` for the 404
-  number, `DotField` behind home's contact panel, and `DotStatus` in the WhatsApp button. There its
-  check means that WhatsApp opened. The page can't tell whether the message was sent, and browsers
-  don't report a blocked tab, so there is no cross.
+- Travel uses `WorldMap` with `animated="assemble"`. The 404 number uses `DotShape`. A single
+  `DotField` drifts beside the home contact heading with pointer interaction off.
+- Search pairs a small `DotStatus` scan with a translated loading message. In the WhatsApp button
+  the `DotStatus` check means that WhatsApp opened. The page can't tell whether the message was
+  sent, and browsers don't report a blocked tab, so there is no cross.
 - `MotionToggle` in the footer pauses motion everywhere. Site scripts follow it through
   `src/utils/motion-preference.ts`.
 - Repeated card and content grids use Lumen `RevealGroup` for selector-loaded, tokenized motion

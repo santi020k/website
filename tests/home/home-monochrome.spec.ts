@@ -301,14 +301,15 @@ test('one field of dots drifts behind the closing contact panel, on home only', 
   const field = page.locator('[data-mono-contact] [data-mono-contact-dots]')
 
   await page.goto('/')
-  await expect(page.locator('.ui-dot-field')).toHaveCount(1)
+  await expect(page.locator('[data-slot="dot-field"]')).toHaveCount(1)
+  await expect(field).toHaveAttribute('data-interactive', 'false')
   await field.scrollIntoViewIfNeeded()
   await expect(field).toHaveAttribute('data-dots', 'live')
   await expect(field).toHaveCSS('pointer-events', 'none')
 
   await page.goto('/work/')
   await expect(page.locator('[data-mono-contact]')).toHaveCount(1)
-  await expect(page.locator('.ui-dot-field, .ui-particles')).toHaveCount(0)
+  await expect(page.locator('[data-slot="dot-field"], [data-ui-particles]')).toHaveCount(0)
 })
 
 test('the fixed guides are decorative and never take input', async ({ page }) => {
