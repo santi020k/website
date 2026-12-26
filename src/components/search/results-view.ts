@@ -1,8 +1,9 @@
 import { getLocale, localizePath } from '@/i18n'
 import type { SearchIndexEntry } from '@/types/search'
+import { prefersReducedMotion } from '@/utils/motion-preference'
 
 import { t } from './copy'
-import { getResultLinks, prefersReducedMotion, setStatusMessage } from './dom'
+import { getResultLinks, setStatusMessage } from './dom'
 
 /** DOM rendering for the search results list. The controller owns state; these only draw it. */
 

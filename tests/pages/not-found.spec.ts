@@ -63,6 +63,41 @@ test.describe('404 page', () => {
     await waitForImages(artwork)
   })
 
+  test('loose dots gather into the number, then give way to Zero', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/404/')
+
+    const number = page.locator('[data-not-found-number]')
+    const dots = number.locator('[data-not-found-dots]')
+    const portrait = number.locator('img:visible')
+
+    await number.scrollIntoViewIfNeeded()
+    await expect(dots).toHaveAttribute('data-dots', /.+/u)
+    await expect(number).toHaveAttribute('data-state', 'settled')
+    await expect(dots).toBeHidden()
+    await expect(portrait).toHaveCSS('opacity', '1')
+  })
+
+  test('Zero arrives on his own when the dots cannot run', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.route('**/*.js', route => route.abort())
+    await page.goto('/404/')
+
+    const portrait = page.locator('[data-not-found-number] img:visible')
+
+    await expect(portrait).toHaveCSS('opacity', '1')
+    await expect(page.locator('[data-not-found-dots]')).toBeHidden()
+  })
+
+  test('Zero stands there at once when motion is paused', async ({ page }) => {
+    await page.evaluate(() => localStorage.setItem('lumen-motion', 'paused'))
+    await page.goto('/404/')
+    await expect(page.locator('html')).toHaveAttribute('data-ui-motion', 'reduce')
+    await expect(page.locator('[data-not-found-number]')).toHaveAttribute('data-state', 'settled')
+    await expect(page.locator('[data-not-found-number] img:visible')).toHaveCSS('opacity', '1')
+    await expect(page.locator('[data-not-found-dots]')).toBeHidden()
+  })
+
   test('should provide navigation links back to key pages', async ({ page }) => {
     const homeLink = page.getByRole('link', { name: /Back home/i })
     await expect(homeLink).toBeVisible()

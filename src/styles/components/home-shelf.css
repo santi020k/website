@@ -317,162 +317,166 @@
   }
 }
 
-/* ─── The shelf: screens with room, at a regular text size ────────────────── */
+/* ─── The shelf: screens with room, at a regular text size ──────────────────
+   Pausing motion (`data-ui-motion="reduce"`) takes the long track away with its slides, as
+   reduced motion does. */
 @supports (animation-timeline: view()) {
   @media screen and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
     @container home-content (width >= 20rem) and (
       not (((width < 30rem) and (width > calc(100svh - 17rem))) or ((width < 64rem) and (width > 100svh)))
     ) {
-      [data-mono-work-glance] {
-        display: block;
-        margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-      }
-      [data-mono-shelf-track] {
-        --shelf-top: calc(1.25rem + 4rem * var(--mono-bar-zoom));
-        --shelf-height: calc(100svh - var(--shelf-top) - 1.25rem);
-        /* One share of the scroll per panel that slides in, and a beat on the last one. */
-        --shares: calc(var(--count) - 0.5);
-        --spine-size: clamp(4rem, 6.25vw, calc(6 * var(--mono-rem)));
-        --spines: calc((var(--count) - 1) * var(--spine-size));
-        height: calc(var(--shelf-height) + var(--shares) * 70svh);
-        view-timeline: --home-shelf block;
-        view-timeline-inset: 0;
-      }
-      [data-mono-shelf] {
-        position: sticky;
-        top: var(--shelf-top);
-        display: block;
-        overflow: clip;
-        height: var(--shelf-height);
-        border-radius: var(--radius-mono);
-        container: home-shelf / inline-size;
-      }
-      [data-mono-shelf-item] {
-        --share: calc(100% / var(--shares));
-        --opens: calc((var(--i) - 0.8) * var(--share));
-        --opened: calc(var(--i) * var(--share));
-        --closes: calc((var(--i) + 0.2) * var(--share));
-        --closed: calc((var(--i) + 1) * var(--share));
-        --rest: calc(var(--i) * var(--spine-size)) 0;
-        --shut: calc(100cqi - (var(--count) - var(--i)) * var(--spine-size)) 0;
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: calc(100cqi - var(--spines));
-        height: 100%;
-        translate: var(--rest);
-        animation: shelf-slide cubic-bezier(0.5, 0, 0.2, 1) both;
-        animation-timeline: --home-shelf;
-        animation-range: contain var(--opens) contain var(--opened);
-      }
-      [data-mono-shelf-item]:first-child {
-        animation: none;
-      }
-      [data-mono-work-card] {
-        grid-template-columns: var(--spine-size) minmax(0, 1fr);
-        min-height: 0;
-        border-radius: var(--radius-mono) 0 0 var(--radius-mono);
-        box-shadow: -1.5rem 0 3rem -1rem rgb(0 0 0 / 0.55);
-      }
-      [data-mono-shelf-spine] {
-        display: flex;
-        z-index: 1;
-        align-items: center;
-        gap: 1rem;
-        padding: var(--inset) 0;
-        background: var(--spine);
-        color: var(--spine-ink);
-        font-size: 0.875rem;
-        font-variant-numeric: tabular-nums;
-        font-weight: 500;
-        writing-mode: vertical-rl;
-      }
-      [data-mono-shelf-spine] img {
-        width: calc(var(--spine-size) * 0.5);
-        height: auto;
-        border-radius: 22%;
-      }
-      [data-mono-shelf-spine-name] {
-        font-size: min(calc(var(--spine-size) * 0.42), 2.5rem);
-        font-weight: 600;
-        letter-spacing: -0.045em;
-        rotate: 180deg;
-        white-space: nowrap;
-      }
-      /* A veil falls on the panel as the next one covers it. It is a layer of its own: WebKit stops
-         painting the page when a scroll timeline animates the body itself. */
-      [data-mono-work-card]::after {
-        position: absolute;
-        inset: 0;
-        background: var(--color-mono-night);
-        content: "";
-        opacity: 0;
-        pointer-events: none;
-        animation: shelf-veil linear both;
-        animation-timeline: --home-shelf;
-        animation-range: contain var(--closes) contain var(--closed);
-      }
-      [data-mono-shelf-item]:last-child [data-mono-work-card]::after {
-        animation: none;
-      }
-      [data-mono-shelf-body] {
-        height: 100%;
-        min-height: 0;
-      }
-      [data-mono-shelf-media] {
-        aspect-ratio: auto;
-      }
-      /* Clear of the back-to-top button in the corner of the screen. */
-      [data-mono-shelf-item]:last-child [data-mono-shelf-result] {
-        margin-right: clamp(3.5rem, 12cqi, 6.5rem);
-      }
-      [data-mono-shelf-title] h3 {
-        white-space: nowrap;
-      }
-      [data-mono-shelf-body] p {
-        font-size: clamp(0.9375rem, 1.7cqi, calc(1.25 * var(--mono-rem)));
-      }
-      [data-mono-shelf-arrow] {
-        width: calc(3 * var(--mono-rem));
-      }
-      /* The first panel is open from the start, so its drawing settles as the shelf arrives. */
-      [data-mono-shelf-item]:first-child {
-        --arrives: entry 30%;
-        --arrived: contain 0%;
-      }
-      [data-mono-shelf-item]:not(:first-child) {
-        --arrives: contain calc((var(--i) - 0.6) * var(--share));
-        --arrived: contain calc((var(--i) - 0.04) * var(--share));
-      }
-      /* What the work added lights up group by group, while the figure counts beside it. */
-      [data-mono-scene-art] [data-lit] {
-        animation: shelf-light linear both;
-        animation-timeline: --home-shelf;
-        animation-range: contain calc((var(--i) - 0.55 + var(--g) * 0.06) * var(--share)) contain
-          calc((var(--i) - 0.45 + var(--g) * 0.06) * var(--share));
-      }
-      [data-mono-shelf-item]:first-child [data-lit] {
-        animation-range: entry calc(40% + var(--g) * 7%) entry calc(52% + var(--g) * 7%);
-      }
-      [data-mono-scene-art] [data-lead] {
-        animation: shelf-lead cubic-bezier(0.2, 0.7, 0.3, 1) both;
-        animation-timeline: --home-shelf;
-        animation-range: var(--arrives) var(--arrived);
-      }
-      /* The reels roll to the result as the panel opens. */
-      [data-mono-shelf-reel] > span {
-        animation: shelf-count cubic-bezier(0.3, 0, 0.3, 1) both;
-        animation-timeline: --home-shelf;
-        animation-range: var(--arrives) var(--arrived);
-      }
-      /* Keyboard focus opens its panel over the others, wherever the scroll is. */
-      [data-mono-shelf-item]:has(:focus-visible) {
-        z-index: 1;
-        animation: none;
-      }
-      [data-mono-shelf-item]:has(:focus-visible) :is([data-lit], [data-lead], [data-mono-shelf-reel] > span),
-      [data-mono-shelf-item]:has(:focus-visible) [data-mono-work-card]::after {
-        animation: none;
+      :where(:root:not([data-ui-motion="reduce"])) {
+        [data-mono-work-glance] {
+          display: block;
+          margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+        }
+        [data-mono-shelf-track] {
+          --shelf-top: calc(1.25rem + 4rem * var(--mono-bar-zoom));
+          --shelf-height: calc(100svh - var(--shelf-top) - 1.25rem);
+          /* One share of the scroll per panel that slides in, and a beat on the last one. */
+          --shares: calc(var(--count) - 0.5);
+          --spine-size: clamp(4rem, 6.25vw, calc(6 * var(--mono-rem)));
+          --spines: calc((var(--count) - 1) * var(--spine-size));
+          height: calc(var(--shelf-height) + var(--shares) * 70svh);
+          view-timeline: --home-shelf block;
+          view-timeline-inset: 0;
+        }
+        [data-mono-shelf] {
+          position: sticky;
+          top: var(--shelf-top);
+          display: block;
+          overflow: clip;
+          height: var(--shelf-height);
+          border-radius: var(--radius-mono);
+          container: home-shelf / inline-size;
+        }
+        [data-mono-shelf-item] {
+          --share: calc(100% / var(--shares));
+          --opens: calc((var(--i) - 0.8) * var(--share));
+          --opened: calc(var(--i) * var(--share));
+          --closes: calc((var(--i) + 0.2) * var(--share));
+          --closed: calc((var(--i) + 1) * var(--share));
+          --rest: calc(var(--i) * var(--spine-size)) 0;
+          --shut: calc(100cqi - (var(--count) - var(--i)) * var(--spine-size)) 0;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: calc(100cqi - var(--spines));
+          height: 100%;
+          translate: var(--rest);
+          animation: shelf-slide cubic-bezier(0.5, 0, 0.2, 1) both;
+          animation-timeline: --home-shelf;
+          animation-range: contain var(--opens) contain var(--opened);
+        }
+        [data-mono-shelf-item]:first-child {
+          animation: none;
+        }
+        [data-mono-work-card] {
+          grid-template-columns: var(--spine-size) minmax(0, 1fr);
+          min-height: 0;
+          border-radius: var(--radius-mono) 0 0 var(--radius-mono);
+          box-shadow: -1.5rem 0 3rem -1rem rgb(0 0 0 / 0.55);
+        }
+        [data-mono-shelf-spine] {
+          display: flex;
+          z-index: 1;
+          align-items: center;
+          gap: 1rem;
+          padding: var(--inset) 0;
+          background: var(--spine);
+          color: var(--spine-ink);
+          font-size: 0.875rem;
+          font-variant-numeric: tabular-nums;
+          font-weight: 500;
+          writing-mode: vertical-rl;
+        }
+        [data-mono-shelf-spine] img {
+          width: calc(var(--spine-size) * 0.5);
+          height: auto;
+          border-radius: 22%;
+        }
+        [data-mono-shelf-spine-name] {
+          font-size: min(calc(var(--spine-size) * 0.42), 2.5rem);
+          font-weight: 600;
+          letter-spacing: -0.045em;
+          rotate: 180deg;
+          white-space: nowrap;
+        }
+        /* A veil falls on the panel as the next one covers it. It is a layer of its own: WebKit stops
+           painting the page when a scroll timeline animates the body itself. */
+        [data-mono-work-card]::after {
+          position: absolute;
+          inset: 0;
+          background: var(--color-mono-night);
+          content: "";
+          opacity: 0;
+          pointer-events: none;
+          animation: shelf-veil linear both;
+          animation-timeline: --home-shelf;
+          animation-range: contain var(--closes) contain var(--closed);
+        }
+        [data-mono-shelf-item]:last-child [data-mono-work-card]::after {
+          animation: none;
+        }
+        [data-mono-shelf-body] {
+          height: 100%;
+          min-height: 0;
+        }
+        [data-mono-shelf-media] {
+          aspect-ratio: auto;
+        }
+        /* Clear of the back-to-top button in the corner of the screen. */
+        [data-mono-shelf-item]:last-child [data-mono-shelf-result] {
+          margin-right: clamp(3.5rem, 12cqi, 6.5rem);
+        }
+        [data-mono-shelf-title] h3 {
+          white-space: nowrap;
+        }
+        [data-mono-shelf-body] p {
+          font-size: clamp(0.9375rem, 1.7cqi, calc(1.25 * var(--mono-rem)));
+        }
+        [data-mono-shelf-arrow] {
+          width: calc(3 * var(--mono-rem));
+        }
+        /* The first panel is open from the start, so its drawing settles as the shelf arrives. */
+        [data-mono-shelf-item]:first-child {
+          --arrives: entry 30%;
+          --arrived: contain 0%;
+        }
+        [data-mono-shelf-item]:not(:first-child) {
+          --arrives: contain calc((var(--i) - 0.6) * var(--share));
+          --arrived: contain calc((var(--i) - 0.04) * var(--share));
+        }
+        /* What the work added lights up group by group, while the figure counts beside it. */
+        [data-mono-scene-art] [data-lit] {
+          animation: shelf-light linear both;
+          animation-timeline: --home-shelf;
+          animation-range: contain calc((var(--i) - 0.55 + var(--g) * 0.06) * var(--share)) contain
+            calc((var(--i) - 0.45 + var(--g) * 0.06) * var(--share));
+        }
+        [data-mono-shelf-item]:first-child [data-lit] {
+          animation-range: entry calc(40% + var(--g) * 7%) entry calc(52% + var(--g) * 7%);
+        }
+        [data-mono-scene-art] [data-lead] {
+          animation: shelf-lead cubic-bezier(0.2, 0.7, 0.3, 1) both;
+          animation-timeline: --home-shelf;
+          animation-range: var(--arrives) var(--arrived);
+        }
+        /* The reels roll to the result as the panel opens. */
+        [data-mono-shelf-reel] > span {
+          animation: shelf-count cubic-bezier(0.3, 0, 0.3, 1) both;
+          animation-timeline: --home-shelf;
+          animation-range: var(--arrives) var(--arrived);
+        }
+        /* Keyboard focus opens its panel over the others, wherever the scroll is. */
+        [data-mono-shelf-item]:has(:focus-visible) {
+          z-index: 1;
+          animation: none;
+        }
+        [data-mono-shelf-item]:has(:focus-visible) :is([data-lit], [data-lead], [data-mono-shelf-reel] > span),
+        [data-mono-shelf-item]:has(:focus-visible) [data-mono-work-card]::after {
+          animation: none;
+        }
       }
     }
 

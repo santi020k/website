@@ -147,109 +147,113 @@
   }
 }
 
-/* ─── The flight: screens with room, at a regular text size ───────────────── */
+/* ─── The flight: screens with room, at a regular text size ─────────────────
+   Pausing motion (`data-ui-motion="reduce"`) takes the long track away with its flight, as
+   reduced motion does. */
 @supports (animation-timeline: view()) {
   @media screen and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
     /* The home container spans the viewport. Check its height budget in the page's rem
        too, since media queries use the browser default even when text is enlarged. */
     @container home-content (width >= 20rem) and (width >= calc(100vw + 40rem - 100svh)) {
-      [data-mono-flight-track] {
-        /* A share for the title, one per card, and a beat on the last one. */
-        --shares: calc(var(--count) + 1.25);
-        height: calc(100svh + var(--shares) * 80svh);
-        view-timeline: --home-flight block;
-        view-timeline-inset: 0;
-      }
-      [data-mono-flight] {
-        position: sticky;
-        top: 0;
-        overflow: clip;
-        max-width: none;
-        height: 100svh;
-      }
-      [data-mono-flight-title] {
-        position: relative;
-        z-index: 2;
-        display: grid;
-        height: 100%;
-        place-content: center;
-        animation: flight-leave linear both;
-        animation-timeline: --home-flight;
-        animation-range: contain 3% contain 20%;
-      }
-      [data-mono-flight-title] [data-mono-section-heading] {
-        grid-template-columns: minmax(0, 1fr);
-        justify-items: center;
-        margin: 0;
-        text-align: center;
-      }
-      [data-mono-flight-title] [data-mono-section-heading] > .mono-title {
-        max-width: 12ch;
-        font-size: min(clamp(3rem, 11vw, 12rem), 17svh, calc((100cqi - 2 * var(--mono-gutter)) / 4.9));
-      }
-      [data-mono-flight-title] [data-mono-section-aside] {
-        justify-items: center;
-        max-width: 24rem;
-      }
-      [data-mono-grid] {
-        position: absolute;
-        inset: 0;
-        display: block;
-        isolation: isolate;
-        pointer-events: none;
-      }
-      [data-mono-flight-item] {
-        --share: calc(100% / var(--shares));
-        --card-width: min(76vw, calc(88 * var(--mono-rem)));
-        --x: calc(var(--side) * 7vw);
-        position: absolute;
-        /* The nearer card covers the ones still on their way. */
-        z-index: calc(var(--count) - var(--i));
-        top: calc(50% + 2rem * (var(--mono-bar-zoom) - 1));
-        left: 50%;
-        width: var(--card-width);
-        /* Reserve height for the header, browser bar, caption and back-to-top button. */
-        max-width: calc((100svh - 20rem) * var(--screen-ratio, 1.6));
-        pointer-events: auto;
-        transform: translate(calc(-50% + var(--x)), -50%);
-        animation: flight-pass linear both;
-        animation-timeline: --home-flight;
-        animation-range: contain calc((var(--i) + 0.5) * var(--share)) contain calc((var(--i) + 2.3) * var(--share));
-      }
-      /* A window and phone together are about twice as wide as they are tall. */
-      [data-mono-flight-item]:has(:where([data-window][data-phones="1"])) {
-        --screen-ratio: 2;
-      }
-      /* The last card arrives and stays. */
-      [data-mono-flight-item]:last-child {
-        animation-name: flight-arrive;
-        animation-range: contain calc((var(--i) + 0.5) * var(--share)) contain calc((var(--i) + 1.6) * var(--share));
-      }
-      /* Keyboard focus brings its card, or the title, to the front, wherever the scroll is. */
-      [data-mono-flight-item]:has(:focus-visible) {
-        z-index: calc(var(--count) + 1);
-        animation: none;
-      }
-      [data-mono-flight-title]:has(:focus-visible) {
-        animation: none;
-      }
-      /* The other layer fades out rather than hiding, which would take its links out of the Tab order. */
-      [data-mono-flight-title]:has(:focus-visible) + [data-mono-grid] {
-        opacity: 0;
-      }
-      [data-mono-flight-title]:has(+ [data-mono-grid] :focus-visible) {
-        opacity: 0;
-        pointer-events: none;
-        animation: none;
-      }
-
-      @container home-content (width < 52rem) {
+      :where(:root:not([data-ui-motion="reduce"])) {
+        [data-mono-flight-track] {
+          /* A share for the title, one per card, and a beat on the last one. */
+          --shares: calc(var(--count) + 1.25);
+          height: calc(100svh + var(--shares) * 80svh);
+          view-timeline: --home-flight block;
+          view-timeline-inset: 0;
+        }
+        [data-mono-flight] {
+          position: sticky;
+          top: 0;
+          overflow: clip;
+          max-width: none;
+          height: 100svh;
+        }
+        [data-mono-flight-title] {
+          position: relative;
+          z-index: 2;
+          display: grid;
+          height: 100%;
+          place-content: center;
+          animation: flight-leave linear both;
+          animation-timeline: --home-flight;
+          animation-range: contain 3% contain 20%;
+        }
+        [data-mono-flight-title] [data-mono-section-heading] {
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
+          margin: 0;
+          text-align: center;
+        }
         [data-mono-flight-title] [data-mono-section-heading] > .mono-title {
-          font-size: min(15vw, 17svh, calc((100cqi - 2 * var(--mono-gutter)) / 4.9));
+          max-width: 12ch;
+          font-size: min(clamp(3rem, 11vw, 12rem), 17svh, calc((100cqi - 2 * var(--mono-gutter)) / 4.9));
+        }
+        [data-mono-flight-title] [data-mono-section-aside] {
+          justify-items: center;
+          max-width: 24rem;
+        }
+        [data-mono-grid] {
+          position: absolute;
+          inset: 0;
+          display: block;
+          isolation: isolate;
+          pointer-events: none;
         }
         [data-mono-flight-item] {
-          --card-width: calc(100cqi - 2 * var(--mono-gutter));
-          --x: 0px;
+          --share: calc(100% / var(--shares));
+          --card-width: min(76vw, calc(88 * var(--mono-rem)));
+          --x: calc(var(--side) * 7vw);
+          position: absolute;
+          /* The nearer card covers the ones still on their way. */
+          z-index: calc(var(--count) - var(--i));
+          top: calc(50% + 2rem * (var(--mono-bar-zoom) - 1));
+          left: 50%;
+          width: var(--card-width);
+          /* Reserve height for the header, browser bar, caption and back-to-top button. */
+          max-width: calc((100svh - 20rem) * var(--screen-ratio, 1.6));
+          pointer-events: auto;
+          transform: translate(calc(-50% + var(--x)), -50%);
+          animation: flight-pass linear both;
+          animation-timeline: --home-flight;
+          animation-range: contain calc((var(--i) + 0.5) * var(--share)) contain calc((var(--i) + 2.3) * var(--share));
+        }
+        /* A window and phone together are about twice as wide as they are tall. */
+        [data-mono-flight-item]:has(:where([data-window][data-phones="1"])) {
+          --screen-ratio: 2;
+        }
+        /* The last card arrives and stays. */
+        [data-mono-flight-item]:last-child {
+          animation-name: flight-arrive;
+          animation-range: contain calc((var(--i) + 0.5) * var(--share)) contain calc((var(--i) + 1.6) * var(--share));
+        }
+        /* Keyboard focus brings its card, or the title, to the front, wherever the scroll is. */
+        [data-mono-flight-item]:has(:focus-visible) {
+          z-index: calc(var(--count) + 1);
+          animation: none;
+        }
+        [data-mono-flight-title]:has(:focus-visible) {
+          animation: none;
+        }
+        /* The other layer fades out rather than hiding, which would take its links out of the Tab order. */
+        [data-mono-flight-title]:has(:focus-visible) + [data-mono-grid] {
+          opacity: 0;
+        }
+        [data-mono-flight-title]:has(+ [data-mono-grid] :focus-visible) {
+          opacity: 0;
+          pointer-events: none;
+          animation: none;
+        }
+
+        @container home-content (width < 52rem) {
+          [data-mono-flight-title] [data-mono-section-heading] > .mono-title {
+            font-size: min(15vw, 17svh, calc((100cqi - 2 * var(--mono-gutter)) / 4.9));
+          }
+          [data-mono-flight-item] {
+            --card-width: calc(100cqi - 2 * var(--mono-gutter));
+            --x: 0px;
+          }
         }
       }
     }

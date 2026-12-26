@@ -3,6 +3,7 @@
  * where it never hides the row being read: beside the text when the row has room, or just
  * outside the row otherwise.
  */
+import { prefersReducedMotion } from '@/utils/motion-preference'
 
 export type CoverSide = 'above' | 'below'
 
@@ -52,7 +53,6 @@ const handleEscape = (event: KeyboardEvent) => {
 /** The writing and case study indexes share one preview interaction. CSS decides when a
  * cover floats, and keeps it centered for keyboard users and people who prefer less motion. */
 export const bindRowCovers = (rowSelector: string, coverSelector: string) => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   document.addEventListener('keydown', handleEscape)
 
   for (const row of document.querySelectorAll<HTMLElement>(rowSelector)) {
@@ -67,7 +67,7 @@ export const bindRowCovers = (rowSelector: string, coverSelector: string) => {
       row.dataset.coverSide = pickCoverSide(row, cover)
     }
     const follow = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || reduce.matches || !floating()) return
+      if (event.pointerType !== 'mouse' || prefersReducedMotion() || !floating()) return
 
       const box = row.getBoundingClientRect()
       const width = cover.offsetWidth
@@ -79,7 +79,7 @@ export const bindRowCovers = (rowSelector: string, coverSelector: string) => {
     row.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' || !floating()) return
       show()
-      if (!reduce.matches) placeWithoutGlide(cover, () => follow(event))
+      if (!prefersReducedMotion()) placeWithoutGlide(cover, () => follow(event))
     })
     row.addEventListener('pointermove', follow, { passive: true })
     row.addEventListener('focus', () => {

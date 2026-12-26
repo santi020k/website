@@ -154,6 +154,7 @@ test.describe('the first-visit greeting', () => {
 
   test('greets a returning visitor again after 30 days', async ({ page }) => {
     await asVisitor(page)
+    await recordGreeting(page)
     await page.addInitScript(
       greetedAt => {
         localStorage.setItem('santi020k:intro', String(greetedAt))
@@ -161,7 +162,8 @@ test.describe('the first-visit greeting', () => {
       Date.now() - 31 * day
     )
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('html')).toHaveAttribute('data-intro')
+    // The greeting can end before a slow machine looks, so read the record instead of the page.
+    await expect.poll(async () => (await greetingSteps(page)).length).toBeGreaterThan(0)
   })
 
   test('lifts at once when the visitor clicks or presses a key', async ({ page }) => {

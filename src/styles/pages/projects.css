@@ -447,42 +447,44 @@
         (width < 72rem) and (width > calc(100svh + 22rem))
       )
     ) {
-      [data-project-stack-item] {
-        --tab: clamp(1.75rem, 4svh, 2.75rem);
-        --strip: var(--tab);
-        --lands: calc(var(--i) * var(--step) - var(--stack-top));
-        animation:
-          project-land linear both,
-          project-fold linear both;
-        animation-timeline: --project-stack;
-        animation-range:
-          exit-crossing calc(var(--lands) - var(--card-height)) exit-crossing var(--lands),
-          exit-crossing calc(var(--lands) + var(--step) * 0.5) exit-crossing calc(var(--lands) + var(--step));
-      }
-      /* The last card stays open. */
-      [data-project-stack-item]:last-child {
-        animation-name: project-land, none;
-      }
-      /* The name shrinks from the poster into the tab, beside its index. */
-      [data-project-card-name] {
-        --tab-size: 1.0625;
-        padding-inline: 0;
-        margin-inline: var(--inset);
-        transform-origin: 0 0;
-        transform: translate(
-            calc(min(1, var(--folded) * 2) * 2.75rem),
-            calc(var(--folded) * (-0.5 * var(--tab) - var(--name-lead) - 0.525rem * var(--tab-size)))
-          )
-          scale(calc(1 - var(--folded) * (1 - var(--tab-size) / (var(--name-size)))));
-      }
-      [data-project-card-window] {
-        transform: translateY(calc((1 - var(--landed)) * 9rem)) rotateX(calc((1 - var(--landed)) * -22deg));
-      }
-      [data-project-card-phone] {
-        transform: translateY(calc((1 - var(--landed)) * 18rem));
-      }
-      [data-project-card-watch] {
-        transform: translateY(calc((1 - var(--landed)) * 24rem));
+      :where(:root:not([data-ui-motion="reduce"])) {
+        [data-project-stack-item] {
+          --tab: clamp(1.75rem, 4svh, 2.75rem);
+          --strip: var(--tab);
+          --lands: calc(var(--i) * var(--step) - var(--stack-top));
+          animation:
+            project-land linear both,
+            project-fold linear both;
+          animation-timeline: --project-stack;
+          animation-range:
+            exit-crossing calc(var(--lands) - var(--card-height)) exit-crossing var(--lands),
+            exit-crossing calc(var(--lands) + var(--step) * 0.5) exit-crossing calc(var(--lands) + var(--step));
+        }
+        /* The last card stays open. */
+        [data-project-stack-item]:last-child {
+          animation-name: project-land, none;
+        }
+        /* The name shrinks from the poster into the tab, beside its index. */
+        [data-project-card-name] {
+          --tab-size: 1.0625;
+          padding-inline: 0;
+          margin-inline: var(--inset);
+          transform-origin: 0 0;
+          transform: translate(
+              calc(min(1, var(--folded) * 2) * 2.75rem),
+              calc(var(--folded) * (-0.5 * var(--tab) - var(--name-lead) - 0.525rem * var(--tab-size)))
+            )
+            scale(calc(1 - var(--folded) * (1 - var(--tab-size) / (var(--name-size)))));
+        }
+        [data-project-card-window] {
+          transform: translateY(calc((1 - var(--landed)) * 9rem)) rotateX(calc((1 - var(--landed)) * -22deg));
+        }
+        [data-project-card-phone] {
+          transform: translateY(calc((1 - var(--landed)) * 18rem));
+        }
+        [data-project-card-watch] {
+          transform: translateY(calc((1 - var(--landed)) * 24rem));
+        }
       }
     }
   }

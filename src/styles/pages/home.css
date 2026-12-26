@@ -509,25 +509,6 @@
   margin-top: clamp(5rem, 11vw, 10rem);
 }
 
-/* v5's floating bubbles, kept to the sheet: the layer sits under every section (the sheet is a
-   stacking context) and inherits both arcs, so no bubble crosses into the stage or the contact
-   panel. Lumen's Particles adds the bubbles and skips them under reduced motion. */
-[data-mono-home] > [data-mono-bubbles] {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  min-height: 0;
-  margin: 0;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-@media print, (forced-colors: active) {
-  [data-mono-home] > [data-mono-bubbles] {
-    display: none;
-  }
-}
-
 /* Section headings: label, display title, and an aside that holds the description and action. */
 [data-mono-section-heading] {
   display: grid;

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import MotionToggle from '@santi020k/lumen-astro/components/MotionToggle'
 import SleepingZero from '@/assets/brand/zero/sleeping.png'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import { getLocale, localizePath, sharedTranslator, stripLocale } from '@/i18n'
@@ -82,12 +83,17 @@ const activePath = [...navLinks, ...resourceLinks]
         ))}
         <a data-text-link href="https://github.com/santi020k/website/issues/new/choose" rel="noopener noreferrer" target="_blank"><span data-text-link-label>{t('shared.reportAnIssue')}</span></a>
       </nav>
-      <a class="maker-footer-version" data-text-link href="https://github.com/santi020k/website" rel="noopener noreferrer" target="_blank" aria-label={t('shared.websiteSource', { version })}><span data-text-link-label>v{version}</span><ArrowExchange direction="up-right" /></a>
+      <div class="maker-footer-controls">
+        <MotionToggle label={t('shared.pauseMotion')} />
+        <a class="maker-footer-version" data-text-link href="https://github.com/santi020k/website" rel="noopener noreferrer" target="_blank" aria-label={t('shared.websiteSource', { version })}><span data-text-link-label>v{version}</span><ArrowExchange direction="up-right" /></a>
+      </div>
     </div>
   </div>
 </footer>
 
 <script>
+  import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
+
   // The footer is the last sheet on every route, so it carries its own small scroll script.
   // It writes one number, --footer-rise: 1 as the footer's top edge enters the viewport, 0 once
   // the footer settles. footer.css turns it into the flattening arc and the content drift.
@@ -100,7 +106,7 @@ const activePath = [...navLinks, ...resourceLinks]
   const setup = () => {
     const footer = document.querySelector<HTMLElement>('[data-site-footer]')
 
-    if (!footer || !window.matchMedia(MOTION).matches) return () => undefined
+    if (!footer || !window.matchMedia(MOTION).matches || isMotionPaused()) return () => undefined
 
     const controller = new AbortController()
     let frame = 0
@@ -162,5 +168,40 @@ const activePath = [...navLinks, ...resourceLinks]
 
   window.matchMedia(MOTION).addEventListener('change', restart)
 
+  onMotionToggle(restart)
+
   document.addEventListener('astro:after-swap', restart)
+
+  // Pausing takes the pinned scenes above the footer away and resuming brings them back, so the
+  // page changes height over the reader. Hold the button where it was pressed while the scenes
+  // and this footer lay out again, unless the reader scrolls meanwhile.
+  const HOLD_MS = 600
+
+  document.addEventListener('click', event => {
+    const toggle = event.target instanceof Element ? event.target.closest('[data-ui-motion-toggle]') : null
+
+    if (!toggle) return
+
+    const { top } = toggle.getBoundingClientRect()
+    const release = new AbortController()
+    const { signal } = release
+
+    for (const type of ['wheel', 'touchmove', 'keydown', 'astro:before-swap']) {
+      document.addEventListener(type, () => release.abort(), { passive: true, signal })
+    }
+
+    window.setTimeout(() => release.abort(), HOLD_MS)
+
+    const hold = () => {
+      if (signal.aborted) return
+
+      const shift = toggle.getBoundingClientRect().top - top
+
+      if (Math.abs(shift) >= 1) window.scrollBy({ behavior: 'instant', top: shift })
+
+      requestAnimationFrame(hold)
+    }
+
+    requestAnimationFrame(hold)
+  }, { capture: true })
 </script>

@@ -43,13 +43,13 @@ generates those controls without mounting Astro components. The code-tabs entry 
 Code, Tabs, Icon, and Textarea dependencies; `UIPrimitives` supplies scroll-cue styles.
 Historical sites retain their own stylesheet entries.
 
-| Contract | Website usage |
-| --- | --- |
-| Public component props | Variants and semantic element choices for cards, actions, metrics, and disclosures. |
-| Semantic variables | Site theme values and the documented `--ui-card-gap` layout override. |
-| Public `data-slot` hooks | Styling component parts, including print visibility for `SkipLink`. |
-| Semantic roles | Markdown `CodeTabs` styling through tablist, tab, and tabpanel roles. |
-| Application-owned state | Search, sorting, navigation, share-sheet selection, and travel data. |
+| Contract                 | Website usage                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| Public component props   | Variants and semantic element choices for cards, actions, metrics, and disclosures. |
+| Semantic variables       | Site theme values and the documented `--ui-card-gap` layout override.               |
+| Public `data-slot` hooks | Styling component parts, including print visibility for `SkipLink`.                 |
+| Semantic roles           | Markdown `CodeTabs` styling through tablist, tab, and tabpanel roles.               |
+| Application-owned state  | Search, sorting, navigation, share-sheet selection, and travel data.                |
 
 Prefer these contracts over private component class names. Lumen provides presentation and
 accessible interaction; the website retains its content rules, routing, logging, and recovery
@@ -310,7 +310,12 @@ composition and content reports belong in this repository. Security reports foll
 - `ArticleUpdateNote.astro` composes Lumen `Callout` and `Icon` for dated article
   updates. The author supplies its title and Markdown body in MDX. Its labeled aside
   and native links work without JavaScript; ordinary Markdown blockquotes are unchanged.
-- The site-wide background uses Lumen `Particles` directly, including its reduced-motion behavior.
+- Dots come from Lumen: `WorldMap` with `animated="assemble"` on Travel, `DotShape` for the 404
+  number, `DotField` behind home's contact panel, and `DotStatus` in the WhatsApp button. There its
+  check means that WhatsApp opened. The page can't tell whether the message was sent, and browsers
+  don't report a blocked tab, so there is no cross.
+- `MotionToggle` in the footer pauses motion everywhere. Site scripts follow it through
+  `src/utils/motion-preference.ts`.
 - Repeated card and content grids use Lumen `RevealGroup` for selector-loaded, tokenized motion
   with a built-in reduced-motion path.
 - Article and email copy actions use Lumen `CopyButton`, including accessible success and error

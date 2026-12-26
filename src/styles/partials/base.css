@@ -212,7 +212,6 @@
 }
 
 /* Page layouts omit decorations when using a quiet editorial canvas. */
-body[data-backdrop="plain"],
-body[data-backdrop="particles"] {
+body[data-backdrop="plain"] {
   background: hsl(var(--theme-bg));
 }

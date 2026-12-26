@@ -11,6 +11,7 @@
  * once, in under five seconds, when the board comes into view, and keep a replay button.
  * Reduced motion and no JavaScript leave the finished chart that the server rendered.
  */
+import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
 import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
 
 const SCRUB = '(min-width: 48rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)'
@@ -179,7 +180,7 @@ const start = () => {
   const root = document.querySelector<HTMLElement>('[data-work-playback]')
   const scene = root ? createScene(root) : undefined
 
-  if (!scene || document.documentElement.dataset.uiMotion === 'reduce') return
+  if (!scene || isMotionPaused()) return
 
   media = gsap.matchMedia()
   media.add(SCRUB, () => scrub(scene))
@@ -187,4 +188,5 @@ const start = () => {
 }
 
 document.addEventListener('astro:page-load', start)
+onMotionToggle(start)
 document.addEventListener('astro:before-swap', stop)

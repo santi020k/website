@@ -18,7 +18,6 @@ import type { SiteMeta } from '@/types/site'
 
 import '@/styles/global.css'
 
-import Particles from '@santi020k/lumen-astro/components/Particles'
 import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 
@@ -26,7 +25,7 @@ import { getLocale, localeLanguage, sharedTranslator } from '@/i18n'
 import { siteConfig } from '@/site.config'
 
 interface Props {
-  backdrop?: 'decorated' | 'particles' | 'plain'
+  backdrop?: 'decorated' | 'plain'
   /** Draws the fixed Monochrome guides; landing pages only. */
   guides?: boolean
   headerVariant?: 'dock' | 'signature'
@@ -133,6 +132,7 @@ const cloudflareBeacon =
 
             if (
               visitStart &&
+              localStorage.getItem('lumen-motion') !== 'paused' &&
               (!greetedAt || Date.now() - greetedAt > 30 * 24 * 60 * 60 * 1000) &&
               document.visibilityState === 'visible' &&
               !navigator.webdriver &&
@@ -223,16 +223,6 @@ const cloudflareBeacon =
     <ArrowSprite />
 
     <div class="relative flex min-h-screen w-full flex-col overflow-x-clip">
-      {backdrop !== 'plain' && (
-<Particles
-        class="
-          pointer-events-none absolute inset-0 z-0 min-h-0 overflow-hidden
-          rounded-none bg-transparent bg-none
-        "
-        data-particles-bg
-        density="medium"
-/>
-)}
       {backdrop === 'decorated' && (
 <div class="pointer-events-none absolute inset-0 -z-10 grid-fade opacity-60"/>
 )}
