@@ -1,9 +1,10 @@
 ---
 title: "Workscene: cambiar de contexto a nivel de ventana"
 description: "Por qué construí Workscene, una aplicación nativa para macOS que organiza ventanas individuales en espacios de trabajo por proyecto con API públicas, distribuciones adaptables y automatización que respeta la privacidad."
+seoDescription: "Por qué construí Workscene, una app nativa para macOS que organiza ventanas en espacios de trabajo por proyecto con API públicas y automatización privada."
 coverImage:
   alt: "Un montón desordenado de mosaicos con forma de ventana en tres tonos junto a tres bandejas, cada una con un mosaico de cada tono, y un contorno cian alrededor de la bandeja más cercana"
-sourceHash: "d5d5853ed4d6"
+sourceHash: "95763a436b93"
 ---
 
 La mayor parte de mi trabajo ocurre dentro de un pequeño conjunto de aplicaciones.

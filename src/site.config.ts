@@ -94,9 +94,16 @@ export const sameAsProfiles: string[] = [
   siteConfig.contact.github,
   siteConfig.contact.linkedin,
   siteConfig.contact.medium,
-  'https://twitter.com/santi020k',
   'https://x.com/santi020k'
 ].filter(Boolean)
+
+/** Structured data for the Person node: where Santiago is based and the languages they work in. */
+export const authorAddress = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Medellín',
+  addressCountry: 'CO'
+} as const
+export const authorLanguages = ['es', 'en']
 
 export const AUTHOR_JOB_TITLE = 'Engineering Leader & Full-Stack Architect'
 

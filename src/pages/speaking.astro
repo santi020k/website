@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets'
-import SpeakerPortrait from '@/assets/photos/originals/me-1-square.webp'
+import SpeakerPortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import YearMark from '@/components/atoms/YearMark.astro'
@@ -164,6 +164,7 @@ const structuredData = [
   meta={{
     breadcrumbs,
     description,
+    seoTitle: t('page.santiagoMolinaTechnicalTalksAndWorkshops'),
     structuredData,
     title: t('page.speakingAndCommunity')
   }}
@@ -184,7 +185,7 @@ const structuredData = [
     <StageIndex slot="aside" items={speakingChapters} label={t('page.exploreSpeaking')} />
     <aside slot="meta" aria-label={t('page.speakerProfile')} data-speaking-profile>
       <Image
-        alt={t('page.santiagoMolinaEngineeringLeaderAndSpeaker')}
+        alt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')}
         data-speaking-portrait
         format="webp"
         height={192}

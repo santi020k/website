@@ -43,19 +43,28 @@ describe('announcing published posts', () => {
   test('discovers the Webmention endpoint from the Link header before the document', () => {
     const target = 'https://example.com/post/'
 
-    expect(discoverEndpoint(target, '<https://example.com/style.css>; rel="preload", </webmention>; rel="webmention"', ''))
-      .toBe('https://example.com/webmention')
-    expect(discoverEndpoint(target, null, '<link rel="pingback" href="/xmlrpc"><link href="https://webmention.io/example.com/webmention" rel="webmention">'))
-      .toBe('https://webmention.io/example.com/webmention')
-    expect(discoverEndpoint(target, null, '<a rel="me webmention" href="mention?a=1&amp;b=2">endpoint</a>'))
-      .toBe('https://example.com/post/mention?a=1&b=2')
+    expect(
+      discoverEndpoint(target, '<https://example.com/style.css>; rel="preload", </webmention>; rel="webmention"', '')
+    ).toBe('https://example.com/webmention')
+    expect(
+      discoverEndpoint(
+        target,
+        null,
+        '<link rel="pingback" href="/xmlrpc"><link href="https://webmention.io/example.com/webmention" rel="webmention">'
+      )
+    ).toBe('https://webmention.io/example.com/webmention')
+    expect(discoverEndpoint(target, null, '<a rel="me webmention" href="mention?a=1&amp;b=2">endpoint</a>')).toBe(
+      'https://example.com/post/mention?a=1&b=2'
+    )
     expect(discoverEndpoint(target, '<https://example.com/>; rel="canonical"', '<p>none</p>')).toBeUndefined()
   })
 
   test.each([
     ['&amp;', '&'],
+    ['&#x26;', '&'],
+    ['&#38;', '&'],
     ['&quot;', '"'],
-    ['&#39;', '\''],
+    ['&#39;', "'"],
     ['&lt;', '<'],
     ['&gt;', '>'],
     ['&amp;amp;', '&amp;'],

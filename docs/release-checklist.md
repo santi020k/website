@@ -30,7 +30,6 @@ An earlier branch with the same name was merged in
   `cf-cache-status: DYNAMIC`, so links on production open without the warm-up they were built for.
 - [ ] Restore the position when a reader goes Back to `/about/` on desktop. On v6.3.0 a reader who
   left at 14,972px returned to 11,564px, in Chromium and WebKit alike.
-- [ ] Update the Spanish Smith Commerce case study, which is behind its English source.
 
 ### Before the pull request
 

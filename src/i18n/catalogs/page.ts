@@ -702,6 +702,10 @@ export const pageMessages = {
     es: 'Un rediseño monocromo con aire de estudio: tipografía Inter, un índice de inicio a escala de póster, un escenario de trabajo seleccionado y cambios de página que se mueven como un solo mapa conectado.'
   },
   'page.aTalkOrWorkshop': { en: 'A talk or workshop', es: 'Una charla o taller' },
+  'page.atOurBusiestCommunitySessions': {
+    en: 'At our busiest community sessions.',
+    es: 'En nuestras sesiones de comunidad más concurridas.'
+  },
   'page.audienceSizeFormatDateRangeAnd': {
     en: 'Audience size, format, date range, and the outcome you want the session to create.',
     es: 'Tamaño del público, formato, fechas y resultado esperado de la sesión.'
@@ -908,7 +912,7 @@ export const pageMessages = {
   'page.context': { en: 'Context', es: 'Contexto' },
   'page.continueExploring': { en: 'Continue exploring', es: 'Seguir explorando' },
   'page.coOrganizeOneOfMedellinS': {
-    en: "Co-organize one of Medellin's most active React communities, sustaining free meetups and workshops that drew 100+ participants at peak sessions.",
+    en: "Co-organize one of Medellín's most active React communities, sustaining free meetups and workshops that drew 100+ participants at peak sessions.",
     es: 'Coorganizo una de las comunidades de React más activas de Medellín, con encuentros y talleres gratuitos que han reunido a más de 100 participantes.'
   },
   'page.coOrganizer': { en: 'Co-Organizer', es: 'Coorganizador' },
@@ -1001,8 +1005,8 @@ export const pageMessages = {
     es: 'Líder de ingeniería · arquitecto full-stack'
   },
   'page.engineeringLeaderFullStackArchitectAnd': {
-    en: 'Engineering leader, full-stack architect, and ReactJS Colombia co-organizer.',
-    es: 'Líder de ingeniería, arquitecto full-stack y coorganizador de ReactJS Colombia.'
+    en: 'Engineering leader, full-stack architect, and community organizer.',
+    es: 'Líder de ingeniería, arquitecto full-stack y organizador de comunidades.'
   },
   'page.engineeringLeadership': { en: 'Engineering leadership', es: 'Liderazgo de ingeniería' },
   'page.engineeringManagerAndHeadOfEngineering': {
@@ -1600,7 +1604,6 @@ export const pageMessages = {
   'page.recording': { en: 'Recording', es: 'Grabación' },
   'page.reducedMotion': { en: 'Reduced motion', es: 'Movimiento reducido' },
   'page.release': { en: 'Release', es: 'Versión' },
-  'page.releaseCycleTime': { en: 'Release cycle time', es: 'Tiempo del ciclo de entrega' },
   'page.releaseLeadTimeReductionAchievedBy': {
     en: 'Release lead-time reduction achieved by improving CI/CD pipelines and automating quality gates.',
     es: 'Reducción del tiempo de entrega al mejorar los pipelines de CI/CD y automatizar los controles de calidad.'
@@ -1635,17 +1638,21 @@ export const pageMessages = {
     en: 'Santiago Molina — Engineering Leader & Architect',
     es: 'Santiago Molina — Líder y arquitecto'
   },
-  'page.santiagoMolinaEngineeringLeaderAndSpeaker': {
-    en: 'Santiago Molina, engineering leader and speaker',
-    es: 'Santiago Molina, líder de ingeniería y ponente'
-  },
   'page.santiagoMolinaEngineeringLeadershipWork': {
     en: 'Santiago Molina — Engineering Leadership Work',
     es: 'Santiago Molina — Trabajo y liderazgo de ingeniería'
   },
   'page.santiagoMolinaKnownOnlineAsSanti020k': {
     en: 'Santiago Molina, known online as santi020k, is an engineering leader and full-stack architect building modern systems and better developer experiences.',
-    es: 'Santiago Molina, conocido en internet como santi020k, es líder de ingeniería y arquitecto full-stack. Construye sistemas modernos y mejores experiencias de desarrollo.'
+    es: 'Santiago Molina, conocido como santi020k, es líder de ingeniería y arquitecto full-stack. Construye sistemas modernos y mejores experiencias de desarrollo.'
+  },
+  'page.santiagoMolinaResumeAndCv': {
+    en: 'Santiago Molina — Resume & CV',
+    es: 'Santiago Molina — Currículum y trayectoria'
+  },
+  'page.santiagoMolinaTechnicalTalksAndWorkshops': {
+    en: 'Santiago Molina — Technical Talks & Workshops',
+    es: 'Santiago Molina — Charlas y talleres técnicos'
   },
   'page.searchAndMapExperiencesThatImproved': {
     en: 'Search and map experiences that improved buyer discovery',
@@ -1979,10 +1986,6 @@ export const pageMessages = {
     en: 'This statement does not replace applicable law. Use the email below to request alternative formats or further information about how issues are handled.',
     es: 'Esta declaración no sustituye la ley aplicable. Escribe al correo de abajo para pedir formatos alternativos o información sobre la gestión de incidencias.'
   },
-  'page.throughBetterPipelinesAndAutomatedQuality': {
-    en: 'Through better pipelines and automated quality gates.',
-    es: 'Con mejores pipelines y controles de calidad automatizados.'
-  },
   'page.throughCiCdAndImprovedRelease': {
     en: 'Through CI/CD and improved release workflows.',
     es: 'Con CI/CD y mejores procesos de entrega.'
@@ -2013,10 +2016,6 @@ export const pageMessages = {
   'page.twoPageResumeForApplicationsFull': {
     en: 'Two-page resume for applications · Full CV with complete work history',
     es: 'Currículum de dos páginas para postulaciones · Versión completa con toda la trayectoria'
-  },
-  'page.typicalAttendanceAtOurCommunityEvents': {
-    en: 'Typical attendance at our community events.',
-    es: 'Asistencia habitual a nuestros eventos de comunidad.'
   },
   'page.uiComponents': { en: 'UI Components', es: 'Componentes de interfaz' },
   'page.uiSystems': { en: 'UI systems', es: 'Sistemas de interfaz' },

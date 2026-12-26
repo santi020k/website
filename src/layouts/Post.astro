@@ -73,7 +73,8 @@ const articleHtml = localizeArticleControls(
   locale,
   post.data.postType
 )
-const { canonicalUrl, coverImage, description, publishDate, seoTitle, title, updatedDate } = post.data
+const { canonicalUrl, coverImage, publishDate, seoTitle, title, updatedDate } = post.data
+const description = post.data.seoDescription ?? post.data.description
 
 // Each translated route uses its generated Spanish social card.
 const ogImage = getSocialImageURL(

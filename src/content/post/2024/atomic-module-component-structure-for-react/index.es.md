@@ -1,9 +1,10 @@
 ---
 title: "Estructura de componentes con módulos atómicos para React"
 description: "Organiza proyectos React con componentes de módulos atómicos: estructura de archivos, convenciones de nombres y patrones para escalar bases de código TypeScript."
+seoDescription: "Organiza proyectos React con módulos atómicos: estructura de archivos, convenciones de nombres y patrones para escalar bases de código TypeScript."
 coverImage:
   alt: "Tres plataformas en fila sostienen esferas sueltas, luego pequeños grupos de esferas y por último una estructura mayor formada por ellos, unidas por una línea cian"
-sourceHash: "d3b92ee9f044"
+sourceHash: "5c5efd2b720d"
 ---
 
 En este artículo comparto ideas para establecer una estructura sólida en proyectos React mediante un enfoque de componentes con módulos atómicos. Desde la organización inicial hasta las convenciones de nombres, veremos buenas prácticas para mantener una base de código organizada y preparada para crecer.

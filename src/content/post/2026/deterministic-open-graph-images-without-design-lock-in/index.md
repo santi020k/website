@@ -1,6 +1,7 @@
 ---
 title: "Deterministic Open Graph images without design lock-in"
 description: "Why I separated social-image generation mechanics from project-owned visuals, then built caching, safe cleanup, worker concurrency, and CI checks around that boundary."
+seoDescription: "Why I separated social-image generation from each project’s visuals, then built caching, safe cleanup, worker concurrency, and CI checks around it."
 publishDate: "2026-08-22T15:00:00.000Z"
 coverImage:
   alt: "A press with a green light sits between a tray of three card molds and three finished cards that match them in layout and tint"

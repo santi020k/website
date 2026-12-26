@@ -7,9 +7,10 @@ const contentAttribute = /\bcontent\s*=\s*["']([^"']*)["']/iu
 /** Whether an HTML document's robots meta tag asks search engines not to index it. */
 export const hasNoindexDirective = (html: string): boolean => {
   const tag = robotsMetaTag.exec(html)?.[0]
-  const content = tag ? contentAttribute.exec(tag)?.[1] ?? '' : ''
+  const content = tag ? (contentAttribute.exec(tag)?.[1] ?? '') : ''
 
-  return content.split(',').some(directive => directive.trim().toLowerCase() === 'noindex')
+  // `none` is the standard shorthand for `noindex, nofollow`.
+  return content.split(',').some(directive => ['noindex', 'none'].includes(directive.trim().toLowerCase()))
 }
 
 // Metadata lives at the top of the document; reading only its head keeps the sitemap pass fast.
@@ -26,9 +27,7 @@ export const readBuiltPageHead = (outDir: string, url: string): string | undefin
     // Keep the encoded path; a malformed URL simply has no matching file.
   }
 
-  const file = decoded.endsWith('/') ?
-    path.join(outDir, decoded, 'index.html') :
-    path.join(outDir, `${decoded}.html`)
+  const file = decoded.endsWith('/') ? path.join(outDir, decoded, 'index.html') : path.join(outDir, `${decoded}.html`)
 
   if (path.relative(outDir, file).startsWith('..')) return undefined
 

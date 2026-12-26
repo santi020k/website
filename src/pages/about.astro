@@ -1,7 +1,5 @@
 ---
-import { getImage } from 'astro:assets'
 import ContactPortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
-import ProfilePortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
 import AboutApproach from '@/components/pages/about/AboutApproach.astro'
 import AboutChapters from '@/components/pages/about/AboutChapters.astro'
 import AboutExplore from '@/components/pages/about/AboutExplore.astro'
@@ -16,6 +14,7 @@ import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PageLayout from '@/layouts/Base.astro'
 import { getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
+import { getProfileImageUrl } from '@/utils/profile-image'
 
 import '@/styles/pages/about.css'
 import '@/styles/pages/about-studio.css'
@@ -26,6 +25,7 @@ import { getLocalizedProfile } from '@/i18n/profile'
 import { projectLookup } from '@/loaders/projects'
 import {
   AUTHOR_JOB_TITLE,
+  authorAddress,
   createAuthorSchema,
   createWebsiteSchemaReference,
   sameAsProfiles,
@@ -46,8 +46,6 @@ const chapters = await Promise.all(
     project: await localizeProject(projectFor(organization.projectId), pageLocale)
   }))
 )
-
-const profileImage = await getImage({ format: 'webp', src: ProfilePortrait, width: ProfilePortrait.width })
 
 // The stage index follows the page order.
 const profileChapters = [
@@ -83,7 +81,7 @@ const aboutPageSchema = {
     alternateName: 'santi020k',
     jobTitle: AUTHOR_JOB_TITLE,
     description,
-    image: new URL(profileImage.src, Astro.site).href,
+    image: await getProfileImageUrl(Astro.site),
     knowsAbout: [
       t('page.fullStackEngineering'),
       t('page.softwareArchitecture'),
@@ -91,11 +89,7 @@ const aboutPageSchema = {
       t('page.developerExperience'),
       t('page.automationSystems')
     ],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Medellín',
-      addressCountry: 'CO'
-    },
+    address: authorAddress,
     email: `mailto:${siteConfig.contact.email}`,
     sameAs: sameAsProfiles
   }

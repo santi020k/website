@@ -23,13 +23,15 @@ const maxTargetsPerPost = 25
 /** Hosts that are part of the site family; mentions between them add nothing. */
 export const isOwnHost = (/** @type {string} */ hostname) => hostname === host || hostname.endsWith(`.${host}`)
 
-// `&amp;` goes last so an escaped entity such as `&amp;lt;` decodes to `&lt;`, not `<`.
-const decodeEntities = (/** @type {string} */ value) => value
-  .replaceAll('&quot;', '"')
-  .replaceAll('&#39;', '\'')
-  .replaceAll('&lt;', '<')
-  .replaceAll('&gt;', '>')
-  .replaceAll('&amp;', '&')
+// Ampersands go last so an escaped entity such as `&amp;lt;` decodes to `&lt;`, not `<`.
+// Rendered Markdown escapes them as `&#x26;`, whose `#` would otherwise start a URL fragment.
+const decodeEntities = (/** @type {string} */ value) =>
+  value
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replace(/&(?:amp|#38|#x26);/giu, '&')
 
 /**
  * Returns the markup inside `#article-content`, the article prose rendered by the Post layout.
@@ -91,7 +93,8 @@ export const discoverEndpoint = (target, linkHeader, html) => {
   for (const part of linkHeader?.split(/,(?=\s*<)/u) ?? []) {
     const match = /<([^>]*)>\s*;(.*)$/u.exec(part.trim())
 
-    if (match && /\brel\s*=\s*"?[^";]*\bwebmention\b/iu.test(match[2] ?? '')) return new URL(match[1] ?? '', target).href
+    if (match && /\brel\s*=\s*"?[^";]*\bwebmention\b/iu.test(match[2] ?? ''))
+      return new URL(match[1] ?? '', target).href
   }
 
   for (const [tag = ''] of html.matchAll(/<(?:link|a)\b[^>]*>/giu)) {
@@ -184,7 +187,7 @@ if (process.argv[1] && resolvePath(process.argv[1]) === fileURLToPath(import.met
     process.exit(0)
   }
 
-  if (!await waitForProduction(urls, Date.now() + minutes * 60_000)) {
+  if (!(await waitForProduction(urls, Date.now() + minutes * 60_000))) {
     console.log(`::warning::Production did not list every post within ${minutes} minutes; nothing was announced.`)
 
     process.exit(0)

@@ -115,11 +115,11 @@ test('product-first cards keep concise copy and lead to the case study', async (
   await expect(postlens.locator('[data-project-card-phone] img[alt=""]')).toHaveCount(1)
   await expect(postlens.locator('img:not([alt=""])')).toHaveCount(0)
 
-  // Keep the complete case-study description independent of its short card copy.
+  // The case study's search description is written separately from its card copy.
   await project.click()
   await expect(screen.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /Built a private visual content studio for iPhone and iPad/
+    'A private photo studio for iPhone and iPad: pick strong photos, apply on-device enhancements, compose layouts, and prepare work to share.'
   )
 })
 

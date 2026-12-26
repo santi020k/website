@@ -1,6 +1,7 @@
 ---
 title: "Workscene: Context switching at the window level"
 description: "Why I built Workscene, a native macOS app that organizes individual windows into project workspaces with public system APIs, adaptive layouts, and privacy-safe automation."
+seoDescription: "Why I built Workscene, a native macOS app that organizes windows into project workspaces with public APIs, adaptive layouts, and private automation."
 publishDate: "2026-12-23T15:00:00.000Z"
 coverImage:
   alt: "A loose pile of window tiles in three tints beside three trays, each holding one tile of every tint, with a cyan outline around the nearest tray"

@@ -32,7 +32,7 @@ test.describe('Speaking page', () => {
   })
 
   test('should have the correct title and main heading', async ({ page }) => {
-    await expect(page).toHaveTitle(/Speaking/)
+    await expect(page).toHaveTitle('Santiago Molina — Technical Talks & Workshops | santi020k')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   })
 
@@ -142,10 +142,10 @@ test.describe('Speaking page', () => {
   test('should expose the complete speaker identity and loaded portrait', async ({ page }) => {
     const profile = page.getByRole('complementary', { name: 'Speaker profile' })
     await expect(profile.locator('[data-speaking-profile-name]')).toContainText('Santiago Molina @santi020k')
-    await expect(profile).toContainText('Engineering leader, full-stack architect, and ReactJS Colombia co-organizer.')
+    await expect(profile).toContainText('Engineering leader, full-stack architect, and community organizer.')
     await expect(profile.locator('dt')).toHaveText(['Community', 'Based in'])
     await expect(profile.locator('dd')).toHaveText(['Since 2017', 'Medellín'])
-    const portrait = profile.getByRole('img', { name: 'Santiago Molina, engineering leader and speaker' })
+    const portrait = profile.getByRole('img', { name: 'Santiago Molina holding his baby son.' })
     await expect(portrait).toBeVisible()
     await expect
       .poll(() =>
