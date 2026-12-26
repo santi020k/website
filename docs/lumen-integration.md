@@ -317,7 +317,7 @@ composition and content reports belong in this repository. Security reports foll
   and native links work without JavaScript; ordinary Markdown blockquotes are unchanged.
 - Travel uses `WorldMap` with `animated="assemble"`. The 404 number uses `DotShape`. A single
   `DotField` drifts beside the home contact heading with pointer interaction off.
-- Search pairs a small `DotStatus` scan with a translated loading message. In the WhatsApp button
+- Search pairs `Skeleton pattern="dots"` with a translated loading message. In the WhatsApp button
   the `DotStatus` check means that WhatsApp opened. The page can't tell whether the message was
   sent, and browsers don't report a blocked tab, so there is no cross.
 - `MotionToggle` in the footer pauses motion everywhere. Site scripts follow it through

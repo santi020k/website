@@ -137,8 +137,9 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   a pill field with an ink focus ring, and "(Labels)" for groups and result types. Each open
   replays its opening: the title rises letter by letter in masks, the label and copy fade
   up, the close button turns in, and the field opens from its start like a typed line.
-  A small `DotStatus` scans beside the loading message while the index or article text
-  loads. It stacks above longer messages on narrow screens and stays still with reduced motion.
+  If search has nothing to show after 220ms, three muted dotted rows appear beneath the
+  loading message. Only the title lines shimmer. Short screens show fewer rows, and the
+  narrowest show just the lines. Keep existing results visible while article text loads.
   Rows rise in turn, but only the ones that were not already showing, so typing never
   replays the list (`row-entrances.ts`). The highlighted result, moved by pointer or keys,
   takes a violet row fill that rises from below, with paper text; its ringed "+" turns into

@@ -1678,6 +1678,9 @@ index 2455fef..d4ab57b 100644
 +export * from './dot-status.js';
  export { type LumenErrorStateAnnouncement, type LumenErrorStateContent, type LumenErrorStateCopy, type LumenErrorStateCopyOptions, type LumenErrorStateKind, type LumenErrorStateLayout, lumenErrorStateAnnouncements, lumenErrorStateHomeLabel, lumenErrorStateKinds, lumenErrorStateLayouts, lumenErrorStateNotFoundDefaults, lumenErrorStateNotFoundIcon, resolveLumenErrorStateCopy, resolveLumenErrorStateKind } from './error-state.js';
  export * from './extended-charts.js';
+@@ -49 +51 @@
+-export { type LumenLoadingSemantics, type LumenLoadingSemanticsInput, type LumenProgressState, type LumenSkeletonAnimation, type LumenSkeletonShape, type LumenSkeletonSize, type LumenSkeletonState, lumenSkeletonAnimations, lumenSkeletonShapes, normalizeLumenProgress, resolveLumenLoadingSemantics, resolveLumenSkeletonAnimation, resolveLumenSkeletonSemantics, resolveLumenSkeletonShape, resolveLumenSkeletonSize, resolveLumenSkeletonState } from './loading.js';
++export { type LumenLoadingSemantics, type LumenLoadingSemanticsInput, type LumenProgressState, type LumenSkeletonAnimation, type LumenSkeletonPattern, type LumenSkeletonShape, type LumenSkeletonSize, type LumenSkeletonState, lumenSkeletonAnimations, lumenSkeletonPatterns, lumenSkeletonShapes, normalizeLumenProgress, resolveLumenLoadingSemantics, resolveLumenSkeletonAnimation, resolveLumenSkeletonPattern, resolveLumenSkeletonSemantics, resolveLumenSkeletonShape, resolveLumenSkeletonSize, resolveLumenSkeletonState } from './loading.js';
 @@ -56,4 +58,5 @@ export { formatLumenMessageTemplate, type LumenMessageTemplateValues, resolveLum
  export { animateLumenPresence, type LumenMotionDuration, type LumenMotionPreset, type LumenMotionResult, type LumenPresenceOptions } from './motion.js';
  export * from './motion-intensity.js';
@@ -1695,12 +1698,40 @@ index 4855cbf..431dcde 100644
 +export * from './dot-status.js';
  export { lumenErrorStateAnnouncements, lumenErrorStateHomeLabel, lumenErrorStateKinds, lumenErrorStateLayouts, lumenErrorStateNotFoundDefaults, lumenErrorStateNotFoundIcon, resolveLumenErrorStateCopy, resolveLumenErrorStateKind } from './error-state.js';
  export * from './extended-charts.js';
+@@ -48 +50 @@
+-export { lumenSkeletonAnimations, lumenSkeletonShapes, normalizeLumenProgress, resolveLumenLoadingSemantics, resolveLumenSkeletonAnimation, resolveLumenSkeletonSemantics, resolveLumenSkeletonShape, resolveLumenSkeletonSize, resolveLumenSkeletonState } from './loading.js';
++export { lumenSkeletonAnimations, lumenSkeletonPatterns, lumenSkeletonShapes, normalizeLumenProgress, resolveLumenLoadingSemantics, resolveLumenSkeletonAnimation, resolveLumenSkeletonPattern, resolveLumenSkeletonSemantics, resolveLumenSkeletonShape, resolveLumenSkeletonSize, resolveLumenSkeletonState } from './loading.js';
 @@ -55,4 +57,5 @@ export { formatLumenMessageTemplate, resolveLumenMessageOverrides } from './mess
  export { animateLumenPresence } from './motion.js';
  export * from './motion-intensity.js';
 +export * from './motion-pause.js';
  export * from './motion-workflows.js';
  export { isLumenDecimalInBounds, isLumenTimeInBounds, isLumenTimeSelection, normalizeLumenNumericOTP, parseLumenDecimalDraft, stepLumenDecimalDraft } from './native-input.js';
+diff --git a/dist/loading.d.ts b/dist/loading.d.ts
+index 37ceda34..ccad4eed 100644
+--- a/dist/loading.d.ts
++++ b/dist/loading.d.ts
+@@ -2,2 +2,4 @@ export declare const lumenSkeletonShapes: readonly ['rectangle', 'text', 'circle
+ export type LumenSkeletonShape = (typeof lumenSkeletonShapes)[number];
++export declare const lumenSkeletonPatterns: readonly ['solid', 'dots'];
++export type LumenSkeletonPattern = (typeof lumenSkeletonPatterns)[number];
+ export declare const lumenSkeletonAnimations: readonly ['shimmer', 'pulse', 'none'];
+@@ -26,2 +28,3 @@ export declare const normalizeLumenProgress: (max?: unknown, value?: unknown) =>
+ export declare const resolveLumenSkeletonShape: (value: unknown) => LumenSkeletonShape;
++export declare const resolveLumenSkeletonPattern: (value: unknown) => LumenSkeletonPattern;
+ export declare const resolveLumenSkeletonAnimation: (value: unknown) => LumenSkeletonAnimation;
+diff --git a/dist/loading.js b/dist/loading.js
+index b8582ea7..90bdf55c 100644
+--- a/dist/loading.js
++++ b/dist/loading.js
+@@ -1,2 +1,3 @@
+ export const lumenSkeletonShapes = ['rectangle', 'text', 'circle'];
++export const lumenSkeletonPatterns = ['solid', 'dots'];
+ export const lumenSkeletonAnimations = ['shimmer', 'pulse', 'none'];
+@@ -23,2 +24,3 @@ export const normalizeLumenProgress = (max, value) => {
+ export const resolveLumenSkeletonShape = (value) => lumenSkeletonShapes.find(shape => shape === value) ?? 'rectangle';
++export const resolveLumenSkeletonPattern = (value) => lumenSkeletonPatterns.find(pattern => pattern === value) ?? 'solid';
+ export const resolveLumenSkeletonAnimation = (value) => lumenSkeletonAnimations.find(animation => animation === value) ?? 'shimmer';
 diff --git a/dist/motion-intensity.d.ts b/dist/motion-intensity.d.ts
 index 7175023..afabbcd 100644
 --- a/dist/motion-intensity.d.ts
@@ -2557,6 +2588,90 @@ index 0000000..05c250a
 +    }
 +  }
 +}
+diff --git a/styles/parts/skeleton.css b/styles/parts/skeleton.css
+index ee7b8b3c..fda2c7ff 100644
+--- a/styles/parts/skeleton.css
++++ b/styles/parts/skeleton.css
+@@ -109 +109,79 @@
++@layer lumen.components {
++  .ui-skeleton--dots:where(:not([data-state])) {
++    background: radial-gradient(circle, hsl(var(--ink-muted) / 0.5) 0.9px, transparent 1.4px) center / 5px 5px repeat;
++  }
++}
++
++@layer lumen.components {
++  .ui-skeleton--dots[data-state]::before {
++    background: radial-gradient(circle, hsl(var(--ink-muted) / 0.5) 0.9px, transparent 1.4px) center / 5px 5px repeat;
++  }
++}
++
++@layer lumen.components {
++  .ui-skeleton--dots:where(:not([data-state], .ui-skeleton--pulse)) {
++    animation: none;
++  }
++}
++
++@layer lumen.components {
++  .ui-skeleton--dots[data-state]:where(:not(.ui-skeleton--pulse))::before {
++    animation: none;
++  }
++}
++
++@layer lumen.components {
++  @supports (mask-image: radial-gradient(black, transparent)) {
++    .ui-skeleton--dots:where(:not([data-state])) {
++      mask: radial-gradient(circle, black 0.9px, transparent 1.4px) center / 5px 5px repeat;
++      background: hsl(var(--ink-muted) / 0.5);
++    }
++  }
++}
++
++@layer lumen.components {
++  @supports (mask-image: radial-gradient(black, transparent)) {
++    .ui-skeleton--dots[data-state]::before {
++      mask: radial-gradient(circle, black 0.9px, transparent 1.4px) center / 5px 5px repeat;
++      background: hsl(var(--ink-muted) / 0.5);
++    }
++  }
++}
++
++@layer lumen.components {
++  @supports (mask-image: radial-gradient(black, transparent)) {
++    @media (prefers-reduced-motion: no-preference) {
++      .ui-skeleton--dots:where(:not([data-state], .ui-skeleton--pulse, .ui-skeleton--static)) {
++        background: linear-gradient(
++          90deg,
++          hsl(var(--ink-muted) / 0.34) 25%,
++          hsl(var(--ink-muted) / 0.74) 50%,
++          hsl(var(--ink-muted) / 0.34) 75%
++        );
++        background-size: 200% 100%;
++        /* The shared keyframes cover two sweeps. */
++        animation: ui-shimmer 4.4s linear infinite;
++      }
++    }
++  }
++}
++
++@layer lumen.components {
++  @supports (mask-image: radial-gradient(black, transparent)) {
++    @media (prefers-reduced-motion: no-preference) {
++      .ui-skeleton--dots[data-state]:where(:not(.ui-skeleton--pulse, .ui-skeleton--static))::before {
++        background: linear-gradient(
++          90deg,
++          hsl(var(--ink-muted) / 0.34) 25%,
++          hsl(var(--ink-muted) / 0.74) 50%,
++          hsl(var(--ink-muted) / 0.34) 75%
++        );
++        background-size: 200% 100%;
++        /* The shared keyframes cover two sweeps. */
++        animation: ui-shimmer 4.4s linear infinite;
++      }
++    }
++  }
++}
++
+ @layer lumen.components {
 diff --git a/styles/parts/world-map.css b/styles/parts/world-map.css
 index 80a1701..ffa60d1 100644
 --- a/styles/parts/world-map.css

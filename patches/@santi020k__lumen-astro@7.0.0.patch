@@ -280,6 +280,31 @@ index 0000000..df9f36b
 +  <Icon aria-hidden="true" class="ui-motion-toggle__pause" data-slot="motion-toggle-pause" name="pause" />
 +  <Icon aria-hidden="true" class="ui-motion-toggle__play" data-slot="motion-toggle-play" name="play" />
 +</button>
+diff --git a/components/Skeleton.astro b/components/Skeleton.astro
+index 5bb28fa1..82db3dd1 100644
+--- a/components/Skeleton.astro
++++ b/components/Skeleton.astro
+@@ -8,2 +8,3 @@ import {
+   type LumenSkeletonAnimation,
++  type LumenSkeletonPattern,
+   type LumenSkeletonShape,
+@@ -12,2 +13,3 @@ import {
+   resolveLumenSkeletonAnimation,
++  resolveLumenSkeletonPattern,
+   resolveLumenSkeletonSemantics,
+@@ -30,2 +32,4 @@ interface Props extends HTMLAttributes<'div'> {
+   loaded?: boolean
++  /** Fill any shape with a stationary grid of dots, or keep the default solid fill. */
++  pattern?: LumenSkeletonPattern
+   shape?: LumenSkeletonShape
+@@ -43,2 +47,3 @@ const {
+   loaded,
++  pattern,
+   role,
+@@ -78,2 +83,3 @@ const { classList, passthrough } = resolveLumenAstroProps(
+     resolvedShape === 'rectangle' ? '' : `ui-skeleton--${resolvedShape}`,
++    resolveLumenSkeletonPattern(pattern) === 'dots' ? 'ui-skeleton--dots' : '',
+     resolvedAnimation === 'pulse' ? 'ui-skeleton--pulse' : '',
 diff --git a/components/WorldMap.astro b/components/WorldMap.astro
 index 098738d..4cef456 100644
 --- a/components/WorldMap.astro

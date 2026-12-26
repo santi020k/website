@@ -106,7 +106,7 @@ test('stale responses cannot replace newer queries or enter a new page', async (
   )
   await page.goto('/?q=older', { waitUntil: 'domcontentloaded' })
   const input = page.locator('#site-search-input')
-  const loading = page.locator('#site-search-results [data-slot="dot-status"]')
+  const loading = page.locator('#site-search-results [data-search-skeleton]')
 
   await expect(page.locator('#site-search-results')).toContainText('Searching article text…')
   await expect(loading).toBeVisible()

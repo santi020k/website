@@ -128,9 +128,7 @@ export const renderEmptyState = (
 
   li.appendChild(chips)
 
-  results.innerHTML = ''
-
-  results.appendChild(li)
+  results.replaceChildren(li)
 
   setStatusMessage(t('shared.countHeadingAvailable', { count: items.length, heading: heading.toLowerCase() }))
 }
@@ -292,7 +290,15 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
 }
 
 export const renderLoadingState = (results: HTMLElement, message: string) => {
-  renderSearchState(results, 'loading')
+  // Keep the same rows through keystrokes and the switch from index to article text.
+  if (!results.querySelector('[data-search-skeleton]')) {
+    renderSearchState(results, 'loading')
+
+    const rows = results.querySelector('[data-search-skeleton]')
+
+    // Reserve space immediately, but skip the dots entirely for fast responses.
+    window.setTimeout(() => rows?.classList.remove('invisible'), 220)
+  }
 
   const label = results.querySelector('[data-site-search-loading-label]')
 

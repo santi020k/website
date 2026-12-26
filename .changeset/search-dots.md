@@ -2,5 +2,5 @@
 "website": patch
 ---
 
-Show scanning dots beside the loading message while search checks the index or reads article text.
+Show subtle dotted result rows when the search index or article text takes a moment to load.
 Keep the home page's violet dots beside the contact heading and turn off pointer effects.

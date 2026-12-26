@@ -146,8 +146,6 @@ const draw = (query: string) => {
 
   results.dataset.siteSearchState = 'settled'
 
-  results.innerHTML = ''
-
   const trimmed = query.trim()
 
   if (index.state === 'loading') {
@@ -183,16 +181,14 @@ const draw = (query: string) => {
   if (matches.length === 0) {
     selectedResultIndex = -1
 
-    renderSearchState(results, 'empty')
-
-    setStatusMessage(t('shared.noMatchingResultsForQueryTry', { query: trimmed }))
-
     void appendBodyMatches(trimmed, [], results, renderRevision)
 
     return
   }
 
   selectedResultIndex = Math.min(Math.max(selectedResultIndex, 0), matches.length - 1)
+
+  results.replaceChildren()
 
   for (const match of matches) appendResult(results, match)
 
