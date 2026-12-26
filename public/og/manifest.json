@@ -78,8 +78,8 @@
           "height": 630,
           "output": "pages/blog.webp",
           "primary": true,
-          "url": "/og/pages/blog.webp?v=d5d3bf786438",
-          "version": "d5d3bf786438",
+          "url": "/og/pages/blog.webp?v=5ba6066f832e",
+          "version": "5ba6066f832e",
           "width": 1200
         }
       ],
@@ -1268,8 +1268,8 @@
           "height": 630,
           "output": "blog/vdiff-visual-review-for-astro.webp",
           "primary": true,
-          "url": "/og/blog/vdiff-visual-review-for-astro.webp?v=8c79e1eb8d9b",
-          "version": "8c79e1eb8d9b",
+          "url": "/og/blog/vdiff-visual-review-for-astro.webp?v=4da83b6262f0",
+          "version": "4da83b6262f0",
           "width": 1200
         }
       ],
@@ -3820,8 +3820,8 @@
           "height": 630,
           "output": "pages/es--blog.webp",
           "primary": true,
-          "url": "/og/pages/es--blog.webp?v=c390f4b349eb",
-          "version": "c390f4b349eb",
+          "url": "/og/pages/es--blog.webp?v=fb182e6890d8",
+          "version": "fb182e6890d8",
           "width": 1200
         }
       ],
@@ -5002,7 +5002,7 @@
       "title": "Cómo traduje un sitio personal al español latinoamericano · Español"
     },
     "/es/blog/vdiff-visual-review-for-astro/": {
-      "alt": "Lo que vdiff encontró en el 0,03 % de una página · Español — Santiago Molina",
+      "alt": "Lo que vdiff encontró en el 0,03 % de una página · Español — Santiago Molina",
       "description": "Así usé vdiff en mi Mac para revisar un cambio de Lumen en este sitio Astro, desde tres letras del menú hasta las rutas que me faltaba comprobar.",
       "images": [
         {
@@ -5010,13 +5010,13 @@
           "height": 630,
           "output": "pages/es--blog--vdiff-visual-review-for-astro.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--vdiff-visual-review-for-astro.webp?v=2f139fb88462",
-          "version": "2f139fb88462",
+          "url": "/og/pages/es--blog--vdiff-visual-review-for-astro.webp?v=55400b7401ef",
+          "version": "55400b7401ef",
           "width": 1200
         }
       ],
       "pathname": "/es/blog/vdiff-visual-review-for-astro/",
-      "title": "Lo que vdiff encontró en el 0,03 % de una página · Español"
+      "title": "Lo que vdiff encontró en el 0,03 % de una página · Español"
     },
     "/es/blog/what-changed-when-i-started-writing-architecture-notes-every-month/": {
       "alt": "Qué cambió cuando empecé a escribir notas de arquitectura cada mes · Español — Santiago Molina",

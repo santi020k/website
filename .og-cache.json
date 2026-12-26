@@ -27,8 +27,8 @@
     },
     "pages/blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "e2fbf0a2f97cb311e23e7432e68e3d92e2a7ed8fe48917753a7fb0245fc422e9",
-      "fingerprint": "d5d3bf7864384ed6da23d205c37a74de98752f2c6211f6705eab2f339cbe5c82",
+      "digest": "dc22f6c9619f353feed0e0af353decf26eb04917399a6f1d89e51c69f2483922",
+      "fingerprint": "5ba6066f832eddd0dba59df863e33b75db18885acdcdb28519cf0c14575e4d56",
       "output": "pages/blog.webp"
     },
     "pages/developer-experience.webp": {
@@ -471,8 +471,8 @@
     },
     "blog/vdiff-visual-review-for-astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "d79e51a7e5f45f4b22f5c6309fa51c9e2da19ebcb846b70e75a2a6c056d1f838",
-      "fingerprint": "8c79e1eb8d9b3e1513113f3d47966ff4e488f09b348d927bbc71c2aa16030614",
+      "digest": "e8e73351b0cab1c32d7474277f04e1fbbe73259e61733e7949cbfda57a36c85d",
+      "fingerprint": "4da83b6262f084f9e91895b46b0d4ce4cc8463e98bfd2dd68dafa910c8e49c2e",
       "output": "blog/vdiff-visual-review-for-astro.webp"
     },
     "blog/what-changed-when-i-started-writing-architecture-notes-every-month.webp": {
@@ -1479,8 +1479,8 @@
     },
     "pages/es--blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "2f80a81f80c1b89eb054ed4330008f6f29ad8d8925876e8579c68f7434efe6fc",
-      "fingerprint": "c390f4b349eb72bbfe00821947651c60b386cf89a0c585fc6216c9821fb3ad49",
+      "digest": "be1d2a4a8a6b23c43a4c722bde671cf775a2b1c19f465760f5baa8c56cd2cc24",
+      "fingerprint": "fb182e6890d819001da050895461aa6e95904f696b0f3fe2cbd5cea093ba1ad4",
       "output": "pages/es--blog.webp"
     },
     "pages/es--developer-experience.webp": {
@@ -1899,8 +1899,8 @@
     },
     "pages/es--blog--vdiff-visual-review-for-astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "577a151bb5f85c18260bec6db651846e3b2e6396b2b516621009ab8f98189f34",
-      "fingerprint": "2f139fb884620a082eeb575db900c4899a8973d996210d97c2d2cf62dfe39e54",
+      "digest": "28cc8fef8f83011c344474ad7ce2811da33669d2ba742470e9c60975fd97c368",
+      "fingerprint": "55400b7401ef638f2b19021229301e33d372960efd79af241a13d5bb1d6f45f9",
       "output": "pages/es--blog--vdiff-visual-review-for-astro.webp"
     },
     "pages/es--blog--what-changed-when-i-started-writing-architecture-notes-every-month.webp": {
