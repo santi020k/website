@@ -10,7 +10,7 @@
  *   --fan-spread how far apart the first and last cards stand
  * ─────────────────────────────────────────────────────────────────────────── */
 
-/* 1 is the deepest curve and 0 is flat, like the sheet's own --mono-arc-progress. */
+/* 1 is the deepest curve and 0 is flat, like the sheet's own --ui-curve-progress. */
 @property --fan-open {
   syntax: "<number>";
   inherits: true;

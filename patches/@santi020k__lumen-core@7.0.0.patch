@@ -2404,7 +2404,7 @@ index 0000000000000000000000000000000000000000..08029b38d02aada92914b57d060c4c8b
 +    };
 +};
 diff --git a/dist/reveal.js b/dist/reveal.js
-index 92ece351775de45701d1c5b57e8cd8c1af7dbc3f..9277e0997ddfdc61d1b9f57c0d95e1c4d865144f 100644
+index 92ece351775de45701d1c5b57e8cd8c1af7dbc3f..4e2b7e77c272b5d71d29ef7822a4d5368d9b4387 100644
 --- a/dist/reveal.js
 +++ b/dist/reveal.js
 @@ -1,4 +1,5 @@
@@ -2454,12 +2454,13 @@ index 92ece351775de45701d1c5b57e8cd8c1af7dbc3f..9277e0997ddfdc61d1b9f57c0d95e1c4
      };
      const onFocusIn = () => {
          if (pointerInput())
-@@ -163,10 +182,21 @@ export const createLumenRevealController = (root, options = {}) => {
+@@ -163,10 +182,22 @@ export const createLumenRevealController = (root, options = {}) => {
              if (!entry)
                  return;
              const visible = isRevealing(entry, threshold);
 +            // Content reached during a fling, jump or anchor landing shows at once, without its delays.
-+            if (visible && once && catchUp?.active() === true && !isPressed()) {
++            const reached = visible || (entry.isIntersecting && entry.intersectionRatio > 0);
++            if (reached && once && catchUp?.active() === true && !isPressed()) {
 +                showWithoutAnimation();
 +                return;
 +            }
@@ -2476,7 +2477,7 @@ index 92ece351775de45701d1c5b57e8cd8c1af7dbc3f..9277e0997ddfdc61d1b9f57c0d95e1c4
              }
          }, { threshold: revealRatios(threshold, viewportRatio) });
          observers.intersection.observe(root);
-@@ -183,6 +213,7 @@ export const createLumenRevealController = (root, options = {}) => {
+@@ -183,6 +214,7 @@ export const createLumenRevealController = (root, options = {}) => {
      const destroy = () => {
          finished = true;
          stopObserving();
@@ -2484,7 +2485,7 @@ index 92ece351775de45701d1c5b57e8cd8c1af7dbc3f..9277e0997ddfdc61d1b9f57c0d95e1c4
          root.removeEventListener('focusin', onFocusIn);
          view?.removeEventListener('resize', onResize);
          media?.removeEventListener('change', onMotionChange);
-@@ -196,6 +227,9 @@ export const createLumenRevealController = (root, options = {}) => {
+@@ -196,6 +228,9 @@ export const createLumenRevealController = (root, options = {}) => {
      }
      if (checkGeometry())
          return { destroy };
