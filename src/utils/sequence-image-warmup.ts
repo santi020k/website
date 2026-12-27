@@ -9,7 +9,9 @@
  * (the same rate that finishes reveals) warms every sequence still ahead
  * of the reader. Pages far from any sequence, read at a calm pace, still load nothing extra.
  */
-import { lumenFastScrollRate, lumenScrollRate } from '@santi020k/lumen-astro/route-motion'
+// Match Lumen's fling threshold while preloading ahead of the visible reveals.
+const fastScrollRate = 2.5
+const jumpDistance = 1.5
 
 const sequenceSelector = '[data-mono-shelf-track], [data-mono-flight-track], [data-project-stack]'
 
@@ -60,11 +62,12 @@ export const warmSequencesAhead = (root: Document): (() => void) => {
   const onScroll = () => {
     const next = { time: view.performance.now(), top: view.scrollY }
     const goingDown = next.top > previous.top
-    const rate = lumenScrollRate(previous, next, view.innerHeight)
+    const distance = Math.abs(next.top - previous.top) / Math.max(1, view.innerHeight)
+    const elapsed = next.time - previous.time
 
     previous = next
 
-    if (rate < lumenFastScrollRate) return
+    if (distance < jumpDistance && (elapsed <= 0 || distance * 1000 < fastScrollRate * elapsed)) return
 
     // Deleting the current entry while iterating a Set is safe: later entries are still visited.
     for (const sequence of waiting) {

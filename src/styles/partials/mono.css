@@ -269,20 +269,6 @@
    (openings.css) and sheet timelines, and the GSAP pins on home and /about/. Without JavaScript,
    or with reduced motion, every element above is already at rest. */
 
-/* Lumen's Parallax zooms its image so the drift never shows an edge, and keeps that zoom when
-   motion is reduced. Without the drift the zoom only crops, so covers and archived captures show
-   whole and at rest, as they did before Lumen drove the motion. */
-@media (prefers-reduced-motion: reduce) {
-  .ui-parallax > :not(:where(figcaption, .ui-parallax)) {
-    scale: none;
-  }
-}
-
-/* Lumen's local preference (`data-ui-motion="reduce"`) holds Parallax still as well. */
-[data-ui-motion="reduce"] .ui-parallax > :not(:where(figcaption, .ui-parallax)) {
-  scale: none;
-}
-
 /* Pills and text links that a Lumen reveal moves keep their entrance: their own transitions
    (mono-pill above, a[data-text-link] in utilities.css) would otherwise replace the reveal's
    opacity and transform transitions, so they would pop in instead of rising. */

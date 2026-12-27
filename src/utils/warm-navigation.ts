@@ -3,7 +3,15 @@
 const warmed = new Set<string>()
 
 export const warmPage = (link: HTMLAnchorElement): void => {
-  if (link.hasAttribute('download') || link.dataset.astroPrefetch === 'false' || !navigator.onLine) return
+  // New tabs and full reloads skip the client router, so warming its cache would be wasted.
+  if (
+    link.hasAttribute('download') ||
+    link.hasAttribute('data-astro-reload') ||
+    link.target === '_blank' ||
+    link.dataset.astroPrefetch === 'false' ||
+    !navigator.onLine
+  )
+    return
 
   const connection = 'connection' in navigator ? navigator.connection : undefined
   if (connection && typeof connection === 'object') {

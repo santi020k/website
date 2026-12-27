@@ -38,8 +38,8 @@ const periodOffset = splitLumenText(titleWords, { by: 'char' }).count
   <div class="mono-shell" data-mono-contact-inner>
     <p class="mono-kicker" data-mono-contact-kicker><span class="mono-label">{t('home.mono.contact.label')}</span></p>
     <h2 aria-label={title} id="home-contact-heading" data-mono-contact-title>
-      <SplitText by="char" data-ui-split-effect="ripple" duration="scene" maxDelay={900} stagger={22} text={titleWords} trigger="visible" />{titleWords !== title && (
-        <span data-mono-contact-period><SplitText by="char" data-ui-split-effect="ripple" duration="scene" maxDelay={900} offset={periodOffset} stagger={22} text="." trigger="visible" />{dots && <button type="button" data-ui-dot-ripple aria-label={t('home.mono.contact.ripple')} />}</span>
+      <SplitText by="char" data-effect="ripple" duration="scene" maxDelay={900} stagger={22} text={titleWords} trigger="visible" />{titleWords !== title && (
+        <span data-mono-contact-period><SplitText by="char" data-effect="ripple" duration="scene" maxDelay={900} offset={periodOffset} stagger={22} text="." trigger="visible" />{dots && <button type="button" data-ui-dot-ripple aria-label={t('home.mono.contact.ripple')} />}</span>
       )}
     </h2>
 

@@ -260,12 +260,11 @@ const cloudflareBeacon =
     <script>
       import { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
-      import { bindLumenRevealCatchUp, bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
+      import { bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
 
       import { prepareChapterSwap } from '@/components/pages/about/chapter-layout'
       import { finishOpeningsOnKeyboardFocus } from '@/utils/opening-focus'
       import { warmOnIntent, warmPage } from '@/utils/warm-navigation'
-      import { keepPressedRevealsInPlace } from '@/utils/reveal-press'
       import { warmSequencesAhead } from '@/utils/sequence-image-warmup'
       import { siteRouteMotion } from '@/utils/route-motion'
       import { trackTouchPresses } from '@/utils/touch-press'
@@ -278,10 +277,6 @@ const cloudflareBeacon =
       // same page in another language only fades.
       bindLumenRouteMotion(siteRouteMotion)
 
-      // A mouse press inside a reveal that is still entering keeps its target under the pointer.
-      keepPressedRevealsInPlace(document)
-      // A fling or a fragment jump finishes the reveals it lands on, so no section reads as blank.
-      bindLumenRevealCatchUp(document)
       // Keyboard focus inside main finishes the page opening, so it never lands on unpainted content.
       finishOpeningsOnKeyboardFocus(document)
       // Fingers get the hover styles as a press, without lighting rows that are only scrolled past.

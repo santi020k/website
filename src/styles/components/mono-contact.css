@@ -66,17 +66,19 @@
   opacity: 0.45;
 }
 
+/* Both the OS setting and the site's own motion switch (data-ui-motion on <html>) still the glow.
+   :where() keeps the guard out of the specificity. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-mono-contact-glow] span {
+  :where(:root:not([data-ui-motion="reduce"])) [data-mono-contact-glow] span {
     animation: mono-contact-drift 22s ease-in-out infinite alternate;
   }
 
-  [data-mono-contact-glow] span:nth-child(2) {
+  :where(:root:not([data-ui-motion="reduce"])) [data-mono-contact-glow] span:nth-child(2) {
     animation-duration: 28s;
     animation-direction: alternate-reverse;
   }
 
-  [data-mono-contact-glow] span:nth-child(3) {
+  :where(:root:not([data-ui-motion="reduce"])) [data-mono-contact-glow] span:nth-child(3) {
     animation-duration: 18s;
   }
 }
@@ -228,7 +230,13 @@
   background:
     linear-gradient(#fff, #fff) 0 100% / 0% 1px no-repeat,
     linear-gradient(hsl(0 0% 100% / 0.3), hsl(0 0% 100% / 0.3)) 0 100% / 100% 1px no-repeat;
-  transition: background-size 600ms var(--ease-mono);
+}
+
+/* The line draws across only when neither the OS nor the site's motion switch asks for less. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-ui-motion="reduce"])) [data-mono-contact-link] [data-roll] {
+    transition: background-size 600ms var(--ease-mono);
+  }
 }
 
 [data-mono-contact-link]:is(:hover, :focus-visible) [data-roll] {

@@ -25,7 +25,7 @@ const t = pageTranslator(pageLocale)
   <section data-nav-section="/blog/" class="mono-shell" data-mono-writing aria-labelledby="writing-heading" data-home-writing>
     <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
       <p class="mono-kicker"><span class="mono-label">{t('home.mono.writing.label')}</span></p>
-      <h2 id="writing-heading" class="mono-title"><SplitText by="char" data-ui-split-effect="blur" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.writing.title')} trigger="visible" /></h2>
+      <h2 id="writing-heading" class="mono-title"><SplitText by="char" data-effect="blur" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.writing.title')} trigger="visible" /></h2>
       <div data-mono-section-aside>
         <p>{t('page.notesFromTheWorkAndThe')}</p>
         <a class="mono-pill" data-tone="outline" href={localizePath('/blog/', pageLocale)}><RollText>{t('home.mono.writing.action')}</RollText></a>

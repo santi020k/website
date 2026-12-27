@@ -18,9 +18,6 @@ An earlier branch with the same name was merged in
 
 ### Carried forward
 
-- [ ] Retire `src/utils/reveal-press.ts` once Lumen stops snapping a reveal to rest when a pointer
-  press focuses inside it, and drop the reduced-motion Parallax override in `partials/mono.css`
-  once Lumen's Parallax rests without its zoom.
 - [ ] Add the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret so scheduled publishing can deploy
   due posts (see [deployment](deployment.md#future-dated-content)).
 - [ ] Install the Renovate GitHub app for the repository (see
