@@ -9,12 +9,12 @@
  * Page shape:
  *   <Base backdrop="plain" headerVariant="signature" mainClass="mono-page-main">
  *     <MonoStage … />
- *     <div class="mono-sheet" data-mono-page-sheet data-mono-sheet [data-mono-sheet-end]>
+ *     <div class="mono-sheet" data-mono-page-sheet data-ui-curve [data-ui-curve-end]>
  *       <section class="mono-shell">…</section> …
  *     </div>
  *     [<MonoContact />]
  *   </Base>
- * Add data-mono-sheet-end when the shared contact panel follows the sheet.
+ * Add data-ui-curve-end when the shared contact panel follows the sheet.
  * ─────────────────────────────────────────────────────────────────────────── */
 
 #main.mono-page-main {
@@ -463,7 +463,7 @@
   container: mono-page / inline-size;
 }
 
-[data-mono-page-sheet][data-mono-sheet-end] {
+[data-mono-page-sheet][data-ui-curve-end] {
   padding-bottom: var(--mono-arc-max);
 }
 
@@ -496,26 +496,24 @@
  * as it passes, and the white sheet rises over its foot on the shared arc, so the cover reads
  * as a window between two curves.
  *
- *   <section data-mono-stage data-mono-stage-hang data-mono-sheet data-mono-sheet-end>…</section>
+ *   <section data-mono-stage data-mono-stage-hang data-ui-curve data-ui-curve-end>…</section>
  *   <figure data-mono-cover-band>
  *     <Parallax clip data-mono-cover-media from={-3} to={3} zoom={1.08}><img …></Parallax>
  *   </figure>
- *   <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-cover-sheet>…</div>
+ *   <div class="mono-sheet" data-mono-page-sheet data-ui-curve data-mono-cover-sheet>…</div>
  *
  * The stage carries the sheet-end hooks so its hang flattens on the sheet scroll timeline as the
  * page scrolls (mono.css); its own top edge stays square under the bar. A
  * stage without a cover keeps the plain shape: the attribute only applies with a band after it.
  * ─────────────────────────────────────────────────────────────────────────── */
-[data-mono-stage][data-mono-stage-hang][data-mono-sheet-end] {
+[data-mono-stage][data-mono-stage-hang][data-ui-curve-end] {
   /* The deepest the hang gets; the cover tucks under it by this much. */
   --mono-hang-max: clamp(2.5rem, 7vw, calc(7 * var(--mono-rem)));
   --mono-hang-flat: clamp(1rem, 1.5vw, calc(1.5 * var(--mono-rem)));
-  --mono-arc: 0px;
-  --mono-arc-end: calc(
-    var(--mono-hang-flat) +
-    (var(--mono-hang-max) - var(--mono-hang-flat)) *
-    var(--mono-arc-end-progress)
-  );
+  --ui-curve-flat: 0px;
+  --ui-curve-deep: 0px;
+  --ui-curve-end-flat: var(--mono-hang-flat);
+  --ui-curve-end-deep: var(--mono-hang-max);
   padding-bottom: calc(var(--mono-hang-max) * 0.8 + clamp(2.5rem, 7vh, calc(4.5 * var(--mono-rem))));
 }
 
@@ -582,7 +580,7 @@
 }
 
 /* On dark themes the curves meet a dark cover, so each keeps the footer's faint rim. */
-:root[data-theme="santi020k-dark"] [data-mono-stage][data-mono-stage-hang][data-mono-sheet-end] {
+:root[data-theme="santi020k-dark"] [data-mono-stage][data-mono-stage-hang][data-ui-curve-end] {
   box-shadow: 0 1px 0 hsl(262 87% 76% / 0.18);
 }
 
@@ -725,10 +723,7 @@
 :is([data-ui-reveal-group] > [data-mono-row-fill], [data-ui-scroll-reveal][data-mono-row-fill]) {
   transition:
     color 420ms var(--ease-mono),
-    opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
-    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
-    transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
-    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
+    var(--ui-reveal-transition, opacity 0s);
 }
 
 [data-mono-row-fill="brand"] {

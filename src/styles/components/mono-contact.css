@@ -3,7 +3,7 @@
 /* The studio contact panel (components/pages/home/MonoContact.astro), shared by the home
  * and About pages. The component imports this file, so only pages that render the panel
  * load it. It closes a page: the sheet above hangs into it on its lower arc
- * ([data-mono-sheet-end] in partials/mono.css) and the footer rises over it. */
+ * ([data-ui-curve-end] in partials/mono.css) and the footer rises over it. */
 
 /* The sheet hangs into this panel on its lower arc, so the panel starts under it by the
    deepest that arc gets. The glow is drawn in CSS, so it stays sharp at any width. */
@@ -119,7 +119,33 @@
   letter-spacing: -0.06em;
 }
 
+[data-mono-contact-period] [data-ui-dot-ripple] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-ui-motion="reduce"]) [data-mono-contact]:has([data-dots="live"]))
+    [data-mono-contact-period]
+    [data-ui-dot-ripple] {
+    position: absolute;
+    bottom: -0.05em;
+    left: 50%;
+    display: block;
+    width: max(2.75rem, 0.25em);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  [data-mono-contact-period] [data-ui-dot-ripple]:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+}
+
 [data-mono-contact-period] {
+  position: relative;
   color: var(--color-mono-violet);
 }
 

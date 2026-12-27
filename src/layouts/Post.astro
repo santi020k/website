@@ -194,7 +194,7 @@ const breadcrumbs = [
       </figure>
     )}
 
-    <div class="mono-sheet" data-mono-cover-sheet={cover ? '' : undefined} data-mono-page-sheet data-mono-sheet data-post-sheet>
+    <div class="mono-sheet" data-mono-cover-sheet={cover ? '' : undefined} data-mono-page-sheet data-ui-curve data-post-sheet>
       <!-- Prose and its contents share one row: the sticky index stays in the left column. -->
       <section class="mono-shell" data-reading-body data-post-body>
         <div class="min-w-0" data-post-story>
@@ -284,7 +284,7 @@ const breadcrumbs = [
 
   <!-- The sheet continues past the article: related writing, the newsletter, and the way back.
        It hangs into the shared contact panel on the lower arc, as every studio page does. -->
-  <div data-post-after data-mono-sheet-end>
+  <div data-post-after data-ui-curve-end>
     <PostRelated currentPostId={post.id} excludeSeriesId={post.data.seriesId} excludeUrls={recommendationUrls} tags={post.data.tags} />
 
     {siteConfig.newsletter && (

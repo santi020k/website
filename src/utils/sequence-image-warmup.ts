@@ -6,10 +6,10 @@
  * who flings the page straight into one sees the cards in place with empty screens until the files
  * arrive. When a sequence comes within a few screens of the viewport, its lazy pictures switch to
  * eager loading, which starts them at once. A fling is faster than that reach, so a fast scroll
- * (the same rate that finishes reveals, utils/reveal-catch-up.ts) warms every sequence still ahead
+ * (the same rate that finishes reveals) warms every sequence still ahead
  * of the reader. Pages far from any sequence, read at a calm pace, still load nothing extra.
  */
-import { fastScrollRate, scrollRate } from '@/utils/reveal-catch-up'
+import { lumenFastScrollRate, lumenScrollRate } from '@santi020k/lumen-astro/route-motion'
 
 const sequenceSelector = '[data-mono-shelf-track], [data-mono-flight-track], [data-project-stack]'
 
@@ -60,11 +60,11 @@ export const warmSequencesAhead = (root: Document): (() => void) => {
   const onScroll = () => {
     const next = { time: view.performance.now(), top: view.scrollY }
     const goingDown = next.top > previous.top
-    const rate = scrollRate(previous, next, view.innerHeight)
+    const rate = lumenScrollRate(previous, next, view.innerHeight)
 
     previous = next
 
-    if (rate < fastScrollRate) return
+    if (rate < lumenFastScrollRate) return
 
     // Deleting the current entry while iterating a Set is safe: later entries are still visited.
     for (const sequence of waiting) {

@@ -20,3 +20,18 @@ for (const { body, heading, path } of [
     await expect(page.locator(`${heading} [data-ui-split-text]`).first()).toBeAttached()
   })
 }
+
+test('the contact period offers a keyboard ripple only when motion is available', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/es/')
+  await page.locator('[data-mono-contact-period]').scrollIntoViewIfNeeded()
+  const trigger = page.getByRole('button', { name: 'Crear una onda en los puntos' })
+
+  await expect(trigger).toBeVisible()
+  await trigger.focus()
+  await expect(trigger).toBeFocused()
+  await trigger.press('Enter')
+  await expect(page.locator('#home-contact-heading .ui-split-text__visual').first()).toHaveCSS('pointer-events', 'none')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('[data-ui-dot-ripple]')).toBeHidden()
+})

@@ -1,6 +1,6 @@
 diff --git a/dist/dot-engine.d.ts b/dist/dot-engine.d.ts
 new file mode 100644
-index 0000000..9e5adc1
+index 0000000000000000000000000000000000000000..691f4ae9ff63fa0963d349d2e6df6c224abd479a
 --- /dev/null
 +++ b/dist/dot-engine.d.ts
 @@ -0,0 +1,66 @@
@@ -73,7 +73,7 @@ index 0000000..9e5adc1
 \ No newline at end of file
 diff --git a/dist/dot-engine.js b/dist/dot-engine.js
 new file mode 100644
-index 0000000..a8ffbcb
+index 0000000000000000000000000000000000000000..a8ffbcb1762f2473932f6c79b1ef7cae52b3357f
 --- /dev/null
 +++ b/dist/dot-engine.js
 @@ -0,0 +1,282 @@
@@ -361,7 +361,7 @@ index 0000000..a8ffbcb
 +};
 diff --git a/dist/dot-field.d.ts b/dist/dot-field.d.ts
 new file mode 100644
-index 0000000..fd701d0
+index 0000000000000000000000000000000000000000..fd701d0f52384d09c460e57be6aeb1496f07d703
 --- /dev/null
 +++ b/dist/dot-field.d.ts
 @@ -0,0 +1,19 @@
@@ -387,10 +387,10 @@ index 0000000..fd701d0
 \ No newline at end of file
 diff --git a/dist/dot-field.js b/dist/dot-field.js
 new file mode 100644
-index 0000000..c4e659d
+index 0000000000000000000000000000000000000000..5212064749d1b2c446cd385be3196b0818e4d113
 --- /dev/null
 +++ b/dist/dot-field.js
-@@ -0,0 +1,152 @@
+@@ -0,0 +1,158 @@
 +import { clampDot, createDotLayer, markDots, peakDot, rampDot } from './dot-engine.js';
 +import { normalizeLumenDotDensity } from './dot-options.js';
 +import { distanceToDotRects, readDotQuietRects } from './dot-regions.js';
@@ -434,12 +434,18 @@ index 0000000..c4e659d
 +        onMove(Number.NaN, Number.NaN);
 +    }, { signal });
 +    area.addEventListener('click', event => {
++        const trigger = event.target instanceof Element ? event.target.closest('[data-ui-dot-ripple]') : null;
++        if (trigger && area.contains(trigger)) {
++            const box = trigger.getBoundingClientRect();
++            onClick(...from(box.left + box.width / 2, box.top + box.height / 2), true);
++            return;
++        }
 +        if (event.detail > 0 || !(event.target instanceof Element)) {
-+            onClick(...from(event.clientX, event.clientY));
++            onClick(...from(event.clientX, event.clientY), false);
 +            return;
 +        }
 +        const bounds = event.target.getBoundingClientRect();
-+        onClick(...from(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2));
++        onClick(...from(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2), false);
 +    }, { signal });
 +    return () => {
 +        abort.abort();
@@ -523,8 +529,8 @@ index 0000000..c4e659d
 +            pointerX = x;
 +            pointerY = y;
 +            layer.wake();
-+        }, (x, y) => {
-+            if (!isOn('interactive'))
++        }, (x, y, triggered) => {
++            if (!triggered && !isOn('interactive'))
 +                return;
 +            ripples = [...ripples.slice(-3), { age: 0, x, y }];
 +            layer.wake();
@@ -545,7 +551,7 @@ index 0000000..c4e659d
 +};
 diff --git a/dist/dot-image-options.d.ts b/dist/dot-image-options.d.ts
 new file mode 100644
-index 00000000..70200670
+index 0000000000000000000000000000000000000000..702006706ea42a3f6a0bcae4b8cd65762efd7940
 --- /dev/null
 +++ b/dist/dot-image-options.d.ts
 @@ -0,0 +1,5 @@
@@ -556,7 +562,7 @@ index 00000000..70200670
 +export declare const normalizeLumenDotImageVariant: (value: unknown) => LumenDotImageVariant;
 diff --git a/dist/dot-image-options.js b/dist/dot-image-options.js
 new file mode 100644
-index 00000000..c7ff80ea
+index 0000000000000000000000000000000000000000..c7ff80eab5965644a0d71e7a1cfe97f96c87ea85
 --- /dev/null
 +++ b/dist/dot-image-options.js
 @@ -0,0 +1,3 @@
@@ -565,7 +571,7 @@ index 00000000..c7ff80ea
 +export const normalizeLumenDotImageVariant = (value) => lumenDotImageVariants.find(variant => variant === value) ?? 'photo';
 diff --git a/dist/dot-image.d.ts b/dist/dot-image.d.ts
 new file mode 100644
-index 00000000..c30ba8a0
+index 0000000000000000000000000000000000000000..c30ba8a05b0000ca83d17e726e6185e1d6f799a7
 --- /dev/null
 +++ b/dist/dot-image.d.ts
 @@ -0,0 +1,7 @@
@@ -578,7 +584,7 @@ index 00000000..c30ba8a0
 +export declare const bindLumenDotImage: (root: HTMLElement) => (() => void);
 diff --git a/dist/dot-image.js b/dist/dot-image.js
 new file mode 100644
-index 00000000..9790ccae
+index 0000000000000000000000000000000000000000..9790ccae36435f0205c612a8d8dff1ae806e3583
 --- /dev/null
 +++ b/dist/dot-image.js
 @@ -0,0 +1,293 @@
@@ -877,7 +883,7 @@ index 00000000..9790ccae
 +};
 diff --git a/dist/dot-map.d.ts b/dist/dot-map.d.ts
 new file mode 100644
-index 0000000..e0e05ad
+index 0000000000000000000000000000000000000000..e0e05ad32ea3d8f5830aff4267c187edaea50c58
 --- /dev/null
 +++ b/dist/dot-map.d.ts
 @@ -0,0 +1,6 @@
@@ -890,7 +896,7 @@ index 0000000..e0e05ad
 \ No newline at end of file
 diff --git a/dist/dot-map.js b/dist/dot-map.js
 new file mode 100644
-index 0000000..3a24d1a
+index 0000000000000000000000000000000000000000..3a24d1a0054754fa66ace0c36d4920a962f7d75a
 --- /dev/null
 +++ b/dist/dot-map.js
 @@ -0,0 +1,137 @@
@@ -1033,7 +1039,7 @@ index 0000000..3a24d1a
 +};
 diff --git a/dist/dot-options.d.ts b/dist/dot-options.d.ts
 new file mode 100644
-index 0000000..bf5f2c6
+index 0000000000000000000000000000000000000000..bf5f2c652d5f815f2cc9be4e9c0edbb9baaadbd4
 --- /dev/null
 +++ b/dist/dot-options.d.ts
 @@ -0,0 +1,22 @@
@@ -1062,7 +1068,7 @@ index 0000000..bf5f2c6
 \ No newline at end of file
 diff --git a/dist/dot-options.js b/dist/dot-options.js
 new file mode 100644
-index 0000000..9083870
+index 0000000000000000000000000000000000000000..90838706b66e57cb8f9a232a9cabebe9715c4b44
 --- /dev/null
 +++ b/dist/dot-options.js
 @@ -0,0 +1,20 @@
@@ -1088,7 +1094,7 @@ index 0000000..9083870
 +};
 diff --git a/dist/dot-regions.d.ts b/dist/dot-regions.d.ts
 new file mode 100644
-index 0000000..99f13da
+index 0000000000000000000000000000000000000000..99f13da0af11cb7c179ddf4f1ca8c2f750ba64e2
 --- /dev/null
 +++ b/dist/dot-regions.d.ts
 @@ -0,0 +1,19 @@
@@ -1114,7 +1120,7 @@ index 0000000..99f13da
 \ No newline at end of file
 diff --git a/dist/dot-regions.js b/dist/dot-regions.js
 new file mode 100644
-index 0000000..ddfa880
+index 0000000000000000000000000000000000000000..ddfa88012ee8d7e5bafdeafa7e272c2d8425cb73
 --- /dev/null
 +++ b/dist/dot-regions.js
 @@ -0,0 +1,151 @@
@@ -1271,7 +1277,7 @@ index 0000000..ddfa880
 +const clampIndex = (value, size) => Math.min(size - 1, Math.max(0, value));
 diff --git a/dist/dot-shape.d.ts b/dist/dot-shape.d.ts
 new file mode 100644
-index 0000000..b9e1937
+index 0000000000000000000000000000000000000000..b9e19377fe174458e85e763de76a06c9c96c8056
 --- /dev/null
 +++ b/dist/dot-shape.d.ts
 @@ -0,0 +1,26 @@
@@ -1304,7 +1310,7 @@ index 0000000..b9e1937
 \ No newline at end of file
 diff --git a/dist/dot-shape.js b/dist/dot-shape.js
 new file mode 100644
-index 0000000..45db528
+index 0000000000000000000000000000000000000000..45db5285c871231a622b2dccaf00539302a6ae4f
 --- /dev/null
 +++ b/dist/dot-shape.js
 @@ -0,0 +1,270 @@
@@ -1580,7 +1586,7 @@ index 0000000..45db528
 +};
 diff --git a/dist/dot-status.d.ts b/dist/dot-status.d.ts
 new file mode 100644
-index 0000000..3e7e9d9
+index 0000000000000000000000000000000000000000..3e7e9d9982928561372fc67289bb47f5c688a910
 --- /dev/null
 +++ b/dist/dot-status.d.ts
 @@ -0,0 +1,41 @@
@@ -1628,7 +1634,7 @@ index 0000000..3e7e9d9
 \ No newline at end of file
 diff --git a/dist/dot-status.js b/dist/dot-status.js
 new file mode 100644
-index 0000000..ee6e559
+index 0000000000000000000000000000000000000000..ee6e55923b2d263e03541f1ae4cdb33e5e31fcad
 --- /dev/null
 +++ b/dist/dot-status.js
 @@ -0,0 +1,86 @@
@@ -1720,7 +1726,7 @@ index 0000000..ee6e559
 +};
 diff --git a/dist/dot-surface.d.ts b/dist/dot-surface.d.ts
 new file mode 100644
-index 0000000..8d566c6
+index 0000000000000000000000000000000000000000..8d566c6eb5379073cebc179307a0970290f31f68
 --- /dev/null
 +++ b/dist/dot-surface.d.ts
 @@ -0,0 +1,22 @@
@@ -1749,7 +1755,7 @@ index 0000000..8d566c6
 \ No newline at end of file
 diff --git a/dist/dot-surface.js b/dist/dot-surface.js
 new file mode 100644
-index 0000000..494fa9d
+index 0000000000000000000000000000000000000000..494fa9d1729b6fd09aedd9b7a92ffa78384225f2
 --- /dev/null
 +++ b/dist/dot-surface.js
 @@ -0,0 +1,170 @@
@@ -1925,7 +1931,7 @@ index 0000000..494fa9d
 +};
 diff --git a/dist/dots.d.ts b/dist/dots.d.ts
 new file mode 100644
-index 00000000..1076b4da
+index 0000000000000000000000000000000000000000..1076b4dac9812e7f0382c0f122ea76522fcd9a2d
 --- /dev/null
 +++ b/dist/dots.d.ts
 @@ -0,0 +1,15 @@
@@ -1947,7 +1953,7 @@ index 00000000..1076b4da
 \ No newline at end of file
 diff --git a/dist/dots.js b/dist/dots.js
 new file mode 100644
-index 00000000..36285101
+index 0000000000000000000000000000000000000000..3628510124b144b7ec70c5277bbd35da846d8fef
 --- /dev/null
 +++ b/dist/dots.js
 @@ -0,0 +1,46 @@
@@ -1999,7 +2005,7 @@ index 00000000..36285101
 +};
 diff --git a/dist/durations.generated.d.ts b/dist/durations.generated.d.ts
 new file mode 100644
-index 0000000..2f3585e
+index 0000000000000000000000000000000000000000..2f3585efc68059027e227be85ecc53b7e1452b98
 --- /dev/null
 +++ b/dist/durations.generated.d.ts
 @@ -0,0 +1,8 @@
@@ -2014,7 +2020,7 @@ index 0000000..2f3585e
 \ No newline at end of file
 diff --git a/dist/durations.generated.js b/dist/durations.generated.js
 new file mode 100644
-index 0000000..8d14dd2
+index 0000000000000000000000000000000000000000..8d14dd21164eb7dde911f28142dd0947b38b51c0
 --- /dev/null
 +++ b/dist/durations.generated.js
 @@ -0,0 +1,8 @@
@@ -2027,10 +2033,11 @@ index 0000000..8d14dd2
 +    scene: 1000
 +};
 diff --git a/dist/index.d.ts b/dist/index.d.ts
-index 2455fef..d4ab57b 100644
+index 2455fef22a60585a2244150994207d47904c06f7..3d7f308ff80a41287b5ab6a6d2f9390624d80ebc 100644
 --- a/dist/index.d.ts
 +++ b/dist/index.d.ts
-@@ -29,4 +29,7 @@ export { type LumenDeviceFrameColor, type LumenDeviceFrameDevice, type LumenDevi
+@@ -28,6 +28,9 @@ export { isLumenDateBoundsValid, isLumenDateRangeValid, type LumenDateLabels, pa
+ export { type LumenDeviceFrameColor, type LumenDeviceFrameDevice, type LumenDeviceFrameOrientation, type LumenDeviceFrameTone, lumenDeviceFrameSizes, observeLumenDeviceFrame, resolveLumenDeviceFrame, resolveLumenDeviceFrameColor } from './device-frame.js';
  export { createLumenDialogFormController, isLumenDialogDismissLocked, type LumenDialogFormController, type LumenDialogFormControllerOptions, type LumenDialogFormSubmitDetail, lumenDialogDismissLockAttribute, lumenDialogFormFailureMessage, lumenDialogFormSubmitEventName, readLumenDialogFormSubmitDetail, readLumenFormValidationErrors, resolveLumenFormErrorFocusTarget, setLumenDialogDismissLock } from './dialog-form.js';
  export { getLumenDirectionalKey } from './direction.js';
 +export * from './dot-image-options.js';
@@ -2038,20 +2045,30 @@ index 2455fef..d4ab57b 100644
 +export * from './dot-status.js';
  export { type LumenErrorStateAnnouncement, type LumenErrorStateContent, type LumenErrorStateCopy, type LumenErrorStateCopyOptions, type LumenErrorStateKind, type LumenErrorStateLayout, lumenErrorStateAnnouncements, lumenErrorStateHomeLabel, lumenErrorStateKinds, lumenErrorStateLayouts, lumenErrorStateNotFoundDefaults, lumenErrorStateNotFoundIcon, resolveLumenErrorStateCopy, resolveLumenErrorStateKind } from './error-state.js';
  export * from './extended-charts.js';
-@@ -49 +52 @@
+ export { createFigmaVariableName, exportThemeDesignTokens, hslTokenToFigmaColor, hslTokenToHexColor, type LumenDesignToken, type LumenDesignTokenExport, type LumenDesignTokenType, type LumenEffectDesignToken, type LumenFigmaColorValue, type LumenFigmaVariable, type LumenFigmaVariableCollection, type LumenFigmaVariableExportOptions, type LumenFigmaVariableMode, type LumenStructureDesignToken } from './figma.js';
+@@ -46,7 +49,7 @@ export { createLumenKanbanMoveDetail, createLumenKanbanMoveResultDetail, formatL
+ export { createLumenKanbanFeedbackController, getLumenKanbanAnnouncement, type LumenKanbanFeedbackController, type LumenKanbanFeedbackOptions, reportLumenKanbanMoveResult } from './kanban-feedback.js';
+ export { formatLumenLanguageLabel, getLumenLocalePair, type LumenLanguageLink, type LumenLocaleOption, lumenDefaultLocales, normalizeLumenLocales, resolveLumenLanguageLinks } from './language.js';
+ export { createLumenLoadMoreController, focusLumenLoadMoreItem, type LumenLoadMoreAnnouncementOptions, type LumenLoadMoreAttribute, type LumenLoadMoreController, type LumenLoadMoreControllerOptions, type LumenLoadMoreDetail, type LumenLoadMoreLabels, type LumenLoadMoreSentinelObserver, type LumenLoadMoreSentinelOptions, type LumenLoadMoreState, type LumenLoadMoreStatus, lumenLoadMoreAddedLabelAttributes, lumenLoadMoreAnnounceDelay, lumenLoadMoreDefaults, observeLumenLoadMoreSentinel, readLumenLoadMoreAddedLabel, resolveLumenLoadMoreAnnouncement, resolveLumenLoadMoreButtonText, resolveLumenLoadMoreErrorMessage, resolveLumenLoadMoreState } from './load-more.js';
 -export { type LumenLoadingSemantics, type LumenLoadingSemanticsInput, type LumenProgressState, type LumenSkeletonAnimation, type LumenSkeletonShape, type LumenSkeletonSize, type LumenSkeletonState, lumenSkeletonAnimations, lumenSkeletonShapes, normalizeLumenProgress, resolveLumenLoadingSemantics, resolveLumenSkeletonAnimation, resolveLumenSkeletonSemantics, resolveLumenSkeletonShape, resolveLumenSkeletonSize, resolveLumenSkeletonState } from './loading.js';
 +export { type LumenLoadingSemantics, type LumenLoadingSemanticsInput, type LumenProgressState, type LumenSkeletonAnimation, type LumenSkeletonPattern, type LumenSkeletonShape, type LumenSkeletonSize, type LumenSkeletonState, lumenSkeletonAnimations, lumenSkeletonPatterns, lumenSkeletonShapes, normalizeLumenProgress, resolveLumenLoadingSemantics, resolveLumenSkeletonAnimation, resolveLumenSkeletonPattern, resolveLumenSkeletonSemantics, resolveLumenSkeletonShape, resolveLumenSkeletonSize, resolveLumenSkeletonState } from './loading.js';
-@@ -56,4 +59,5 @@ export { formatLumenMessageTemplate, type LumenMessageTemplateValues, resolveLum
+ export { type LumenLocale, type LumenMessages, lumenLocales, resolveLumenLocale, resolveLumenMessages } from './locale.js';
+ export { bindLumenMarqueeVelocity, easeLumenMarqueeRate, type LumenMarqueeDirection, type LumenMarqueeGap, type LumenMarqueeVelocity, lumenMarqueeDurationBounds, lumenMarqueeVelocityMaxBoost, lumenMarqueeVelocityScale, normalizeLumenMarqueeDirection, normalizeLumenMarqueeGap, normalizeLumenMarqueeVelocity, resolveLumenMarqueeBoost, resolveLumenMarqueeDuration } from './marquee.js';
+ export { bindLumenMediaViewport, formatLumenMediaZoom, isLumenMediaViewportAction, type LumenMediaViewportLabels, lumenMediaViewportActions, lumenMediaViewportLabels, syncLumenMediaViewport } from './media-viewport.js';
+@@ -55,6 +58,7 @@ export { createLumenMessageScrollerController, type LumenMessageScrollerControll
+ export { formatLumenMessageTemplate, type LumenMessageTemplateValues, resolveLumenMessageOverrides } from './message-template.js';
  export { animateLumenPresence, type LumenMotionDuration, type LumenMotionPreset, type LumenMotionResult, type LumenPresenceOptions } from './motion.js';
  export * from './motion-intensity.js';
 +export * from './motion-pause.js';
  export * from './motion-workflows.js';
  export { isLumenDecimalInBounds, isLumenTimeInBounds, isLumenTimeSelection, type LumenDecimalDraft, type LumenDecimalOptions, type LumenTimeSelection, normalizeLumenNumericOTP, parseLumenDecimalDraft, stepLumenDecimalDraft } from './native-input.js';
+ export { type LumenAnimatedNumberVariant, type LumenOdometerPart, lumenOdometerMaxReels, normalizeLumenAnimatedNumberVariant, splitLumenOdometer } from './odometer.js';
 diff --git a/dist/index.js b/dist/index.js
-index 4855cbf..431dcde 100644
+index 4855cbf71cbf5feea3eb16ad40c0091e3a572e55..48f5a789812c046d03f652b41c42015ac0bc3e4d 100644
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -29,4 +29,7 @@ export { lumenDeviceFrameSizes, observeLumenDeviceFrame, resolveLumenDeviceFrame
+@@ -28,6 +28,9 @@ export { isLumenDateBoundsValid, isLumenDateRangeValid, parseLumenDate, resolveL
+ export { lumenDeviceFrameSizes, observeLumenDeviceFrame, resolveLumenDeviceFrame, resolveLumenDeviceFrameColor } from './device-frame.js';
  export { createLumenDialogFormController, isLumenDialogDismissLocked, lumenDialogDismissLockAttribute, lumenDialogFormFailureMessage, lumenDialogFormSubmitEventName, readLumenDialogFormSubmitDetail, readLumenFormValidationErrors, resolveLumenFormErrorFocusTarget, setLumenDialogDismissLock } from './dialog-form.js';
  export { getLumenDirectionalKey } from './direction.js';
 +export * from './dot-image-options.js';
@@ -2059,62 +2076,86 @@ index 4855cbf..431dcde 100644
 +export * from './dot-status.js';
  export { lumenErrorStateAnnouncements, lumenErrorStateHomeLabel, lumenErrorStateKinds, lumenErrorStateLayouts, lumenErrorStateNotFoundDefaults, lumenErrorStateNotFoundIcon, resolveLumenErrorStateCopy, resolveLumenErrorStateKind } from './error-state.js';
  export * from './extended-charts.js';
-@@ -48 +51 @@
+ export { createFigmaVariableName, exportThemeDesignTokens, hslTokenToFigmaColor, hslTokenToHexColor } from './figma.js';
+@@ -45,7 +48,7 @@ export { createLumenKanbanMoveDetail, createLumenKanbanMoveResultDetail, formatL
+ export { createLumenKanbanFeedbackController, getLumenKanbanAnnouncement, reportLumenKanbanMoveResult } from './kanban-feedback.js';
+ export { formatLumenLanguageLabel, getLumenLocalePair, lumenDefaultLocales, normalizeLumenLocales, resolveLumenLanguageLinks } from './language.js';
+ export { createLumenLoadMoreController, focusLumenLoadMoreItem, lumenLoadMoreAddedLabelAttributes, lumenLoadMoreAnnounceDelay, lumenLoadMoreDefaults, observeLumenLoadMoreSentinel, readLumenLoadMoreAddedLabel, resolveLumenLoadMoreAnnouncement, resolveLumenLoadMoreButtonText, resolveLumenLoadMoreErrorMessage, resolveLumenLoadMoreState } from './load-more.js';
 -export { lumenSkeletonAnimations, lumenSkeletonShapes, normalizeLumenProgress, resolveLumenLoadingSemantics, resolveLumenSkeletonAnimation, resolveLumenSkeletonSemantics, resolveLumenSkeletonShape, resolveLumenSkeletonSize, resolveLumenSkeletonState } from './loading.js';
 +export { lumenSkeletonAnimations, lumenSkeletonPatterns, lumenSkeletonShapes, normalizeLumenProgress, resolveLumenLoadingSemantics, resolveLumenSkeletonAnimation, resolveLumenSkeletonPattern, resolveLumenSkeletonSemantics, resolveLumenSkeletonShape, resolveLumenSkeletonSize, resolveLumenSkeletonState } from './loading.js';
-@@ -55,4 +58,5 @@ export { formatLumenMessageTemplate, resolveLumenMessageOverrides } from './mess
+ export { lumenLocales, resolveLumenLocale, resolveLumenMessages } from './locale.js';
+ export { bindLumenMarqueeVelocity, easeLumenMarqueeRate, lumenMarqueeDurationBounds, lumenMarqueeVelocityMaxBoost, lumenMarqueeVelocityScale, normalizeLumenMarqueeDirection, normalizeLumenMarqueeGap, normalizeLumenMarqueeVelocity, resolveLumenMarqueeBoost, resolveLumenMarqueeDuration } from './marquee.js';
+ export { bindLumenMediaViewport, formatLumenMediaZoom, isLumenMediaViewportAction, lumenMediaViewportActions, lumenMediaViewportLabels, syncLumenMediaViewport } from './media-viewport.js';
+@@ -54,6 +57,7 @@ export { createLumenMessageScrollerController } from './message-scroller.js';
+ export { formatLumenMessageTemplate, resolveLumenMessageOverrides } from './message-template.js';
  export { animateLumenPresence } from './motion.js';
  export * from './motion-intensity.js';
 +export * from './motion-pause.js';
  export * from './motion-workflows.js';
  export { isLumenDecimalInBounds, isLumenTimeInBounds, isLumenTimeSelection, normalizeLumenNumericOTP, parseLumenDecimalDraft, stepLumenDecimalDraft } from './native-input.js';
+ export { lumenOdometerMaxReels, normalizeLumenAnimatedNumberVariant, splitLumenOdometer } from './odometer.js';
 diff --git a/dist/loading.d.ts b/dist/loading.d.ts
-index 37ceda34..ccad4eed 100644
+index 37ceda34ccde931a2eabbe9aed511462bda961c8..ccad4eedb91b09feec65985b4c9d06d705cafc4f 100644
 --- a/dist/loading.d.ts
 +++ b/dist/loading.d.ts
-@@ -2,2 +2,4 @@ export declare const lumenSkeletonShapes: readonly ['rectangle', 'text', 'circle
+@@ -1,5 +1,7 @@
+ export declare const lumenSkeletonShapes: readonly ['rectangle', 'text', 'circle'];
  export type LumenSkeletonShape = (typeof lumenSkeletonShapes)[number];
 +export declare const lumenSkeletonPatterns: readonly ['solid', 'dots'];
 +export type LumenSkeletonPattern = (typeof lumenSkeletonPatterns)[number];
  export declare const lumenSkeletonAnimations: readonly ['shimmer', 'pulse', 'none'];
-@@ -26,2 +28,3 @@ export declare const normalizeLumenProgress: (max?: unknown, value?: unknown) =>
+ export type LumenSkeletonAnimation = (typeof lumenSkeletonAnimations)[number];
+ export type LumenSkeletonSize = number | string;
+@@ -24,6 +26,7 @@ export interface LumenLoadingSemantics {
+  */
+ export declare const normalizeLumenProgress: (max?: unknown, value?: unknown) => LumenProgressState;
  export declare const resolveLumenSkeletonShape: (value: unknown) => LumenSkeletonShape;
 +export declare const resolveLumenSkeletonPattern: (value: unknown) => LumenSkeletonPattern;
  export declare const resolveLumenSkeletonAnimation: (value: unknown) => LumenSkeletonAnimation;
+ export declare const resolveLumenSkeletonSize: (value: unknown) => string | undefined;
+ /**
 diff --git a/dist/loading.js b/dist/loading.js
-index b8582ea7..90bdf55c 100644
+index b8582ea736182cead0d8d7530cd89eaf434ed1fc..90bdf55cd8fa797e4a895a8da06f249cdcb9d078 100644
 --- a/dist/loading.js
 +++ b/dist/loading.js
-@@ -1,2 +1,3 @@
+@@ -1,4 +1,5 @@
  export const lumenSkeletonShapes = ['rectangle', 'text', 'circle'];
 +export const lumenSkeletonPatterns = ['solid', 'dots'];
  export const lumenSkeletonAnimations = ['shimmer', 'pulse', 'none'];
-@@ -23,2 +24,3 @@ export const normalizeLumenProgress = (max, value) => {
+ const defaultProgressMax = 100;
+ const maxSizeLength = 64;
+@@ -21,6 +22,7 @@ export const normalizeLumenProgress = (max, value) => {
+     return { max: safeMax, percentage: (safeValue / safeMax) * 100, value: safeValue };
+ };
  export const resolveLumenSkeletonShape = (value) => lumenSkeletonShapes.find(shape => shape === value) ?? 'rectangle';
 +export const resolveLumenSkeletonPattern = (value) => lumenSkeletonPatterns.find(pattern => pattern === value) ?? 'solid';
  export const resolveLumenSkeletonAnimation = (value) => lumenSkeletonAnimations.find(animation => animation === value) ?? 'shimmer';
+ // Letters keep their case because custom property names in var() are case-sensitive.
+ const isSafeSizeCharacter = (character) => (character >= 'a' && character <= 'z') ||
 diff --git a/dist/motion-intensity.d.ts b/dist/motion-intensity.d.ts
-index 7175023..afabbcd 100644
+index 71750238e7251ec195921c7f44534f245d1d990f..afabbcd2e0f3af84ab0b370e8b1916b83d436f48 100644
 --- a/dist/motion-intensity.d.ts
 +++ b/dist/motion-intensity.d.ts
-@@ -1,3 +1,4 @@
+@@ -1,4 +1,5 @@
 -import { type LumenSpringName, lumenDurations } from './foundations.generated.js';
 +import { lumenDurations } from './durations.generated.js';
 +import type { LumenSpringName } from './foundations.generated.js';
  import { lumenPresetMotionIntensities } from './motion-presets.generated.js';
  /**
+  * How much a subtree moves. On the web it is `data-ui-motion` on any element, alongside
 diff --git a/dist/motion-intensity.js b/dist/motion-intensity.js
-index 671a359..7d6f284 100644
+index 671a359df330c0f8a3847e8ab6f3c1143344b111..7d6f284bc81846db374c7b0e32611c6a5353b77c 100644
 --- a/dist/motion-intensity.js
 +++ b/dist/motion-intensity.js
-@@ -1,3 +1,3 @@
+@@ -1,4 +1,4 @@
 -import { lumenDurations } from './foundations.generated.js';
 +import { lumenDurations } from './durations.generated.js';
  import { lumenPresetMotionIntensities } from './motion-presets.generated.js';
  import { motionParent } from './motion-scope.js';
+ export const lumenMotionIntensities = [
 diff --git a/dist/motion-pause.d.ts b/dist/motion-pause.d.ts
 new file mode 100644
-index 0000000..8827d22
+index 0000000000000000000000000000000000000000..8827d227526b776e23e825f4fe193f1a66768d22
 --- /dev/null
 +++ b/dist/motion-pause.d.ts
 @@ -0,0 +1,35 @@
@@ -2156,7 +2197,7 @@ index 0000000..8827d22
 \ No newline at end of file
 diff --git a/dist/motion-pause.js b/dist/motion-pause.js
 new file mode 100644
-index 0000000..70cc25b
+index 0000000000000000000000000000000000000000..70cc25bae97b22088948da696cd094290ee158ef
 --- /dev/null
 +++ b/dist/motion-pause.js
 @@ -0,0 +1,69 @@
@@ -2229,11 +2270,32 @@ index 0000000..70cc25b
 +        observer.disconnect();
 +    };
 +};
+diff --git a/dist/reveal.js b/dist/reveal.js
+index 92ece351775de45701d1c5b57e8cd8c1af7dbc3f..dd8b12385c63b24097705d7cc1ea0a36bc094c8b 100644
+--- a/dist/reveal.js
++++ b/dist/reveal.js
+@@ -184,6 +184,7 @@ export const createLumenRevealController = (root, options = {}) => {
+         finished = true;
+         stopObserving();
+         root.removeEventListener('focusin', onFocusIn);
++        root.removeEventListener('lumen:finish-reveal', showWithoutAnimation);
+         view?.removeEventListener('resize', onResize);
+         media?.removeEventListener('change', onMotionChange);
+         delete root.dataset.uiScrollRevealBound;
+@@ -199,6 +200,7 @@ export const createLumenRevealController = (root, options = {}) => {
+     observe();
+     observers.resize = observeRevealGeometry(root, view, onResize);
+     root.addEventListener('focusin', onFocusIn);
++    root.addEventListener('lumen:finish-reveal', showWithoutAnimation);
+     view.addEventListener('resize', onResize);
+     media?.addEventListener('change', onMotionChange);
+     return { destroy };
 diff --git a/dist/theme-script.d.ts b/dist/theme-script.d.ts
-index e19c9cf..2c7fb33 100644
+index e19c9cf35defc0a32013cc551cd18512d8180a60..2c7fb3373fb02dbdea97db508d9313f7ca98d6a9 100644
 --- a/dist/theme-script.d.ts
 +++ b/dist/theme-script.d.ts
-@@ -19,4 +19,9 @@ export interface LumenThemeScriptOptions {
+@@ -18,6 +18,11 @@ export interface LumenThemeScriptOptions {
+     defaultTheme?: string | undefined;
      /** Theme for light mode. Defaults to `light`. */
      lightTheme?: string | undefined;
 +    /**
@@ -2243,23 +2305,29 @@ index e19c9cf..2c7fb33 100644
 +    motionStorageKey?: string | undefined;
      /** localStorage key, matching the `ThemeToggle` on the page. Defaults to `lumen-theme`. */
      storageKey?: string | undefined;
-@@ -35,4 +40,5 @@ export interface LumenThemeScriptOptions {
+     /** Keeps a `theme-color` meta tag in step with the root's mode. */
+@@ -34,6 +39,7 @@ export interface LumenThemeScriptOptions {
+  *   `ui:theme-change` and `followsSystem: true`;
   * - remembers a toggle's choice for the page when storage is blocked;
   * - themes the incoming page during Astro view transitions;
 + * - with `motionStorageKey`, pauses motion for a visitor who paused it with a `MotionToggle`;
   * - with `themeColor`, keeps the `theme-color` meta tag without a `media` query in step with the
   *   root, adding one when the page has none.
+  */
 diff --git a/dist/theme-script.js b/dist/theme-script.js
-index 27e26d6..6a80338 100644
+index 27e26d6913c5a9fa72e4c7393ed49baaffaca5ac..6a803386c125c7b57e00df4c0bf785313e49c444 100644
 --- a/dist/theme-script.js
 +++ b/dist/theme-script.js
-@@ -38,4 +38,5 @@ const serializeOptions = (options) => {
+@@ -37,6 +37,7 @@ const serializeOptions = (options) => {
+         f: toText(options.defaultTheme, 'system'),
          k: toText(options.storageKey, lumenThemeStorageKey),
          l: lightTheme,
 +        n: toText(options.motionStorageKey, '') || 0,
          // An alias always leads somewhere the script accepts.
          t: [...new Set([lightTheme, darkTheme, ...extraThemes.map(theme => theme.trim()), ...Object.values(aliases)])]
-@@ -70,5 +71,9 @@ const themeScriptBody = [
+     };
+@@ -69,7 +70,11 @@ const themeScriptBody = [
+     'if(!h)return;if(!n){n=document.createElement("meta");n.name="theme-color";h.appendChild(n)}',
      'var t=k(r.getAttribute("data-theme")||"")||r.classList.contains("dark")?o.c.dark:o.c.light;',
      'if(n.content!==t)n.content=t}',
 -    'function a(){w(r,p());c()}',
@@ -2270,24 +2338,30 @@ index 27e26d6..6a80338 100644
 +    'function a(){w(r,p());z(r);c()}',
      'a();',
      `r[Symbol.for(${toInlineJson(themeScriptMarker)})]=o.k;`,
-@@ -86,5 +91,5 @@ const themeScriptBody = [
+     'if(o.c&&window.MutationObserver)',
+@@ -85,7 +90,7 @@ const themeScriptBody = [
+     'if(q.addEventListener)q.addEventListener("change",g);else if(q.addListener)q.addListener(g)}',
      // Astro view transitions: theme the incoming page before it shows, then restore after the swap.
      'document.addEventListener("astro:before-swap",function(e){var n=e.newDocument;',
 -    'if(n&&n.documentElement)w(n.documentElement,p())});',
 +    'if(n&&n.documentElement){w(n.documentElement,p());z(n.documentElement)}});',
      'document.addEventListener("astro:after-swap",a)'
  ].join('');
-@@ -98,4 +103,5 @@ const themeScriptBody = [
+ /**
+@@ -97,6 +102,7 @@ const themeScriptBody = [
+  *   `ui:theme-change` and `followsSystem: true`;
   * - remembers a toggle's choice for the page when storage is blocked;
   * - themes the incoming page during Astro view transitions;
 + * - with `motionStorageKey`, pauses motion for a visitor who paused it with a `MotionToggle`;
   * - with `themeColor`, keeps the `theme-color` meta tag without a `media` query in step with the
   *   root, adding one when the page has none.
+  */
 diff --git a/package.json b/package.json
-index 1108700..b83a971 100644
+index 1108700d70a2ba7047dbcfeed6f2508cc285ace9..b83a971743085d30d17251679f34ab89096cb4b8 100644
 --- a/package.json
 +++ b/package.json
-@@ -158,4 +158,8 @@
+@@ -157,6 +157,10 @@
+       "types": "./dist/timer.d.ts",
        "import": "./dist/timer.js"
      },
 +    "./dots": {
@@ -2296,9 +2370,10 @@ index 1108700..b83a971 100644
 +    },
      "./motion-intensity": {
        "types": "./dist/motion-intensity.d.ts",
+       "import": "./dist/motion-intensity.js"
 diff --git a/styles/components/dot-field.css b/styles/components/dot-field.css
 new file mode 100644
-index 0000000..7dc422f
+index 0000000000000000000000000000000000000000..7dc422fede9a4852c68ff6147989e6848809830a
 --- /dev/null
 +++ b/styles/components/dot-field.css
 @@ -0,0 +1,3 @@
@@ -2307,7 +2382,7 @@ index 0000000..7dc422f
 +@import "../parts/dot-field.css";
 diff --git a/styles/components/dot-image.css b/styles/components/dot-image.css
 new file mode 100644
-index 00000000..d3e6fac8
+index 0000000000000000000000000000000000000000..d3e6fac87c21d90ab4a6ebb08cebb1513573034c
 --- /dev/null
 +++ b/styles/components/dot-image.css
 @@ -0,0 +1,3 @@
@@ -2316,7 +2391,7 @@ index 00000000..d3e6fac8
 +@import "../parts/dot-image.css";
 diff --git a/styles/components/dot-shape.css b/styles/components/dot-shape.css
 new file mode 100644
-index 0000000..ef92e6d
+index 0000000000000000000000000000000000000000..ef92e6da7e13bdb207690eb3e3f9749df4d4af9a
 --- /dev/null
 +++ b/styles/components/dot-shape.css
 @@ -0,0 +1,3 @@
@@ -2325,7 +2400,7 @@ index 0000000..ef92e6d
 +@import "../parts/dot-shape.css";
 diff --git a/styles/components/dot-status.css b/styles/components/dot-status.css
 new file mode 100644
-index 0000000..dcf8d3e
+index 0000000000000000000000000000000000000000..dcf8d3e8e5afcf11bff769b641f279538655b87e
 --- /dev/null
 +++ b/styles/components/dot-status.css
 @@ -0,0 +1,3 @@
@@ -2334,7 +2409,7 @@ index 0000000..dcf8d3e
 +@import "../parts/dot-status.css";
 diff --git a/styles/components/dot-surface.css b/styles/components/dot-surface.css
 new file mode 100644
-index 0000000..9c77de0
+index 0000000000000000000000000000000000000000..9c77de01e82001daf44eb693cdd31f8f60048774
 --- /dev/null
 +++ b/styles/components/dot-surface.css
 @@ -0,0 +1,3 @@
@@ -2343,7 +2418,7 @@ index 0000000..9c77de0
 +@import "../parts/dot-surface.css";
 diff --git a/styles/components/motion-toggle.css b/styles/components/motion-toggle.css
 new file mode 100644
-index 0000000..2979737
+index 0000000000000000000000000000000000000000..2979737009922e0960e766b455d945a8f47c54fa
 --- /dev/null
 +++ b/styles/components/motion-toggle.css
 @@ -0,0 +1,4 @@
@@ -2351,9 +2426,165 @@ index 0000000..2979737
 +@layer theme, base, lumen.tokens, lumen.base, components, lumen.components, lumen.glass, utilities;
 +@import "../parts/motion-toggle.css";
 +@import "../parts/icon.css";
+diff --git a/styles/motion.css b/styles/motion.css
+index 597d7a6b2901d8a801d11c2c6ba192fdc25f914e..cc39d674380c733ea20c8c59734b5296da364ffd 100644
+--- a/styles/motion.css
++++ b/styles/motion.css
+@@ -97,3 +97,151 @@
+   /* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat the higher-specificity bound odometer reel rules */
+   translate: 0 calc(-100% * (var(--ui-odometer-digit, 0) + 10) / 20) !important;
+ }
++
++/* Reading surfaces. Keep scroll progress local to each edge, even for nested sections. */
++@property --ui-curve-progress {
++  syntax: "<number>";
++  inherits: false;
++  initial-value: 0.38;
++}
++
++@property --ui-curve-end-progress {
++  syntax: "<number>";
++  inherits: false;
++  initial-value: 0.42;
++}
++
++@keyframes ui-curve-enter {
++  from {
++    --ui-curve-progress: 1;
++  }
++  to {
++    --ui-curve-progress: 0;
++  }
++}
++
++@keyframes ui-curve-exit {
++  from {
++    --ui-curve-end-progress: 1;
++  }
++  to {
++    --ui-curve-end-progress: 0;
++  }
++}
++
++@layer lumen.components {
++  [data-ui-curve] {
++    --ui-curve-depth: calc(
++      var(--ui-curve-flat, 1rem) +
++      (var(--ui-curve-deep, 8rem) - var(--ui-curve-flat, 1rem)) *
++      var(--ui-curve-progress, 0.38)
++    );
++    border-top-left-radius: 50% var(--ui-curve-depth);
++    border-top-right-radius: 50% var(--ui-curve-depth);
++  }
++
++  [data-ui-curve-end] {
++    --ui-curve-end-depth: calc(
++      var(--ui-curve-end-flat, 1rem) +
++      (var(--ui-curve-end-deep, 6rem) - var(--ui-curve-end-flat, 1rem)) *
++      var(--ui-curve-end-progress, 0.42)
++    );
++    border-bottom-left-radius: 50% var(--ui-curve-end-depth);
++    border-bottom-right-radius: 50% var(--ui-curve-end-depth);
++  }
++
++  @media (prefers-reduced-motion: no-preference) {
++    @supports (animation-timeline: view()) {
++      [data-ui-curve]:not([data-ui-motion="reduce"], [data-ui-motion="reduce"] *) {
++        animation: ui-curve-enter linear both;
++        animation-timeline: view();
++        animation-range: var(--ui-curve-range, cover 0% cover 80vh);
++      }
++
++      [data-ui-curve-end]:not([data-ui-motion="reduce"], [data-ui-motion="reduce"] *) {
++        animation: ui-curve-exit linear both;
++        animation-timeline: view();
++        animation-range: var(--ui-curve-end-range, cover calc(100% - 100vh) cover calc(100% - 25vh));
++      }
++
++      [data-ui-curve][data-ui-curve-end]:not([data-ui-motion="reduce"], [data-ui-motion="reduce"] *) {
++        animation:
++          ui-curve-enter linear both,
++          ui-curve-exit linear both;
++        animation-timeline: view(), view();
++        animation-range:
++          var(--ui-curve-range, cover 0% cover 80vh),
++          var(--ui-curve-end-range, cover calc(100% - 100vh) cover calc(100% - 25vh));
++      }
++    }
++
++    :is(
++      [data-ui-scroll-reveal][data-ui-scroll-reveal-bound="true"],
++      [data-ui-reveal-group][data-ui-scroll-reveal-bound="true"] > *
++    ):not([data-ui-motion="reduce"], [data-ui-motion="reduce"] *) {
++      --ui-reveal-transition:
++        opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
++        var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
++        transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
++        var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
++    }
++
++    [data-ui-split-effect="wave"] {
++      --ui-split-animation: ui-split-wave;
++    }
++    [data-ui-split-effect="ripple"] {
++      --ui-split-animation: ui-split-ripple;
++    }
++    [data-ui-split-effect="cascade"] {
++      --ui-split-animation: ui-split-cascade;
++    }
++    [data-ui-split-effect="blur"] {
++      --ui-split-animation: ui-split-blur;
++    }
++
++    [data-ui-split-effect]:is([data-trigger="load"], [data-ui-scroll-reveal-bound="true"].is-revealed):not(
++        [data-ui-motion="reduce"],
++        [data-ui-motion="reduce"] *
++      )
++      .ui-split-text__item {
++      animation: var(--ui-split-animation, ui-split-text-rise) var(--ui-motion-duration, var(--ui-duration-slow))
++        var(--ui-ease-emphasized) calc(var(--ui-split-index, 0) * var(--ui-split-step, 40ms)) backwards;
++      transition: none;
++    }
++  }
++}
++
++@keyframes ui-split-wave {
++  from {
++    opacity: 0;
++    transform: translateY(100%);
++  }
++  65% {
++    transform: translateY(-0.09em);
++  }
++}
++
++@keyframes ui-split-ripple {
++  from {
++    opacity: 0;
++    transform: scale(0.55);
++  }
++  65% {
++    transform: scale(1.06);
++  }
++}
++
++@keyframes ui-split-cascade {
++  from {
++    opacity: 0;
++    transform: translate(-0.18em, -100%) rotate(-8deg);
++  }
++}
++
++@keyframes ui-split-blur {
++  from {
++    opacity: 0;
++    filter: blur(0.14em);
++    transform: translateY(0.2em);
++  }
++}
 diff --git a/styles/parts/dot-field.css b/styles/parts/dot-field.css
 new file mode 100644
-index 0000000..f676050
+index 0000000000000000000000000000000000000000..f6760501fcbdb116254982fbd14193bb3fa0b912
 --- /dev/null
 +++ b/styles/parts/dot-field.css
 @@ -0,0 +1,112 @@
@@ -2471,7 +2702,7 @@ index 0000000..f676050
 +}
 diff --git a/styles/parts/dot-image.css b/styles/parts/dot-image.css
 new file mode 100644
-index 00000000..e98a6622
+index 0000000000000000000000000000000000000000..e98a662209d4fd97a2aa5dfab27a45095e925099
 --- /dev/null
 +++ b/styles/parts/dot-image.css
 @@ -0,0 +1,94 @@
@@ -2571,7 +2802,7 @@ index 00000000..e98a6622
 +}
 diff --git a/styles/parts/dot-shape.css b/styles/parts/dot-shape.css
 new file mode 100644
-index 0000000..263edee
+index 0000000000000000000000000000000000000000..263edee719e6fdbf675403cbc57f1d2460644a4e
 --- /dev/null
 +++ b/styles/parts/dot-shape.css
 @@ -0,0 +1,117 @@
@@ -2694,7 +2925,7 @@ index 0000000..263edee
 +}
 diff --git a/styles/parts/dot-status.css b/styles/parts/dot-status.css
 new file mode 100644
-index 0000000..02f6c06
+index 0000000000000000000000000000000000000000..02f6c068f91a051910f85df0c96c94908e61999d
 --- /dev/null
 +++ b/styles/parts/dot-status.css
 @@ -0,0 +1,125 @@
@@ -2825,7 +3056,7 @@ index 0000000..02f6c06
 +}
 diff --git a/styles/parts/dot-surface.css b/styles/parts/dot-surface.css
 new file mode 100644
-index 0000000..1d74c68
+index 0000000000000000000000000000000000000000..1d74c6858dd2708dbdc4d85a61149b2ce37240fa
 --- /dev/null
 +++ b/styles/parts/dot-surface.css
 @@ -0,0 +1,127 @@
@@ -2958,7 +3189,7 @@ index 0000000..1d74c68
 +}
 diff --git a/styles/parts/motion-toggle.css b/styles/parts/motion-toggle.css
 new file mode 100644
-index 0000000..05c250a
+index 0000000000000000000000000000000000000000..05c250a0e203e0a49d0e6bfb75eb87320c4398ae
 --- /dev/null
 +++ b/styles/parts/motion-toggle.css
 @@ -0,0 +1,96 @@
@@ -3059,10 +3290,13 @@ index 0000000..05c250a
 +  }
 +}
 diff --git a/styles/parts/skeleton.css b/styles/parts/skeleton.css
-index ee7b8b3c..fda2c7ff 100644
+index ee7b8b3c2c05a9423f6d9d13ce247aae718c0d40..fda2c7ff9a006fb1510957ca7dc1cdbb9d7a0c2c 100644
 --- a/styles/parts/skeleton.css
 +++ b/styles/parts/skeleton.css
-@@ -109 +109,79 @@
+@@ -106,6 +106,84 @@
+   }
+ }
+ 
 +@layer lumen.components {
 +  .ui-skeleton--dots:where(:not([data-state])) {
 +    background: radial-gradient(circle, hsl(var(--ink-muted) / 0.5) 0.9px, transparent 1.4px) center / 5px 5px repeat;
@@ -3142,14 +3376,28 @@ index ee7b8b3c..fda2c7ff 100644
 +}
 +
  @layer lumen.components {
+   .ui-skeleton[data-state="loading"] {
+     color: transparent;
+diff --git a/styles/parts/split-text.css b/styles/parts/split-text.css
+index 1c39835b8aa5edd3d32fcfce7139f2309cb1afcb..4d2f6dfbf73906904546673cbc42083b1aa043b7 100644
+--- a/styles/parts/split-text.css
++++ b/styles/parts/split-text.css
+@@ -31,6 +31,7 @@
+ 
+ @layer lumen.components {
+   .ui-split-text__visual {
++    pointer-events: none;
+     user-select: none;
+   }
+ }
 diff --git a/styles/parts/world-map.css b/styles/parts/world-map.css
-index 80a1701..ffa60d1 100644
+index 80a17019197dd870a57063e42aa5648288ce5b2e..ffa60d1d623aef805a8d6de9930bcb39a0c28455 100644
 --- a/styles/parts/world-map.css
 +++ b/styles/parts/world-map.css
-@@ -318,4 +318,25 @@
+@@ -317,6 +317,27 @@
+   }
  }
--
-+
+ 
 +@layer lumen.components {
 +  .ui-world-map__frame > canvas {
 +    position: absolute;
@@ -3173,10 +3421,11 @@ index 80a1701..ffa60d1 100644
 +
  @layer lumen.components {
    .ui-world-map[data-animated="true"] .ui-world-map__countries {
-@@ -357,4 +378,20 @@
+     animation: ui-map-enter 0.6s;
+@@ -356,6 +377,22 @@
+   }
  }
--
-+
+ 
 +@layer lumen.components {
 +  @media print, (forced-colors: active) {
 +    .ui-world-map__frame > canvas {
@@ -3195,11 +3444,13 @@ index 80a1701..ffa60d1 100644
 +
  @layer lumen.components {
    @media (forced-colors: active) {
+     .ui-world-map__country {
 diff --git a/styles/world-map.css b/styles/world-map.css
-index 472d9c3..4edbb12 100644
+index 472d9c37739bfca7f0f77ce908c105b1be66694a..4edbb124b29eb6e52f98d3ac14e106f42fe53ef9 100644
 --- a/styles/world-map.css
 +++ b/styles/world-map.css
-@@ -206,4 +206,17 @@
+@@ -205,6 +205,19 @@
+     gap: 0.375rem;
      max-width: 24rem;
    }
 +  /* Dots gather into the countries on a canvas, then the SVG takes over in the same place. */
@@ -3217,7 +3468,9 @@ index 472d9c3..4edbb12 100644
 +  }
    .ui-world-map[data-animated="true"] .ui-world-map__countries {
      animation: ui-map-enter 0.6s;
-@@ -230,4 +243,12 @@
+   }
+@@ -229,6 +242,14 @@
+       transition: none;
      }
    }
 +  @media print, (forced-colors: active) {
@@ -3230,3 +3483,4 @@ index 472d9c3..4edbb12 100644
 +  }
    @media (forced-colors: active) {
      .ui-world-map__country {
+       stroke: CanvasText;

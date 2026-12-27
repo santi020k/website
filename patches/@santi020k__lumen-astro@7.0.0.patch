@@ -1,8 +1,9 @@
 diff --git a/components/BackToTop.astro b/components/BackToTop.astro
-index f87d8d4..6a9e296 100644
+index f87d8d41a9d62172a83277359f9d48752929f5e3..6a9e296c13b42d0e2114c566ee24b170e381b34b 100644
 --- a/components/BackToTop.astro
 +++ b/components/BackToTop.astro
-@@ -12,5 +12,8 @@ interface Props extends HTMLAttributes<'button'> {
+@@ -11,7 +11,10 @@ interface Props extends HTMLAttributes<'button'> {
+   className?: string
    /** CSS selector focused after activation, and before a focused button hides (for example `#main`). */
    focusTarget?: string
 -  /** Scroll distance in pixels after which the button appears. Omit to keep it always visible. */
@@ -12,9 +13,10 @@ index f87d8d4..6a9e296 100644
 +   */
    revealAfter?: number
  }
+ 
 diff --git a/components/DotField.astro b/components/DotField.astro
 new file mode 100644
-index 0000000..5bd3705
+index 0000000000000000000000000000000000000000..5bd3705ea66c0b2aeaddff2eab994509f180e29f
 --- /dev/null
 +++ b/components/DotField.astro
 @@ -0,0 +1,49 @@
@@ -69,7 +71,7 @@ index 0000000..5bd3705
 +</div>
 diff --git a/components/DotImage.astro b/components/DotImage.astro
 new file mode 100644
-index 00000000..949d66ec
+index 0000000000000000000000000000000000000000..949d66ec20ff0b5b8da3775897e3f93aba66776f
 --- /dev/null
 +++ b/components/DotImage.astro
 @@ -0,0 +1,84 @@
@@ -159,7 +161,7 @@ index 00000000..949d66ec
 +</div>
 diff --git a/components/DotShape.astro b/components/DotShape.astro
 new file mode 100644
-index 0000000..db47c85
+index 0000000000000000000000000000000000000000..db47c85bdd592bc3b5ed2948d3031c944ae796e6
 --- /dev/null
 +++ b/components/DotShape.astro
 @@ -0,0 +1,47 @@
@@ -212,7 +214,7 @@ index 0000000..db47c85
 +>{text === undefined ? <slot /> : <span class="ui-dot-shape__text" data-slot="dot-shape-text">{text}</span>}</span>
 diff --git a/components/DotStatus.astro b/components/DotStatus.astro
 new file mode 100644
-index 0000000..48610f6
+index 0000000000000000000000000000000000000000..48610f6d90fa4d5f3bf5cfeae14348fa846a336a
 --- /dev/null
 +++ b/components/DotStatus.astro
 @@ -0,0 +1,64 @@
@@ -282,7 +284,7 @@ index 0000000..48610f6
 +</span>
 diff --git a/components/DotSurface.astro b/components/DotSurface.astro
 new file mode 100644
-index 0000000..67e9607
+index 0000000000000000000000000000000000000000..67e9607b7e11a4bd42f07788dbb246c19b04a333
 --- /dev/null
 +++ b/components/DotSurface.astro
 @@ -0,0 +1,34 @@
@@ -322,7 +324,7 @@ index 0000000..67e9607
 +</div>
 diff --git a/components/MotionToggle.astro b/components/MotionToggle.astro
 new file mode 100644
-index 0000000..df9f36b
+index 0000000000000000000000000000000000000000..df9f36b40a58682e47218e2f3f1efd6a925c6f0a
 --- /dev/null
 +++ b/components/MotionToggle.astro
 @@ -0,0 +1,44 @@
@@ -371,35 +373,53 @@ index 0000000..df9f36b
 +  <Icon aria-hidden="true" class="ui-motion-toggle__play" data-slot="motion-toggle-play" name="play" />
 +</button>
 diff --git a/components/Skeleton.astro b/components/Skeleton.astro
-index 5bb28fa1..82db3dd1 100644
+index 5bb28fa108058ab909d64284305914cf2e208e84..82db3dd18d3400cadfb938c58b010be5babb625b 100644
 --- a/components/Skeleton.astro
 +++ b/components/Skeleton.astro
-@@ -8,2 +8,3 @@ import {
+@@ -6,10 +6,12 @@ import '../styles/components/skeleton.css'
+ 
+ import {
    type LumenSkeletonAnimation,
 +  type LumenSkeletonPattern,
    type LumenSkeletonShape,
-@@ -12,2 +13,3 @@ import {
+   type LumenSkeletonSize,
+   resolveLumenAstroProps,
    resolveLumenSkeletonAnimation,
 +  resolveLumenSkeletonPattern,
    resolveLumenSkeletonSemantics,
-@@ -30,2 +32,4 @@ interface Props extends HTMLAttributes<'div'> {
+   resolveLumenSkeletonShape,
+   resolveLumenSkeletonSize,
+@@ -28,6 +30,8 @@ interface Props extends HTMLAttributes<'div'> {
+    * placeholder from it, and `true` crossfades the content in. Leave it unset for a plain placeholder.
+    */
    loaded?: boolean
 +  /** Fill any shape with a stationary grid of dots, or keep the default solid fill. */
 +  pattern?: LumenSkeletonPattern
    shape?: LumenSkeletonShape
-@@ -43,2 +47,3 @@ const {
+   width?: LumenSkeletonSize
+ }
+@@ -41,6 +45,7 @@ const {
+   className = '',
+   height,
    loaded,
 +  pattern,
    role,
-@@ -78,2 +83,3 @@ const { classList, passthrough } = resolveLumenAstroProps(
+   shape,
+   style,
+@@ -76,6 +81,7 @@ const { classList, passthrough } = resolveLumenAstroProps(
+   [
+     'ui-skeleton',
      resolvedShape === 'rectangle' ? '' : `ui-skeleton--${resolvedShape}`,
 +    resolveLumenSkeletonPattern(pattern) === 'dots' ? 'ui-skeleton--dots' : '',
      resolvedAnimation === 'pulse' ? 'ui-skeleton--pulse' : '',
+     resolvedAnimation === 'none' ? 'ui-skeleton--static' : ''
+   ],
 diff --git a/components/WorldMap.astro b/components/WorldMap.astro
-index 098738d..4cef456 100644
+index 098738d98688958ec0973c93ef610f3e0f26410f..4cef4567cd550b69bcf6b0aef4264c660f4df096 100644
 --- a/components/WorldMap.astro
 +++ b/components/WorldMap.astro
-@@ -29,5 +29,6 @@ interface Props extends HTMLAttributes<'figure'> {
+@@ -28,7 +28,8 @@ interface Props extends HTMLAttributes<'figure'> {
+   initialView?: 'world' | 'highlighted'
    zoomable?: boolean
    zoomLabels?: Partial<LumenWorldMapZoomLabels>
 -  animated?: boolean
@@ -407,15 +427,147 @@ index 098738d..4cef456 100644
 +  animated?: boolean | 'assemble'
    caption?: string
    class?: string | null
-@@ -86,4 +87,5 @@ const { classList, passthrough } = resolveLumenAstroProps(rest, ['ui-world-map']
+   className?: string
+@@ -85,6 +86,7 @@ const { classList, passthrough } = resolveLumenAstroProps(rest, ['ui-world-map']
+   data-animated={String(animated)}
    data-interactive={String(interactive)}
    data-slot="world-map"
 +  data-ui-dots={animated === 'assemble' ? 'map' : undefined}
    data-ui-world-map
    data-initial-view={initialView}
+   data-variant={variant}
+diff --git a/internal/reveal-catch-up.ts b/internal/reveal-catch-up.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1150f7bc2ec1791c3f6a00ad8cf0eb0fcd39f26f
+--- /dev/null
++++ b/internal/reveal-catch-up.ts
+@@ -0,0 +1,113 @@
++/** Finish one-time entrances reached by a fling or fragment jump. */
++const revealSelector = '[data-ui-scroll-reveal], [data-ui-reveal-group], [data-ui-split-text]'
++
++/** Viewport heights per second above which entrances give way to content. */
++export const fastScrollRate = 2.5
++
++/** A single jump of this many viewport heights counts as a jump, whatever its speed. */
++const jumpShare = 1.5
++
++/** How long after a fast step slower scrolling still finishes what it reaches, in milliseconds. */
++const catchUpWindow = 900
++
++/** How long the page must rest before a last check for what the scroll reached, in milliseconds. */
++const settleDelay = 140
++
++interface ScrollSample {
++  time: number
++  top: number
++}
++
++/** How fast the page moved between two samples, in viewport heights per second. */
++export const scrollRate = (previous: ScrollSample, next: ScrollSample, viewportHeight: number): number => {
++  const elapsed = next.time - previous.time
++
++  if (viewportHeight <= 0) return 0
++
++  const distance = Math.abs(next.top - previous.top) / viewportHeight
++
++  if (distance >= jumpShare) return Number.POSITIVE_INFINITY
++
++  return elapsed > 0 ? (distance * 1000) / elapsed : 0
++}
++
++/** Whether a reveal's box has reached the viewport, or already passed above it. */
++export const isReachedReveal = (bounds: Pick<DOMRect, 'height' | 'top' | 'width'>, viewportHeight: number): boolean =>
++  bounds.width > 0 && bounds.height > 0 && bounds.top < viewportHeight
++
++/** Finishes the bound reveals the reader has reached without their entrance. Returns how many. */
++export const finishReachedReveals = (root: Document): number => {
++  const view = root.defaultView
++
++  if (!view || root.documentElement.dataset.uiMotion === 'reduce') return 0
++
++  const reached: HTMLElement[] = []
++
++  for (const reveal of root.querySelectorAll<HTMLElement>(revealSelector)) {
++    // A reveal Lumen has only just started is still bound, and finishing it cuts its entrance short.
++    if (reveal.dataset.uiScrollRevealBound !== 'true' || reveal.dataset.uiRevealOnce === 'false') continue
++    if (!isReachedReveal(reveal.getBoundingClientRect(), view.innerHeight)) continue
++
++    reached.push(reveal)
++  }
++
++  // Batch reads ahead of writes so one entry cannot force layout for the next.
++  for (const reveal of reached) {
++    reveal.dispatchEvent(new view.Event('lumen:finish-reveal'))
++
++    // Older runtimes have no finish listener. Keep their content visible too.
++    if (reveal.dataset.uiScrollRevealBound === 'true') {
++      reveal.classList.add('is-revealed')
++      delete reveal.dataset.uiScrollRevealBound
++    }
++  }
++
++  return reached.length
++}
++
++export const bindLumenRevealCatchUp = (root: Document): (() => void) => {
++  const view = root.defaultView
++
++  if (!view || typeof view.matchMedia !== 'function') return () => undefined
++
++  const motion = view.matchMedia('(prefers-reduced-motion: reduce)')
++  let previous: ScrollSample = { time: view.performance.now(), top: view.scrollY }
++  // A fling slows down before it stops: what it reaches while it settles is caught up too.
++  let catchingUntil = Number.NEGATIVE_INFINITY
++  let settle = 0
++
++  const catchUp = (time: number) => {
++    catchingUntil = time + catchUpWindow
++    finishReachedReveals(root)
++    view.clearTimeout(settle)
++    settle = view.setTimeout(() => finishReachedReveals(root), settleDelay)
++  }
++
++  // Scroll events run in the rendering steps, so a reveal finished here is painted finished.
++  const onScroll = () => {
++    const next = { time: view.performance.now(), top: view.scrollY }
++    const rate = scrollRate(previous, next, view.innerHeight)
++
++    previous = next
++
++    if (motion.matches) return
++    if (rate >= fastScrollRate || next.time < catchingUntil) catchUp(next.time)
++  }
++
++  // A fragment jump (a skip link, the table of contents, the hero's scroll cue) lands mid-page,
++  // and a smooth one keeps moving after the event.
++  const onHashChange = () => {
++    previous = { time: view.performance.now(), top: view.scrollY }
++
++    if (!motion.matches) catchUp(previous.time)
++  }
++
++  view.addEventListener('scroll', onScroll, { passive: true })
++  view.addEventListener('hashchange', onHashChange)
++
++  return () => {
++    view.removeEventListener('scroll', onScroll)
++    view.removeEventListener('hashchange', onHashChange)
++    view.clearTimeout(settle)
++  }
++}
+diff --git a/route-motion.ts b/route-motion.ts
+index 1e1d5d67c371d67367613f9c27931720ae32adb5..e77b0f2392033c50deb658df026faa044f1388ab 100644
+--- a/route-motion.ts
++++ b/route-motion.ts
+@@ -112,3 +112,5 @@ export const bindLumenRouteMotion = (options: LumenAstroRouteMotionOptions = {})
+     document.removeEventListener('astro:before-swap', onBeforeSwap)
+   }
+ }
++
++export { bindLumenRevealCatchUp, fastScrollRate as lumenFastScrollRate, scrollRate as lumenScrollRate } from './internal/reveal-catch-up.js'
 diff --git a/runtime/controllers/dots.ts b/runtime/controllers/dots.ts
 new file mode 100644
-index 0000000..d0f1afe
+index 0000000000000000000000000000000000000000..d0f1afe2d3c7b7d47b25ca81825ec273c307b7df
 --- /dev/null
 +++ b/runtime/controllers/dots.ts
 @@ -0,0 +1,30 @@
@@ -451,7 +603,7 @@ index 0000000..d0f1afe
 +export const runtimeController = { cleanup, init }
 diff --git a/runtime/controllers/motion-toggle.ts b/runtime/controllers/motion-toggle.ts
 new file mode 100644
-index 0000000..005cc6c
+index 0000000000000000000000000000000000000000..005cc6c9b744289c159c4f4e6ad7a541615e30fb
 --- /dev/null
 +++ b/runtime/controllers/motion-toggle.ts
 @@ -0,0 +1,77 @@
@@ -533,10 +685,11 @@ index 0000000..005cc6c
 +
 +export const runtimeController = { cleanup, init }
 diff --git a/runtime/features.ts b/runtime/features.ts
-index 3046946..df850f0 100644
+index 30469461414605ca3f732dcdbf270b42fb7a716e..df850f06204676c9a5570242a2c1fa4da6780e21 100644
 --- a/runtime/features.ts
 +++ b/runtime/features.ts
-@@ -511,4 +511,14 @@ export const runtimeFeatures: readonly LumenRuntimeFeature[] = [
+@@ -510,6 +510,16 @@ export const runtimeFeatures: readonly LumenRuntimeFeature[] = [
+         }
        }))
    },
 +  {
@@ -551,9 +704,10 @@ index 3046946..df850f0 100644
 +  },
    {
      name: 'marquee-velocity',
+     selector: '[data-ui-marquee-velocity]',
 diff --git a/styles/components/dot-field.css b/styles/components/dot-field.css
 new file mode 100644
-index 0000000..18d680e
+index 0000000000000000000000000000000000000000..18d680e1d2646ce68a6053c79117c660500d9103
 --- /dev/null
 +++ b/styles/components/dot-field.css
 @@ -0,0 +1,3 @@
@@ -562,7 +716,7 @@ index 0000000..18d680e
 +@import "@santi020k/lumen-core/styles/components/dot-field.css";
 diff --git a/styles/components/dot-image.css b/styles/components/dot-image.css
 new file mode 100644
-index 00000000..7d695287
+index 0000000000000000000000000000000000000000..7d695287553639f316274660b2e6669158bb20aa
 --- /dev/null
 +++ b/styles/components/dot-image.css
 @@ -0,0 +1,3 @@
@@ -571,7 +725,7 @@ index 00000000..7d695287
 +@import "@santi020k/lumen-core/styles/components/dot-image.css";
 diff --git a/styles/components/dot-shape.css b/styles/components/dot-shape.css
 new file mode 100644
-index 0000000..38a2e26
+index 0000000000000000000000000000000000000000..38a2e269414118174340c3da99f2d4dea1ae8b5d
 --- /dev/null
 +++ b/styles/components/dot-shape.css
 @@ -0,0 +1,3 @@
@@ -580,7 +734,7 @@ index 0000000..38a2e26
 +@import "@santi020k/lumen-core/styles/components/dot-shape.css";
 diff --git a/styles/components/dot-status.css b/styles/components/dot-status.css
 new file mode 100644
-index 0000000..16e6051
+index 0000000000000000000000000000000000000000..16e605105e4ffd0aa30fc88c52b65efb44459824
 --- /dev/null
 +++ b/styles/components/dot-status.css
 @@ -0,0 +1,3 @@
@@ -589,7 +743,7 @@ index 0000000..16e6051
 +@import "@santi020k/lumen-core/styles/components/dot-status.css";
 diff --git a/styles/components/dot-surface.css b/styles/components/dot-surface.css
 new file mode 100644
-index 0000000..2fbd42c
+index 0000000000000000000000000000000000000000..2fbd42cd3c98ecde7cf03655acf0be130e27983b
 --- /dev/null
 +++ b/styles/components/dot-surface.css
 @@ -0,0 +1,3 @@
@@ -598,7 +752,7 @@ index 0000000..2fbd42c
 +@import "@santi020k/lumen-core/styles/components/dot-surface.css";
 diff --git a/styles/components/motion-toggle.css b/styles/components/motion-toggle.css
 new file mode 100644
-index 0000000..beb12cf
+index 0000000000000000000000000000000000000000..beb12cf4a276eb09fc96bca85b67a76df83c7abf
 --- /dev/null
 +++ b/styles/components/motion-toggle.css
 @@ -0,0 +1,3 @@

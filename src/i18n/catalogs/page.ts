@@ -407,6 +407,7 @@ export const pageMessages = {
   'home.mono.marquee.teach': { en: 'Share what works', es: 'Compartir lo que funciona' },
   'home.mono.marquee.pause': { en: 'Pause animation', es: 'Pausar animación' },
   'home.mono.contact.label': { en: 'Contact', es: 'Contacto' },
+  'home.mono.contact.ripple': { en: 'Send a ripple through the dots', es: 'Crear una onda en los puntos' },
   'home.mono.contact.title': { en: 'Let’s talk.', es: 'Conversemos.' },
   'home.mono.contact.description': {
     en: 'Roles, consulting, talks, or a product that needs a second pair of eyes. Tell me what you’re building.',

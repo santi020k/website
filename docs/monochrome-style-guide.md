@@ -69,8 +69,8 @@ All live in `src/styles/partials/mono.css` as Tailwind utilities:
   a violet fill rises from below on a shallow arc while the label rolls; reduced motion
   cross-fades the colors instead.
 - `mono-sheet`: a section that rises over the previous one on a full-width half ellipse.
-  A CSS scroll timeline (`mono.css`) runs `--mono-arc-progress` from 1 to 0 as it climbs,
-  and, with `data-mono-sheet-end`, `--mono-arc-end-progress` for a lower arc that hangs into
+  Lumen’s CSS scroll timeline (`motion.css`) runs `--ui-curve-progress` from 1 to 0 as it climbs,
+  and, with `data-ui-curve-end`, `--ui-curve-end-progress` for a lower arc that hangs into
   the next section and flattens as it leaves. Browsers without scroll timelines, and reduced
   motion, keep each arc at its resting depth.
 - `mono-frame` and `mono-chip`: a fixed crop with a paper caption chip.
@@ -266,8 +266,8 @@ navigation never greets. It is a real loader: the words run once (about a second
 panel lifts as soon as the fonts are in, cycling on for at most 2.4s in all if they are late,
 and any click, key, wheel, or touch lifts it at once. It runs inline on the Web Animations API
 (the words take turns on the compositor, so they keep their rhythm while scripts start) and
-releases the page opening by setting `data-intro="lift"`. Primary navigation is prefetched once the page has
-loaded, so later page changes swap in without a wait. Those changes move as one connected map
+releases the page opening by setting `data-intro="lift"`. Low-priority fetches warm primary navigation once the page has
+loaded. This avoids Cloudflare’s refusal of speculative requests. Those changes move as one connected map
 (Lumen's `route-motion.css` presets, marked by `bindLumenRouteMotion` in Base): the header's
 sections pan in menu order while the brand dot glides to the chosen link, opened pages rise
 over the page they came from, and going back reverses the move. All of it is progressive:
@@ -410,7 +410,7 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
 ```astro
 <PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main">
   <MonoStage label="…" title="…" count={n}>intro <Fragment slot="actions">…</Fragment></MonoStage>
-  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
+  <div class="mono-sheet" data-mono-page-sheet data-ui-curve data-ui-curve-end>
     <section class="mono-shell"><MonoHeading label="…" title="…" headingId="…" /> …</section>
   </div>
   <MonoContact />
@@ -458,7 +458,7 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   only: the name and role across three columns, the summary and downloads in the fourth, and the
   contacts under the column marks. It has a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for
   the greeting and skips client navigation and reduced motion.
-- Every content route closes the same way: the last sheet takes `data-mono-sheet-end` and
+- Every content route closes the same way: the last sheet takes `data-ui-curve-end` and
   hangs into `MonoContact`, and the footer rises over the panel. Only home passes `dots`, which
   puts one violet `DotField` behind the panel. Keep one large field of dots per page. That covers the blog and its
   topics and series, articles, technologies, history, travel and its countries, `/work/`,
@@ -501,11 +501,11 @@ stage hangs into a full-bleed cover on a lower arc, and the white sheet rises ov
 foot on the shared one, so the cover reads as a window between two curves.
 
 ```astro
-<section data-mono-stage data-mono-stage-hang data-mono-sheet data-mono-sheet-end>…</section>
+<section data-mono-stage data-mono-stage-hang data-ui-curve data-ui-curve-end>…</section>
 <figure data-mono-cover-band [data-mono-cover-fit="art"]>
   <Parallax clip data-mono-cover-media from={-3} to={3} zoom={1.08}><img …></Parallax>
 </figure>
-<div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-cover-sheet>…</div>
+<div class="mono-sheet" data-mono-page-sheet data-ui-curve data-mono-cover-sheet>…</div>
 ```
 
 - The stage carries the sheet-end hooks only to get the lower arc's flattening; its own top

@@ -198,106 +198,25 @@
   }
 }
 
-/* The arc lengths and the progress the scroll timelines run are registered as non-inherited.
-   Every element that draws an arc sets its own values (the sheets below, the About chapters
-   band, the stage hang, the article's after-sheet, the résumé sheet), so nothing inherits
-   them, and a scrubbed frame restyles the sheet alone instead of the whole page inside it. */
-@property --mono-arc-progress {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0.38;
-}
-@property --mono-arc-end-progress {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0.42;
-}
-@property --mono-arc {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-@property --mono-arc-end {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-/* A section that rises over the one before it on a shallow, full-width arc. */
+/* Lumen drives the sheet edges. The contact panel overlaps the deepest trailing edge. */
 @utility mono-sheet {
-  /* 0 is flat, 1 is the deepest arc; a scroll timeline runs the progress as it rises. */
-  --mono-arc-progress: 0.38;
-  --mono-arc: calc(var(--mono-arc-flat) + (var(--mono-arc-deep) - var(--mono-arc-flat)) * var(--mono-arc-progress));
   position: relative;
   z-index: 1;
-  border-radius: 50% 50% 0 0 / var(--mono-arc) var(--mono-arc) 0 0;
   background: hsl(var(--canvas));
 }
 
-/* A sheet that also hangs into the next section on a lower half ellipse, which its scroll
-   timeline flattens as it leaves (--mono-arc-end-progress). The contact panel tucks under it
-   by the deepest the arc gets (components/mono-contact.css). A surface that continues a
-   sheet without its own top arc (the article's after-sheet) uses the same lengths. */
-[data-mono-sheet-end] {
-  --mono-arc-end-progress: 0.42;
-  --mono-arc-end: calc(
-    clamp(1rem, 2vw, 2rem) +
-    (clamp(4rem, 14vw, 13rem) - clamp(1rem, 2vw, 2rem)) *
-    var(--mono-arc-end-progress)
-  );
+[data-ui-curve] {
+  --ui-curve-flat: var(--mono-arc-flat);
+  --ui-curve-deep: var(--mono-arc-deep);
 }
 
-[data-mono-sheet][data-mono-sheet-end] {
+[data-ui-curve-end] {
+  --ui-curve-end-flat: clamp(1rem, 2vw, 2rem);
+  --ui-curve-end-deep: clamp(4rem, 14vw, 13rem);
+}
+
+[data-ui-curve][data-ui-curve-end] {
   z-index: 2;
-  border-radius: 50% 50% 50% 50% / var(--mono-arc) var(--mono-arc) var(--mono-arc-end) var(--mono-arc-end);
-}
-
-/* The arcs flatten with the scroll on the browser's own scroll timelines: a sheet's top arc
-   from deep to flat while its top edge climbs from the bottom of the viewport to 20% from the
-   top, its lower arc while its bottom edge climbs from the bottom to 25% from the top. Without
-   scroll timelines, or with reduced motion, each arc rests at its in-between depth. */
-@keyframes mono-arc-flatten {
-  from {
-    --mono-arc-progress: 1;
-  }
-  to {
-    --mono-arc-progress: 0;
-  }
-}
-
-@keyframes mono-arc-end-flatten {
-  from {
-    --mono-arc-end-progress: 1;
-  }
-  to {
-    --mono-arc-end-progress: 0;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-ui-motion="reduce"]) [data-mono-sheet] {
-      animation: mono-arc-flatten linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 80vh;
-    }
-
-    :root:not([data-ui-motion="reduce"]) [data-mono-sheet-end] {
-      animation: mono-arc-end-flatten linear both;
-      animation-timeline: view();
-      animation-range: cover calc(100% - 100vh) cover calc(100% - 25vh);
-    }
-
-    :root:not([data-ui-motion="reduce"]) [data-mono-sheet][data-mono-sheet-end] {
-      animation:
-        mono-arc-flatten linear both,
-        mono-arc-end-flatten linear both;
-      animation-timeline: view(), view();
-      animation-range:
-        cover 0% cover 80vh,
-        cover calc(100% - 100vh) cover calc(100% - 25vh);
-    }
-  }
 }
 
 /* Display type for section titles: tight Inter Display at the optical size of a poster. */
@@ -350,14 +269,6 @@
    (openings.css) and sheet timelines, and the GSAP pins on home and /about/. Without JavaScript,
    or with reduced motion, every element above is already at rest. */
 
-/* SplitText paints its letters as generated content in hidden, unselectable boxes, and their
-   mask reaches 0.3em past the line so rising letters are never cut. At poster sizes that reach
-   would take presses meant for whatever sits under a title, so presses pass through the letters to
-   the heading or to the content below. */
-.ui-split-text__visual {
-  pointer-events: none;
-}
-
 /* Lumen's Parallax zooms its image so the drift never shows an edge, and keeps that zoom when
    motion is reduced. Without the drift the zoom only crops, so covers and archived captures show
    whole and at rest, as they did before Lumen drove the motion. */
@@ -380,19 +291,13 @@
     background-color 0s,
     color 140ms ease 60ms,
     box-shadow 480ms var(--ease-mono),
-    opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
-    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
-    transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
-    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
+    var(--ui-reveal-transition, opacity 0s);
 }
 
 :is([data-ui-reveal-group] > a[data-text-link], a[data-text-link][data-ui-scroll-reveal]) {
   transition:
     color 480ms cubic-bezier(0.25, 0.8, 0.25, 1),
-    opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
-    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
-    transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
-    var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
+    var(--ui-reveal-transition, opacity 0s);
 }
 
 /* Wide and ultrawide screens: --mono-rem is exactly 1rem up to a 1920px viewport and grows

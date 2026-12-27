@@ -295,10 +295,9 @@
 
 /* It closes the sheet: a flat top that joins the article, and the shared lower arc that
    hangs into the contact panel (mono.css), above the panel that tucks under it. */
-[data-post-after][data-mono-sheet-end] {
+[data-post-after][data-ui-curve-end] {
   z-index: 2;
   padding-bottom: var(--mono-arc-max);
-  border-radius: 0 0 50% 50% / 0 0 var(--mono-arc-end) var(--mono-arc-end);
 }
 
 :root[data-theme="santi020k-dark"] [data-post-after] {

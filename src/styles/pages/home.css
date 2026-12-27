@@ -498,7 +498,7 @@
 }
 
 /* ─── The white sheet ──────────────────────────────────────────────────────── */
-/* Both edges are half ellipses (mono.css, [data-mono-sheet-end]): the top rises over the
+/* Both edges are half ellipses (mono.css, [data-ui-curve-end]): the top rises over the
    stage and the bottom hangs into the contact panel. */
 [data-mono-home] {
   margin-top: calc(-1 * var(--mono-arc-max));
