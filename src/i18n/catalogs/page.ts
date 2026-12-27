@@ -312,6 +312,8 @@ export const pageMessages = {
   'home.film.openFile': { en: 'Open the video file', es: 'Abrir el archivo de video' },
   'home.film.chapters': { en: 'Film chapters', es: 'Partes del video' },
   'home.film.tools': { en: 'The tools', es: 'Las herramientas' },
+  'home.film.pausePreview': { en: 'Pause the silent preview', es: 'Pausar la vista previa sin sonido' },
+  'home.film.playPreview': { en: 'Play the silent preview', es: 'Reproducir la vista previa sin sonido' },
   'home.film.loading': { en: 'Loading video…', es: 'Cargando video…' },
   'home.film.retry': { en: 'Retry video', es: 'Reintentar video' },
   'home.film.error': {

@@ -22,13 +22,55 @@ for (const density of [1, 2]) {
       await expect(loop).toHaveJSProperty('videoWidth', density === 2 ? 3072 : 1920)
       await expect(poster).toHaveJSProperty('naturalWidth', 3072)
       await expect(loop).toHaveCSS('opacity', '1')
+      await expect(page.locator('[data-film-loop-toggle]')).toBeVisible()
       await expect(page.locator('[data-film-video]')).not.toHaveAttribute('src')
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await expect(loop).toHaveJSProperty('paused', true)
       await expect(loop).toHaveCSS('opacity', '0')
+      await expect(page.locator('[data-film-loop-toggle]')).toBeHidden()
       await expect(poster).toBeVisible()
       expect(previews.size).toBe(1)
     })
+  })
+}
+
+for (const locale of ['en', 'es'] as const) {
+  test(`the ${locale} silent preview pauses and resumes from the keyboard and stays paused after the film`, async ({
+    page
+  }) => {
+    const labels =
+      locale === 'en'
+        ? { pause: 'Pause the silent preview', play: 'Play the silent preview' }
+        : { pause: 'Pausar la vista previa sin sonido', play: 'Reproducir la vista previa sin sonido' }
+
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(locale === 'en' ? '/' : '/es/')
+    const loop = page.locator('[data-film-loop]')
+    const opener = page.locator('[data-film-open]')
+    const toggle = page.locator('[data-film-loop-toggle]')
+
+    await loop.scrollIntoViewIfNeeded()
+    await expect(loop).toHaveJSProperty('paused', false)
+    await expect(page.getByRole('button', { name: labels.pause, exact: true })).toBeVisible()
+    await expect(page.locator('html')).not.toHaveAttribute('data-intro')
+    await opener.press('Tab')
+    await expect(toggle).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(loop).toHaveJSProperty('paused', true)
+    await expect(toggle).toHaveAccessibleName(labels.play)
+
+    await opener.press('Enter')
+    await expect(page.locator('[data-film-dialog]')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('[data-film-dialog]')).toBeHidden()
+    await expect(opener).toBeFocused()
+    await expect(loop).toHaveJSProperty('paused', true)
+    await expect(toggle).toHaveAccessibleName(labels.play)
+
+    await toggle.press('Space')
+    await expect(loop).toHaveJSProperty('paused', false)
+    await expect(toggle).toHaveAccessibleName(labels.pause)
   })
 }
 
@@ -40,6 +82,7 @@ test('the phone showreel uses a small poster without downloading a loop', async 
 
   await poster.scrollIntoViewIfNeeded()
   await expect(poster).toHaveJSProperty('naturalWidth', 1440)
+  await expect(page.locator('[data-film-loop-toggle]')).toBeHidden()
   await expect(page.locator('[data-film-loop]')).not.toHaveAttribute('src')
 })
 

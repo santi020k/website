@@ -4,7 +4,8 @@
  * one control to watch it in full. The loop matches the frame's physical pixel width. It
  * loads the first time the frame is in view on wide screens with motion allowed and no data
  * saver, and plays only while it is on screen and the full film is closed; everywhere else the
- * poster stays still. Pressing anywhere on the frame opens the film with sound and captions
+ * poster stays still. Where it may play, a corner button pauses it until the visitor resumes it,
+ * even across the full film. Pressing anywhere on the frame opens the film with sound and captions
  * (HomeProductFilm). Styles: styles/pages/home.css (frame) and HomeProductFilm (control).
  */
 import { Image } from 'astro:assets'
