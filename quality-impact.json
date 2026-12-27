@@ -22,7 +22,7 @@
       "args": ["run", "lint:md"]
     },
     "current": {
-      "inputs": ["src/", "public/", "tests/"],
+      "inputs": ["src/", "public/"],
       "command": "pnpm",
       "args": ["run", "verify:quality"]
     },
@@ -43,7 +43,7 @@
       "args": ["run", "build"]
     },
     "browser": {
-      "inputs": [],
+      "inputs": ["tests/", "playwright.config.ts"],
       "depends_on": ["production-build"],
       "command": "pnpm",
       "args": ["run", "test:e2e:ci:stable"]
@@ -55,7 +55,7 @@
       "args": ["run", "audit"]
     },
     "lighthouse": {
-      "inputs": [],
+      "inputs": [".lighthouserc.json"],
       "depends_on": ["production-build"],
       "command": "pnpm",
       "args": ["run", "lighthouse:full"]

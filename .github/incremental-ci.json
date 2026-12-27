@@ -1,0 +1,20 @@
+{
+  "workflow": "build.yml",
+  "impact": "quality-impact.json",
+  "jobs": {
+    "static": { "name": "Static checks", "node": "documentation", "fresh": true },
+    "build": { "name": "Production build", "paths": ["src/**", "public/**", "apps/v5/**", "apps/motion/**"] },
+    "browser": {
+      "name": [
+        "Browser tests (1/6)",
+        "Browser tests (2/6)",
+        "Browser tests (3/6)",
+        "Browser tests (4/6)",
+        "Browser tests (5/6)",
+        "Browser tests (6/6)"
+      ],
+      "node": "browser"
+    },
+    "lighthouse": { "name": "Lighthouse", "node": "lighthouse" }
+  }
+}

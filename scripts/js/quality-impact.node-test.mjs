@@ -124,6 +124,22 @@ test('committed impact graph preserves fallback, dependencies and fresh security
       assert.equal(ids(plan(previous)).includes('production-build'), builds, path)
     }
 
+    for (const [file, consumer, sibling] of /** @type {[string, string, string][]} */ ([
+      ['tests/site/home.spec.ts', 'browser', 'lighthouse'],
+      ['.lighthouserc.json', 'lighthouse', 'browser']
+    ])) {
+      const previous = git(['rev-parse', 'HEAD'])
+
+      write(file, 'changed')
+      git(['add', '.'])
+      git(['commit', '-qm', 'consumer'])
+      const checks = ids(plan(previous))
+
+      assert.ok(checks.includes('production-build'))
+      assert.ok(checks.includes(consumer))
+      assert.ok(!checks.includes(sibling))
+    }
+
     for (const path of ['pnpm-lock.yaml', 'og.audit.config.mjs', '.og-cache.json', 'unknown.txt']) {
       const previous = git(['rev-parse', 'HEAD'])
 

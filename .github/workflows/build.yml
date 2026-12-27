@@ -15,12 +15,12 @@ permissions:
   contents: read
 
 jobs:
-  impact:
+  plan:
     name: Quality impact plan
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      # Every change except documentation and change files can affect the built site.
+      jobs: ${{ steps.selection.outputs.jobs }}
       site: ${{ steps.plan.outputs.production-build }}
     steps:
       - name: Check out committed source
@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-quality@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
       - name: Set up Node.js for impact regression tests
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -60,12 +60,21 @@ jobs:
         env:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CI_HEAD_REF: ${{ github.head_ref }}
+          CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
         run: |
           args=(--full)
-          if [[ -n "$CI_BASE_SHA" && "$CI_HEAD_REF" != release/* ]]; then
+          if [[ -n "$CI_BASE_SHA" && "$CI_HEAD_REF" != release/* && "$CI_FULL" != true ]]; then
             args=(--base "$CI_BASE_SHA" --head HEAD --comparison merge-base)
           fi
           quality impact plan "${args[@]}" --github-output --format json > quality-impact-plan.json
+      - name: Check prior successes on this pull request
+        id: reuse
+        uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+      - name: Include the build for every selected consumer
+        id: selection
+        env:
+          JOBS: ${{ steps.reuse.outputs.jobs }}
+        run: node scripts/js/ci-selection.mjs "$JOBS" >> "$GITHUB_OUTPUT"
       - name: Upload the plan
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -76,7 +85,7 @@ jobs:
 
   static:
     name: Static checks
-    needs: impact
+    needs: plan
     runs-on: ubuntu-latest
     # Lint, type checks and tests cover the current site, the v5 archive and the motion studio.
     timeout-minutes: 45
@@ -92,7 +101,7 @@ jobs:
 
       # Only an explicit false skips checks, so a missing plan still runs them.
       - name: Run Astro Doctor on the changed code
-        if: needs.impact.outputs.site != 'false' && github.event_name == 'pull_request'
+        if: needs.plan.outputs.site != 'false' && github.event_name == 'pull_request'
         uses: santi020k/astro-doctor@49c118c4498b8c94b4ea7193e53719cad418c6fe # v2.0.0
         with:
           comment: "false"
@@ -100,7 +109,7 @@ jobs:
           fail-on: warning
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -111,7 +120,7 @@ jobs:
 
       # `test:ci` runs `quality stack check` to hold the archived Lumen pins.
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-quality@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
 
       - name: Bind task cache to the resolved runtime
         shell: bash
@@ -122,25 +131,24 @@ jobs:
           echo "QUALITY_TASK_RUNTIME=$node_version-$pnpm_version-$platform" >> "$GITHUB_ENV"
 
       - name: Check documentation
-        if: needs.impact.outputs.site == 'false'
+        if: needs.plan.outputs.site == 'false'
         run: pnpm run test:ci && pnpm run spellcheck && pnpm run lint && pnpm run lint:md
 
       - name: Run static checks and unit tests
-        if: needs.impact.outputs.site != 'false'
+        if: needs.plan.outputs.site != 'false'
         run: pnpm run verify:quality
         env:
           # Catch accidental local-time getters and parsing behind UTC.
           TZ: America/Bogota
 
       - name: Audit dependencies
-        if: needs.impact.outputs.site != 'false'
         run: pnpm run audit
 
   # The build runs beside the static checks; browser tests and Lighthouse wait only for it.
   build:
     name: Production build
-    needs: impact
-    if: needs.impact.outputs.site != 'false'
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).build
     runs-on: ubuntu-latest
     # The assembled build compiles the current site, the v5 archive and the motion studio, and unpacks the frozen v1–v4 builds.
     timeout-minutes: 45
@@ -154,7 +162,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -208,7 +216,8 @@ jobs:
   # stays well inside its timeout. Every shard previews the same build the build job produced.
   browser:
     name: Browser tests (${{ matrix.shard }}/6)
-    needs: build
+    needs: [plan, build]
+    if: fromJSON(needs.plan.outputs.jobs).browser
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -222,7 +231,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -264,7 +273,8 @@ jobs:
 
   lighthouse:
     name: Lighthouse
-    needs: build
+    needs: [plan, build]
+    if: fromJSON(needs.plan.outputs.jobs).lighthouse
     runs-on: ubuntu-latest
     # Use the full audit's three samples per route. A cold runner can skew the first sample.
     timeout-minutes: 30
@@ -275,7 +285,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -299,32 +309,15 @@ jobs:
           include-hidden-files: true
           retention-days: 7
 
-  # Branch protection requires this job. It passes only when every job the change
-  # selected succeeded; documentation-only changes skip the build and the jobs that need it.
   quality:
     name: Quality gate
-    needs: [impact, static, build, browser, lighthouse]
+    needs: [plan, static, build, browser, lighthouse]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Require every selected check
-        env:
-          IMPACT_RESULT: ${{ needs.impact.result }}
-          STATIC_RESULT: ${{ needs.static.result }}
-          BUILD_RESULT: ${{ needs.build.result }}
-          BROWSER_RESULT: ${{ needs.browser.result }}
-          LIGHTHOUSE_RESULT: ${{ needs.lighthouse.result }}
-          SITE: ${{ needs.impact.outputs.site }}
-        run: |
-          status=0
-          for job in "impact:$IMPACT_RESULT" "static:$STATIC_RESULT" "build:$BUILD_RESULT" "browser:$BROWSER_RESULT" "lighthouse:$LIGHTHOUSE_RESULT"; do
-            name=${job%%:*}
-            result=${job#*:}
-            echo "$name: $result"
-            if [[ "$result" == success ]]; then continue; fi
-            if [[ "$result" == skipped && "$SITE" == false && "$name" =~ ^(build|browser|lighthouse)$ ]]; then continue; fi
-            echo "::error::The $name job was required and finished with: ${result:-no result}"
-            status=1
-          done
-          exit "$status"
+        uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        with:
+          command: gate
+          needs: ${{ toJSON(needs) }}

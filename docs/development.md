@@ -150,13 +150,13 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 
 ## Git hooks
 
-[Quality CLI](https://github.com/santi020k/quality) 4.6.0, the version in `.quality-version`, powers
+[Quality CLI](https://github.com/santi020k/quality) 4.7.0, the version in `.quality-version`, powers
 repository Git hooks. Install it with the checksum-verifying installer, then mount the hooks:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/v4.6.0/install.sh \
-  | sh -s -- santi020k/quality v4.6.0
+  https://raw.githubusercontent.com/santi020k/quality/v4.7.0/install.sh \
+  | sh -s -- santi020k/quality v4.7.0
 pnpm run hooks:install
 ```
 
@@ -233,20 +233,45 @@ projects index and technology archives share the editorial gallery.
 `pnpm run generate:cv` builds the site and regenerates résumé downloads after UI or dependency
 changes. Do not edit generated files by hand.
 
-The next release is consolidated on `release/v5.3.0`. Production publishing follows the reviewed
+The next release is consolidated on `release/v6.4.0`. Production publishing follows the reviewed
 GitHub workflow from `main`; local validation and integration are separate from remote merge,
 Cloudflare deployment, and production smoke checks. See the
 [deployment runbook](deployment.md) for releases, protected checks, and rollback.
 The [release checklist](release-checklist.md) lists the remaining publication gates.
 
-## Affected static checks
+## Incremental CI
 
-`quality impact plan` reads `quality-impact.json` and decides whether a pull request can change
-the built site. A pull request limited to `docs/`, `README.md`, `AGENTS.md` or change files runs
-the workspace lint, spelling, Markdown and workflow tests, and skips the build, browser tests and
-Lighthouse. Everything else runs `pnpm run verify:quality` and the full build. Turbo replays the
-type checks of historical sites and the motion studio when they have not changed. Release
-branches, manual runs, unknown paths and missing Git history select every check.
+Keep **Quality gate** required. No settings change is needed. The first run establishes
+a baseline. On later pushes, Quality checks the same workflow, pull request, head repository,
+branch and base commit. It compares each successful ancestor from the past four hours with
+the new head. All six browser shards must have passed together. A skipped job supplies no
+evidence. An unavailable API, incomplete comparison, changed base or unknown path costs a
+fresh run. Add `ci:full` before pushing or dispatch CI manually for a full check.
 
-`quality impact plan --base origin/main` shows the selection for your committed changes.
-`pnpm verify:full` retains complete release coverage.
+`quality impact plan --base origin/main` shows the cumulative scope. Static checks and the
+dependency audit stay fresh. Ordinary documentation-only pull requests run the shorter
+lint, spelling and workflow suite. Release branches keep full static checks. The separate
+incremental plan uses the same graph for the build, browser tests and Lighthouse. After a
+site change passes, a documentation fix can reuse all three. A Playwright edit or failed
+shard reruns the browser matrix with a new build and can reuse Lighthouse. Each selected
+consumer downloads only the current run's artifact. Publication and scheduled jobs stay fresh.
+
+Run the offline integration fixture with the standalone module from the Quality commit
+pinned in `build.yml`. Run the remaining commands on a clean release commit with Node 24.
+
+```sh
+node scripts/js/incremental-ci.node-test.mjs /path/to/quality/scripts/incremental-ci.mjs
+quality ci parity
+quality release doctor --pr 123
+quality ci diagnose --pr 123
+out=$(mktemp -d)
+result=0
+quality release validate --full --repeat 2 --jobs 1 --environment "$(node -p 'process.platform + process.arch + process.version')" \
+  --history "$out/history.json" --format json > "$out/validation.json" || result=$?
+quality ci flaky --history "$out/history.json" --format json > "$out/flaky.json" || result=1
+test "$result" = 0
+```
+
+Replace 123 with the release pull request number. Parity compares local pins. The doctor
+checks the hosted gates. Repeated validation samples CI contracts and impact selection.
+Keep reports outside the checkout and run `pnpm verify:full` for full release coverage.

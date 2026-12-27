@@ -281,8 +281,8 @@ build, so each job stays well inside its timeout. Shards split the suite by test
 two Playwright workers each (`PW_WORKERS`). Pull requests and manual runs use the same
 Lighthouse configuration. It measures each route three times so a slow first sample
 on a cold runner does not decide the result. `Quality gate` fails when any selected
-job fails or is cancelled and passes when a
-documentation-only change skips the build-dependent jobs. Keep `Quality gate` as
+job fails or is cancelled. The [incremental plan](development.md#incremental-ci)
+can reuse verified successes on follow-up commits. Keep `Quality gate` as
 the required status check.
 
 **E2E Matrix (Weekly/Manual)** runs every browser project in eight shards each

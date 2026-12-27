@@ -46,11 +46,7 @@ tasks:
   # Quality detects pawl and leaves Biome, ESLint and Prettier to it. This task reports pawl's
   # findings by file and line; verify:quality, which CI calls directly, runs it too.
   pawl:
-    name: Pawl
-    command: pnpm
-    args: [--silent, exec, pawl, check, --ci, --format, json]
-    parser: pawl-json
-    required: true
+    uses: pawl
   # Scans the current site, apps/v5 and apps/motion. The baseline holds the findings that
   # predate this task; doctor.config.mjs explains the rules turned off for specific files.
   astro-doctor:
@@ -122,9 +118,7 @@ hooks:
       - name: Verify the frozen lockfile
         command: ./scripts/with-node.sh
         args: [pnpm, install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
-      - name: Check tool versions
-        command: quality
-        args: [stack, check]
+      - uses: stack-check
       - name: Test the impact plan
         command: ./scripts/with-node.sh
         args: [node, --test, scripts/js/quality-impact.node-test.mjs]

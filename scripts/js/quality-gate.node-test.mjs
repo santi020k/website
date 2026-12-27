@@ -1,48 +1,48 @@
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { selectJobs } from './ci-selection.mjs'
 
-// The explicit test:ci command owns this Node suite; Vitest handles *.test files.
-test('the required gate accepts skipped jobs only when the plan leaves the site out', () => {
+const reuse = { static: true, build: false, browser: false, lighthouse: false }
+const full = { static: true, build: true, browser: true, lighthouse: true }
+
+test('every consumer gets a current build and invalid plans run everything', () => {
+  assert.deepEqual(selectJobs(JSON.stringify(reuse)), reuse)
+
+  for (const job of ['browser', 'lighthouse']) {
+    assert.deepEqual(selectJobs(JSON.stringify({ ...reuse, [job]: true })), { ...reuse, build: true, [job]: true })
+  }
+
+  for (const raw of [
+    undefined,
+    '{',
+    '{}',
+    JSON.stringify({ ...reuse, build: true }),
+    JSON.stringify({ ...reuse, static: false })
+  ]) {
+    assert.deepEqual(selectJobs(raw), full)
+  }
+})
+
+test('the required Quality gate checks the same selection as the runners', () => {
   const workflow = readFileSync(new URL('../../.github/workflows/build.yml', import.meta.url), 'utf8')
-  const gate = workflow.split('  quality:\n')[1]?.split('        run: |\n')[1]
+  const config = JSON.parse(readFileSync(new URL('../../.github/incremental-ci.json', import.meta.url), 'utf8'))
+  const gate = workflow.split('  quality:\n')[1]
 
   assert.ok(gate)
+  assert.ok(gate.includes('name: Quality gate'))
+  assert.ok(gate.includes(`needs: [plan, ${Object.keys(config.jobs).join(', ')}]`))
+  assert.ok(gate.includes('if: always()'))
+  assert.ok(gate.includes('command: gate'))
+  assert.ok(gate.includes('toJSON(needs)'))
+  assert.ok(workflow.includes('steps.selection.outputs.jobs'))
+  assert.equal(config.jobs.static.fresh, true)
+  assert.deepEqual(
+    config.jobs.browser.name,
+    Array.from({ length: 6 }, (_, i) => `Browser tests (${i + 1}/6)`)
+  )
 
-  const success = {
-    IMPACT_RESULT: 'success',
-    STATIC_RESULT: 'success',
-    BUILD_RESULT: 'success',
-    BROWSER_RESULT: 'success',
-    LIGHTHOUSE_RESULT: 'success',
-    SITE: 'true'
-  }
-
-  const siteJobs = { BUILD_RESULT: 'skipped', BROWSER_RESULT: 'skipped', LIGHTHOUSE_RESULT: 'skipped' }
-
-  /** @param {Record<string, string>} overrides */
-  const run = overrides =>
-    spawnSync('bash', ['-c', gate], {
-      env: { PATH: process.env.PATH, ...success, ...overrides },
-      encoding: 'utf8'
-    }).status
-
-  assert.equal(run({}), 0)
-
-  assert.equal(run({ SITE: 'false', ...siteJobs }), 0)
-
-  for (const SITE of ['true', '', 'unknown']) assert.equal(run({ SITE, ...siteJobs }), 1)
-
-  for (const job of ['IMPACT_RESULT', 'STATIC_RESULT', 'BUILD_RESULT', 'BROWSER_RESULT', 'LIGHTHOUSE_RESULT']) {
-    for (const result of ['skipped', 'cancelled', 'failure', '']) assert.equal(run({ [job]: result }), 1)
-
-    for (const result of ['cancelled', 'failure', '']) {
-      assert.equal(run({ SITE: 'false', ...siteJobs, [job]: result }), 1)
-    }
-  }
-
-  for (const job of ['IMPACT_RESULT', 'STATIC_RESULT']) {
-    assert.equal(run({ SITE: 'false', ...siteJobs, [job]: 'skipped' }), 1)
+  for (const job of ['build', 'browser', 'lighthouse']) {
+    assert.ok(workflow.includes(`if: fromJSON(needs.plan.outputs.jobs).${job}`))
   }
 })
