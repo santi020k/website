@@ -133,7 +133,7 @@ Lighthouse audits; [CONTRIBUTING.md](CONTRIBUTING.md) covers review evidence.
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | [Contributing](CONTRIBUTING.md)                                                  | Setup, validation, contribution scope, and review evidence.                                  |
 | [Developer guide](docs/development.md)                                           | Architecture notes, content rules, source map, checks, and generated assets.                 |
-| [Lumen integration](docs/lumen-integration.md)                                   | Components, stable styling hooks, and v5 upgrade checks.                                     |
+| [Lumen integration](docs/lumen-integration.md)                                   | Components, motion, local patches and upgrade checks.                                        |
 | [Theming](docs/theming.md) / [Brand](docs/brand-guidelines.md)                   | Theme behavior and visual standards.                                                         |
 | [Sitemaps](docs/sitemaps.md)                                                     | Canonical routes and cross-site search discovery.                                            |
 | [Deployment](docs/deployment.md)                                                 | Release automation, environment setup, smoke checks, and rollback.                           |
