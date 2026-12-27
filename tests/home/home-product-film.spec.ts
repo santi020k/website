@@ -36,6 +36,7 @@ for (const density of [1, 2]) {
 
 for (const locale of ['en', 'es'] as const) {
   test(`the ${locale} silent preview pauses and resumes from the keyboard and stays paused after the film`, async ({
+    browserName,
     page
   }) => {
     const labels =
@@ -54,7 +55,7 @@ for (const locale of ['en', 'es'] as const) {
     await expect(loop).toHaveJSProperty('paused', false)
     await expect(page.getByRole('button', { name: labels.pause, exact: true })).toBeVisible()
     await expect(page.locator('html')).not.toHaveAttribute('data-intro')
-    await opener.press('Tab')
+    await opener.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
     await expect(toggle).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(loop).toHaveJSProperty('paused', true)
