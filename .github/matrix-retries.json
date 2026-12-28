@@ -1,0 +1,46 @@
+{
+  "scenarios": [
+    {
+      "name": "Retry browser.shard1",
+      "changed": ["README.md"],
+      "failedUnits": ["browser.shard1"],
+      "run": ["static", "browser"],
+      "runUnits": ["browser.shard1"]
+    },
+    {
+      "name": "Retry browser.shard2",
+      "changed": ["README.md"],
+      "failedUnits": ["browser.shard2"],
+      "run": ["static", "browser"],
+      "runUnits": ["browser.shard2"]
+    },
+    {
+      "name": "Retry browser.shard3",
+      "changed": ["README.md"],
+      "failedUnits": ["browser.shard3"],
+      "run": ["static", "browser"],
+      "runUnits": ["browser.shard3"]
+    },
+    {
+      "name": "Retry browser.shard4",
+      "changed": ["README.md"],
+      "failedUnits": ["browser.shard4"],
+      "run": ["static", "browser"],
+      "runUnits": ["browser.shard4"]
+    },
+    {
+      "name": "Retry browser.shard5",
+      "changed": ["README.md"],
+      "failedUnits": ["browser.shard5"],
+      "run": ["static", "browser"],
+      "runUnits": ["browser.shard5"]
+    },
+    {
+      "name": "Retry browser.shard6",
+      "changed": ["README.md"],
+      "failedUnits": ["browser.shard6"],
+      "run": ["static", "browser"],
+      "runUnits": ["browser.shard6"]
+    }
+  ]
+}

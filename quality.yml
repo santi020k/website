@@ -180,6 +180,8 @@ deploy:
         - .nvmrc
         - .npmrc
       build: false
+      # Cloudflare writes release.json after the remote build.
+      external_revision: true
       steps:
         - name: Ask Cloudflare Pages to build main
           command: node

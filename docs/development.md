@@ -150,13 +150,13 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 
 ## Git hooks
 
-[Quality CLI](https://github.com/santi020k/quality) 4.7.0, the version in `.quality-version`, powers
+[Quality CLI](https://github.com/santi020k/quality) 5.0.0, the version in `.quality-version`, powers
 repository Git hooks. Install it with the checksum-verifying installer, then mount the hooks:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/v4.7.0/install.sh \
-  | sh -s -- santi020k/quality v4.7.0
+  https://raw.githubusercontent.com/santi020k/quality/v5.0.0/install.sh \
+  | sh -s -- santi020k/quality v5.0.0
 pnpm run hooks:install
 ```
 
@@ -244,7 +244,7 @@ The [release checklist](release-checklist.md) lists the remaining publication ga
 Keep **Quality gate** required. No settings change is needed. The first run establishes
 a baseline. On later pushes, Quality checks the same workflow, pull request, head repository,
 branch and base commit. It compares each successful ancestor from the past four hours with
-the new head. All six browser shards must have passed together. A skipped job supplies no
+the new head. Each browser shard supplies its own evidence. A skipped job supplies no
 evidence. An unavailable API, incomplete comparison, changed base or unknown path costs a
 fresh run. Add `ci:full` before pushing or dispatch CI manually for a full check.
 
@@ -252,15 +252,15 @@ fresh run. Add `ci:full` before pushing or dispatch CI manually for a full check
 dependency audit stay fresh. Ordinary documentation-only pull requests run the shorter
 lint, spelling and workflow suite. Release branches keep full static checks. The separate
 incremental plan uses the same graph for the build, browser tests and Lighthouse. After a
-site change passes, a documentation fix can reuse all three. A Playwright edit or failed
-shard reruns the browser matrix with a new build and can reuse Lighthouse. Each selected
+site change passes, a documentation fix can reuse all three. A Playwright edit runs all shards.
+A failed shard retries independently with a new build and can reuse Lighthouse. Each selected
 consumer downloads only the current run's artifact. Publication and scheduled jobs stay fresh.
 
 Run the offline integration fixture with the standalone module from the Quality commit
 pinned in `build.yml`. Run the remaining commands on a clean release commit with Node 24.
 
 ```sh
-node scripts/js/incremental-ci.node-test.mjs /path/to/quality/scripts/incremental-ci.mjs
+node scripts/js/incremental-ci.node-test.mjs /path/to/quality/crates/quality-cli/templates/incremental-ci.mjs
 quality ci parity
 quality release doctor --pr 123
 quality ci diagnose --pr 123

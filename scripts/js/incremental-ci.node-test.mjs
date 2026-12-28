@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { selectJobs } from './ci-selection.mjs'
 
 const source = process.argv[2]
-assert.ok(source, 'Pass the pinned scripts/incremental-ci.mjs')
+assert.ok(source, 'Pass the pinned crates/quality-cli/templates/incremental-ci.mjs')
 const { gate, loadConfig, plan } = await import(pathToFileURL(source).href)
 const raw = JSON.parse(readFileSync('.github/incremental-ci.json', 'utf8'))
 const config = loadConfig(raw, JSON.parse(readFileSync(raw.impact, 'utf8')))
@@ -39,13 +39,16 @@ const select = async (
     head_repository: { full_name: context.headRepo },
     event: context.eventName,
     created_at: new Date().toISOString(),
+    display_title: `CI base ${base}`,
     pull_requests: [{ number, base: { sha: base }, head: { sha: previous } }]
   }
-  const jobs = ['Production build', ...raw.jobs.browser.name, 'Lighthouse'].map(name => ({
-    name,
-    head_sha: previous,
-    conclusion: name === failed ? 'failure' : 'success'
-  }))
+  const jobs = ['Production build', ...Object.values(raw.jobs.browser.lanes).map(lane => lane.name), 'Lighthouse'].map(
+    name => ({
+      name,
+      head_sha: previous,
+      conclusion: name === failed ? 'failure' : 'success'
+    })
+  )
   /** @param {string} path */
   const api = path => {
     if (offline) throw new Error('unavailable')

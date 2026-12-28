@@ -1,4 +1,5 @@
 name: CI
+run-name: CI · ${{ github.event.pull_request.number || github.ref_name }} · base ${{ github.event.pull_request.base.sha }}
 
 on:
   pull_request:
@@ -20,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
+      matrix: ${{ steps.reuse.outputs.matrix }}
       jobs: ${{ steps.selection.outputs.jobs }}
       site: ${{ steps.plan.outputs.production-build }}
     steps:
@@ -29,7 +31,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/setup-quality@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
       - name: Set up Node.js for impact regression tests
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -41,6 +43,8 @@ jobs:
       # setup is missing. The exceptions in quality.yml cover only archived Lumen pins.
       - name: Check the santi020k tool stack
         run: quality stack check
+      - name: Check matrix retries offline
+        run: quality ci incremental test --fixtures .github/matrix-retries.json
       - name: Lint workflows
         env:
           ACTIONLINT_VERSION: 1.7.12
@@ -69,7 +73,7 @@ jobs:
           quality impact plan "${args[@]}" --github-output --format json > quality-impact-plan.json
       - name: Check prior successes on this pull request
         id: reuse
-        uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
       - name: Include the build for every selected consumer
         id: selection
         env:
@@ -109,7 +113,7 @@ jobs:
           fail-on: warning
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -120,7 +124,7 @@ jobs:
 
       # `test:ci` runs `quality stack check` to hold the archived Lumen pins.
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/setup-quality@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
 
       - name: Bind task cache to the resolved runtime
         shell: bash
@@ -162,7 +166,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -222,8 +226,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix)['browser'] }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -231,7 +234,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -285,7 +288,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -317,7 +320,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Require every selected check
-        uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           command: gate
           needs: ${{ toJSON(needs) }}
