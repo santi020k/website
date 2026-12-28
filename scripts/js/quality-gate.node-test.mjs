@@ -38,8 +38,13 @@ test('the required Quality gate checks the same selection as the runners', () =>
   assert.ok(workflow.includes('steps.selection.outputs.jobs'))
   assert.equal(config.jobs.static.fresh, true)
   assert.deepEqual(
-    config.jobs.browser.name,
-    Array.from({ length: 6 }, (_, i) => `Browser tests (${i + 1}/6)`)
+    config.jobs.browser.lanes,
+    Object.fromEntries(
+      Array.from({ length: 6 }, (_, i) => [
+        `shard${i + 1}`,
+        { name: `Browser tests (${i + 1}/6)`, matrix: { shard: i + 1 } }
+      ])
+    )
   )
 
   for (const job of ['build', 'browser', 'lighthouse']) {
