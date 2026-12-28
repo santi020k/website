@@ -1,11 +1,11 @@
 # Lumen UI integration
 
-The current website uses **Lumen 7.0.0 with two local patches**. Run
-`pnpm install --frozen-lockfile` at the repository root. The lockfile and patches supply
+The current website uses **Lumen 7.1.0 with one local Core patch**. Run
+`pnpm install --frozen-lockfile` at the repository root. The lockfile and patch supply
 everything the site needs, including motion features from the 7.2 release branch.
 You can develop the site without a local Lumen checkout.
 
-**Keep the Core backport when moving to 7.1.** The reveal fixes, heading effects and
+**Keep the Core backport on 7.1.** The reveal fixes, heading effects and
 contact interaction depend on 7.2 behavior. [Check each patch before removing it](#upgrade-checks).
 
 | If you are changing… | Start here |
@@ -64,9 +64,12 @@ See [theming](theming.md) for palette, font and storage ownership.
 
 | Consumer | Catalog and version | Keep separate |
 | --- | --- | --- |
-| Current website | `lumen7` at 7.0.0 | The CLI is a development dependency. Astro and Core ship with the site. |
+| Current website | `lumen7` at 7.1.0 | The CLI is a development dependency. Astro and Core ship with the site. |
 | Frozen `apps/v5` | `lumen5` at 5.3.0 | Preserve the Core patch and legacy imports. |
 | Motion studio | `motion` at 4.4.0 | Preserve its compatibility patch. |
+
+The active website uses the published Astro dot components, skeletons, travel map and motion toggle.
+The motion preference helper reads the public Core pause state and listens for its change event.
 
 ## Upgrade checks
 
@@ -76,8 +79,7 @@ See [theming](theming.md) for palette, font and storage ownership.
 
 | Patch | What to verify in the replacement |
 | --- | --- |
-| [Astro 7.0.0](../patches/@santi020k__lumen-astro@7.0.0.patch) | Dot components and their runtime, the motion toggle, skeletons and the travel map. |
-| [Core 7.0.0](../patches/@santi020k__lumen-core@7.0.0.patch) | Dot rendering and targeted ripples, motion preferences and loading states, map styles, partial reveals after jumps, heading effects, pointer handling, curved edges and composable transitions. |
+| [Core 7.1.0](../patches/@santi020k__lumen-core@7.1.0.patch) | Partial reveals after jumps, heading effects, pointer handling, curved edges and composable transitions. |
 
 1. Compare the published package contents with the patch files. If a release covers only
    part of a patch, carry the remaining changes forward against the new version.

@@ -1,0 +1,752 @@
+diff --git a/dist/reveal.js b/dist/reveal.js
+index 92ece351..4e2b7e77 100644
+--- a/dist/reveal.js
++++ b/dist/reveal.js
+@@ -1,4 +1,5 @@
+ import { trackLumenPointerInput } from './pointer-input.js';
++import { acquireLumenRevealCatchUp } from './reveal-catch-up.js';
+ export const normalizeLumenRevealThreshold = (value) => value === undefined || !Number.isFinite(value) ? 0.15 : Math.min(1, Math.max(0, value));
+ /**
+  * How a reveal can reach its threshold, or `undefined` while its bounds can't be read yet (an empty
+@@ -97,15 +98,32 @@ export const createLumenRevealController = (root, options = {}) => {
+     const pointerInput = trackLumenPointerInput(root.ownerDocument);
+     const observers = {};
+     let finished = false;
++    let catchUp;
++    let cancelHold;
+     const stopObserving = () => {
+         observers.intersection?.disconnect();
+         observers.resize?.disconnect();
+     };
++    const releaseCatchUp = () => {
++        cancelHold?.();
++        cancelHold = undefined;
++        catchUp?.release();
++        catchUp = undefined;
++    };
++    // A pressed target must stay where the press landed, so catch-up leaves its entrance running.
++    const isPressed = () => (pointerInput() && root.contains(root.ownerDocument.activeElement)) || root.matches(':active');
+     const showWithoutAnimation = () => {
+         finished = true;
+         root.classList.add('is-revealed');
+         delete root.dataset.uiScrollRevealBound;
+         stopObserving();
++        releaseCatchUp();
++    };
++    /** Finishes an entrance that had just started when a fling, jump or anchor landing began. */
++    const finishEntrance = () => {
++        cancelHold = undefined;
++        if (!isPressed())
++            showWithoutAnimation();
+     };
+     /**
+      * Leaves the content revealed for good without removing its entrance: a running entrance keeps
+@@ -117,6 +135,7 @@ export const createLumenRevealController = (root, options = {}) => {
+         finished = true;
+         root.classList.add('is-revealed');
+         stopObserving();
++        releaseCatchUp();
+     };
+     const onFocusIn = () => {
+         if (pointerInput())
+@@ -163,10 +182,22 @@ export const createLumenRevealController = (root, options = {}) => {
+             if (!entry)
+                 return;
+             const visible = isRevealing(entry, threshold);
++            // Content reached during a fling, jump or anchor landing shows at once, without its delays.
++            const reached = visible || (entry.isIntersecting && entry.intersectionRatio > 0);
++            if (reached && once && catchUp?.active() === true && !isPressed()) {
++                showWithoutAnimation();
++                return;
++            }
+             root.classList.toggle('is-revealed', visible);
+             if (visible && once) {
+                 finished = true;
+                 stopObserving();
++                // The running entrance can still be finished by a catch-up that begins shortly after.
++                if (catchUp) {
++                    cancelHold = catchUp.hold(finishEntrance);
++                    catchUp.release();
++                    catchUp = undefined;
++                }
+             }
+         }, { threshold: revealRatios(threshold, viewportRatio) });
+         observers.intersection.observe(root);
+@@ -183,6 +214,7 @@ export const createLumenRevealController = (root, options = {}) => {
+     const destroy = () => {
+         finished = true;
+         stopObserving();
++        releaseCatchUp();
+         root.removeEventListener('focusin', onFocusIn);
+         view?.removeEventListener('resize', onResize);
+         media?.removeEventListener('change', onMotionChange);
+@@ -196,6 +228,9 @@ export const createLumenRevealController = (root, options = {}) => {
+     }
+     if (checkGeometry())
+         return { destroy };
++    // Repeating reveals keep their entrances; only one-shot reveals catch up with a fast scroll.
++    if (once)
++        catchUp = acquireLumenRevealCatchUp(root.ownerDocument);
+     observe();
+     observers.resize = observeRevealGeometry(root, view, onResize);
+     root.addEventListener('focusin', onFocusIn);
+diff --git a/dist/reveal-catch-up.js b/dist/reveal-catch-up.js
+new file mode 100644
+index 00000000..08029b38
+--- /dev/null
++++ b/dist/reveal-catch-up.js
+@@ -0,0 +1,127 @@
++/**
++ * Fast-scroll catch-up for one-shot reveals.
++ *
++ * A fling, an abrupt jump or an anchor landing carries the reader past content faster than its
++ * entrance can play, so reached entrances should show at once instead of fading in behind them.
++ * One passive scroll listener per document measures the window's scroll speed from positions alone,
++ * without reading layout, and lives only while a reveal controller holds a reference to it.
++ */
++/** Viewport sizes per second a scroll must reach to count as a fling. */
++const FLING_SPEED = 2.5;
++/** Viewport sizes a single scroll step must cover to count as a jump. */
++const JUMP_DISTANCE = 1.5;
++/** Shortest span a speed is measured over, so two closely spaced events can't read as a fling. */
++const SAMPLE_MS = 50;
++/** How long catch-up lasts after the last fast step, while the scroll settles. */
++const SETTLE_MS = 240;
++/** How long after an entrance starts a catch-up still finishes it, covering staggered groups. */
++const RUNNING_MS = 2000;
++const states = new WeakMap();
++/** Distance in viewport sizes along whichever axis moved further. */
++const viewports = (view, x, y) => Math.max(Math.abs(x) / Math.max(1, view.innerWidth), Math.abs(y) / Math.max(1, view.innerHeight));
++const attach = (document, view) => {
++    const now = () => view.performance.now();
++    const start = now();
++    const position = { x: view.scrollX, y: view.scrollY };
++    const anchor = { x: position.x, y: position.y, time: start };
++    const options = { passive: true };
++    const state = {
++        references: 0,
++        // A page opened at an anchor has just landed there, so the first reports skip the entrance.
++        activeUntil: view.location.hash.length > 1 ? start + SETTLE_MS : Number.NEGATIVE_INFINITY,
++        holds: new Set(),
++        now,
++        unreference: (count = 1) => {
++            state.references -= count;
++            if (state.references > 0)
++                return;
++            view.removeEventListener('scroll', onScroll, options);
++            view.removeEventListener('hashchange', onHashChange, options);
++            state.holds.clear();
++            states.delete(document);
++        }
++    };
++    const catchUp = (time) => {
++        state.activeUntil = time + SETTLE_MS;
++        if (state.holds.size === 0)
++            return;
++        const holds = [...state.holds];
++        state.holds.clear();
++        for (const hold of holds) {
++            view.clearTimeout(hold.timer);
++            if (hold.until >= time)
++                hold.finish();
++        }
++        state.unreference(holds.length);
++    };
++    const prune = (time) => {
++        if (state.holds.size === 0)
++            return;
++        let expired = 0;
++        for (const hold of state.holds)
++            if (hold.until < time) {
++                view.clearTimeout(hold.timer);
++                state.holds.delete(hold);
++                expired += 1;
++            }
++        if (expired > 0)
++            state.unreference(expired);
++    };
++    function onScroll() {
++        const time = now();
++        const x = view.scrollX;
++        const y = view.scrollY;
++        let fast = viewports(view, x - position.x, y - position.y) >= JUMP_DISTANCE;
++        position.x = x;
++        position.y = y;
++        const elapsed = time - anchor.time;
++        if (elapsed >= SAMPLE_MS) {
++            fast ||= viewports(view, x - anchor.x, y - anchor.y) * 1000 >= FLING_SPEED * elapsed;
++            anchor.x = x;
++            anchor.y = y;
++            anchor.time = time;
++        }
++        if (fast)
++            catchUp(time);
++        else
++            prune(time);
++    }
++    function onHashChange() {
++        catchUp(now());
++    }
++    view.addEventListener('scroll', onScroll, options);
++    view.addEventListener('hashchange', onHashChange, options);
++    states.set(document, state);
++    return state;
++};
++/** Shares one passive scroll and hash listener per document among the reveals that reference it. */
++export const acquireLumenRevealCatchUp = (document) => {
++    const view = document.defaultView;
++    if (!view)
++        return undefined;
++    const state = states.get(document) ?? attach(document, view);
++    let released = false;
++    state.references += 1;
++    return {
++        active: () => state.now() <= state.activeUntil,
++        hold: finish => {
++            const expire = () => {
++                if (state.holds.delete(hold))
++                    state.unreference();
++            };
++            const hold = { finish, until: state.now() + RUNNING_MS, timer: view.setTimeout(expire, RUNNING_MS) };
++            state.references += 1;
++            state.holds.add(hold);
++            return () => {
++                view.clearTimeout(hold.timer);
++                expire();
++            };
++        },
++        release: () => {
++            if (released)
++                return;
++            released = true;
++            state.unreference();
++        }
++    };
++};
+diff --git a/styles/motion.css b/styles/motion.css
+index 597d7a6b..25f11677 100644
+--- a/styles/motion.css
++++ b/styles/motion.css
+@@ -97,3 +97,93 @@
+   /* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat the higher-specificity bound odometer reel rules */
+   translate: 0 calc(-100% * (var(--ui-odometer-digit, 0) + 10) / 20) !important;
+ }
++
++/* Reading surfaces. Keep scroll progress local to each edge, even for nested sections. */
++@property --ui-curve-progress {
++  syntax: "<number>";
++  inherits: false;
++  initial-value: 0.38;
++}
++
++@property --ui-curve-end-progress {
++  syntax: "<number>";
++  inherits: false;
++  initial-value: 0.42;
++}
++
++@keyframes ui-curve-enter {
++  from {
++    --ui-curve-progress: 1;
++  }
++  to {
++    --ui-curve-progress: 0;
++  }
++}
++
++@keyframes ui-curve-exit {
++  from {
++    --ui-curve-end-progress: 1;
++  }
++  to {
++    --ui-curve-end-progress: 0;
++  }
++}
++
++@layer lumen.components {
++  [data-ui-curve] {
++    --_ui-sheet-depth: calc(
++      var(--ui-curve-flat, 1rem) +
++      (var(--ui-curve-deep, 8rem) - var(--ui-curve-flat, 1rem)) *
++      var(--ui-curve-progress, 0.38)
++    );
++    border-top-left-radius: 50% var(--_ui-sheet-depth);
++    border-top-right-radius: 50% var(--_ui-sheet-depth);
++  }
++
++  [data-ui-curve-end] {
++    --_ui-sheet-end-depth: calc(
++      var(--ui-curve-end-flat, 1rem) +
++      (var(--ui-curve-end-deep, 6rem) - var(--ui-curve-end-flat, 1rem)) *
++      var(--ui-curve-end-progress, 0.42)
++    );
++    border-bottom-left-radius: 50% var(--_ui-sheet-end-depth);
++    border-bottom-right-radius: 50% var(--_ui-sheet-end-depth);
++  }
++
++  @media (prefers-reduced-motion: no-preference) {
++    @supports (animation-timeline: view()) {
++      [data-ui-curve]:not([data-ui-motion="reduce"], [data-ui-motion="reduce"] *) {
++        animation: ui-curve-enter linear both;
++        animation-timeline: view();
++        animation-range: cover 0% cover var(--ui-curve-range, 80vh);
++      }
++
++      [data-ui-curve-end]:not([data-ui-motion="reduce"], [data-ui-motion="reduce"] *) {
++        animation: ui-curve-exit linear both;
++        animation-timeline: view();
++        animation-range: var(--ui-curve-end-range, cover calc(100% - 100vh) cover calc(100% - 25vh));
++      }
++
++      [data-ui-curve][data-ui-curve-end]:not([data-ui-motion="reduce"], [data-ui-motion="reduce"] *) {
++        animation:
++          ui-curve-enter linear both,
++          ui-curve-exit linear both;
++        animation-timeline: view(), view();
++        animation-range:
++          cover 0% cover var(--ui-curve-range, 80vh),
++          var(--ui-curve-end-range, cover calc(100% - 100vh) cover calc(100% - 25vh));
++      }
++    }
++
++    :is(
++      [data-ui-scroll-reveal][data-ui-scroll-reveal-bound="true"],
++      [data-ui-reveal-group][data-ui-scroll-reveal-bound="true"] > *
++    ):not([data-ui-motion="reduce"], [data-ui-motion="reduce"] *) {
++      --ui-reveal-transition:
++        opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
++        var(--ui-reveal-start, var(--ui-reveal-delay, 0ms)),
++        transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
++        var(--ui-reveal-start, var(--ui-reveal-delay, 0ms));
++    }
++  }
++}
+diff --git a/styles/parts/split-text.css b/styles/parts/split-text.css
+index 1c39835b..c356ecdd 100644
+--- a/styles/parts/split-text.css
++++ b/styles/parts/split-text.css
+@@ -31,6 +31,7 @@
+-
++
+ @layer lumen.components {
+   .ui-split-text__visual {
++    pointer-events: none;
+     user-select: none;
+   }
+ }
+@@ -41,10 +42,129 @@
+   }
+ }
+-
++
++@layer lumen.components {
++  .ui-split-text[data-effect] {
++    --_ui-split-amp: var(--_ui-motion-scale, 1);
++    --_ui-split-effect-step: calc(
++      min(var(--ui-split-stagger, 40ms), var(--ui-split-max-delay, 1200ms) / max(var(--ui-split-last, 1), 1)) *
++      var(--_ui-motion-scale, 1)
++    );
++    --_ui-split-scrub-step: min(3%, 24% / max(var(--ui-split-last, 1), 1));
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="wave"] {
++    --_ui-split-effect: ui-split-text-wave;
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="ripple"] {
++    --_ui-split-effect: ui-split-text-ripple;
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="cascade"] {
++    --_ui-split-effect: ui-split-text-cascade;
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="blur"] {
++    --_ui-split-effect: ui-split-text-blur;
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="roll"] {
++    --_ui-split-effect: ui-split-text-roll;
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="scatter"] {
++    --_ui-split-effect: ui-split-text-scatter;
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="dots"] {
++    --_ui-split-effect: ui-split-text-dots;
++  }
++}
++
++@layer lumen.components {
++  @media (forced-colors: active) {
++    .ui-split-text:is([data-effect="blur"], [data-effect="dots"]) {
++      --_ui-split-effect: ui-split-text-fade;
++    }
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text:is(
++      [data-effect="wave"],
++      [data-effect="ripple"],
++      [data-effect="blur"],
++      [data-effect="scatter"],
++      [data-effect="dots"]
++    )
++    .ui-split-text__mask {
++    clip-path: none;
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-direction="reverse"] .ui-split-text__item {
++    --_ui-split-order: calc(var(--ui-split-last, 1) - var(--ui-split-index, 0));
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="ripple"] .ui-split-text__item {
++    --_ui-split-center: calc(var(--ui-split-last, 1) / 2);
++    --_ui-split-order: max(
++      var(--ui-split-index, 0) -
++      var(--_ui-split-center),
++      var(--_ui-split-center) -
++      var(--ui-split-index, 0)
++    );
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="ripple"]:where([data-direction="reverse"]) .ui-split-text__item {
++    --_ui-split-order: calc(
++      var(--_ui-split-center) -
++      max(var(--ui-split-index, 0) - var(--_ui-split-center), var(--_ui-split-center) - var(--ui-split-index, 0))
++    );
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect] .ui-split-text__item {
++    --_ui-split-delay: calc(var(--_ui-split-order, var(--ui-split-index, 0)) * var(--_ui-split-effect-step, 40ms));
++    --_ui-split-scrub-from: calc(
++      6% +
++      var(--_ui-split-order, var(--ui-split-index, 0)) *
++      var(--_ui-split-scrub-step, 3%)
++    );
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect="roll"] .ui-split-text__item {
++    backface-visibility: hidden;
++    transform-origin: 50% 100%;
++  }
++}
++
+ @layer lumen.components {
+   .ui-split-text[data-trigger="load"] .ui-split-text__item {
+     animation: ui-split-text-rise var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+-      calc(var(--ui-split-index, 0) * var(--ui-split-step, 40ms)) both;
++      calc(var(--_ui-split-order, var(--ui-split-index, 0)) * var(--ui-split-step, 40ms)) both;
+   }
+ }
+-
++
+@@ -52,9 +172,9 @@
+   .ui-split-text[data-ui-scroll-reveal-bound="true"].is-revealed .ui-split-text__item {
+     transition:
+       opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+-      calc(var(--ui-split-index, 0) * var(--ui-split-step, 40ms)),
++      calc(var(--_ui-split-order, var(--ui-split-index, 0)) * var(--ui-split-step, 40ms)),
+       transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+-      calc(var(--ui-split-index, 0) * var(--ui-split-step, 40ms));
++      calc(var(--_ui-split-order, var(--ui-split-index, 0)) * var(--ui-split-step, 40ms));
+   }
+ }
+-
++
+@@ -69,9 +189,9 @@
+   [data-ui-scroll-reveal-bound="true"].is-revealed .ui-split-text[data-trigger="none"] .ui-split-text__item {
+     transition:
+       opacity var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+-      calc(var(--ui-split-index, 0) * var(--ui-split-step, 40ms)),
++      calc(var(--_ui-split-order, var(--ui-split-index, 0)) * var(--ui-split-step, 40ms)),
+       transform var(--ui-motion-duration, var(--ui-duration-slow)) var(--ui-ease-emphasized)
+-      calc(var(--ui-split-index, 0) * var(--ui-split-step, 40ms));
++      calc(var(--_ui-split-order, var(--ui-split-index, 0)) * var(--ui-split-step, 40ms));
+   }
+ }
+-
++
+@@ -145,3 +265,256 @@
+     }
+   }
+ }
++
++@layer lumen.components {
++  @media screen and (prefers-reduced-motion: no-preference) {
++    .ui-split-text[data-effect][data-trigger="load"]:not(:where([data-ui-motion="reduce"], [data-ui-motion="reduce"] *))
++      .ui-split-text__item {
++      animation: var(--_ui-split-effect, ui-split-text-rise) var(--ui-motion-duration, var(--ui-duration-slow))
++        var(--ui-ease-emphasized) var(--_ui-split-delay, 0ms) both;
++      transition: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @media screen and (prefers-reduced-motion: no-preference) {
++    .ui-split-text[data-effect][data-ui-scroll-reveal-bound="true"].is-revealed:not(
++        :where([data-ui-motion="reduce"], [data-ui-motion="reduce"] *)
++      )
++      .ui-split-text__item {
++      animation: var(--_ui-split-effect, ui-split-text-rise) var(--ui-motion-duration, var(--ui-duration-slow))
++        var(--ui-ease-emphasized) var(--_ui-split-delay, 0ms) both;
++      transition: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @media screen and (prefers-reduced-motion: no-preference) {
++    [data-ui-scroll-reveal-bound="true"].is-revealed
++      .ui-split-text[data-effect][data-trigger="none"]:not([data-scrub="true"]):not(
++        :where([data-ui-motion="reduce"], [data-ui-motion="reduce"] *)
++      )
++      .ui-split-text__item {
++      animation: var(--_ui-split-effect, ui-split-text-rise) var(--ui-motion-duration, var(--ui-duration-slow))
++        var(--ui-ease-emphasized) var(--_ui-split-delay, 0ms) both;
++      transition: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @supports (animation-timeline: view()) {
++    @media screen and (prefers-reduced-motion: no-preference) {
++      .ui-split-text[data-effect][data-scrub="true"][data-trigger="none"]:not(
++          :where([data-ui-motion="reduce"], [data-ui-motion="reduce"] *)
++        )
++        .ui-split-text__item {
++        animation: var(--_ui-split-effect, ui-split-text-rise) linear both;
++        animation-range: cover var(--_ui-split-scrub-from, 6%) cover calc(var(--_ui-split-scrub-from, 6%) + 26%);
++        animation-timeline: view();
++        transition: none;
++      }
++    }
++  }
++}
++
++@layer lumen.components {
++  @keyframes ui-split-text-fade {
++    from {
++      opacity: 0;
++    }
++
++    to {
++      opacity: 1;
++    }
++  }
++}
++
++@layer lumen.components {
++  @keyframes ui-split-text-wave {
++    0% {
++      opacity: 0;
++      transform: translateY(calc(0.85em * var(--_ui-split-amp, 1)));
++    }
++
++    45% {
++      opacity: 1;
++      transform: translateY(calc(-0.32em * var(--_ui-split-amp, 1)));
++    }
++
++    75% {
++      transform: translateY(calc(0.08em * var(--_ui-split-amp, 1)));
++    }
++
++    100% {
++      opacity: 1;
++      transform: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @keyframes ui-split-text-ripple {
++    0% {
++      opacity: 0;
++      transform: scale(calc(1 - 0.55 * var(--_ui-split-amp, 1)));
++    }
++
++    50% {
++      opacity: 1;
++      transform: translateY(calc(-0.12em * var(--_ui-split-amp, 1))) scale(calc(1 + 0.22 * var(--_ui-split-amp, 1)));
++    }
++
++    100% {
++      opacity: 1;
++      transform: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @keyframes ui-split-text-cascade {
++    0% {
++      opacity: 0;
++      transform: translateY(calc(-105% * var(--_ui-split-amp, 1))) rotate(calc(-12deg * var(--_ui-split-amp, 1)));
++    }
++
++    60% {
++      opacity: 1;
++    }
++
++    100% {
++      opacity: 1;
++      transform: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @keyframes ui-split-text-blur {
++    0% {
++      filter: blur(calc(0.35em * var(--_ui-split-amp, 1)));
++      opacity: 0;
++      transform: scale(calc(1 + 0.3 * var(--_ui-split-amp, 1)));
++    }
++
++    100% {
++      filter: none;
++      opacity: 1;
++      transform: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @keyframes ui-split-text-roll {
++    0% {
++      opacity: 0;
++      transform: perspective(2em) rotateX(calc(-95deg * var(--_ui-split-amp, 1)));
++    }
++
++    40% {
++      opacity: 1;
++    }
++
++    100% {
++      opacity: 1;
++      transform: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @keyframes ui-split-text-scatter {
++    0% {
++      opacity: 0;
++      transform: translate(
++          calc(sin(var(--ui-split-index, 0) * 2.4rad) * 1.6em * var(--_ui-split-amp, 1)),
++          calc(cos(var(--ui-split-index, 0) * 1.7rad) * 1.1em * var(--_ui-split-amp, 1))
++        )
++        rotate(calc(sin(var(--ui-split-index, 0) * 3.3rad) * 45deg * var(--_ui-split-amp, 1))) scale(0.6);
++    }
++
++    70% {
++      opacity: 1;
++    }
++
++    100% {
++      opacity: 1;
++      transform: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @keyframes ui-split-text-dots {
++    0% {
++      mask:
++        radial-gradient(circle, #000 0.045em, #0000 0.06em) center / 0.16em 0.16em,
++        linear-gradient(#000 0 0) bottom / 100% 0% no-repeat;
++      opacity: 0;
++      transform: scale(0.85);
++    }
++
++    25% {
++      opacity: 1;
++    }
++
++    99% {
++      mask:
++        radial-gradient(circle, #000 0.045em, #0000 0.06em) center / 0.16em 0.16em,
++        linear-gradient(#000 0 0) bottom / 100% 100% no-repeat;
++    }
++
++    100% {
++      mask: none;
++      opacity: 1;
++      transform: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  .ui-split-text[data-effect][data-trigger]:is([data-ui-motion="reduce"], [data-ui-motion="reduce"] *)
++    .ui-split-text__item {
++    animation: none;
++    opacity: 1;
++    transform: none;
++    transition: none;
++  }
++}
++
++@layer lumen.components {
++  [data-ui-scroll-reveal-bound="true"]
++    .ui-split-text[data-effect][data-trigger="none"]:is([data-ui-motion="reduce"], [data-ui-motion="reduce"] *)
++    .ui-split-text__item {
++    animation: none;
++    opacity: 1;
++    transform: none;
++    transition: none;
++  }
++}
++
++@layer lumen.components {
++  @media print {
++    .ui-split-text[data-effect][data-trigger] .ui-split-text__item {
++      animation: none;
++      opacity: 1;
++      transform: none;
++      transition: none;
++    }
++  }
++}
++
++@layer lumen.components {
++  @media print {
++    [data-ui-scroll-reveal-bound="true"] .ui-split-text[data-effect][data-trigger="none"] .ui-split-text__item {
++      animation: none;
++      opacity: 1;
++      transform: none;
++      transition: none;
++    }
++  }
++}

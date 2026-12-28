@@ -12,7 +12,7 @@ catalog:
   turbo: 2.11.17
   "@astrojs/check": ^0.9.12
   "@astrojs/markdown-remark": ^7.4.0
-  "@astrojs/mdx": 8.2.0
+  "@astrojs/mdx": 8.2.1
   "@astrojs/rss": 4.0.20
   "@astrojs/sitemap": 3.7.8
   "@astrojs/ts-plugin": ^1.11.1
@@ -31,7 +31,7 @@ catalog:
   "@santi020k/og": 2.0.1
   "@santi020k/theme": ^5.0.1
   "@santi020k/tilde": 1.1.0
-  "@shikijs/transformers": ^4.6.1
+  "@shikijs/transformers": ^4.8.2
   "@tailwindcss/typography": ^0.5.20
   "@tailwindcss/vite": ^4.3.5
   "@types/js-yaml": ^4.0.9
@@ -45,14 +45,14 @@ catalog:
   "@types/unist": ^3.0.3
   "@vitest/coverage-v8": ^5.1.2
   "@vitest/ui": ^5.1.2
-  astro: 7.5.2
+  astro: 7.5.3
   astro-icon: ^1.2.0
-  fast-xml-parser: ^5.12.1
+  fast-xml-parser: ^5.12.2
   fast-xml-validator: ^1.4.4
   hastscript: ^9.0.3
   js-yaml: ^5.6.1
   jsdom: ^31.3.0
-  lint-staged: ^17.7.0
+  lint-staged: ^17.7.1
   markdownlint: 0.42.2
   mdast-util-directive: ^3.2.1
   mdast-util-to-markdown: ^2.2.6
@@ -92,16 +92,16 @@ catalogs:
     "@santi020k/lumen-astro": 4.4.0
     "@santi020k/theme": ^3.0.0
   lumen7:
-    "@santi020k/lumen": 7.0.0
-    "@santi020k/lumen-astro": 7.0.0
-    "@santi020k/lumen-core": 7.0.0
+    "@santi020k/lumen": 7.1.0
+    "@santi020k/lumen-astro": 7.1.0
+    "@santi020k/lumen-core": 7.1.0
 minimumReleaseAgeExclude:
   - "@santi020k/pawl@1.2.0"
   - "@santi020k/pawl-policy@1.2.0"
   - "@santi020k/pawl-eslint@1.2.0"
-  - "@santi020k/lumen@5.3.0 || 7.0.0"
-  - "@santi020k/lumen-astro@5.3.0 || 7.0.0"
-  - "@santi020k/lumen-core@5.3.0 || 7.0.0"
+  - "@santi020k/lumen@5.3.0 || 7.1.0"
+  - "@santi020k/lumen-astro@5.3.0 || 7.1.0"
+  - "@santi020k/lumen-core@5.3.0 || 7.1.0"
   - "@santi020k/og@2.0.1"
   - "@santi020k/theme@5.0.1"
   - "@santi020k/theme-core@5.0.1"
@@ -123,8 +123,7 @@ overrides:
   yaml-language-server>yaml: 2.9.1
 patchedDependencies:
   # Remove the two Lumen 7 backports when the dot components, motion toggle and reading motion ship.
-  "@santi020k/lumen-astro@7.0.0": patches/@santi020k__lumen-astro@7.0.0.patch
-  "@santi020k/lumen-core@7.0.0": patches/@santi020k__lumen-core@7.0.0.patch
+  "@santi020k/lumen-core@7.1.0": patches/@santi020k__lumen-core@7.1.0.patch
   "@santi020k/lumen-astro@4.4.0": patches/@santi020k__lumen-astro@4.4.0.patch
   # The dialog rule `.ui-dialog:has(> [data-slot="dialog-body"]) > * + *` restyled the whole page on
   # every DOM insertion; the same spacing without :has(). Drop when Lumen Core ships the fix.
