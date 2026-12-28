@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 # quality.yml — one code-quality workflow for this repository
 version: 1
-extends: santi020k@1
+extends: "@santi020k/way@1"
 stack:
   exceptions:
     - path: apps/motion/package.json
