@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets'
-import portrait from '@/assets/photos/home/santiago-smiling.webp'
+import portrait from '@/assets/photos/home/santiago-with-son-calm.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import { markets, sampleEarth } from '@/components/pages/recap/shapes'
+import { sampleZero } from '@/components/pages/recap/zero'
 import { getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { downloads, merges, recapCopy } from '@/i18n/recap'
@@ -32,7 +33,7 @@ const peak = Math.max(...downloads)
 ---
 <PageLayout backdrop="plain" headerVariant="signature" mainClass="recap-main" meta={meta}>
   <div data-recap class="mono-shell">
-    <div data-stage aria-hidden="true"><canvas data-land={earth.land} data-pins={earth.pins} data-lang={locale}></canvas></div>
+    <div data-stage aria-hidden="true"><canvas data-zero={await sampleZero()} data-land={earth.land} data-pins={earth.pins} data-lang={locale}></canvas></div>
     <nav aria-label={copy.index} data-deck>
       <span data-position aria-hidden="true">01 / 08</span>
       <div>
@@ -46,7 +47,7 @@ const peak = Math.max(...downloads)
     <section id="year" data-scene>
       <div data-panel>
         <div data-byline>
-          <Image src={portrait} width={56} height={56} alt="" loading="eager" />
+          <span data-avatar><Image src={portrait} width={224} height={224} format="webp" quality={85} alt="" loading="eager" /></span>
           <p>Santiago Molina<br/><span>{t('shared.recap')}</span></p>
         </div>
         <h1 aria-label={t('shared.recap')}>2026<span>.</span></h1>

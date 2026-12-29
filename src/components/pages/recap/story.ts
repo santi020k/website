@@ -1,5 +1,7 @@
 import { makeChart } from './charts'
 
+import { createMorph } from './motion'
+
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const ease = (fraction: number) => fraction * fraction * (3 - 2 * fraction)
 const two = (n: number) => String(n).padStart(2, '0')
@@ -14,6 +16,7 @@ const mount = (root: HTMLElement) => {
   const system = matchMedia('(prefers-reduced-motion: reduce)')
   const page = document.documentElement
   const chart = makeChart(canvas, context)
+  const morph = createMorph(context, chart)
   const controller = new AbortController()
   const { signal } = controller
   let frame = 0
@@ -21,7 +24,7 @@ const mount = (root: HTMLElement) => {
   const draw = () => {
     frame = 0
     const boxes = scenes.map(section => section.getBoundingClientRect())
-    const current = Math.max(0, boxes.filter(rect => rect.top <= innerHeight * 0.62).length - 1)
+    const current = Math.max(0, boxes.filter(rect => rect.top <= innerHeight * 0.5).length - 1)
     const scene = scenes[current]
     const box = boxes[current]
     if (!box || !scene) return
@@ -44,7 +47,7 @@ const mount = (root: HTMLElement) => {
       canvas.height = height
     }
     const offset = -box.top / innerHeight
-    const p = reduce ? 1 : ease(clamp((offset + 0.62) / 0.58))
+
     const zoom = Math.min(bounds.width / 600, bounds.height / 500)
     context.resetTransform()
     context.clearRect(0, 0, width, height)
@@ -57,19 +60,21 @@ const mount = (root: HTMLElement) => {
       height / 2 - 250 * scale * zoom
     )
     const compact = bounds.width < 490
-    const previous = scenes[current - 1]
-    const blend = reduce ? 1 : ease(clamp((offset + 0.62) * 5))
-    if (previous && blend < 1) {
-      context.globalAlpha = 1 - blend
-      chart(previous.id, 1, 0.55, compact)
+    // Leave extra scroll space for the globe to rotate before it breaks apart.
+    const start = (index: number) => (scenes[index - 1]?.id === 'reach' ? 0.61 : 0.84)
+    const end = 0.09
+    const destination = boxes.findIndex(
+      (rect, index) => rect.top > innerHeight * end && rect.top < innerHeight * start(index)
+    )
+    const from = scenes[destination - 1]
+    const to = scenes[destination]
+    const target = boxes[destination]
+    if (!reduce && from && to && target) {
+      morph(from.id, to.id, (start(destination) - target.top / innerHeight) / (start(destination) - end), compact)
+    } else {
+      const turn = reduce ? 0 : 0.55 * ease(clamp(offset / (box.height / innerHeight - start(current + 1))))
+      chart(scene.id, turn, compact)
     }
-    context.globalAlpha = blend
-    const turn =
-      offset < 0
-        ? Math.max(-0.35, offset)
-        : Math.min(0.55, (offset * 0.55) / Math.max(0.38, box.height / innerHeight - 0.62))
-    chart(scene.id, p, reduce ? 0 : turn, compact)
-    context.globalAlpha = 1
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(draw)

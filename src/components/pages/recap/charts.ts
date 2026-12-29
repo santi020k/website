@@ -1,4 +1,5 @@
 import { downloads, merges, recapCopy } from '@/i18n/recap'
+import type { Dot } from './motion'
 
 const tau = 2 * Math.PI
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
@@ -10,14 +11,8 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
   const month = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' })
   const months = downloads.map((_, i) => month.format(Date.UTC(2026, i, 1)).replace('.', ''))
   const total = downloads.reduce((a, b) => a + b, 0)
-  let count = 0
-  const cumulative = [
-    0,
-    ...downloads.map(value => {
-      count += value
-      return count / total
-    })
-  ]
+  const zero = canvas.dataset.zero ?? ''
+  const side = 140
   const points: { lon: number; x: number; y: number; tone: string }[] = []
   function add(x: number, y: number, tone: string) {
     const lat = ((84 - y * 0.36) * tau) / 360
@@ -30,7 +25,7 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
     const [code, x, y] = pin.split(',')
     if (code) add(Number(x), Number(y), code)
   }
-  return (id: string, p: number, offset: number, compact: boolean) => {
+  return (id: string, offset: number, compact: boolean, capture?: Dot[] | null) => {
     const night = document.documentElement.dataset.theme === 'santi020k-dark'
     const ink = night ? '#fafafa' : '#15131b',
       accent = night ? '#bc9aff' : '#6432cb',
@@ -45,6 +40,10 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
       c.fillText(text, x, y)
     }
     function dot(x: number, y: number, r: number, color: string) {
+      if (capture !== undefined) {
+        capture?.push({ x, y, r, color, alpha: c.globalAlpha })
+        return
+      }
       c.fillStyle = color
       c.beginPath()
       c.arc(x, y, r, 0, tau)
@@ -55,24 +54,20 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
       c.fillRect(26, y, 548, 1)
     }
     if (id === 'year') {
-      // The surface follows the cumulative download curve. Each ridge ends at a month boundary.
-      const opacity = c.globalAlpha
-      for (let j = 0; j < 65; j++) {
-        const depth = j / 64
-        for (let i = 0; i <= 144; i++) {
-          const index = Math.floor(i / 12)
-          const a = cumulative[index] ?? 1
-          const h = a + (((cumulative[index + 1] ?? 1) - a) * (i % 12)) / 12
-          const x = 20 + i * 3.27 + depth * 94
-          const y = 310 - h * 265 + depth * 112 + Math.sin(depth * 5 + i / 25 + offset * 3) * 18
-          c.globalAlpha = opacity * (0.24 + depth * 0.72)
-          dot(x, y, i % 12 === 0 ? 2 : 1.25, i % 12 === 0 ? ink : accent)
-        }
+      const gap = 600 / side
+      for (let i = 0; i < zero.length; i++) {
+        const cell = zero[i]
+        if (!cell || cell === '.') continue
+        const violet = cell === 'v'
+        const tone = violet ? 0 : Number.parseInt(cell, 16) / 15
+        const brightness = night ? 0.32 + 0.68 * tone : 1 - tone
+        const level = violet ? 1 : brightness
+        const x = ((i % side) + 0.5 + 0.45 * (Math.floor(i / side) % 2)) * gap
+        const y = Math.floor(i / side) * gap
+        if (y > 489) continue
+        const fade = clamp((490 - y) / 85)
+        dot(x, y, gap * (0.1 + 0.45 * level) * fade, violet ? accent : ink)
       }
-      c.globalAlpha = opacity
-      label(format.format(total), 475, 29, accent, 'right', type + 7)
-      label(es ? 'Descargas acumuladas · npm' : 'Cumulative downloads · npm', 26, 473, ink)
-      label('2026', 575, 473, soft, 'right')
     } else if (id === 'npm') {
       label(copy.chart, 26, 36, ink)
       label(es ? 'Hasta el 27 dic' : 'To Dec 27', 574, 36, soft, 'right')
@@ -80,7 +75,7 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
       const peak = Math.max(...downloads)
       const top = (v: number) => 402 - (288 * v) / peak
       const x = (i: number) => 42 + i * 46.5
-      for (let j = 0; j <= 110 * p; j++) {
+      for (let j = 0; j <= 110; j++) {
         const i = Math.floor(j / 10)
         const start = downloads[i] ?? 0
         const end = downloads[i + 1] ?? start
@@ -98,7 +93,6 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
         const value = downloads[i] ?? 0
         const y = top(value)
         label(name, x(i), 440, soft, 'center', compact ? 18 : 14)
-        if (i > 11 * p) return
         dot(x(i), y, 6, ink)
         if ([1, 7, 11].includes(i))
           label(format.format(value), x(i), y - 23, ink, i === 11 ? 'right' : 'center', type + 4)
@@ -110,14 +104,12 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
       label(es ? '1 punto = 1 integración' : '1 dot = 1 merge', 26, 88)
       merges.forEach((value, i) => {
         const x = 47 + i * 46
-        const progress = clamp((p * 15 - i) / 4)
         const color = i === 11 ? accent : ink
         for (let j = 0; j < value; j++) {
-          dot(x + ((j % 5) - 2) * 8, 402 - Math.floor(j / 5) * 11, 3.55, j < value * progress ? color : muted)
+          dot(x + ((j % 5) - 2) * 8, 402 - Math.floor(j / 5) * 11, 3.55, color)
         }
         label(months[i] ?? '', x, 440, i === 11 ? accent : soft, 'center', compact ? 18 : 14)
-        if (progress > 0.95 && value > 0)
-          label(format.format(value), x, 389 - Math.ceil(value / 5) * 11, color, 'center', type)
+        if (value > 0) label(format.format(value), x, 389 - Math.ceil(value / 5) * 11, color, 'center', type)
       })
     } else if (id === 'reach') {
       const angle = ((-93 + offset * 400) * tau) / 360
@@ -188,7 +180,7 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
         label(String(2025 + j), 26, y, soft)
         label(String(n), 571, y, j ? accent : ink, 'right', 36)
         const tone = j ? accent : ink
-        for (let k = 0; k < n; k++) dot(32 + k * 13.3, y + 46, 5.45, k < n * p ? tone : muted)
+        for (let k = 0; k < n; k++) dot(32 + k * 13.3, y + 46, 5.45, tone)
       }
       rule(366)
       label(es ? 'Un punto por artículo' : 'One dot per article', 26, 406)
@@ -204,7 +196,7 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
             300 + radius * Math.cos(a),
             322 + radius * Math.sin(a),
             i ? 2.5 : 3.2,
-            j < (100 * p * row.value) / 2500 ? tone : muted
+            j < (100 * row.value) / 2500 ? tone : muted
           )
         }
         label(row.label, 48, 370 + i * 44, i ? accent : ink)
@@ -235,7 +227,7 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
         const tone = i || goals ? accent : ink
         for (let j = 0; j < 60; j++)
           for (let k = 0; k < (goals ? 3 : 6); k++) {
-            dot(30 + j * 9.2, y + 36 + k * 9, 3.65, j < 60 * value * p ? tone : muted)
+            dot(30 + j * 9.2, y + 36 + k * 9, 3.65, j < 60 * value ? tone : muted)
           }
       }
     }
