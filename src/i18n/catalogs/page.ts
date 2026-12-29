@@ -2259,6 +2259,11 @@ export const pageMessages = {
   'shared.privacy': sharedMessages['shared.privacy'],
   'shared.tryAgain': sharedMessages['shared.tryAgain'],
   'shared.viewResume': sharedMessages['shared.viewResume'],
+  'shared.recap': sharedMessages['shared.recap'],
+  'page.recapDescription': {
+    en: 'A year of building developer tools, writing in two languages and making the web faster. See the numbers and my plans for 2027.',
+    es: 'Un año creando herramientas, escribiendo en dos idiomas y mejorando la velocidad de la web. Estas son las cifras y mis planes para 2027.'
+  },
   'shared.websiteHistory': sharedMessages['shared.websiteHistory'],
   'shared.workWithMe': sharedMessages['shared.workWithMe']
 } as const satisfies MessageCatalog

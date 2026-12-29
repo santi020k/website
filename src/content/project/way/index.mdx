@@ -1,0 +1,84 @@
+---
+title: "Way"
+seoTitle: "The santi020k Way · My engineering handbook"
+description: "I built Way to share my engineering standards across repositories. The same catalog powers the handbook I read and the skills I install for Codex and Claude Code."
+cardDescription: "My engineering handbook and the skills that help Codex and Claude Code follow it."
+brand:
+  primary: "#b39ae6"
+  secondary: "#e4e4e4"
+  surface: "#141414"
+role: "Creator"
+startingDate: "12 Oct 2026"
+githubUrl: "https://github.com/santi020k/santi020k-way"
+liveDemoUrl: "https://way.santi020k.com/"
+kind: "project"
+purpose: "developer-tools"
+relevanceWeight: 70
+impactMetrics:
+  - "Publishes searchable guides and agent skills from one catalog"
+  - "Installs selected skills without overwriting existing project instructions"
+technologies: ["TypeScript", "Node.js", "Astro", "Git", "pnpm", "Open Source"]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.svg"
+  logoAspect: "square"
+  logoSurface: "dark"
+  alt: "A violet sun rising behind two mountain peaks"
+  ogImage: "./cover.webp"
+focusAreas:
+  - label: "Shared standards"
+    description: "One versioned rule set for people and coding agents"
+  - label: "Single catalog"
+    description: "Guides, skills, plugins, and CLI built from one source"
+  - label: "Safe workflows"
+    description: "Isolated tasks that pass checks before they merge"
+notesLayout: "context-lead"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="way" headingId="where-a-change-starts">
+
+## Where a change starts
+
+When I ask a coding agent to fix a bug, its first decision comes before it edits a file. Which branch should it start from?
+
+I wrote The santi020k Way to make decisions like that easy to look up. I can search the handbook or install a skill from the same catalog so Codex and Claude Code can follow the steps in a project.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "From task to release", href: "#from-task-to-release" },
+    { label: "What happens if a check fails?", href: "#what-happens-if-a-check-fails" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="way"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### From task to release
+
+</ProjectSectionHeading>
+
+I use `git task start` to open a separate working directory from the current release branch. That lets me work on the fix while another task is still in progress.
+
+<ProjectSectionHeading>
+
+### What happens if a check fails?
+
+</ProjectSectionHeading>
+
+When I run `git task finish` with the project’s check command, a failed check leaves the branch and working directory in place. I can fix the issue there and try again. Once the checks pass, the task merges into the release branch and Git removes the temporary workspace.
+
+Read the [essays behind the handbook](/blog/series/the-santi020k-way/).

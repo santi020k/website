@@ -74,6 +74,14 @@ const corePageEntries = (locale: Locale): SearchIndexEntry[] => {
       type: 'page'
     },
     {
+      description: t('page.recapDescription'),
+      keywords: ['2026', '2027', 'npm', 'GitHub', 'Resumen', 'Recap'],
+      path: '/recap/2026/',
+      tags: [],
+      title: t('shared.recap'),
+      type: 'page'
+    },
+    {
       description: t('search.page.history'),
       keywords: ['Historia del sitio', 'Archivo', 'Versiones', 'Archive', 'History'],
       path: '/history/',

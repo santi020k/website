@@ -260,6 +260,9 @@
 }
 
 @container about-content (width < 34rem) {
+  [data-about-intro-photo="wide"] {
+    display: block;
+  }
   [data-about-intro-photos] {
     grid-template-columns: minmax(0, 1fr);
     width: min(100%, 22rem);

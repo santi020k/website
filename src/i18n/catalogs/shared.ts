@@ -231,6 +231,7 @@ export const sharedMessages = {
   'shared.viewLargerTitle': { en: 'View larger: {title}', es: 'Ampliar imagen: {title}' },
   'shared.viewResume': { en: 'View resume', es: 'Ver currículum' },
   'shared.websiteHistory': { en: 'Website history', es: 'Historia del sitio' },
+  'shared.recap': { en: '2026 in review', es: 'Resumen de 2026' },
   'search.loadFailure': { en: "We couldn't load the search index.", es: 'No pudimos cargar el índice de búsqueda.' },
   'shared.workWithMe': { en: 'Work with me', es: 'Trabajemos juntos' },
   'travel.closed': { en: 'Country details closed.', es: 'Detalles del país cerrados.' },

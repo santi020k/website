@@ -262,6 +262,7 @@ const cloudflareBeacon =
 
       import { bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
 
+      import { installRecapTracking } from '@/components/pages/recap/tracking'
       import { prepareChapterSwap } from '@/components/pages/about/chapter-layout'
       import { finishOpeningsOnKeyboardFocus } from '@/utils/opening-focus'
       import { warmOnIntent, warmPage } from '@/utils/warm-navigation'
@@ -361,6 +362,8 @@ const cloudflareBeacon =
           await inlineNewStylesheets(next, event.to, event.signal)
         }
       })
+
+      if (import.meta.env.DEV) installRecapTracking()
 
       // The route transition owns the entrance after navigation. Replaying each
       // hero's initial-load animation underneath it causes a second jump/fade.
