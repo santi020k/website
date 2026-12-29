@@ -4,9 +4,10 @@ import portrait from '@/assets/photos/home/santiago-smiling.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
+import { markets, sampleEarth } from '@/components/pages/recap/shapes'
 import { getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
-import { recapCopy } from '@/i18n/recap'
+import { downloads, merges, recapCopy } from '@/i18n/recap'
 import PageLayout from '@/layouts/Base.astro'
 import '@/styles/pages/recap.css'
 
@@ -25,12 +26,13 @@ const stops = [{ id: 'year', label: t('shared.recap') }, ...copy.chapters, { id:
 const language = locale === 'es' ? 'es-CO' : 'en-US'
 const format = new Intl.NumberFormat(language)
 const month = new Intl.DateTimeFormat(language, { month: 'short', timeZone: 'UTC' })
-const downloads = [0, 93, 7841, 16058, 2788, 29528, 26448, 55020, 49838, 57119, 60617, 113136]
+const earth = sampleEarth()
+const regions = new Intl.DisplayNames(language, { type: 'region' })
 const peak = Math.max(...downloads)
 ---
 <PageLayout backdrop="plain" headerVariant="signature" mainClass="recap-main" meta={meta}>
   <div data-recap class="mono-shell">
-    <div data-stage aria-hidden="true"><canvas></canvas></div>
+    <div data-stage aria-hidden="true"><canvas data-land={earth.land} data-pins={earth.pins} data-lang={locale}></canvas></div>
     <nav aria-label={copy.index} data-deck>
       <span data-position aria-hidden="true">01 / 08</span>
       <div>
@@ -54,20 +56,20 @@ const peak = Math.max(...downloads)
     </section>
     {copy.chapters.map((chapter,i)=>(
       <section id={chapter.id} aria-labelledby={`${chapter.id}-heading`} data-scene>
-        <div data-panel>
+        <div data-chapter><div data-panel>
           <p class="mono-kicker"><span class="mono-label">0{i+1} / {chapter.label}</span></p>
           <p data-figure>{typeof chapter.number==='number'?format.format(chapter.number):chapter.number}</p>
           <p data-unit>{chapter.unit}</p>
           <h2 id={`${chapter.id}-heading`}>{chapter.title}</h2>
           <p data-lead>{chapter.body}</p>
           <details>
-            <summary>{chapter.comparison?.title ?? copy.chart}</summary>
-            {chapter.id==='npm' && (
+            <summary>{chapter.id==='github'?(locale==='es'?'Integraciones por mes':'Merges by month'):chapter.comparison?.title ?? copy.chart}</summary>
+            {(chapter.id==='npm'||chapter.id==='github') && (
               <figure data-recap-chart>
-                <figcaption class="sr-only">{copy.chart}</figcaption>
+                <figcaption class="sr-only">{chapter.id==='npm'?copy.chart:chapter.unit}</figcaption>
                 <ol>
-                  {downloads.map((value,index)=>(
-                    <li style={`--share:${value/peak}`} title={format.format(value)}>
+                  {(chapter.id==='npm'?downloads:merges).map((value,index)=>(
+                    <li style={`--share:${value/(chapter.id==='npm'?peak:Math.max(...merges))}`} title={format.format(value)}>
                       <span class="sr-only">{format.format(value)}</span>
                       <span>{month.format(Date.UTC(2026,index,1))}</span>
                     </li>
@@ -88,12 +90,13 @@ const peak = Math.max(...downloads)
                 </dl>
               </figure>
             )}
+             {chapter.id==='reach' && <p>{markets.map(code=>regions.of(code)).join(' · ')}</p>}
             <small>{chapter.detail}</small>
           </details>
             <a data-text-link href={chapter.link.startsWith('/')?localizePath(chapter.link,locale):chapter.link}>
               <span data-text-link-label><RollText>{chapter.action}</RollText></span><ArrowExchange direction="up-right" />
             </a>
-          </div>
+          </div></div>
         </section>
       ))}
       <section id="goals" data-scene aria-labelledby="goals-heading">

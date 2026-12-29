@@ -1,5 +1,8 @@
 import type { Locale } from './locale'
 
+export const downloads = [0, 93, 7841, 16058, 2788, 29528, 26448, 55020, 49838, 57119, 60617, 113136]
+export const merges = [0, 6, 12, 13, 2, 13, 25, 121, 68, 42, 42, 133]
+
 // Only reviewed, public figures belong here. Never bundle an Observatory export.
 export const recapCopy = (locale: Locale) => {
   const text = (en: string, es: string) => (locale === 'es' ? es : en)

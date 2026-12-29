@@ -319,11 +319,35 @@
   }
 }
 @media (height < 34rem) and (width < 52rem) {
-  [data-stage] {
-    position: relative;
+  [data-recap] {
+    --art: clamp(6rem, 42svh, 13rem);
   }
-  [data-scene]:not(#year) {
-    padding-top: 5rem;
+}
+@media (height < 34rem) and (36rem <= width < 52rem) {
+  [data-stage] {
+    height: 100svh;
+    margin-bottom: -100svh;
+    background: none;
+  }
+  [data-stage] canvas {
+    inset: 4.5rem 0 auto auto;
+    height: calc(100svh - 9rem);
+    width: 48%;
+  }
+  [data-recap] [data-panel] {
+    width: 50%;
+  }
+  [data-recap] :is(h1, #goals-heading) {
+    font-size: 16vw;
+  }
+  [data-recap] [data-figure] {
+    font-size: 11vw;
+  }
+  [data-scene] {
+    padding-top: 5.5rem;
+  }
+  [data-recap] :is(summary, a) {
+    scroll-margin-block: 5rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -339,5 +363,24 @@
   from {
     opacity: 0;
     transform: translateY(2rem);
+  }
+}
+
+[data-chapter] {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) and (width >= 52rem) and (height >= 44rem) {
+  :root:not([data-ui-motion="reduce"]) #reach[data-scene]:not(:has(details[open])) {
+    display: block;
+    min-height: 180svh;
+    padding: 0;
+  }
+  :root:not([data-ui-motion="reduce"]) #reach[data-scene]:not(:has(details[open])) [data-chapter] {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
   }
 }
