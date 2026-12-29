@@ -3,21 +3,22 @@ import { Image } from 'astro:assets'
 import portrait from '@/assets/photos/home/santiago-with-son-calm.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
-import MonoContact from '@/components/pages/home/MonoContact.astro'
 import { markets, sampleEarth } from '@/components/pages/recap/shapes'
 import { sampleZero } from '@/components/pages/recap/zero'
 import { getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { downloads, merges, recapCopy } from '@/i18n/recap'
 import PageLayout from '@/layouts/Base.astro'
+import { siteConfig } from '@/site.config'
 import '@/styles/pages/recap.css'
 
 const locale = getLocale(Astro.url.pathname)
 const t = sharedTranslator(locale)
+const translate = pageTranslator(locale)
 const copy = recapCopy(locale)
 const meta = {
   title: t('shared.recap'),
-  description: pageTranslator(locale)('page.recapDescription'),
+  description: translate('page.recapDescription'),
   breadcrumbs: [
     { name: t('nav.home'), url: localizePath('/', locale) },
     { name: t('shared.recap'), url: localizePath('/recap/2026/', locale) }
@@ -44,56 +45,59 @@ const peak = Math.max(...downloads)
         )}
       </div>
     </nav>
-    <section id="year" data-scene>
-      <div data-panel>
-        <div data-byline>
-          <span data-avatar><Image src={portrait} width={224} height={224} format="webp" quality={85} alt="" loading="eager" /></span>
-          <p>Santiago Molina<br/><span>{t('shared.recap')}</span></p>
+    <div data-story>
+      <section id="year" data-scene>
+        <div data-panel>
+          <div data-byline>
+            <span data-avatar><Image src={portrait} width={224} height={224} format="webp" quality={85} alt="" loading="eager" /></span>
+            <p>Santiago Molina<br/><span>{t('shared.recap')}</span></p>
+          </div>
+          <h1 aria-label={t('shared.recap')}>2026<span>.</span></h1>
+          <canvas data-inline-art width="600" height="500" aria-hidden="true"></canvas>
+          <p data-lead>{copy.intro}</p>
+          <a class="mono-pill" href="#npm"><RollText>{copy.start}</RollText><ArrowExchange direction="down" /></a>
         </div>
-        <h1 aria-label={t('shared.recap')}>2026<span>.</span></h1>
-        <p data-lead>{copy.intro}</p>
-        <a class="mono-pill" href="#npm"><RollText>{copy.start}</RollText><ArrowExchange direction="down" /></a>
-      </div>
-    </section>
-    {copy.chapters.map((chapter,i)=>(
-      <section id={chapter.id} aria-labelledby={`${chapter.id}-heading`} data-scene>
-        <div data-chapter><div data-panel>
-          <p class="mono-kicker"><span class="mono-label">0{i+1} / {chapter.label}</span></p>
-          <p data-figure>{typeof chapter.number==='number'?format.format(chapter.number):chapter.number}</p>
-          <p data-unit>{chapter.unit}</p>
-          <h2 id={`${chapter.id}-heading`}>{chapter.title}</h2>
-          <p data-lead>{chapter.body}</p>
-          <details>
-            <summary>{chapter.id==='github'?(locale==='es'?'Integraciones por mes':'Merges by month'):chapter.comparison?.title ?? copy.chart}</summary>
-            {(chapter.id==='npm'||chapter.id==='github') && (
-              <figure data-recap-chart>
-                <figcaption class="sr-only">{chapter.id==='npm'?copy.chart:chapter.unit}</figcaption>
-                <ol>
-                  {(chapter.id==='npm'?downloads:merges).map((value,index)=>(
-                    <li style={`--share:${value/(chapter.id==='npm'?peak:Math.max(...merges))}`} title={format.format(value)}>
-                      <span class="sr-only">{format.format(value)}</span>
-                      <span>{month.format(Date.UTC(2026,index,1))}</span>
-                    </li>
-                  ))}
-                </ol>
-              </figure>
-            )}
-            {chapter.comparison && (
-              <figure data-recap-comparison>
-                <figcaption class="sr-only">{chapter.comparison.title}</figcaption>
-                <dl>
-                  {chapter.comparison.rows.map(row=>(
-                    <div style={`--share:${row.value / Math.max(...(chapter.comparison?.rows ?? []).map(point=>point.value))}`}>
-                      <dt>{row.label}</dt>
-                      <dd>{format.format(row.value)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </figure>
-            )}
-             {chapter.id==='reach' && <p>{markets.map(code=>regions.of(code)).join(' · ')}</p>}
-            <small>{chapter.detail}</small>
-          </details>
+      </section>
+      {copy.chapters.map(chapter=>(
+        <section id={chapter.id} aria-labelledby={`${chapter.id}-heading`} data-scene>
+          <div data-chapter><div data-panel>
+            <p class="mono-kicker"><span class="mono-label">{chapter.label}</span></p>
+            <p data-figure>{typeof chapter.number==='number'?format.format(chapter.number):chapter.number}</p>
+            <p data-unit>{chapter.unit}</p>
+            <canvas data-inline-art width="600" height="500" aria-hidden="true"></canvas>
+            <h2 id={`${chapter.id}-heading`}>{chapter.title}</h2>
+            <p data-lead>{chapter.body}</p>
+            <details>
+              <summary>{chapter.id==='github'?(locale==='es'?'Integraciones por mes':'Merges by month'):chapter.comparison?.title ?? copy.chart}</summary>
+              {(chapter.id==='npm'||chapter.id==='github') && (
+                <figure data-recap-chart>
+                  <figcaption class="sr-only">{chapter.id==='npm'?copy.chart:chapter.unit}</figcaption>
+                  <ol>
+                    {(chapter.id==='npm'?downloads:merges).map((value,index)=>(
+                      <li style={`--share:${value/(chapter.id==='npm'?peak:Math.max(...merges))}`} title={format.format(value)}>
+                        <span class="sr-only">{format.format(value)}</span>
+                        <span>{month.format(Date.UTC(2026,index,1))}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </figure>
+              )}
+              {chapter.comparison && (
+                <figure data-recap-comparison>
+                  <figcaption class="sr-only">{chapter.comparison.title}</figcaption>
+                  <dl>
+                    {chapter.comparison.rows.map(row=>(
+                      <div style={`--share:${row.value / Math.max(...(chapter.comparison?.rows ?? []).map(point=>point.value))}`}>
+                        <dt>{row.label}</dt>
+                        <dd>{format.format(row.value)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </figure>
+              )}
+               {chapter.id==='reach' && <p>{markets.map(code=>regions.of(code)).join(' · ')}</p>}
+              <small>{chapter.detail}</small>
+            </details>
             <a data-text-link href={chapter.link.startsWith('/')?localizePath(chapter.link,locale):chapter.link}>
               <span data-text-link-label><RollText>{chapter.action}</RollText></span><ArrowExchange direction="up-right" />
             </a>
@@ -104,12 +108,30 @@ const peak = Math.max(...downloads)
         <div data-panel>
           <p class="mono-kicker"><span class="mono-label">{copy.goals}</span></p>
           <h2 id="goals-heading">2027<span>.</span></h2>
+          <canvas data-inline-art width="600" height="500" aria-hidden="true"></canvas>
           <dl data-targets>{copy.targets.map(([target,goal])=><div><dt>{target}</dt><dd>{goal}</dd></div>)}</dl>
           <details><summary>{copy.methodology}</summary><p>{copy.notes}</p></details>
         </div>
       </section>
     </div>
-  <MonoContact dots />
+  </div>
+  <section data-recap-close aria-labelledby="recap-contact-heading">
+    <div class="mono-shell">
+      <svg aria-hidden="true" viewBox="0 0 700 400" fill="none" stroke="currentColor" stroke-linecap="round">
+        {Array.from({length: 32}, (_, i) => (
+          <circle cx="350" cy="390" r={30+i*10} stroke-width={6-i*.14} stroke-dasharray="0 11" opacity={1-i*.025} />
+        ))}
+      </svg>
+      <h2 id="recap-contact-heading">{translate('home.mono.contact.title').replace(/\.$/, '')}<span>.</span></h2>
+      <a class="mono-pill" data-tone="paper" href={localizePath(`${siteConfig.contact.workWithMe}#start`,locale)}>
+        <RollText>{translate('home.mono.contact.start')}</RollText><ArrowExchange direction="up-right" />
+      </a>
+      <div data-recap-links>
+        <a href={siteConfig.contact.calendar} rel="noopener noreferrer" target="_blank">{translate('page.bookACall')}<ArrowExchange direction="up-right" /></a>
+        <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}<ArrowExchange direction="up-right" /></a>
+      </div>
+    </div>
+  </section>
 </PageLayout>
 <script>
   import '@/components/pages/recap/story'

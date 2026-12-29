@@ -127,7 +127,7 @@ export function installRecapTracking() {
         const bit = 1 << i
         if (visit.chapters & bit) return
         const box = element.getBoundingClientRect()
-        const top = art && art.left < box.right ? art.bottom : 76
+        const top = art?.width && art.left < box.right ? art.bottom : 76
         const visible = !document.hidden && box.bottom <= bottom + 1 && box.bottom > top + 32
         if (!visible) {
           window.clearTimeout(timers.get(bit))

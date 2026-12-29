@@ -3,7 +3,7 @@ import type { Dot } from './motion'
 
 const tau = 2 * Math.PI
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
-export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D) {
+export function createChartRenderer(canvas: HTMLCanvasElement) {
   const es = canvas.dataset.lang === 'es'
   const locale = es ? 'es' : 'en'
   const copy = recapCopy(locale)
@@ -25,13 +25,13 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
     const [code, x, y] = pin.split(',')
     if (code) add(Number(x), Number(y), code)
   }
-  return (id: string, offset: number, compact: boolean, capture?: Dot[] | null) => {
+  return (c: CanvasRenderingContext2D, id: string, offset: number, compact: boolean, capture?: Dot[] | null) => {
     const night = document.documentElement.dataset.theme === 'santi020k-dark'
     const ink = night ? '#fafafa' : '#15131b',
       accent = night ? '#bc9aff' : '#6432cb',
       soft = night ? '#bbb6ca' : '#605d6b',
       muted = night ? '#46414e' : '#d9d6e1'
-    const type = compact ? 20 : 14
+    const type = compact ? 23 : 14
     function label(text: string, x: number, y: number, color = soft, align: CanvasTextAlign = 'left', size = type) {
       c.fillStyle = color
       c.font = `550 ${size}px Inter,system-ui,sans-serif`
@@ -92,7 +92,7 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
       months.forEach((name, i) => {
         const value = downloads[i] ?? 0
         const y = top(value)
-        label(name, x(i), 440, soft, 'center', compact ? 18 : 14)
+        label(name, x(i), 440, soft, 'center', compact ? 20 : 14)
         dot(x(i), y, 6, ink)
         if ([1, 7, 11].includes(i))
           label(format.format(value), x(i), y - 23, ink, i === 11 ? 'right' : 'center', type + 4)
@@ -108,7 +108,7 @@ export function makeChart(canvas: HTMLCanvasElement, c: CanvasRenderingContext2D
         for (let j = 0; j < value; j++) {
           dot(x + ((j % 5) - 2) * 8, 402 - Math.floor(j / 5) * 11, 3.55, color)
         }
-        label(months[i] ?? '', x, 440, i === 11 ? accent : soft, 'center', compact ? 18 : 14)
+        label(months[i] ?? '', x, 440, i === 11 ? accent : soft, 'center', compact ? 20 : 14)
         if (value > 0) label(format.format(value), x, 389 - Math.ceil(value / 5) * 11, color, 'center', type)
       })
     } else if (id === 'reach') {
