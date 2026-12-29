@@ -1206,3 +1206,21 @@
 [data-mono-marquee] .ui-marquee__item {
   letter-spacing: -0.05em;
 }
+
+[data-recap-invite] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  border-top: 1px solid hsl(var(--line));
+  letter-spacing: -0.04em;
+  font-size: clamp(1.2rem, 2.1vw, 2.25rem);
+}
+@media (width < 38rem) {
+  [data-recap-invite] {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.4rem;
+  }
+}

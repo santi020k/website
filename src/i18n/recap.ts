@@ -7,6 +7,7 @@ export const merges = [0, 6, 12, 13, 2, 13, 25, 121, 68, 42, 42, 133]
 export const recapCopy = (locale: Locale) => {
   const text = (en: string, es: string) => (locale === 'es' ? es : en)
   return {
+    invite: text('My work reached 52 countries and regions.', 'Mi trabajo llegó a 52 países y regiones.'),
     intro: text(
       'In February, my npm packages got 93 downloads. In the first 27 days of December, they got 113,136. Here’s what happened in between.',
       'En febrero, mis paquetes de npm sumaron 93 descargas. En los primeros 27 días de diciembre, llegaron a 113.136. Esto fue lo que pasó entre esas dos fechas.'

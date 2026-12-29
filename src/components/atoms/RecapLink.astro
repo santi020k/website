@@ -1,0 +1,28 @@
+---
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import { getLocale, localizePath, sharedTranslator } from '@/i18n'
+
+interface Props {
+  source: 'hero' | 'stats' | 'about'
+}
+const { source } = Astro.props
+const locale = getLocale(Astro.url.pathname)
+const t = sharedTranslator(locale)
+---
+<a href={localizePath('/recap/2026/', locale)} data-recap-source={source} data-text-link>
+  <span data-text-link-label>{t('shared.recap')}</span>
+  <ArrowExchange direction="up-right" />
+</a>
+<style>
+  [data-recap-source] {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: hsl(var(--accent));
+    font-size: clamp(.875rem, 1.1vw, 1.1rem);
+    font-weight: 580;
+    letter-spacing: -.025em;
+    padding-block: .35rem;
+    white-space: nowrap;
+  }
+</style>

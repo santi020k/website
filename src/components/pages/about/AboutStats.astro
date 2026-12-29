@@ -2,6 +2,7 @@
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RecapLink from '@/components/atoms/RecapLink.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
 import { getLocale, localizePath } from '@/i18n'
@@ -58,4 +59,5 @@ const stats = [
       </li>
     ))}
   </RevealGroup>
+  <RecapLink source="about" />
 </section>
