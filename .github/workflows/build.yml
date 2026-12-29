@@ -31,7 +31,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
       - name: Set up Node.js for impact regression tests
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -73,7 +73,7 @@ jobs:
           quality impact plan "${args[@]}" --github-output --format json > quality-impact-plan.json
       - name: Check prior successes on this pull request
         id: reuse
-        uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
       - name: Include the build for every selected consumer
         id: selection
         env:
@@ -113,7 +113,7 @@ jobs:
           fail-on: warning
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -124,7 +124,7 @@ jobs:
 
       # `test:ci` runs `quality stack check` to hold the archived Lumen pins.
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
 
       - name: Bind task cache to the resolved runtime
         shell: bash
@@ -166,7 +166,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -234,7 +234,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -288,7 +288,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -320,7 +320,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Require every selected check
-        uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           command: gate
           needs: ${{ toJSON(needs) }}
