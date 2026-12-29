@@ -1,40 +1,12 @@
 import { createChartRenderer } from './charts'
 
 import { createFinale } from './finale'
+import { createMobileStory } from './mobile'
 import { createMorph } from './motion'
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const ease = (fraction: number) => fraction * fraction * (3 - 2 * fraction)
 const two = (n: number) => String(n).padStart(2, '0')
-
-// Each chapter owns its illustration on narrow screens. Only paint visible changes.
-function inlineRenderer(paint: ReturnType<typeof createChartRenderer>, scene: HTMLElement, previous?: HTMLElement) {
-  const art = scene.querySelector('canvas')
-  const ctx = art?.getContext('2d')
-  if (!art || !ctx) return () => undefined
-  const chart = paint.bind(null, ctx)
-  const morph = createMorph(ctx, chart)
-  let last = ''
-  return (reduce: boolean) => {
-    const rect = art.getBoundingClientRect()
-    if (rect.bottom <= 0 || rect.top >= innerHeight || !rect.width) return
-    const entered = innerHeight - rect.top
-    const progress = reduce || !previous ? 1 : clamp(entered / Math.min(rect.height, innerHeight * 0.55))
-    const turn = !reduce && scene.id === 'reach' ? 0.55 * ease(clamp((entered - rect.height) / innerHeight)) : 0
-    const width = Math.round(rect.width * Math.min(devicePixelRatio, 2))
-    const key = [width, progress, turn, document.documentElement.dataset.theme].join('/')
-    if (key === last) return
-    last = key
-    if (art.width !== width) {
-      art.width = width
-      art.height = Math.round((width * 5) / 6)
-    }
-    ctx.setTransform(width / 600, 0, 0, width / 600, 0, 0)
-    ctx.clearRect(0, 0, 600, 501)
-    if (previous && progress < 1) morph(previous.id, scene.id, progress, true)
-    else chart(scene.id, turn, true)
-  }
-}
 
 const mount = (root: HTMLElement) => {
   const canvas = root.querySelector('canvas')
@@ -51,7 +23,7 @@ const mount = (root: HTMLElement) => {
   const morph = createMorph(context, chart)
   const controller = new AbortController()
   const { signal } = controller
-  let inline: ReturnType<typeof inlineRenderer>[] | undefined
+  const mobile = createMobileStory(root, scenes, paint)
   let frame = 0
   let active = -1
   const draw = () => {
@@ -77,11 +49,8 @@ const mount = (root: HTMLElement) => {
     const bounds = canvas.getBoundingClientRect()
     const reduce = system.matches || page.dataset.uiMotion === 'reduce'
     finale?.(bounds, reduce)
-    if (!bounds.width) {
-      inline ??= scenes.map((section, i) => inlineRenderer(paint, section, scenes[i - 1]))
-      for (const render of inline) render(reduce)
-      return
-    }
+    mobile?.(!bounds.width, reduce)
+    if (!bounds.width) return
     if (bounds.bottom <= 0 || bounds.top >= innerHeight) return
     const scale = Math.min(devicePixelRatio, 2)
     const width = Math.round(bounds.width * scale)

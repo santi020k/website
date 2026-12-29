@@ -35,6 +35,7 @@ const peak = Math.max(...downloads)
 <PageLayout backdrop="plain" headerVariant="signature" mainClass="recap-main" meta={meta}>
   <div data-recap class="mono-shell">
     <div data-stage aria-hidden="true"><canvas data-zero={await sampleZero()} data-land={earth.land} data-pins={earth.pins} data-lang={locale}></canvas></div>
+    <canvas data-stream aria-hidden="true" hidden></canvas>
     <nav aria-label={copy.index} data-deck>
       <span data-position aria-hidden="true">01 / 08</span>
       <div>

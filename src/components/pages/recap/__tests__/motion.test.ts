@@ -1,5 +1,6 @@
 import { expect, it as test } from 'vitest'
 import { finaleProgress } from '../finale'
+import { streamPoint } from '../mobile'
 import { pairDots, tween } from '../motion'
 
 const grid = (size: number) =>
@@ -39,4 +40,23 @@ test('the closing morph stays reversible and settles even on tall screens', () =
   expect(finaleProgress(1080, 1500, 300)).toBeCloseTo(0.5)
   expect(finaleProgress(780, 1500, 0)).toBe(1)
   expect(finaleProgress(1080, 1500, 300)).toBeCloseTo(0.5)
+})
+
+test('mobile dots stay outside the text between charts in either scroll direction', () => {
+  const from = new DOMRect(45, -120, 300, 250)
+  const to = new DOMRect(15, 720, 360, 300)
+  for (const x of [90, 510]) {
+    const dot = { x, y: 250, r: 3, color: '#111', alpha: 1 }
+    const point = (p: number) => streamPoint(dot, dot, from, to, 12, p, 0.42)
+    expect(point(0)).toMatchObject({ x: 45 + x / 2, y: 5 })
+    expect(point(1)).toMatchObject({ x: 15 + x * 0.6, y: 870 })
+    const middle = point(0.5)
+    for (let i = 100; i >= 0; i--) {
+      const sample = point(i / 100)
+      if (sample.y > from.bottom && sample.y < to.top) {
+        expect(Math.min(sample.x, 390 - sample.x) + sample.r).toBeLessThan(15)
+      }
+    }
+    expect(point(0.5)).toEqual(middle)
+  }
 })
