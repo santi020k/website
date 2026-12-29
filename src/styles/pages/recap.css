@@ -1,0 +1,192 @@
+@reference "../global.css";
+
+[data-recap] {
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--ink));
+}
+
+[data-chapter],
+[data-recap-goals] {
+  scroll-margin-top: 5rem;
+  position: relative;
+}
+
+[data-chapter] {
+  display: grid;
+  gap: 3.5rem var(--mono-gutter);
+  padding-block: clamp(3rem, 8vw, 9rem);
+  align-items: start;
+  min-block-size: 76svh;
+}
+
+[data-recap-rule] {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: hsl(var(--line));
+}
+
+[data-recap-count] {
+  font-size: clamp(1.1rem, 1.6vw, 1.55rem);
+  letter-spacing: -0.035em;
+}
+
+[data-figure],
+[data-recap-goals] dt {
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.082em;
+  font-size: clamp(3.7rem, 17vw, 12rem);
+  margin: 0.22em 0 0.13em -0.04em;
+  color: hsl(var(--accent));
+}
+
+[data-recap-story] {
+  display: grid;
+  justify-items: start;
+  gap: 1.4rem;
+  max-width: 37rem;
+  min-width: 0;
+}
+
+[data-recap-story] h2 {
+  font-size: clamp(2.3rem, 4.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.063em;
+  font-weight: 540;
+  text-wrap: balance;
+}
+
+[data-recap-story] p,
+[data-recap-goals] dd,
+[data-recap-goals] details {
+  font-size: clamp(1.08rem, 1.5vw, 1.45rem);
+  line-height: 1.48;
+  letter-spacing: -0.026em;
+  max-width: 45ch;
+}
+
+[data-recap-story] small,
+[data-recap-chart] {
+  color: hsl(var(--ink-soft));
+  font-size: 0.875rem;
+}
+
+[data-recap-chart] {
+  width: 100%;
+}
+[data-recap-chart] ol {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+  list-style: none;
+  padding: 0;
+}
+[data-recap-chart] li {
+  display: grid;
+  align-items: end;
+  grid-template-rows: 10rem auto;
+  gap: 0.5rem;
+  text-align: center;
+  font-size: clamp(0.62rem, 1vw, 0.85rem);
+}
+[data-recap-chart] li::before {
+  content: "";
+  height: max(1px, calc(var(--share) * 100%));
+  background: hsl(var(--ink));
+  transform-origin: bottom;
+}
+[data-recap-chart] li:last-child::before {
+  background: hsl(var(--accent));
+}
+
+[data-recap-goals] {
+  border-top: 1px solid hsl(var(--ink));
+  padding-top: 4rem;
+}
+[data-recap-goals] dl > div {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem var(--mono-gutter);
+  padding-block: 2.5rem;
+  border-top: 1px solid hsl(var(--line));
+}
+[data-recap-goals] dt {
+  font-size: clamp(3.5rem, 7vw, 8rem);
+  margin: 0;
+}
+[data-recap-goals] summary {
+  cursor: pointer;
+  margin-block: 1rem;
+}
+
+@media (width >= 56rem) {
+  [data-chapter],
+  [data-recap-goals] dl > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-recap-count] {
+    position: sticky;
+    top: 20svh;
+  }
+  [data-figure] {
+    font-size: min(10vw, 11rem);
+  }
+  [data-recap-story] {
+    margin-block: 12svh 4svh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root:not([data-ui-motion="reduce"]) [data-recap-chart] li::before {
+      animation: recap-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+@keyframes recap-rise {
+  from {
+    transform: scaleY(0.03);
+  }
+}
+
+[data-recap-comparison] {
+  width: 100%;
+  font-size: 0.94rem;
+}
+[data-recap-comparison] figcaption {
+  color: hsl(var(--ink-soft));
+}
+[data-recap-comparison] dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: 1rem;
+  row-gap: 0.45rem;
+}
+[data-recap-comparison] dd {
+  font-weight: 600;
+}
+[data-recap-comparison] dl > div::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  background: linear-gradient(to right, hsl(var(--accent)) calc(100% * var(--share)), hsl(var(--line)) 0);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root:not([data-ui-motion="reduce"]) [data-recap-comparison] dl > div::after {
+      animation: recap-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+@keyframes recap-fill {
+  from {
+    transform: scaleX(0);
+  }
+}

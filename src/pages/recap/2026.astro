@@ -1,0 +1,96 @@
+---
+import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RollText from '@/components/atoms/RollText.astro'
+import MonoHeading from '@/components/molecules/MonoHeading.astro'
+import MonoStage from '@/components/molecules/MonoStage.astro'
+import StageIndex from '@/components/molecules/StageIndex.astro'
+import MonoContact from '@/components/pages/home/MonoContact.astro'
+import { getLocale, localizePath, sharedTranslator } from '@/i18n'
+import { pageTranslator } from '@/i18n/page-copy'
+import { recapCopy } from '@/i18n/recap'
+import PageLayout from '@/layouts/Base.astro'
+import '@/styles/pages/recap.css'
+
+const locale = getLocale(Astro.url.pathname)
+const t = sharedTranslator(locale)
+const copy = recapCopy(locale)
+const meta = {
+  title: t('shared.recap'),
+  description: pageTranslator(locale)('page.recapDescription'),
+  breadcrumbs: [
+    { name: t('nav.home'), url: localizePath('/', locale) },
+    { name: t('shared.recap'), url: localizePath('/recap/2026/', locale) }
+  ]
+}
+const items = [...copy.chapters.map(({ id, label }) => ({ href: `#${id}`, label })), { href: '#goals', label: '2027' }]
+const language = locale === 'es' ? 'es-CO' : 'en-US'
+const format = new Intl.NumberFormat(language)
+const month = new Intl.DateTimeFormat(language, { month: 'short', timeZone: 'UTC' })
+const downloads = [0, 93, 7841, 16058, 2788, 29528, 26448, 55020, 49838, 57119, 60617, 113136]
+const peak = Math.max(...downloads)
+---
+<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta}>
+  <MonoStage label={t('shared.recap')} title="2026.">
+    <p>{copy.intro}</p>
+    <Fragment slot="actions">
+      <a class="mono-pill" href="#npm"><RollText>{copy.start}</RollText><ArrowExchange direction="down" /></a>
+    </Fragment>
+    <StageIndex slot="aside" items={items} label={copy.index} />
+    <Fragment slot="meta"><span>Santiago Molina</span><span>{copy.through}</span></Fragment>
+  </MonoStage>
+  <div class="mono-sheet" data-mono-page-sheet data-ui-curve data-ui-curve-end>
+    <div class="mono-shell" data-recap>
+      {copy.chapters.map((chapter,i)=>(
+        <section id={chapter.id} aria-labelledby={chapter.id+'-heading'} data-chapter>
+          <ScrollReveal animation="rule" aria-hidden="true" data-recap-rule duration="scene" />
+          <div data-recap-count>
+            <p class="mono-kicker"><span class="mono-label">0{i+1} / {chapter.label}</span></p>
+            <p data-figure>{typeof chapter.number==='number'?format.format(chapter.number):chapter.number}</p>
+            <p>{chapter.unit}</p>
+          </div>
+          <div data-recap-story>
+            <h2 id={chapter.id+'-heading'}>{chapter.title}</h2>
+            <p>{chapter.body}</p>
+            {chapter.id==='npm' && (
+              <figure data-recap-chart>
+                <figcaption>{copy.chart}</figcaption>
+                <ol>
+                  {downloads.map((value,index)=>(
+                    <li style={`--share:${value/peak}`} title={format.format(value)}>
+                      <span class="sr-only">{format.format(value)}</span>
+                      <span>{month.format(Date.UTC(2026,index,1))}</span>
+                    </li>
+                  ))}
+                </ol>
+              </figure>
+            )}
+            {chapter.comparison && (
+              <figure data-recap-comparison>
+                <figcaption>{chapter.comparison.title}</figcaption>
+                <dl>
+                  {chapter.comparison.rows.map(row=>(
+                    <div style={`--share:${row.value / Math.max(...(chapter.comparison?.rows ?? []).map(point=>point.value))}`}>
+                      <dt>{row.label}</dt>
+                      <dd>{format.format(row.value)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </figure>
+            )}
+            <small>{chapter.detail}</small>
+            <a data-text-link href={chapter.link.startsWith('/')?localizePath(chapter.link,locale):chapter.link}>
+              <span data-text-link-label><RollText>{chapter.action}</RollText></span><ArrowExchange direction="up-right" />
+            </a>
+          </div>
+        </section>
+      ))}
+      <section id="goals" data-recap-goals aria-labelledby="goals-heading">
+        <MonoHeading headingId="goals-heading" label={`2027 · ${copy.goals}`} title={copy.next} />
+        <dl>{copy.targets.map(([target,goal])=><div><dt>{target}</dt><dd>{goal}</dd></div>)}</dl>
+        <details><summary>{copy.methodology}</summary><p>{copy.notes}</p></details>
+      </section>
+    </div>
+  </div>
+  <MonoContact />
+</PageLayout>

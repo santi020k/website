@@ -19,6 +19,13 @@ export const homeSocialPage: SocialPageDefinition = {
 export const staticSocialPages: SocialPageDefinition[] = [
   {
     description:
+      'A year of building developer tools, writing in two languages and making the web faster. See the numbers and my plans for 2027.',
+    pathname: '/recap/2026/',
+    title: '2026 in review',
+    type: '2026'
+  },
+  {
+    description:
       'A living history of santi020k.com, with real desktop and mobile captures and usable preserved design eras.',
     pathname: '/history/',
     title: 'Website History',
