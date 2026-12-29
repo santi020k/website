@@ -1,5 +1,5 @@
 name: CI
-run-name: CI · ${{ github.event.pull_request.number || github.ref_name }} · base ${{ github.event.pull_request.base.sha }}
+run-name: Check website · ${{ github.event.pull_request.number && format('PR {0}', github.event.pull_request.number) || github.ref_name }} · base ${{ github.event.pull_request.base.sha }}
 
 on:
   pull_request:
