@@ -1,10 +1,8 @@
 ---
-import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
+import { Image } from 'astro:assets'
+import portrait from '@/assets/photos/home/santiago-smiling.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
-import MonoHeading from '@/components/molecules/MonoHeading.astro'
-import MonoStage from '@/components/molecules/MonoStage.astro'
-import StageIndex from '@/components/molecules/StageIndex.astro'
 import MonoContact from '@/components/pages/home/MonoContact.astro'
 import { getLocale, localizePath, sharedTranslator } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
@@ -23,38 +21,50 @@ const meta = {
     { name: t('shared.recap'), url: localizePath('/recap/2026/', locale) }
   ]
 }
-const items = [...copy.chapters.map(({ id, label }) => ({ href: `#${id}`, label })), { href: '#goals', label: '2027' }]
+const stops = [{ id: 'year', label: t('shared.recap') }, ...copy.chapters, { id: 'goals', label: '2027' }]
 const language = locale === 'es' ? 'es-CO' : 'en-US'
 const format = new Intl.NumberFormat(language)
 const month = new Intl.DateTimeFormat(language, { month: 'short', timeZone: 'UTC' })
 const downloads = [0, 93, 7841, 16058, 2788, 29528, 26448, 55020, 49838, 57119, 60617, 113136]
 const peak = Math.max(...downloads)
 ---
-<PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main" meta={meta}>
-  <MonoStage label={t('shared.recap')} title="2026.">
-    <p>{copy.intro}</p>
-    <Fragment slot="actions">
-      <a class="mono-pill" href="#npm"><RollText>{copy.start}</RollText><ArrowExchange direction="down" /></a>
-    </Fragment>
-    <StageIndex slot="aside" items={items} label={copy.index} />
-    <Fragment slot="meta"><span>Santiago Molina</span><span>{copy.through}</span></Fragment>
-  </MonoStage>
-  <div class="mono-sheet" data-mono-page-sheet data-ui-curve data-ui-curve-end>
-    <div class="mono-shell" data-recap>
-      {copy.chapters.map((chapter,i)=>(
-        <section id={chapter.id} aria-labelledby={chapter.id+'-heading'} data-chapter>
-          <ScrollReveal animation="rule" aria-hidden="true" data-recap-rule duration="scene" />
-          <div data-recap-count>
-            <p class="mono-kicker"><span class="mono-label">0{i+1} / {chapter.label}</span></p>
-            <p data-figure>{typeof chapter.number==='number'?format.format(chapter.number):chapter.number}</p>
-            <p>{chapter.unit}</p>
-          </div>
-          <div data-recap-story>
-            <h2 id={chapter.id+'-heading'}>{chapter.title}</h2>
-            <p>{chapter.body}</p>
+<PageLayout backdrop="plain" headerVariant="signature" mainClass="recap-main" meta={meta}>
+  <div data-recap class="mono-shell">
+    <div data-stage aria-hidden="true"><canvas></canvas></div>
+    <nav aria-label={copy.index} data-deck>
+      <span data-position aria-hidden="true">01 / 08</span>
+      <div>
+        {stops.map(({id,label},index)=>
+          <a href={`#${id}`} title={label} aria-label={label} aria-current={index===0?'step':undefined}>
+            <span>{index===0?'2026':label}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+    <section id="year" data-scene>
+      <div data-panel>
+        <div data-byline>
+          <Image src={portrait} width={56} height={56} alt="" loading="eager" />
+          <p>Santiago Molina<br/><span>{t('shared.recap')}</span></p>
+        </div>
+        <h1 aria-label={t('shared.recap')}>2026<span>.</span></h1>
+        <p data-lead>{copy.intro}</p>
+        <a class="mono-pill" href="#npm"><RollText>{copy.start}</RollText><ArrowExchange direction="down" /></a>
+      </div>
+    </section>
+    {copy.chapters.map((chapter,i)=>(
+      <section id={chapter.id} aria-labelledby={`${chapter.id}-heading`} data-scene>
+        <div data-panel>
+          <p class="mono-kicker"><span class="mono-label">0{i+1} / {chapter.label}</span></p>
+          <p data-figure>{typeof chapter.number==='number'?format.format(chapter.number):chapter.number}</p>
+          <p data-unit>{chapter.unit}</p>
+          <h2 id={`${chapter.id}-heading`}>{chapter.title}</h2>
+          <p data-lead>{chapter.body}</p>
+          <details>
+            <summary>{chapter.comparison?.title ?? copy.chart}</summary>
             {chapter.id==='npm' && (
               <figure data-recap-chart>
-                <figcaption>{copy.chart}</figcaption>
+                <figcaption class="sr-only">{copy.chart}</figcaption>
                 <ol>
                   {downloads.map((value,index)=>(
                     <li style={`--share:${value/peak}`} title={format.format(value)}>
@@ -67,7 +77,7 @@ const peak = Math.max(...downloads)
             )}
             {chapter.comparison && (
               <figure data-recap-comparison>
-                <figcaption>{chapter.comparison.title}</figcaption>
+                <figcaption class="sr-only">{chapter.comparison.title}</figcaption>
                 <dl>
                   {chapter.comparison.rows.map(row=>(
                     <div style={`--share:${row.value / Math.max(...(chapter.comparison?.rows ?? []).map(point=>point.value))}`}>
@@ -79,18 +89,24 @@ const peak = Math.max(...downloads)
               </figure>
             )}
             <small>{chapter.detail}</small>
+          </details>
             <a data-text-link href={chapter.link.startsWith('/')?localizePath(chapter.link,locale):chapter.link}>
               <span data-text-link-label><RollText>{chapter.action}</RollText></span><ArrowExchange direction="up-right" />
             </a>
           </div>
         </section>
       ))}
-      <section id="goals" data-recap-goals aria-labelledby="goals-heading">
-        <MonoHeading headingId="goals-heading" label={`2027 · ${copy.goals}`} title={copy.next} />
-        <dl>{copy.targets.map(([target,goal])=><div><dt>{target}</dt><dd>{goal}</dd></div>)}</dl>
-        <details><summary>{copy.methodology}</summary><p>{copy.notes}</p></details>
+      <section id="goals" data-scene aria-labelledby="goals-heading">
+        <div data-panel>
+          <p class="mono-kicker"><span class="mono-label">{copy.goals}</span></p>
+          <h2 id="goals-heading">2027<span>.</span></h2>
+          <dl data-targets>{copy.targets.map(([target,goal])=><div><dt>{target}</dt><dd>{goal}</dd></div>)}</dl>
+          <details><summary>{copy.methodology}</summary><p>{copy.notes}</p></details>
+        </div>
       </section>
     </div>
-  </div>
-  <MonoContact />
+  <MonoContact dots />
 </PageLayout>
+<script>
+  import '@/components/pages/recap/story'
+</script>
