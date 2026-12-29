@@ -8,6 +8,49 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const ease = (fraction: number) => fraction * fraction * (3 - 2 * fraction)
 const two = (n: number) => String(n).padStart(2, '0')
 
+// Keep the original offset for a round trip until the reader actually moves.
+// Safari can scroll the document itself while the browser bars change size.
+function readingPosition(scenes: HTMLElement[], signal: AbortSignal, refresh: () => void) {
+  let width = innerWidth
+  let portrait = innerHeight >= width
+  let anchor: { scene: HTMLElement; fraction: number; width: number; y: number } | undefined
+  let restoring = false
+  let timer = 0
+  const resume = () => {
+    clearTimeout(timer)
+    restoring = false
+  }
+  const restore = () => {
+    if (!anchor) return
+    const box = anchor.scene.getBoundingClientRect()
+    const top = anchor.width === innerWidth ? anchor.y : scrollY + box.top + box.height * anchor.fraction - 96
+    window.scrollTo({ top, behavior: 'instant' })
+    refresh()
+  }
+  signal.addEventListener('abort', resume, { once: true })
+  for (const event of ['touchstart', 'wheel', 'keydown', 'hashchange']) {
+    window.addEventListener(event, resume, { passive: true, signal })
+  }
+  return (boxes: DOMRect[]) => {
+    const nextPortrait = innerHeight >= innerWidth
+    const rotated = width !== innerWidth && portrait !== nextPortrait
+    width = innerWidth
+    portrait = nextPortrait
+    if (anchor && rotated) {
+      restoring = true
+      clearTimeout(timer)
+      restore()
+      timer = window.setTimeout(restore, 500)
+    }
+    if (restoring) return
+    const index = boxes.findIndex(rect => rect.top <= 96 && rect.bottom > 96)
+    const scene = scenes[index]
+    const box = boxes[index]
+    anchor =
+      scene && box && scrollY > 0 ? { scene, fraction: (96 - box.top) / box.height, width, y: scrollY } : undefined
+  }
+}
+
 const mount = (root: HTMLElement) => {
   const canvas = root.querySelector('canvas')
   const context = canvas?.getContext('2d')
@@ -23,12 +66,22 @@ const mount = (root: HTMLElement) => {
   const morph = createMorph(context, chart)
   const controller = new AbortController()
   const { signal } = controller
+  const intro = root.querySelector('#year .mono-pill')
+  const deck = root.querySelector('[data-deck]')
   const mobile = createMobileStory(root, scenes, paint)
   let frame = 0
   let active = -1
+  const remember = readingPosition(scenes, signal, () => {
+    // Recenter the chapter strip after its scrollable width changes.
+    active = -1
+    schedule()
+  })
   const draw = () => {
     frame = 0
     const boxes = scenes.map(section => section.getBoundingClientRect())
+    remember(boxes)
+    if (deck && intro)
+      deck.toggleAttribute('data-waiting', intro.getBoundingClientRect().bottom + 12 > deck.getBoundingClientRect().top)
     const current = Math.max(0, boxes.filter(rect => rect.top <= innerHeight * 0.5).length - 1)
     const scene = scenes[current]
     const box = boxes[current]

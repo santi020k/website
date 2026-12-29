@@ -75,7 +75,12 @@
 [data-recap] small {
   color: hsl(var(--ink-soft));
 }
+[data-byline] p {
+  flex: 1 1 0;
+  min-width: 0;
+}
 [data-byline] [data-avatar] {
+  flex: none;
   border-radius: 50%;
   overflow: hidden;
   width: 3.2rem;
@@ -464,6 +469,42 @@ body:has(.recap-main) .maker-footer {
   [data-recap-links] {
     flex-direction: column;
     align-items: start;
+  }
+}
+@media (width < 52rem) and (height >= 34rem) {
+  #year[data-scene] {
+    padding-block: 5.75rem calc(var(--rail) + 1.25rem);
+    align-items: start;
+  }
+  #year h1 {
+    font-size: min(36vw, 20svh, 13rem);
+  }
+  #year [data-panel] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(clamp(7rem, 100svh - 30rem, 9rem), 1fr) auto auto;
+    height: calc(100svh - var(--rail) - 7rem);
+    min-height: min-content;
+    max-height: 53rem;
+  }
+  #year [data-inline-art] {
+    place-self: center;
+    margin: 0;
+    height: 100%;
+    width: auto;
+    max-height: min(72vw, 31svh);
+  }
+  #year [data-lead] {
+    margin-block: 0.75rem 1rem;
+    font-size: clamp(1rem, 2.45svh, 1.25rem);
+  }
+  #year .mono-pill {
+    justify-self: start;
+  }
+}
+@media (width < 52rem), (height < 34rem) {
+  [data-deck][data-waiting]:not(:focus-within) {
+    visibility: hidden;
   }
 }
 @media (height < 34rem) and (width >= 34rem) {
