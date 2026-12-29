@@ -58,7 +58,7 @@ export function createMorph(
     context.restore()
     return dots
   }
-  return (from: string, to: string, progress: number, compact: boolean) => {
+  return (from: string, to: string, progress: number, compact: boolean, weight = 1) => {
     const next = [from, to, compact, document.documentElement.dataset.theme].join('/')
     if (key !== next) {
       pairs = pairDots(capture(from, 0.55, compact), capture(to, 0, compact))
@@ -76,7 +76,7 @@ export function createMorph(
       const { x, y, r, alpha, t } = tween(a, b, progress)
       if (r < 0.06) continue
       context.beginPath()
-      context.arc(x, y, r, 0, 2 * Math.PI)
+      context.arc(x, y, r * weight, 0, 2 * Math.PI)
       context.fillStyle = a.color
       context.globalAlpha = alpha * (a.color === b.color ? 1 : 1 - t)
       context.fill()

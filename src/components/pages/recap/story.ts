@@ -1,5 +1,6 @@
 import { createChartRenderer } from './charts'
 
+import { createFinale } from './finale'
 import { createMorph } from './motion'
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
@@ -45,6 +46,7 @@ const mount = (root: HTMLElement) => {
   const system = matchMedia('(prefers-reduced-motion: reduce)')
   const page = document.documentElement
   const paint = createChartRenderer(canvas)
+  const finale = createFinale(root, paint)
   const chart = paint.bind(null, context)
   const morph = createMorph(context, chart)
   const controller = new AbortController()
@@ -74,6 +76,7 @@ const mount = (root: HTMLElement) => {
     }
     const bounds = canvas.getBoundingClientRect()
     const reduce = system.matches || page.dataset.uiMotion === 'reduce'
+    finale?.(bounds, reduce)
     if (!bounds.width) {
       inline ??= scenes.map((section, i) => inlineRenderer(paint, section, scenes[i - 1]))
       for (const render of inline) render(reduce)

@@ -1,4 +1,5 @@
 import { expect, it as test } from 'vitest'
+import { finaleProgress } from '../finale'
 import { pairDots, tween } from '../motion'
 
 const grid = (size: number) =>
@@ -29,4 +30,13 @@ test('scrubbing back returns to the same coordinates', () => {
   expect(middle.x).toBeLessThan(a.x)
   expect(sample(1)).toMatchObject({ x: b.x, y: b.y, r: b.r })
   expect(sample(0.5)).toEqual(middle)
+})
+
+test('the closing morph stays reversible and settles even on tall screens', () => {
+  expect(finaleProgress(950, 1000, 1200)).toBe(0)
+  expect(finaleProgress(570, 1000, 800)).toBeCloseTo(0.5)
+  expect(finaleProgress(220, 1000, 450)).toBe(1)
+  expect(finaleProgress(1080, 1500, 300)).toBeCloseTo(0.5)
+  expect(finaleProgress(780, 1500, 0)).toBe(1)
+  expect(finaleProgress(1080, 1500, 300)).toBeCloseTo(0.5)
 })

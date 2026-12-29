@@ -271,6 +271,24 @@
   margin-top: 2rem;
 }
 
+[data-finale] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 600px;
+  height: 500px;
+  transform-origin: top left;
+  z-index: 2;
+  pointer-events: none;
+}
+[data-recap][data-ending] :is([data-stage] canvas, #goals canvas) {
+  visibility: hidden;
+}
+[data-deck]:not(:focus-within) {
+  opacity: var(--deck-opacity, 1);
+}
+[data-recap][data-ending] [data-deck]:not(:focus-within) {
+  pointer-events: none;
+}
 [data-recap-close] {
   border-radius: 50% 50% 0 0 / 5vw 5vw 0 0;
   background: var(--color-mono-night);
@@ -425,12 +443,12 @@ body:has(.recap-main) .maker-footer {
     outline-offset: -2px;
   }
   [data-recap-close] .mono-shell {
-    padding-block: 5rem 48vw;
+    padding-block: min(62vw, 26rem) 4rem;
   }
   [data-recap-close] .mono-shell > svg {
-    width: 100%;
-    right: 0;
-    bottom: -6vw;
+    width: min(100%, 44rem);
+    inset: 0 0 auto;
+    margin-inline: auto;
   }
   [data-recap-close] h2 {
     font-size: 14vw;
@@ -470,8 +488,7 @@ body:has(.recap-main) .maker-footer {
   }
   [data-recap-close] .mono-shell > svg {
     width: 48%;
-    right: -4%;
-    bottom: 0;
+    inset: auto -4% 0 auto;
   }
   [data-recap-close] h2 {
     font-size: 9vw;

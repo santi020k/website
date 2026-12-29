@@ -108,13 +108,14 @@ const peak = Math.max(...downloads)
         <div data-panel>
           <p class="mono-kicker"><span class="mono-label">{copy.goals}</span></p>
           <h2 id="goals-heading">2027<span>.</span></h2>
-          <canvas data-inline-art width="600" height="500" aria-hidden="true"></canvas>
           <dl data-targets>{copy.targets.map(([target,goal])=><div><dt>{target}</dt><dd>{goal}</dd></div>)}</dl>
           <details><summary>{copy.methodology}</summary><p>{copy.notes}</p></details>
+          <canvas data-inline-art width="600" height="500" aria-hidden="true"></canvas>
         </div>
       </section>
     </div>
   </div>
+  <canvas data-finale aria-hidden="true" hidden></canvas>
   <section data-recap-close aria-labelledby="recap-contact-heading">
     <div class="mono-shell">
       <svg aria-hidden="true" viewBox="0 0 700 400" fill="none" stroke="currentColor" stroke-linecap="round">
