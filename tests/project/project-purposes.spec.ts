@@ -14,6 +14,7 @@ const publishedGroups = [
       'pawl',
       'quality',
       'tilde',
+      'way',
       'vdiff',
       'commitprompt',
       'santi020k-theme',

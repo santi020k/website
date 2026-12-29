@@ -27,6 +27,9 @@ const createBuild = async () => {
     ['es/offline/index.html', '<h1>Sin conexión</h1>'],
     ['_astro/main.js', 'import("./nested/controls.js")'],
     ['_astro/nested/controls.js', 'console.log("ready")'],
+    ['_astro/kanban.abc123.js', 'unused board'],
+    ['_astro/seat-map.abc123.js', 'unused seat map'],
+    ['_astro/voice-recorder.abc123.js', 'unused recorder'],
     ['_astro/phone-input.abc123.js', 'unused phone input'],
     ['_astro/phone-formatting.def456.js', 'unused phone formatting'],
     ['_astro/co.generated.ghi789.js', 'unused phone flag'],
@@ -53,7 +56,7 @@ afterEach(async () => {
 })
 
 describe('offline worker build', () => {
-  test('includes code, nested chunks, styles and the interface font while excluding images, on-demand fonts, unused phone chunks and archives', async () => {
+  test('includes code, nested chunks, styles and the interface font while excluding images, on-demand fonts, unused Lumen chunks and archives', async () => {
     const root = await createBuild()
     const result = await generateOfflineWorker(root)
 

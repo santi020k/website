@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url'
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url))
 const assetsMarker = 'const BUILD_ASSETS = []'
 const revisionMarker = "const BUILD_REVISION = 'development'"
-// Unused lazy chunks emitted by @santi020k/lumen-astro/runtime that no page loads: the phone
-// field, its number formatting, and one `<country>.generated` chunk per phone flag.
-const unusedAssetPattern = /(?:^|\/)(?:phone-(?:input|formatting)|[a-z]{2}\.generated)\.[^/]+\.js$/u
+// Unused lazy chunks emitted by @santi020k/lumen-astro/runtime that no page loads: Kanban, seat maps,
+// voice recording, phone fields, number formatting and one generated chunk per phone flag.
+const unusedAssetPattern =
+  /(?:^|\/)(?:kanban|seat-map|voice-recorder|phone-(?:input|formatting)|[a-z]{2}\.generated)\.[^/]+\.js$/u
 
 // Faces the home and offline pages never draw: Lumen's own Inter, which the site's Inter replaces,
 // the italic that articles use, and Montserrat, the fallback for other scripts. The worker caches
