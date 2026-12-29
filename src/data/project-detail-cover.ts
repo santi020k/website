@@ -47,6 +47,8 @@ import Tilde from '@/assets/screens/tilde-home.webp'
 import TildePhone from '@/assets/screens/tilde-phone.webp'
 import Vdiff from '@/assets/screens/vdiff-home.webp'
 import VdiffPhone from '@/assets/screens/vdiff-phone.webp'
+import Way from '@/assets/screens/way-home.webp'
+import WayPhone from '@/assets/screens/way-phone.webp'
 import EslintConfig from '@/content/project/eslint-config-santi020k/npm.webp'
 import PostLensEditor from '@/content/project/postlens/preview-editor.webp'
 import VoidHome from '@/content/project/void/home.webp'
@@ -390,6 +392,19 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
         src: VdiffPhone,
         en: 'The light mobile layout places the blog comparison below the introduction.',
         es: 'En la vista móvil clara, la comparación del blog aparece debajo de la introducción.'
+      }
+    }
+  ],
+  [
+    'way',
+    {
+      src: Way,
+      en: 'The Way handbook opens with “How we build” beside a violet sun and a mountain drawn in contour lines.',
+      es: 'El manual de Way abre con «How we build» junto a un sol violeta y una montaña dibujada con curvas de nivel.',
+      companion: {
+        src: WayPhone,
+        en: 'The light mobile page places the mountain below the links to the guide and agent setup.',
+        es: 'En la vista móvil clara, la montaña aparece debajo de los enlaces a la guía y a la configuración del agente.'
       }
     }
   ],

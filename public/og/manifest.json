@@ -146,8 +146,8 @@
           "height": 630,
           "output": "pages/portfolio.webp",
           "primary": true,
-          "url": "/og/pages/portfolio.webp?v=c8e62c25b65a",
-          "version": "c8e62c25b65a",
+          "url": "/og/pages/portfolio.webp?v=4d8dc86f3c20",
+          "version": "4d8dc86f3c20",
           "width": 1200
         }
       ],
@@ -2875,6 +2875,32 @@
       "pathname": "/portfolio/void/",
       "title": "Void.GG"
     },
+    "/portfolio/way/": {
+      "alt": "Way — Santiago Molina",
+      "description": "I built Way to share my engineering standards across repositories. The same catalog powers the handbook I read and the skills I install for Codex and Claude Code.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/way-logo.webp",
+          "primary": true,
+          "url": "/og/portfolio/way-logo.webp?v=37d3e12dd1a7",
+          "version": "37d3e12dd1a7",
+          "width": 1200
+        },
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "portfolio/way.webp",
+          "primary": false,
+          "url": "/og/portfolio/way.webp?v=37d3e12dd1a7",
+          "version": "37d3e12dd1a7",
+          "width": 1200
+        }
+      ],
+      "pathname": "/portfolio/way/",
+      "title": "Way"
+    },
     "/portfolio/workscene/": {
       "alt": "Workscene — Santiago Molina",
       "description": "A native macOS app that groups windows into project workspaces and focused scenes, then restores the right windows, apps, and layouts on every switch.",
@@ -2987,8 +3013,8 @@
           "height": 630,
           "output": "pages/technologies--Astro.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Astro.webp?v=3498dd55c889",
-          "version": "3498dd55c889",
+          "url": "/og/pages/technologies--Astro.webp?v=3622384b4e66",
+          "version": "3622384b4e66",
           "width": 1200
         }
       ],
@@ -3038,8 +3064,8 @@
           "height": 630,
           "output": "pages/technologies--TypeScript.webp",
           "primary": true,
-          "url": "/og/pages/technologies--TypeScript.webp?v=868d0e47243f",
-          "version": "868d0e47243f",
+          "url": "/og/pages/technologies--TypeScript.webp?v=cb54841dd282",
+          "version": "cb54841dd282",
           "width": 1200
         }
       ],
@@ -3157,8 +3183,8 @@
           "height": 630,
           "output": "pages/technologies--pnpm.webp",
           "primary": true,
-          "url": "/og/pages/technologies--pnpm.webp?v=f3661fa8161e",
-          "version": "f3661fa8161e",
+          "url": "/og/pages/technologies--pnpm.webp?v=55bfd6233039",
+          "version": "55bfd6233039",
           "width": 1200
         }
       ],
@@ -3293,8 +3319,8 @@
           "height": 630,
           "output": "pages/technologies--Node.js.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Node.js.webp?v=4a2994896412",
-          "version": "4a2994896412",
+          "url": "/og/pages/technologies--Node.js.webp?v=72414096988b",
+          "version": "72414096988b",
           "width": 1200
         }
       ],
@@ -3395,8 +3421,8 @@
           "height": 630,
           "output": "pages/technologies--Open~20Source.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Open~20Source.webp?v=acc8b67187f8",
-          "version": "acc8b67187f8",
+          "url": "/og/pages/technologies--Open~20Source.webp?v=0ad9f6acea03",
+          "version": "0ad9f6acea03",
           "width": 1200
         }
       ],
@@ -3582,8 +3608,8 @@
           "height": 630,
           "output": "pages/technologies--Git.webp",
           "primary": true,
-          "url": "/og/pages/technologies--Git.webp?v=3fb1a3013fe4",
-          "version": "3fb1a3013fe4",
+          "url": "/og/pages/technologies--Git.webp?v=2117dd39f425",
+          "version": "2117dd39f425",
           "width": 1200
         }
       ],
@@ -3888,8 +3914,8 @@
           "height": 630,
           "output": "pages/es--portfolio.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio.webp?v=eb0d8c27c6de",
-          "version": "eb0d8c27c6de",
+          "url": "/og/pages/es--portfolio.webp?v=b16be520370f",
+          "version": "b16be520370f",
           "width": 1200
         }
       ],
@@ -6293,6 +6319,23 @@
       "pathname": "/es/portfolio/void/",
       "title": "Void.GG · Español"
     },
+    "/es/portfolio/way/": {
+      "alt": "Way · Español — Santiago Molina",
+      "description": "Creé Way para compartir mis estándares de ingeniería entre repositorios. El manual que consulto y las habilidades que instalo en Codex y Claude Code parten del mismo catálogo.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--portfolio--way.webp",
+          "primary": true,
+          "url": "/og/pages/es--portfolio--way.webp?v=2772be8593f8",
+          "version": "2772be8593f8",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/portfolio/way/",
+      "title": "Way · Español"
+    },
     "/es/portfolio/workscene/": {
       "alt": "Workscene · Español — Santiago Molina",
       "description": "Una aplicación nativa para macOS que agrupa ventanas en espacios de trabajo por proyecto y recupera las ventanas, aplicaciones y distribuciones correctas.",
@@ -6387,8 +6430,8 @@
           "height": 630,
           "output": "pages/es--technologies--astro.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--astro.webp?v=8e49e29931ef",
-          "version": "8e49e29931ef",
+          "url": "/og/pages/es--technologies--astro.webp?v=24afc487c831",
+          "version": "24afc487c831",
           "width": 1200
         }
       ],
@@ -6438,8 +6481,8 @@
           "height": 630,
           "output": "pages/es--technologies--typescript.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--typescript.webp?v=c4b3d7146f3d",
-          "version": "c4b3d7146f3d",
+          "url": "/og/pages/es--technologies--typescript.webp?v=30bf734d0b86",
+          "version": "30bf734d0b86",
           "width": 1200
         }
       ],
@@ -6557,8 +6600,8 @@
           "height": 630,
           "output": "pages/es--technologies--pnpm.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--pnpm.webp?v=083de6a7337c",
-          "version": "083de6a7337c",
+          "url": "/og/pages/es--technologies--pnpm.webp?v=bf57e25c35da",
+          "version": "bf57e25c35da",
           "width": 1200
         }
       ],
@@ -6693,8 +6736,8 @@
           "height": 630,
           "output": "pages/es--technologies--node-js.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--node-js.webp?v=684356804ad5",
-          "version": "684356804ad5",
+          "url": "/og/pages/es--technologies--node-js.webp?v=5f7d0676c853",
+          "version": "5f7d0676c853",
           "width": 1200
         }
       ],
@@ -6795,8 +6838,8 @@
           "height": 630,
           "output": "pages/es--technologies--open-source.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--open-source.webp?v=2d342aefcded",
-          "version": "2d342aefcded",
+          "url": "/og/pages/es--technologies--open-source.webp?v=dbb26bb86088",
+          "version": "dbb26bb86088",
           "width": 1200
         }
       ],
@@ -6982,8 +7025,8 @@
           "height": 630,
           "output": "pages/es--technologies--git.webp",
           "primary": true,
-          "url": "/og/pages/es--technologies--git.webp?v=e755241271a9",
-          "version": "e755241271a9",
+          "url": "/og/pages/es--technologies--git.webp?v=ffd592e42e4f",
+          "version": "ffd592e42e4f",
           "width": 1200
         }
       ],
