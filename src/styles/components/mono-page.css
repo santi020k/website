@@ -410,6 +410,10 @@
   }
 }
 
+[data-stage-index][data-mobile-rows] [data-arrow-exchange] {
+  display: none;
+}
+
 @container mono-stage (width < 52rem) {
   [data-mono-stage-grid],
   [data-mono-stage-intro] {
@@ -452,6 +456,20 @@
     display: flex;
     flex-wrap: wrap;
     column-gap: calc(1.25 * var(--u));
+  }
+  /* Long chapter names get a full touch row, with a consistent cue at the far edge. */
+  [data-stage-index][data-mobile-rows] ol {
+    display: block;
+    margin-bottom: 1rem;
+  }
+  [data-stage-index][data-mobile-rows] a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    border-bottom: 1px solid hsl(var(--line));
+  }
+  [data-stage-index][data-mobile-rows] [data-arrow-exchange] {
+    display: inline-flex;
   }
 }
 

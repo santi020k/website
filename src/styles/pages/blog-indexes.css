@@ -208,23 +208,13 @@
   letter-spacing: -0.01em;
   text-decoration: none;
   overflow-wrap: anywhere;
+  /* The pills are a Lumen RevealGroup's items. Lumen's --ui-reveal-transition keeps their rise
+     beside this colour transition while the reveal is bound. */
   transition:
     background-color 240ms ease,
     color 240ms ease,
-    box-shadow 240ms ease;
-}
-
-/* The pills are a Lumen RevealGroup's items, which rise on a transition of their own. This page's
-   colour transition outranks Lumen's layered one, so list the rise beside it. */
-@media (prefers-reduced-motion: no-preference) {
-  .ui-reveal-group[data-ui-scroll-reveal-bound="true"] > [data-blog-chip] {
-    transition:
-      opacity var(--ui-motion-duration) var(--ui-ease-emphasized) var(--ui-reveal-start),
-      transform var(--ui-motion-duration) var(--ui-ease-emphasized) var(--ui-reveal-start),
-      background-color 240ms ease,
-      color 240ms ease,
-      box-shadow 240ms ease;
-  }
+    box-shadow 240ms ease,
+    var(--ui-reveal-transition, opacity 0s);
 }
 
 [data-blog-chip-count] {

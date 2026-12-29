@@ -5,6 +5,7 @@
  * chapters uses this one; the entries stand under the marks on desktop and wrap on phones.
  * Styles live with the stage in styles/components/mono-page.css.
  */
+import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
 interface StageIndexItem {
@@ -22,15 +23,16 @@ interface StageIndexItem {
 }
 
 interface Props {
+  mobileRows?: boolean
   items: readonly StageIndexItem[]
   /** The navigation landmark's name. */
   label: string
 }
 
-const { items, label } = Astro.props
+const { items, label, mobileRows = false } = Astro.props
 ---
 
-<nav aria-label={label} data-stage-index>
+<nav aria-label={label} data-stage-index data-mobile-rows={mobileRows ? '' : undefined}>
   <ol>
     {items.map(({ count, countLabel, current, detail, href, label: itemLabel, lang }, index) => (
       <li>
@@ -38,6 +40,7 @@ const { items, label } = Astro.props
           <span aria-hidden="true" data-stage-index-number>({String(index + 1).padStart(2, '0')})</span>
           <span data-stage-index-label lang={lang}><RollText>{itemLabel}</RollText>{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}{countLabel && <span class="sr-only">{detail ? `${countLabel},` : countLabel}</span>}</span>
           {detail && <span data-stage-index-detail>{detail}</span>}
+          {mobileRows && <ArrowExchange direction="down" size="sm" />}
         </a>
       </li>
     ))}

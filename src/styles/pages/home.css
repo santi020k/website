@@ -113,8 +113,9 @@
 }
 
 [data-mono-hero-disciplines] {
-  grid-column: 1 / 3;
+  grid-column: 1;
   grid-row: 1;
+  align-self: start;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -126,6 +127,18 @@
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: -0.01em;
+}
+
+/* Give the specialties the width of the first guide column and room to scan. */
+@container home-hero (width >= 44rem) {
+  [data-mono-hero-disciplines] li {
+    padding-block: calc(0.375 * var(--u));
+    font-size: calc(0.9375 * var(--u));
+    line-height: 1.4;
+  }
+  [data-mono-hero-disciplines] li + li {
+    border-top: 1px solid hsl(var(--line));
+  }
 }
 
 [data-mono-hero-intro] {
@@ -343,9 +356,6 @@
 @container home-hero (width < 56rem) {
   [data-mono-hero-grid] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  [data-mono-hero-disciplines] {
-    grid-column: 1;
   }
   [data-mono-hero-intro] {
     grid-column: 2;

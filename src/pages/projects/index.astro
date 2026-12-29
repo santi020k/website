@@ -149,6 +149,7 @@ const projectsListSchema = createProjectCollectionSchema(
       )}
     </Fragment>
     <StageIndex
+      mobileRows
       slot="aside"
       items={purposeGroups.map(group => ({
         count: group.projects.length,

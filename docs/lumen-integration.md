@@ -1,12 +1,14 @@
 # Lumen UI integration
 
-The current website uses **Lumen 7.1.0 with one local Core patch**. Run
-`pnpm install --frozen-lockfile` at the repository root. The lockfile and patch supply
-everything the site needs, including motion features from the 7.2 release branch.
+The current website uses **Lumen 7.2.0 without local patches**. Run
+`pnpm install --frozen-lockfile` at the repository root. The three archives in `vendor/lumen/` were packed with
+`pnpm pack` from Lumen's `release/v7.2.0` at `a251fd89a` before npm publication.
+When 7.2.0 is available on npm, remove the three file overrides and archives together,
+refresh the lockfile and repeat the upgrade checks below. The packages supply
+everything the site needs, including the reveal catch-up after fast jumps, the `SplitText`
+heading effects, curved sheet edges and `--ui-reveal-transition`.
 You can develop the site without a local Lumen checkout.
-
-**Keep the Core backport on 7.1.** The reveal fixes, heading effects and
-contact interaction depend on 7.2 behavior. [Check each patch before removing it](#upgrade-checks).
+Before adding a patch for a future release, see the [upgrade checks](#upgrade-checks).
 
 | If you are changing… | Start here |
 | --- | --- |
@@ -64,7 +66,7 @@ See [theming](theming.md) for palette, font and storage ownership.
 
 | Consumer | Catalog and version | Keep separate |
 | --- | --- | --- |
-| Current website | `lumen7` at 7.1.0 | The CLI is a development dependency. Astro and Core ship with the site. |
+| Current website | `lumen7` at 7.2.0 | The CLI is a development dependency. Astro and Core ship with the site. |
 | Frozen `apps/v5` | `lumen5` at 5.3.0 | Preserve the Core patch and legacy imports. |
 | Motion studio | `motion` at 4.4.0 | Preserve its compatibility patch. |
 
@@ -73,16 +75,18 @@ The motion preference helper reads the public Core pause state and listens for i
 
 ## Upgrade checks
 
-**Remove each patch only when its replacement covers the behavior below.** The
-[workspace configuration](../pnpm-workspace.yaml) pins the packages and the
-[lockfile](../pnpm-lock.yaml) records which patches pnpm applies.
+The [workspace configuration](../pnpm-workspace.yaml) pins the packages and the
+[lockfile](../pnpm-lock.yaml) records which patches pnpm applies. The current site carries
+no Lumen patch. When an upgrade changes the behavior below, check it before release.
 
-| Patch | What to verify in the replacement |
+| Behavior | What to verify |
 | --- | --- |
-| [Core 7.1.0](../patches/@santi020k__lumen-core@7.1.0.patch) | Partial reveals after jumps, heading effects, pointer handling, curved edges and composable transitions. |
+| Reveals | A fast jump to contact shows the partly visible card. Ordinary scrolling keeps the entrances. |
+| Headings | `SplitText` effects play, and presses pass through the decorative letters. |
+| Edges and transitions | Curved sheet edges flatten on scroll, and revealed pills keep their hover colors. |
 
-1. Compare the published package contents with the patch files. If a release covers only
-   part of a patch, carry the remaining changes forward against the new version.
+1. If a release needs a local fix, add one patch for the current version, list what its
+   replacement must cover and carry any remaining changes forward on later versions.
 2. Update the three `lumen7` pins and corresponding `minimumReleaseAgeExclude` entries.
    Keep the archived versions and unrelated patches intact. Update `patchedDependencies`,
    refresh the lockfile with `pnpm install` and verify a frozen install.
@@ -472,7 +476,7 @@ Use these sections to find the code for [search](#header-actions-and-search),
 - Each standalone article figure uses Lumen's `data-ui-scroll-cue` contract. Lumen shows a footer
   and accessible description only on horizontal overflow, cleans up on Astro navigation and keeps
   other descriptions.
-- The patched scroll cue controller measures every cue before changing any and skips writes that
+- The scroll cue controller measures every cue before changing any and skips writes that
   change nothing, so a code-heavy article pays for one layout on load. It measures again on the
   font `loadingdone` event. `document.fonts.ready` would force a style pass on every page. Keep this
   font handling until an upstream release includes it.
