@@ -93,6 +93,10 @@ jobs:
     runs-on: ubuntu-latest
     # Lint, type checks and tests cover the current site, the v5 archive and the motion studio.
     timeout-minutes: 45
+    env:
+      TURBO_CACHE: ${{ github.event_name == 'pull_request' && 'local:rw,remote:r' || 'local:rw,remote:rw' }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     steps:
       # A blobless clone keeps the full commit graph, which Astro Doctor compares, without
       # downloading every historical image; Git fetches older file contents on demand.
@@ -119,7 +123,7 @@ jobs:
           node-version: 24.x
           # Archive and motion lint and type-check results are Turbo tasks; an unchanged
           # app replays its recorded result instead of running again.
-          task-cache-path: .turbo/cache
+          task-cache-path: ${{ (env.TURBO_TOKEN == '' || env.TURBO_TEAM == '') && '.turbo/cache' || '' }}
           task-cache-key: static
 
       # `test:ci` runs `quality stack check` to hold the archived Lumen pins.
@@ -156,6 +160,10 @@ jobs:
     runs-on: ubuntu-latest
     # The assembled build compiles the current site, the v5 archive and the motion studio, and unpacks the frozen v1–v4 builds.
     timeout-minutes: 45
+    env:
+      TURBO_CACHE: ${{ github.event_name == 'pull_request' && 'local:rw,remote:r' || 'local:rw,remote:rw' }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     steps:
       # Page dates come from Git history, so keep the full commit graph without old blobs.
       - name: Check out source
@@ -180,6 +188,7 @@ jobs:
           echo "QUALITY_TASK_RUNTIME=$node_version-$pnpm_version-$platform" >> "$GITHUB_ENV"
 
       - name: Restore archive task cache
+        if: env.TURBO_TOKEN == '' || env.TURBO_TEAM == ''
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: .turbo/cache
