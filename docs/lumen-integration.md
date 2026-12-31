@@ -1,10 +1,11 @@
 # Lumen UI integration
 
 The current website uses **Lumen 7.2.0 without local patches**. Run
-`pnpm install --frozen-lockfile` at the repository root. The three archives in `vendor/lumen/` were packed with
-`pnpm pack` from Lumen's `release/v7.2.0` at `a251fd89a` before npm publication.
-When 7.2.0 is available on npm, remove the three file overrides and archives together,
-refresh the lockfile and repeat the upgrade checks below. The packages supply
+`pnpm install --frozen-lockfile` at the repository root. `@santi020k/lumen`,
+`@santi020k/lumen-astro` and `@santi020k/lumen-core` come from the npm registry at the exact
+versions in the `lumen7` catalog of `pnpm-workspace.yaml`, with no overrides or local archives.
+To upgrade, change the three catalog pins together, refresh the lockfile and repeat the upgrade
+checks below. The packages supply
 everything the site needs, including the reveal catch-up after fast jumps, the `SplitText`
 heading effects, curved sheet edges and `--ui-reveal-transition`.
 You can develop the site without a local Lumen checkout.
