@@ -191,10 +191,10 @@ test('field guides keep the title wide beside their description and their fragme
   expect(sectionBounds.y).toBeGreaterThanOrEqual(nav.y + nav.height - 0.5)
 })
 
-for (const theme of ['light', 'dark'] as const) {
-  test(`recovery pages preserve clear actions and readable cards in ${theme}`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: theme })
-    for (const route of ['/404/', '/offline/']) {
+for (const route of ['/404/', '/offline/']) {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`recovery page ${route} preserves clear actions and readable cards in ${theme}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: theme })
       for (const width of [320, 390, 768, 1024, 1440]) {
         for (const size of [100, 200]) {
           await page.setViewportSize({ width, height: 1000 })
@@ -237,8 +237,8 @@ for (const theme of ['light', 'dark'] as const) {
         }
       }
       await expectNoUnexpectedAccessibilityViolations(page)
-    }
-  })
+    })
+  }
 }
 
 test('offline support shares the desktop introduction and stacks beneath it on mobile', async ({ page }) => {
