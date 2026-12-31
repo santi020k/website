@@ -95,8 +95,8 @@
           "height": 630,
           "output": "pages/blog.webp",
           "primary": true,
-          "url": "/og/pages/blog.webp?v=b58a6be2b6e1",
-          "version": "b58a6be2b6e1",
+          "url": "/og/pages/blog.webp?v=7c202e03c7ee",
+          "version": "7c202e03c7ee",
           "width": 1200
         }
       ],
@@ -1225,6 +1225,23 @@
       "pathname": "/blog/run-repo-on-mac-with-silo-dxmt/",
       "title": "How I Got R.E.P.O. Running on Mac Without Whisky"
     },
+    "/blog/sharing-a-lumen-dots-scene/": {
+      "alt": "What goes into a Lumen Dots share link? — Santiago Molina",
+      "description": "Hide the fireflies in Dot Studio, share the scene and open it again. Where they end up explains why I built two ways to save the same work.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "blog/sharing-a-lumen-dots-scene.webp",
+          "primary": true,
+          "url": "/og/blog/sharing-a-lumen-dots-scene.webp?v=0905871c3c06",
+          "version": "0905871c3c06",
+          "width": 1200
+        }
+      ],
+      "pathname": "/blog/sharing-a-lumen-dots-scene/",
+      "title": "What goes into a Lumen Dots share link?"
+    },
     "/blog/shipping-macos-tools-with-a-homebrew-tap/": {
       "alt": "Shipping macOS tools with a personal Homebrew tap — Santiago Molina",
       "description": "How I separated product code from distribution metadata and turned signed terminal releases into familiar Homebrew install and upgrade commands.",
@@ -1404,8 +1421,8 @@
           "height": 630,
           "output": "pages/blog--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--2.webp?v=5d524ea19199",
-          "version": "5d524ea19199",
+          "url": "/og/pages/blog--2.webp?v=007053663fcb",
+          "version": "007053663fcb",
           "width": 1200
         }
       ],
@@ -1421,8 +1438,8 @@
           "height": 630,
           "output": "pages/blog--3.webp",
           "primary": true,
-          "url": "/og/pages/blog--3.webp?v=e9cdd1e085ba",
-          "version": "e9cdd1e085ba",
+          "url": "/og/pages/blog--3.webp?v=feb0adfae605",
+          "version": "feb0adfae605",
           "width": 1200
         }
       ],
@@ -1438,8 +1455,8 @@
           "height": 630,
           "output": "pages/blog--4.webp",
           "primary": true,
-          "url": "/og/pages/blog--4.webp?v=6313e95b526a",
-          "version": "6313e95b526a",
+          "url": "/og/pages/blog--4.webp?v=b0ecadb3843b",
+          "version": "b0ecadb3843b",
           "width": 1200
         }
       ],
@@ -1455,8 +1472,8 @@
           "height": 630,
           "output": "pages/blog--5.webp",
           "primary": true,
-          "url": "/og/pages/blog--5.webp?v=c2dbcae8535f",
-          "version": "c2dbcae8535f",
+          "url": "/og/pages/blog--5.webp?v=36c1bfa18faf",
+          "version": "36c1bfa18faf",
           "width": 1200
         }
       ],
@@ -1472,8 +1489,8 @@
           "height": 630,
           "output": "pages/blog--6.webp",
           "primary": true,
-          "url": "/og/pages/blog--6.webp?v=258f48d133b9",
-          "version": "258f48d133b9",
+          "url": "/og/pages/blog--6.webp?v=e8158fae8662",
+          "version": "e8158fae8662",
           "width": 1200
         }
       ],
@@ -1625,8 +1642,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools.webp?v=ba77f9ec73e9",
-          "version": "ba77f9ec73e9",
+          "url": "/og/pages/blog--tags--developer-tools.webp?v=b6c121a7c986",
+          "version": "b6c121a7c986",
           "width": 1200
         }
       ],
@@ -1642,8 +1659,8 @@
           "height": 630,
           "output": "pages/blog--tags--developer-tools--2.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--developer-tools--2.webp?v=d6332244e527",
-          "version": "d6332244e527",
+          "url": "/og/pages/blog--tags--developer-tools--2.webp?v=018f04362f29",
+          "version": "018f04362f29",
           "width": 1200
         }
       ],
@@ -1727,8 +1744,8 @@
           "height": 630,
           "output": "pages/blog--tags--frontend.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--frontend.webp?v=6719fb2ba055",
-          "version": "6719fb2ba055",
+          "url": "/og/pages/blog--tags--frontend.webp?v=f203d5535904",
+          "version": "f203d5535904",
           "width": 1200
         }
       ],
@@ -1778,8 +1795,8 @@
           "height": 630,
           "output": "pages/blog--tags--javascript.webp",
           "primary": true,
-          "url": "/og/pages/blog--tags--javascript.webp?v=7925517b42a9",
-          "version": "7925517b42a9",
+          "url": "/og/pages/blog--tags--javascript.webp?v=c7b80946f7a7",
+          "version": "c7b80946f7a7",
           "width": 1200
         }
       ],
@@ -2355,8 +2372,8 @@
           "height": 630,
           "output": "portfolio/lumen-dots-logo.webp",
           "primary": true,
-          "url": "/og/portfolio/lumen-dots-logo.webp?v=6d6b64e57dcd",
-          "version": "6d6b64e57dcd",
+          "url": "/og/portfolio/lumen-dots-logo.webp?v=7782ba994f15",
+          "version": "7782ba994f15",
           "width": 1200
         },
         {
@@ -2364,8 +2381,8 @@
           "height": 630,
           "output": "portfolio/lumen-dots.webp",
           "primary": false,
-          "url": "/og/portfolio/lumen-dots.webp?v=6d6b64e57dcd",
-          "version": "6d6b64e57dcd",
+          "url": "/og/portfolio/lumen-dots.webp?v=7782ba994f15",
+          "version": "7782ba994f15",
           "width": 1200
         }
       ],
@@ -3906,8 +3923,8 @@
           "height": 630,
           "output": "pages/es--blog.webp",
           "primary": true,
-          "url": "/og/pages/es--blog.webp?v=099b89e77c2e",
-          "version": "099b89e77c2e",
+          "url": "/og/pages/es--blog.webp?v=c6f07adc49ce",
+          "version": "c6f07adc49ce",
           "width": 1200
         }
       ],
@@ -5036,6 +5053,23 @@
       "pathname": "/es/blog/run-repo-on-mac-with-silo-dxmt/",
       "title": "Cómo logré ejecutar R.E.P.O. en Mac sin Whisky · Español"
     },
+    "/es/blog/sharing-a-lumen-dots-scene/": {
+      "alt": "¿Qué incluye un enlace de Lumen Dots? · Español — Santiago Molina",
+      "description": "Oculta las luciérnagas en Dot Studio, comparte la escena y vuelve a abrirla. Lo que pasa con esa capa explica por qué separé las opciones de guardar y compartir.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "pages/es--blog--sharing-a-lumen-dots-scene.webp",
+          "primary": true,
+          "url": "/og/pages/es--blog--sharing-a-lumen-dots-scene.webp?v=b5e89463ddb3",
+          "version": "b5e89463ddb3",
+          "width": 1200
+        }
+      ],
+      "pathname": "/es/blog/sharing-a-lumen-dots-scene/",
+      "title": "¿Qué incluye un enlace de Lumen Dots? · Español"
+    },
     "/es/blog/shipping-macos-tools-with-a-homebrew-tap/": {
       "alt": "Distribuir herramientas para macOS con un tap personal de Homebrew · Español — Santiago Molina",
       "description": "Cómo separé el código del producto de los metadatos de distribución y convertí versiones firmadas de la terminal en comandos conocidos de Homebrew.",
@@ -5215,8 +5249,8 @@
           "height": 630,
           "output": "pages/es--blog--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--2.webp?v=fb6d85c5e9ac",
-          "version": "fb6d85c5e9ac",
+          "url": "/og/pages/es--blog--2.webp?v=58912c07dc70",
+          "version": "58912c07dc70",
           "width": 1200
         }
       ],
@@ -5232,8 +5266,8 @@
           "height": 630,
           "output": "pages/es--blog--3.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--3.webp?v=41747fb514f8",
-          "version": "41747fb514f8",
+          "url": "/og/pages/es--blog--3.webp?v=c46fe22a2097",
+          "version": "c46fe22a2097",
           "width": 1200
         }
       ],
@@ -5249,8 +5283,8 @@
           "height": 630,
           "output": "pages/es--blog--4.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--4.webp?v=dd449e2d3396",
-          "version": "dd449e2d3396",
+          "url": "/og/pages/es--blog--4.webp?v=6e3d90e38b63",
+          "version": "6e3d90e38b63",
           "width": 1200
         }
       ],
@@ -5266,8 +5300,8 @@
           "height": 630,
           "output": "pages/es--blog--5.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--5.webp?v=0f4937d97c3a",
-          "version": "0f4937d97c3a",
+          "url": "/og/pages/es--blog--5.webp?v=11ba38886f03",
+          "version": "11ba38886f03",
           "width": 1200
         }
       ],
@@ -5283,8 +5317,8 @@
           "height": 630,
           "output": "pages/es--blog--6.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--6.webp?v=1597d9d4a25d",
-          "version": "1597d9d4a25d",
+          "url": "/og/pages/es--blog--6.webp?v=c3dc2dad3405",
+          "version": "c3dc2dad3405",
           "width": 1200
         }
       ],
@@ -5436,8 +5470,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=2dcf90e2984b",
-          "version": "2dcf90e2984b",
+          "url": "/og/pages/es--blog--tags--developer-tools.webp?v=c1caa369740a",
+          "version": "c1caa369740a",
           "width": 1200
         }
       ],
@@ -5453,8 +5487,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--developer-tools--2.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--developer-tools--2.webp?v=41fe4440ab5b",
-          "version": "41fe4440ab5b",
+          "url": "/og/pages/es--blog--tags--developer-tools--2.webp?v=96ec0979de00",
+          "version": "96ec0979de00",
           "width": 1200
         }
       ],
@@ -5538,8 +5572,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--frontend.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--frontend.webp?v=9fc6ee351e22",
-          "version": "9fc6ee351e22",
+          "url": "/og/pages/es--blog--tags--frontend.webp?v=a02f4aadf0c6",
+          "version": "a02f4aadf0c6",
           "width": 1200
         }
       ],
@@ -5589,8 +5623,8 @@
           "height": 630,
           "output": "pages/es--blog--tags--javascript.webp",
           "primary": true,
-          "url": "/og/pages/es--blog--tags--javascript.webp?v=b6b5b8c440fb",
-          "version": "b6b5b8c440fb",
+          "url": "/og/pages/es--blog--tags--javascript.webp?v=a15750240edb",
+          "version": "a15750240edb",
           "width": 1200
         }
       ],
@@ -6031,8 +6065,8 @@
           "height": 630,
           "output": "pages/es--portfolio--lumen-dots.webp",
           "primary": true,
-          "url": "/og/pages/es--portfolio--lumen-dots.webp?v=586004987dde",
-          "version": "586004987dde",
+          "url": "/og/pages/es--portfolio--lumen-dots.webp?v=4d1389959bca",
+          "version": "4d1389959bca",
           "width": 1200
         }
       ],

@@ -33,8 +33,8 @@
     },
     "pages/blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "dc22f6c9619f353feed0e0af353decf26eb04917399a6f1d89e51c69f2483922",
-      "fingerprint": "b58a6be2b6e16e855542da9cedd06097f39381aa939c386e1a9fd183b746262f",
+      "digest": "944ef9c5a3b067cb24217d99eed499b00596b336746928566c7306da51e7af7b",
+      "fingerprint": "7c202e03c7ee0bed80a16c3f4650c610dc5bd7bd94919a4f796039ee1ff2a034",
       "output": "pages/blog.webp"
     },
     "pages/developer-experience.webp": {
@@ -457,6 +457,12 @@
       "fingerprint": "608f6e086d72c77fce7498d4ad0b222f4e230cea55553933dca07fc423625d68",
       "output": "blog/run-repo-on-mac-with-silo-dxmt.webp"
     },
+    "blog/sharing-a-lumen-dots-scene.webp": {
+      "baseDirectory": "public/og",
+      "digest": "e295b8c2b7665af8e26c2beaf69a3883e8e32b98905cc1b5f9a2bab2f8008fd8",
+      "fingerprint": "0905871c3c063d2598747612873e7c8078b20fbdfe2fece6c5706ffbb1ca914e",
+      "output": "blog/sharing-a-lumen-dots-scene.webp"
+    },
     "blog/shipping-macos-tools-with-a-homebrew-tap.webp": {
       "baseDirectory": "public/og",
       "digest": "9b1222b7b825bbd825ed6617c4061bbd39e67da02ad7a0ffb480d549ffe435f9",
@@ -519,32 +525,32 @@
     },
     "pages/blog--2.webp": {
       "baseDirectory": "public/og",
-      "digest": "31ec0cb60f14050c3a128887b07d2a7472347a8ec9dc7819fca600c3b95759d0",
-      "fingerprint": "5d524ea191998b37920c01657988e34a4098769964fdd34682b8be4bc1db6366",
+      "digest": "e66e5d76aa2e5fe00d9ba4c109a1d2506f5999debb46671cc26b6352fbbd417b",
+      "fingerprint": "007053663fcb79ee53e35a1d855e865de09493e38b4a833411cd91a881b13dad",
       "output": "pages/blog--2.webp"
     },
     "pages/blog--3.webp": {
       "baseDirectory": "public/og",
-      "digest": "d88634b2ce45cdbd6533e943bd3016828d05619452052abd3d96b786830ab593",
-      "fingerprint": "e9cdd1e085bacfd0ae3879d1948dfb8baf636d80b4ef3c1c505e8f3f073d2dd0",
+      "digest": "a3338fda74d5abe0ef31c37715ab7220dfefb941f2a276115ae8002ef25b808c",
+      "fingerprint": "feb0adfae6058be2887e28260ea2340ab01a25297720a9f053278e3282134810",
       "output": "pages/blog--3.webp"
     },
     "pages/blog--4.webp": {
       "baseDirectory": "public/og",
-      "digest": "e69c7f93d59edab60a79c9c65b95d23ec593409c22ae427709d17555673fbd2f",
-      "fingerprint": "6313e95b526a77324547e91d5dd525a087bb9b8cf1e333512de0820e9a6696e5",
+      "digest": "d0465882309f8c10166a2974a2c0b7373efc538501adf62a966a038b64f164ee",
+      "fingerprint": "b0ecadb3843b4a2c8d206716bcb0710ec5cac2d06079643fe3810a8d456f8e19",
       "output": "pages/blog--4.webp"
     },
     "pages/blog--5.webp": {
       "baseDirectory": "public/og",
-      "digest": "ebc94dfc037bcad97842edbfb20e6490d5128904787a3833a599151035d069e4",
-      "fingerprint": "c2dbcae8535f9adfc3d10d85057f8ac554bf339c2dd2614f25d03f208c773cda",
+      "digest": "05ad98b400ae26720ed35287ea619aafd65fd04b26adf1167f94e0b57f09e199",
+      "fingerprint": "36c1bfa18faf08dc9db01504d8cc64af871331d5f4c6512244ee22735500e360",
       "output": "pages/blog--5.webp"
     },
     "pages/blog--6.webp": {
       "baseDirectory": "public/og",
-      "digest": "43c1fc18a870eb8a9350ad863455f0b014d1adc225fef4141e0c04f133e910d2",
-      "fingerprint": "258f48d133b99c143262ac4dfd92c9ca11d74c985b43019ffcbbd93fa56413b8",
+      "digest": "3731459eeed55713e67d520fbaed4c0085563f785f10841bd2c8a211d341d804",
+      "fingerprint": "e8158fae8662e3b74bb14bda8250ec53b827fa227210b4d1a0d73290da5ff5f1",
       "output": "pages/blog--6.webp"
     },
     "pages/blog--tags--react.webp": {
@@ -597,14 +603,14 @@
     },
     "pages/blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "59d3b9f1b160ea79dcabb732064a13bcb531808f2939c00e479e6b04a2809966",
-      "fingerprint": "ba77f9ec73e98b3821efdbe1e86f2fda017625597303549e2e0a430c0db3c7ac",
+      "digest": "ee2ce4b981f7658a2d089067d3dab0a7970b65c94d7a5db3cdddcf9891e9e98e",
+      "fingerprint": "b6c121a7c9860b57186639b6a8cecc6794708f24e4f5c9340410594cfa79be16",
       "output": "pages/blog--tags--developer-tools.webp"
     },
     "pages/blog--tags--developer-tools--2.webp": {
       "baseDirectory": "public/og",
       "digest": "0e9ea24380a90d8e9261f346c693ae337d975abfdaf921f7f61fafd6f6ac3ee8",
-      "fingerprint": "d6332244e52792301c1b5494ae6dde5aeff669a30cc531af481492a0cf020b10",
+      "fingerprint": "018f04362f297aff1b137b45d255fde79faad91b5d26c66832ec9633a006b0c3",
       "output": "pages/blog--tags--developer-tools--2.webp"
     },
     "pages/blog--tags--macos.webp": {
@@ -633,8 +639,8 @@
     },
     "pages/blog--tags--frontend.webp": {
       "baseDirectory": "public/og",
-      "digest": "d4e9e7b46e07dc59116cde6e978988ed63469b65ee7b37e9c08cfde8769830cf",
-      "fingerprint": "6719fb2ba055973dcaa8975f3104467e6797fbdb2a71f62f14a0457efcfddde1",
+      "digest": "e29368159e4d4d7334c455378affb1b6cbe025795c04abdaad93c8ae7a70215f",
+      "fingerprint": "f203d5535904b83a9a9a7c381844dd26a868de9c909dc4c2f69dd38c7573ef03",
       "output": "pages/blog--tags--frontend.webp"
     },
     "pages/blog--tags--design-systems.webp": {
@@ -651,8 +657,8 @@
     },
     "pages/blog--tags--javascript.webp": {
       "baseDirectory": "public/og",
-      "digest": "5626ac36ac358068149dce3816f7f02e727e80992cf3ff68c83cc69d9ccd24a7",
-      "fingerprint": "7925517b42a939e39d248b24520a6ad10c80aba3b2b2035797a6de2028eff01f",
+      "digest": "532c3dcb026a8ad9c4c09f704b0c3534b028c06b9a3ca50390291a9a1ed9805c",
+      "fingerprint": "c7b80946f7a7f7df2dbf6c51a6f47061e5ba79814b71095004fdeaad02073b5c",
       "output": "pages/blog--tags--javascript.webp"
     },
     "pages/blog--tags--architecture.webp": {
@@ -898,13 +904,13 @@
     "portfolio/lumen-dots-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "05fb20376b2f2a44d7b66a85599c75356adf0edaf9c70218b96bb927352be879",
-      "fingerprint": "6d6b64e57dcde5b7c7941f44861bdcb488b47f475b1ce3be98239be1d2a0f2ee",
+      "fingerprint": "7782ba994f15f762d7a841f793b131d1a812d30c5695292114dae681c8360b59",
       "output": "portfolio/lumen-dots-logo.webp"
     },
     "portfolio/lumen-dots.webp": {
       "baseDirectory": "public/og",
       "digest": "05fb20376b2f2a44d7b66a85599c75356adf0edaf9c70218b96bb927352be879",
-      "fingerprint": "6d6b64e57dcde5b7c7941f44861bdcb488b47f475b1ce3be98239be1d2a0f2ee",
+      "fingerprint": "7782ba994f15f762d7a841f793b131d1a812d30c5695292114dae681c8360b59",
       "output": "portfolio/lumen-dots.webp"
     },
     "portfolio/lumen-ui-logo.webp": {
@@ -1515,8 +1521,8 @@
     },
     "pages/es--blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "be1d2a4a8a6b23c43a4c722bde671cf775a2b1c19f465760f5baa8c56cd2cc24",
-      "fingerprint": "099b89e77c2e447f3f43bfefafed2077e87e4dbc0aa7309a9f118ff0d8d64e64",
+      "digest": "94637f8a7fb8f928c16e8aa2a6484bb09d6e6f67a4f1eda51981a38f7ff921ce",
+      "fingerprint": "c6f07adc49cea7f663e98173444c376b788e5116c0f581e0c93517f568b74c16",
       "output": "pages/es--blog.webp"
     },
     "pages/es--developer-experience.webp": {
@@ -1915,6 +1921,12 @@
       "fingerprint": "76fcdc6ea993225b7c3c412f80e0c717388d29fa5c292dc3ee995efacec0eaaf",
       "output": "pages/es--blog--run-repo-on-mac-with-silo-dxmt.webp"
     },
+    "pages/es--blog--sharing-a-lumen-dots-scene.webp": {
+      "baseDirectory": "public/og",
+      "digest": "3c9658beba69fabfe88a8f9194155f21feca0bd3b8c486bae4d5281480ad07c2",
+      "fingerprint": "b5e89463ddb301a82edaeb2c5ee739ac53ac67447a4c28c50fbd201be505a4b3",
+      "output": "pages/es--blog--sharing-a-lumen-dots-scene.webp"
+    },
     "pages/es--blog--shipping-macos-tools-with-a-homebrew-tap.webp": {
       "baseDirectory": "public/og",
       "digest": "980dbe429c3f6386e5f9ac8a489d498b8be7f85e2b85083076aae6acc69ce5ac",
@@ -1977,32 +1989,32 @@
     },
     "pages/es--blog--2.webp": {
       "baseDirectory": "public/og",
-      "digest": "354c49f05cec26dcb2386cce5c45002dcf8210030448b39094ed7bf84cdac915",
-      "fingerprint": "fb6d85c5e9ac8e7558f39d56939b1efa0b12a18772256034912d426f9d5d12c7",
+      "digest": "3546bac79d2dabc5b2368da0d61e11270449c4aff5c837b4ae1ec3d6aa1d02c4",
+      "fingerprint": "58912c07dc703a0953a12e68c2a04b7bb634996a434b11189cb23291adf724e8",
       "output": "pages/es--blog--2.webp"
     },
     "pages/es--blog--3.webp": {
       "baseDirectory": "public/og",
-      "digest": "78232cbcb86f321de923141e40a30b0ac977e4abf86597b06ca9a688c4867f78",
-      "fingerprint": "41747fb514f8baf35292b37f362312c7e017bbb689d793d3c7155f1b955372ec",
+      "digest": "785ef1af05e9c826addd301bd7da7cc3d337384f778184722ff5a7b9d486d884",
+      "fingerprint": "c46fe22a2097d980c2957d0fd9ecfaf3563bd4dd5768d047c5f2330ff7842c98",
       "output": "pages/es--blog--3.webp"
     },
     "pages/es--blog--4.webp": {
       "baseDirectory": "public/og",
-      "digest": "1c129d3743e4e8d4c882a076b475cbb2325778f1f9d51e28e4177088be14171c",
-      "fingerprint": "dd449e2d33967c4d37904b0df720dced1a3b8499d337e5089a0059c091a97dcc",
+      "digest": "73cfb00cd447172ad6013bed32c16c38b0017847331a807540826c8dc562f568",
+      "fingerprint": "6e3d90e38b6318eafdbf47e4697e277548ad65f7c1aa45e09e87cc22c0ce563b",
       "output": "pages/es--blog--4.webp"
     },
     "pages/es--blog--5.webp": {
       "baseDirectory": "public/og",
-      "digest": "7c13cdacbe8271b6375c640026437dabcfb78ce5a90cf6347c6ad32aed4734a9",
-      "fingerprint": "0f4937d97c3abb0a2c704d52cfe62f09f8e7809a82fb7a1b4a03256002314c64",
+      "digest": "cc31fcdb9ecf6f9ceeacd7c267328801ba9848eec012664089d942b58a4eb5fb",
+      "fingerprint": "11ba38886f0353048cb90eb08ecad1e13f2feea2a59950a82331311ded287b2f",
       "output": "pages/es--blog--5.webp"
     },
     "pages/es--blog--6.webp": {
       "baseDirectory": "public/og",
-      "digest": "b1ea77e9c28411219e630a96aa2f3665aa3909bb25d952ea1c7edddf3738f6cc",
-      "fingerprint": "1597d9d4a25d1833e58844e3ef8bb37a951959103865c3f2f8fae784cfc4b196",
+      "digest": "80b628ce30e03624ef41229d5797a6354b04c8c5cd0c5f4804b0fbf287e0cf7f",
+      "fingerprint": "c3dc2dad3405e754ab50ab329afa08ec1bbcf66637f2b081c5a1cf0773ca8d13",
       "output": "pages/es--blog--6.webp"
     },
     "pages/es--blog--tags--react.webp": {
@@ -2055,14 +2067,14 @@
     },
     "pages/es--blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "b806b6aea25ee497160b890509c97f6cd03d2c6570beb3a384fbd456c818c006",
-      "fingerprint": "2dcf90e2984b9997fa47e3fc3800ed12cc3daab0de94a1733ad4963705c7e48a",
+      "digest": "bb582ce73bf42e5402ad971bc50e97ee79f9ee4f6a4a7bb663982ffea0dd4136",
+      "fingerprint": "c1caa369740a3679f2a72c96864a76b0f032f38fb88fc1f9bd6d7bcca8309ebe",
       "output": "pages/es--blog--tags--developer-tools.webp"
     },
     "pages/es--blog--tags--developer-tools--2.webp": {
       "baseDirectory": "public/og",
       "digest": "01e43484e1a158fe94b03dab9b521d3ddc7ad4f38aa6725541c29f0e48055092",
-      "fingerprint": "41fe4440ab5b2240341a6ff0fea4f65d00235eb36d28089ece50311e4f040efe",
+      "fingerprint": "96ec0979de00a845921633879cd9534847740f1a108901fa39ca3983676e4788",
       "output": "pages/es--blog--tags--developer-tools--2.webp"
     },
     "pages/es--blog--tags--macos.webp": {
@@ -2091,8 +2103,8 @@
     },
     "pages/es--blog--tags--frontend.webp": {
       "baseDirectory": "public/og",
-      "digest": "79c7311cb3f0b12727e3e8624aba7b85a72fcc20d5b75fcbdc6086af0519a187",
-      "fingerprint": "9fc6ee351e22a9dd79e39934a86d5e76df0525b959cbf1215cb742ae34ca476c",
+      "digest": "6918920c67e22f323eef0a95190f59e3ed68eb3ef2a548dbf964e2138332e68a",
+      "fingerprint": "a02f4aadf0c605735668c71691f28484abdf89724e6837b0eb05d7ff65c8512c",
       "output": "pages/es--blog--tags--frontend.webp"
     },
     "pages/es--blog--tags--design-systems.webp": {
@@ -2109,8 +2121,8 @@
     },
     "pages/es--blog--tags--javascript.webp": {
       "baseDirectory": "public/og",
-      "digest": "d7a759b986b0df04d765a80f9f4c202ee9ab1267bd09afbe7c25b75d478b287b",
-      "fingerprint": "b6b5b8c440fb20d9db566e9558c6817b3ce9c538ae30b3bf5cecabd2927c72a3",
+      "digest": "6cacbd831bd5cd1e3cf3703f1ea5b710c9a92eac4bc312b3a73689f543a88b70",
+      "fingerprint": "a15750240edbf4ec0e433fe7a8b7499314f126fdf9f7b261f56e3711664df18f",
       "output": "pages/es--blog--tags--javascript.webp"
     },
     "pages/es--blog--tags--architecture.webp": {
@@ -2266,7 +2278,7 @@
     "pages/es--portfolio--lumen-dots.webp": {
       "baseDirectory": "public/og",
       "digest": "07ca03acaba13a688c928609743904baa762aacc527df4d31d2b5b5b8dd02fad",
-      "fingerprint": "586004987dde76a1e3c192e27c79b91f4b571fa2c82150b48c05d0b2d5e37cb4",
+      "fingerprint": "4d1389959bcadf72703f3679f1e879dda0dec212a29e6abae3f535ca5836899f",
       "output": "pages/es--portfolio--lumen-dots.webp"
     },
     "pages/es--portfolio--lumen-ui.webp": {

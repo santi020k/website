@@ -13,6 +13,9 @@ screenshots, and both ESLint config pages say that the packages are archived. Th
 publishes the closing work already merged in [#192](https://github.com/santi020k/website/pull/192):
 the v6.3.0 record, corrections to three posts and steadier browser tests.
 
+This release publishes the [Lumen Dots case study](https://santi020k.com/portfolio/lumen-dots/) and its
+[companion article](https://santi020k.com/blog/sharing-a-lumen-dots-scene/) together in English and Spanish.
+
 An earlier branch with the same name was merged in
 [#190](https://github.com/santi020k/website/pull/190) and published as v6.3.0. This one is new.
 

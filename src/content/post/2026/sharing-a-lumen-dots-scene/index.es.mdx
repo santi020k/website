@@ -1,0 +1,34 @@
+---
+title: "¿Qué incluye un enlace de Lumen Dots?"
+description: "Oculta las luciérnagas en Dot Studio, comparte la escena y vuelve a abrirla. Lo que pasa con esa capa explica por qué separé las opciones de guardar y compartir."
+coverImage:
+  alt: "Una pila de placas de color marfil y una placa de vidrio llevan el mismo círculo de puntos violetas."
+sourceHash: "2c992e4fc446"
+---
+
+Apagué las luciérnagas detrás de la palabra *Aurora*, copié un enlace y lo abrí en otra pestaña. El cielo seguía ahí. Cuando abrí el panel de capas para volver a encender las luciérnagas, ya no aparecía la opción.
+
+Esa es la diferencia entre compartir una escena y guardar un proyecto en [Lumen Dots](/es/portfolio/lumen-dots/). Puedes comprobarlo en un minuto.
+
+## Haz la prueba con Northern Lights
+
+1. Abre [Northern Lights en Dot Studio](https://dots.santi020k.com/studio/?preset=northern-lights). En **Layers** encontrarás dos capas de fondo, **Fireflies** y **Polar sky**.
+2. Selecciona **Fireflies**, elige **Hide** y cierra el panel.
+3. Abre el menú de la carpeta y elige **Save project**. Conserva el archivo que se descarga.
+4. Selecciona **Share** y abre el enlace que copiaste en otra pestaña. Vuelve a entrar en **Layers**.
+
+En la escena compartida queda una sola capa de fondo. Ahora usa **Open project** en el menú de la carpeta para abrir el archivo que guardaste. **Fireflies** vuelve a aparecer en la lista y sigue oculta. Selecciona la capa y elige **Show** para encender las luces de nuevo.
+
+## Qué conserva cada copia
+
+Quería enviarle a alguien una versión más tranquila de la escena sin perder la que todavía estaba probando. Al guardar el proyecto se conservan los nombres de las capas, su visibilidad y los bloqueos. Al compartir la escena, las capas ocultas quedan por fuera.
+
+La diferencia se ve en los datos. En el archivo del proyecto que descargué, la capa de las luciérnagas contiene el texto `name=Fireflies&hidden=1`. En la escena compartida no hay ningún registro de esa capa. Por eso desaparece la opción de volver a mostrarla.
+
+Dot Studio guarda los datos de la escena después del `#` en el enlace. El navegador omite esa parte cuando envía la solicitud al servidor, pero cualquiera que tenga el enlace completo puede leerla. Eso incluye los puntos extraídos de imágenes y dibujos. Si trabajo con material privado, lo guardo en un archivo local.
+
+## Lleva la escena a una página
+
+Pega el enlace completo en la [guía para la web](https://dots.santi020k.com/docs/web/), selecciona **Preview scene** y luego **Copy JavaScript**. El código usa `mountDots` de `@santi020k/lumen-dots`, un paquete sin dependencias que utiliza el mismo motor que los componentes de partículas de [Lumen UI](/es/portfolio/lumen-ui/).
+
+La vista previa te permite revisar la escena antes de publicarla. Si al final prefieres que la página tenga luciérnagas, vuelve a abrir el proyecto, muestra la capa y copia un enlace nuevo. El primer enlace seguirá mostrando el cielo sin luciérnagas.
