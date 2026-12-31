@@ -731,6 +731,10 @@
   line-height: 1.6;
 }
 
+[data-about-stats] [data-recap-source] {
+  min-height: 2.75rem;
+}
+
 [data-about-stat-source] {
   display: inline-flex;
   align-items: center;

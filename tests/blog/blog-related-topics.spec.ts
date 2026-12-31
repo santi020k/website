@@ -53,7 +53,7 @@ for (const locale of ['en', 'es'] as const) {
         'CI/CD',
         'ESLint'
       ])
-      await expect(related.locator('[data-blog-chip-count]')).toHaveText(['13', '12', '8', '9'])
+      await expect(related.locator('[data-blog-chip-count]')).toHaveText(['14', '12', '8', '9'])
       await expect(related.locator('[aria-current]')).toHaveCount(0)
       await expect(related.locator('a[href$="/developer-experience/"]')).toHaveCount(0)
       expect(

@@ -344,16 +344,15 @@ test.describe('Blog page', () => {
   })
 
   test('pagination exposes prev and next relationships and never hides a single page', async ({ page }) => {
-    await page.goto('/blog/2/')
+    // On page three of six, a gap between pages four and six would hide only page five.
+    await page.goto('/blog/3/')
 
     const pagination = page.getByRole('navigation', { name: 'Pagination' })
 
-    await expect(pagination.locator('a[rel="prev"]')).toHaveAttribute('href', '/blog/')
-    await expect(pagination.locator('a[rel="next"]')).toHaveAttribute('href', '/blog/3/')
-
-    // A four-page archive fits without an ellipsis standing in for one number.
+    await expect(pagination.locator('a[rel="prev"]')).toHaveAttribute('href', '/blog/2/')
+    await expect(pagination.locator('a[rel="next"]')).toHaveAttribute('href', '/blog/4/')
     await expect(pagination.getByText('…')).toHaveCount(0)
-    await expect(pagination.getByRole('link', { exact: true, name: 'Page 3' })).toBeVisible()
+    await expect(pagination.getByRole('link', { exact: true, name: 'Page 5' })).toBeVisible()
   })
 
   test('pagination endpoints keep placeholders decorative and links labelled', async ({ page }) => {
