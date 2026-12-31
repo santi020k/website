@@ -22,7 +22,7 @@ const portraits = [
 ] as const
 
 for (const { route, width, theme, meet, back, alt } of portraits) {
-  test(`About swaps the headphones portrait in place on ${route}`, async ({ page }) => {
+  test(`About swaps Santiago's portrait for Zero in place on ${route}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await page.setViewportSize({ width, height: 844 })
     await page.goto(route)

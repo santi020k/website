@@ -1500,10 +1500,6 @@ export const pageMessages = {
     en: 'Santiago Molina holding his baby son.',
     es: 'Santiago Molina con su hijo bebé en brazos.'
   },
-  'page.portraitOfSantiagoMolinaSmiling': {
-    en: 'Portrait of Santiago Molina, smiling',
-    es: 'Retrato de Santiago Molina, sonriendo'
-  },
   'page.posts': { en: 'posts', es: 'artículos' },
   'page.practicalAutomationPatternsForFrontendWorkflows': {
     en: 'Practical automation patterns for frontend workflows — linting, testing pipelines, commit conventions, and the small systems changes that let teams ship with less daily friction.',

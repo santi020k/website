@@ -171,7 +171,7 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   activation. At rest the button stays a plain pill, so he never covers the text
   beside it. He stays down while the footer is on screen, where he already sleeps, and
   with reduced motion or forced colors. These appearances are decorative. On About,
-  “Meet Zero” swaps Santiago's portrait for Zero wearing matching headphones.
+  “Meet Zero” swaps Santiago's portrait for Zero wearing headphones.
   Each portrait has its own description. All poses use responsive images from
   `src/assets/brand/zero/`.
 
@@ -369,7 +369,7 @@ same career:
      rises word by word
    - the approach and the numbers in one copy column (three numbered ways to help, then
      one row per counter: the figure, its label, meaning, and source), beside a column of
-     three photographs (the headphones portrait, the portrait with Santiago's son, the tower
+     three photographs (two portraits of Santiago holding his son, then the tower
      above the fog) under curtain reveals. On desktop the column drifts up a fifth of its
      height while the section crosses the viewport. Narrow screens keep the two
      portraits above the copy. They sit side by side on tablets and stack on phones
