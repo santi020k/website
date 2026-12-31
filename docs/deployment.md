@@ -183,7 +183,7 @@ The site uses GitHub Flow and has one production branch:
    - lint, Astro type-check, Markdown/content checks, and spellcheck
    - dependency audit and unit tests
    - production build, stable Chromium E2E, and Lighthouse assertions
-   Path filters select the required jobs. The browser and Lighthouse jobs reuse the production build.
+     Path filters select the required jobs. The browser and Lighthouse jobs reuse the production build.
 3. Merge the approved pull request once. Cloudflare Pages deploys `main`;
    GitHub Actions does not repeat the pull-request suite after the merge.
 4. The **Deploy** workflow confirms the production deployment (see
@@ -200,6 +200,7 @@ The site uses GitHub Flow and has one production branch:
    - `/offline/`
 
 <a id="deployments-with-quality"></a>
+
 #### Deployments with Quality
 
 The `deploy` section of `quality.yml` names two targets and the files each is made from: `site`
@@ -216,6 +217,37 @@ the commit, records the deployment, and Quality's `inspect-metadata` Action chec
 page and the first sitemap pages. If a check fails, the deployment is not recorded and the next
 push deploys the site again. Run the workflow by hand with **force** to redeploy an unchanged
 site, for example after changing a Cloudflare build variable.
+
+Reruns and stale runs:
+
+- The metadata inspection is its own `metadata` job. After it fails, **Re-run failed jobs** runs
+  only the inspection, never another production build. **Re-run all jobs** plans again and finds
+  the commit already recorded, so it deploys nothing unless the run was dispatched with **force**.
+- Before deploying, the `site` job runs
+  [`check-deploy-revision.mjs`](../scripts/js/check-deploy-revision.mjs), which reads the head of
+  `main` from the GitHub API. If `main` has moved past the run's commit (a queued run, or a rerun of
+  an older one), the job skips the deployment with a notice and the run for the newer push deploys
+  it. If the head of `main` cannot be read, the job fails instead of deploying.
+
+After the deploy step, succeeded or failed,
+[`report-deployment-timing.mjs`](../scripts/js/report-deployment-timing.mjs) adds a **Deployment
+timing** table to the run summary. It splits the run into the time from commit to deploy step, the
+deploy hook request (only when `CLOUDFLARE_PAGES_GIT_DEPLOYS` is `false`), and the wait until
+Quality confirmed the public site. It also reads `release.json` twice: with a unique query string,
+which misses the edge cache and shows what Cloudflare Pages serves, and as the public URL. When only
+the first names the commit, the build is published and the edge cache is behind; when neither does,
+Cloudflare has not published the build. Cloudflare's own queue and build times need its API and are
+not in the table. The report never fails the job.
+
+To compare two builds without deploying, for example a local `dist/` with the `dist` artifact
+of a pull request build, run:
+
+```bash
+node scripts/js/compare-build-artifacts.mjs dist path/to/other-dist [--ignore sitemap-0.xml]
+```
+
+It only reads both directories, skips `release.json` and `.well-known/security.txt` (they change on
+every build), lists added, removed and changed files, and exits with 1 when they differ.
 
 While Cloudflare Pages' Git integration still deploys every push to `main`, the workflow only
 waits for that deployment. To build only the commits that change the site:
@@ -394,11 +426,11 @@ Mention avatars retain explicit dimensions and load lazily in the browser. Their
 are deliberately excluded from build-time image optimization so an unavailable avatar cannot
 fail the site build. Editorial images remain local and optimized through Astro.
 
-| Variable | Type | Purpose |
-| --- | --- | --- |
-| `WEBMENTION_API_KEY` | **Secret** | Token from the Webmention.io dashboard. Build fetches `mentions.jf2` for each post. |
-| `WEBMENTION_URL` | Public | `rel="webmention"` target (e.g. `https://webmention.io/santi020k.com/webmention`). |
-| `WEBMENTION_PINGBACK` | Public | Optional. `rel="pingback"` URL if you want legacy pingback (e.g. `https://webmention.io/santi020k.com/xmlrpc`). |
+| Variable              | Type       | Purpose                                                                                                         |
+| --------------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
+| `WEBMENTION_API_KEY`  | **Secret** | Token from the Webmention.io dashboard. Build fetches `mentions.jf2` for each post.                             |
+| `WEBMENTION_URL`      | Public     | `rel="webmention"` target (e.g. `https://webmention.io/santi020k.com/webmention`).                              |
+| `WEBMENTION_PINGBACK` | Public     | Optional. `rel="pingback"` URL if you want legacy pingback (e.g. `https://webmention.io/santi020k.com/xmlrpc`). |
 
 The dashboard “Mentions Feed” (HTML/Atom) URLs are for feed readers, not for this build.
 
