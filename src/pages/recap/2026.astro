@@ -99,7 +99,11 @@ const peak = Math.max(...downloads)
                {chapter.id==='reach' && <p>{markets.map(code=>regions.of(code)).join(' · ')}</p>}
               <small>{chapter.detail}</small>
             </details>
-            <a data-text-link href={chapter.link.startsWith('/')?localizePath(chapter.link,locale):chapter.link}>
+            <a
+              data-text-link
+              href={chapter.link.startsWith('/') ? localizePath(chapter.link, locale) : chapter.link}
+              {...(/^https?:\/\//u.test(chapter.link) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
               <span data-text-link-label><RollText>{chapter.action}</RollText></span><ArrowExchange direction="up-right" />
             </a>
           </div></div>
