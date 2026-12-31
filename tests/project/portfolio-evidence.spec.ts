@@ -15,7 +15,7 @@ for (const width of [320, 768, 1440]) {
       const postlensRow = rows.filter({ has: page.getByRole('heading', { name: 'PostLens', exact: true }) })
       const xgamesRow = rows.filter({ has: page.getByRole('heading', { name: 'X Games', exact: true }) })
 
-      await expect(rows).toHaveCount(31)
+      await expect(rows).toHaveCount(32)
       await expect(page.locator('[href="/portfolio/vdiff/"] [data-portfolio-row-outcome]')).toHaveText(
         'Traces a Git change to the Astro pages it affects'
       )
