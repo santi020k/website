@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
+import { YEARS_OF_EXPERIENCE } from '../../src/site.config'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { shouldRunVisualSnapshots, visualSnapshotSkipReason } from '../helpers/visual-regression'
 
@@ -76,7 +77,7 @@ test('homepage presents four readable impact measures', async ({ page }) => {
   await page.goto('/')
 
   const stats = page.locator('#home-stats > li')
-  const values = ['12+', '16', '60%', '100+']
+  const values = [YEARS_OF_EXPERIENCE, '16', '60%', '100+']
 
   await expect(stats).toHaveCount(4)
   for (const [index, value] of values.entries()) {

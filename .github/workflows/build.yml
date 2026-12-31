@@ -270,6 +270,8 @@ jobs:
         env:
           # Standard public runners have four vCPUs; the preview server shares them.
           PW_WORKERS: "2"
+          # Match the production build when the calendar year changes.
+          TZ: Asia/Tokyo
 
       - name: Upload browser diagnostics on failure
         if: failure()
