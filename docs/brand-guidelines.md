@@ -405,12 +405,12 @@ Always use `<Image>` from `astro:assets` — never a raw `<img>` tag.
 ```html
 ---
 import { Image } from 'astro:assets'
-import heroImg from '@/assets/photos/home/santiago-smiling.webp'
+import heroImg from '@/assets/photos/home/santiago-with-son-calm.webp'
 ---
 
 <Image
   src={heroImg}
-  alt="Santiago Molina — Full Stack Developer"
+  alt="Santiago Molina holding his son"
   width={800}
   height={800}
   format="avif"

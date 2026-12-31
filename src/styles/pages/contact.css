@@ -1169,3 +1169,8 @@
 [data-mono-stage-title] {
   hyphens: manual;
 }
+
+/* Keep both faces above the curved sheet in the square father and son portrait. */
+[data-stage-fan="photo"] [data-lead] img {
+  aspect-ratio: 1;
+}
