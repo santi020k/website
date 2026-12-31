@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 
 import { defineConfig } from 'vitest/config'
 
@@ -19,6 +19,10 @@ export default defineConfig({
           return '\0astro:container'
         }
 
+        if (id === 'astro:assets') {
+          return '\0astro:assets'
+        }
+
         return null
       },
       load(id) {
@@ -32,6 +36,10 @@ export default defineConfig({
 
         if (id === '\0astro:container') {
           return 'export const loadRenderers = () => Promise.resolve([]);'
+        }
+
+        if (id === '\0astro:assets') {
+          return 'export const getImage = () => Promise.resolve({ src: "" });'
         }
 
         return null
