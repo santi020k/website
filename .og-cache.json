@@ -460,7 +460,7 @@
     "blog/sharing-a-lumen-dots-scene.webp": {
       "baseDirectory": "public/og",
       "digest": "e295b8c2b7665af8e26c2beaf69a3883e8e32b98905cc1b5f9a2bab2f8008fd8",
-      "fingerprint": "0905871c3c063d2598747612873e7c8078b20fbdfe2fece6c5706ffbb1ca914e",
+      "fingerprint": "2c050ec7ed205ea7efe9ec7840ffb15c6584adfa7e1527ba2cbf061e48e0b06c",
       "output": "blog/sharing-a-lumen-dots-scene.webp"
     },
     "blog/shipping-macos-tools-with-a-homebrew-tap.webp": {
@@ -544,7 +544,7 @@
     "pages/blog--5.webp": {
       "baseDirectory": "public/og",
       "digest": "05ad98b400ae26720ed35287ea619aafd65fd04b26adf1167f94e0b57f09e199",
-      "fingerprint": "36c1bfa18faf08dc9db01504d8cc64af871331d5f4c6512244ee22735500e360",
+      "fingerprint": "f1be044bb21802256d325200d85c67cccd7127b012e88aa61912734d6e38e00b",
       "output": "pages/blog--5.webp"
     },
     "pages/blog--6.webp": {
@@ -604,7 +604,7 @@
     "pages/blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
       "digest": "ee2ce4b981f7658a2d089067d3dab0a7970b65c94d7a5db3cdddcf9891e9e98e",
-      "fingerprint": "b6c121a7c9860b57186639b6a8cecc6794708f24e4f5c9340410594cfa79be16",
+      "fingerprint": "a9272f5dda023d27f1cd4c94ba8454a2673c090870e3e8fa036460abf43a8d8c",
       "output": "pages/blog--tags--developer-tools.webp"
     },
     "pages/blog--tags--developer-tools--2.webp": {
@@ -640,7 +640,7 @@
     "pages/blog--tags--frontend.webp": {
       "baseDirectory": "public/og",
       "digest": "e29368159e4d4d7334c455378affb1b6cbe025795c04abdaad93c8ae7a70215f",
-      "fingerprint": "f203d5535904b83a9a9a7c381844dd26a868de9c909dc4c2f69dd38c7573ef03",
+      "fingerprint": "ee96743fa2933c2293ee114109fbc543b4cb51d4a0e145b9840f3ab528e33b45",
       "output": "pages/blog--tags--frontend.webp"
     },
     "pages/blog--tags--design-systems.webp": {
@@ -658,7 +658,7 @@
     "pages/blog--tags--javascript.webp": {
       "baseDirectory": "public/og",
       "digest": "532c3dcb026a8ad9c4c09f704b0c3534b028c06b9a3ca50390291a9a1ed9805c",
-      "fingerprint": "c7b80946f7a7f7df2dbf6c51a6f47061e5ba79814b71095004fdeaad02073b5c",
+      "fingerprint": "0fa78f40b81039ca16f6be524fb993f0f54984d651dfb0061bcc91c9fe0bf6d9",
       "output": "pages/blog--tags--javascript.webp"
     },
     "pages/blog--tags--architecture.webp": {
@@ -1924,7 +1924,7 @@
     "pages/es--blog--sharing-a-lumen-dots-scene.webp": {
       "baseDirectory": "public/og",
       "digest": "3c9658beba69fabfe88a8f9194155f21feca0bd3b8c486bae4d5281480ad07c2",
-      "fingerprint": "b5e89463ddb301a82edaeb2c5ee739ac53ac67447a4c28c50fbd201be505a4b3",
+      "fingerprint": "4e7b482e08b605b6baaf406e01ee9f01c3a91ee361b3c24034db58ab218b9120",
       "output": "pages/es--blog--sharing-a-lumen-dots-scene.webp"
     },
     "pages/es--blog--shipping-macos-tools-with-a-homebrew-tap.webp": {
@@ -2008,7 +2008,7 @@
     "pages/es--blog--5.webp": {
       "baseDirectory": "public/og",
       "digest": "cc31fcdb9ecf6f9ceeacd7c267328801ba9848eec012664089d942b58a4eb5fb",
-      "fingerprint": "11ba38886f0353048cb90eb08ecad1e13f2feea2a59950a82331311ded287b2f",
+      "fingerprint": "bd57a9eaaa98bbad71552b570e3889e6d704ca1b363324d538c40260cada84a0",
       "output": "pages/es--blog--5.webp"
     },
     "pages/es--blog--6.webp": {
@@ -2068,7 +2068,7 @@
     "pages/es--blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
       "digest": "bb582ce73bf42e5402ad971bc50e97ee79f9ee4f6a4a7bb663982ffea0dd4136",
-      "fingerprint": "c1caa369740a3679f2a72c96864a76b0f032f38fb88fc1f9bd6d7bcca8309ebe",
+      "fingerprint": "edb498cbcc4ed76f3e646fea1dd32c8dafcf71972b00760096eb764a2eadfa7d",
       "output": "pages/es--blog--tags--developer-tools.webp"
     },
     "pages/es--blog--tags--developer-tools--2.webp": {
@@ -2104,7 +2104,7 @@
     "pages/es--blog--tags--frontend.webp": {
       "baseDirectory": "public/og",
       "digest": "6918920c67e22f323eef0a95190f59e3ed68eb3ef2a548dbf964e2138332e68a",
-      "fingerprint": "a02f4aadf0c605735668c71691f28484abdf89724e6837b0eb05d7ff65c8512c",
+      "fingerprint": "96ac1ef562393825aa29bcdb974eeb7bcb5fca814b323543d82f52820415d669",
       "output": "pages/es--blog--tags--frontend.webp"
     },
     "pages/es--blog--tags--design-systems.webp": {
@@ -2122,7 +2122,7 @@
     "pages/es--blog--tags--javascript.webp": {
       "baseDirectory": "public/og",
       "digest": "6cacbd831bd5cd1e3cf3703f1ea5b710c9a92eac4bc312b3a73689f543a88b70",
-      "fingerprint": "a15750240edbf4ec0e433fe7a8b7499314f126fdf9f7b261f56e3711664df18f",
+      "fingerprint": "1a958fc52048003f947fe9aa3a92008876a753fe5b95ed2c87183e0945e134aa",
       "output": "pages/es--blog--tags--javascript.webp"
     },
     "pages/es--blog--tags--architecture.webp": {
