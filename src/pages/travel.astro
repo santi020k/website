@@ -116,7 +116,7 @@ const meta = {
     </Fragment>
     <dl slot="aside" data-travel-counts>
       {counts.map(({ label, value }) => (
-        <div><dt>{label}</dt><dd><AnimatedNumber locale={pageLocale === 'es' ? 'es-419' : 'en-US'} value={value} /></dd></div>
+        <div><dt>{label}</dt><dd><AnimatedNumber variant="odometer" locale={pageLocale === 'es' ? 'es-419' : 'en-US'} value={value} /></dd></div>
       ))}
     </dl>
     <StageFan slot="scene" cards={stageCards} shape="photo" />

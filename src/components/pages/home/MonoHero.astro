@@ -156,6 +156,16 @@ const nameLines = ['Santiago', 'Molina'].map(line => {
 </div>
 
 <script>
-  // The desktop pin and mosaic drift (GSAP), loaded only where the home stage renders.
-  import './home-stage'
+  // Keep ScrollTrigger off small screens. Once loaded, the stage handles later resizes and swaps.
+  const desktop = window.matchMedia('(min-width: 64rem) and (prefers-reduced-motion: no-preference)')
+  const loadStage = () => {
+    if (!desktop.matches || !document.querySelector('[data-hero-pin]')) return
+
+    desktop.removeEventListener('change', loadStage)
+    document.removeEventListener('astro:page-load', loadStage)
+    void import('./home-stage')
+  }
+
+  desktop.addEventListener('change', loadStage)
+  document.addEventListener('astro:page-load', loadStage)
 </script>

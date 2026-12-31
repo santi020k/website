@@ -134,6 +134,16 @@ const start = () => {
   })
 }
 
+// A deep link or early scroll can reach the sheet before the desktop module arrives.
+// Keep that content in place when the pin adds its scroll distance above it.
+const sheet = document.querySelector('[data-home-content]')
+const topBeforePin = sheet?.getBoundingClientRect().top
+
+start()
+if (sheet && topBeforePin !== undefined && topBeforePin < window.innerHeight && window.scrollY > 0) {
+  window.scrollBy({ top: sheet.getBoundingClientRect().top - topBeforePin, behavior: 'instant' })
+}
+
 document.addEventListener('astro:page-load', start)
 onMotionToggle(start)
 document.addEventListener('astro:before-swap', stop)
