@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test'
 
 import { highlight } from '../helpers/touch'
 
-// Nine client roles, twenty-one active builds and two communities. Archived builds live on /projects/.
-const caseStudyCount = 9 + 21 + 2
+// Nine client roles, twenty-two active builds and two communities. Archived builds live on /projects/.
+const caseStudyCount = 9 + 22 + 2
 
 const startsWith = (text: string) => new RegExp(`^${text.replaceAll(/[$()*+.?[\\\]^{|}]/gu, '\\$&')} `, 'u')
 

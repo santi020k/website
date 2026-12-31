@@ -170,8 +170,8 @@ test('cards stay single internal links and the GitHub destination opens a protec
   await page.goto('/projects/')
   // v6 cards carry no per-project destination links: each card is one link to its case study.
   const cards = page.locator('[data-project-card]')
-  // 21 personal projects and the two community stories.
-  await expect(cards).toHaveCount(23)
+  // 22 personal projects and the two community stories.
+  await expect(cards).toHaveCount(24)
   for (const card of await cards.all()) {
     await expect(card).not.toHaveAttribute('target', '_blank')
     await expect(card).toHaveAttribute('href', /^\/portfolio\/[\da-z-]+\/$/u)

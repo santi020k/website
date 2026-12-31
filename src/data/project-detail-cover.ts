@@ -24,6 +24,8 @@ import ElCulto from '@/assets/screens/el-culto-home.webp'
 import ElCultoPhone from '@/assets/screens/el-culto-phone.webp'
 import EslintBasic from '@/assets/screens/eslint-config-basic-home.webp'
 import EslintBasicPhone from '@/assets/screens/eslint-config-basic-phone.webp'
+import LumenDots from '@/assets/screens/lumen-dots-home.webp'
+import LumenDotsPhone from '@/assets/screens/lumen-dots-phone.webp'
 import LumenUi from '@/assets/screens/lumen-ui-home.webp'
 import LumenUiPhone from '@/assets/screens/lumen-ui-phone.webp'
 import Og from '@/assets/screens/og-home.webp'
@@ -234,6 +236,19 @@ const captures = new Map<string, Capture & { companion?: Capture; watch?: ImageM
       src: EslintConfig,
       en: 'The santi020k ESLint configuration on npm.',
       es: 'La configuración de ESLint de santi020k en npm.'
+    }
+  ],
+  [
+    'lumen-dots',
+    {
+      src: LumenDots,
+      en: 'Orange and violet particles spell out Lumen Dots inside a swirling cloud.',
+      es: 'Partículas naranjas y violetas forman el nombre Lumen Dots dentro de un remolino.',
+      companion: {
+        src: LumenDotsPhone,
+        en: 'On a phone, the particles form the same name on two lines.',
+        es: 'En el celular, las partículas forman el mismo nombre en dos líneas.'
+      }
     }
   ],
   [

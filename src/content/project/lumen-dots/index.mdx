@@ -1,0 +1,109 @@
+---
+title: "Lumen Dots"
+seoTitle: "Lumen Dots · Particle scenes and a studio for Lumen UI"
+description: "I built Lumen Dots, a gallery and editor for particle scenes. You draw or import a scene in Dot Studio, share it with a link, and run it with the same renderer as Lumen UI."
+seoDescription: "A gallery and editor for particle scenes. Draw or import a scene in Dot Studio, share it with a link, and run it with Lumen UI's renderer."
+cardDescription: "Particle scenes you can draw, share with a link and add to a page with one dependency-free module."
+brand:
+  primary: "#ff6a42"
+  secondary: "#a78bfa"
+  surface: "#0b0a10"
+role: "Creator"
+startingDate: "26 Dec 2026"
+githubUrl: "https://github.com/santi020k/lumen"
+liveDemoUrl: "https://dots.santi020k.com/"
+closingLinks:
+  - label: "Open Dot Studio"
+    href: "https://dots.santi020k.com/studio/"
+  - label: "Scroll the showcase"
+    href: "https://dots.santi020k.com/showcase/"
+kind: "project"
+purpose: "developer-tools"
+relevanceWeight: 72
+notesLayout: "context-lead"
+technologies: ["Astro", "TypeScript", "JavaScript", "Canvas API", "Lumen UI", "NPM", "Open Source"]
+coverImage:
+  src: "./cover.webp"
+  horizontal: "./cover-horizontal.webp"
+  vertical: "./cover-vertical.webp"
+  logo: "./logo.webp"
+  logoAspect: "square"
+  logoSurface: "dark"
+  alt: "The Lumen Dots logo made of points of light on a dark cover"
+  ogImage: "./cover.webp"
+previews:
+  description: "Dot Studio and the scroll showcase, both running on dots.santi020k.com."
+  images:
+    - src: "./preview-studio.webp"
+      alt: "Dot Studio with a particle scene on the canvas and controls for pattern, color and speed."
+      title: "Building a scene in Dot Studio"
+      caption: "Each drawing, image or line of text is its own layer. I can hide or lock a layer while I work on the rest of the scene."
+    - src: "./preview-showcase.webp"
+      alt: "A dark page where thousands of particles form a violet ring beside the words “Play with particles”."
+      title: "Particles that follow the scroll"
+      caption: "Scrolling carries the particles from one shape to the next."
+impactMetrics:
+  - "Turns drawings, images and text into particle scenes that anyone can open from a link"
+  - "Runs the same renderer as Lumen UI from a dependency-free ES module"
+  - "Moves dense scenes to a worker thread when the browser supports it"
+focusAreas:
+  - label: "Dot Studio"
+    description: "Layer drawings, images and text, then share or save the scene"
+  - label: "Scroll scenes"
+    description: "Particles that move between shapes as the page scrolls"
+  - label: "One renderer"
+    description: "The same engine in the gallery, Lumen UI components and your own pages"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectPreviews from '@/components/project/ProjectPreviews.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="lumen-dots" headingId="a-wordmark-made-of-light">
+
+## A wordmark made of light
+
+Type your name on the [Lumen Dots home page](https://dots.santi020k.com/) and watch particles form each letter. Open the design in [Dot Studio](https://dots.santi020k.com/studio/) to change the colors, add an image or try a different motion.
+
+I built the editor so anyone could experiment with the particle renderer behind [Lumen UI](/portfolio/lumen-ui/) before writing a line of code.
+
+</ProjectContextLead>
+
+<ProjectPreviews projectId="lumen-dots">
+
+### Inside the product
+
+</ProjectPreviews>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "Building a scene", href: "#building-a-scene" },
+    { label: "From a link to a page", href: "#from-a-link-to-a-page" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="lumen-dots"
+>
+
+### Outcomes
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### Building a scene
+
+</ProjectSectionHeading>
+
+In Dot Studio, I stack drawings, images and text as separate layers. A share link carries only the visible layers, so someone else sees exactly what I see. Saving the project keeps everything, including hidden layers and which ones are locked, so I can pick up where I stopped.
+
+<ProjectSectionHeading>
+
+### From a link to a page
+
+</ProjectSectionHeading>
+
+I paste a share link into the [web docs](https://dots.santi020k.com/docs/web/) to preview the scene and copy the JavaScript that mounts it. The `@santi020k/lumen-dots` package is a dependency-free ES module that runs the same renderer as the Lumen components. `bindDotScroll` ties a scene to the scroll position, and `DotSequence` moves between several scenes in order.
+
+Dense ribbons and images can hold a lot of particles. When a scene doesn't use glow or bloom, the renderer can draw it in a worker with `OffscreenCanvas` and keeps the page responsive. Browsers without that support draw it on the main thread instead.
