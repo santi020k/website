@@ -13,6 +13,7 @@ const publishedGroups = [
       'og',
       'pawl',
       'quality',
+      'lumen-dots',
       'tilde',
       'way',
       'vdiff',
