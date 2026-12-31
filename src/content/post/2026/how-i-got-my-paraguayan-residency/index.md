@@ -3,6 +3,7 @@
 title: "How I Got My Paraguayan Residency, From Temporary to Permanent"
 seoTitle: "Paraguay Residency in 2026: Temporary to Permanent"
 description: "Paraguay is my second home. I got temporary residency there in 2023 and permanent residency in 2025. These are the steps, documents, and official fees under the current rules, checked in November 2026."
+seoDescription: "How I got temporary and then permanent residency in Paraguay: the steps, documents, and official fees under the rules checked in November 2026."
 publishDate: "2026-11-28T15:00:00.000Z"
 draft: false
 coverImage: { alt: "A stack of three blank cards with a round seal on top starts a winding path that passes under a low lilac arch, crosses two stepping discs, and ends at a taller violet arch with a green light", src: "./cover.webp" }

@@ -191,7 +191,7 @@ const workListSchema = createProjectCollectionSchema(
     <StageFan slot="scene" cards={stageCards} shape="poster" />
   </MonoStage>
 
-  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-work-opening>
+  <div class="mono-sheet" data-mono-page-sheet data-ui-curve data-work-opening>
     {/* The numbers, as home's counters: a whitesmoke tile each, with the label, an index, the
         figure counting up, a caption, and where it comes from. */}
     <section id="career-at-a-glance" aria-label={t('page.careerAtAGlance')} class="mono-shell" data-work-numbers>
@@ -223,11 +223,11 @@ const workListSchema = createProjectCollectionSchema(
 
   {/* The rows end on the first role, where the replay starts: it plays the career forward again on
       a night band, and the sheet with the toolkit climbs over it. */}
-  <div class="mono-sheet" data-mono-page-band data-mono-sheet data-work-band>
+  <div class="mono-sheet" data-mono-page-band data-ui-curve data-work-band>
     <WorkPlayback projects={workProjects} skipTo="toolkit" />
   </div>
 
-  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-work-sheet>
+  <div class="mono-sheet" data-mono-page-sheet data-ui-curve data-ui-curve-end data-work-sheet>
     <section id="toolkit" aria-labelledby="tools-heading" class="mono-shell" data-work-toolkit>
       <MonoHeading count={toolkitCount} headingId="tools-heading" label={t('work.chapterToolkit')} title={withoutStop(t('page.theToolsBehindTheWork'))}>
         <p>{t('page.reactAndTypescriptAtTheCenter')}</p>

@@ -1,7 +1,5 @@
 ---
-import { getImage } from 'astro:assets'
-import ContactPortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
-import ProfilePortrait from '@/assets/photos/home/santiago-with-son-smiling.webp'
+import ProfilePortrait from '@/assets/photos/home/santiago-with-son-calm.webp'
 import AboutApproach from '@/components/pages/about/AboutApproach.astro'
 import AboutChapters from '@/components/pages/about/AboutChapters.astro'
 import AboutExplore from '@/components/pages/about/AboutExplore.astro'
@@ -16,6 +14,7 @@ import MonoContact from '@/components/pages/home/MonoContact.astro'
 import PageLayout from '@/layouts/Base.astro'
 import { getCachedProjects } from '@/utils/content'
 import { localizeProject } from '@/utils/content-translations'
+import { getProfileImageUrl } from '@/utils/profile-image'
 
 import '@/styles/pages/about.css'
 import '@/styles/pages/about-studio.css'
@@ -25,7 +24,7 @@ import { pageTranslator } from '@/i18n/page-copy'
 import { getLocalizedProfile } from '@/i18n/profile'
 import { projectLookup } from '@/loaders/projects'
 import {
-  AUTHOR_JOB_TITLE,
+  authorAddress,
   createAuthorSchema,
   createWebsiteSchemaReference,
   sameAsProfiles,
@@ -47,8 +46,6 @@ const chapters = await Promise.all(
   }))
 )
 
-const profileImage = await getImage({ format: 'webp', src: ProfilePortrait, width: ProfilePortrait.width })
-
 // The stage index follows the page order.
 const profileChapters = [
   { id: 'about-organizations', label: t('page.context') },
@@ -62,8 +59,8 @@ const profileChapters = [
 
 const description =
   (pageLocale === 'es'
-    ? `Santiago Molina es líder de ingeniería y arquitecto full-stack en Medellín, con ${yearsOfExperience} años `
-    : `Santiago Molina is a Medellín-based engineering leader and full-stack architect with ${yearsOfExperience} years `) +
+    ? `Santiago Molina lidera equipos de ingeniería de producto desde Medellín. Lleva ${yearsOfExperience} años `
+    : `Santiago Molina is a lead product engineer in Medellín with ${yearsOfExperience} years `) +
   t('page.buildingProductsDeliverySystemsAndDeveloper')
 
 const breadcrumbs = [
@@ -81,9 +78,9 @@ const aboutPageSchema = {
   mainEntity: {
     ...createAuthorSchema(Astro.site),
     alternateName: 'santi020k',
-    jobTitle: AUTHOR_JOB_TITLE,
+    jobTitle: t('page.engineeringLeaderAndFullStackArchitect'),
     description,
-    image: new URL(profileImage.src, Astro.site).href,
+    image: await getProfileImageUrl(Astro.site),
     knowsAbout: [
       t('page.fullStackEngineering'),
       t('page.softwareArchitecture'),
@@ -91,11 +88,7 @@ const aboutPageSchema = {
       t('page.developerExperience'),
       t('page.automationSystems')
     ],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Medellín',
-      addressCountry: 'CO'
-    },
+    address: authorAddress,
     email: `mailto:${siteConfig.contact.email}`,
     sameAs: sameAsProfiles
   }
@@ -113,7 +106,7 @@ const meta = {
 <PageLayout backdrop="plain" guides headerVariant="signature" mainClass="about-main mono-page-main" meta={meta}>
   <AboutStage chapters={profileChapters} />
   <AboutChapters chapters={chapters} />
-  <div class="mono-sheet" data-about-sheet data-mono-sheet data-mono-sheet-end>
+  <div class="mono-sheet" data-about-sheet data-ui-curve data-ui-curve-end>
     <AboutStory />
     <AboutApproach />
     <AboutLanes lanes={collaborationLanes} />
@@ -123,5 +116,5 @@ const meta = {
     <AboutVoices testimonials={testimonials} />
     <AboutExplore />
   </div>
-  <MonoContact portrait={ContactPortrait} portraitAlt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')} />
+  <MonoContact portrait={ProfilePortrait} portraitAlt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')} />
 </PageLayout>

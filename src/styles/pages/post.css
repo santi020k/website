@@ -16,6 +16,17 @@
  * markup and behavior; their v6 look lives here, scoped to [data-post-page] with enough
  * specificity to win over their scoped defaults. */
 
+/* Only a slow cover has dots. Start with the picture already visible as they clear. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-ui-motion="reduce"]) [data-post-cover-frame] picture {
+    transition: opacity 180ms ease-out;
+  }
+
+  :root:not([data-ui-motion="reduce"]) [data-post-cover-frame]:has([data-cover-skeleton]) picture {
+    opacity: 0.6;
+  }
+}
+
 /* ─── Stage ─────────────────────────────────────────────────────────────────── */
 /* Beside the summary, or under it: who wrote it, the series it belongs to, the original. */
 [data-post-stage-aside] {
@@ -284,10 +295,9 @@
 
 /* It closes the sheet: a flat top that joins the article, and the shared lower arc that
    hangs into the contact panel (mono.css), above the panel that tucks under it. */
-[data-post-after][data-mono-sheet-end] {
+[data-post-after][data-ui-curve-end] {
   z-index: 2;
   padding-bottom: var(--mono-arc-max);
-  border-radius: 0 0 50% 50% / 0 0 var(--mono-arc-end) var(--mono-arc-end);
 }
 
 :root[data-theme="santi020k-dark"] [data-post-after] {

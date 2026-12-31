@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://santi020k.com/">
-    <img src="./public/og/pages/index.webp" alt="Santiago Molina — Engineering Leader and Full-Stack Architect" width="1200">
+    <img src="./public/og/pages/index.webp" alt="Santiago Molina — Lead Product Engineer" width="1200">
   </a>
 </p>
 
@@ -25,8 +25,8 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-source--available-orange?style=flat-square" alt="Source-available license"></a>
 </p>
 
-I’m [Santiago Molina](https://github.com/santi020k), an engineering leader and full-stack
-architect. I build commerce platforms, native apps, and tools that help teams ship.
+I’m [Santiago Molina](https://github.com/santi020k), a lead product engineer in Medellín.
+I build full-stack web and mobile products, APIs, and developer tools.
 This site documents the work and the decisions behind it.
 
 **For developers:** [Architecture](#how-the-site-works) · [Local setup](#run-it-locally) ·
@@ -133,7 +133,7 @@ Lighthouse audits; [CONTRIBUTING.md](CONTRIBUTING.md) covers review evidence.
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | [Contributing](CONTRIBUTING.md)                                                  | Setup, validation, contribution scope, and review evidence.                                  |
 | [Developer guide](docs/development.md)                                           | Architecture notes, content rules, source map, checks, and generated assets.                 |
-| [Lumen integration](docs/lumen-integration.md)                                   | Components, stable styling hooks, and v5 upgrade checks.                                     |
+| [Lumen integration](docs/lumen-integration.md)                                   | Components, motion, local patches and upgrade checks.                                        |
 | [Theming](docs/theming.md) / [Brand](docs/brand-guidelines.md)                   | Theme behavior and visual standards.                                                         |
 | [Sitemaps](docs/sitemaps.md)                                                     | Canonical routes and cross-site search discovery.                                            |
 | [Deployment](docs/deployment.md)                                                 | Release automation, environment setup, smoke checks, and rollback.                           |

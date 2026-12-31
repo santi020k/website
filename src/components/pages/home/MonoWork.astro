@@ -80,7 +80,7 @@ const roles = projects.map((project, index) => {
     <div class="mono-shell">
       <RevealGroup animation="slide-up" data-mono-section-heading duration="scene" stagger={80} style="--ui-reveal-distance: 2.5rem">
         <p class="mono-kicker"><span class="mono-label">{t('home.mono.work.label')} {span}</span></p>
-        <h2 id="work-heading" class="mono-title"><SplitText by="char" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.work.title')} trigger="visible" /><sup class="mono-count" aria-hidden="true">({total})</sup></h2>
+        <h2 id="work-heading" class="mono-title"><SplitText by="char" data-effect="wave" duration="scene" maxDelay={900} stagger={22} text={t('home.mono.work.title')} trigger="visible" /><sup class="mono-count" aria-hidden="true">({total})</sup></h2>
         <div data-mono-section-aside>
           <p>{t('home.mono.work.description')}</p>
           <a class="mono-pill" href={localizePath('/work/', pageLocale)}><RollText>{t('home.mono.work.action')}</RollText></a>

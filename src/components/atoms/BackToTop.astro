@@ -37,6 +37,8 @@ const t = sharedTranslator(locale)
 </BackToTop>
 
 <script>
+  import { prefersReducedMotion } from '@/utils/motion-preference'
+
   // Zero greets once per visit: client navigation keeps this module, so he never repeats himself.
   const GREETING_MS = 1400
   let hasGreeted = false
@@ -47,7 +49,6 @@ const t = sharedTranslator(locale)
   const setupZero = (btn: HTMLButtonElement) => {
     const zero = btn.querySelector<HTMLElement>('[data-back-to-top-zero]')
     const image = zero?.querySelector('img')
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
     const controller = new AbortController()
     const { signal } = controller
     let greeting = 0
@@ -70,7 +71,7 @@ const t = sharedTranslator(locale)
     }
 
     const load = async () => {
-      if (!zero || !image || isLoading || still.matches) return
+      if (!zero || !image || isLoading || prefersReducedMotion()) return
 
       isLoading = true
 

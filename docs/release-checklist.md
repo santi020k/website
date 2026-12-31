@@ -13,14 +13,14 @@ screenshots, and both ESLint config pages say that the packages are archived. Th
 publishes the closing work already merged in [#192](https://github.com/santi020k/website/pull/192):
 the v6.3.0 record, corrections to three posts and steadier browser tests.
 
+This release publishes the [Lumen Dots case study](https://santi020k.com/portfolio/lumen-dots/) and its
+[companion article](https://santi020k.com/blog/sharing-a-lumen-dots-scene/) together in English and Spanish.
+
 An earlier branch with the same name was merged in
 [#190](https://github.com/santi020k/website/pull/190) and published as v6.3.0. This one is new.
 
 ### Carried forward
 
-- [ ] Retire `src/utils/reveal-press.ts` once Lumen stops snapping a reveal to rest when a pointer
-  press focuses inside it, and drop the reduced-motion Parallax override in `partials/mono.css`
-  once Lumen's Parallax rests without its zoom.
 - [ ] Add the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret so scheduled publishing can deploy
   due posts (see [deployment](deployment.md#future-dated-content)).
 - [ ] Install the Renovate GitHub app for the repository (see
@@ -28,9 +28,6 @@ An earlier branch with the same name was merged in
 - [ ] Let Cloudflare serve Chromium's page prefetches. It answers them with 503 and
   `cf-speculation-refused: prefetch refused: not eligible`, while pages carry
   `cf-cache-status: DYNAMIC`, so links on production open without the warm-up they were built for.
-- [ ] Restore the position when a reader goes Back to `/about/` on desktop. On v6.3.0 a reader who
-  left at 14,972px returned to 11,564px, in Chromium and WebKit alike.
-- [ ] Update the Spanish Smith Commerce case study, which is behind its English source.
 
 ### Before the pull request
 

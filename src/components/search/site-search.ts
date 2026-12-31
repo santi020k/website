@@ -1,6 +1,7 @@
 import { getLocale } from '@/i18n'
 import type { SearchIndexEntry } from '@/types/search'
 import { createFullTextSearch } from '@/utils/full-text-search'
+import { prefersReducedMotion } from '@/utils/motion-preference'
 import { isSearchableQuery, rankSearchEntries, stepResultIndex } from '@/utils/search'
 
 import { t } from './copy'
@@ -14,7 +15,6 @@ import {
   getTrigger,
   isComposingKey,
   isEditableTarget,
-  prefersReducedMotion,
   setScrollLock,
   setStatusMessage,
   setTriggerExpanded
@@ -26,7 +26,7 @@ import {
   describeResultAt,
   renderEmptyState,
   renderLoadingState,
-  renderRecoveryCard,
+  renderSearchState,
   syncResultSelection
 } from './results-view'
 import { createRowEntrances } from './row-entrances'
@@ -82,7 +82,7 @@ const appendBodyMatches = async (query: string, shown: SearchIndexEntry[], resul
   const hits = outcome.hits.slice(0, 8 - shown.length)
 
   if (shown.length === 0 && hits.length === 0 && !outcome.unavailable) {
-    renderRecoveryCard(results, 'empty')
+    renderSearchState(results, 'empty')
 
     setStatusMessage(t('shared.noMatchingResultsForQueryTry', { query }))
   }
@@ -146,8 +146,6 @@ const draw = (query: string) => {
 
   results.dataset.siteSearchState = 'settled'
 
-  results.innerHTML = ''
-
   const trimmed = query.trim()
 
   if (index.state === 'loading') {
@@ -163,7 +161,7 @@ const draw = (query: string) => {
   if (index.state === 'error') {
     selectedResultIndex = -1
 
-    renderRecoveryCard(results, 'error')
+    renderSearchState(results, 'error')
 
     setStatusMessage(t('shared.searchIsTemporarilyUnavailable'))
 
@@ -183,16 +181,14 @@ const draw = (query: string) => {
   if (matches.length === 0) {
     selectedResultIndex = -1
 
-    renderRecoveryCard(results, 'empty')
-
-    setStatusMessage(t('shared.noMatchingResultsForQueryTry', { query: trimmed }))
-
     void appendBodyMatches(trimmed, [], results, renderRevision)
 
     return
   }
 
   selectedResultIndex = Math.min(Math.max(selectedResultIndex, 0), matches.length - 1)
+
+  results.replaceChildren()
 
   for (const match of matches) appendResult(results, match)
 

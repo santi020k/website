@@ -3,7 +3,7 @@ import { Image } from 'astro:assets'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import ScrollReveal from '@santi020k/lumen-astro/components/ScrollReveal'
 import Zero from '@/assets/brand/zero/headphones.png'
-import Santi from '@/assets/photos/home/santiago-smiling.webp'
+import Santi from '@/assets/photos/home/santiago-with-son-calm.webp'
 import { getLocale } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 
@@ -15,7 +15,7 @@ const widths = [320, 480, 640, 800]
 <figure data-about-intro-photo="square">
   <ScrollReveal animation="curtain" duration="scene">
     <div class="mono-frame" aria-live="polite" aria-atomic="true">
-      <Image src={Santi} alt={t('page.portraitOfSantiagoMolinaSmiling')} data-about-santi widths={widths} sizes={sizes} format="webp" quality={82} loading="lazy" />
+      <Image src={Santi} alt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')} data-about-santi widths={widths} sizes={sizes} format="webp" quality={82} loading="lazy" />
       <Image src={Zero} alt={t('about.photo.zeroAlt')} data-about-zero aria-hidden="true" widths={widths} sizes={sizes} format="webp" quality={82} loading="lazy" />
     </div>
     <button class="mono-pill" data-about-switch data-tone="paper" type="button" hidden>

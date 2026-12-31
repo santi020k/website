@@ -10,13 +10,20 @@ export interface SocialPageDefinition {
 
 export const homeSocialPage: SocialPageDefinition = {
   description:
-    'Engineering leader and full-stack architect helping teams modernize systems, automate delivery, and improve developer experience.',
+    'Lead Product Engineer in Medellín building full-stack web and mobile apps, APIs, and tools for developers.',
   pathname: '/',
-  title: 'Engineering Leader & Full-Stack Architect',
+  title: 'Lead Product Engineer',
   type: 'Homepage'
 }
 
 export const staticSocialPages: SocialPageDefinition[] = [
+  {
+    description:
+      'A year of building developer tools, writing in two languages and making the web faster. See the numbers and my plans for 2027.',
+    pathname: '/recap/2026/',
+    title: '2026 in review',
+    type: '2026'
+  },
   {
     description:
       'A living history of santi020k.com, with real desktop and mobile captures and usable preserved design eras.',
@@ -33,10 +40,10 @@ export const staticSocialPages: SocialPageDefinition[] = [
   },
   {
     description:
-      `Santiago Molina is a Medellín-based engineering leader and full-stack architect with ${YEARS_OF_EXPERIENCE} years ` +
-      'building products, delivery systems, and developer teams.',
+      `Santiago Molina is a lead product engineer in Medellín with ${YEARS_OF_EXPERIENCE} years ` +
+      'building web and mobile products for commerce, gaming, and media.',
     pathname: '/about/',
-    title: 'About Santiago Molina — Engineering Leader',
+    title: 'About Santiago Molina — Lead Product Engineer',
     type: 'About'
   },
   {
@@ -75,7 +82,7 @@ export const staticSocialPages: SocialPageDefinition[] = [
   },
   {
     description:
-      'Engineering leader and full-stack architect resume. Explore Santiago Molina’s professional experience, technical skills, and community leadership.',
+      'Explore Santiago Molina’s work as a lead product engineer across web and mobile, from APIs and user interfaces to technical leadership.',
     pathname: '/resume/',
     title: 'Resume & Curriculum Vitae',
     type: 'Resume'
@@ -96,7 +103,7 @@ export const staticSocialPages: SocialPageDefinition[] = [
   },
   {
     description:
-      'Invite Santiago Molina to speak, talk about an engineering role, or get help growing your team, adopting AI in engineering, and raising code quality.',
+      'Talk to Santiago Molina about a lead or staff product engineering role, a web or mobile project, a workshop, or a speaking invitation.',
     pathname: '/work-with-me/',
     title: 'Work with me',
     type: 'Contact'

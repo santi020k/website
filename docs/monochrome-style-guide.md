@@ -23,17 +23,17 @@ decoration is limited to fine rules, parenthetical labels, and one curve.
 The site uses Lumen’s named santi020k palettes. `src/styles/partials/tokens.css` deepens
 light-mode ink for poster-scale type.
 
-| Role | Light | Dark |
-| --- | --- | --- |
-| `--canvas` | `#fafafa` | `#141414` |
-| `--surface` (stage) | whitesmoke, 95% | 12% |
-| `--line` | 87% | 22% |
-| `--ink` | `#0a0a0a` | 78% gray |
-| `--brand` | `265 39% 45%` | `260 77% 79%` |
-| `--accent` | `265 40% 43%` | `260 77% 79%` |
-| `--brand-solid` | `265 43% 39%` | `263 38% 45%` |
-| `--success` | `146 37% 30%` | `147 24% 62%` |
-| `--warning` | `34 64% 31%` | `36 52% 64%` |
+| Role                | Light           | Dark          |
+| ------------------- | --------------- | ------------- |
+| `--canvas`          | `#fafafa`       | `#141414`     |
+| `--surface` (stage) | whitesmoke, 95% | 12%           |
+| `--line`            | 87%             | 22%           |
+| `--ink`             | `#0a0a0a`       | 78% gray      |
+| `--brand`           | `265 39% 45%`   | `260 77% 79%` |
+| `--accent`          | `265 40% 43%`   | `260 77% 79%` |
+| `--brand-solid`     | `265 43% 39%`   | `263 38% 45%` |
+| `--success`         | `146 37% 30%`   | `147 24% 62%` |
+| `--warning`         | `34 64% 31%`    | `36 52% 64%`  |
 
 The footer and other night sections keep the site's own night tokens (`#0a0a0a`), whatever the
 page theme; on dark pages they sit a step darker than the canvas.
@@ -45,13 +45,13 @@ Inter Variable with optical sizing (`opsz`) and weight axes, served locally from
 Montserrat stays as the fallback for other scripts. Social images use static Inter instances
 (see [Social cards](#social-cards)).
 
-| Role | Size | Weight | Tracking |
-| --- | --- | --- | --- |
-| Home name (wide) | `min(12.25 × --mono-rem, 11.5cqi)` | 600 | −0.06em, line height 0.8 |
-| Display titles (`mono-title`) | 3–7.5rem | 600 | −0.05em, line height 0.92 |
-| Statements (`mono-statement`) | 1.75–3.25rem | 500 | −0.035em |
-| Labels (`mono-kicker`) | 0.8125rem | 500 | −0.005em |
-| Body | 0.875–0.9375rem | 400 | −0.006em |
+| Role                          | Size                               | Weight | Tracking                  |
+| ----------------------------- | ---------------------------------- | ------ | ------------------------- |
+| Home name (wide)              | `min(12.25 × --mono-rem, 11.5cqi)` | 600    | −0.06em, line height 0.8  |
+| Display titles (`mono-title`) | 3–7.5rem                           | 600    | −0.05em, line height 0.92 |
+| Statements (`mono-statement`) | 1.75–3.25rem                       | 500    | −0.035em                  |
+| Labels (`mono-kicker`)        | 0.8125rem                          | 500    | −0.005em                  |
+| Body                          | 0.875–0.9375rem                    | 400    | −0.006em                  |
 
 Display sizes use container units so enlarged text and narrow screens never clip a
 word. Heading tracking on v5 routes was scaled by 0.62 when the typeface changed.
@@ -69,8 +69,8 @@ All live in `src/styles/partials/mono.css` as Tailwind utilities:
   a violet fill rises from below on a shallow arc while the label rolls; reduced motion
   cross-fades the colors instead.
 - `mono-sheet`: a section that rises over the previous one on a full-width half ellipse.
-  A CSS scroll timeline (`mono.css`) runs `--mono-arc-progress` from 1 to 0 as it climbs,
-  and, with `data-mono-sheet-end`, `--mono-arc-end-progress` for a lower arc that hangs into
+  Lumen’s CSS scroll timeline (`motion.css`) runs `--ui-curve-progress` from 1 to 0 as it climbs,
+  and, with `data-ui-curve-end`, `--ui-curve-end-progress` for a lower arc that hangs into
   the next section and flattens as it leaves. Browsers without scroll timelines, and reduced
   motion, keep each arc at its resting depth.
 - `mono-frame` and `mono-chip`: a fixed crop with a paper caption chip.
@@ -137,6 +137,9 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   a pill field with an ink focus ring, and "(Labels)" for groups and result types. Each open
   replays its opening: the title rises letter by letter in masks, the label and copy fade
   up, the close button turns in, and the field opens from its start like a typed line.
+  If search has nothing to show after 220ms, three muted dotted rows appear beneath the
+  loading message. Only the title lines shimmer. Short screens show fewer rows, and the
+  narrowest show just the lines. Keep existing results visible while article text loads.
   Rows rise in turn, but only the ones that were not already showing, so typing never
   replays the list (`row-entrances.ts`). The highlighted result, moved by pointer or keys,
   takes a violet row fill that rises from below, with paper text; its ringed "+" turns into
@@ -154,10 +157,13 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   end of the page even when the footer is shorter than the viewport. A faint rim keeps the arc legible over night
   sections. Reduced motion, no JavaScript, and short pages whose footer is visible on load
   get the settled footer; keyboard focus inside it settles the content, so a focused link
-  is never clipped.
+  is never clipped. Lumen's `MotionToggle` sits beside the version and pauses every animation on
+  the site (see [Pausing motion](#pausing-motion)).
 - **Zero** is the felt ferret holding the violet underscore from the terminal mark.
   On the 404 page he peeks through the zero. The numerals are charcoal in the light
-  theme and neutral gray in the dark theme. The heading keeps the complete number
+  theme and neutral gray in the dark theme. Loose dots (Lumen's `DotShape`) gather into the
+  number first, then fade as he looks out; without JavaScript, with motion held still, and in
+  forced colors he is there from the start. The heading keeps the complete number
   for screen readers, print, and forced colors. In the
   footer he sleeps beside the résumé link. He appears beside “Zero results” only
   when a search returns no matches. He also hides behind the back-to-top button: he peeks
@@ -165,7 +171,7 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
   activation. At rest the button stays a plain pill, so he never covers the text
   beside it. He stays down while the footer is on screen, where he already sleeps, and
   with reduced motion or forced colors. These appearances are decorative. On About,
-  “Meet Zero” swaps Santiago's portrait for Zero wearing matching headphones.
+  “Meet Zero” swaps Santiago's portrait for Zero wearing headphones.
   Each portrait has its own description. All poses use responsive images from
   `src/assets/brand/zero/`.
 
@@ -228,8 +234,9 @@ line owns half the grid, so this cap keeps the last glyph inside its half.
    numbered services; a dated writing index; recommendations; and questions.
 3. **Contact**: a night panel with a slow violet glow drawn in CSS (sharp at any width),
    "Let's talk." at poster scale with a violet period, the portrait with his son in a frame, a
-   glass card that slides in, and the banner line; the sheet hangs into it from above and
-   the footer rises over it below.
+   glass card that slides in, and the banner line. A faint violet `DotField` drifts beside the
+   heading on home only. It fades before the banner and ignores pointer movement and clicks.
+   The sheet hangs into the panel from above and the footer rises over it below.
 
 Motion is Lumen first. Section titles rise letter by letter with Lumen's `SplitText`, which
 splits headings only: statements, banners and other body copy rise whole with `ScrollReveal` or
@@ -259,13 +266,28 @@ navigation never greets. It is a real loader: the words run once (about a second
 panel lifts as soon as the fonts are in, cycling on for at most 2.4s in all if they are late,
 and any click, key, wheel, or touch lifts it at once. It runs inline on the Web Animations API
 (the words take turns on the compositor, so they keep their rhythm while scripts start) and
-releases the page opening by setting `data-intro="lift"`. Primary navigation is prefetched once the page has
-loaded, so later page changes swap in without a wait. Those changes move as one connected map
+releases the page opening by setting `data-intro="lift"`. Low-priority fetches warm primary navigation once the page has
+loaded. This avoids Cloudflare’s refusal of speculative requests. Those changes move as one connected map
 (Lumen's `route-motion.css` presets, marked by `bindLumenRouteMotion` in Base): the header's
 sections pan in menu order while the brand dot glides to the chosen link, opened pages rise
 over the page they came from, and going back reverses the move. All of it is progressive:
 content is fully visible without JavaScript and with reduced motion, and a greeting that never
 lifts is cleared by its failsafe.
+
+### Pausing motion
+
+The footer's `MotionToggle` marks the root with `data-ui-motion="reduce"` and saves the choice as
+`lumen-motion` in local storage. `ThemeProvider.astro` applies it before the first paint and
+carries it across client navigation, and Lumen stops every CSS animation and transition. The rest
+is the site's part:
+
+- Scripts use `src/utils/motion-preference.ts`: `prefersReducedMotion()` covers the system setting
+  and the pause, and `onMotionToggle()` starts or stops a scene when the visitor changes their mind.
+- CSS that gives a scene more room to scroll (pinned stages, the home shelf and flight) adds
+  `:root:not([data-ui-motion="reduce"])`, so a paused page never leaves a long, empty track.
+
+A paused page looks like the reduced-motion one. The toggle hides when the system already reduces
+motion.
 
 ## Work
 
@@ -347,7 +369,7 @@ same career:
      rises word by word
    - the approach and the numbers in one copy column (three numbered ways to help, then
      one row per counter: the figure, its label, meaning, and source), beside a column of
-     three photographs (the headphones portrait, the portrait with Santiago's son, the tower
+     three photographs (two portraits of Santiago holding his son, then the tower
      above the fog) under curtain reveals. On desktop the column drifts up a fifth of its
      height while the section crosses the viewport. Narrow screens keep the two
      portraits above the copy. They sit side by side on tablets and stack on phones
@@ -388,7 +410,7 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
 ```astro
 <PageLayout backdrop="plain" headerVariant="signature" mainClass="mono-page-main">
   <MonoStage label="…" title="…" count={n}>intro <Fragment slot="actions">…</Fragment></MonoStage>
-  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
+  <div class="mono-sheet" data-mono-page-sheet data-ui-curve data-ui-curve-end>
     <section class="mono-shell"><MonoHeading label="…" title="…" headingId="…" /> …</section>
   </div>
   <MonoContact />
@@ -416,7 +438,8 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   `src/loaders/stage-cards.ts` and place the first ones in the middle with `fanFromCenter`:
   a phone keeps only the middle three. Reduced motion shows the open fan. A hovered card stays
   in place while its picture grows inside the frame: a lift would show the corner its neighbor
-  covers, and a pointer label would hide the card's own name.
+  covers, and a pointer label would hide the card's own name. On Projects and Blog,
+  only the front card shows a patch of still dots if its image loads slowly.
 - Legal pages, offline, and the sent page stay typographic. 404 stands its artwork on the curve.
 - `MonoHeading`: a section label, a display title with a count, and an aside on the baseline.
   The longest word fits the space left after the gutters and the aside. Below 52rem the
@@ -435,8 +458,9 @@ Every other v6 route uses one shared shape, so pages read as one family with hom
   only: the name and role across three columns, the summary and downloads in the fourth, and the
   contacts under the column marks. It has a CSS-only entrance in that rhythm (`resume.css`, screen only), which waits for
   the greeting and skips client navigation and reduced motion.
-- Every content route closes the same way: the last sheet takes `data-mono-sheet-end` and
-  hangs into `MonoContact`, and the footer rises over the panel. That covers the blog and its
+- Every content route closes the same way: the last sheet takes `data-ui-curve-end` and
+  hangs into `MonoContact`, and the footer rises over the panel. Only home passes `dots`, which
+  puts one violet `DotField` behind the panel. Keep one large field of dots per page. That covers the blog and its
   topics and series, articles, technologies, history, travel and its countries, `/work/`,
   and the case studies. On articles the after-sheet (related posts, newsletter, explore)
   continues the sheet with a flat top, so it carries the lower arc instead; articles hide
@@ -477,17 +501,20 @@ stage hangs into a full-bleed cover on a lower arc, and the white sheet rises ov
 foot on the shared one, so the cover reads as a window between two curves.
 
 ```astro
-<section data-mono-stage data-mono-stage-hang data-mono-sheet data-mono-sheet-end>…</section>
+<section data-mono-stage data-mono-stage-hang data-ui-curve data-ui-curve-end>…</section>
 <figure data-mono-cover-band [data-mono-cover-fit="art"]>
   <Parallax clip data-mono-cover-media from={-3} to={3} zoom={1.08}><img …></Parallax>
 </figure>
-<div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-cover-sheet>…</div>
+<div class="mono-sheet" data-mono-page-sheet data-ui-curve data-mono-cover-sheet>…</div>
 ```
 
 - The stage carries the sheet-end hooks only to get the lower arc's flattening; its own top
   stays square under the bar. Without a cover, leave all three hang attributes off and the
   sheet rises over the stage as on every other studio page.
 - Articles run their 16:9 scene across the full width and fade its edges into the band.
+  After 220ms a slow cover shows a still dotted impression of its own artwork until
+  the picture arrives. Keep the smaller thumbnails and gallery previews neutral,
+  with a patch of dots fading toward the edges. Only the main screen of a pair gets dots.
   Case studies place a small identity mark over the introduction. `CaseCover` uses a 16:9 desktop
   viewport, a phone, or a pair of screens for product captures. The screens drift together
   with sharp edges and no zoom. Only the primary image gets high loading priority.

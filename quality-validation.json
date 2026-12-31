@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "nodes": {
+    "contracts": { "inputs": ["scripts/", ".github/"], "command": "pnpm", "args": ["run", "test:ci"] },
+    "impact": {
+      "inputs": ["quality-impact.json"],
+      "command": "node",
+      "args": ["--test", "scripts/js/quality-impact.node-test.mjs"]
+    }
+  }
+}

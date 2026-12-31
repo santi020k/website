@@ -2,10 +2,12 @@
 import AnimatedNumber from '@santi020k/lumen-astro/components/AnimatedNumber'
 import RevealGroup from '@santi020k/lumen-astro/components/RevealGroup'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RecapLink from '@/components/atoms/RecapLink.astro'
 import RollText from '@/components/atoms/RollText.astro'
 
 import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
+import { recapCopy } from '@/i18n/recap'
 
 interface Props {
   yearsOfExperience: string
@@ -24,16 +26,16 @@ const stats = [
   },
   { value: 16, suffix: '', label: t('page.peopleOneTeam'), description: t('page.theLargestCrossFunctionalTeamI') },
   {
-    value: -75,
+    value: 60,
     suffix: '%',
-    label: t('page.releaseCycleTime'),
-    description: t('page.throughBetterPipelinesAndAutomatedQuality')
+    label: t('page.fasterDeployments'),
+    description: t('page.throughCiCdAndImprovedRelease')
   },
   {
     value: 100,
     suffix: '+',
     label: t('page.peopleLearningTogether'),
-    description: t('page.typicalAttendanceAtOurCommunityEvents')
+    description: t('page.atOurBusiestCommunitySessions')
   }
 ] as const
 ---
@@ -66,4 +68,8 @@ const stats = [
       </li>
     ))}
   </RevealGroup>
+  <div data-recap-invite>
+    <p>{recapCopy(pageLocale).invite}</p>
+    <RecapLink source="stats" />
+  </div>
 </section>

@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
 
       - name: Find what changed since the last deployment
         id: plan
@@ -73,6 +73,8 @@ jobs:
     permissions:
       contents: read
       deployments: write
+    outputs:
+      deployed: ${{ steps.deploy.outcome == 'success' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -87,14 +89,29 @@ jobs:
           node-version: 24.x
           package-manager-cache: false
 
+      # A queued run or a rerun for an older push must not deploy: the deploy hook builds the
+      # current main, and release.json would never name this commit. The newer run deploys it.
+      - name: Check that main still points at this commit
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/js/check-deploy-revision.mjs
+
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        if: steps.revision.outputs.current == 'true'
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+
+      - name: Note when the deployment starts
+        if: steps.revision.outputs.current == 'true'
+        run: echo "DEPLOY_STARTED_AT=$(date +%s%3N)" >> "$GITHUB_ENV"
 
       # Runs the `site` target in quality.yml: asks Cloudflare Pages for a build of main when its
       # Git integration no longer deploys every push, waits until the public pages answer and
       # https://santi020k.com/release.json names this commit, and records the deployment for the
       # next plan. Without a revision_url to confirm the live commit, it stops before deploying.
       - name: Deploy and check the public site
+        id: deploy
+        if: steps.revision.outputs.current == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
@@ -104,11 +121,52 @@ jobs:
           QUALITY_DEPLOY_WAIT_SECONDS: "1800"
         run: quality deploy run --target site --force --require-revision-check
 
+      # Splits the deployment into the provider request and the wait for the public site, and
+      # reads release.json past and through the edge cache. Diagnostic only; it never fails.
+      - name: Report the deployment timing
+        if: ${{ !cancelled() && steps.revision.outputs.current == 'true' }}
+        continue-on-error: true
+        env:
+          DEPLOY_COMMITTED_AT: ${{ github.event.head_commit.timestamp }}
+          DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
+        run: node scripts/js/report-deployment-timing.mjs
+
+  # A separate job, so "Re-run failed jobs" after a failed inspection runs only the inspection and
+  # never asks Cloudflare for another production build.
+  metadata:
+    name: Inspect the live metadata
+    needs: site
+    if: needs.site.outputs.deployed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.x
+          package-manager-cache: false
+
+      # A rerun of this job after main moved would inspect the newer release, not this commit's.
+      # The run for the newer push inspects it.
+      - name: Check that main still points at this commit
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/js/check-deploy-revision.mjs
+
       # Inspects the social and search metadata of the live home page and the first pages of its
       # sitemap. The deployment is already recorded, so a failure here reports the live site and
       # does not hold the next deployment back.
       - name: Inspect the live metadata
-        uses: santi020k/quality/actions/inspect-metadata@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        if: steps.revision.outputs.current == 'true'
+        uses: santi020k/quality/actions/inspect-metadata@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           urls: https://santi020k.com/
           sitemap: true

@@ -255,6 +255,8 @@ const post = defineCollection({
           })
           .optional(),
         seoTitle: z.string().optional(),
+        // Replaces the description in search results when the visible one runs long.
+        seoDescription: z.string().optional(),
         postType: z.enum(['Article', 'Tutorial', 'Guide', 'Opinion', 'Case Study', 'Deep Dive']).default('Article'),
         seriesId: z.string().optional(),
         seriesOrder: z.number().int().positive().optional()

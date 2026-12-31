@@ -29,6 +29,7 @@ The build paths start in the parent folder. Captures are from December 16 unless
 | `doppel` | `doppel/website/dist` | Home with the two badged Chrome icons. Build with `DOPPEL_PUBLISHED_VERSION` set. |
 | `edge` | `edge/apps/website/dist` | Home with the orange diamond, December 19. |
 | `eslint-config-basic` | <https://eslint.santi020k.com/> | Home of the released 3.9.0 docs, December 24. |
+| `lumen-dots` | `lumen/apps/dots/dist` | Opening particle scene on both sizes, December 31. |
 | `lumen-ui` | `lumen/apps/docs/dist` | Lumen 6 home. |
 | `pawl` | `pawl/apps/docs/dist` | Home. The opening stays dark in both modes. |
 | `postlens` | `post-lens/apps/website/dist` | Light home. Its phone is the editor in `src/content/project/postlens/`. |
@@ -39,6 +40,7 @@ The build paths start in the parent folder. Captures are from December 16 unless
 | `site` | `site/apps/website/dist` | Home with the indigo page mark, December 19. |
 | `tilde` | `tilde/site/dist` | Home with the v0.5.0 install command and live `src/cache.rs` report. |
 | `vdiff` | `vdiff/apps/website/dist` | Home with the comparison slider on December 20. Both screens show the local site preview. |
+| `way` | `santi020k-way/apps/website/dist` | Engineering handbook home on December 29. |
 
 The Stickers gallery in `src/content/project/stickers/` follows the same two sizes. Its phone
 shows Noah's “¡Al parque!” sticker.

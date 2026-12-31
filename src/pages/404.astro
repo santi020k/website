@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import DotShape from '@santi020k/lumen-astro/components/DotShape'
 import ZeroDark from '@/assets/brand/zero/404-dark.png'
 import ZeroLight from '@/assets/brand/zero/404-light.png'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
@@ -103,10 +104,18 @@ const meta = {
           fetchpriority="high"
         />
       ))}
+      {/* The artwork's own numerals, traced at its visible crop: the dots land on them. */}
+      <DotShape data-not-found-dots interactive={false} tone="neutral">
+        <svg fill="currentColor" fill-rule="evenodd" viewBox="0 77 900 454.5">
+          <path d="M202 138h82v216h28v73h-28v73h-85v-73H50v-69Zm3 97-70 119h70Z" />
+          <path d="M449 125c82 0 148 85 148 190s-66 190-148 190-148-85-148-190 66-190 148-190Zm0 60c-50 0-84 58-84 130s34 130 84 130 88-58 88-130-38-130-88-130Z" />
+          <path d="M723 136h87v218h42v73h-41v73h-85v-73H593v-69Zm10 99-65 119h65Z" />
+        </svg>
+      </DotShape>
     </div>
   </MonoStage>
 
-  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet>
+  <div class="mono-sheet" data-mono-page-sheet data-ui-curve>
     <section class="mono-shell" aria-labelledby="recovery-heading" data-recovery>
       <div data-utility-heading>
         <p class="mono-kicker"><span class="mono-label">{t('page.keepExploring')}</span></p>
@@ -122,7 +131,78 @@ const meta = {
 </PageLayout>
 
 <script>
+  import { isMotionPaused, onMotionToggle, prefersReducedMotion } from '@/utils/motion-preference'
+
   let recoveryControls: AbortController | undefined
+
+  // How long (ms) the dots hold the number before Zero takes over, counted from the first dot
+  // drawn, and how long an unready canvas may keep him waiting.
+  const GATHER_TIME = 2000
+  const GATHER_LIMIT = 3000
+
+  // The page "drifted out of orbit": loose dots gather into the number once it is on screen, then
+  // give way to the artwork. Without scripts, with motion held still, or in forced colors, the
+  // artwork simply stands there. It also stays once a late script finds it already on screen.
+  const gatherNumber = (signal: AbortSignal) => {
+    const number = document.querySelector<HTMLElement>('[data-not-found-number]')
+    const shape = number?.querySelector<HTMLElement>('[data-not-found-dots]')
+
+    const artwork = [...number?.querySelectorAll('img') ?? []].find(image => image.checkVisibility())
+
+    if (!number || !shape || !artwork) return
+
+    if (prefersReducedMotion() || getComputedStyle(artwork).opacity !== '0') {
+      number.dataset.state = 'settled'
+
+      return
+    }
+
+    let timer = 0
+
+    const settle = () => {
+      window.clearTimeout(timer)
+
+      drawn.disconnect()
+
+      arrival.disconnect()
+
+      number.dataset.state = 'settled'
+    }
+
+    const settleAfter = (delay: number) => {
+      window.clearTimeout(timer)
+
+      timer = window.setTimeout(settle, delay)
+    }
+
+    const drawn = new MutationObserver(() => settleAfter(GATHER_TIME))
+
+    const arrival = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return
+
+      arrival.disconnect()
+
+      if (shape.dataset.dots) {
+        settleAfter(GATHER_TIME)
+
+        return
+      }
+
+      drawn.observe(shape, { attributeFilter: ['data-dots'] })
+
+      settleAfter(GATHER_LIMIT)
+    })
+
+    number.dataset.state = 'gathering'
+
+    arrival.observe(number)
+
+    onMotionToggle(() => {
+      if (isMotionPaused()) settle()
+    }, { signal })
+
+    signal.addEventListener('abort', settle)
+  }
 
   // The missing address, as words to search for: its last meaningful segment, without the
   // locale, file extensions, or separators ("/blog/astro-view-transitions/" → "astro view transitions").
@@ -159,6 +239,8 @@ const meta = {
     if (!path || !pathValue || !searchRow || !search) return
 
     recoveryControls = new AbortController()
+
+    gatherNumber(recoveryControls.signal)
 
     const { pathname } = window.location
     const query = queryFromPath(pathname)

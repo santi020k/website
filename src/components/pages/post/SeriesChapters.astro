@@ -34,7 +34,7 @@ const t = collectionTranslator(locale)
         <span aria-hidden="true" data-series-chapter-index>({String(index + 1).padStart(2, '0')})</span>
         {post.data.coverImage ?
           (
-            <ScrollReveal animation="curtain" aria-hidden="true" class="mono-frame" data-series-chapter-frame duration="scene">
+            <ScrollReveal animation="curtain" aria-hidden="true" class="mono-frame" data-series-chapter-frame data-loading-cover duration="scene">
               <Image
                 alt=""
                 format="webp"

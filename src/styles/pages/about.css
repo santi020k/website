@@ -107,19 +107,12 @@
    Each chapter carries its brand surface and accent; while pinned, the band leans toward the
    surface of the chapter in view (--chapter-tint, set by the engine). */
 [data-about-chapters] {
-  --mono-arc-progress: 0.38;
-  --mono-arc: calc(
-    clamp(1.5rem, 3vw, 3rem) +
-    (clamp(4rem, 16vw, calc(15 * var(--mono-rem))) - clamp(1.5rem, 3vw, 3rem)) *
-    var(--mono-arc-progress)
-  );
   --u: var(--mono-rem);
   --rail-inset: max(var(--mono-gutter), calc((100vw - var(--mono-measure)) / 2 + var(--mono-gutter)));
   position: relative;
   z-index: 1;
   margin-top: calc(-1 * var(--mono-arc-max));
   padding-block: calc(var(--mono-arc-max) * 0.75) calc(var(--mono-arc-max) + 4rem);
-  border-radius: 50% 50% 0 0 / var(--mono-arc) var(--mono-arc) 0 0;
   background: var(--color-mono-night);
   color: #fff;
   transition: background-color 1.2s var(--ease-mono);
@@ -736,6 +729,10 @@
   color: hsl(var(--ink-soft));
   font-size: calc(0.9375 * var(--u));
   line-height: 1.6;
+}
+
+[data-about-stats] [data-recap-source] {
+  min-height: 2.75rem;
 }
 
 [data-about-stat-source] {

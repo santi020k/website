@@ -1,0 +1,65 @@
+---
+title: "Way"
+seoTitle: "The santi020k Way · Mi manual de ingeniería"
+description: "Creé Way para compartir mis estándares de ingeniería entre repositorios. El manual que consulto y las habilidades que instalo en Codex y Claude Code parten del mismo catálogo."
+cardDescription: "Mi manual de ingeniería y las habilidades que ayudan a Codex y Claude Code a seguirlo."
+impactMetrics:
+  - "Publica guías con buscador y habilidades para agentes a partir de un catálogo común"
+  - "Instala las habilidades elegidas sin sobrescribir las instrucciones del proyecto"
+coverImage:
+  alt: "Un sol violeta detrás de dos picos"
+focusAreas:
+  - label: "Estándares compartidos"
+    description: "Un conjunto versionado de reglas para personas y agentes de código"
+  - label: "Un solo catálogo"
+    description: "Guías y complementos que comparten una misma fuente"
+  - label: "Flujos seguros"
+    description: "Tareas aisladas que pasan las verificaciones antes de integrarse"
+sourceHash: "aa172ecb0a1d"
+---
+
+import ProjectContextLead from '@/components/project/ProjectContextLead.astro'
+import ProjectOutcomesCard from '@/components/project/ProjectOutcomesCard.astro'
+import ProjectSectionHeading from '@/components/project/ProjectSectionHeading.astro'
+
+<ProjectContextLead projectId="way" headingId="where-a-change-starts">
+
+## Dónde empieza un cambio
+
+Cuando le pido a un agente que corrija un error, tiene que tomar una decisión antes de editar el primer archivo. ¿De qué rama debe partir?
+
+Escribí The santi020k Way para tener esas decisiones a mano. Puedo consultar el manual o instalar una habilidad del mismo catálogo para que Codex y Claude Code sigan los pasos en el proyecto.
+
+</ProjectContextLead>
+
+<ProjectOutcomesCard
+  contextLinks={[
+    { label: "De la tarea a la versión", href: "#from-task-to-release" },
+    { label: "¿Qué pasa si falla una verificación?", href: "#what-happens-if-a-check-fails" }
+  ]}
+  headingId="outcomes"
+  id="sidebar-outcomes"
+  projectId="way"
+>
+
+### Logros
+
+</ProjectOutcomesCard>
+
+<ProjectSectionHeading>
+
+### De la tarea a la versión
+
+</ProjectSectionHeading>
+
+Con `git task start` abro un directorio de trabajo independiente a partir de la rama de la versión en curso. Así puedo corregir el error mientras otra tarea sigue en marcha.
+
+<ProjectSectionHeading>
+
+### ¿Qué pasa si falla una verificación?
+
+</ProjectSectionHeading>
+
+Cuando ejecuto `git task finish` con el comando de verificación del proyecto, si algo falla, conservo la rama y el directorio de trabajo. Ahí puedo corregir el problema y volver a intentarlo. Cuando pasan las verificaciones, la tarea se integra en la rama de la versión y Git elimina el directorio temporal.
+
+Lee los [artículos que inspiraron el manual](/es/blog/series/the-santi020k-way/).

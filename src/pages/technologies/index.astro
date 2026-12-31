@@ -138,8 +138,15 @@ const evidencePaths = [
   label: localizeCollectionSource(locale, path.title)
 }))
 
+const breadcrumbs = [
+  { name: t('nav.home'), url: localizePath('/', locale) },
+  { name: t('collection.technologies'), url: localizePath('/technologies/', locale) }
+]
+
 const meta = {
+  breadcrumbs,
   description: t('collection.browseSantiagoMolinaSCapabilitiesAnd'),
+  seoTitle: t('technology.indexSeoTitle'),
   title: t('collection.capabilitiesAndTechnologies')
 }
 ---
@@ -169,7 +176,7 @@ const meta = {
     <StageFan slot="scene" cards={stageCards} shape="tile" />
   </MonoStage>
 
-  <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-mono-sheet data-mono-sheet-end>
+  <div class="mono-sheet" data-blog-sheet data-mono-page-sheet data-ui-curve data-ui-curve-end>
     <section aria-labelledby="technology-index-heading" class="mono-shell" data-technology-catalog>
       <MonoHeading count={technologies.length} headingId="technology-index-heading" label={t('collection.capabilitiesIndex')} title={`${t('collection.technologies')}.`}>
         <p>{t('collection.countsReflectPortfolioEntries')}.</p>

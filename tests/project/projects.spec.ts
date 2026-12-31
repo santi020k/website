@@ -115,11 +115,11 @@ test('product-first cards keep concise copy and lead to the case study', async (
   await expect(postlens.locator('[data-project-card-phone] img[alt=""]')).toHaveCount(1)
   await expect(postlens.locator('img:not([alt=""])')).toHaveCount(0)
 
-  // Keep the complete case-study description independent of its short card copy.
+  // The case study's search description is written separately from its card copy.
   await project.click()
   await expect(screen.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /Built a private visual content studio for iPhone and iPad/
+    'A private photo studio for iPhone and iPad: pick strong photos, apply on-device enhancements, compose layouts, and prepare work to share.'
   )
 })
 
@@ -170,8 +170,8 @@ test('cards stay single internal links and the GitHub destination opens a protec
   await page.goto('/projects/')
   // v6 cards carry no per-project destination links: each card is one link to its case study.
   const cards = page.locator('[data-project-card]')
-  // 20 personal projects and the two community stories.
-  await expect(cards).toHaveCount(22)
+  // 22 personal projects and the two community stories.
+  await expect(cards).toHaveCount(24)
   for (const card of await cards.all()) {
     await expect(card).not.toHaveAttribute('target', '_blank')
     await expect(card).toHaveAttribute('href', /^\/portfolio\/[\da-z-]+\/$/u)
@@ -212,6 +212,14 @@ for (const { prefix, label } of [
   { prefix: '', label: 'Community' },
   { prefix: '/es', label: 'Comunidad' }
 ]) {
+  test(`${prefix}/projects/ links to Way under developer tools`, async ({ page }) => {
+    await page.goto(`${prefix}/projects/`)
+    const way = page.locator('#developer-tools [data-project-card]').filter({
+      has: page.getByRole('heading', { name: 'Way', exact: true })
+    })
+    await expect(way).toHaveAttribute('href', `${prefix}/portfolio/way/`)
+  })
+
   test(`${prefix}/projects/ leads from the stage to both community stories`, async ({ page }) => {
     await page.goto(`${prefix}/projects/`)
     const jump = page.locator('[data-mono-stage]').getByRole('link', { name: label, exact: true })

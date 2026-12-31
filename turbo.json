@@ -1,4 +1,6 @@
 {
+  "cacheMaxAge": "7d",
+  "cacheMaxSize": "1GB",
   "$schema": "https://turborepo.dev/schema.json",
   "agentGuidance": false,
   "globalDependencies": [
@@ -31,11 +33,13 @@
   },
   "globalEnv": [
     "QUALITY_TASK_RUNTIME",
+    "PUBLIC_LOCAL_RECAP_API",
     "BASE_URL",
     "CI",
     "CLOUDFLARE_WEB_ANALYTICS_TOKEN",
     "CSP_REPORT_URL",
     "DEBUG",
+    "DEPLOY_ORIGIN",
     "DEV",
     "ENABLE_PRODUCTION_SOURCE_MAPS",
     "HISTORY_PREVIEW_URL",
@@ -57,13 +61,5 @@
     "WEBSITE_ARCHIVE_BUILD_DATE",
     "WEBSITE_ARCHIVE_CACHE_IDENTITY"
   ],
-  "globalPassThroughEnv": [
-    "CI_BASE_SHA",
-    "CI_HEAD_SHA",
-    "GITHUB_EVENT_NAME",
-    "GITHUB_HEAD_REF",
-    "GITHUB_OUTPUT",
-    "PATH",
-    "PW_WORKERS"
-  ]
+  "globalPassThroughEnv": ["GITHUB_ENV", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY", "PATH", "PW_WORKERS"]
 }

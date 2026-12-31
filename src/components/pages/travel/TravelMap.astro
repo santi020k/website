@@ -40,7 +40,7 @@ const labels =
       </span>
     </p>
     <WorldMap
-      animated={false}
+      animated="assemble"
       countries={countries}
       highlightedCountries={travelCountries.map(country => country.code)}
       label={t('page.exploreMyHomeCountryAndThe')}
@@ -512,6 +512,7 @@ const labels =
 <script>
   import { getLocale } from '@/i18n'
   import { getLocalizedTravelCountries, getLocalizedVisitLabel, getTravelControlCopy } from '@/i18n/travel'
+  import { prefersReducedMotion } from '@/utils/motion-preference'
 
   const initializeTravelMap = () => {
     const locale = getLocale(window.location.pathname)
@@ -877,7 +878,7 @@ const labels =
 
       announcement.textContent = `${heading.textContent}. ${visitDescription}. ${country?.places.length ? country.places.join(', ') : empty.textContent}`
 
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      const behavior = prefersReducedMotion() ? 'instant' : 'smooth'
       const path = revealCountry(selectedCode, behavior)
 
       silhouette.style.display = path ? '' : 'none'

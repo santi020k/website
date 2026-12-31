@@ -130,7 +130,7 @@ test.describe('Index filters', () => {
     await expect(page.locator('#technology-filter-status')).toHaveText('1 technology found.')
     await expect(page.locator('[data-technology-item]:visible')).toHaveCount(1)
     await expect(page.locator('[data-technology-matches-list] a')).toHaveAccessibleName(
-      'TypeScript Core 32 projects 13 posts Since 2014'
+      'TypeScript Core 34 projects 13 posts Since 2014'
     )
     await expect(page.locator('[data-technology-groups]')).toBeHidden()
 
@@ -203,7 +203,7 @@ test.describe('Index filters', () => {
     await link.click()
 
     await expect(page).toHaveURL('/technologies/ci-cd/')
-    await expect(page).toHaveTitle('CI/CD · Technology | santi020k')
+    await expect(page).toHaveTitle('CI/CD projects by Santiago Molina | santi020k')
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('CI/CD In practice.')
 
     const response = await page.request.get('/og/manifest.json')

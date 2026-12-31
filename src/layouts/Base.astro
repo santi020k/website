@@ -4,6 +4,7 @@ import { ClientRouter } from 'astro:transitions'
 
 import ArrowSprite from '@/components/atoms/ArrowSprite.astro'
 import BackToTop from '@/components/atoms/BackToTop.astro'
+import CoverSkeleton from '@/components/atoms/CoverSkeleton.astro'
 import SiteFooter from '@/components/layout/SiteFooter.astro'
 import SiteGuides from '@/components/layout/SiteGuides.astro'
 import SiteHeader from '@/components/layout/SiteHeader.astro'
@@ -18,7 +19,6 @@ import type { SiteMeta } from '@/types/site'
 
 import '@/styles/global.css'
 
-import Particles from '@santi020k/lumen-astro/components/Particles'
 import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 
@@ -26,7 +26,7 @@ import { getLocale, localeLanguage, sharedTranslator } from '@/i18n'
 import { siteConfig } from '@/site.config'
 
 interface Props {
-  backdrop?: 'decorated' | 'particles' | 'plain'
+  backdrop?: 'decorated' | 'plain'
   /** Draws the fixed Monochrome guides; landing pages only. */
   guides?: boolean
   headerVariant?: 'dock' | 'signature'
@@ -133,6 +133,7 @@ const cloudflareBeacon =
 
             if (
               visitStart &&
+              localStorage.getItem('lumen-motion') !== 'paused' &&
               (!greetedAt || Date.now() - greetedAt > 30 * 24 * 60 * 60 * 1000) &&
               document.visibilityState === 'visible' &&
               !navigator.webdriver &&
@@ -221,18 +222,9 @@ const cloudflareBeacon =
     <SkipLink href="#main">{t('shared.skipToContent')}</SkipLink>
     <MonoPreloader />
     <ArrowSprite />
+    <CoverSkeleton />
 
     <div class="relative flex min-h-screen w-full flex-col overflow-x-clip">
-      {backdrop !== 'plain' && (
-<Particles
-        class="
-          pointer-events-none absolute inset-0 z-0 min-h-0 overflow-hidden
-          rounded-none bg-transparent bg-none
-        "
-        data-particles-bg
-        density="medium"
-/>
-)}
       {backdrop === 'decorated' && (
 <div class="pointer-events-none absolute inset-0 -z-10 grid-fade opacity-60"/>
 )}
@@ -266,14 +258,14 @@ const cloudflareBeacon =
     {import.meta.env.PROD && <ServiceWorkerRegistration />}
 
     <script>
-      import { prefetch } from 'astro:prefetch'
       import { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
       import { bindLumenRouteMotion } from '@santi020k/lumen-astro/route-motion'
 
+      import { installRecapTracking } from '@/components/pages/recap/tracking'
+      import { prepareChapterSwap } from '@/components/pages/about/chapter-layout'
       import { finishOpeningsOnKeyboardFocus } from '@/utils/opening-focus'
-      import { catchUpRevealsOnFastScroll } from '@/utils/reveal-catch-up'
-      import { keepPressedRevealsInPlace } from '@/utils/reveal-press'
+      import { warmOnIntent, warmPage } from '@/utils/warm-navigation'
       import { warmSequencesAhead } from '@/utils/sequence-image-warmup'
       import { siteRouteMotion } from '@/utils/route-motion'
       import { trackTouchPresses } from '@/utils/touch-press'
@@ -286,10 +278,6 @@ const cloudflareBeacon =
       // same page in another language only fades.
       bindLumenRouteMotion(siteRouteMotion)
 
-      // A mouse press inside a reveal that is still entering keeps its target under the pointer.
-      keepPressedRevealsInPlace(document)
-      // A fling or a fragment jump finishes the reveals it lands on, so no section reads as blank.
-      catchUpRevealsOnFastScroll(document)
       // Keyboard focus inside main finishes the page opening, so it never lands on unpainted content.
       finishOpeningsOnKeyboardFocus(document)
       // Fingers get the hover styles as a press, without lighting rows that are only scrolled past.
@@ -375,6 +363,8 @@ const cloudflareBeacon =
         }
       })
 
+      if (import.meta.env.DEV) installRecapTracking()
+
       // The route transition owns the entrance after navigation. Replaying each
       // hero's initial-load animation underneath it causes a second jump/fade.
       document.addEventListener('astro:before-swap', event => {
@@ -384,6 +374,7 @@ const cloudflareBeacon =
           // History traversal restores a saved position; other navigations to a
           // hash let the browser follow the fragment before after-swap.
           followsFragment = event.navigationType !== 'traverse' && event.to.hash !== ''
+          if (event.navigationType === 'traverse' || followsFragment) prepareChapterSwap(event)
 
           if (
             event.navigationType === 'traverse' &&
@@ -489,9 +480,10 @@ const cloudflareBeacon =
       // but only after the page's own load and once the browser is idle. Astro's `load` strategy
       // fetched them as its script ran, so six documents competed with the fonts, images, and
       // scripts of the page being opened. Hover and focus still prefetch any link at once, and
-      // `prefetch()` skips repeats, the current page, and Data Saver connections.
+      // `warmPage()` skips repeats, the current page, and Data Saver connections.
+      warmOnIntent()
       const warmNavigation = () => {
-        for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-warm-prefetch]')) prefetch(link.href)
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-warm-prefetch]')) warmPage(link)
       }
 
       // An idle callback can run between load and the first paint. Give the opening

@@ -154,6 +154,7 @@ test.describe('the first-visit greeting', () => {
 
   test('greets a returning visitor again after 30 days', async ({ page }) => {
     await asVisitor(page)
+    await recordGreeting(page)
     await page.addInitScript(
       greetedAt => {
         localStorage.setItem('santi020k:intro', String(greetedAt))
@@ -161,7 +162,8 @@ test.describe('the first-visit greeting', () => {
       Date.now() - 31 * day
     )
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('html')).toHaveAttribute('data-intro')
+    // The greeting can end before a slow machine looks, so read the record instead of the page.
+    await expect.poll(async () => (await greetingSteps(page)).length).toBeGreaterThan(0)
   })
 
   test('lifts at once when the visitor clicks or presses a key', async ({ page }) => {
@@ -219,15 +221,17 @@ test.describe('navigation warm-up', () => {
   test('prefetches the primary pages while idle', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
 
-    // Astro warms a page with <link rel="prefetch"> where the engine supports it and with a
-    // low-priority fetch in WebKit, which has no link prefetch, so count the page requests that
-    // leave the document instead of the link elements. Pages are the only trailing-slash URLs.
+    // Cloudflare refuses speculative link requests even when direct navigation succeeds.
+    const speculative: string[] = []
     const requestedPages: string[] = []
 
     page.on('request', request => {
       const { pathname } = new URL(request.url())
 
-      if (!request.isNavigationRequest() && pathname.endsWith('/')) requestedPages.push(pathname)
+      if (!request.isNavigationRequest() && pathname.endsWith('/')) {
+        requestedPages.push(pathname)
+        if (request.headers()['sec-purpose'] || request.resourceType() !== 'fetch') speculative.push(pathname)
+      }
     })
     await page.goto('/blog/')
 
@@ -238,5 +242,6 @@ test.describe('navigation warm-up', () => {
     // for a hover or focus, so it isn't requested here.
     await expect.poll(prefetched).toEqual(expect.arrayContaining(primaryPages))
     expect(prefetched()).toHaveLength(primaryPages.length)
+    expect(speculative).toEqual([])
   })
 })

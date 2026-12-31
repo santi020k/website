@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -123,6 +123,9 @@ jobs:
             const dependencies = name === '@santi020k/lumen' ? manifest.devDependencies : manifest.dependencies
             if (dependencies[name] !== 'catalog:lumen7') throw new Error(`Unexpected root dependency for ${name}`)
             dependencies[name] = tarball
+            // Test the candidate without any site backports or release snapshots.
+            delete workspace.patchedDependencies[`${name}@${workspace.catalogs.lumen7[name]}`]
+            delete workspace.overrides[`${name}@${workspace.catalogs.lumen7[name]}`]
           }
           for (const [parent, version] of [['lumen-astro', process.env.ASTRO_VERSION], ['lumen', process.env.LUMEN_VERSION]]) {
             workspace.overrides[`@santi020k/${parent}@${version}>@santi020k/lumen-core`] = candidates['@santi020k/lumen-core']

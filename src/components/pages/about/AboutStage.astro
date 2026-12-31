@@ -8,7 +8,6 @@
 import { Image } from 'astro:assets'
 import StatusDot from '@santi020k/lumen-astro/components/StatusDot'
 import LastLight from '@/assets/photos/home/last-light.webp'
-import StagePortrait from '@/assets/photos/home/santiago-smiling.webp'
 import Santiago from '@/assets/photos/home/santiago-with-son-calm.webp'
 import BalloonsAtSunrise from '@/assets/photos/travel/balloons-at-sunrise.webp'
 import RuinsAndPeak from '@/assets/photos/travel/ruins-and-peak.webp'
@@ -63,9 +62,9 @@ const stageCards = [BalloonsAtSunrise, RoadScore, RuinsAndPeak, Santiago, PostLe
   <Fragment slot="meta">
     <div data-about-stage-identity>
       <Image
-        alt={t('page.portraitOfSantiagoMolinaSmiling')}
+        alt={t('page.portraitOfSantiagoMolinaHoldingHisBabySon')}
         data-about-stage-portrait
-        src={StagePortrait}
+        src={Santiago}
         widths={[64, 128, 192]}
         sizes="3rem"
         width={192}

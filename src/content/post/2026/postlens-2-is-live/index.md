@@ -1,6 +1,7 @@
 ---
 title: "PostLens 2 is live: a more complete photo studio"
 description: "PostLens 2 is available for iPhone and iPad with focused editing, on-device retouching, and private planning. Instagram publishing awaits Meta production approval."
+seoDescription: "PostLens 2 is on iPhone and iPad with focused editing, on-device retouching, and private planning. Instagram publishing awaits Meta approval."
 cardDescription: "PostLens 2 is live on iPhone and iPad. Here is what you can use now, and why direct Instagram publishing remains unavailable."
 publishDate: "2026-10-25"
 draft: false

@@ -37,7 +37,7 @@ const hook = (part = '') => ({ [`data-${kind}-row${part}`]: '' })
   </div>
   <span aria-hidden="true" data-index-arrow {...hook('-arrow')}><ArrowExchange direction="up-right" /></span>
   {Astro.slots.has('cover') && (
-    <span aria-hidden="true" class="mono-frame" data-index-cover {...hook('-thumb')}><slot name="cover" /></span>
+    <div aria-hidden="true" class="mono-frame" data-index-cover data-loading-cover={kind === 'work' ? undefined : ''} {...hook('-thumb')}><slot name="cover" /></div>
   )}
 </a>
 

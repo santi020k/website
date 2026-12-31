@@ -3,7 +3,7 @@
 /* The studio contact panel (components/pages/home/MonoContact.astro), shared by the home
  * and About pages. The component imports this file, so only pages that render the panel
  * load it. It closes a page: the sheet above hangs into it on its lower arc
- * ([data-mono-sheet-end] in partials/mono.css) and the footer rises over it. */
+ * ([data-ui-curve-end] in partials/mono.css) and the footer rises over it. */
 
 /* The sheet hangs into this panel on its lower arc, so the panel starts under it by the
    deepest that arc gets. The glow is drawn in CSS, so it stays sharp at any width. */
@@ -58,17 +58,27 @@
   background: radial-gradient(closest-side, hsl(250 90% 70% / 0.2), transparent);
 }
 
+/* Keep the canvas in the open space beside the heading and fade it before the closing line. */
+[data-mono-contact-dots] {
+  --ui-dot-tone: 262 87% 76%;
+  inset: var(--contact-tuck) 0 35% 36%;
+  mask-image: radial-gradient(ellipse 78% 50% at 78% 50%, var(--color-mono-night) 20%, transparent);
+  opacity: 0.45;
+}
+
+/* Both the OS setting and the site's own motion switch (data-ui-motion on <html>) still the glow.
+   :where() keeps the guard out of the specificity. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-mono-contact-glow] span {
+  :where(:root:not([data-ui-motion="reduce"])) [data-mono-contact-glow] span {
     animation: mono-contact-drift 22s ease-in-out infinite alternate;
   }
 
-  [data-mono-contact-glow] span:nth-child(2) {
+  :where(:root:not([data-ui-motion="reduce"])) [data-mono-contact-glow] span:nth-child(2) {
     animation-duration: 28s;
     animation-direction: alternate-reverse;
   }
 
-  [data-mono-contact-glow] span:nth-child(3) {
+  :where(:root:not([data-ui-motion="reduce"])) [data-mono-contact-glow] span:nth-child(3) {
     animation-duration: 18s;
   }
 }
@@ -111,7 +121,33 @@
   letter-spacing: -0.06em;
 }
 
+[data-mono-contact-period] [data-ui-dot-ripple] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-ui-motion="reduce"]) [data-mono-contact]:has([data-dots="live"]))
+    [data-mono-contact-period]
+    [data-ui-dot-ripple] {
+    position: absolute;
+    bottom: -0.05em;
+    left: 50%;
+    display: block;
+    width: max(2.75rem, 0.25em);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  [data-mono-contact-period] [data-ui-dot-ripple]:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+}
+
 [data-mono-contact-period] {
+  position: relative;
   color: var(--color-mono-violet);
 }
 
@@ -194,7 +230,13 @@
   background:
     linear-gradient(#fff, #fff) 0 100% / 0% 1px no-repeat,
     linear-gradient(hsl(0 0% 100% / 0.3), hsl(0 0% 100% / 0.3)) 0 100% / 100% 1px no-repeat;
-  transition: background-size 600ms var(--ease-mono);
+}
+
+/* The line draws across only when neither the OS nor the site's motion switch asks for less. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-ui-motion="reduce"])) [data-mono-contact-link] [data-roll] {
+    transition: background-size 600ms var(--ease-mono);
+  }
 }
 
 [data-mono-contact-link]:is(:hover, :focus-visible) [data-roll] {

@@ -5,12 +5,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
 
-import { gitEnvironment } from './ci-scope.mjs'
-
 // Run with the pinned Quality CLI on PATH; CI installs it before this suite.
 test('committed impact graph preserves fallback, dependencies and fresh security checks', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'website-impact-'))
-  const env = gitEnvironment(process.env)
+  // A Git hook exports GIT_DIR and similar variables, which would redirect the fixture repository.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
   /** @param {string[]} args */
   const git = args => execFileSync('git', args, { cwd, env, encoding: 'utf8', stdio: 'pipe' }).trim()
 
@@ -105,7 +104,43 @@ test('committed impact graph preserves fallback, dependencies and fresh security
 
     assert.deepEqual(ids(plan(beforeDelete)), ['documentation', 'security'])
 
-    for (const path of ['pnpm-lock.yaml', 'unknown.txt']) {
+    // Only documentation and change files leave the built site alone. Git quotes some of these paths.
+    for (const [path, builds] of /** @type {[string, boolean][]} */ ([
+      ['.changeset/note.md', false],
+      ['docs/café.md', false],
+      ['docs/line\nbreak.md', false],
+      ['src/content/post/café/index.md', true],
+      ['src/line\nbreak.ts', true],
+      ['apps/v5/src/pages/index.astro', true]
+    ])) {
+      const previous = git(['rev-parse', 'HEAD'])
+
+      write(path, 'changed')
+
+      git(['add', '.'])
+
+      git(['commit', '-qm', 'one path'])
+
+      assert.equal(ids(plan(previous)).includes('production-build'), builds, path)
+    }
+
+    for (const [file, consumer, sibling] of /** @type {[string, string, string][]} */ ([
+      ['tests/site/home.spec.ts', 'browser', 'lighthouse'],
+      ['.lighthouserc.json', 'lighthouse', 'browser']
+    ])) {
+      const previous = git(['rev-parse', 'HEAD'])
+
+      write(file, 'changed')
+      git(['add', '.'])
+      git(['commit', '-qm', 'consumer'])
+      const checks = ids(plan(previous))
+
+      assert.ok(checks.includes('production-build'))
+      assert.ok(checks.includes(consumer))
+      assert.ok(!checks.includes(sibling))
+    }
+
+    for (const path of ['pnpm-lock.yaml', 'og.audit.config.mjs', '.og-cache.json', 'unknown.txt']) {
       const previous = git(['rev-parse', 'HEAD'])
 
       write(path, 'changed')

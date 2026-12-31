@@ -1,9 +1,10 @@
 ---
 title: "Construir Aaronmgz como plataforma familiar"
 description: "Cómo un sitio personal de inspiración náutica se convirtió en una plataforma familiar compartida para mensajes, invitaciones, administración y un hogar digital duradero."
+seoDescription: "Cómo un sitio personal de inspiración náutica se convirtió en una plataforma familiar para mensajes, invitaciones, administración y un hogar digital."
 coverImage:
   alt: "Un barco de papel se dirige hacia un pequeño muelle con tres casitas y un faro cuyo haz cálido llega hasta él"
-sourceHash: "9e46bb0635f3"
+sourceHash: "24f13439a739"
 ---
 
 Algunos proyectos comienzan con una oportunidad de mercado. Aaronmgz comenzó con una persona.

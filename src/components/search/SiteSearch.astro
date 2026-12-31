@@ -1,6 +1,7 @@
 ---
 import Button from '@santi020k/lumen-astro/components/Button'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import Skeleton from '@santi020k/lumen-astro/components/Skeleton'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
 
 import { getLocale, sharedTranslator } from '@/i18n'
@@ -28,6 +29,22 @@ const t = sharedTranslator(locale)
   </Button>
 
   <SearchDialog />
+  <template data-site-search-loading-template>
+    <li class="site-search-hint px-2 py-2">
+      <span class="block text-sm text-balance wrap-anywhere text-ink-soft" data-site-search-loading-label></span>
+      <div aria-hidden="true" class="invisible" data-search-skeleton>
+        {['54%', '68%', '43%'].map(width => (
+          <div data-search-skeleton-row>
+            <Skeleton animation="none" class="aspect-square" height="auto" pattern="dots" />
+            <div class="grid gap-3">
+              <Skeleton height="0.9375rem" pattern="dots" shape="text" width={width} />
+              <Skeleton animation="none" class="opacity-60" height="0.625rem" pattern="dots" shape="text" width="86%" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </li>
+  </template>
   <template data-site-search-empty-template>
     <SearchRecoveryState />
   </template>
@@ -120,6 +137,10 @@ const t = sharedTranslator(locale)
   }
 
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    [data-search-skeleton]:not(.invisible) {
+      animation: site-search-fade-in 180ms ease;
+    }
+
     #site-search-dialog[open]:not([data-site-search-anim="closing"]) [data-site-search-label] {
       animation: site-search-rise 640ms var(--ease-mono) 60ms backwards;
     }
@@ -265,6 +286,29 @@ const t = sharedTranslator(locale)
      focus outline follows them) without bending the rule. */
   #site-search-results [data-site-search-result-row] {
     border-bottom: 1px solid hsl(var(--line) / 0.6);
+  }
+
+  [data-search-skeleton-row] {
+    display: grid;
+    grid-template-columns: clamp(3rem, 14cqi, 4rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    opacity: 0.64;
+  }
+
+  @container site-search (height < 38rem) {
+    [data-search-skeleton-row]:last-child { display: none; }
+  }
+
+  @container site-search (height < 30rem) or (width < 20rem) {
+    [data-search-skeleton-row]:not(:first-child) { display: none; }
+    [data-search-skeleton-row] { grid-template-columns: 1fr; margin-top: 0.75rem; }
+    [data-search-skeleton-row] > :first-child { display: none; }
+  }
+
+  @media (forced-colors: active) {
+    [data-search-skeleton] { display: none; }
   }
 
   #site-search-results [data-site-search-result] {

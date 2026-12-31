@@ -14,6 +14,7 @@ import ReactColombia from '@/assets/project-illustrations/react-js-colombia.webp
 import RoadScore from '@/assets/project-illustrations/roadscore.webp'
 import TedxMedellin from '@/assets/project-illustrations/tedx-medellin.webp'
 import ArrowExchange from '@/components/atoms/ArrowExchange.astro'
+import RecapLink from '@/components/atoms/RecapLink.astro'
 import RollText from '@/components/atoms/RollText.astro'
 import AstroDoctor from '@/content/post/2026/astro-doctor-announcement/cover.webp'
 import Stickers from '@/content/post/2026/building-a-whatsapp-sticker-gallery/cover.webp'
@@ -25,6 +26,8 @@ import { getLocale, localizePath } from '@/i18n'
 import { pageTranslator } from '@/i18n/page-copy'
 import { CAREER_START_YEAR, CODING_START_YEAR, siteConfig } from '@/site.config'
 
+// Retire the seasonal link on the first build after January.
+const featureRecap = Date.now() < Date.UTC(2027, 1, 1)
 const pageLocale = getLocale(Astro.url.pathname)
 const t = pageTranslator(pageLocale)
 
@@ -130,6 +133,7 @@ const nameLines = ['Santiago', 'Molina'].map(line => {
       <div data-mono-hero-since>
         <p>{t('home.mono.hero.codingSince', { year: CODING_START_YEAR })}</p>
         <p>{t('home.mono.hero.professionalSince', { year: CAREER_START_YEAR })}</p>
+        {featureRecap && <RecapLink source="hero" />}
       </div>
     </div>
 
@@ -152,6 +156,16 @@ const nameLines = ['Santiago', 'Molina'].map(line => {
 </div>
 
 <script>
-  // The desktop pin and mosaic drift (GSAP), loaded only where the home stage renders.
-  import './home-stage'
+  // Keep ScrollTrigger off small screens. Once loaded, the stage handles later resizes and swaps.
+  const desktop = window.matchMedia('(min-width: 64rem) and (prefers-reduced-motion: no-preference)')
+  const loadStage = () => {
+    if (!desktop.matches || !document.querySelector('[data-hero-pin]')) return
+
+    desktop.removeEventListener('change', loadStage)
+    document.removeEventListener('astro:page-load', loadStage)
+    void import('./home-stage')
+  }
+
+  desktop.addEventListener('change', loadStage)
+  document.addEventListener('astro:page-load', loadStage)
 </script>

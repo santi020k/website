@@ -12,12 +12,15 @@ for (const locale of ['en', 'es'] as const) {
   const heading = locale === 'es' ? 'Sigue explorando.' : 'Keep exploring.'
 
   test(`${locale} archive close follows first, later, and single-page topic archives`, async ({ page }) => {
+    await page.goto(`${prefix}/blog/`)
+    const postCount = Number.parseInt(await page.locator('[data-mono-stage-meta] > span').first().innerText(), 10)
+
     for (const slug of ['developer-experience/', 'developer-experience/2/', 'gaming/']) {
       await page.goto(`${prefix}/blog/tags/${slug}`)
       const close = page.locator('[data-topic-close]')
       await expect(close.getByRole('heading', { level: 2 })).toHaveText(heading)
       await expect(close.locator('[data-blog-explore-kicker]')).toHaveText(
-        locale === 'es' ? ['30 temas', '60 artículos'] : ['30 topics', '60 posts']
+        locale === 'es' ? ['30 temas', `${postCount} artículos`] : ['30 topics', `${postCount} posts`]
       )
       await expect(page.locator('[data-stats-section]')).toHaveCount(0)
       await expect(close.getByRole('link')).toHaveCount(2)

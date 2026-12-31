@@ -127,10 +127,18 @@ test('a delayed deep-link index renders the latest query and is reused after nav
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/?q=Astro')
+  const loading = page.locator('#site-search-results [data-search-skeleton]')
+
   await expect(page.locator('#site-search-status')).toHaveText('Loading search index.')
+  await expect(loading).toBeVisible()
+  await expect(loading).toHaveAttribute('aria-hidden', 'true')
+  await expect(loading.locator('[data-search-skeleton-row]')).toHaveCount(3)
+  expect(await loading.evaluate(rows => rows.getAnimations({ subtree: true }).length)).toBe(0)
   await page.locator('#site-search-input').fill('React')
+  await expect(loading).toBeVisible()
   releaseIndex?.()
   await expect(page.locator('[data-site-search-result-title]')).toHaveText('React guide')
+  await expect(loading).toHaveCount(0)
   await page.locator('#site-search-input').press('Enter')
   await expect(page).toHaveURL(/\/work\/$/u)
   await page.keyboard.press('Control+k')
@@ -294,17 +302,26 @@ test.describe('search index deadline', () => {
   })
 
   test('a stalled index request reaches the retry state', async ({ page }) => {
+    // Page loading time must not count toward the nine seconds we advance below.
+    await page.clock.pauseAt(Date.now() + 60_000)
     await page.route('**/search-index.json', () => new Promise<void>(() => undefined))
     await page.goto('/?q=Astro')
 
     const status = page.locator('#site-search-status')
 
     await expect(status).toHaveText('Loading search index.')
-    await page.clock.runFor(9_000)
+    const rows = page.locator('[data-search-skeleton]')
+
+    await page.clock.runFor(200)
+    await expect(rows).toBeHidden()
+    await page.clock.runFor(50)
+    await expect(rows).toBeVisible()
+    await page.clock.runFor(8_750)
     await expect(status).toHaveText('Loading search index.')
     await page.clock.runFor(1_000)
     await expect(status).toHaveText('Search is temporarily unavailable.')
     await expect(page.locator('[data-site-search-retry]')).toHaveCount(1)
+    await expect(page.locator('#site-search-results [data-search-skeleton]')).toHaveCount(0)
   })
 
   test('a stalled index body reaches the retry state', async ({ page }) => {

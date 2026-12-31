@@ -1,2638 +1,2722 @@
 {
   "cacheKey": "santi020k-studio-cards-v6",
   "entries": {
+    "pages/recap--2026.webp": {
+      "baseDirectory": "public/og",
+      "digest": "c8fdf0c968aa4bd44e765833bc843a1bf87e9fec56d239b8ca7996c2395a58ba",
+      "fingerprint": "9bd8cf36cbcb66b84d2aaa79fb0c7a1a688693650dbe81c50ab57b2f771f98ff",
+      "output": "pages/recap--2026.webp"
+    },
     "pages/history.webp": {
       "baseDirectory": "public/og",
       "digest": "f736750c20f1e221fef06a9351d987d3f240cf41aadc28aba0e6ff18f214f273",
-      "fingerprint": "4fb9012a6754e465b22690d9b1cd1ca7e55a704f8994688273f4093bae186ef3",
+      "fingerprint": "4e4173f1af9df42632625587baaed26ec0871bdf4c64f6e9e3b94a74bfb176a3",
       "output": "pages/history.webp"
     },
     "pages/travel.webp": {
       "baseDirectory": "public/og",
       "digest": "f5ce1d1f4b1e959c18bba47b4f74374b3dbbec732c20bcd9ce7c224b14f53275",
-      "fingerprint": "e6f22545f58b51890c1344a27b46617a36ffc9b9aeb19b605ecd1b2abc6b23f0",
+      "fingerprint": "1845e55fa35c95f2446807951cacbed4e4d692db337e4a1e4e74b6ad0b89d57f",
       "output": "pages/travel.webp"
     },
     "pages/index.webp": {
       "baseDirectory": "public/og",
-      "digest": "38edd8a3b2a14a97d07443f4a2e3888d622745842f459ab997457ca94dc10595",
-      "fingerprint": "5a1197e7c8815520504c83f48e6fc4acfa40838a8c135dad185acd762c995aa0",
+      "digest": "9186660a3314e636c774c247b979317c80b686e293d8e53923f3a28fb9e68a01",
+      "fingerprint": "fbb80466ccca11e7aed50df956410f71c88b05122a1b2c52b914d5519df4613a",
       "output": "pages/index.webp"
     },
     "pages/about.webp": {
       "baseDirectory": "public/og",
       "digest": "ecde380b1f1b6f0944a41a59335614c80add1ac93a8e1dd1c795f1e505631573",
-      "fingerprint": "e6cad848003bdb65b2e04778676e4660b0273217b3dad177c6130f7486ae4f47",
+      "fingerprint": "77266842b5da3799b298a701d315691193e3bb438fac3340a7f7b9af750927ac",
       "output": "pages/about.webp"
     },
     "pages/blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "9dbf4415cb2e3ee50fb69aa4384bf512fd31183ee2725173af15f11091c08ea3",
-      "fingerprint": "e9ad182c4b2494e0d9eed705f70a783a55d5af39395b976527f19db1fb486d65",
+      "digest": "944ef9c5a3b067cb24217d99eed499b00596b336746928566c7306da51e7af7b",
+      "fingerprint": "7c202e03c7ee0bed80a16c3f4650c610dc5bd7bd94919a4f796039ee1ff2a034",
       "output": "pages/blog.webp"
     },
     "pages/developer-experience.webp": {
       "baseDirectory": "public/og",
       "digest": "a707acc4430d4982d75f4eb478d5bbb0b084be639052d93a661b6a014cd78a0d",
-      "fingerprint": "2bd4beaf5fbae90bc57e9bdebfe3fcff129b90f3bd7deb03d8319631d056b25d",
+      "fingerprint": "ed54106e49f7b917c702fb2ff7faa863a4eded0e97e53462c8e58a60beb5d9d8",
       "output": "pages/developer-experience.webp"
     },
     "pages/blog--series.webp": {
       "baseDirectory": "public/og",
       "digest": "d3333d541b796a3f86e810edfeaf818d819869a7c51a390a8a08c7f423ac5530",
-      "fingerprint": "6630b967a5907f5c74e71c3797ea873a182051a16323c817a390ee3208f5690d",
+      "fingerprint": "bc0304b9c7e9876a628b38bd1c54b7bf32bbf5ec7171fc49b3175ebb9970247d",
       "output": "pages/blog--series.webp"
     },
     "pages/blog--content-calendar.webp": {
       "baseDirectory": "public/og",
       "digest": "e92c679f3f2513b9f572faa19cca04ba78c465487539387616a44721fd3efbe7",
-      "fingerprint": "91093118e414ba04f5dbb98784bc8fbda723d723745e856f896f04acd74f1715",
+      "fingerprint": "0a149f741ed4862c0bcd902d363753635d02660e497851c9b003ba55d5cd56ba",
       "output": "pages/blog--content-calendar.webp"
     },
     "pages/blog--tags.webp": {
       "baseDirectory": "public/og",
       "digest": "1884bb8254edea9c38fbb703ea9e2b749839e56d203d9c33b65b6cababdefc4b",
-      "fingerprint": "0900635ca9c51d69014c9e6fc392a7a8b704117c657e3debeafa24453aa9c67c",
+      "fingerprint": "369dd766397384a8f175bdceb5c8b78640a1492604133010cc49dca8db7d88e6",
       "output": "pages/blog--tags.webp"
     },
     "pages/portfolio.webp": {
       "baseDirectory": "public/og",
-      "digest": "5b4ed9d69a70ecd42d83242fb69c5f6f806251fdc2c6829ac7a5f3c7f1291c54",
-      "fingerprint": "734922845eeaa232eb70472bd142ff35f83173bf8cdf30c442715cd476c297da",
+      "digest": "70325405d43bdc3bec3429a88b8dcdbdb1f3badf44a27a42b6a95a3f303578a0",
+      "fingerprint": "350c225872bdad60e09c180e9f5ef4fc7b69a42f36c19b79b57417778ee7be98",
       "output": "pages/portfolio.webp"
     },
     "pages/work.webp": {
       "baseDirectory": "public/og",
       "digest": "fd3e970e3d487eb0fca0e7c21b27b0e7f413923fcc7eac2ee1ef75b0719d2a0b",
-      "fingerprint": "0f581950f877db90c1780704f5f6c98c79d40d558255742de8b3645e1d88c8c2",
+      "fingerprint": "70492fc6882f715367e260c3fe9fe842a5ab09b0ad37d0914203a04c77330434",
       "output": "pages/work.webp"
     },
     "pages/projects.webp": {
       "baseDirectory": "public/og",
       "digest": "e87b005acaf0a4aec4b1946a0ff701c412c14fe0f4f10d4fd44f71a872f523ed",
-      "fingerprint": "16c2ddf98cdda9f7d7920420db2bf034b8f82c648ac809df2402d76a2a3ba8d5",
+      "fingerprint": "1f315edc3f8761444610cef5f58e302cc9c90ca7c08389eb57097cd9d03b97ff",
       "output": "pages/projects.webp"
     },
     "pages/resume.webp": {
       "baseDirectory": "public/og",
-      "digest": "e40758790542d7193d52703ed4dd0774fa1d3b71e77a220740c3ef397acc6aa2",
-      "fingerprint": "194a2ebab46f4a9978b75a558da8801a56c474209026786081b0521159746f0a",
+      "digest": "109a9b8ef6b5fac564edb10019ef19ffd256d97a847472bd5eef181b49d83449",
+      "fingerprint": "73a20ae28fc0cc352efd0bf9120b2868b473022fec3a8195aa0c77ab7bf5a629",
       "output": "pages/resume.webp"
     },
     "pages/speaking.webp": {
       "baseDirectory": "public/og",
       "digest": "ccb29d07585ffed5cc7a0af65893d19f050b773b44bb99f247f33bfaf0b7c2eb",
-      "fingerprint": "105bfabd506da1b80bb0dd2480a96ee2a7b498b9da3e541b1553ce9a187f8edf",
+      "fingerprint": "5bb36c2cb42acb248a180ae52d5f42fd4a80f357a837072672a9b84272f44669",
       "output": "pages/speaking.webp"
     },
     "pages/technologies.webp": {
       "baseDirectory": "public/og",
       "digest": "51109035e4ab123ca131f501d8be74f8c276e6630e433977e8b67e8a6407aaa5",
-      "fingerprint": "1c47817dba4886f62f4fc258c4e39a928f5ebdba724b76abca70814a8426d941",
+      "fingerprint": "a5a304e69901e47e888f795f85eff50540175d13dd4dc590e8d18dd70da41afd",
       "output": "pages/technologies.webp"
     },
     "pages/accessibility.webp": {
       "baseDirectory": "public/og",
       "digest": "895978e660704dda23116c399912c7cadbf59d1c02eef0eee2932743200a7a80",
-      "fingerprint": "85dd60b66cc4856a2760619fff362385e8fdfa5e19f21d422dbcefd4a85f314e",
+      "fingerprint": "19effac97948852c7885bf55ed4b8933c13954c6ce92436112eebda573141b6b",
       "output": "pages/accessibility.webp"
     },
     "pages/now.webp": {
       "baseDirectory": "public/og",
       "digest": "bd954e228687cfb3a21674dd8d9178887476212bb5fe3c0e136df2be0611801e",
-      "fingerprint": "c4457be0b7f10acac67c7a444820efd2d20b3de0ad89f1b865f2116fcbd0c260",
+      "fingerprint": "cd68ec1f511a2db631e7399b47af049d6b694bedec9b85a8883620f2156dc3c2",
       "output": "pages/now.webp"
     },
     "pages/uses.webp": {
       "baseDirectory": "public/og",
       "digest": "ed180640dc1f7eab3e8385cb9bff53c80f72f35301b9b4ea57666177ac1cc502",
-      "fingerprint": "606fac885daf2de8987e111ae5f57872dd642236f264acbffbeea29f4e8e5188",
+      "fingerprint": "8bfdfe78ccfbb8989cae46872f30ec376bcd3fd62de5b0ba684531eb726ef138",
       "output": "pages/uses.webp"
     },
     "pages/privacy.webp": {
       "baseDirectory": "public/og",
       "digest": "303ebaad67366be29a8b89444db3f411e9e6e64571655f56159b5d4451064ad0",
-      "fingerprint": "0982f24f464bc0060f03adb00bb3ebedb8eab24dcd5d656707adc13fc4901fbd",
+      "fingerprint": "a37d0857de9df2ee00c11f400c8539fe07425c19f5def0cbd53a535ba5f772a6",
       "output": "pages/privacy.webp"
     },
     "pages/terms.webp": {
       "baseDirectory": "public/og",
       "digest": "4c45a54755fa5cbb5e759a94ee8945265405d0f8ea9a2459f4b2fb81042426dd",
-      "fingerprint": "18fc0cb3571f88e8aa68b04b6acf549cfd7ece0cb6f70b3d51713f2bc6f29664",
+      "fingerprint": "f3d528fcd9107d045e6f865a8256c14d6a8ea37d25205e4d7f88c8047479cbfe",
       "output": "pages/terms.webp"
     },
     "pages/work-with-me.webp": {
       "baseDirectory": "public/og",
       "digest": "bbb37db75704890d8cae905d953fadf826a7bba231fe8d2b8d92799a4bf40fb5",
-      "fingerprint": "cce6ad5e1328bcd913340576b7672bd39ed85a18594b8d442659fd4c883f8dfb",
+      "fingerprint": "2e566c903fc09ff510bf27eeca07b963fc46e1c3a18409ac59018e64dd040467",
       "output": "pages/work-with-me.webp"
     },
     "pages/work-with-me--sent.webp": {
       "baseDirectory": "public/og",
       "digest": "fe8592cbc5364b3cc5dc58ca329ac2765ecb98173ee16e64e08a520b9467590b",
-      "fingerprint": "0cdcfde7b8fed35b607b6408026531b71034663370453ccb86831e6719123088",
+      "fingerprint": "8f73e1e99780a3c987f519d0a121c40b1e0bcd881d8afa4a0d90aa15a1f7a22b",
       "output": "pages/work-with-me--sent.webp"
     },
     "pages/offline.webp": {
       "baseDirectory": "public/og",
       "digest": "b5ce806d90e2226ba7636914e9ffa589102855c81eed7ec50618933bb77b052b",
-      "fingerprint": "8c99637bcb957f934241b0791dc16b5836e4b86daaaaf007a4b436ac5e54e4ca",
+      "fingerprint": "fffd2ab3342984fc37744705c72fae4ebf44a79ea9061d07b63b3ff1b50fc9b6",
       "output": "pages/offline.webp"
     },
     "pages/404.webp": {
       "baseDirectory": "public/og",
       "digest": "0afa038a70d0326e104fe536449f2cba03ea1ba192e98a292726ca863eea07f9",
-      "fingerprint": "febbf3f13f5ee1171fe36ced90567b8ef18f2d44489b18e99e63069cd15b5302",
+      "fingerprint": "411e774dac9ac779cd69432995baa8da7c474b333f0eb99c02fcd3cc2e54c9f2",
       "output": "pages/404.webp"
     },
     "blog/atomic-module-component-structure-for-react.webp": {
       "baseDirectory": "public/og",
       "digest": "0a722ebdb193724618049f323db0198295f2bc0df24202d2cdb61c04321d6823",
-      "fingerprint": "6e3e24d4cf5de23b6ff00aa11706d894c5d558c66b212b5ffda2c35a25ea7d4d",
+      "fingerprint": "c46955fad15ec03c1fba1568ba6f75cf9646ddae78f0c423417a3d60e21d4e0a",
       "output": "blog/atomic-module-component-structure-for-react.webp"
     },
     "blog/authentication-and-authorization-in-next-js-applications-with-supabase.webp": {
       "baseDirectory": "public/og",
       "digest": "54f016640228d5887f98d710efdc68397739bfb2f5be22f19b0f7967e20f8b54",
-      "fingerprint": "d9393faa206d7e6a1988c2c7e46d981435da1a91ddeb5778702756e1d8e9adfc",
+      "fingerprint": "3d3bfcf88edfbb546c05492d7d0c30d290685139e622b48ecd426203e6346af0",
       "output": "blog/authentication-and-authorization-in-next-js-applications-with-supabase.webp"
     },
     "blog/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp": {
       "baseDirectory": "public/og",
       "digest": "61ffafe7055a8e5b30ef29442e6c6f61f3f4ab4e9f016c7955f4fb09425801b5",
-      "fingerprint": "e8729c1335183c1a9cc87db8b8d49d3ef0b3a82942ad60b8510a11fa2e0a7c00",
+      "fingerprint": "f919a715ec1029b766493aedcc6a084e49fd7eb739c93bd8eb05b72621876aea",
       "output": "blog/boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp"
     },
     "blog/building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp": {
       "baseDirectory": "public/og",
       "digest": "9b5506e2437e1e027d988b4128bb16c2a8dbf46212fe4def73b3353fb01fa004",
-      "fingerprint": "2d9083ed3accfe70b822cd75f0dd6529d697a4f143883b7e884024791d7bf63d",
+      "fingerprint": "1899ddc4142e83a1f2ae63b4c0156d1c9adfb4101c71ed2a837bd803efa8a1fe",
       "output": "blog/building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp"
     },
     "blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp": {
       "baseDirectory": "public/og",
       "digest": "abbef0bbeb986b69b255b9605541a9ba26105af65591d2e6fe75da50e94cfc61",
-      "fingerprint": "9d2e05a6bb7dc037d71bf008ecd6b2e52cee79411fa5a8de8d18c5b8e149338c",
+      "fingerprint": "e33b54f4c9ad1bad6666d1fedb7a17f617454f28af55da7bb6be8d347085479a",
       "output": "blog/configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp"
     },
     "blog/continuous-integration-and-deployment-for-next-js-projects.webp": {
       "baseDirectory": "public/og",
       "digest": "e67a5d8027a5a9588b21a730d2bd67024a2e4d3d9029f3b74d0b2d0699eb69a6",
-      "fingerprint": "bc56e4235f9f3ae0f1f3df65c39b1f0e2bb013599fbbf12b3b6c37febf422138",
+      "fingerprint": "8e589eb1ef05bc5a99a931418bd13f9a65829b35255120f172814ade6010cf78",
       "output": "blog/continuous-integration-and-deployment-for-next-js-projects.webp"
     },
     "blog/development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp": {
       "baseDirectory": "public/og",
       "digest": "55c44bd8b65c52319045d766ff901646c12c35a82628a4ab687ab1531b1318ae",
-      "fingerprint": "cbe06d406b9af11198db37f65582ba09ed75306f211abe24afaa2804fdb091b1",
+      "fingerprint": "cdeb31868bd3b5a125e67bd520507ec3301ef325fbfd4982dc7083f79f1e3322",
       "output": "blog/development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp"
     },
     "blog/migrate-eslint-8-or-less-to-eslint-9.webp": {
       "baseDirectory": "public/og",
       "digest": "2cd241a5a46e42933a1222bcc461b99c8750024cc93fbeeebcebe28e274de258",
-      "fingerprint": "fafd2dbce39dfc2380a11f09ee69a3e0b676c664187205f68bdb0e2d4b27ca4d",
+      "fingerprint": "b93aef79c50205d26276827567098a19f21bca941a7b8f10fa7be940e1fa61b6",
       "output": "blog/migrate-eslint-8-or-less-to-eslint-9.webp"
     },
     "blog/skin-in-the-game-for-software-teams.webp": {
       "baseDirectory": "public/og",
       "digest": "933b30ba5a74c64c8bf8e02a6fe687b266736ae100916505f4836e81082e9f96",
-      "fingerprint": "6d46c5df35014eddc5ab4921f685d9d5724382e5d7543b793d793663a22613cc",
+      "fingerprint": "a400938135c1e27d5b9a4e2e4bb0f77eda90842a6973f9c916de8a595dc5186b",
       "output": "blog/skin-in-the-game-for-software-teams.webp"
     },
     "blog/storybook-in-action-with-next-js-tailwind-and-typescript.webp": {
       "baseDirectory": "public/og",
       "digest": "acf4f74c38b6b86d1eb8a358dc23e89db86fffb295f6aeeb9e4caead5c3c461d",
-      "fingerprint": "a267e7003c08045d3df157e9491edd9e288d12e127a5fac8c22993516bed203a",
+      "fingerprint": "1722e9e54fd6d99f7ce7b3ab49f57d982996b61ca5e4e4abd5d36a877c01f9c0",
       "output": "blog/storybook-in-action-with-next-js-tailwind-and-typescript.webp"
     },
     "blog/testing-react-components-with-vitest-and-react-testing-library.webp": {
       "baseDirectory": "public/og",
       "digest": "c0d83ec277510b5b979ba6a8e284d4b193bc00fef57623d12090d6ad136aaee5",
-      "fingerprint": "fb826af2dae785f905d88f225f9b8fb145b33a2b44d35301a72c43eeb23e4794",
+      "fingerprint": "425ee35063d275a596044b8445b3ecafaae25c693f4d17b862b5384357c04310",
       "output": "blog/testing-react-components-with-vitest-and-react-testing-library.webp"
     },
     "blog/a-release-process-that-reduces-drama.webp": {
       "baseDirectory": "public/og",
       "digest": "a0371da85ed3ab181fdad7bf43c3a939d07b4e54e870328c64ead9c20385c42e",
-      "fingerprint": "99cba52a510ab59f1133adf10891c70d3382ae497adcb7f0c2f6d146b81882a3",
+      "fingerprint": "326ba2327e0e7ed9e226b7c11a72576fffcb591a6788ebfedc6b48208c23ab03",
       "output": "blog/a-release-process-that-reduces-drama.webp"
     },
     "blog/avoid-inverted-conditionals-when-clarity-matters.webp": {
       "baseDirectory": "public/og",
       "digest": "5abc43fce4e2cbcba47ba53ba6ee9ee8cfb50a79b8fdeae680418f9048db156e",
-      "fingerprint": "5371b5d896d0b8b082cf50cb33ee753369e2d95d95d6b984d1d3e81b068159f8",
+      "fingerprint": "9b593d7bc355881ae3313890351134012b3b3ec51ff5fd37a7e4c9082d83efc4",
       "output": "blog/avoid-inverted-conditionals-when-clarity-matters.webp"
     },
     "blog/avoid-magic-strings-in-typescript-and-javascript.webp": {
       "baseDirectory": "public/og",
       "digest": "177c83b1d6e77b3d608ca57c5e493dd74eb0c017782a06be7aefeee50f013993",
-      "fingerprint": "4bf6bc25b8d9a7b809c50258774066cbaf54b4cd8bd7ed20b3aeae29d57f22e2",
+      "fingerprint": "add6f1c639755ef3ee8d96fa4863226843ebfcc257a1c6777dfad0b42556cde3",
       "output": "blog/avoid-magic-strings-in-typescript-and-javascript.webp"
     },
     "blog/code-standards-that-scale-with-a-team.webp": {
       "baseDirectory": "public/og",
       "digest": "8d41fc1141a23e1a8e39b171f5077fa8bae7d2de9075c7a71835d927df147da3",
-      "fingerprint": "bad8e80e03e74eacddf8ea334fa65403b9d54308ec45e14f1d4cbd013b551dd6",
+      "fingerprint": "51409bdf2ee1ba683e3e7d9dd02d206ec5d9f734a9d68513e84e160c2397b95b",
       "output": "blog/code-standards-that-scale-with-a-team.webp"
     },
     "blog/common-code-pitfalls-that-signal-maintenance-risk.webp": {
       "baseDirectory": "public/og",
       "digest": "6abb7088a020234950243ac6ddca3357e295af00d0278c71a8aacfccd3026830",
-      "fingerprint": "9de7f7ac1fdbfa5df12c49e8855775b2801cb5b239827e07ad045bb32f72ec06",
+      "fingerprint": "da8cbb64eda14260c478312459b13c2c248264afa7cea12acc7649863cee560c",
       "output": "blog/common-code-pitfalls-that-signal-maintenance-risk.webp"
     },
     "blog/git-best-practices-for-calm-collaboration.webp": {
       "baseDirectory": "public/og",
       "digest": "aab178fa8e1281f594170b703727004fc1df202e2cc1a08a3771cca6a83cfea9",
-      "fingerprint": "f6fb470ffc00fc80469ccfa1f6739d592af5aa63c5652be5dae4943054482b31",
+      "fingerprint": "67c2aa944b1d61d991a7d2d1a108aead0fcfbdc324c7bceb5400e000731ff552",
       "output": "blog/git-best-practices-for-calm-collaboration.webp"
     },
     "blog/responsive-design-standards-that-scale-across-components.webp": {
       "baseDirectory": "public/og",
       "digest": "e3488970a5fa3df6f01bb6597b798638d89da20cc68733865d807fc66973fd30",
-      "fingerprint": "ae2dc8df022bc052abdc9765fd55350599c59fe7b3b8f3d65601b52c3ff584a8",
+      "fingerprint": "dc9864b78a5d731e84c0daaa4c017434181b3bac1eb3099c910f98c0f6e7d1f4",
       "output": "blog/responsive-design-standards-that-scale-across-components.webp"
     },
     "blog/write-better-review-feedback-with-conventional-comments.webp": {
       "baseDirectory": "public/og",
       "digest": "309afd6d141c068483265eded59a1b17075a1589fd8d40349c4d70c5bf7ce996",
-      "fingerprint": "b9b9f54314d04bf537bf8e7c40eda7dedfe2e9a4b09408293f293007a14d6377",
+      "fingerprint": "1ae503027f23d4b6e594576db9e9990e44fa60f804471887da468d0158c4a11d",
       "output": "blog/write-better-review-feedback-with-conventional-comments.webp"
     },
     "blog/a-lint-ratchet-for-ai-written-code.webp": {
       "baseDirectory": "public/og",
       "digest": "862d23dca91d85790eed9c6626064f78f3f02e4d65d8978526178b8af05a711c",
-      "fingerprint": "c0cb408459c1d1dae866c93fa8166774bfee532f5d5710fde67d543175053e5f",
+      "fingerprint": "efba10b2e319bce76df3da991462db2dfab5db19e65dcd82a210af33be35f654",
       "output": "blog/a-lint-ratchet-for-ai-written-code.webp"
     },
     "blog/a-successful-astro-build-can-still-miss-alt-text.webp": {
       "baseDirectory": "public/og",
       "digest": "d5dc596b77981c9e323345eab2d89e4a15740a2c5fbff78e049cf1113ffdfe2b",
-      "fingerprint": "f3eabf7d76df2bfc1a881e2ae3af752ebb1e36c7acb5f0b03a7f237145579152",
+      "fingerprint": "cafeb2c84bfcbbf33c524a9a3728f246af5f01d80bf51963642a402df0edda73",
       "output": "blog/a-successful-astro-build-can-still-miss-alt-text.webp"
     },
     "blog/ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp": {
       "baseDirectory": "public/og",
       "digest": "f7f69a3bb4c91aa81cf0739b4d5eca33c2326c9f8412349cf5a345c5fb87944b",
-      "fingerprint": "82db474139031e9091d536f40ea555e1e65385196875d920a91a67fd1e850b69",
+      "fingerprint": "7c975f34a05ecbd2efcb39c103c09cfc563bbeeb9e370a4c5870be674bcb059c",
       "output": "blog/ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp"
     },
     "blog/astro-and-alpine-patterns-for-fast-content-heavy-sites.webp": {
       "baseDirectory": "public/og",
       "digest": "c1a4a255bbe3533e5c16ac7aef2fe85d6f59b9d9161a4e844c7376a14fc85c34",
-      "fingerprint": "211be1472cb40e482baab16a0308fe4a1e1998c40717dd3ebd16858149505265",
+      "fingerprint": "8696eac62afb6739a35f8dcdc2ca89c6d2d3c0420a60b700bcec7931e6501f89",
       "output": "blog/astro-and-alpine-patterns-for-fast-content-heavy-sites.webp"
     },
     "blog/astro-doctor-announcement.webp": {
       "baseDirectory": "public/og",
       "digest": "543d5ab8dfcbdaeda7b037cfbb470e8fa7bbdcdb7fe8ab554762eb0ed605eb7d",
-      "fingerprint": "e7a5dc84ace1ea6df029ff578051bff8288268d8e178b483d737e3bd457e3fb6",
+      "fingerprint": "59e853154c9661679203b3b31f36642da15fbcf61069aff3b9a99e1bf64883d4",
       "output": "blog/astro-doctor-announcement.webp"
     },
     "blog/between-contractions-sync-critical-path.webp": {
       "baseDirectory": "public/og",
       "digest": "8d0b38ffb70eee139e0a8f5251a03e43435d728c1a8aaeeed81740004306259a",
-      "fingerprint": "94bd3235df54e60007bf6c22737613267d668c25e13d9afadfc28ba8b9c38f9a",
+      "fingerprint": "d081c76169c12cf6101910bb7c3b98f46bdfce897a00b74039d4748470dea319",
       "output": "blog/between-contractions-sync-critical-path.webp"
     },
     "blog/building-a-whatsapp-sticker-gallery.webp": {
       "baseDirectory": "public/og",
       "digest": "d487fcb82e601624f200b51bfc935b9927f7f964715846011128689076cb73be",
-      "fingerprint": "7ee9a14fccd625f1d71b87ec80f218ca7ed94476a4394fd162f382c70d8789ed",
+      "fingerprint": "919b0a863265768f36c6b6b03f0a7a878b247b173459cdf2c93b7e0723c071b4",
       "output": "blog/building-a-whatsapp-sticker-gallery.webp"
     },
     "blog/building-aaronmgz-as-a-family-platform.webp": {
       "baseDirectory": "public/og",
       "digest": "d4af8e218b32d5d97f4d9918288979470e2878f864310bcd8ae62072b86076ce",
-      "fingerprint": "4114911ae2509dc173b5d3735c2ad0419640a0032ba54cfda772a36be670ddcd",
+      "fingerprint": "44e00f858bcb9e74d58c6db7e892e67393422a890a1853bd344485e526f8d880",
       "output": "blog/building-aaronmgz-as-a-family-platform.webp"
     },
     "blog/building-roadscore-offline-road-trip-game.webp": {
       "baseDirectory": "public/og",
       "digest": "3e48b92af89f9e54a149d1a62a0d135f2714a5ba039202b775ef8c5409d80223",
-      "fingerprint": "15aa95eb1bbc654efc2743db2bbc73aa2ca06f306de140ab94dae6a71a26f899",
+      "fingerprint": "eb4981fb0f2823929a77a2496a9252892283c216c308b3c1180228a80212bc4a",
       "output": "blog/building-roadscore-offline-road-trip-game.webp"
     },
     "blog/building-santi020k-developer-tool-ecosystem.webp": {
       "baseDirectory": "public/og",
       "digest": "f448a6966832feebcfe2460141dc34809767e24d4dcd1972de425f4d2923fdcf",
-      "fingerprint": "22bed46c0f851412c85fd45c64409a7a73e5a4ec237a5ae0d4d3972832d9aeff",
+      "fingerprint": "ead2f8b3fd4a7b39b3ce95541e39e35a4239f8250e38cb07efaf4b0e182cd91f",
       "output": "blog/building-santi020k-developer-tool-ecosystem.webp"
     },
     "blog/coolstead-safety-first-mac-cooling.webp": {
       "baseDirectory": "public/og",
       "digest": "ab30912539f95df51f357affdf354de2603a7d77b334533b53658c0c5a44bf76",
-      "fingerprint": "1b028f1d316bf8757728840b9b52c5d95a818b76abf3ae133d39b4f08fb35029",
+      "fingerprint": "fdd6c44620fa907434cc40dafb5c791508d0bd2fe92c9312d80ba7657e71cd24",
       "output": "blog/coolstead-safety-first-mac-cooling.webp"
     },
     "blog/coolstead-v2.webp": {
       "baseDirectory": "public/og",
       "digest": "817179918197c3e1993b1b7c0c397f829af8d3f7d1f8090a50b7c434beef7916",
-      "fingerprint": "8e5408a9efa784a903b5499a74e700ee707130b30bf8e91cea3e8ccebbf88966",
+      "fingerprint": "7748e8d07ad919605f413d63bbe757e77a958860c1ed7fc5cd55db2f3b0c6b93",
       "output": "blog/coolstead-v2.webp"
     },
     "blog/dep-beacon-vscode-extension.webp": {
       "baseDirectory": "public/og",
       "digest": "703aaf1aa12be4d2dc17e20a3564bad5a9d52ef36ba3f4d89543302259e07cce",
-      "fingerprint": "12b4f51ffe6fb71827083698efe58bd023f44456162f2ba5802c63943472797f",
+      "fingerprint": "903667332a06b8be7357a4b0e419e83110e0a129d8c1f201acc0d23dc123f4d5",
       "output": "blog/dep-beacon-vscode-extension.webp"
     },
     "blog/designing-eslint-packages-teams-actually-adopt.webp": {
       "baseDirectory": "public/og",
       "digest": "5eb43f798d0efa50f352b09c28e02e6db08c3d7aaef5b4743daf09061fc9366f",
-      "fingerprint": "a22d444e4f61cba1f24f79fb192c75bf5c01446c5c6c14b7d5e1b3d01b979ab8",
+      "fingerprint": "13ba8edb74ce9f9b08d65e8777f6f37de5a375fcdef08299ff42a014fa27d801",
       "output": "blog/designing-eslint-packages-teams-actually-adopt.webp"
     },
     "blog/deterministic-open-graph-images-without-design-lock-in.webp": {
       "baseDirectory": "public/og",
       "digest": "bd4b0563a9974cca220e29dc0a253495db522496a6b3c87255561be2ccba06e3",
-      "fingerprint": "d81a156a46533bce4fbd76443a5dc7cf3269773a5535601d3ed22b59bf0fc1ab",
+      "fingerprint": "4f10eab4701e6f4852d6c3067df830607400dc3c70b3c45b5cf53a7a139987c2",
       "output": "blog/deterministic-open-graph-images-without-design-lock-in.webp"
     },
     "blog/eslint-config-basic-version-2.webp": {
       "baseDirectory": "public/og",
       "digest": "7c1d6c35d69e803007273cfb2b9e49e49d5f73f5942e50e6de41976ce26e94b8",
-      "fingerprint": "329a3f4eb9267bace440ffe11fc997c47e77d953d0f0260c0e1c11ed020592de",
+      "fingerprint": "84f74a3e84efd9ecad2980f04acef6a29f3bfc887a35b35b01a63a7650591079",
       "output": "blog/eslint-config-basic-version-2.webp"
     },
     "blog/expanding-santi020k-theme-to-the-terminal.webp": {
       "baseDirectory": "public/og",
       "digest": "44b2d4464538b681fed3acf1d53bab8a5fa9c4900c8992ce1ecf2dd450263e25",
-      "fingerprint": "14021866c5000189efd114098f7cfb8fe86c7cc3dfb74e64a05d972ecc51835c",
+      "fingerprint": "79ca8fa2b27f6f9a911e5204933e9b122df001ee213d5d13378c4ba2df873bdc",
       "output": "blog/expanding-santi020k-theme-to-the-terminal.webp"
     },
     "blog/five-generations-of-one-website-what-v5-changed.webp": {
       "baseDirectory": "public/og",
       "digest": "b284d07da90f30cd45b489c1a7346ba52546d1fb8d54a818c610c344ea99c35b",
-      "fingerprint": "2ff3ae50cd58327ec56934c65c21518dcd585bcef1e8d4df0a1c74a66abd6071",
+      "fingerprint": "b4b48bb6c69f2ae340784bef3dbc6c4e254a49bddff6ada5380597a3f8f996b8",
       "output": "blog/five-generations-of-one-website-what-v5-changed.webp"
     },
     "blog/flash-xteink-x4-international-firmware.webp": {
       "baseDirectory": "public/og",
       "digest": "03c5c158c50ed2837771b31a721fc121397d78d81f38416160c253b5a74f524a",
-      "fingerprint": "3239cfe50a4f0f3158aee0d37a3c88521fca3885d22592a5c001b213446757f4",
+      "fingerprint": "d374fb822589dc314717e75627fec4a57d1bcb82987cc733ea12b8bba0e96149",
       "output": "blog/flash-xteink-x4-international-firmware.webp"
     },
     "blog/from-eslint-config-basic-to-pawl.webp": {
       "baseDirectory": "public/og",
       "digest": "c9aa984edb40ef2f290a25eeb10816662fed72d9ec554d1b64c0fcca415a0f00",
-      "fingerprint": "b8b5b1120c5723aae69705e7e293b9a2939280897873f678973e78de0f28e545",
+      "fingerprint": "718c149f942d339c4864da54e6c74009e86c16f3ee08475cacbcb0580eb12701",
       "output": "blog/from-eslint-config-basic-to-pawl.webp"
     },
     "blog/how-i-got-my-paraguayan-residency.webp": {
       "baseDirectory": "public/og",
       "digest": "f9c9a858543312b4dcb22c0990e759334fc32f3dc173d1723cfa25b3d1be5f37",
-      "fingerprint": "e3f84031eef91ee3b7e477b2668ea5a7c87587a1a70fec2abe7f8aceb5d5d9a3",
+      "fingerprint": "1d84ded0e7fe516000532f672940eff4a17adbcdd17cac484a5d0abd296f2af0",
       "output": "blog/how-i-got-my-paraguayan-residency.webp"
     },
     "blog/lumen-4-from-primitives-to-product-workflows.webp": {
       "baseDirectory": "public/og",
       "digest": "3b0a708cb36c6eef76c71d5922f1a2fc7e37edd2a3bc53e5a90e458a68c16fa6",
-      "fingerprint": "b812edabad29e692a55f2c3ffd10b020449c1e86cde328f4734181087219b3fc",
+      "fingerprint": "47494da18ac912605db8d33135c825ba3e9b77dbed3f9225d5425c8b3e6d874d",
       "output": "blog/lumen-4-from-primitives-to-product-workflows.webp"
     },
     "blog/lumen-5-component-css-that-follows-the-route.webp": {
       "baseDirectory": "public/og",
       "digest": "b6d2cd2e5fdae48509d1eaeb483097e9c2356d33b01be4b5e549e361d082c9ed",
-      "fingerprint": "e6053487453b8abd215144ddd8f36f435c33a770846f4c56b1bfdf1b250263fc",
+      "fingerprint": "6a5a2a8549a190ee661e0bbda2f8b0435306c5484a18d5588ba8a51bcefad089",
       "output": "blog/lumen-5-component-css-that-follows-the-route.webp"
     },
     "blog/lumen-ui-one-system-three-frameworks.webp": {
       "baseDirectory": "public/og",
       "digest": "9ba75105cc77e92c1490a6f689c72a1bd6d7a4ec4582f00889a4ab4a5b603471",
-      "fingerprint": "6153cd3c07b58d10bc3615a91f8f4eb223e2967aa9fb7a255861180b854c9ce1",
+      "fingerprint": "c526c7d9beb04fe7684a90c561a89281f47a41d1413f255be07935bc09b405b8",
       "output": "blog/lumen-ui-one-system-three-frameworks.webp"
     },
     "blog/muted-commands-make-ai-automation-faster-and-cheaper.webp": {
       "baseDirectory": "public/og",
       "digest": "0d3cd8c4566010c816043bd1b7f39cff4f5836c0b404eaa11a2ad58e77c4be64",
-      "fingerprint": "739a33a3fa9e46db9f051c7b810b6fff125682e45492cdad98d333ddb7246147",
+      "fingerprint": "e1e8fa757168ff15da179bcfe34b4d626fa165f50a6eb8b43ab7318b0d24aee6",
       "output": "blog/muted-commands-make-ai-automation-faster-and-cheaper.webp"
     },
     "blog/one-mac-app-two-accounts.webp": {
       "baseDirectory": "public/og",
       "digest": "8e54d0697db37314a14632cd0efce10c412a9a3e32b27e4c4a35f75beba745f9",
-      "fingerprint": "a94b1688b3927a5daf50ec09a7aa67b1617b742ccfdf90b947722ca4cddcfbfd",
+      "fingerprint": "10b3ca75fd05c0c089a7b88fb317b1c15094557118fcb66984ca8eb435aef3d6",
       "output": "blog/one-mac-app-two-accounts.webp"
     },
     "blog/one-quality-command-across-polyglot-repositories.webp": {
       "baseDirectory": "public/og",
       "digest": "fc63cdfa76f3a9c536d9d821f30ee1525a1469c0b60f361e652f22f4c32be0fa",
-      "fingerprint": "24192c69d36b66cc65bd6b431d981a8a5f61a338a49f74be8b5765de812d446f",
+      "fingerprint": "839582e08637d7a439cf8e131d4b54fbee50ece78d9a9aa13a10bb2975a1d421",
       "output": "blog/one-quality-command-across-polyglot-repositories.webp"
     },
     "blog/open-sourcing-santi020k-auth-cloudflare.webp": {
       "baseDirectory": "public/og",
       "digest": "807b73208ed8d0119bd660065dd2acf9d5472727cab188acd4e9363cded5c51e",
-      "fingerprint": "277175e7113184d1f22f5ef77c56c197cf316ee2b30f74d2408daacfb993b90b",
+      "fingerprint": "2b94105027fc9e7d68e6c67f68470a2a1653580e5ab48ba4b0aaeaa87de64ec4",
       "output": "blog/open-sourcing-santi020k-auth-cloudflare.webp"
     },
     "blog/playwright-accessibility-checks-that-teams-keep-running.webp": {
       "baseDirectory": "public/og",
       "digest": "a85bc37db41fe91c574c2533dc2ce473ea5c36f4bc8ca08d6d855386dca877c2",
-      "fingerprint": "a1b2d6b4b18fbfdf7be4cc636653de9e3ebc24f2aa0e1e7975a3506351959361",
+      "fingerprint": "562902059b4a91542e203a564090920ef44c35f0dc6b1004d4f2325bfa805e61",
       "output": "blog/playwright-accessibility-checks-that-teams-keep-running.webp"
     },
     "blog/postlens-2-is-live.webp": {
       "baseDirectory": "public/og",
       "digest": "4d6cffd4ffe2087df911991ab264330926b667526919c8062fc97dff81696eb9",
-      "fingerprint": "bc5b8cf2b657c43c12b288064357b5e1e9132dea024d768e79f677279bff3fdb",
+      "fingerprint": "29c3d97aa0e11932ead22e8acc0177437dafee03539aa33603019cb74f1cde05",
       "output": "blog/postlens-2-is-live.webp"
     },
     "blog/postlens-private-on-device-content-studio.webp": {
       "baseDirectory": "public/og",
       "digest": "1e784992d5e35429a4b4be83e344dc8e8c8964cbde498cadd4641870b0ff28e2",
-      "fingerprint": "0a3935d72457c6e068ad2de7e6a016d55120fdc847cadb23100d51a257c3191d",
+      "fingerprint": "97c869543e1196e01e3f93ea90d624fec2e285fee04539638eb1699beba5deb0",
       "output": "blog/postlens-private-on-device-content-studio.webp"
     },
     "blog/run-repo-on-mac-with-silo-dxmt.webp": {
       "baseDirectory": "public/og",
       "digest": "368796fa30ee98ee4d62d1180a4d9936b5a838301a20e87871afb7355e9ff362",
-      "fingerprint": "2d58f24b5ce12106c493345f735c50156761dc23a38968f0d857b5f001b3e647",
+      "fingerprint": "608f6e086d72c77fce7498d4ad0b222f4e230cea55553933dca07fc423625d68",
       "output": "blog/run-repo-on-mac-with-silo-dxmt.webp"
+    },
+    "blog/sharing-a-lumen-dots-scene.webp": {
+      "baseDirectory": "public/og",
+      "digest": "e295b8c2b7665af8e26c2beaf69a3883e8e32b98905cc1b5f9a2bab2f8008fd8",
+      "fingerprint": "2c050ec7ed205ea7efe9ec7840ffb15c6584adfa7e1527ba2cbf061e48e0b06c",
+      "output": "blog/sharing-a-lumen-dots-scene.webp"
     },
     "blog/shipping-macos-tools-with-a-homebrew-tap.webp": {
       "baseDirectory": "public/og",
       "digest": "9b1222b7b825bbd825ed6617c4061bbd39e67da02ad7a0ffb480d549ffe435f9",
-      "fingerprint": "b276685f6e74d3ca5df145c2ae331a3b58b4d1583e1578767358ce056ea9b350",
+      "fingerprint": "764f0086af02b4d16106978dcf96a032d7d303126e666e0a41ba84db4bbee9e4",
       "output": "blog/shipping-macos-tools-with-a-homebrew-tap.webp"
     },
     "blog/tilde-a-spell-checker-that-reads-code.webp": {
       "baseDirectory": "public/og",
       "digest": "8eb3d0248efbe6587609dded67cceac2c08612b263fd136cd74dffecb6d0c10c",
-      "fingerprint": "20afef3d6a258a921d23021caf1ca9e8b52548a1324df9b060a3a7b03a47fdba",
+      "fingerprint": "956b81eddb2ac12d7366131d37b27184f4222f64387fe2a14dc14b860cf35dc0",
       "output": "blog/tilde-a-spell-checker-that-reads-code.webp"
     },
     "blog/translating-a-personal-site-into-latin-american-spanish.webp": {
       "baseDirectory": "public/og",
       "digest": "5a66e1fc0eb858c145dadd18bb37e10ca4372f95b1ae43345d45ff9e9587caf3",
-      "fingerprint": "44bbad8f546ecd24c2938bdff2908062db16cbcef34e99501330492e078916e7",
+      "fingerprint": "ece537234ab7bfd68b37cc64806c1f75b37c02a6e22fe76e6e089ee242343b29",
       "output": "blog/translating-a-personal-site-into-latin-american-spanish.webp"
+    },
+    "blog/vdiff-visual-review-for-astro.webp": {
+      "baseDirectory": "public/og",
+      "digest": "e8e73351b0cab1c32d7474277f04e1fbbe73259e61733e7949cbfda57a36c85d",
+      "fingerprint": "f61ad582080c384e8df5a16b814aca41a99f672c560e719219675cbe747bfe49",
+      "output": "blog/vdiff-visual-review-for-astro.webp"
     },
     "blog/what-changed-when-i-started-writing-architecture-notes-every-month.webp": {
       "baseDirectory": "public/og",
       "digest": "4f2282ad9a852a365578dde882fa55c8ae82c6a18cefa47c7364dd0a6d8e164c",
-      "fingerprint": "5bc4f06cc474e2e1029c3fab38b92b1dfde0decd850d314ea297444a11449970",
+      "fingerprint": "591e91b44ccc4d469744fbdff6255c67a4a198157c005347589ce1b3ae987f23",
       "output": "blog/what-changed-when-i-started-writing-architecture-notes-every-month.webp"
     },
     "blog/why-developer-experience-work-should-be-measured-like-product-work.webp": {
       "baseDirectory": "public/og",
       "digest": "4032ddddb360864471d8d924ef6c3be840889eb7bbec54e69dcdfe2713ab07d7",
-      "fingerprint": "9434882d9a8f638fef4ab6f10b96f47c0760996bbc2393d8cf476845e182f9fe",
+      "fingerprint": "20dd173bbe3707837e67703b852aaac4895d46eb8f1ac04f64a5e7bf7ffbaf4b",
       "output": "blog/why-developer-experience-work-should-be-measured-like-product-work.webp"
     },
     "blog/why-i-built-between-contractions.webp": {
       "baseDirectory": "public/og",
       "digest": "947eae9ccf600a5fca92c870aa815657fad4b4fd5260c6821ebca6f4a2b8623e",
-      "fingerprint": "65618df1359c54110afbe2d12bfd71961744cc1a3c5dbc758e37bd36986b6ad9",
+      "fingerprint": "3439e2e478fdba9dfe73d3d3612e07dffe7818c72b12173be608094b1ab7c500",
       "output": "blog/why-i-built-between-contractions.webp"
     },
     "blog/why-i-moved-my-eslint-library-to-eslint-config-basic.webp": {
       "baseDirectory": "public/og",
       "digest": "093e6b13643f6be60c0b3ae19efe475a88992cbcbf81b80314f5e745cc49015c",
-      "fingerprint": "987f1c421bc00040dca5da861af682bf9a1149ed90e3e55b595a1c9bba1593af",
+      "fingerprint": "59ec028dd89bec76108631588efe74cafbb783c36a31427b8df20266bcab1a0c",
       "output": "blog/why-i-moved-my-eslint-library-to-eslint-config-basic.webp"
     },
     "blog/why-i-moved-to-zed.webp": {
       "baseDirectory": "public/og",
       "digest": "e273d7ddb4ef1406af776412ea121897e12191e929f255d0faf6dcabcd224de3",
-      "fingerprint": "a07f1da514712cb79eaf30ff4a3634af6d68c82a4097feddb986760c883e5153",
+      "fingerprint": "2400ab832065e86ab20f5cfe14063396a3e18834a8abaa801daec431fb188951",
       "output": "blog/why-i-moved-to-zed.webp"
     },
     "blog/workscene-window-level-contexts.webp": {
       "baseDirectory": "public/og",
       "digest": "3e183871a4b5f8ad2a1c1c831497846be5722fa0d2e2cdd9f1d9b4822b5509fa",
-      "fingerprint": "907878c36355d05d01c67e6a40079365c03a46c4c0beb95189c2382065356d40",
+      "fingerprint": "88d788242ed92dbde4cb8e80640c4f055e4332d30b26f6b52b93fd5e21b3a2c2",
       "output": "blog/workscene-window-level-contexts.webp"
     },
     "pages/blog--2.webp": {
       "baseDirectory": "public/og",
-      "digest": "d9a3dc484df63e53c9a84834a842a57927bbf5a8d1bfb596d7f777bfbb0478e6",
-      "fingerprint": "e5c07f3dec263701cd8048b77d02719b3676855126a48e330280e33563b59b8a",
+      "digest": "e66e5d76aa2e5fe00d9ba4c109a1d2506f5999debb46671cc26b6352fbbd417b",
+      "fingerprint": "007053663fcb79ee53e35a1d855e865de09493e38b4a833411cd91a881b13dad",
       "output": "pages/blog--2.webp"
     },
     "pages/blog--3.webp": {
       "baseDirectory": "public/og",
-      "digest": "8d47bda9abfd348c70979cf50395c172949558a5d4b3a0e767ed72ae9aaac648",
-      "fingerprint": "251525ff7c82183f145439a2b56cd8c740da46e1ad4da55d9014f0b94f1f53d2",
+      "digest": "a3338fda74d5abe0ef31c37715ab7220dfefb941f2a276115ae8002ef25b808c",
+      "fingerprint": "feb0adfae6058be2887e28260ea2340ab01a25297720a9f053278e3282134810",
       "output": "pages/blog--3.webp"
     },
     "pages/blog--4.webp": {
       "baseDirectory": "public/og",
-      "digest": "9f28475277dae8a799c3180dc1814d6f44165c56499da0ce2e2906e00f089bb8",
-      "fingerprint": "b5359db474675c65643454d03b588a0c7957b98287cef4275a667005260b68a1",
+      "digest": "d0465882309f8c10166a2974a2c0b7373efc538501adf62a966a038b64f164ee",
+      "fingerprint": "b0ecadb3843b4a2c8d206716bcb0710ec5cac2d06079643fe3810a8d456f8e19",
       "output": "pages/blog--4.webp"
     },
     "pages/blog--5.webp": {
       "baseDirectory": "public/og",
-      "digest": "e116d627ccc347c393128f2abffe873d3190390cb07cc72796077a6a6eb7b117",
-      "fingerprint": "d35a48046349755e53f696dfb31a0dd5bde6af8ab5b10da94039681d0c44b7d6",
+      "digest": "05ad98b400ae26720ed35287ea619aafd65fd04b26adf1167f94e0b57f09e199",
+      "fingerprint": "f1be044bb21802256d325200d85c67cccd7127b012e88aa61912734d6e38e00b",
       "output": "pages/blog--5.webp"
+    },
+    "pages/blog--6.webp": {
+      "baseDirectory": "public/og",
+      "digest": "3731459eeed55713e67d520fbaed4c0085563f785f10841bd2c8a211d341d804",
+      "fingerprint": "e8158fae8662e3b74bb14bda8250ec53b827fa227210b4d1a0d73290da5ff5f1",
+      "output": "pages/blog--6.webp"
     },
     "pages/blog--tags--react.webp": {
       "baseDirectory": "public/og",
       "digest": "6bc7b834d9705a44920a26ecda960c85c587a0ef76865cce0487aac3fc669287",
-      "fingerprint": "93b994d7da4eb17576e9189374c80ebd854c0318b3f13d844747f06695dff855",
+      "fingerprint": "0ae22d53e6a8a1935463cd2e08e35828969bba77e33f526cb0500797520071a6",
       "output": "pages/blog--tags--react.webp"
     },
     "pages/blog--tags--nextjs.webp": {
       "baseDirectory": "public/og",
       "digest": "2f20b0d666731a1d0653e9e0163d54f759e4b819ef9c9096909753cefa81e2c4",
-      "fingerprint": "8f9d8849d26bd05ce0d5f559b9aeec4f4bc6316110701c1f3ce755b350189817",
+      "fingerprint": "92809f15c0dfec97e4fd9110643024fd772be4b5014bdc8ace8ddc1a1d5ec40f",
       "output": "pages/blog--tags--nextjs.webp"
     },
     "pages/blog--tags--typescript.webp": {
       "baseDirectory": "public/og",
       "digest": "13182c4b5eb09fb7bdf868a0cd0bfd30486267386afe679c4c7c8e88cfab1f76",
-      "fingerprint": "b1d6265e65f127ddc16c35a7fc713ab75d0c2b20e703dae7e221cedb6f073cb4",
+      "fingerprint": "1465b3f025d09df557dc0c48e6d6cdc95be8e4b7477a4af9f1e56cbe3fc04d42",
       "output": "pages/blog--tags--typescript.webp"
     },
     "pages/blog--tags--typescript--2.webp": {
       "baseDirectory": "public/og",
       "digest": "5f806dfeb8a2fdf3a39e0013eeac7363f7706927c864375f9b1d0295492f33dc",
-      "fingerprint": "ca9b63064703fe8f73adb34f3caddfb0215fd87ce2bb4e741c4d2f6f2645c693",
+      "fingerprint": "36e3b65dd47d6f3d09b1b8feb744bf55f3f15ce46579e949a0c129853a12db6d",
       "output": "pages/blog--tags--typescript--2.webp"
     },
     "pages/blog--tags--security.webp": {
       "baseDirectory": "public/og",
       "digest": "c1eef059148515cef7cc245e53fea1d83cbaf9741466d490b7243c5edd4d5b18",
-      "fingerprint": "343ad85dd1cd342f2caab7780674f1c3c83946f2085079f8a1364c6fb5cdbc77",
+      "fingerprint": "214e1c5a0a19981ac4d4c5f2e71187ca8e1ee4b41e6d8897b7c2c454cd2fc29c",
       "output": "pages/blog--tags--security.webp"
     },
     "pages/blog--tags--eslint.webp": {
       "baseDirectory": "public/og",
       "digest": "f5ff283b40574eedf54f644317ab19adaa40091f0380b15d7b16ff66e31b1876",
-      "fingerprint": "c28dced119f2f213c74de7427361a3b800dacc53899d95bea5a44e61b918916f",
+      "fingerprint": "9c5394486489ce828ffe2e58f76b9c28d0c3c80a3b63e264ca492dc632d9d13e",
       "output": "pages/blog--tags--eslint.webp"
     },
     "pages/blog--tags--testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "71ab30fa0aad001c7ce4ecf52134202097f46e8e7005fb66bc7d6ad5b6e81ceb",
-      "fingerprint": "619623c61e0f4b229ecf3215fb58bf8275ba6327873b51182d2aad371dfe8333",
+      "digest": "c0eb841e10d13d315b503fde56bff2c72b65e0e4af86cdc95ef321b0e85ec064",
+      "fingerprint": "50a32bf5e8987cbae85f8987df3d48f3059343829edbc963f8928047dac6c8d8",
       "output": "pages/blog--tags--testing.webp"
     },
     "pages/blog--tags--code-quality.webp": {
       "baseDirectory": "public/og",
       "digest": "200426988e6133e961887cf0b746e96aaa33d81d95f9413053f13cdb50b9bc2c",
-      "fingerprint": "40d4f34fc329a15d3d22056420107ec07147325806d87d1135392d9b3459cc2b",
+      "fingerprint": "bf558f0a634f7f0913ea47ccc6b019c389cafc1d7705238ea24b9172add8d798",
       "output": "pages/blog--tags--code-quality.webp"
     },
     "pages/blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "b315045b2c02d559eb306b065b7325772e3a85607d937748962c0daa59b608ef",
-      "fingerprint": "37262a9cceb59835b168590e2173f71236a46636310afe66542032f4ab98947c",
+      "digest": "ee2ce4b981f7658a2d089067d3dab0a7970b65c94d7a5db3cdddcf9891e9e98e",
+      "fingerprint": "a9272f5dda023d27f1cd4c94ba8454a2673c090870e3e8fa036460abf43a8d8c",
       "output": "pages/blog--tags--developer-tools.webp"
     },
     "pages/blog--tags--developer-tools--2.webp": {
       "baseDirectory": "public/og",
       "digest": "0e9ea24380a90d8e9261f346c693ae337d975abfdaf921f7f61fafd6f6ac3ee8",
-      "fingerprint": "7f3cb5bbd9c32fa7cd28481b27ad9688bd8c07c0ccb01c4325f3e9fdca66cb98",
+      "fingerprint": "018f04362f297aff1b137b45d255fde79faad91b5d26c66832ec9633a006b0c3",
       "output": "pages/blog--tags--developer-tools--2.webp"
     },
     "pages/blog--tags--macos.webp": {
       "baseDirectory": "public/og",
       "digest": "f72ca1c27138ab5d4d36b82c4eb38e4fe5e505ff268f0487bec6532ac81503ff",
-      "fingerprint": "395398ac2d3b3074a2212866b2a9ad19518c2161224aad631407b9fab2777983",
+      "fingerprint": "759de0608373f696db11cc88848ee0e87dce24bb870d685bc40820d42938cc10",
       "output": "pages/blog--tags--macos.webp"
     },
     "pages/blog--tags--ci-cd.webp": {
       "baseDirectory": "public/og",
       "digest": "a0f1f002888dc51a4161f8f6af2fbc8f06ff02cb608b0be82edc30cfa33273b9",
-      "fingerprint": "7d63ee0167ec5472b2178d341640a1f40ce066086fd4b1532706b6ffd7f23b29",
+      "fingerprint": "74819c8ada12217171ea7da68d6c85ee215ac2e1971ff65546468379ae212a23",
       "output": "pages/blog--tags--ci-cd.webp"
     },
     "pages/blog--tags--engineering-culture.webp": {
       "baseDirectory": "public/og",
       "digest": "08946d9835229453d4d00d5c6c4cc404a1868cedaf31c553a63f2ad2f60aa040",
-      "fingerprint": "2b294c8aa076690f3bc98a1d92ca8ca47bcd42bc5b19ed88b9256bfc09c7079e",
+      "fingerprint": "dd26c095d8d81108fd1405c803c9b6784a9242fa7bf9daf8dd8c8a0e502a3c5c",
       "output": "pages/blog--tags--engineering-culture.webp"
     },
     "pages/blog--tags--product-engineering.webp": {
       "baseDirectory": "public/og",
       "digest": "3ffe52b7204dbbef3bfe1af1f863e3c57f0f9aa229fcb9af0a4ba7b891649b78",
-      "fingerprint": "c1bee1c948aa186e565c5d6bf703356e3922e28c209e798ae0e7455d13b42a57",
+      "fingerprint": "a12632ad675d816d99f93b8a97b361c833e144d4c0082f92d24617acd9ac9525",
       "output": "pages/blog--tags--product-engineering.webp"
     },
     "pages/blog--tags--frontend.webp": {
       "baseDirectory": "public/og",
-      "digest": "d4e9e7b46e07dc59116cde6e978988ed63469b65ee7b37e9c08cfde8769830cf",
-      "fingerprint": "6e1fb2865a4ab3305fd10728397ca8a0af86448fc953c2baec66a0e0ea06dacf",
+      "digest": "e29368159e4d4d7334c455378affb1b6cbe025795c04abdaad93c8ae7a70215f",
+      "fingerprint": "ee96743fa2933c2293ee114109fbc543b4cb51d4a0e145b9840f3ab528e33b45",
       "output": "pages/blog--tags--frontend.webp"
     },
     "pages/blog--tags--design-systems.webp": {
       "baseDirectory": "public/og",
       "digest": "6e08dce24f449f2e6f74361f03d7df3f468834d503405b559b9f560d7d85cc33",
-      "fingerprint": "f1b3179d96e25a771512875147ce19caac326f153245fe109f85a35c680491f7",
+      "fingerprint": "18bf1ca426b4c2d28ff4c04594ba42c71bbad1fe3220e1432868b570eb540156",
       "output": "pages/blog--tags--design-systems.webp"
     },
     "pages/blog--tags--git.webp": {
       "baseDirectory": "public/og",
       "digest": "0ca3be77a047cb3419597641f927d316ca5887d8339cafa8ef639d58e4bc8088",
-      "fingerprint": "517549adab2b49ed6aaf4b47217305396badf409e4961b93138608fc390dd887",
+      "fingerprint": "19f5e5453e1fc6a81d60dfb21ed9cc86467f97ec9e1560454d484f4206e00463",
       "output": "pages/blog--tags--git.webp"
     },
     "pages/blog--tags--javascript.webp": {
       "baseDirectory": "public/og",
-      "digest": "5626ac36ac358068149dce3816f7f02e727e80992cf3ff68c83cc69d9ccd24a7",
-      "fingerprint": "1913b611773095f9e33a389ed3271c385c07d062ad16c80e7827dacec8bcb7d4",
+      "digest": "532c3dcb026a8ad9c4c09f704b0c3534b028c06b9a3ca50390291a9a1ed9805c",
+      "fingerprint": "0fa78f40b81039ca16f6be524fb993f0f54984d651dfb0061bcc91c9fe0bf6d9",
       "output": "pages/blog--tags--javascript.webp"
     },
     "pages/blog--tags--architecture.webp": {
       "baseDirectory": "public/og",
       "digest": "75e83db0fce32240d22e337821ace317f0b2dffc89706cb75cfbb9adcfa8135a",
-      "fingerprint": "988ea0a4ffc30436768168ab960299d6e271fa04bbe45104df77c1d1ed3dfbd9",
+      "fingerprint": "177a588d80fa4f11a5f8986a28b7d7276170d4cf0a9b78755824bd1899a3c41d",
       "output": "pages/blog--tags--architecture.webp"
     },
     "pages/blog--tags--developer-experience.webp": {
       "baseDirectory": "public/og",
       "digest": "f7741ff1c954624f5805301c1e9a145a3df4b5afd941f3cd3e9f2310291b2746",
-      "fingerprint": "928e9289dcdadcd18c6a99f5b71d3ddbc7b0a796904634c8622f8f25bb4f0c11",
+      "fingerprint": "9ce3b70802a1e94ecce9c90325896702fa718760c32f8c941a8aa1dc168a07ff",
       "output": "pages/blog--tags--developer-experience.webp"
     },
     "pages/blog--tags--developer-experience--2.webp": {
       "baseDirectory": "public/og",
       "digest": "323bdd2594177760b0ba708cf6ea65af1e27d46bf733b2f0862d4331ffe6ec36",
-      "fingerprint": "54ae0ce76edc405b33f1b14ddb42e0c473e6602945d5912985eacc9d81a58cc2",
+      "fingerprint": "e1ec043e57d3b25d7ccf9c76da622f9a927f7c37cd7ef3fdbad11682910bf797",
       "output": "pages/blog--tags--developer-experience--2.webp"
     },
     "pages/blog--tags--ai.webp": {
       "baseDirectory": "public/og",
       "digest": "e2e384ea34e08ad3d33aa19f30fd3b62dbdfa59ab304bfc625aa58fc098f6b96",
-      "fingerprint": "a761ca9a32a2c335f55787cd81c6feacadfffd0165ac5549a04fa7b5eddb6596",
+      "fingerprint": "d014a983daf807202d6d7e738f9fb4bba70c64e11c3162214b1e8c0db8da2faf",
       "output": "pages/blog--tags--ai.webp"
     },
     "pages/blog--tags--open-source.webp": {
       "baseDirectory": "public/og",
       "digest": "1c482de95f2283d920c107342553f27f2081d4cb03a6b2bbf492c721823c334e",
-      "fingerprint": "d06b8d335c9d23efb15991a1846e4884486b1078108edca21dca99f3addb16ed",
+      "fingerprint": "e1778f425a8efac77bbd1cb068f4c4813276902e28d41f28e892cdcce260454b",
       "output": "pages/blog--tags--open-source.webp"
     },
     "pages/blog--tags--astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "5a407954418370474a2f4e349c7cb361bbebb6413b5ac06d84e332600bfdcad0",
-      "fingerprint": "c90ae946651e3271389093db07bb5e49d32ef11cb80e4eaab9c1570e78ebe6b9",
+      "digest": "c45941b9ac85ef4b8259c9589b32145687362d9f63ebd8ba33de11136ed09f07",
+      "fingerprint": "6ff4c69750c6f0e55a19adbf271179490b35a04b4a3ad64f2f429aa16f56963f",
       "output": "pages/blog--tags--astro.webp"
     },
     "pages/blog--tags--accessibility.webp": {
       "baseDirectory": "public/og",
       "digest": "26f2f5ebcad04acd813b61491578383e835875e161843d7057e63ff7b78f3aeb",
-      "fingerprint": "9a086aaf3347219885f6068332b5f559a4011471c51b23ba954ac139752fc72f",
+      "fingerprint": "c500c88bc3f692d3dc537dfac7dac4229be38a6eaa79c426a44049fc9344438a",
       "output": "pages/blog--tags--accessibility.webp"
     },
     "pages/blog--tags--performance.webp": {
       "baseDirectory": "public/og",
       "digest": "bcba04df76d5dbfa6e19ac4a5cedd9338faaa7243560b90c308ca024f4cc8073",
-      "fingerprint": "cef083afa3cae7e39b00b90ed044dc9c5beb6096d775a7288981cf4e9b44090d",
+      "fingerprint": "93b30c1492d800a2d568c2c3c9ef4c1e18b17c371c795d1efa77e7c405a8cd03",
       "output": "pages/blog--tags--performance.webp"
     },
     "pages/blog--tags--cloudflare.webp": {
       "baseDirectory": "public/og",
       "digest": "064e586e046ee26cc15f14d36ab482e9c0cd6fa289c4216dbbf0c45ab2264a30",
-      "fingerprint": "6279e369e1696dbfd6e818a5d944eaa02294f04db0f233d2a4796d7332b4a6c1",
+      "fingerprint": "e77de346ed022e1f386dc3839e1e8a05914d080b199914bd6d90506f89322925",
       "output": "pages/blog--tags--cloudflare.webp"
     },
     "pages/blog--tags--mobile.webp": {
       "baseDirectory": "public/og",
       "digest": "9ad541a7c8a2d10dd902500b146da3bfe99137fa2c2ce94b6b992e531c068abf",
-      "fingerprint": "7cd8afbefe605447221ad61501efe718e9eb8222846cc02e86d27518d77447eb",
+      "fingerprint": "87b50834309520eb5309b6622f2cebb7241b8e31cc09d4956059c29367152686",
       "output": "pages/blog--tags--mobile.webp"
     },
     "portfolio/aaronmgz-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "1349bad27e9a1f119e268736ee19fda76e1b9d193122b9bac602b42c34848a22",
-      "fingerprint": "b07a003073f2d0728809200a72f1dfa74c3d57240dfe4e2ea6805ceb0c8467ba",
+      "fingerprint": "324b7eab0a6a5abc37772d326cfa27294cafaf1d28550074ee8affbf4bdb6830",
       "output": "portfolio/aaronmgz-logo.webp"
     },
     "portfolio/aaronmgz.webp": {
       "baseDirectory": "public/og",
       "digest": "1349bad27e9a1f119e268736ee19fda76e1b9d193122b9bac602b42c34848a22",
-      "fingerprint": "b07a003073f2d0728809200a72f1dfa74c3d57240dfe4e2ea6805ceb0c8467ba",
+      "fingerprint": "324b7eab0a6a5abc37772d326cfa27294cafaf1d28550074ee8affbf4bdb6830",
       "output": "portfolio/aaronmgz.webp"
     },
     "portfolio/astro-doctor-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "f4af2ddd9aeddfcda5132b51975424d650baaaf8412da96618fca5d24c20c9e1",
-      "fingerprint": "639a9f37a38ed280854c4eb3e65b57ffff12a35cc8eec3c7632aaca3076af2f0",
+      "fingerprint": "06120d42b268d573ebea0333c7c6a35598cd86a6270962a30b970b293610c2bf",
       "output": "portfolio/astro-doctor-logo.webp"
     },
     "portfolio/astro-doctor.webp": {
       "baseDirectory": "public/og",
       "digest": "f4af2ddd9aeddfcda5132b51975424d650baaaf8412da96618fca5d24c20c9e1",
-      "fingerprint": "639a9f37a38ed280854c4eb3e65b57ffff12a35cc8eec3c7632aaca3076af2f0",
+      "fingerprint": "06120d42b268d573ebea0333c7c6a35598cd86a6270962a30b970b293610c2bf",
       "output": "portfolio/astro-doctor.webp"
     },
     "portfolio/auth-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "b2a08b8713799aa132f895167876a72237810a74f4bc55b9bf281ac92d3038ce",
-      "fingerprint": "c08183966717a4c81607b436e32afacf4c6a745416c2fb753797a0a3a6a87c2c",
+      "fingerprint": "d1cdc9ef3fe194857a27ca6d3d48f760d6993cb0351c471001863f042949e09a",
       "output": "portfolio/auth-logo.webp"
     },
     "portfolio/auth.webp": {
       "baseDirectory": "public/og",
       "digest": "b2a08b8713799aa132f895167876a72237810a74f4bc55b9bf281ac92d3038ce",
-      "fingerprint": "c08183966717a4c81607b436e32afacf4c6a745416c2fb753797a0a3a6a87c2c",
+      "fingerprint": "d1cdc9ef3fe194857a27ca6d3d48f760d6993cb0351c471001863f042949e09a",
       "output": "portfolio/auth.webp"
     },
     "portfolio/between-contractions-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "12e50d8871a1c1750d8c84883ec683907fa5fb07637cc523ec16688fb0aca03a",
-      "fingerprint": "eec10f3cb62cd154ab607c489ed65f4ecb35ec0396d78f034d26817c95d22f37",
+      "fingerprint": "848c6e507498d4bffba2bee50bb30e8c89b1d1a2036e49008af6f8783da27771",
       "output": "portfolio/between-contractions-logo.webp"
     },
     "portfolio/between-contractions.webp": {
       "baseDirectory": "public/og",
       "digest": "12e50d8871a1c1750d8c84883ec683907fa5fb07637cc523ec16688fb0aca03a",
-      "fingerprint": "eec10f3cb62cd154ab607c489ed65f4ecb35ec0396d78f034d26817c95d22f37",
+      "fingerprint": "848c6e507498d4bffba2bee50bb30e8c89b1d1a2036e49008af6f8783da27771",
       "output": "portfolio/between-contractions.webp"
     },
     "portfolio/commitprompt-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "d8735b6b2c37df89b60769a667ead802623edff0cb4c7d592e2142e0a32bb67e",
-      "fingerprint": "fc2b7c83009294fa021bf88ca155c0f541f08e2acc847220231b7c90c921d127",
+      "fingerprint": "b3d20cb04de3f633417c99f7eb816aa296fd94fcdb6209585df83acb25479415",
       "output": "portfolio/commitprompt-logo.webp"
     },
     "portfolio/commitprompt.webp": {
       "baseDirectory": "public/og",
       "digest": "d8735b6b2c37df89b60769a667ead802623edff0cb4c7d592e2142e0a32bb67e",
-      "fingerprint": "fc2b7c83009294fa021bf88ca155c0f541f08e2acc847220231b7c90c921d127",
+      "fingerprint": "b3d20cb04de3f633417c99f7eb816aa296fd94fcdb6209585df83acb25479415",
       "output": "portfolio/commitprompt.webp"
     },
     "portfolio/coolstead-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "cafe360469c58aef82e7c519a53b515faa59311dc7c194c60379edf5d6449b57",
-      "fingerprint": "9c5e37b4a239acc438e2ae6473f1e68713941c504311e1e780da61c45ce8e31d",
+      "fingerprint": "866631d02de28143c6bc19253a381e0d5e7ff12c3eb8eb70a44259dcff8e727a",
       "output": "portfolio/coolstead-logo.webp"
     },
     "portfolio/coolstead.webp": {
       "baseDirectory": "public/og",
       "digest": "cafe360469c58aef82e7c519a53b515faa59311dc7c194c60379edf5d6449b57",
-      "fingerprint": "9c5e37b4a239acc438e2ae6473f1e68713941c504311e1e780da61c45ce8e31d",
+      "fingerprint": "866631d02de28143c6bc19253a381e0d5e7ff12c3eb8eb70a44259dcff8e727a",
       "output": "portfolio/coolstead.webp"
     },
     "portfolio/datagran-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "75f252af672a686a45c4e11f1de13b21ddf6964e168850ae27a8aac703c9037b",
-      "fingerprint": "d34ae60ebb8372628a00bc0baab8b79500e3cfd5af3893f9c5cee978af976f2e",
+      "fingerprint": "36563ea99596a51e0920875b80b80afd2fbfc127c7b1f641d72c4599a32f36bb",
       "output": "portfolio/datagran-logo.webp"
     },
     "portfolio/datagran.webp": {
       "baseDirectory": "public/og",
       "digest": "75f252af672a686a45c4e11f1de13b21ddf6964e168850ae27a8aac703c9037b",
-      "fingerprint": "d34ae60ebb8372628a00bc0baab8b79500e3cfd5af3893f9c5cee978af976f2e",
+      "fingerprint": "36563ea99596a51e0920875b80b80afd2fbfc127c7b1f641d72c4599a32f36bb",
       "output": "portfolio/datagran.webp"
     },
     "portfolio/dep-beacon-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "79a5964a21a67893746e33be6718beabf833796318162e793bd3bc41114a3679",
-      "fingerprint": "f3b8a7744a714209103d05cf426ff61c085535bfb770bb2bc61f3ed78be180ad",
+      "fingerprint": "0815cf911c7a37529a6afc92e69b67479f2b6540a330eb5b5b50cdc327384fb9",
       "output": "portfolio/dep-beacon-logo.webp"
     },
     "portfolio/dep-beacon.webp": {
       "baseDirectory": "public/og",
       "digest": "79a5964a21a67893746e33be6718beabf833796318162e793bd3bc41114a3679",
-      "fingerprint": "f3b8a7744a714209103d05cf426ff61c085535bfb770bb2bc61f3ed78be180ad",
+      "fingerprint": "0815cf911c7a37529a6afc92e69b67479f2b6540a330eb5b5b50cdc327384fb9",
       "output": "portfolio/dep-beacon.webp"
     },
     "portfolio/doppel-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "e7e602a080ab2597f14a9079f2b8040a5746ec0ebcd30d56216cdfe939694b8d",
-      "fingerprint": "73ff98aba55adc23fde791041a439544a19bd65152410f971c6230044bdfd8fc",
+      "fingerprint": "1750c65b734db225956ac7141d44177c443ccd029a26b15d4241db1f2614c67f",
       "output": "portfolio/doppel-logo.webp"
     },
     "portfolio/doppel.webp": {
       "baseDirectory": "public/og",
       "digest": "e7e602a080ab2597f14a9079f2b8040a5746ec0ebcd30d56216cdfe939694b8d",
-      "fingerprint": "73ff98aba55adc23fde791041a439544a19bd65152410f971c6230044bdfd8fc",
+      "fingerprint": "1750c65b734db225956ac7141d44177c443ccd029a26b15d4241db1f2614c67f",
       "output": "portfolio/doppel.webp"
     },
     "portfolio/edge-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "60f6e4f6aff48dc6747dea71af913b966e70af57b3d04c1b124ac293250df620",
-      "fingerprint": "e333c32ab4e534eae0484febad554fd0e25ae4e198cf37872411a701e3844e0e",
+      "fingerprint": "9177740cf6ffea4e5fd8e504270f48e4731510ad50d0452bae46c63bfdc932ea",
       "output": "portfolio/edge-logo.webp"
     },
     "portfolio/edge.webp": {
       "baseDirectory": "public/og",
       "digest": "60f6e4f6aff48dc6747dea71af913b966e70af57b3d04c1b124ac293250df620",
-      "fingerprint": "e333c32ab4e534eae0484febad554fd0e25ae4e198cf37872411a701e3844e0e",
+      "fingerprint": "9177740cf6ffea4e5fd8e504270f48e4731510ad50d0452bae46c63bfdc932ea",
       "output": "portfolio/edge.webp"
     },
     "portfolio/el-culto-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "5deb999a7428ae7e6f34b0aad844da80862b4f938633f9f926c2aac91594a563",
-      "fingerprint": "1818faa13acdacfcbcc49724706be4505657ebe51d11e7cfff676a7eee3bbe84",
+      "fingerprint": "5bc201ce55634662068144afeef7af55af33904e7490f4a8a2f744ae9a32d213",
       "output": "portfolio/el-culto-logo.webp"
     },
     "portfolio/el-culto.webp": {
       "baseDirectory": "public/og",
       "digest": "5deb999a7428ae7e6f34b0aad844da80862b4f938633f9f926c2aac91594a563",
-      "fingerprint": "1818faa13acdacfcbcc49724706be4505657ebe51d11e7cfff676a7eee3bbe84",
+      "fingerprint": "5bc201ce55634662068144afeef7af55af33904e7490f4a8a2f744ae9a32d213",
       "output": "portfolio/el-culto.webp"
     },
     "portfolio/eslint-config-basic-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "e44bacbe1419cd06b5ef328e02f65126d4a143ccaf11fccede3807211271c29b",
-      "fingerprint": "e8cb2b3bf2acc7cce5c8520d3b47f0f1bbd2febc915c465a0f4fc566880254bc",
+      "fingerprint": "37e7e309c84b083c183a9d951a1d6cab14927bbaa9ce62e5dbbf207a14b6d728",
       "output": "portfolio/eslint-config-basic-logo.webp"
     },
     "portfolio/eslint-config-basic.webp": {
       "baseDirectory": "public/og",
       "digest": "e44bacbe1419cd06b5ef328e02f65126d4a143ccaf11fccede3807211271c29b",
-      "fingerprint": "e8cb2b3bf2acc7cce5c8520d3b47f0f1bbd2febc915c465a0f4fc566880254bc",
+      "fingerprint": "37e7e309c84b083c183a9d951a1d6cab14927bbaa9ce62e5dbbf207a14b6d728",
       "output": "portfolio/eslint-config-basic.webp"
     },
     "portfolio/eslint-config-santi020k-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "f53948ffcf537c1d95a30e7df6fdc6d3576f3a0c8f7c710860e74e855bb8adf7",
-      "fingerprint": "325eb47e2f1ca212df35f54af1c8e4426f1bfbe2fca2f46cfc52e19eb7effe0a",
+      "fingerprint": "564027f1c60633d5492e5b6d81564918e2b8cfae5f020836133d78c25e71056a",
       "output": "portfolio/eslint-config-santi020k-logo.webp"
     },
     "portfolio/eslint-config-santi020k.webp": {
       "baseDirectory": "public/og",
       "digest": "f53948ffcf537c1d95a30e7df6fdc6d3576f3a0c8f7c710860e74e855bb8adf7",
-      "fingerprint": "325eb47e2f1ca212df35f54af1c8e4426f1bfbe2fca2f46cfc52e19eb7effe0a",
+      "fingerprint": "564027f1c60633d5492e5b6d81564918e2b8cfae5f020836133d78c25e71056a",
       "output": "portfolio/eslint-config-santi020k.webp"
     },
     "portfolio/file-manager-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "2e2a4c3026ba5d83532235066062f30b9ad1a8fcfe6251d53e168f3bf8e93b6f",
-      "fingerprint": "af17e1687960149162cc44c2c8a4b10f0c1bbe140368bd046a0c7fe28bbc82b7",
+      "fingerprint": "9b6b6125540b79c31842f1c8dbc4126e4431f862d4941552c2c89353f097d25a",
       "output": "portfolio/file-manager-logo.webp"
     },
     "portfolio/file-manager.webp": {
       "baseDirectory": "public/og",
       "digest": "2e2a4c3026ba5d83532235066062f30b9ad1a8fcfe6251d53e168f3bf8e93b6f",
-      "fingerprint": "af17e1687960149162cc44c2c8a4b10f0c1bbe140368bd046a0c7fe28bbc82b7",
+      "fingerprint": "9b6b6125540b79c31842f1c8dbc4126e4431f862d4941552c2c89353f097d25a",
       "output": "portfolio/file-manager.webp"
     },
     "portfolio/justbit-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "94aeba23f48a4851affa5d9bb0aad7c3ab887ea9fdc0d6d92bd159289106b56d",
-      "fingerprint": "582d55ffcfd8c6c29a99cb071012f9b856cff8f0e58c7c79184de8a8885d0746",
+      "fingerprint": "12dbf73b32f078da2963651a4098a101a4c544a9f4eb3a208135cd20837421ac",
       "output": "portfolio/justbit-logo.webp"
     },
     "portfolio/justbit.webp": {
       "baseDirectory": "public/og",
       "digest": "94aeba23f48a4851affa5d9bb0aad7c3ab887ea9fdc0d6d92bd159289106b56d",
-      "fingerprint": "582d55ffcfd8c6c29a99cb071012f9b856cff8f0e58c7c79184de8a8885d0746",
+      "fingerprint": "12dbf73b32f078da2963651a4098a101a4c544a9f4eb3a208135cd20837421ac",
       "output": "portfolio/justbit.webp"
+    },
+    "portfolio/lumen-dots-logo.webp": {
+      "baseDirectory": "public/og",
+      "digest": "05fb20376b2f2a44d7b66a85599c75356adf0edaf9c70218b96bb927352be879",
+      "fingerprint": "7782ba994f15f762d7a841f793b131d1a812d30c5695292114dae681c8360b59",
+      "output": "portfolio/lumen-dots-logo.webp"
+    },
+    "portfolio/lumen-dots.webp": {
+      "baseDirectory": "public/og",
+      "digest": "05fb20376b2f2a44d7b66a85599c75356adf0edaf9c70218b96bb927352be879",
+      "fingerprint": "7782ba994f15f762d7a841f793b131d1a812d30c5695292114dae681c8360b59",
+      "output": "portfolio/lumen-dots.webp"
     },
     "portfolio/lumen-ui-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "982aa220a2bbfb3fff94dcd3f49ba78eff4f02a92bb5779266cc28e5e366cad7",
-      "fingerprint": "35434b4d3a566d3153faacf1439a6aa902a6b83862076b5d85288e4f0f0631d3",
+      "fingerprint": "4b4fe85d5d250889dadeb727ad981c5c6099e4f4954f214f02e91e7a690d40f0",
       "output": "portfolio/lumen-ui-logo.webp"
     },
     "portfolio/lumen-ui.webp": {
       "baseDirectory": "public/og",
       "digest": "982aa220a2bbfb3fff94dcd3f49ba78eff4f02a92bb5779266cc28e5e366cad7",
-      "fingerprint": "35434b4d3a566d3153faacf1439a6aa902a6b83862076b5d85288e4f0f0631d3",
+      "fingerprint": "4b4fe85d5d250889dadeb727ad981c5c6099e4f4954f214f02e91e7a690d40f0",
       "output": "portfolio/lumen-ui.webp"
     },
     "portfolio/nebular-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "78c495a497d8929085cc9209a93f0795d03e85ff64f0e9dcd6ddb94ab6ff77e1",
-      "fingerprint": "7fa4e8256f70f2bb87c18e8b2ff3fd10bd833ab2554b0a10cfbc73f0f759a43e",
+      "fingerprint": "15fcc5f255a219064010735a28584e4fd630a48325af93700a9bcb9d03150dbe",
       "output": "portfolio/nebular-logo.webp"
     },
     "portfolio/nebular.webp": {
       "baseDirectory": "public/og",
       "digest": "78c495a497d8929085cc9209a93f0795d03e85ff64f0e9dcd6ddb94ab6ff77e1",
-      "fingerprint": "7fa4e8256f70f2bb87c18e8b2ff3fd10bd833ab2554b0a10cfbc73f0f759a43e",
+      "fingerprint": "15fcc5f255a219064010735a28584e4fd630a48325af93700a9bcb9d03150dbe",
       "output": "portfolio/nebular.webp"
     },
     "portfolio/nomad-counter-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "cab5ef5d13654787272e08ac6ca9f107f844d98849e41ec570f4f39cd039037f",
-      "fingerprint": "0bd1447298cc9f310ebe71c751e82ff7b87557cfb9f99422eeb2eb64e5697697",
+      "fingerprint": "3bd6c4aa4aff8f2fca3af8543162fd5bc8d7a5cc56e9a0009f9d7a72ff9dc92c",
       "output": "portfolio/nomad-counter-logo.webp"
     },
     "portfolio/nomad-counter.webp": {
       "baseDirectory": "public/og",
       "digest": "cab5ef5d13654787272e08ac6ca9f107f844d98849e41ec570f4f39cd039037f",
-      "fingerprint": "0bd1447298cc9f310ebe71c751e82ff7b87557cfb9f99422eeb2eb64e5697697",
+      "fingerprint": "3bd6c4aa4aff8f2fca3af8543162fd5bc8d7a5cc56e9a0009f9d7a72ff9dc92c",
       "output": "portfolio/nomad-counter.webp"
     },
     "portfolio/og-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "27aefdd51e7f866594fea88b7ad5cb690d5fc672a7cc85d41381c0b97cdea794",
-      "fingerprint": "65cadd03c010be1cc8362e7cedce9e20d84a4589e2bfaab0f630f1176fe37f3f",
+      "fingerprint": "7a1f71ad3336e4f902df4931b6de7fe571df5ca36bd72e0eeff9f25f53bcdf86",
       "output": "portfolio/og-logo.webp"
     },
     "portfolio/og.webp": {
       "baseDirectory": "public/og",
       "digest": "27aefdd51e7f866594fea88b7ad5cb690d5fc672a7cc85d41381c0b97cdea794",
-      "fingerprint": "65cadd03c010be1cc8362e7cedce9e20d84a4589e2bfaab0f630f1176fe37f3f",
+      "fingerprint": "7a1f71ad3336e4f902df4931b6de7fe571df5ca36bd72e0eeff9f25f53bcdf86",
       "output": "portfolio/og.webp"
     },
     "portfolio/optic-power-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "724e2c1db18677296b9adca357009f3ff2b8979dfcb7da1b341e05735c357b8e",
-      "fingerprint": "b0118f59b711202c6a9ad0a4201f21ec551294bc48ba40b0565ad626a57c91b0",
+      "fingerprint": "9a46b7f44b4aeaa6ef413bf12fcfc9d59ee90a8bf80e642affcb06a49ce99bd4",
       "output": "portfolio/optic-power-logo.webp"
     },
     "portfolio/optic-power.webp": {
       "baseDirectory": "public/og",
       "digest": "724e2c1db18677296b9adca357009f3ff2b8979dfcb7da1b341e05735c357b8e",
-      "fingerprint": "b0118f59b711202c6a9ad0a4201f21ec551294bc48ba40b0565ad626a57c91b0",
+      "fingerprint": "9a46b7f44b4aeaa6ef413bf12fcfc9d59ee90a8bf80e642affcb06a49ce99bd4",
       "output": "portfolio/optic-power.webp"
     },
     "portfolio/pads-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "a762ddca87fabab4964daa51f635a636d7c876e5cfb6cb67dd854a9089ac647a",
-      "fingerprint": "9ea87f42596b0a8e4ef06c476cf7ba22ae7df029c8de0710203bc507071ccb03",
+      "fingerprint": "52ddb4a8422d8aeba29484549e044d595d9078d3a849e62577d912fe0b3515ad",
       "output": "portfolio/pads-logo.webp"
     },
     "portfolio/pads.webp": {
       "baseDirectory": "public/og",
       "digest": "a762ddca87fabab4964daa51f635a636d7c876e5cfb6cb67dd854a9089ac647a",
-      "fingerprint": "9ea87f42596b0a8e4ef06c476cf7ba22ae7df029c8de0710203bc507071ccb03",
+      "fingerprint": "52ddb4a8422d8aeba29484549e044d595d9078d3a849e62577d912fe0b3515ad",
       "output": "portfolio/pads.webp"
     },
     "portfolio/pawl-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "f57a47435d9a55f5de372888e6b130dea6182e34279455a3fd64d8cda8cbb28c",
-      "fingerprint": "dfa56eb27bbaec9ec4a3ab8051f2a7050f7b073044c7f19d35e9e2d8ab910aa4",
+      "fingerprint": "a140ad36debc8b1874e447fae339452c6d1330402d4ed54bf53117ba2df9159b",
       "output": "portfolio/pawl-logo.webp"
     },
     "portfolio/pawl.webp": {
       "baseDirectory": "public/og",
       "digest": "f57a47435d9a55f5de372888e6b130dea6182e34279455a3fd64d8cda8cbb28c",
-      "fingerprint": "dfa56eb27bbaec9ec4a3ab8051f2a7050f7b073044c7f19d35e9e2d8ab910aa4",
+      "fingerprint": "a140ad36debc8b1874e447fae339452c6d1330402d4ed54bf53117ba2df9159b",
       "output": "portfolio/pawl.webp"
     },
     "portfolio/postlens-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "b4d92d1b1357e0e915f6eefb71a09b8c573d3f96efc2519293626776129f719d",
-      "fingerprint": "151f07b02b512a1e0003c240063459a2986700b30c9b719299ab09b710c6c86c",
+      "fingerprint": "5ff2868eaa90dad0918e04952a635fc34dd9484f2048527fac078d07baf848d4",
       "output": "portfolio/postlens-logo.webp"
     },
     "portfolio/postlens.webp": {
       "baseDirectory": "public/og",
       "digest": "b4d92d1b1357e0e915f6eefb71a09b8c573d3f96efc2519293626776129f719d",
-      "fingerprint": "151f07b02b512a1e0003c240063459a2986700b30c9b719299ab09b710c6c86c",
+      "fingerprint": "5ff2868eaa90dad0918e04952a635fc34dd9484f2048527fac078d07baf848d4",
       "output": "portfolio/postlens.webp"
     },
     "portfolio/quality-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "ec5e06530df04bb92b165c5dfbeb644598d8c8978cd7563b3200bf80d3f73da0",
-      "fingerprint": "90012f7af15927feb72eff0b0a76c174efec207a9285eaff438748d2528469e1",
+      "fingerprint": "59bd8d88589285a000d1bb41ff983be99c18d76d37c6a89dfdfee7b3e7d9a106",
       "output": "portfolio/quality-logo.webp"
     },
     "portfolio/quality.webp": {
       "baseDirectory": "public/og",
       "digest": "ec5e06530df04bb92b165c5dfbeb644598d8c8978cd7563b3200bf80d3f73da0",
-      "fingerprint": "90012f7af15927feb72eff0b0a76c174efec207a9285eaff438748d2528469e1",
+      "fingerprint": "59bd8d88589285a000d1bb41ff983be99c18d76d37c6a89dfdfee7b3e7d9a106",
       "output": "portfolio/quality.webp"
     },
     "portfolio/react-js-colombia-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "62a19f869a57c438ab7998b68faf3bfa57ee897c7b79b2a2ccfcd6520b2c7146",
-      "fingerprint": "14e782dd335fb2e3a0945913f06cee6378c1378ebee7f901f4b7e87ab628038c",
+      "fingerprint": "4877a872145d00dddca0105c658112a7ffffa063b0970f2619898d20f6d9acbc",
       "output": "portfolio/react-js-colombia-logo.webp"
     },
     "portfolio/react-js-colombia.webp": {
       "baseDirectory": "public/og",
       "digest": "62a19f869a57c438ab7998b68faf3bfa57ee897c7b79b2a2ccfcd6520b2c7146",
-      "fingerprint": "14e782dd335fb2e3a0945913f06cee6378c1378ebee7f901f4b7e87ab628038c",
+      "fingerprint": "4877a872145d00dddca0105c658112a7ffffa063b0970f2619898d20f6d9acbc",
       "output": "portfolio/react-js-colombia.webp"
     },
     "portfolio/roadscore-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "70c1d3d07e13ed54d9c908b2bd936add143d54a328e0256d836c9d5d575e7247",
-      "fingerprint": "212517cc49d30a38790f7c75ab68e335519706ef68e5d9c6890fef2b2aff5301",
+      "fingerprint": "68ad25d0961a09689ff3dc1c5cd53f85a26a32a292ec2e20c8c1b5bfb3da1fce",
       "output": "portfolio/roadscore-logo.webp"
     },
     "portfolio/roadscore.webp": {
       "baseDirectory": "public/og",
       "digest": "70c1d3d07e13ed54d9c908b2bd936add143d54a328e0256d836c9d5d575e7247",
-      "fingerprint": "212517cc49d30a38790f7c75ab68e335519706ef68e5d9c6890fef2b2aff5301",
+      "fingerprint": "68ad25d0961a09689ff3dc1c5cd53f85a26a32a292ec2e20c8c1b5bfb3da1fce",
       "output": "portfolio/roadscore.webp"
     },
     "portfolio/santi020k-theme-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "74a4434ae68c63793f871cab5eb64fd0d7599e8976d8bacc6b571a5e44c46287",
-      "fingerprint": "2b794746b18275f932d044d99f1b9c6b263360f160a96ede3ba7ee3045b7e779",
+      "fingerprint": "d42800b840baa3e93c4747a04402e854721eb7d74abbea2a885ee511f524aca7",
       "output": "portfolio/santi020k-theme-logo.webp"
     },
     "portfolio/santi020k-theme.webp": {
       "baseDirectory": "public/og",
       "digest": "74a4434ae68c63793f871cab5eb64fd0d7599e8976d8bacc6b571a5e44c46287",
-      "fingerprint": "2b794746b18275f932d044d99f1b9c6b263360f160a96ede3ba7ee3045b7e779",
+      "fingerprint": "d42800b840baa3e93c4747a04402e854721eb7d74abbea2a885ee511f524aca7",
       "output": "portfolio/santi020k-theme.webp"
     },
     "portfolio/site-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "cb4ba1042457fbf1bbf99331c531c9571134cf2c5432bc05af3e55e089f27db0",
-      "fingerprint": "8e1d6dd01ed57782b3d64b1e235c2e20d3f07883a7969d7f83606354253d9de9",
+      "fingerprint": "6a70de2156b8bafb78b923f1412d0a173e26d813a7eeb0ac80daefd9f4d6e1e2",
       "output": "portfolio/site-logo.webp"
     },
     "portfolio/site.webp": {
       "baseDirectory": "public/og",
       "digest": "cb4ba1042457fbf1bbf99331c531c9571134cf2c5432bc05af3e55e089f27db0",
-      "fingerprint": "8e1d6dd01ed57782b3d64b1e235c2e20d3f07883a7969d7f83606354253d9de9",
+      "fingerprint": "6a70de2156b8bafb78b923f1412d0a173e26d813a7eeb0ac80daefd9f4d6e1e2",
       "output": "portfolio/site.webp"
     },
     "portfolio/smith-commerce-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "54ee5018e8cbe46e30c82804fd56b2a9b3f05db6d4f9d85ef42cc9f10d464952",
-      "fingerprint": "a14a22a6c698402643ef776a4321b481f83616f0a48be1a82f08cb76a7ef6ddc",
+      "fingerprint": "e17633d4e79343eba6ed1b1fcfa3b5b1dcfa4cfd8a92a98f8c79872eb95f1c95",
       "output": "portfolio/smith-commerce-logo.webp"
     },
     "portfolio/smith-commerce.webp": {
       "baseDirectory": "public/og",
       "digest": "54ee5018e8cbe46e30c82804fd56b2a9b3f05db6d4f9d85ef42cc9f10d464952",
-      "fingerprint": "a14a22a6c698402643ef776a4321b481f83616f0a48be1a82f08cb76a7ef6ddc",
+      "fingerprint": "e17633d4e79343eba6ed1b1fcfa3b5b1dcfa4cfd8a92a98f8c79872eb95f1c95",
       "output": "portfolio/smith-commerce.webp"
     },
     "portfolio/snake-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "52ff88ec337fdf8ffd17eafce73b813bd6db274a21aabe1dd4e73274ad78f27a",
-      "fingerprint": "cc1761aacea3fb1d6c859c2699aaf3c027488f2073875ab736b8bac8048bf9e9",
+      "fingerprint": "61d88faea78663543ceda830f771a28136905f85db94d5ab9f998a46426f2621",
       "output": "portfolio/snake-logo.webp"
     },
     "portfolio/snake.webp": {
       "baseDirectory": "public/og",
       "digest": "52ff88ec337fdf8ffd17eafce73b813bd6db274a21aabe1dd4e73274ad78f27a",
-      "fingerprint": "cc1761aacea3fb1d6c859c2699aaf3c027488f2073875ab736b8bac8048bf9e9",
+      "fingerprint": "61d88faea78663543ceda830f771a28136905f85db94d5ab9f998a46426f2621",
       "output": "portfolio/snake.webp"
     },
     "portfolio/stickers-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "225895ebf5527811b9ee4b27f9f6c2b52ba026f9eac765a13a5bd6af06c1d6f4",
-      "fingerprint": "bb1a8370402206c0d1b66906625b244b36cc0edbc40f978ab6481be06e5d9b10",
+      "fingerprint": "3295cc6fa6202f39551bf6bd99d7370611536acafd8ba3e9f4792a2426cdf013",
       "output": "portfolio/stickers-logo.webp"
     },
     "portfolio/stickers.webp": {
       "baseDirectory": "public/og",
       "digest": "225895ebf5527811b9ee4b27f9f6c2b52ba026f9eac765a13a5bd6af06c1d6f4",
-      "fingerprint": "bb1a8370402206c0d1b66906625b244b36cc0edbc40f978ab6481be06e5d9b10",
+      "fingerprint": "3295cc6fa6202f39551bf6bd99d7370611536acafd8ba3e9f4792a2426cdf013",
       "output": "portfolio/stickers.webp"
     },
     "portfolio/tedx-medellin-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "6fffc52459541e19f25753ae8c28c8c1b349820313f2ebc69b784608422de289",
-      "fingerprint": "15f02956d81cfad04e496d71e897e9b4e0136789bc9e396fdbb54d81c1bd45dc",
+      "fingerprint": "6d4fd0e414440ad7bef8073897af10d67711308e2419512c3dd93c44f65ac01f",
       "output": "portfolio/tedx-medellin-logo.webp"
     },
     "portfolio/tedx-medellin.webp": {
       "baseDirectory": "public/og",
       "digest": "6fffc52459541e19f25753ae8c28c8c1b349820313f2ebc69b784608422de289",
-      "fingerprint": "15f02956d81cfad04e496d71e897e9b4e0136789bc9e396fdbb54d81c1bd45dc",
+      "fingerprint": "6d4fd0e414440ad7bef8073897af10d67711308e2419512c3dd93c44f65ac01f",
       "output": "portfolio/tedx-medellin.webp"
     },
     "portfolio/tilde-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "098160f1687a443a26f865a5a3cca269fad1e0480c385806cff1b8c0aa2ea454",
-      "fingerprint": "4ce1302f992112e6c8595a31d858f3c73f2c58aa3cb9d1be641ac6fa2b778f4a",
+      "fingerprint": "bd3b29bcb73a792afab4e0c1df3643e1e66c687317a903e3bda46cdf5d934268",
       "output": "portfolio/tilde-logo.webp"
     },
     "portfolio/tilde.webp": {
       "baseDirectory": "public/og",
       "digest": "098160f1687a443a26f865a5a3cca269fad1e0480c385806cff1b8c0aa2ea454",
-      "fingerprint": "4ce1302f992112e6c8595a31d858f3c73f2c58aa3cb9d1be641ac6fa2b778f4a",
+      "fingerprint": "bd3b29bcb73a792afab4e0c1df3643e1e66c687317a903e3bda46cdf5d934268",
       "output": "portfolio/tilde.webp"
     },
     "portfolio/unsaid-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "5c5229f69a7181adbb84a5a2f87275d2d52f786dd6027ff8ddb387f127cfe9f6",
-      "fingerprint": "a173b16f05a45a6063942eb8cfc1d2c7375252697441b799bf5f27d41ef4f0b8",
+      "fingerprint": "df2429b309ec6867454f3027fe27178d49eb78ddb8a2e60de6f122409a7340f9",
       "output": "portfolio/unsaid-logo.webp"
     },
     "portfolio/unsaid.webp": {
       "baseDirectory": "public/og",
       "digest": "5c5229f69a7181adbb84a5a2f87275d2d52f786dd6027ff8ddb387f127cfe9f6",
-      "fingerprint": "a173b16f05a45a6063942eb8cfc1d2c7375252697441b799bf5f27d41ef4f0b8",
+      "fingerprint": "df2429b309ec6867454f3027fe27178d49eb78ddb8a2e60de6f122409a7340f9",
       "output": "portfolio/unsaid.webp"
     },
     "portfolio/vdiff-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "5095be952ed37fecff85825a8c3bf12064ee61a63abbe79ff6772b27442f32d0",
-      "fingerprint": "709a7fc46fd3bc8210da785369d7baad77f09f16f04a17b7197b2be61f3d6bd2",
+      "fingerprint": "73109a000988068257ff19ee1d2b2f56ee321cfab74091acf47a2053c61bd31f",
       "output": "portfolio/vdiff-logo.webp"
     },
     "portfolio/vdiff.webp": {
       "baseDirectory": "public/og",
       "digest": "5095be952ed37fecff85825a8c3bf12064ee61a63abbe79ff6772b27442f32d0",
-      "fingerprint": "709a7fc46fd3bc8210da785369d7baad77f09f16f04a17b7197b2be61f3d6bd2",
+      "fingerprint": "73109a000988068257ff19ee1d2b2f56ee321cfab74091acf47a2053c61bd31f",
       "output": "portfolio/vdiff.webp"
     },
     "portfolio/void-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "61d624acc3f4364488db50e08a8d3326711a766dbe8df6cb8728be7ad81ff161",
-      "fingerprint": "56f2a90d1c7cc334a19076306d2b44474717a53920107990a15f9e3d36df5f94",
+      "fingerprint": "79fc9a4b40ad2a9635df41002e880ef0f362f72c30120dc07d50b6c9f15b9220",
       "output": "portfolio/void-logo.webp"
     },
     "portfolio/void.webp": {
       "baseDirectory": "public/og",
       "digest": "61d624acc3f4364488db50e08a8d3326711a766dbe8df6cb8728be7ad81ff161",
-      "fingerprint": "56f2a90d1c7cc334a19076306d2b44474717a53920107990a15f9e3d36df5f94",
+      "fingerprint": "79fc9a4b40ad2a9635df41002e880ef0f362f72c30120dc07d50b6c9f15b9220",
       "output": "portfolio/void.webp"
+    },
+    "portfolio/way-logo.webp": {
+      "baseDirectory": "public/og",
+      "digest": "884403e667deb8c24e3e4bc57e661582ad9a852364b4d344bc27e0962ca0c7f4",
+      "fingerprint": "e0eb3d32cd75c978846dac801c79823b8a8c7abe16c1625b363322ff663413d8",
+      "output": "portfolio/way-logo.webp"
+    },
+    "portfolio/way.webp": {
+      "baseDirectory": "public/og",
+      "digest": "884403e667deb8c24e3e4bc57e661582ad9a852364b4d344bc27e0962ca0c7f4",
+      "fingerprint": "e0eb3d32cd75c978846dac801c79823b8a8c7abe16c1625b363322ff663413d8",
+      "output": "portfolio/way.webp"
     },
     "portfolio/workscene-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "dde0faa1c1781f588b8af4bb6cf4b0894e0db0e3d35e326b4bd80ce6692b39ca",
-      "fingerprint": "874cebbf920a0bd564d65b832f7108b266cad238d51235f189ca427c8d4794c0",
+      "fingerprint": "853d4c9c3f7064085919f3b72a7756a77172598747ebdf94790230d6b3b9deae",
       "output": "portfolio/workscene-logo.webp"
     },
     "portfolio/workscene.webp": {
       "baseDirectory": "public/og",
       "digest": "dde0faa1c1781f588b8af4bb6cf4b0894e0db0e3d35e326b4bd80ce6692b39ca",
-      "fingerprint": "874cebbf920a0bd564d65b832f7108b266cad238d51235f189ca427c8d4794c0",
+      "fingerprint": "853d4c9c3f7064085919f3b72a7756a77172598747ebdf94790230d6b3b9deae",
       "output": "portfolio/workscene.webp"
     },
     "portfolio/xgames-logo.webp": {
       "baseDirectory": "public/og",
       "digest": "1d5e79d1878605f3a69ed997166213f26e7b6d4daf3a2b3630436d9c15de0be0",
-      "fingerprint": "26672a64d1704b871201a5183020799e050ee3ea42f61736b6b04d1b68365c53",
+      "fingerprint": "63e444fb52802161523b1c5997d1545397da957c420333c3bbc379e62f4d8805",
       "output": "portfolio/xgames-logo.webp"
     },
     "portfolio/xgames.webp": {
       "baseDirectory": "public/og",
       "digest": "1d5e79d1878605f3a69ed997166213f26e7b6d4daf3a2b3630436d9c15de0be0",
-      "fingerprint": "26672a64d1704b871201a5183020799e050ee3ea42f61736b6b04d1b68365c53",
+      "fingerprint": "63e444fb52802161523b1c5997d1545397da957c420333c3bbc379e62f4d8805",
       "output": "portfolio/xgames.webp"
     },
     "pages/blog--series--building-a-production-nextjs-app.webp": {
       "baseDirectory": "public/og",
       "digest": "43986584b942c88d386faffcd636c2224e504514bfa410a4d18636abf496ded1",
-      "fingerprint": "613837360135869cca607753c4fc6889973ed701b5c0a045a19b6321da69ab87",
+      "fingerprint": "caaef88f7abddf4f703b4422e050ff0f359ec9bf46893b354e85abb37ac333bc",
       "output": "pages/blog--series--building-a-production-nextjs-app.webp"
     },
     "pages/blog--series--eslint-in-practice.webp": {
       "baseDirectory": "public/og",
       "digest": "ad54a067d4cae405a1c3fbbd8bd2079dffeb0b64f1fc0b9a0ad17dde6be5c4ae",
-      "fingerprint": "6906509b8f7d79f8ea440e29e7b1e264e04d91e692e71ea926087463d099bd96",
+      "fingerprint": "b1879de3552d127f9a7eb41d0eb6a730eb875b071add53b2b098e9144188ca8d",
       "output": "pages/blog--series--eslint-in-practice.webp"
     },
     "pages/blog--series--the-santi020k-way.webp": {
       "baseDirectory": "public/og",
       "digest": "6e935f1547915c47b16ae53d2221af0af2683f1fa8df550718d8496882c62ea5",
-      "fingerprint": "445204ef7413e489c5e817cd1f35aed428b73934407628b2729a9610e15eacce",
+      "fingerprint": "c0b08ab1e1c00e3c4f9d9bd74f3e3f0314655a3a2f8bc2f08391fd93a33956a0",
       "output": "pages/blog--series--the-santi020k-way.webp"
     },
     "pages/technologies--Astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "565f96ebc1961967d299e9e0852991e4ce88fd11da4d338363d10dbb3a113db1",
-      "fingerprint": "65c2fe37dc7af1c96c0b085c2d448eec210b3ed74f8c0b890fb5ea61527c07fb",
+      "digest": "47b8921365fa7b55258caa89d85e8ec7f592383e8cffa395543310901eae111b",
+      "fingerprint": "bfb8b68f2161c01b6b410d923fcdb730562144341251bbe589ae92be0fe56010",
       "output": "pages/technologies--Astro.webp"
     },
     "pages/technologies--Next.js.webp": {
       "baseDirectory": "public/og",
       "digest": "9a1120895549932b12b7d2056c1ba5b623a48afbb19847db3d4221548a9f9744",
-      "fingerprint": "904479a116e04db4b42ec1dad6df9286a3916fa1946819555b0f74b25dc97117",
+      "fingerprint": "28eafad2a935e5703f9a733c6dd958ad7b36b3144e1324e617673ee03ef134df",
       "output": "pages/technologies--Next.js.webp"
     },
     "pages/technologies--React.js.webp": {
       "baseDirectory": "public/og",
       "digest": "8881c33e83262e3ab180dca8fda7b11f03ff195d47e517990ea725a788214017",
-      "fingerprint": "9f69b28a7d3238a04f88e61db83773afc41792f49e2f793f8915b4753329474f",
+      "fingerprint": "47964ad6e637d6be2c6b10b026b5891f009f099c25e4c7a813898fd8953881f0",
       "output": "pages/technologies--React.js.webp"
     },
     "pages/technologies--TypeScript.webp": {
       "baseDirectory": "public/og",
-      "digest": "e38ce154781cd1525f2ff9b6925b4b05a5fc5d4390a79b94db5d690d0d234759",
-      "fingerprint": "ae52626e4b2808480220d012c5043b29a432c8405026f6c65074f881d99f27ee",
+      "digest": "55a02094e7aee1122458f75f9ef3bb5ff42146632e772d84f781cfae0d019828",
+      "fingerprint": "8e91533289f056be9cf2bc94957235acb1a3d71c3a9488935393de114c6b061d",
       "output": "pages/technologies--TypeScript.webp"
     },
     "pages/technologies--Tailwind~20CSS.webp": {
       "baseDirectory": "public/og",
       "digest": "dd89c3e161d1e8c7dfd7e74af289c83aa272808e4ae5ce84b1e1d0d7d8c6d95e",
-      "fingerprint": "541252204c8b8bacef9543b8c7724f7195144e0d68db35f41965102414886b2c",
+      "fingerprint": "bac7410e8c38283b13102f386d6398658e5212b23ee1a9b6eaa8f4bed65da92f",
       "output": "pages/technologies--Tailwind~20CSS.webp"
     },
     "pages/technologies--Hono.webp": {
       "baseDirectory": "public/og",
       "digest": "f2fb2691cf352e07f478e4b6191404f0a17f7574362ba43678a84d44980911e4",
-      "fingerprint": "2d60f7bb51fe3e5abbd4930107a23b47db5f56e2c6130b702834056fc4b4107c",
+      "fingerprint": "b503382a2faa4b34a57f30674a6058fc16b6d280fce884b87678e58f80a9b1d0",
       "output": "pages/technologies--Hono.webp"
     },
     "pages/technologies--Cloudflare~20Workers.webp": {
       "baseDirectory": "public/og",
       "digest": "7dc9e763b0cacae6a6d83e4b37d5b856693eee5425635f9a69cd03e2f5a36ac3",
-      "fingerprint": "7cb47651c0c86e7880ac44b3c3fa8769788d56193ae153e403b6e2f0455c9fe9",
+      "fingerprint": "fd0f602fcdee44f3c1672c337f46c4e9f7b1fb32c85054284f604651f3ec780a",
       "output": "pages/technologies--Cloudflare~20Workers.webp"
     },
     "pages/technologies--Cloudflare~20D1.webp": {
       "baseDirectory": "public/og",
       "digest": "e65d0948a7b605d0fcd887f907fa524821794edb2f51873341f83889287065f3",
-      "fingerprint": "af8becec218019557133673767be685a6140d1737b7ddd635c4f827d75626625",
+      "fingerprint": "fb5ddd916e2e1549be11403d21da3c57e0bc5728912a6ea57faf850131dca7d2",
       "output": "pages/technologies--Cloudflare~20D1.webp"
     },
     "pages/technologies--Zod.webp": {
       "baseDirectory": "public/og",
       "digest": "6b79b17e8958ea91080bb7721f12d9f4640c5e519391b53785e005db3a322704",
-      "fingerprint": "7186f2aaf3b71a3b3b5b375d8b1871b1a77b4fba3cbdca8b2fe7f443d0e6932a",
+      "fingerprint": "aa1ea1bedcd9a2c1985b01d7e5714825efe7fc899aebdecf335621b49b9c084c",
       "output": "pages/technologies--Zod.webp"
     },
     "pages/technologies--Turborepo.webp": {
       "baseDirectory": "public/og",
       "digest": "466fed43903ce17563212258528e57255e04f088b09cc39ad512709f3d0365ed",
-      "fingerprint": "cacff1a40de1a769d47f1a2bccdabb7f2012e4d7d46a235254378c74c957d55a",
+      "fingerprint": "621fb30cebb215e9b9e26ca5691c3161fa898b089cf21f9d305a83b509daa7b1",
       "output": "pages/technologies--Turborepo.webp"
     },
     "pages/technologies--pnpm.webp": {
       "baseDirectory": "public/og",
-      "digest": "125e4309b17c68cb2069c5c2472b04c0f724f5f297900c904ca1759bc2549d67",
-      "fingerprint": "3a80dba40afe159a75565edb523396b9a6b2d6f6ff903dfc6dc915f25d92c2a6",
+      "digest": "ecc2e2d034b66424f5301546dde1af7127cafb08fbfb99e41a5af5d779bb6c7e",
+      "fingerprint": "4bc9763659125ad0a50d9261e0d468c3baeb5361cb83b0af5b1e54462aed8515",
       "output": "pages/technologies--pnpm.webp"
     },
     "pages/technologies--Accessibility.webp": {
       "baseDirectory": "public/og",
       "digest": "9739f47f5ef5bc5797f220be9524fa8440fa370c040a9799b3faad9d8e947bc4",
-      "fingerprint": "9f2d0e4d7295bac991327cc5db95da9a02e99345e96a4fbd11808f4490a3f3d0",
+      "fingerprint": "c58a58256b0b6066cc17a724933d65327f7dcdd21249d4fc0f6c6b99a67959fe",
       "output": "pages/technologies--Accessibility.webp"
     },
     "pages/technologies--Testing.webp": {
       "baseDirectory": "public/og",
       "digest": "d4b6869de7653142cda2471da04ac876022a376e1821438e44f02132af3cc72b",
-      "fingerprint": "d2cf81110c0e9e2310d839c20602f8c0ce710e8cd745012760d0b0a7ba4c2eba",
+      "fingerprint": "3f213b9c916b38f664e81436c0c3e29b996284ba35f57b48934a176fdbf7f6ac",
       "output": "pages/technologies--Testing.webp"
     },
     "pages/technologies--CI~2FCD.webp": {
       "baseDirectory": "public/og",
       "digest": "1fc70890b71103e033800e42bd828efca7e506d58df544b34bedc988c99311fa",
-      "fingerprint": "cd52dbb4b0e77f4f9574fa17b16cfb96ae14f45763e3623e4f2bbf1a67624231",
+      "fingerprint": "b6372a740372064c39e7b2513a9a47a75171b27d069e77016cf904716c5d68bd",
       "output": "pages/technologies--CI~2FCD.webp"
     },
     "pages/technologies--Monorepo.webp": {
       "baseDirectory": "public/og",
       "digest": "1442417758d0154e667e118cdf5b6f768ce43f0e747a41fd83d7156f900cf07d",
-      "fingerprint": "b47bb5c6f1f01ac88173ffb9e769adccfe65107b7ea08c07563cfe80e99ec8f5",
+      "fingerprint": "737f9276d4eb41d26b26675997f799388cf6d879cb1858ac8073add2b6e57932",
       "output": "pages/technologies--Monorepo.webp"
     },
     "pages/technologies--Lumen~20UI.webp": {
       "baseDirectory": "public/og",
-      "digest": "27928023c8b4a8f53c9cd8ac8bd515b65a40828f0f5bbe187daa7b617205f2f1",
-      "fingerprint": "026acd2bb2d2eed400c1d619c55218c4e04644012041a6ea8d88fe95b10d63e7",
+      "digest": "88478a04b42315d136c3eda2c33342462fccbb0a8cd553e22f2769193be5bce5",
+      "fingerprint": "a5e4a96f734b4d9f57838f8ab33b4a66931d00cf921fc0f6a80a64e79d5c9457",
       "output": "pages/technologies--Lumen~20UI.webp"
     },
     "pages/technologies--Vitest.webp": {
       "baseDirectory": "public/og",
       "digest": "f1455b01974c13907440a83a4bd9d2c79facbb63513883e35caf65784c04a01a",
-      "fingerprint": "38643d8f01d3b0b63deac63213cabe5684cbccdf7f462972e897440639380db4",
+      "fingerprint": "7ac677626eeed3d23bb794774029775806470b9888abd2d0241a455bc4a1f7e5",
       "output": "pages/technologies--Vitest.webp"
     },
     "pages/technologies--Playwright.webp": {
       "baseDirectory": "public/og",
       "digest": "ac4109278f366acb50745c96008444fc0956c4b7d97b697b62abadb71fbb802c",
-      "fingerprint": "abbbc44f494c6b3fc3a49771f70bdb8f6a1665078ccc8db908390632026b9a60",
+      "fingerprint": "a21288bcfaade0a4fb877aaa544913a92d1ea81df7f4b496ae7122f9ce6afc93",
       "output": "pages/technologies--Playwright.webp"
     },
     "pages/technologies--Node.js.webp": {
       "baseDirectory": "public/og",
-      "digest": "60ab51432d7795a011a79cb25c75949b180742e98954f6e92bf58846adb6b998",
-      "fingerprint": "c1105007c4956c493c3e26d656afc47e14706181f44f904d25fcb4344e967b4b",
+      "digest": "ab523487deaeae0ff404d30d9b41161a21fb25964186c417829618dfa054218a",
+      "fingerprint": "61eb3888ce8b7e6a9815f43bb60eefe81974f5620c04403c59613f5a6e98b437",
       "output": "pages/technologies--Node.js.webp"
     },
     "pages/technologies--ESLint.webp": {
       "baseDirectory": "public/og",
       "digest": "9bae383b4239b8ec33b77daa2a126a15a7ee926e857390e76522688bb11ebed1",
-      "fingerprint": "699b9ebb1c0e6759cef16a82257d91428d22332fee908d59edff89ead4d6310b",
+      "fingerprint": "061dac759d97392f0a483fba0f77d49163dc1f3f27f106aed93db4f39b2fdcb7",
       "output": "pages/technologies--ESLint.webp"
     },
     "pages/technologies--GitHub~20Actions.webp": {
       "baseDirectory": "public/og",
       "digest": "1c4c4f39c01492a6186900be762afb03f39c80d7adc2852a4f5a96c4166e8c3b",
-      "fingerprint": "4ba97f77ad0ab0e2c1ab41073bf1ccb7a8cdb88b83506073d0c9977ef8d5c5b2",
+      "fingerprint": "fe8fa37f94730e58cc530b0b2ff45aa0c7951671c987b67d325891994e57ec98",
       "output": "pages/technologies--GitHub~20Actions.webp"
     },
     "pages/technologies--Code~20Quality.webp": {
       "baseDirectory": "public/og",
       "digest": "0bfe5e15f7ed16537df2066e3d151afc87c280efd6f9f8a34baa2ed81e220080",
-      "fingerprint": "4ecc280deffa1b75747e3e8ce5ba9378a4c2c2521bbcc9653798a834f5d942b6",
+      "fingerprint": "fb7612b75c664a275cb6639d8a122a548922c5c8a1dc2d447c27dca646498e7f",
       "output": "pages/technologies--Code~20Quality.webp"
     },
     "pages/technologies--Developer~20Experience~20(DX).webp": {
       "baseDirectory": "public/og",
       "digest": "20671792bf5d2df13c8e392427b18204e50701b460a2a90aedb38ea885a151a3",
-      "fingerprint": "c4ea25a18aba84570be6dcbe334740af4805fff70ca1f0c69fa10e34a82b203f",
+      "fingerprint": "63e8493085630c9bd3795fb413501fe6acfae07a8058d4791f5425fddf27d14a",
       "output": "pages/technologies--Developer~20Experience~20(DX).webp"
     },
     "pages/technologies--Developer~20Documentation.webp": {
       "baseDirectory": "public/og",
       "digest": "348909fe1ae9d19557c6f3c9b20afa5b59c9be569f75cf5743dab58e07c8b4b1",
-      "fingerprint": "e025bd192585929a61c4f7f6adddca73673ad7c68132fcc674c0323e797a7ab8",
+      "fingerprint": "fd48f96614ed885526f4df2d1c33fbffd5a5931ca124ba05220ac45227f444d8",
       "output": "pages/technologies--Developer~20Documentation.webp"
     },
     "pages/technologies--Open~20Source.webp": {
       "baseDirectory": "public/og",
-      "digest": "7f1499b4292d8b6783212d2b1a86cef47310d5ecfdbf92576ff500e4a47ab044",
-      "fingerprint": "6544a5533dff4fbcff1b215f5dbb48848320a5722dc23ff0ac0217f3f5f3a3c3",
+      "digest": "56d20125a0d6ddec33cc6e228b30ac6fc28a02c64e07176e7ab35a146476dd35",
+      "fingerprint": "4fb7ce5e02495a224e28113fb9a3da2d340b633e4f4081f479d6b62148543831",
       "output": "pages/technologies--Open~20Source.webp"
     },
     "pages/technologies--Performance~20Optimization.webp": {
       "baseDirectory": "public/og",
       "digest": "2f843c2ffcad264b08e9e23c5281434dd8cab28e3c1de20b12e10760bcc4a102",
-      "fingerprint": "a48556aa4911f485928b77f4682a50bee17171cd159fa2007a38e91e97655837",
+      "fingerprint": "4a452feb12dcd2805e5dfbc3ae1885d12c020c89d820ccbb24881164344e0dbb",
       "output": "pages/technologies--Performance~20Optimization.webp"
     },
     "pages/technologies--Pawl.webp": {
       "baseDirectory": "public/og",
       "digest": "2bfd0872de9b0605f7c41fdf7ebbfc61cb5e26272ab82adf699d0124d4dee2a9",
-      "fingerprint": "0bf56ccfce475925013df16bb494d9d199a60f2f04790d5a1329a4f158e52eef",
+      "fingerprint": "22f336806110e78d69f8eeaef59a87517d1e3bed96cd948ce246769902c70bb8",
       "output": "pages/technologies--Pawl.webp"
     },
     "pages/technologies--NPM.webp": {
       "baseDirectory": "public/og",
-      "digest": "55a889b44642eb476a4a70a9385067b5db014cdee0e377792b976e056aa6513d",
-      "fingerprint": "1859904957f3331256cea472021d03d1b2b77750d693faad8a1828af6d85e7b4",
+      "digest": "0ca306faaaccfbecdd125812ec3db4bfeddf567a85e3ced98bc72032b0244110",
+      "fingerprint": "04c2df9c677e2951526affcc9eb7d508cb8c220f796016a41dfc8c29897a2941",
       "output": "pages/technologies--NPM.webp"
     },
     "pages/technologies--Swift.webp": {
       "baseDirectory": "public/og",
       "digest": "8f5017bbdd14d5c46cb2209a791f6790b458ccb464154e4be44b944592bf1cc5",
-      "fingerprint": "48c262311e67d44959882b0680776ed5cfc8b671efcc7c3477c8220f5a1b72e7",
+      "fingerprint": "9c19def105466472d890271c8f1b58d82a4fe0162ce562504d504223bc3e41dc",
       "output": "pages/technologies--Swift.webp"
     },
     "pages/technologies--SwiftUI.webp": {
       "baseDirectory": "public/og",
       "digest": "f9745a8b4b94c23a5de08f8a450e1c8dc96b900e38638b12d62ab76d15e723e3",
-      "fingerprint": "942401b3940e3d9c6cc0d1372747b03faf4922b8e9a83702bde8084750718800",
+      "fingerprint": "09f0910d895dc8261779f6a4fdd6078ded7f25b504ac12f3d2c176a83764ff6a",
       "output": "pages/technologies--SwiftUI.webp"
     },
     "pages/technologies--iOS.webp": {
       "baseDirectory": "public/og",
       "digest": "bf167378988ca39765d6df7685b1a6a1cbac60c16ebdaa7d51a8337367592478",
-      "fingerprint": "69dabee5e23960b9481aa550a547d0b490b2fe30807cd07deb8848d8bede9bc9",
+      "fingerprint": "fd0c7262f6ccb8ae92629b8074c7c2379fce793da9fe4587250dadb7324c9b58",
       "output": "pages/technologies--iOS.webp"
     },
     "pages/technologies--Android.webp": {
       "baseDirectory": "public/og",
       "digest": "f27acb93c07e6b949528879619d76fbe9e278b1fc15a379dfa6bfe01b0e489b9",
-      "fingerprint": "71378e95e7262f7fa0b85d81de726dd80de632a3c8c01eaf31bd7db380f21c57",
+      "fingerprint": "778c7ba7d25c4f250597473c89cbc299a475de4e8ae5dd6e20e418bed74566db",
       "output": "pages/technologies--Android.webp"
     },
     "pages/technologies--macOS.webp": {
       "baseDirectory": "public/og",
       "digest": "9b5e40a91e4f80191178860a708011ea530465f932a2fb392622a3be9d201279",
-      "fingerprint": "d3976270a87bca962a032c0bb047178d2d2559d2c069d7c904817ec286fa75fa",
+      "fingerprint": "073ad450fb5ee83c12f1da264e19c0c28da47a0284f6f51ddd757caba09da0cd",
       "output": "pages/technologies--macOS.webp"
     },
     "pages/technologies--JavaScript.webp": {
       "baseDirectory": "public/og",
-      "digest": "4c227fb5b223f8199a7c58705209cff27fe94546c337fb9cb4e6ceb1768caff5",
-      "fingerprint": "8c78465b1119c93dbb020e709559995e5c701c882a46748e8b725343ae1cfe04",
+      "digest": "1d78996d546a5cf4d73b7f603c3b3a2165d901b4506c569e5a7489dcf58e2637",
+      "fingerprint": "41b114019e6c22ce0cb9c884a96cf2e0367f2eab52fd7ec42330c98409d099ba",
       "output": "pages/technologies--JavaScript.webp"
     },
     "pages/technologies--Semantic~20HTML~20~26~20CSS.webp": {
       "baseDirectory": "public/og",
       "digest": "a52b84625bd08093e2b8ba602b95bb1fad5b0b65097bdf63d0432878ab23467e",
-      "fingerprint": "c5f2e4bc00106df04040fb6662e5673c43037c6597872d45ba0872f4f2c9c2b2",
+      "fingerprint": "eb868d86ef8156b4b3ebacacde9eb845923ba3b271fc1e89566eea244ae36d44",
       "output": "pages/technologies--Semantic~20HTML~20~26~20CSS.webp"
     },
     "pages/technologies--Git.webp": {
       "baseDirectory": "public/og",
-      "digest": "12f6b73a29d092189e802d8d96ebf8341d3defc8ca3d1da5bbe01722af0d30cf",
-      "fingerprint": "b182f19981770ec8f5bc2dfe4d30e1cc54f9765229d793405f186c45e2c094af",
+      "digest": "0ce99aadc0af46a833cf5d366e327ff0a45208bbe9a8e1d7f46dae1ba9761529",
+      "fingerprint": "b1be0c0f73eafd6d041a6d8077515cafca3d2fddbe2f10c8bdec6f1f9c43b9d1",
       "output": "pages/technologies--Git.webp"
     },
     "pages/technologies--Scrum.webp": {
       "baseDirectory": "public/og",
       "digest": "80d8c0260059cdef25739732b3ea152e4d916761a4295b4ef501bbb010856d0e",
-      "fingerprint": "8bfecaaadf5ec06cf4e34dfecc3e1715eee7ffdace0e4c6fc93ea8fdc8a887cd",
+      "fingerprint": "8fc6f3dfb16ee65d4beaab8d95f36526fa441df0b3d29956c2607b68dde669a9",
       "output": "pages/technologies--Scrum.webp"
     },
     "pages/technologies--Team~20Leadership.webp": {
       "baseDirectory": "public/og",
       "digest": "de072bdcf5a5e7a9f90e24d9705189b89a6fe2d08ed8ebae01bb8fac070da39e",
-      "fingerprint": "7193a3cac853dd1ff872bdf18c81e89714b751732ab0686272b8849af4b2431b",
+      "fingerprint": "72d71399650410caf285b55818c308ad1c9b3bc5a356d13d922104b42868845d",
       "output": "pages/technologies--Team~20Leadership.webp"
     },
     "pages/technologies--Jest.webp": {
       "baseDirectory": "public/og",
       "digest": "653a83c30a11f39e683360f8b35cd3e1056d069aba7c0da4df900c8d9b9ce5e7",
-      "fingerprint": "1c6015fa9a272ffae52d2ec5608228c786f68c82150fde495df5720f216bed83",
+      "fingerprint": "bdf17b9cd1100dd42f0f871ad2ce56877df6e65df99ee6b4ee7b8d8dbebc7dd4",
       "output": "pages/technologies--Jest.webp"
     },
     "pages/technologies--Storybook.webp": {
       "baseDirectory": "public/og",
       "digest": "fcbd28d5b88ebfc69fd7bd88c11a4d7a440e01279ae307b6f55209b2a9cd283e",
-      "fingerprint": "605e24c297d94d61f57e187fd4a40286c29dcf75a086666c8eba570d1a16a28e",
+      "fingerprint": "d9158809e9fd516e422309ab68f4813da18b73800ab54f86146a2e5f9b19cdf7",
       "output": "pages/technologies--Storybook.webp"
     },
     "pages/technologies--Rust.webp": {
       "baseDirectory": "public/og",
       "digest": "6bb3b100f70942acfd0a45bd8ffd5567c7769b96ab2d14c57d67740c8b38434a",
-      "fingerprint": "7cf06badcb612c41d2c3cb10fd64b259ad6bea046a3b553fcf6d9daeda8021af",
+      "fingerprint": "8d8abb19d4a0260f2c3702167d844f3434e0f259615026c254beabab3d311d20",
       "output": "pages/technologies--Rust.webp"
     },
     "pages/technologies--Localization.webp": {
       "baseDirectory": "public/og",
       "digest": "4f8d3c5542e3049faa9f9baf51ab55a688bbfd951f79f6a74bfb7f65f54d5884",
-      "fingerprint": "b2d482617328983360222d2a177d23075a9ca9d3eb64d856230d5eb5cf6a3eb8",
+      "fingerprint": "07be725a3491ff804d55b9ebe2cf0de2d1ae22fd14233c75c4060272be26c49b",
       "output": "pages/technologies--Localization.webp"
     },
     "pages/technologies--Expo.webp": {
       "baseDirectory": "public/og",
       "digest": "270ea1186fa24787d1c886e11beb67740d2b6c534db522152ce7c5c22cbb172b",
-      "fingerprint": "8a274ea970b2b04686637e8d013c79e40011633f40add1a4d1ca918257f8cb51",
+      "fingerprint": "0bb31d7c8a0816f6191c8b05cfe8fece3cbff1de5aa1b662ff4be0fbb1398626",
       "output": "pages/technologies--Expo.webp"
     },
     "pages/technologies--React~20Native.webp": {
       "baseDirectory": "public/og",
       "digest": "f0f1779ce61dd038b063d0b59c88ed47ff5b608c411da8c85bc89e25fef3aae4",
-      "fingerprint": "9d02b513963dfaf4c50c465aca87b45f4e040a597312949d074974efdf24b90c",
+      "fingerprint": "de452ce2470637e86ef36f0559910c04e97f9b616832d0ff52d725a644f907c5",
       "output": "pages/technologies--React~20Native.webp"
     },
     "pages/technologies--Docker.webp": {
       "baseDirectory": "public/og",
       "digest": "b34aa2e20b439cd5fedf70af0552ab04a5bcd0d6d41efc3f7c235d4ccfafb005",
-      "fingerprint": "a67c9383259f034c4db0b42f9d354500688063e79c3dfdaaddf0ccb7697b8a97",
+      "fingerprint": "ee05a020406827d5cf440d1b222adb52f4e3706a54cf920801e9925369abc0da",
       "output": "pages/technologies--Docker.webp"
+    },
+    "pages/es--recap--2026.webp": {
+      "baseDirectory": "public/og",
+      "digest": "bc01cf5bedaa8b7c12840b9e1ca37cf3d46fab4e3b6f5e9a90bc910da6f017f3",
+      "fingerprint": "93418e799966f959edd17943bc42ffdf1bd38f73acd569eb2acd149959c54e19",
+      "output": "pages/es--recap--2026.webp"
     },
     "pages/es--history.webp": {
       "baseDirectory": "public/og",
       "digest": "996dd5e455988915cf1232800393faed235ce3327cfcfb9b4674790002ede042",
-      "fingerprint": "5b9fdb58c07be4fab85a33a0c7b3bc6d01c26aa2e6fb519075f0b3a3df1c0593",
+      "fingerprint": "d290d452d779c653be4267aee7f18ec5ee2b7ec31a6758696dcd1e6893a40da3",
       "output": "pages/es--history.webp"
     },
     "pages/es--travel.webp": {
       "baseDirectory": "public/og",
       "digest": "9dc5fa2734fd9b085fd32c126eb43e40e576f0c89b5c5b7ee741f0d2b3596c76",
-      "fingerprint": "e8d9b14c544846c546863dc6d00d974a5af2b2c485201af3b18fb97155fddc69",
+      "fingerprint": "63065ec7ac6006f2e3841d83fc5836e98d1ad704d8268f87c5a7c6f60be65242",
       "output": "pages/es--travel.webp"
     },
     "pages/es.webp": {
       "baseDirectory": "public/og",
-      "digest": "62d58bd68d726db19b6167c677950ed7d3fc9af5f11852a2e71d58cb914528fb",
-      "fingerprint": "eaa360909b5d5a58168b2df9d38ffbaa920f5291c2b62555e4595c7ad188bac9",
+      "digest": "7e7f59913e8be4002187a68adb149f9c550f16f9b49d917979e01144a7d7d81e",
+      "fingerprint": "ac8826bd63548d71dbd2c94ba008864a251d7312557240289ef65cb0de360f7f",
       "output": "pages/es.webp"
     },
     "pages/es--about.webp": {
       "baseDirectory": "public/og",
       "digest": "c99f372be8ccaf3866cfa9fa57f7de5f3a45ee74412774d5c691c3e54dee2f7e",
-      "fingerprint": "621c444c70c70aa86cac85ea4eba4409ab14d6cc4c92f2b663bd74cd4444c6e4",
+      "fingerprint": "c60526bd1572a9f8ded56a3c23f7d3e6d3be61fe83a5c2d7fb816fe8bfe70d07",
       "output": "pages/es--about.webp"
     },
     "pages/es--blog.webp": {
       "baseDirectory": "public/og",
-      "digest": "beae83c058dea98c700a056b5d75eb2046afca62053c56d50199dd4f4fb702c7",
-      "fingerprint": "736a9489a43c86fe7f3cd1898d186495ecc1e2242cf2ac260fd19f4aa2372768",
+      "digest": "94637f8a7fb8f928c16e8aa2a6484bb09d6e6f67a4f1eda51981a38f7ff921ce",
+      "fingerprint": "c6f07adc49cea7f663e98173444c376b788e5116c0f581e0c93517f568b74c16",
       "output": "pages/es--blog.webp"
     },
     "pages/es--developer-experience.webp": {
       "baseDirectory": "public/og",
       "digest": "e3170d6890511441d9086e21dde424c64e55967f097fc88758e73c69bdf56540",
-      "fingerprint": "70c82bc567f91ca949e3277dcdf3b8f5c699da8a549b79bf53dee9e7cf40c5f4",
+      "fingerprint": "14eec37d334f817af6b7ef1a8c0098943ca3b0cf82ec538bfc279317b8d738ad",
       "output": "pages/es--developer-experience.webp"
     },
     "pages/es--blog--series.webp": {
       "baseDirectory": "public/og",
       "digest": "438d731bff6f0ddca420add6aa87a8c0d82c11927d25eea20880fc4b0f2e26b8",
-      "fingerprint": "2c0b10e484a3fa79df9015494811af0242fabcd44852c39e1065b7c47cff1934",
+      "fingerprint": "e4a2996061dc715a0beaa4eeafe3e286ccb317f0830e1c59387c2104f23e4f95",
       "output": "pages/es--blog--series.webp"
     },
     "pages/es--blog--tags.webp": {
       "baseDirectory": "public/og",
       "digest": "0012f02948251ee2254550440f122c59e3ce0a8de8f53c874ed496e023361ee5",
-      "fingerprint": "cb749ba6692bd42cf5913e25308ab05f86b1dd498007b70e869c17aac67891da",
+      "fingerprint": "15e8f4352c5c7d89c4e26bf6dc66ed6e8b01f7f9bfc1b8dac34287b98beea093",
       "output": "pages/es--blog--tags.webp"
     },
     "pages/es--portfolio.webp": {
       "baseDirectory": "public/og",
-      "digest": "87e5bfd21722720744235c84afd8e4dc4f571e8fe8015195a8cc2cb57012a586",
-      "fingerprint": "688024460956a83f581bf54739cb1fde42ec538adc878fce4449ebe93380ae9a",
+      "digest": "a8f4ce7ee88f50bff626f89ff1c4b239bcac0f55a8f0e6c60ccff8082d116197",
+      "fingerprint": "b132781ef52e421e31d1af6c4e9bcdfca44b706702fee6cd005b7f229e48d4c3",
       "output": "pages/es--portfolio.webp"
     },
     "pages/es--work.webp": {
       "baseDirectory": "public/og",
       "digest": "a41ab2bd874af711fb495d4c06f7fe708e0395e1afa57431147c9c75e2b92f6a",
-      "fingerprint": "3ffd97bdc4862697240e8fb4e25925eb0aaa23b88b93e6100ae51843b5a3bd04",
+      "fingerprint": "f0ea1e2a4604552de5a2731853bfae04c0dcc378e3b4763bc07b988dd3b97563",
       "output": "pages/es--work.webp"
     },
     "pages/es--projects.webp": {
       "baseDirectory": "public/og",
       "digest": "d23f2aa68f1cb2a66c31bdddcea04573b528de1cfed45e48c342cfa9341b50f3",
-      "fingerprint": "8022afa557b536349c689e2bc8538b627945fd22be973bd00fc6b56962c0a6db",
+      "fingerprint": "734ae25f860072cc452927f243df12017344fa8ad85a6d0d23ff3ac2b96a7136",
       "output": "pages/es--projects.webp"
     },
     "pages/es--resume.webp": {
       "baseDirectory": "public/og",
-      "digest": "e5a64a7443b6a2050446d43339602fa99a8f487a82e0633dd9eaa6e84c752ba9",
-      "fingerprint": "9d8a1ada644b7512c93c886cc6985a284504105684d95025ba6cbecef790481c",
+      "digest": "6cec26d7d799bc5c6aedf353ea9e4281ca964f5f3d0169e7725bd39e4038b28f",
+      "fingerprint": "db5e6414d7b7e0313892f3d5bb1fb26531cd41118684ce5f219350968d452b75",
       "output": "pages/es--resume.webp"
     },
     "pages/es--speaking.webp": {
       "baseDirectory": "public/og",
       "digest": "b1c27f4282ed2dca6921efac0b8291fa72da9e0955b7ccc9d459b7ec8e8843bf",
-      "fingerprint": "62b4d798049286a88a7468ec8e56952344405b82907c362b8a7b4f8d66a65fdc",
+      "fingerprint": "617d86e38c60fa969386e60698f5ab0cf1c0b0c8ae3003f3734c1839201c58e5",
       "output": "pages/es--speaking.webp"
     },
     "pages/es--technologies.webp": {
       "baseDirectory": "public/og",
       "digest": "10697b1db8e9b500d9b20159e57008aca1425268d48a45026395d8a4ac52a969",
-      "fingerprint": "b612f58ec208155deea16d670643a0ada38876d6d0668ed41c067db83c2644b7",
+      "fingerprint": "b5964b588701e03ed1f056b82b5ea67f717ad2b38b53b96d6fcbab68b3f51e06",
       "output": "pages/es--technologies.webp"
     },
     "pages/es--accessibility.webp": {
       "baseDirectory": "public/og",
       "digest": "8994a734a81d96b48be91001df9ba17e77bcb6f401646d80bc5fcc649fa7238a",
-      "fingerprint": "433bd06f1ed99145bc3e37adc6e3ab0ef184a40093eb71976b6f17da8788a8b2",
+      "fingerprint": "60c8ab691b0eca1d099a223e5a34b23df0812afdf66a712f57a072ffef611915",
       "output": "pages/es--accessibility.webp"
     },
     "pages/es--now.webp": {
       "baseDirectory": "public/og",
       "digest": "dab91b0139bbf8bfee4ef523f337e52b3c1977ca7e75252e79f1119eb8a5853e",
-      "fingerprint": "42e2bf3cc1fee44ecdf9e157e89f572a1841c5e9f4c4bf9aa70b64592c71e0e5",
+      "fingerprint": "df474febaf898f504d0aa428afa3cb9c3ce7345ff5bd845c04ef45af753b35f2",
       "output": "pages/es--now.webp"
     },
     "pages/es--uses.webp": {
       "baseDirectory": "public/og",
       "digest": "3209e66509eefe93b0e4a94d2c42fadf98ae81d3b497fe414e1557778fe14607",
-      "fingerprint": "84759cdf595fb23af7b13265e2d0f7696df73f72aea063c72214ea1623ccb54a",
+      "fingerprint": "1f894edb7edd5ee4153c17bdb83e51801ceaf4c71b35454154da7c16943da0e8",
       "output": "pages/es--uses.webp"
     },
     "pages/es--privacy.webp": {
       "baseDirectory": "public/og",
       "digest": "f32256453b024e51580b9df99d2c0d348c32b7dbddf2e6b96398d290fb671b0d",
-      "fingerprint": "60bf0d51359e9c7a4de3212f66384609e5384f20bf885f1aa30864c0cbb20a44",
+      "fingerprint": "8856f9b338c684be609cdcccc362158afff00ae0883237c40018e5cf89f7a4e1",
       "output": "pages/es--privacy.webp"
     },
     "pages/es--terms.webp": {
       "baseDirectory": "public/og",
       "digest": "e61892670a1e22a2e2b0be3ac96a82a943f4366b5c2cbd966a592ddc8490a39e",
-      "fingerprint": "67170d3e4597bac63d198d31bc1e44b707fee5ac10c6ddf948d7692fd07199a4",
+      "fingerprint": "e161ae64e299e0d2ba9206452e7392b22d057c01648440d452ded63a190a9be3",
       "output": "pages/es--terms.webp"
     },
     "pages/es--work-with-me.webp": {
       "baseDirectory": "public/og",
       "digest": "5541e929bb114e4bbbc8e33b3c7d4d671e36cfb781c13cca2ed3c5ca41bced47",
-      "fingerprint": "2bb7f8950dcc33cf0d5a6a9b2623bed2b33371143571fa0eab37d369ff77f3b1",
+      "fingerprint": "6b7e73f5b1f45ea1ad0aada8d1196b20c4ccb05e65cb5fc372bf1b65071bf096",
       "output": "pages/es--work-with-me.webp"
     },
     "pages/es--blog--atomic-module-component-structure-for-react.webp": {
       "baseDirectory": "public/og",
       "digest": "d1e416db961a2d1adc8c3366a233672edf8747be5193245a188b2b65f9ec266e",
-      "fingerprint": "cdc86559d3ddefeefaa196a7f161b7343c431030275c92fdd3797761c4748edb",
+      "fingerprint": "cd2a7075424466eae696927bfa774eef5d74a997b2256bb98166f31befd98475",
       "output": "pages/es--blog--atomic-module-component-structure-for-react.webp"
     },
     "pages/es--blog--authentication-and-authorization-in-next-js-applications-with-supabase.webp": {
       "baseDirectory": "public/og",
       "digest": "e6e742964752f7b67839d1788aac233a09d43d0912e70bfc3e6ad99ddb64a6a9",
-      "fingerprint": "6c4da96fc0bc85113b7582fdc15517dc603748c3978e8b1db030b1f8c3b45445",
+      "fingerprint": "a0e2a704ea424c5a25aaf9be06e6e8ba7ee5fd9794aa06b0308df8fd1c1b4e14",
       "output": "pages/es--blog--authentication-and-authorization-in-next-js-applications-with-supabase.webp"
     },
     "pages/es--blog--boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp": {
       "baseDirectory": "public/og",
       "digest": "eb679517abd17bd6af8a9a3103e2bfba56d2e06b9e2be11f5734088a7d6e32e9",
-      "fingerprint": "3815a206da4f3a4320de24dc51e9d6ecbcb34ca48cbec56fbbd697bcf13126c0",
+      "fingerprint": "cd91676c853c56598aef8fa579517b5ad3acfc5c03f0fc58f1fcbba089f1389f",
       "output": "pages/es--blog--boosting-code-quality-and-efficiency-with-my-eslint-configuration-library.webp"
     },
     "pages/es--blog--building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp": {
       "baseDirectory": "public/og",
       "digest": "18df4d017c2a629637d7c4a520c0286b0ec0e55ae92332fcdac2d7d882936d48",
-      "fingerprint": "4fab95d9b70320a2d092e8c74e87769932e0a6db8d78cc13357165fbf10530e5",
+      "fingerprint": "e98c39d62ca384e1a37cc373c7ed91b6f1c6007715b6c479163cb63aad363909",
       "output": "pages/es--blog--building-the-best-next-js-typescript-standard-vitest-eslint-configuration.webp"
     },
     "pages/es--blog--configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp": {
       "baseDirectory": "public/og",
       "digest": "74652db837d81cc9021ca764ca19d72257d3fadf068f5d1fcbc09401feaa5bd9",
-      "fingerprint": "75bf3ec0be52597f925d8ceb6595d0825fad82689df4c5f0515cd0d28015e72e",
+      "fingerprint": "12eb4e2f90aa50dba1f9396c8fd94d9003e4094e3f46582911cc3f6f2ba9526b",
       "output": "pages/es--blog--configuring-mongodb-with-homebrew-on-macos-converting-a-standalone-instance-to-a-replica-set.webp"
     },
     "pages/es--blog--continuous-integration-and-deployment-for-next-js-projects.webp": {
       "baseDirectory": "public/og",
       "digest": "20e7d0d7c3782198c75fc0df98b06dcc1a5dc7be495655130b5a6ab206579304",
-      "fingerprint": "b296790a5bcd021f7c8d9ad43f82a270dc5a999178de757c22a4e3b88d19a692",
+      "fingerprint": "80c38d21bc1519e8b2bec9bf21006112d06b55b9e5aa412534ffc2c760304a6f",
       "output": "pages/es--blog--continuous-integration-and-deployment-for-next-js-projects.webp"
     },
     "pages/es--blog--development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp": {
       "baseDirectory": "public/og",
       "digest": "8764d277d2c5c1287368171bc5d3d2380c36492115ee248b153cf489330606d3",
-      "fingerprint": "6872654331a301931d37c115d3880911e21fde3dbae76e31ac11e4d498d922ee",
+      "fingerprint": "f4f0c057bbc50048227d9c3f5fcbe0ab2f15f790f83278ab96de7f8c3e6c182a",
       "output": "pages/es--blog--development-workflow-with-husky-for-next-js-eslint-and-vitest-integration.webp"
     },
     "pages/es--blog--migrate-eslint-8-or-less-to-eslint-9.webp": {
       "baseDirectory": "public/og",
       "digest": "cbe493dbadec0c561d0002f4cf7280454ab03be23307e047985323651ea5308d",
-      "fingerprint": "11ea693dc5d2057a9fed9608e40a7e9f9c4aa861aa0c197bb6b8773588d69794",
+      "fingerprint": "1fc2a72ef545772c139ce141db1868727efc4f46ded8d4b53f2be42741e838e1",
       "output": "pages/es--blog--migrate-eslint-8-or-less-to-eslint-9.webp"
     },
     "pages/es--blog--skin-in-the-game-for-software-teams.webp": {
       "baseDirectory": "public/og",
       "digest": "a77a8101ee457249cb6a316955d42af0e7eb8652e0e880f1c6f0506b6a595d13",
-      "fingerprint": "56953e8468418c2976c5192d9b5e9104047896c8b061be9f27d147ada0e4560e",
+      "fingerprint": "958d6bad901bd403cd28e3973c3b874126fc06d60b3f2ef8b0314a038925a12d",
       "output": "pages/es--blog--skin-in-the-game-for-software-teams.webp"
     },
     "pages/es--blog--storybook-in-action-with-next-js-tailwind-and-typescript.webp": {
       "baseDirectory": "public/og",
       "digest": "a2e77d133510ef996df507f094db490fdd8296e0a9b96a59b9cbb7d51f654538",
-      "fingerprint": "793be5bd302d6741c83a58e894755d42fad63f13653cc87cdc82ff35430b0e99",
+      "fingerprint": "e31cfcc2b6dfacb59f7fd44f059f9665e6d101dbae1f2b98ab5911df36652325",
       "output": "pages/es--blog--storybook-in-action-with-next-js-tailwind-and-typescript.webp"
     },
     "pages/es--blog--testing-react-components-with-vitest-and-react-testing-library.webp": {
       "baseDirectory": "public/og",
       "digest": "a93fc23b87175e075f40864ef0d1368efe809568fe4cd30d5122956bcdce24f4",
-      "fingerprint": "9c4494f5ae587aca004cbd76f68e24899ddd47805050d1ed3e0e62232a68537f",
+      "fingerprint": "d0e7117ef63a082219c7b252127c628c91114bae74f2273c1aaa8604dc6715cb",
       "output": "pages/es--blog--testing-react-components-with-vitest-and-react-testing-library.webp"
     },
     "pages/es--blog--a-release-process-that-reduces-drama.webp": {
       "baseDirectory": "public/og",
       "digest": "d653199ad90fa94f99f9321a998df51f25340207cbde3156078271a2a421bbc6",
-      "fingerprint": "2eff87e547d1a397d5cb8a0d5ed1691df435883cd48f6817f61096a77eda2b71",
+      "fingerprint": "69c9bd23045653ea3603eaaab43d9c28a9e3554b42c99208fa78fc814949f71c",
       "output": "pages/es--blog--a-release-process-that-reduces-drama.webp"
     },
     "pages/es--blog--avoid-inverted-conditionals-when-clarity-matters.webp": {
       "baseDirectory": "public/og",
       "digest": "f22e865b95aed768b732043c79f577bfa4f2f8479f6486f8108c087452a76e4b",
-      "fingerprint": "677f5a4dde66258106f296fc7970cf7e670c63ca4116fdf9c61e186621df39fe",
+      "fingerprint": "8eea1910b7d0caef1eda3d49635f1815e8681fd47dadd3ed399759d4e2349be6",
       "output": "pages/es--blog--avoid-inverted-conditionals-when-clarity-matters.webp"
     },
     "pages/es--blog--avoid-magic-strings-in-typescript-and-javascript.webp": {
       "baseDirectory": "public/og",
       "digest": "1e23d6fc59df8f8aea7b050b14ef805c7c860468e1cb639f3ee2035844d4ebcf",
-      "fingerprint": "8c206dde9d2a9b7c6450ad068f0b8ce27df39b9ebce8ff0770f6d5a424c2a25c",
+      "fingerprint": "9aa78f543694425e92d674ba968c3963364a02269f0cca2d95bbe920f82d4a63",
       "output": "pages/es--blog--avoid-magic-strings-in-typescript-and-javascript.webp"
     },
     "pages/es--blog--code-standards-that-scale-with-a-team.webp": {
       "baseDirectory": "public/og",
       "digest": "e1f852a6b277eb54d5aa053ba9770920e484a04c0b31c7d3d779c7867eb1ccff",
-      "fingerprint": "a28faad586c3eea3d0c96030af1e3833b67d5b015d4d30110d75ddf8afda7ff5",
+      "fingerprint": "c24801087d2a5530d857efc468366b165cfb94d01fe09eac9465bbe89e3291c3",
       "output": "pages/es--blog--code-standards-that-scale-with-a-team.webp"
     },
     "pages/es--blog--common-code-pitfalls-that-signal-maintenance-risk.webp": {
       "baseDirectory": "public/og",
       "digest": "13d6ba54e806b7cac943f267f7f322f0368b0492976fd62d151dc97ed65071d8",
-      "fingerprint": "104aec203a17798bbb358fc3e2564723cc35aa881c8984dee70bee6cf20d39c5",
+      "fingerprint": "e73c707d9c54269993d949d59f82c5334bce585e7c885e3f6511906886a19454",
       "output": "pages/es--blog--common-code-pitfalls-that-signal-maintenance-risk.webp"
     },
     "pages/es--blog--git-best-practices-for-calm-collaboration.webp": {
       "baseDirectory": "public/og",
       "digest": "326ebe1c11633eb84428f3dfc27d211e423b391d022071aa6f36a69edc1b1dc1",
-      "fingerprint": "5f97a9f9a6e77f95362469a7f29df3560c417005f99ce761a715cc36439b83e4",
+      "fingerprint": "f175c788149742b2997c4e39e6f42f1d8bfabfa2ab45509ebcc951a68a2bc2ae",
       "output": "pages/es--blog--git-best-practices-for-calm-collaboration.webp"
     },
     "pages/es--blog--responsive-design-standards-that-scale-across-components.webp": {
       "baseDirectory": "public/og",
       "digest": "a316ab99a1bf47dbd2232eb44892c63207ffef95a6d02cd1f2895532bf765b3c",
-      "fingerprint": "92dfb24d9d8f996c2ad712dc19c13a96b0fefca1c94e633b2e34f45f64103f33",
+      "fingerprint": "10ba940c6a0d55c4aa4056eefbd7d3f92318e5064f2f3148d3f58df5dc61ab4c",
       "output": "pages/es--blog--responsive-design-standards-that-scale-across-components.webp"
     },
     "pages/es--blog--write-better-review-feedback-with-conventional-comments.webp": {
       "baseDirectory": "public/og",
       "digest": "d3844f4486b7b196cf99452234c43a0f42c0698590f37db799ee05ea4cd2b267",
-      "fingerprint": "97bd408d7c29688e30a8c66048ce66319ec7d3eb269c7dc4d3c87ece46fe9368",
+      "fingerprint": "27b99b2bb49283af39776d5470364e9212648ac797e906539291457159e121b9",
       "output": "pages/es--blog--write-better-review-feedback-with-conventional-comments.webp"
     },
     "pages/es--blog--a-lint-ratchet-for-ai-written-code.webp": {
       "baseDirectory": "public/og",
       "digest": "591736e2c44ee3a855352c89018edb42741a84059abb46663db9420f7cd9798a",
-      "fingerprint": "0d7348659c8bf71f0b13beba37fd695e15c7f1509db74950ca2da5ee98fffc52",
+      "fingerprint": "cf04af5d9cbaefb8ac86e0591539b77f2878dc6aed9f0521980d8d6f416c1331",
       "output": "pages/es--blog--a-lint-ratchet-for-ai-written-code.webp"
     },
     "pages/es--blog--a-successful-astro-build-can-still-miss-alt-text.webp": {
       "baseDirectory": "public/og",
       "digest": "e684dac109ca1842352ff323aac966243bb136f2c69c9049ed5ea2d334fed2c4",
-      "fingerprint": "382faf3fb3614bb2ad609e44bab59cf5b958b90c02ed3802af96e13b77637d8b",
+      "fingerprint": "55592ee85e946d11843a05313152d38fc04e6c98be6febb44d0e6ec395aee34d",
       "output": "pages/es--blog--a-successful-astro-build-can-still-miss-alt-text.webp"
     },
     "pages/es--blog--ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp": {
       "baseDirectory": "public/og",
       "digest": "8a15f72a4455df0fdd941bc2b9d10c75e725da78acfc7da1af7d6cb7e1cca375",
-      "fingerprint": "952856f36e24069d88925dbb2563092434d6493fd36a76f2af446bc57d060dac",
+      "fingerprint": "abc8a0df539d6dae8d02bb9e0aeb38dbe3814837efa089de8b299f1c7110a3cb",
       "output": "pages/es--blog--ai-coding-is-probabilistic-your-delivery-process-should-not-be.webp"
     },
     "pages/es--blog--astro-and-alpine-patterns-for-fast-content-heavy-sites.webp": {
       "baseDirectory": "public/og",
       "digest": "3c1a701ed4858c82afb655e9b7d1f92eea60d9dbe279ea0f3e25594fb9a67f6e",
-      "fingerprint": "3cf5aa42e4558d334ff73d5ef2eca16689ab003313bc4848a75bcb3553867624",
+      "fingerprint": "91c89a07252a1888a179bf1512ced64fc1e654fbcb57201bdbb34ede3f06cce8",
       "output": "pages/es--blog--astro-and-alpine-patterns-for-fast-content-heavy-sites.webp"
     },
     "pages/es--blog--astro-doctor-announcement.webp": {
       "baseDirectory": "public/og",
       "digest": "1a3fa5a713a99ad3aaa1e6cf04842382266278c9ca2a4e82a89f945da2764ed0",
-      "fingerprint": "b1c38f6ae2344b1d221adc311383ffcf13925b2714446dd9abc203baba0fd14d",
+      "fingerprint": "a3f37436e997ce7c8676587bc6fe8ea752b875472f51ef0f029b36a72bf26f88",
       "output": "pages/es--blog--astro-doctor-announcement.webp"
     },
     "pages/es--blog--between-contractions-sync-critical-path.webp": {
       "baseDirectory": "public/og",
       "digest": "1ac799445a5527aed94e401d0c79a3852b74635a27acff8220293c5c7c2b95a8",
-      "fingerprint": "50e8bffe862df87bfdd74e3e10e481b0edfb243a57d7ab9a0f458c10ce74ecfd",
+      "fingerprint": "2ef2a66d8d0ca7010ea99ace91030bf7cdfad64163a56472f6277275c70134d1",
       "output": "pages/es--blog--between-contractions-sync-critical-path.webp"
     },
     "pages/es--blog--building-a-whatsapp-sticker-gallery.webp": {
       "baseDirectory": "public/og",
       "digest": "eead59ae0925cb49b67cd4deaae2cb29fc05f3b412641266f65d2ad7428746e5",
-      "fingerprint": "fc4e7fc42a4b1a95026d4e69888a46ff9e636ea28729e5f7345862f2d67fde91",
+      "fingerprint": "b2acd24d67d1243e49be9fe67f8b05f544dae6e063b4f7d3aeb938baa0bff16e",
       "output": "pages/es--blog--building-a-whatsapp-sticker-gallery.webp"
     },
     "pages/es--blog--building-aaronmgz-as-a-family-platform.webp": {
       "baseDirectory": "public/og",
       "digest": "708bbefe9c9dd7e65177ef61f2df5e9cfb1538f22bedcce38a6987e40bc63f84",
-      "fingerprint": "816c809207b613a862cc33fa2779206086fd1d2e69a4a8ed00feb0e3e38d7e86",
+      "fingerprint": "331013152520ea8381733e05ed3dab6c269326ff6c11ff6a2378aa26e035e075",
       "output": "pages/es--blog--building-aaronmgz-as-a-family-platform.webp"
     },
     "pages/es--blog--building-roadscore-offline-road-trip-game.webp": {
       "baseDirectory": "public/og",
       "digest": "697fb3cf7f3252e812e3dbae6fee15e4715ebdab3f53089abb63cb167629f41b",
-      "fingerprint": "df63c80575d62a5d8b44a8809fcbba2314832b69c1afc27c27f1970551b086f9",
+      "fingerprint": "138b63f0346ea3239f790188aac424aaeaaeb8a1fd26a6293c90d81ebc8d3568",
       "output": "pages/es--blog--building-roadscore-offline-road-trip-game.webp"
     },
     "pages/es--blog--building-santi020k-developer-tool-ecosystem.webp": {
       "baseDirectory": "public/og",
       "digest": "0e0f561511348a27a8548694129c316e2149e221956fb7579b3f582be6e02e32",
-      "fingerprint": "bff3b5621d989d6f873393bbac042e3380e644e0fd01e50330b5ec352348c04e",
+      "fingerprint": "8df94ac5d0d22e856d2848c48b1c6c0119725faee9fa0589d7ce871ff9adf8c6",
       "output": "pages/es--blog--building-santi020k-developer-tool-ecosystem.webp"
     },
     "pages/es--blog--coolstead-safety-first-mac-cooling.webp": {
       "baseDirectory": "public/og",
       "digest": "ce5efa813ca9a644e901dd941b9a2d7680faec6fcfa5cc3fa2adde3bee656dc9",
-      "fingerprint": "2c72b3bc132a64773a63a5b550c5148cc7d2617449be1569324f6240c012b275",
+      "fingerprint": "98ddc61df71f477478675eba32f184028257d4cc3ed71346411dc927eaebe3dc",
       "output": "pages/es--blog--coolstead-safety-first-mac-cooling.webp"
     },
     "pages/es--blog--coolstead-v2.webp": {
       "baseDirectory": "public/og",
       "digest": "312050ff233c51b2904cd3d75863e03b56a3342a3098f5dcfad071b60fae31bd",
-      "fingerprint": "f3cf293e8140ae6aa6502a89e3af5048c49dcf6475014d6698da9dc97f6274fc",
+      "fingerprint": "31f3328ae1a7be5a4eec4f9bafc49ece6e3ec13d8e1e1c885b4f08178a46a7f4",
       "output": "pages/es--blog--coolstead-v2.webp"
     },
     "pages/es--blog--dep-beacon-vscode-extension.webp": {
       "baseDirectory": "public/og",
       "digest": "fc18eca20c0ff7b06dc43a381084b6cede6608f86eb26079335bb6f8bf92c066",
-      "fingerprint": "aa4f35d5a577f1d20f33a6f2069f147fca79154d289ce4f2cfd5400486618478",
+      "fingerprint": "d46150edc83420bc60efebe87897b89fb722725bc8d6d04ffc215cc3df1547a9",
       "output": "pages/es--blog--dep-beacon-vscode-extension.webp"
     },
     "pages/es--blog--designing-eslint-packages-teams-actually-adopt.webp": {
       "baseDirectory": "public/og",
       "digest": "f153cd3146c47787282f8082770452de5d75e938cbd8622e137e468289b1f4c0",
-      "fingerprint": "2da64b5108911462640241dad5820426d657330b7265924a859aeafcfa88aa32",
+      "fingerprint": "f12e0ffd4548987825d62e6d923a24bbe81c0bfee7ff24b0948c50b9925e7b1d",
       "output": "pages/es--blog--designing-eslint-packages-teams-actually-adopt.webp"
     },
     "pages/es--blog--deterministic-open-graph-images-without-design-lock-in.webp": {
       "baseDirectory": "public/og",
       "digest": "d91b2cd7e28a040d0f9fc56531346a7fcc6da611e137a28861fdf986b05cb003",
-      "fingerprint": "ff969da042ae8ff5aea3a7a4acf15d1507f74d854711e81ed832bf6037b29c86",
+      "fingerprint": "9cb03ffbbb5277f1e7f37dd36b8a90ef902bbceff2ff73ee648017e97bcf2b1e",
       "output": "pages/es--blog--deterministic-open-graph-images-without-design-lock-in.webp"
     },
     "pages/es--blog--eslint-config-basic-version-2.webp": {
       "baseDirectory": "public/og",
       "digest": "340e690f02615ddd9a505c6a07684ef87acebfc8413b9a1c064f735590d1fdfb",
-      "fingerprint": "5e4a2434c565c239736882e4d832b2312e364bf819482b8a12a70a010037fe9b",
+      "fingerprint": "218a6558c732e77285aed3ad773eddbbdcd5965ee5dc0867c29e04102db46a45",
       "output": "pages/es--blog--eslint-config-basic-version-2.webp"
     },
     "pages/es--blog--expanding-santi020k-theme-to-the-terminal.webp": {
       "baseDirectory": "public/og",
       "digest": "b6674a6dc671badbd9e025c81cd086a860cd7e1a8c1be5aade2ff05fec38be5e",
-      "fingerprint": "fc36fbbead4296e8d997d9e3fd3ae5eebdd090927e6e754e9a9087598a412c24",
+      "fingerprint": "2967712212864d4e4d003fb437b2ce5d3bd1885bc7132d4053676df832b97969",
       "output": "pages/es--blog--expanding-santi020k-theme-to-the-terminal.webp"
     },
     "pages/es--blog--five-generations-of-one-website-what-v5-changed.webp": {
       "baseDirectory": "public/og",
       "digest": "b89e71b47710db420615fdc7d13b6d1cca9d12876fe6d7f6c5d4bdb8502c251d",
-      "fingerprint": "e2b9617a73dad8d28732f84926ff10f431f0bb9d6b28b3362c138289191f52b7",
+      "fingerprint": "1de2f8cccd0afd072edfb54942d976736ccb0eb77aca2e3bba379d4c70e97fad",
       "output": "pages/es--blog--five-generations-of-one-website-what-v5-changed.webp"
     },
     "pages/es--blog--flash-xteink-x4-international-firmware.webp": {
       "baseDirectory": "public/og",
       "digest": "cd09f3883a4f743fbf6bbf42748dcc75efb4192d2094fd7d5a25bcb44ed83219",
-      "fingerprint": "742f832a90ade5b909d9061b842f826e681bd25fd00919ebe2cb8a6394f95838",
+      "fingerprint": "ab03d0f8ee1173135064ef3374cfe1e648a7adc9e2ecdd5cf5652a83c0836fde",
       "output": "pages/es--blog--flash-xteink-x4-international-firmware.webp"
     },
     "pages/es--blog--from-eslint-config-basic-to-pawl.webp": {
       "baseDirectory": "public/og",
       "digest": "2b72dc81147d550106d36611ac9bb2e58f756288259b58b42e302127f7671e31",
-      "fingerprint": "9bdc6f984971d5e24bf0fc38449e860901d4e44b5bb147688da977c88426eb5c",
+      "fingerprint": "5da6ca1ae1bc972c8757d27a530d7e62d730745e513f187889acf53196882b4a",
       "output": "pages/es--blog--from-eslint-config-basic-to-pawl.webp"
     },
     "pages/es--blog--how-i-got-my-paraguayan-residency.webp": {
       "baseDirectory": "public/og",
       "digest": "8ebbab6001968ffb6a31763861b31b312c18e52f65c302aeec32ff2f0b1b9d0c",
-      "fingerprint": "898e5ee2f02dff9e86e6cda77862cd0d4753f9915f917900aa63cef090f4ff2b",
+      "fingerprint": "16b2f54974a7c87f0084d6ca79838d058eba0ea400a1f8fa3e696b50b18ef9fc",
       "output": "pages/es--blog--how-i-got-my-paraguayan-residency.webp"
     },
     "pages/es--blog--lumen-4-from-primitives-to-product-workflows.webp": {
       "baseDirectory": "public/og",
       "digest": "0201d15e423311ea510d7119ee86eb39c89fa8912553673e108bd552e5b43c9e",
-      "fingerprint": "03503b4255764bba9976eb714bd2f3ff1475aa24a0a7f44852fe7deb2f0a95ad",
+      "fingerprint": "160b2c44d697ef99d44241a5c3318c4c90d3852fd97038370482b3923eaf0d85",
       "output": "pages/es--blog--lumen-4-from-primitives-to-product-workflows.webp"
     },
     "pages/es--blog--lumen-5-component-css-that-follows-the-route.webp": {
       "baseDirectory": "public/og",
       "digest": "4c9609ffaf3e4fb6c75f2803eadab270ac23360ceabedb49b73b6ad79e297b19",
-      "fingerprint": "1b372131760ba87df0591ff9d36849ecbce051ce9a42e70132e520de9dd7ef96",
+      "fingerprint": "f320f6cfbd520f4def730a949979b6a291e9e5251a211e3b81ef64d8bea7d1d6",
       "output": "pages/es--blog--lumen-5-component-css-that-follows-the-route.webp"
     },
     "pages/es--blog--lumen-ui-one-system-three-frameworks.webp": {
       "baseDirectory": "public/og",
       "digest": "e32f07a917227b0abed71120871b8766c4ef01ba38655d36c11e2f5d52340b5b",
-      "fingerprint": "40fd4858452c1e0ccc95eb6767db9d3d089f1bbc17e7655b87bc992aba596065",
+      "fingerprint": "26f67f8e2948583510b2b29bc70f748941c7ff9cdf9f56d17dbe3c70819bdf56",
       "output": "pages/es--blog--lumen-ui-one-system-three-frameworks.webp"
     },
     "pages/es--blog--muted-commands-make-ai-automation-faster-and-cheaper.webp": {
       "baseDirectory": "public/og",
       "digest": "fc63a3f5fcebbaadf2fd00c61092b358f1164b3a80bba4b45aa99476034329af",
-      "fingerprint": "d8777f6fbc9cb59c3b5709cbb79bb5dc8fb337f004d448797fcbb736c4e770d4",
+      "fingerprint": "6d9bd6b52ddc7fe4eaae437604748364f3ef0483ca61ca3a8725992388ace513",
       "output": "pages/es--blog--muted-commands-make-ai-automation-faster-and-cheaper.webp"
     },
     "pages/es--blog--one-mac-app-two-accounts.webp": {
       "baseDirectory": "public/og",
       "digest": "9ae162e5a8e45263261d37765a464a36dcf47d82ae6b7f6eb3bc9fba9c743769",
-      "fingerprint": "b78e7c02b9b3f84a38924f6cee09ad9599c71cf1b592f194c67e7560fffcdbae",
+      "fingerprint": "7a1fde6f18587b492e03d317e1850d519c2524a8e131cab55e86ef5ad2425f25",
       "output": "pages/es--blog--one-mac-app-two-accounts.webp"
     },
     "pages/es--blog--one-quality-command-across-polyglot-repositories.webp": {
       "baseDirectory": "public/og",
       "digest": "af8c52e64f94c7956cf70f4c7dca14bd27732d8ee0ab3b39f41a83ac69c0e846",
-      "fingerprint": "54b2b0d4911be88fde8869a7944e1de5cfd54fd6578528f503b3cffde5c9bdc0",
+      "fingerprint": "882fe618b98bafaea8fd419f2daae41889dc9156db1bd7011638c32e6aeedd41",
       "output": "pages/es--blog--one-quality-command-across-polyglot-repositories.webp"
     },
     "pages/es--blog--open-sourcing-santi020k-auth-cloudflare.webp": {
       "baseDirectory": "public/og",
       "digest": "65f76419a0cdd3211b0b0ab5c9a6eda36887640751f534745a1b2408aa54e468",
-      "fingerprint": "bdc9c22322cc42208c99d77ce30337c19ec560ce3da00377b4aa61ce71249806",
+      "fingerprint": "d5cdcc33f52dca2e1d062a9e17a9916b395375c03a096de81acde5fa638df906",
       "output": "pages/es--blog--open-sourcing-santi020k-auth-cloudflare.webp"
     },
     "pages/es--blog--playwright-accessibility-checks-that-teams-keep-running.webp": {
       "baseDirectory": "public/og",
       "digest": "c900850e7669691a6b8220d9c77b1ec2d12bad36f103bd1887cf2a2014128c30",
-      "fingerprint": "fa88ec74dc54b18a5baa7a64b42da21ebb6bc1a8702609a7e70e5178ce8ddde1",
+      "fingerprint": "5267ce84b293eab16ff8bfef741b7770206dfe48b3d8f7fa9134cc1766ac1330",
       "output": "pages/es--blog--playwright-accessibility-checks-that-teams-keep-running.webp"
     },
     "pages/es--blog--postlens-2-is-live.webp": {
       "baseDirectory": "public/og",
       "digest": "53c16d6df3e3aa720bae6c7b684701c33c6747b78cc1990cf083dc02bcb8da57",
-      "fingerprint": "0b81a0223d262162f0854211aa37ec88d2b9a6b3e0fd1798db58966fa1180614",
+      "fingerprint": "12e167178ef5549574486ef4dc2dd4646b45a3656c166a00836e2c9ce8c6429d",
       "output": "pages/es--blog--postlens-2-is-live.webp"
     },
     "pages/es--blog--postlens-private-on-device-content-studio.webp": {
       "baseDirectory": "public/og",
       "digest": "10f2887b183a79ae969cd84df4732fc4513422441316084f6bc7c8f9f13e40e5",
-      "fingerprint": "5359e2bbd8511d6b77097d7f718a1e9b15f5952147700a665efbe4b8a856a869",
+      "fingerprint": "734bfe0a9f2c5f3c268ec9ab1ba5d2360fe123ec880b656f03879981fa099cdd",
       "output": "pages/es--blog--postlens-private-on-device-content-studio.webp"
     },
     "pages/es--blog--run-repo-on-mac-with-silo-dxmt.webp": {
       "baseDirectory": "public/og",
       "digest": "e2b34f9978ca3513ceb75e877681c7f0bddd081d87be8c5db4ca00c9be6a9d76",
-      "fingerprint": "c608a498f279c866123c56626f5a9760dc630baf13e16ec315941deb51d2d635",
+      "fingerprint": "76fcdc6ea993225b7c3c412f80e0c717388d29fa5c292dc3ee995efacec0eaaf",
       "output": "pages/es--blog--run-repo-on-mac-with-silo-dxmt.webp"
+    },
+    "pages/es--blog--sharing-a-lumen-dots-scene.webp": {
+      "baseDirectory": "public/og",
+      "digest": "3c9658beba69fabfe88a8f9194155f21feca0bd3b8c486bae4d5281480ad07c2",
+      "fingerprint": "4e7b482e08b605b6baaf406e01ee9f01c3a91ee361b3c24034db58ab218b9120",
+      "output": "pages/es--blog--sharing-a-lumen-dots-scene.webp"
     },
     "pages/es--blog--shipping-macos-tools-with-a-homebrew-tap.webp": {
       "baseDirectory": "public/og",
       "digest": "980dbe429c3f6386e5f9ac8a489d498b8be7f85e2b85083076aae6acc69ce5ac",
-      "fingerprint": "98038718afd379b54785851fe912d9fec2c12a23190efe57240e2bfa6c35705b",
+      "fingerprint": "5f29f1e95daadfe0f8ad0122e6878a82b5db0c38aba88ce51622f9e4e8832c9c",
       "output": "pages/es--blog--shipping-macos-tools-with-a-homebrew-tap.webp"
     },
     "pages/es--blog--tilde-a-spell-checker-that-reads-code.webp": {
       "baseDirectory": "public/og",
       "digest": "aad43b0c3dc96bdf57e94202be719e37dae80881054d05397aa5b1c6cc3b56ca",
-      "fingerprint": "f75007bca5e2f0cfe9db659070c07311f04acdec7b0ea8c204d3609b4baed65a",
+      "fingerprint": "adb2a024bad42c66ced00c70313a58d6cfeec4f0bae158c89abd452bb5f1548f",
       "output": "pages/es--blog--tilde-a-spell-checker-that-reads-code.webp"
     },
     "pages/es--blog--translating-a-personal-site-into-latin-american-spanish.webp": {
       "baseDirectory": "public/og",
       "digest": "5c98e9011bae708d683590831fe760a5e8009353cb7ac3ae8cf0fef248eb29ad",
-      "fingerprint": "20f55271091d84287358efbc2b01c78b8bce4bcff751cdb715a9c12dfdc663dd",
+      "fingerprint": "48d0103dd26a21ecf1842136dd8b624d063171b6e06bb80c4d84a47b6c726d56",
       "output": "pages/es--blog--translating-a-personal-site-into-latin-american-spanish.webp"
+    },
+    "pages/es--blog--vdiff-visual-review-for-astro.webp": {
+      "baseDirectory": "public/og",
+      "digest": "28cc8fef8f83011c344474ad7ce2811da33669d2ba742470e9c60975fd97c368",
+      "fingerprint": "0f85b0fc73044be9960ae4b4d4a3a5e2f6c3e03cedb5abaf61d7f67e48c474c3",
+      "output": "pages/es--blog--vdiff-visual-review-for-astro.webp"
     },
     "pages/es--blog--what-changed-when-i-started-writing-architecture-notes-every-month.webp": {
       "baseDirectory": "public/og",
       "digest": "41cb3b4330d1cdcf97ad9bd3d7872a00fb4267bd2c8fabccbc26b03d4a29b73f",
-      "fingerprint": "d3d406857d75ff9430a4f3cd9689a23dba329ec51c5a9a2dbb97ab99f8e0411f",
+      "fingerprint": "80fb121967cfbdc2abf250a4f39062de658bec113bf2717667fcb1c6873127a4",
       "output": "pages/es--blog--what-changed-when-i-started-writing-architecture-notes-every-month.webp"
     },
     "pages/es--blog--why-developer-experience-work-should-be-measured-like-product-work.webp": {
       "baseDirectory": "public/og",
       "digest": "eebc394c8ad449218f722ca67957209eab272c0f4d781e9c17901ca0b2b77c7b",
-      "fingerprint": "031fa9616a2b197a97aa3be7c7120bc372c1b0f16cfd82345a2f7d4aa4ffa497",
+      "fingerprint": "cfcc83ca2bf5869faa3f5998660d9c378e11c497ca1ada315af4bbfe42638ed1",
       "output": "pages/es--blog--why-developer-experience-work-should-be-measured-like-product-work.webp"
     },
     "pages/es--blog--why-i-built-between-contractions.webp": {
       "baseDirectory": "public/og",
       "digest": "b4477ae8beb9397df5cac93ec9826591f2ff578b3655a31bfbf3fab290e5dea8",
-      "fingerprint": "d1d93c3ba312973455bfeb617b3db5f5882f77ae81b0e1154a9f5d203870dce0",
+      "fingerprint": "3f31701d31ce59992025b223cc2bbce87383470d1e9eec38132f7dc5b75728ac",
       "output": "pages/es--blog--why-i-built-between-contractions.webp"
     },
     "pages/es--blog--why-i-moved-my-eslint-library-to-eslint-config-basic.webp": {
       "baseDirectory": "public/og",
       "digest": "3960811682a89015c99e9c55d77d5d12413719fc13fe9c7ca3962a5f1b322b97",
-      "fingerprint": "ba4004fc5bc8f1e4f0a561379c9b19c630bbc6140f5d05b2a3f65c82ee4c5838",
+      "fingerprint": "7d1628d723a0d1821235831f03ae9d34448e0ebc4b0bf50f7b1992ed42b908be",
       "output": "pages/es--blog--why-i-moved-my-eslint-library-to-eslint-config-basic.webp"
     },
     "pages/es--blog--why-i-moved-to-zed.webp": {
       "baseDirectory": "public/og",
       "digest": "1c3e9ee9023188664cb746245b9595a8a3fbcfe611062bfd4b93809687f5b0d3",
-      "fingerprint": "e2e603fdb1ed4c5a573abfbd1ed3f62dc9d4eb7383bd5f2a267e6506ea97672e",
+      "fingerprint": "4bf1eb7bcc08e65336e0eb8979197d0e6b093175f71d5738323c8dd3cdfafd40",
       "output": "pages/es--blog--why-i-moved-to-zed.webp"
     },
     "pages/es--blog--workscene-window-level-contexts.webp": {
       "baseDirectory": "public/og",
       "digest": "e1cbb8b4293dee4a5a455efa39c60bdf4e0c71319c20af8994620b420477175c",
-      "fingerprint": "31fbb92e1a80da3483858f7aefe9b8a2a5ffa7f611a70232a06872d4ebce43ea",
+      "fingerprint": "b4674c7e8ca42ea651f2fbfec85c310b64704278c006dfc2e30b14c228139728",
       "output": "pages/es--blog--workscene-window-level-contexts.webp"
     },
     "pages/es--blog--2.webp": {
       "baseDirectory": "public/og",
-      "digest": "20230355d82b78784a8c717dcff25c6858f5c4481b12431c607b12a9d791d957",
-      "fingerprint": "50065081dccf479134b08c575be4a175555869b039f120e0bc01acda8e3ab8c4",
+      "digest": "3546bac79d2dabc5b2368da0d61e11270449c4aff5c837b4ae1ec3d6aa1d02c4",
+      "fingerprint": "58912c07dc703a0953a12e68c2a04b7bb634996a434b11189cb23291adf724e8",
       "output": "pages/es--blog--2.webp"
     },
     "pages/es--blog--3.webp": {
       "baseDirectory": "public/og",
-      "digest": "4360ac200c1d7e18a349c47475a290e7b9cff9ba329c53ab751bd6543bc16a7c",
-      "fingerprint": "f485fac2ee29679b1041921b696c15c7f63103d37391f993fba24b642de52481",
+      "digest": "785ef1af05e9c826addd301bd7da7cc3d337384f778184722ff5a7b9d486d884",
+      "fingerprint": "c46fe22a2097d980c2957d0fd9ecfaf3563bd4dd5768d047c5f2330ff7842c98",
       "output": "pages/es--blog--3.webp"
     },
     "pages/es--blog--4.webp": {
       "baseDirectory": "public/og",
-      "digest": "524985e7ea5000c35137a2f354a7994100a7e75aa2859693a7611791a6fd983b",
-      "fingerprint": "398d770da9a1b0941f8d04765404ab2f1e1b480ad4e7767bb73f0cf78b91ab26",
+      "digest": "73cfb00cd447172ad6013bed32c16c38b0017847331a807540826c8dc562f568",
+      "fingerprint": "6e3d90e38b6318eafdbf47e4697e277548ad65f7c1aa45e09e87cc22c0ce563b",
       "output": "pages/es--blog--4.webp"
     },
     "pages/es--blog--5.webp": {
       "baseDirectory": "public/og",
-      "digest": "190ca4616eeacf94c38bf37b5ed58233e713d216c66a30b2139735c5832c8b95",
-      "fingerprint": "1c0ac29c3c7e301fcca3eb0f2c00b9251a39c8d4ab9b39623213fb44de05209e",
+      "digest": "cc31fcdb9ecf6f9ceeacd7c267328801ba9848eec012664089d942b58a4eb5fb",
+      "fingerprint": "bd57a9eaaa98bbad71552b570e3889e6d704ca1b363324d538c40260cada84a0",
       "output": "pages/es--blog--5.webp"
+    },
+    "pages/es--blog--6.webp": {
+      "baseDirectory": "public/og",
+      "digest": "80b628ce30e03624ef41229d5797a6354b04c8c5cd0c5f4804b0fbf287e0cf7f",
+      "fingerprint": "c3dc2dad3405e754ab50ab329afa08ec1bbcf66637f2b081c5a1cf0773ca8d13",
+      "output": "pages/es--blog--6.webp"
     },
     "pages/es--blog--tags--react.webp": {
       "baseDirectory": "public/og",
       "digest": "db9500ea675a330aa67366b722b17e4ac73a52295acac4fcf7e2b1206bc06dad",
-      "fingerprint": "27089bfd787fb33a62a39c17d270e52ae22a94cb635d565323a97c55c8717c5e",
+      "fingerprint": "3caea8838351b0a65c0332fa424daee616d1e9f0d181cd5d012a61688c330f31",
       "output": "pages/es--blog--tags--react.webp"
     },
     "pages/es--blog--tags--nextjs.webp": {
       "baseDirectory": "public/og",
       "digest": "d3ecf218589bec42f9451edf91fc42c931148da166110abe98bed03a8229072e",
-      "fingerprint": "42d276ef15d9230dfe7743afabe82ecbf5b98df549379a48ee51c013035e0edc",
+      "fingerprint": "361ed95b83c28973d75105664e0825133a9f1be96efb72c4b643ee3d96f8f76d",
       "output": "pages/es--blog--tags--nextjs.webp"
     },
     "pages/es--blog--tags--typescript.webp": {
       "baseDirectory": "public/og",
       "digest": "e16c59e27ec6d5399fee34618cae48212d64c53e3e9795ce46681f22632d3c29",
-      "fingerprint": "a32442592f83d4a5073e6cf4ff7d37ad02dbac0495b1cc5d96a1e1b499cb1018",
+      "fingerprint": "9bf52f52816e8b1c1bc37b584be3be67e2b867486758b183d065e67eb5774221",
       "output": "pages/es--blog--tags--typescript.webp"
     },
     "pages/es--blog--tags--typescript--2.webp": {
       "baseDirectory": "public/og",
       "digest": "064c78425cb28cc6cb9ca718254cd4f13946421cfb1a85b243388d1e935a3d54",
-      "fingerprint": "1c9e8bd634c66367155ceb193eb12a6f6eda4d4188ed4f3e4db32894d0319ee7",
+      "fingerprint": "23d7f7cd2d7263a6f77b8f9827d1db1b66196684644ed62c977218d02eb8c537",
       "output": "pages/es--blog--tags--typescript--2.webp"
     },
     "pages/es--blog--tags--security.webp": {
       "baseDirectory": "public/og",
       "digest": "d41f4c2534fac52e92edcfaf077721cd4cafd3674bb6afad5f0b916e18154ea0",
-      "fingerprint": "4a7ed73a3ed5104c44286be17a5658c7229bff96d6732ed4f654e5915dcc8872",
+      "fingerprint": "d4d4086058198b0af7bafb70705e997c5c592cc258f10c01d9c60c680a5b7c30",
       "output": "pages/es--blog--tags--security.webp"
     },
     "pages/es--blog--tags--eslint.webp": {
       "baseDirectory": "public/og",
       "digest": "c16c34c3c38f5102aff6862e87a504d3348240defd4d74a0461f77235962826b",
-      "fingerprint": "835207dc204b4316fad8b2e079549cbe4608668769caba00c61ff80d56556872",
+      "fingerprint": "00fdd253ca84511d9e47d97f943699d096cf0a569aaeb4cc94ed239c42a3ef3c",
       "output": "pages/es--blog--tags--eslint.webp"
     },
     "pages/es--blog--tags--testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "24e8fd1bc7ed4984bd7d1a293c6539aedb7a3f5b773c3decaf9d0d2e3ffdd0cd",
-      "fingerprint": "2eb77d87fc5ed3b44145e0f890cf830e99a504fb5a2f3ca1cb968c159e179e26",
+      "digest": "7bb2eb5bf5d6361352e24be017f067904174793fada4ac6fb90b87e85b98276f",
+      "fingerprint": "5fd226132c0914ec21bce7ad12135d5e16f47a509317d62c9d81e5edab99e14c",
       "output": "pages/es--blog--tags--testing.webp"
     },
     "pages/es--blog--tags--code-quality.webp": {
       "baseDirectory": "public/og",
       "digest": "3428045154ea7f690e15194739bb902b292c8788cb93ac614f5a839e4f41ee7b",
-      "fingerprint": "a7cf0f6947f1961c7c29778ae44e4e9294336e0edfd04c37eeb2a9ff929128be",
+      "fingerprint": "52e694f0670f207c8279207c95c03fac156ec532aed59c5b70f9083f54290291",
       "output": "pages/es--blog--tags--code-quality.webp"
     },
     "pages/es--blog--tags--developer-tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "dbc95adf01527e0d8b7de61e2f4142e5749defff86a0a9b04c58a0eb2e3d82e9",
-      "fingerprint": "0b0f054b208f8c6c00d2cab8a4f37d707f8023430e570f64fae316cd5da84958",
+      "digest": "bb582ce73bf42e5402ad971bc50e97ee79f9ee4f6a4a7bb663982ffea0dd4136",
+      "fingerprint": "edb498cbcc4ed76f3e646fea1dd32c8dafcf71972b00760096eb764a2eadfa7d",
       "output": "pages/es--blog--tags--developer-tools.webp"
     },
     "pages/es--blog--tags--developer-tools--2.webp": {
       "baseDirectory": "public/og",
       "digest": "01e43484e1a158fe94b03dab9b521d3ddc7ad4f38aa6725541c29f0e48055092",
-      "fingerprint": "fbcf31605af857cb8d1a44df5bbf09717939981cf230b3a97564791943fcf446",
+      "fingerprint": "96ec0979de00a845921633879cd9534847740f1a108901fa39ca3983676e4788",
       "output": "pages/es--blog--tags--developer-tools--2.webp"
     },
     "pages/es--blog--tags--macos.webp": {
       "baseDirectory": "public/og",
       "digest": "a57c66493a2ec1dd79663a64318e7552a58a1989c3896dc7ab998a6e57bf9106",
-      "fingerprint": "29e0b8d45cbf4e44fc1c378fce4ffd84f4d93ca9efc2de92f5fc42fa162084b3",
+      "fingerprint": "0e06a92df159e9c6cc11b8554bce78f0d43285e11fb04583f336edb4a54bbc12",
       "output": "pages/es--blog--tags--macos.webp"
     },
     "pages/es--blog--tags--ci-cd.webp": {
       "baseDirectory": "public/og",
       "digest": "f6d4dc767e2db950e1e377ea0df2b08dcb08145424345937eb89fab01562f936",
-      "fingerprint": "63d1e311ddd3f9f59e0b75adbbd70bdd6f13ec00119c4eeddb59da4c29155ecc",
+      "fingerprint": "60301eeef8cf619ce5e35b06b75e70b193c5a404cceec36635cc1aa78d899280",
       "output": "pages/es--blog--tags--ci-cd.webp"
     },
     "pages/es--blog--tags--engineering-culture.webp": {
       "baseDirectory": "public/og",
       "digest": "c00639e34225e6788fee8c779efbc6d1614c8d2e2899c4c2e05c5377e346a131",
-      "fingerprint": "b8685580fb94de2923ff4bf627def31385e1dd08a197d22565877f23f5262ae7",
+      "fingerprint": "2ec68799972648d66eb852c63c0de95a9aa5c81df6eacb0af01e7a945fd5a6a8",
       "output": "pages/es--blog--tags--engineering-culture.webp"
     },
     "pages/es--blog--tags--product-engineering.webp": {
       "baseDirectory": "public/og",
       "digest": "70f338fb6cb8accf6c7ad159fa651aa421dc31da831a888364ac6d70658cb165",
-      "fingerprint": "115722d62379898c2611c637392a8c37942939780e2f9a667c2333adf17a2e39",
+      "fingerprint": "6ee879d2079049f58337ae0a4d7efb18ad1baffaa939b49bdd4e568ad55377b2",
       "output": "pages/es--blog--tags--product-engineering.webp"
     },
     "pages/es--blog--tags--frontend.webp": {
       "baseDirectory": "public/og",
-      "digest": "79c7311cb3f0b12727e3e8624aba7b85a72fcc20d5b75fcbdc6086af0519a187",
-      "fingerprint": "22eebe0bb9cdf5ac09cb8e4704906d345226b2832e911421ad4bf28129bf266a",
+      "digest": "6918920c67e22f323eef0a95190f59e3ed68eb3ef2a548dbf964e2138332e68a",
+      "fingerprint": "96ac1ef562393825aa29bcdb974eeb7bcb5fca814b323543d82f52820415d669",
       "output": "pages/es--blog--tags--frontend.webp"
     },
     "pages/es--blog--tags--design-systems.webp": {
       "baseDirectory": "public/og",
       "digest": "94d1bd3f48902f4a3748d0064d194384c99a96d9558c0f341691851bdbc5f49b",
-      "fingerprint": "203caa600229805e75c31b722f4d7d3813253d828c4947cc311dec29aa520706",
+      "fingerprint": "af3e1b8699aca8dd2b3a5f8ec09572daf64e5928ac53e5ae229cbedfa0d85991",
       "output": "pages/es--blog--tags--design-systems.webp"
     },
     "pages/es--blog--tags--git.webp": {
       "baseDirectory": "public/og",
       "digest": "f4adeeb6e73dd8461918796ac801f2059a137e3a913d6c03c00edec0cacf6267",
-      "fingerprint": "1af6eec6103258b2c13c69a8e9276fbc6c81d1932392e90999f30f8cca8e535a",
+      "fingerprint": "1d2bdbaaeb5d84457cd5ecc7fd0b1db32ac51689e888900b28cd4d939c77e8b3",
       "output": "pages/es--blog--tags--git.webp"
     },
     "pages/es--blog--tags--javascript.webp": {
       "baseDirectory": "public/og",
-      "digest": "d7a759b986b0df04d765a80f9f4c202ee9ab1267bd09afbe7c25b75d478b287b",
-      "fingerprint": "67cdf7f68cd7ec59d32710ff051dfa4480a5bad60039b820e09ac5c5e0e48899",
+      "digest": "6cacbd831bd5cd1e3cf3703f1ea5b710c9a92eac4bc312b3a73689f543a88b70",
+      "fingerprint": "1a958fc52048003f947fe9aa3a92008876a753fe5b95ed2c87183e0945e134aa",
       "output": "pages/es--blog--tags--javascript.webp"
     },
     "pages/es--blog--tags--architecture.webp": {
       "baseDirectory": "public/og",
       "digest": "bd216281f378024d68b835041cdc2838275d805a5dd3c047eaf3bc19c2bcccfb",
-      "fingerprint": "382f1d8552a17ea2ab27f828d5992582fb9e7bfdeb843d04a47f15ba59c1f8a0",
+      "fingerprint": "a14d774e3c5b8624fe6c09b97c31c104a1f332d0f9014aed03c9c4adea0b7757",
       "output": "pages/es--blog--tags--architecture.webp"
     },
     "pages/es--blog--tags--developer-experience.webp": {
       "baseDirectory": "public/og",
       "digest": "078b5a45c6a68170619d42ab20c603e3a1d2eed7d380d4a26af1538cc2e455d0",
-      "fingerprint": "da1ae230a0dc90c30cb8e2924639d3684b9949c65aae89c9414a69987d9d5606",
+      "fingerprint": "8af455de40ddc091340af1efe2baef1c0c56631702ac5463877f4570182f454d",
       "output": "pages/es--blog--tags--developer-experience.webp"
     },
     "pages/es--blog--tags--developer-experience--2.webp": {
       "baseDirectory": "public/og",
       "digest": "f61e8dd9a6b3cd9ee7718a94838aecc6222e974d298fc6010d1baebe2e439806",
-      "fingerprint": "d14b0ba09849cb1321dd71c50733865aa6e862d8e0f21604b617246d100f67b3",
+      "fingerprint": "9f8b6725c90107ae3555c62092605ef2920b04522404c8c6f570c14b3ca71cd1",
       "output": "pages/es--blog--tags--developer-experience--2.webp"
     },
     "pages/es--blog--tags--ai.webp": {
       "baseDirectory": "public/og",
       "digest": "f54bcd241571b0250fc8013a73eef0ec61d0ce024571903b0139b312281bea21",
-      "fingerprint": "d32d88a233c875ae504383cab7e0c30fb9f08c7cd5515811c096dfd413d3c577",
+      "fingerprint": "d950a4c1934c5e6f3813911e6e1db77ac556debbe16fa33030a46b7a74f9579e",
       "output": "pages/es--blog--tags--ai.webp"
     },
     "pages/es--blog--tags--open-source.webp": {
       "baseDirectory": "public/og",
       "digest": "0c0cdc0582bed0024d73a84e889434c6ddc8966482264be3a7aafa5e1634b9fe",
-      "fingerprint": "27fb7d1c11dc722d2492d0fb8c8e34f77c0cce88f8abee1c5ac9a9b40c151368",
+      "fingerprint": "2237ecce67544d579019463408045229031b3de385ca97890cacfe5a186e2808",
       "output": "pages/es--blog--tags--open-source.webp"
     },
     "pages/es--blog--tags--astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "55a498d405b5d67aba58a5a4b58875bf8edefdf451abaf14593e954f08526919",
-      "fingerprint": "c8567250867014fb6f5fc17c88996b895b03e746d3d1de53e9ca040cee5574b2",
+      "digest": "6fddf54d9ebf12ee0ff4f315de19a0e87cfb9274886dfdec44c575a3d1ab715e",
+      "fingerprint": "c9ba7045c9c743ccc0bc84d52126dba130acd81fe7a3b6fb7edb019181cf1b85",
       "output": "pages/es--blog--tags--astro.webp"
     },
     "pages/es--blog--tags--accessibility.webp": {
       "baseDirectory": "public/og",
       "digest": "37812eb3c7d90fbf4b48611fb0171f024f3007e6cec53980aaac1b8237d3f123",
-      "fingerprint": "a92e39763efa4519154a097cecdb7d5efcbc09bfefd43d9abf55b052395bb5cd",
+      "fingerprint": "b8c9f8d26bdbf3416f8a08817a9765588788ad0684dcd38be149c57469d6c4d0",
       "output": "pages/es--blog--tags--accessibility.webp"
     },
     "pages/es--blog--tags--performance.webp": {
       "baseDirectory": "public/og",
       "digest": "a77a7a26cdd77ec9f530211d9602b3e1dc811689a3657ad3045fb93e7dfa7a49",
-      "fingerprint": "c6eb2daba2615a4638fd91e70648ea82190a43b2c271fd2a0dfbccfc38f7726f",
+      "fingerprint": "41aaf08495145a43ef47b87e66dcad2a6fd04de4705cfa34c69b65277f44df55",
       "output": "pages/es--blog--tags--performance.webp"
     },
     "pages/es--blog--tags--cloudflare.webp": {
       "baseDirectory": "public/og",
       "digest": "cc0369c80e2e5645aabce0255881664ed26b23218b10383cc3288a4fd2993cc0",
-      "fingerprint": "96ed81b6bea046fb7224faaf58d410a452860dded611c75530cf9acb5064b4e9",
+      "fingerprint": "2f5d8efa5fbc2c1e6d59c5510f8bda67512e0d10b347cfad542b5a6089cc8968",
       "output": "pages/es--blog--tags--cloudflare.webp"
     },
     "pages/es--blog--tags--mobile.webp": {
       "baseDirectory": "public/og",
       "digest": "abdeb7c0dbffbdb40e1b8ee179440a1737cd76bef08b1da7f461b8b89cf447de",
-      "fingerprint": "b4f9cbb1442a1013d7d68c6e56c9455e4c70f3889c6c85261802afc51314bb32",
+      "fingerprint": "2b6672a941e2a3d3c60c1b16ac4ad222411634224ce33ecb163d6a9a5cc30fa3",
       "output": "pages/es--blog--tags--mobile.webp"
     },
     "pages/es--portfolio--aaronmgz.webp": {
       "baseDirectory": "public/og",
       "digest": "efa44f0483f60f6b7edee868ed588ed9b28b0a64949c85571cf572a2c9ef1215",
-      "fingerprint": "b9fe4eca7aa9d5b55e9f405fefa849c6e40dcbf6bc74166cb51b080a46c4a89d",
+      "fingerprint": "68455fbb5a676c7aefa8561c271cc634749e794340610cbb9d1cc2c8feda3027",
       "output": "pages/es--portfolio--aaronmgz.webp"
     },
     "pages/es--portfolio--astro-doctor.webp": {
       "baseDirectory": "public/og",
       "digest": "46b56039af18f705584220ef6e564067c7176ba026a5766197c68562e5ff9580",
-      "fingerprint": "7b79cae0afbd0d9ff4c7ee144ac67a095d6a1f475173eb92525fa4f7c1f4f173",
+      "fingerprint": "6d8af36a101fef8b1083e8494c653530cb06fd7fdc76f6b677058418ebaed0c6",
       "output": "pages/es--portfolio--astro-doctor.webp"
     },
     "pages/es--portfolio--auth.webp": {
       "baseDirectory": "public/og",
       "digest": "f9e47d9dccfe809abf22380c1e2f93e0929e3857509ba41e02d5f99341cf7aa8",
-      "fingerprint": "68debfbadd6d04adaa2a5d9d059ab635806a962201656c28d785a0a648521c6c",
+      "fingerprint": "bd149a58d0f29f7ba42c48390e3631ad8a4bc481b86f4d85fe5907eee7cbceea",
       "output": "pages/es--portfolio--auth.webp"
     },
     "pages/es--portfolio--between-contractions.webp": {
       "baseDirectory": "public/og",
       "digest": "4f24192131c5343d87652829ce8a55748d2307380cfc08225860f6105e943f7a",
-      "fingerprint": "5d93797e84c1f303abbf2904537c00a4f67b4c69452c2ab03676325cd98a5f8b",
+      "fingerprint": "804f75ad7c527ae26d2f9604b20758080f807b14fee9b0e3001032eb18f75d41",
       "output": "pages/es--portfolio--between-contractions.webp"
     },
     "pages/es--portfolio--commitprompt.webp": {
       "baseDirectory": "public/og",
       "digest": "949b74ebaf8cbb649f3d95da6ff03180af82c73efd5636601def76213048f214",
-      "fingerprint": "c2a6679ec724167ae24a6e870e82599dd295cf515c62d24a0edb84f4b8bb1617",
+      "fingerprint": "44b6597b57b0b97c083d8dff8ef8772551c0c02010758c27cd0371b6a7da7ced",
       "output": "pages/es--portfolio--commitprompt.webp"
     },
     "pages/es--portfolio--coolstead.webp": {
       "baseDirectory": "public/og",
       "digest": "dfc3c12599c6d6f65238b509398060dbc38b410b6e395938b819466ba6282f7f",
-      "fingerprint": "e35cbe887f7e6fc6d4752c0cb01cd147c9f278b72f45c6f7731d8751c991e684",
+      "fingerprint": "3a25e21ec93cbccf91947317f87bf5b3ef5567dc27f1d40cb8650c90c6490177",
       "output": "pages/es--portfolio--coolstead.webp"
     },
     "pages/es--portfolio--datagran.webp": {
       "baseDirectory": "public/og",
       "digest": "ee6aab1dea4c3684b6ec9b265892e4514b55f53bcd6fdeafdd660542ecd9c3ea",
-      "fingerprint": "6555e663ad54f1684ca760aee0f3ffeacf7817e71e53064d25d8878c3ae73602",
+      "fingerprint": "d69149bf602601360f9264eacec7ee43a2c15e96553980603e8e7ab66c30dcad",
       "output": "pages/es--portfolio--datagran.webp"
     },
     "pages/es--portfolio--dep-beacon.webp": {
       "baseDirectory": "public/og",
       "digest": "64f953f8c07d25fcae575856bf96d358c144ebd461e6fbf5f24ecffa3a28ab5d",
-      "fingerprint": "74525431c3586f6ab18874a910df8682ab3ab5134f9aabc07fa245c4d07cb8ba",
+      "fingerprint": "785605400b32dcf0101d9d0427824a86a8a9cd7b1895cd7d3df0264829d26238",
       "output": "pages/es--portfolio--dep-beacon.webp"
     },
     "pages/es--portfolio--doppel.webp": {
       "baseDirectory": "public/og",
       "digest": "48d884ba4921b9044fc18104e0faf73869c74465e723f8b5143b97c6f8957145",
-      "fingerprint": "faa23b75d39e4ea7fb3ca6f88ef6489c4d921abf44fdac57c9978aeaa7435415",
+      "fingerprint": "c9e37eb9fa4144798b53f5dd63a583b63d89af3c8f0adb0e131671cd33cb1e39",
       "output": "pages/es--portfolio--doppel.webp"
     },
     "pages/es--portfolio--edge.webp": {
       "baseDirectory": "public/og",
       "digest": "028d5f8b630f4e4c7ab379b7e3c935cddd0e13ec79f19d903b2587c1449f5eb6",
-      "fingerprint": "ab102af11ada289259700136b3391d30724673280aed9843b10b711046c44a4b",
+      "fingerprint": "898a8b4d245d69e74f0098e39674152a63d5b73569a56996d88cef83885b0f3b",
       "output": "pages/es--portfolio--edge.webp"
     },
     "pages/es--portfolio--el-culto.webp": {
       "baseDirectory": "public/og",
       "digest": "c8b9621d600bbda952c6f0b158e0dcd0ef1d859113c304810d96d9869c411742",
-      "fingerprint": "1fdea80b01e00bc9baa9021e54d3e4fddf7808768360df4cde81439826a13f86",
+      "fingerprint": "1048aa931bd97580face696290ac522ae6e9daab3bbb33906809abc9893a5bfa",
       "output": "pages/es--portfolio--el-culto.webp"
     },
     "pages/es--portfolio--eslint-config-basic.webp": {
       "baseDirectory": "public/og",
       "digest": "ec6c85da6fc2a92ce28593bf1dae0ef16ad06de9e08ba965f4dbbfd2d4970eec",
-      "fingerprint": "00fec554d7a51c1b6b56bbf932959c4f11b0a24fcd247c67534d1cc4afd08fa0",
+      "fingerprint": "991bda68cb7feac0ae741ec9e585d6a253fdb1abfbad99bde0b35acdd18443df",
       "output": "pages/es--portfolio--eslint-config-basic.webp"
     },
     "pages/es--portfolio--eslint-config-santi020k.webp": {
       "baseDirectory": "public/og",
       "digest": "1ba55e0bdd55ade117f710a770ca4dcb807127e1b48ca24e1f379a9cacb291ce",
-      "fingerprint": "8d52d06b608dfb9cf5296e6f69bbb9085a197f1eefd5f95c28fd983030a6f343",
+      "fingerprint": "9fd8e8473d7e9b0633c1bb88fa52082f75ebb81fec926e74b1d0af4d846d97de",
       "output": "pages/es--portfolio--eslint-config-santi020k.webp"
     },
     "pages/es--portfolio--file-manager.webp": {
       "baseDirectory": "public/og",
       "digest": "b5bb7d545d714136b3a1b74d80eb92963ff54ebc132974a9c56d0bd1309bdb32",
-      "fingerprint": "1511a4f689e464d4fdf42a59f584bc57820d0cad864c1f14655f13a886b46916",
+      "fingerprint": "b6fb06b25f304aabf57c6317d8a0f7f5199d594ccb5d98a8f06fd3e7c244f124",
       "output": "pages/es--portfolio--file-manager.webp"
     },
     "pages/es--portfolio--justbit.webp": {
       "baseDirectory": "public/og",
       "digest": "6061e70bd3dd6df7ef3e8b7be8a020ab6e78b621375b7765d11c2080a30fbb9f",
-      "fingerprint": "49edbc25f864297eb390512fc8684151c745db60a674362fd0ea99fad3479bbf",
+      "fingerprint": "833df4b1d3901c533669724364729aca680b0c75468b6625fbd794b8f5d73bf1",
       "output": "pages/es--portfolio--justbit.webp"
+    },
+    "pages/es--portfolio--lumen-dots.webp": {
+      "baseDirectory": "public/og",
+      "digest": "07ca03acaba13a688c928609743904baa762aacc527df4d31d2b5b5b8dd02fad",
+      "fingerprint": "4d1389959bcadf72703f3679f1e879dda0dec212a29e6abae3f535ca5836899f",
+      "output": "pages/es--portfolio--lumen-dots.webp"
     },
     "pages/es--portfolio--lumen-ui.webp": {
       "baseDirectory": "public/og",
       "digest": "289a210afa93fa11774e97c6795de8cb06e4d8808ea5156528d251c09707e3d8",
-      "fingerprint": "7268d4d0106431840eaac6742f690c0baf4884e93d5e32562c0b70a2536fb4c3",
+      "fingerprint": "2ea6eea9ae4584bc85cd891168a995bee3e32228d18ba56952fec303157ff0d4",
       "output": "pages/es--portfolio--lumen-ui.webp"
     },
     "pages/es--portfolio--nebular.webp": {
       "baseDirectory": "public/og",
       "digest": "5dc19aa6424b27603f5d7f2e13f7d57a36caf62b0f81554960b91a35ba4abfaf",
-      "fingerprint": "ea1fea2d49c2e47cc5c0d1905232ebf2e68e02240fb331cc2c019c385c0f3667",
+      "fingerprint": "411fadee1906d0682ce7af4186110738cf6176d37e8178107128a9a22c6c3f61",
       "output": "pages/es--portfolio--nebular.webp"
     },
     "pages/es--portfolio--nomad-counter.webp": {
       "baseDirectory": "public/og",
       "digest": "22cee7a1c6407f2034ed554f43b836a67e627deb1f363760732c452f382ed3aa",
-      "fingerprint": "f34d82af208dc667d7304930f3396f79bde0f20fa4a50f33215ed6182eff7972",
+      "fingerprint": "6123c85b6c3dc9c15ae7ebf176e994b3523d53d9c9d0da1598e315c98a9552f2",
       "output": "pages/es--portfolio--nomad-counter.webp"
     },
     "pages/es--portfolio--og.webp": {
       "baseDirectory": "public/og",
       "digest": "dbcb156727548211ae6cd6b9ca855a9601a0f32d8b9840825ae1e94e7423680b",
-      "fingerprint": "0b83bf15ad2b7f7e2d0a05a7f70c8e017f1ed0b6d8402760fcb954efdd71622c",
+      "fingerprint": "579db0749951d3e1c33d980a160616fb618acf538aacfd9f2d7f28515aa17bb3",
       "output": "pages/es--portfolio--og.webp"
     },
     "pages/es--portfolio--optic-power.webp": {
       "baseDirectory": "public/og",
       "digest": "446c8b2c3a78f0feaccdbc2ec0f8b2c6512753fc472ff528b039c5a0413b4707",
-      "fingerprint": "980c13562dbbf855a37ad4cb8dc8db258b6f136a3c942300411deaf4ff894b4c",
+      "fingerprint": "ed49decdaf234b76f35b468517d468b4fea3ab7283b03f2f5440f8f8ca36590a",
       "output": "pages/es--portfolio--optic-power.webp"
     },
     "pages/es--portfolio--pads.webp": {
       "baseDirectory": "public/og",
       "digest": "f94445d2855f423707440c3e77ca6bd232db6037e483fef23e6d92190d271c88",
-      "fingerprint": "6ac477f8c7e15ab5b54189a7d67fe453d2c44f2d2bf2fece593c3222c7b4fa59",
+      "fingerprint": "6164fef19f21dfa84372e77ddc6095cf3048e4b0350b7861337d354106906d71",
       "output": "pages/es--portfolio--pads.webp"
     },
     "pages/es--portfolio--pawl.webp": {
       "baseDirectory": "public/og",
       "digest": "4f41dfd677a4c77598abd993b27b48b69f850280d5084c2e3184b0c9b84007e6",
-      "fingerprint": "5fa4058dbcc3468f7dbdb59951e76305e526cb68281095a13d512ab1a2667956",
+      "fingerprint": "754d7a74cf0e7191e39b437a00213ee16c8cd3dc1c33e0f8d53fc8836c0142e9",
       "output": "pages/es--portfolio--pawl.webp"
     },
     "pages/es--portfolio--postlens.webp": {
       "baseDirectory": "public/og",
       "digest": "11a3add96b3cd77fa62380936cdd9c6636e482a5c884e0cc624870fa8e3ff3d1",
-      "fingerprint": "57203c5548cfcede56998df8eafea8c6045998d5f5b2e99eb1161557515a623f",
+      "fingerprint": "267828b1526475f4b866d39946949babc8b363bc39fdad810782908051f8bc3d",
       "output": "pages/es--portfolio--postlens.webp"
     },
     "pages/es--portfolio--quality.webp": {
       "baseDirectory": "public/og",
       "digest": "10f12c85ef77325c0f68b8fd410cc5314c8629df4e45e1ab7ca24cc87e2532f6",
-      "fingerprint": "34b669164d3fa8f3abb01aa6da8bfe2b0b9942ef420ac18da7aab23fed1bd1ee",
+      "fingerprint": "1e5ea11ca623e9c54e1b3c4d38b3968e9f99da2661cbbca0a79808bcf0466c48",
       "output": "pages/es--portfolio--quality.webp"
     },
     "pages/es--portfolio--react-js-colombia.webp": {
       "baseDirectory": "public/og",
       "digest": "f9b57232b5c4000e2a21a29d92040cd525a0ea353de3c7516a058c073cb32f0b",
-      "fingerprint": "5c68a2f01052c40308d851c28b4ce5915f7db4835d9844b20e1356e1862ca81a",
+      "fingerprint": "f1d2b8ff675630a580831be9d609f97dde52a25d0704af4a11bc61ae72b416c4",
       "output": "pages/es--portfolio--react-js-colombia.webp"
     },
     "pages/es--portfolio--roadscore.webp": {
       "baseDirectory": "public/og",
       "digest": "0b066c9caf4794bd243f4d44579f0e14f4ffb9d254e571d158c0cfa2b5e300ed",
-      "fingerprint": "a604c11275685ccc337242d416063586ac275e3d91929af3872d7b7b51d095a5",
+      "fingerprint": "df3a31aed5a66779d2a09f0d3fab7865850f9c6ea8572febd8e308050caf9d27",
       "output": "pages/es--portfolio--roadscore.webp"
     },
     "pages/es--portfolio--santi020k-theme.webp": {
       "baseDirectory": "public/og",
       "digest": "14da2b373d8714179a1fb8cc53fc0a029a7e7d9e40d2f72835f2a0708ecbeeaa",
-      "fingerprint": "6b4dafc7bbc1fe4bf8cb5b1f477f46639ff105b878da2fcd0d471cf77d263124",
+      "fingerprint": "cca7aa8864b5495af93626e935989a1f914aedbb866b652bd3625c88b95c9343",
       "output": "pages/es--portfolio--santi020k-theme.webp"
     },
     "pages/es--portfolio--site.webp": {
       "baseDirectory": "public/og",
       "digest": "c9f85b99d5659cc6a9a337e881916372c87641e2730b04ea4e63ca2d16909915",
-      "fingerprint": "cad0671ada6017b81d375cd315b5a626c58ea3cc1d6d4d73f64285d01252aa85",
+      "fingerprint": "9e90dc482e52c9a1e975078bf287429ceefabce21a07481d678226ac75cd8986",
       "output": "pages/es--portfolio--site.webp"
     },
     "pages/es--portfolio--smith-commerce.webp": {
       "baseDirectory": "public/og",
       "digest": "be11105174edffe501b91093083f8cc22242718d8d0ce2ab411eface2f9258d9",
-      "fingerprint": "88dbcde7b46f79a9df518aade3dc56565383d469049e6f4560aadb5a6d6f745c",
+      "fingerprint": "b351aba8bb3955e454bd5315bf574d0e2241ea379a1996afee870583ae9356de",
       "output": "pages/es--portfolio--smith-commerce.webp"
     },
     "pages/es--portfolio--snake.webp": {
       "baseDirectory": "public/og",
       "digest": "56c3db286821e9d6eda4995bc19279a52694a0f11c5a1a5fe8871c79f2037d57",
-      "fingerprint": "a87f60489caf0d97e56d1e99876c56ded90f492f1275b7fb27350d80895daad0",
+      "fingerprint": "213372e5537d57b18c4c5240886e8c9bf170500789f092ffda0e4aedd3b29b7b",
       "output": "pages/es--portfolio--snake.webp"
     },
     "pages/es--portfolio--stickers.webp": {
       "baseDirectory": "public/og",
       "digest": "598ebd920b6ccfa5b4265f8cee8eb78136cddfe2df5fd2ab3105374e450e25aa",
-      "fingerprint": "10640030e80b46124e02d8c12edd88eeb924fd0ad05da05237983ef9c58f52e9",
+      "fingerprint": "9ec2d42225f4568acf6b4ea5c66c1ec90fd47eec3b77640330aa90b67c0a94f2",
       "output": "pages/es--portfolio--stickers.webp"
     },
     "pages/es--portfolio--tedx-medellin.webp": {
       "baseDirectory": "public/og",
       "digest": "8525c3fa184140717e11f5c513eb5a4bae120972f13be029320060f1618a0516",
-      "fingerprint": "d988c5bdd283415f9258b07f106b1ed68eccb3d924814cc7f28dfb33a011a18b",
+      "fingerprint": "c0b221793eaa587f31d4bad6431dfe7cdd458de3828a97dfd700bdf1599af323",
       "output": "pages/es--portfolio--tedx-medellin.webp"
     },
     "pages/es--portfolio--tilde.webp": {
       "baseDirectory": "public/og",
       "digest": "b4308c3ebb5ee11ca9685a676352257bc458d7b5893139e8b993223ca7b72576",
-      "fingerprint": "6d0acd2a4150d4d5f6d0b7a286fe018f883d294a6ed01a99df9acc1d4e6c5025",
+      "fingerprint": "c26acfe2aff0e869d3f595b76a54238b4f34f57cc13e0a69b3c844516b1ae8c8",
       "output": "pages/es--portfolio--tilde.webp"
     },
     "pages/es--portfolio--unsaid.webp": {
       "baseDirectory": "public/og",
       "digest": "22b8595afb1ffb4ada29c2570023093779e520c31a6e70821e9b5141c23b8a27",
-      "fingerprint": "060b48d30385e96cd99db71ded1aa1c2c23563f049fb34a4f504b78aed2af0d0",
+      "fingerprint": "ed1b61bc80c62c1deb7f250f3b9e4e8f12a3ab6da54261905460948fd7c35b1e",
       "output": "pages/es--portfolio--unsaid.webp"
     },
     "pages/es--portfolio--vdiff.webp": {
       "baseDirectory": "public/og",
       "digest": "0ab0d4611a0b93084610b704d08c6a43a9ea195839af51ced4329974f68f5b1d",
-      "fingerprint": "8b36837ba25b195919d130f25f8873394a07f255715e74ea9e8ae3d9f834b298",
+      "fingerprint": "ae468576ae003fd712e5b9c100305d564bd6f8a78509c0da719c6b8943ea0132",
       "output": "pages/es--portfolio--vdiff.webp"
     },
     "pages/es--portfolio--void.webp": {
       "baseDirectory": "public/og",
       "digest": "10c639a2582cf915bc5e5646e0dd5ec2c946eb10f48e8df7011e507eca907142",
-      "fingerprint": "a4f626fe65cb27814fd68726b7119b09b332acdf113445b3ec49533cad8c0caf",
+      "fingerprint": "e4802e7d9fdbfeaa32cc17f7ad3bac5fc63673567e800b7c4d644638947a2433",
       "output": "pages/es--portfolio--void.webp"
+    },
+    "pages/es--portfolio--way.webp": {
+      "baseDirectory": "public/og",
+      "digest": "bdb3e982ee4f9d6eb64944f27a13ece9184b41c2ea2b52a1e5f0f74facbad357",
+      "fingerprint": "553fdde8cd349cf12b0bd527895b842b3387f15d318bb1679e687002c3dae695",
+      "output": "pages/es--portfolio--way.webp"
     },
     "pages/es--portfolio--workscene.webp": {
       "baseDirectory": "public/og",
       "digest": "9eb14314fb33602b6b28bab89f59139cf455f08c9027ff7a83af2fc565c074d4",
-      "fingerprint": "3cc56c4fc8755bce2473f8173accbf4805250d00bd174d636d9f56edec44bbbe",
+      "fingerprint": "79be5c73204429290baa4e3943896d016245c8727a66c5131ddcb50debd5ed6d",
       "output": "pages/es--portfolio--workscene.webp"
     },
     "pages/es--portfolio--xgames.webp": {
       "baseDirectory": "public/og",
       "digest": "3899de7b0c9cc5cd0d8cd17e23cdd9eb2c03b6617992877d1c8ed53f433acc06",
-      "fingerprint": "3c22f1f1641679643916ada558627bb56de2ed1b6cc567b3277cf8d424f1bcd7",
+      "fingerprint": "ae6b5747e25e11ab3b89fb458f568ed78f1e954f496a8161fe248c2340915e33",
       "output": "pages/es--portfolio--xgames.webp"
     },
     "pages/es--blog--series--building-a-production-nextjs-app.webp": {
       "baseDirectory": "public/og",
       "digest": "47d8b1267824f100b296be8ccc4ec3d386702d7f76082c8ba08068f378f497c2",
-      "fingerprint": "3ec43ce4d2469dffb0f9d255a888526162b360522d0c7be701cc3f9bbc5f9e60",
+      "fingerprint": "5446693d6e20c69c66bfebab967899d078aed3d042fad7c608bf0a396f4657b7",
       "output": "pages/es--blog--series--building-a-production-nextjs-app.webp"
     },
     "pages/es--blog--series--eslint-in-practice.webp": {
       "baseDirectory": "public/og",
       "digest": "7c13b579dba28230adfa443590e15c271cd1149528830e8f3778742a51e259d8",
-      "fingerprint": "0c1c90db398c1510e57716e43ed55b0c17a9d1fc7a5ba84339e823da15f46382",
+      "fingerprint": "6fefdf54e5b2083f5f13cd8973225461879fce66b573cec08f78474836e27b37",
       "output": "pages/es--blog--series--eslint-in-practice.webp"
     },
     "pages/es--blog--series--the-santi020k-way.webp": {
       "baseDirectory": "public/og",
       "digest": "21a7bb547598688d0ec3d3ce372ff7ff835b207abb47afc08dea58a2f055c21c",
-      "fingerprint": "5d3bf9991081694b0564e0c0d51652ff18964d0ff274e5f0604c32ec8026f131",
+      "fingerprint": "aace33ea43cb5c17b1377341ad70c8ed0d478444d37bef71156f61cabeaaea9f",
       "output": "pages/es--blog--series--the-santi020k-way.webp"
     },
     "pages/es--technologies--astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "865746255cd0e220be1b14679198e8a1989f31849d21e17a4ee88d2da11f2edd",
-      "fingerprint": "7945cf5ed771bbeb3d0783e90b64e193bcc6d8e74d63ec6e092c48efc2970f6e",
+      "digest": "c6cd3f0d76606e37625ca8a429f5fa41ad6d78e7ece1aec6449f7c23b9dfd5d3",
+      "fingerprint": "0d0fbae52e135eef36597a086d7a20c54671fe12424f93dfee6034409aa94d1e",
       "output": "pages/es--technologies--astro.webp"
     },
     "pages/es--technologies--next-js.webp": {
       "baseDirectory": "public/og",
       "digest": "d476538ebeafaadbd8ef095fe4370b09a262f947c2e6e4b7f66e00c549b52ce8",
-      "fingerprint": "bcfc24f47cfd30b1b083cc9fed27bb6856525d5109c5c8d2db4cd35e8e8976c7",
+      "fingerprint": "89a69b6e57f4c7ed1a8a424361fb0ebd424234ca77181f888b91e3cea0b2b9d7",
       "output": "pages/es--technologies--next-js.webp"
     },
     "pages/es--technologies--react-js.webp": {
       "baseDirectory": "public/og",
       "digest": "94dd1af4496e23ab38a5e623627d33f39594505c993da294726f8edff5682ba0",
-      "fingerprint": "2755874d06bd47fc89b44736434afe821d99a7e8781b0f05c7f1dc0ab6031b01",
+      "fingerprint": "d092f66abed40141b7c2a6b7957980c5b32ea45c42bbac099455289c312a9267",
       "output": "pages/es--technologies--react-js.webp"
     },
     "pages/es--technologies--typescript.webp": {
       "baseDirectory": "public/og",
-      "digest": "75a426c0d3861814d3728bd58d8852321a476459d562fe85df08831c2b1150da",
-      "fingerprint": "7ac86a6712b27c2869e61957ebe68ab5fd26efc05e97b35a51a27092f8ec92b6",
+      "digest": "e971c6bb949f9646f9e7aa9db30540a77b26e55756c7f9c23345ddc3d52db472",
+      "fingerprint": "651203e26ba405d375d6e41b5bb97b64dc96bf3193cc738fd22558dd45c89c05",
       "output": "pages/es--technologies--typescript.webp"
     },
     "pages/es--technologies--tailwind-css.webp": {
       "baseDirectory": "public/og",
       "digest": "5a4ac7deacdc99b0d4ed49c87aa0c2d3323ddd360ab796c6c983280feac537ad",
-      "fingerprint": "a716a31e76301d6115358d48a935c68539601f4f17c0f07fa6f0c8b91fa1bc3c",
+      "fingerprint": "3ac482dec35b72487cb0eef485f3c2d4b3de2f21df26394fe2d040905201211a",
       "output": "pages/es--technologies--tailwind-css.webp"
     },
     "pages/es--technologies--hono.webp": {
       "baseDirectory": "public/og",
       "digest": "f115054756642911ea9058f4f4923be05b19ac59b43a65900a12c2f45074d21d",
-      "fingerprint": "dca03d7ae9010299fc20203566039a1203042dd3bedad154c677f50800c9087a",
+      "fingerprint": "c4a4fec735bfba2ab22a82e7fb929684e4fd461b5f4d22118bd917435ef3d751",
       "output": "pages/es--technologies--hono.webp"
     },
     "pages/es--technologies--cloudflare-workers.webp": {
       "baseDirectory": "public/og",
       "digest": "73f691da9694d0e4d30934b335d91d0482264703c06dad654d86f1031a82d8fc",
-      "fingerprint": "d1a7ae261f5dbe56fdeb6badffb3775bd4010c8e0e7745537095c0444dfd5d64",
+      "fingerprint": "26d5705f431c30aa17b28b41cac5eb7bb355e82d50a42c857256131701597515",
       "output": "pages/es--technologies--cloudflare-workers.webp"
     },
     "pages/es--technologies--cloudflare-d1.webp": {
       "baseDirectory": "public/og",
       "digest": "0f736eff1cd5bd09863c751563e5e3fdaccbd87030917ac28bb38c665490549c",
-      "fingerprint": "76261d8514a0b93d38b1724fe6e17cfafb665cccc5dd24f8b6339217942c773f",
+      "fingerprint": "edb1c3c8259ec03a35633a90f09b3fcb92d20e1725429ab2838c3e3aa183fc62",
       "output": "pages/es--technologies--cloudflare-d1.webp"
     },
     "pages/es--technologies--zod.webp": {
       "baseDirectory": "public/og",
       "digest": "c5e418a5e9108a0656c2ac66f83fb077a3b19ad42ebc4a05fb9029996df532f8",
-      "fingerprint": "766926b57e2103ea3ad6ca3030814add504a03caa0b20d5a66645a0fd9fef966",
+      "fingerprint": "f9c2e58b46e10ad9f975d06f564aaa62ec920c5ea736b3493fe71a7ca785347d",
       "output": "pages/es--technologies--zod.webp"
     },
     "pages/es--technologies--turborepo.webp": {
       "baseDirectory": "public/og",
       "digest": "8b4bb6e518072c4b93851e6e0921cca2f2589252b10ca316a77367a0be1498cc",
-      "fingerprint": "c034d1cca4226f0381c8ab681b25a1921b2e68afb61e7b3b94f55a40a57776f8",
+      "fingerprint": "887c462c2d0e5f6bc6ad351766d0302e6038a87a9ea63ff2f728b04be0aa3dcf",
       "output": "pages/es--technologies--turborepo.webp"
     },
     "pages/es--technologies--pnpm.webp": {
       "baseDirectory": "public/og",
-      "digest": "18286c423da4a88d319cf56483f4a7800acf93ca92e7e0217a2412bac4ced10f",
-      "fingerprint": "65ded0423f7e86348d20b740641a4f6849578338d58ce776953561baa7d46c22",
+      "digest": "56953be3efe1fa819889108dee6acb67065ac25ff93a951cfcda95d783723e76",
+      "fingerprint": "fa7146c40fb74dcc6d2d6658e952e055349cd4a0c39ad545944a9e2992c370fb",
       "output": "pages/es--technologies--pnpm.webp"
     },
     "pages/es--technologies--accessibility.webp": {
       "baseDirectory": "public/og",
       "digest": "1ee520eae10e35e63c2dcfa6df927fbadcc2863e3b44c26a0499cbb02c38be41",
-      "fingerprint": "9d80479aa109df68e76c456d7681a5056127024819bb1f3f3dd1a296154a1a0f",
+      "fingerprint": "7dbb24d46b93e8a5c4bea61e142fdde891170b2ba55a0bca92973663cdba5758",
       "output": "pages/es--technologies--accessibility.webp"
     },
     "pages/es--technologies--testing.webp": {
       "baseDirectory": "public/og",
       "digest": "104a34843aee6e0258dd5ce9de92f795c425b4b5e1b0ee7e1b643b6305836753",
-      "fingerprint": "b69b75c5f5ac2da93dc6b5e81b4ffe7bf896ea870aae771cbe997686140de719",
+      "fingerprint": "26f0cd52bf04cc12f41406a79d6384195ec3ee044fd6e918efd05c5398cf3221",
       "output": "pages/es--technologies--testing.webp"
     },
     "pages/es--technologies--ci-cd.webp": {
       "baseDirectory": "public/og",
       "digest": "ed451c9d9df5fabe07bebe8eeb14ae95b0bccc87c7eff8978958c8c6bc465af3",
-      "fingerprint": "72d18d733fb9eac4a7af1b393edc99b966fed1244c231c18522ec06b9a7cf275",
+      "fingerprint": "d05bcda45b0f158f4ebd4015379047904b294a90b9ad5b911bb392cf389eea5d",
       "output": "pages/es--technologies--ci-cd.webp"
     },
     "pages/es--technologies--monorepo.webp": {
       "baseDirectory": "public/og",
       "digest": "8fad01e1aab8f919bae22738db49a0f813d317a435696be4acb1739471090d6d",
-      "fingerprint": "ac484883e663a70d99fb3112cb39c916b90ebdf31e94f9d4b05ad4597ffd0da0",
+      "fingerprint": "54bf45891f4fd609f52da4595ebec6308f2e6c2a4b2b85a29d23de4d6f81bd94",
       "output": "pages/es--technologies--monorepo.webp"
     },
     "pages/es--technologies--lumen-ui.webp": {
       "baseDirectory": "public/og",
-      "digest": "5a92ed8f5cc87575ecacfd1e8745dcc3d547a326e0126d96e5cbbb85aefb84c3",
-      "fingerprint": "43abedd1cf1cd31cd6dad716bfbbeae20073bc66d66903d3907ae9c2b7353e16",
+      "digest": "ae6a9b1c952c88343e151b401fde6de13a991ccfb405879b32116b5108ec647b",
+      "fingerprint": "a112631d3f3313f20ddec5cbe1fe709d4dfe15e8ec577cbbc70182b4a8097244",
       "output": "pages/es--technologies--lumen-ui.webp"
     },
     "pages/es--technologies--vitest.webp": {
       "baseDirectory": "public/og",
       "digest": "7efc37a83a3af1d0098fe8fd69e46c4c00e8ebec4ca20e8c43727e7afb0cb285",
-      "fingerprint": "2d74c829394d6831a31d08e0ed4f037fc9cbb8e1f4815690d8e714cd41839e39",
+      "fingerprint": "628a8dce4301beeceeac5a28bde56d0fa9fc2ae386c558225c41d3a1ce8053a0",
       "output": "pages/es--technologies--vitest.webp"
     },
     "pages/es--technologies--playwright.webp": {
       "baseDirectory": "public/og",
       "digest": "7da2be051ca056706f44f23f45852e833a3788eb619efec60b44321b94989589",
-      "fingerprint": "e143f81324e3499f23a3ce737bf368d8a0b82639f006d7f7665609406ebe2d29",
+      "fingerprint": "bf22b98937121004e176ac97b906173ecc970fb4bb736d5054bea884dec179a4",
       "output": "pages/es--technologies--playwright.webp"
     },
     "pages/es--technologies--node-js.webp": {
       "baseDirectory": "public/og",
-      "digest": "22fb11f3e37bd6793fcb9d155a9286d9c61df8bff049ea0bc94be1bc90e69ad1",
-      "fingerprint": "caadb73cb224b71c8610c5fa53579ee0e9a9713f1450dc3d27415d04ef3db10d",
+      "digest": "a29a7739da66e198a7e1c7dd372dbf15240ecd41c9bb0cb67763a7e89d3b12e9",
+      "fingerprint": "67a2992aa5a9968b7cd57bd3743bf7592de91533ba2d3f09b0fcd36d1f06d1d0",
       "output": "pages/es--technologies--node-js.webp"
     },
     "pages/es--technologies--eslint.webp": {
       "baseDirectory": "public/og",
       "digest": "b326f97d898be8fb36fa0558cdf7e2761341ddad6c6cc2698cf5851f5b67323a",
-      "fingerprint": "1b93d441e86bd3787d34e55bbcc5d201382dc7507aa8d676adfbfb44172c38bd",
+      "fingerprint": "5cdc69344134b8b368f80a2bd5594c945ca63ae1c3b885d97dbb58d2ec7b68ba",
       "output": "pages/es--technologies--eslint.webp"
     },
     "pages/es--technologies--github-actions.webp": {
       "baseDirectory": "public/og",
       "digest": "cce4a7bffc1b7b0e7cd02bd0338129f2f8313cafc10bf3f2424981cb6a84c4aa",
-      "fingerprint": "0db95a24a37bf33fa536e6f0ce95ab373041b9c98aeb8fe6fbf1e78ba4d825b5",
+      "fingerprint": "12bbab2175281fc43ae06406d029ed221e778f1b94a670047c0f48f0c812fdff",
       "output": "pages/es--technologies--github-actions.webp"
     },
     "pages/es--technologies--code-quality.webp": {
       "baseDirectory": "public/og",
       "digest": "9c9acb923549d688e9d37d0e2ba51a072fb5f8f14a7ec77c853842f33defd662",
-      "fingerprint": "406e41e70043a278e4ece57f1971f0841acc17b3caedbdc22aa35974d9b1003b",
+      "fingerprint": "0105dfc3a3c22e29cd21ab48ddc89e60ada65e83e80c3b4997dd4ff906447c8e",
       "output": "pages/es--technologies--code-quality.webp"
     },
     "pages/es--technologies--developer-experience-dx.webp": {
       "baseDirectory": "public/og",
       "digest": "aa3c14cf24e24b152287c1a7f9769021311acaa05530e636457d68c85132671b",
-      "fingerprint": "8c10f449de6b9742c2f391eabc90b334e2e37d5c9bc6389e87dd61e7076917a4",
+      "fingerprint": "f54ef8e4d5f6e65f38db89fb6b6f2c389c1ac1686eee41d95eed208e77a5afb4",
       "output": "pages/es--technologies--developer-experience-dx.webp"
     },
     "pages/es--technologies--developer-documentation.webp": {
       "baseDirectory": "public/og",
       "digest": "d7091d53bbd853a8d79254adf9f91dcf9dd65497258b102860d84c1580756b45",
-      "fingerprint": "4d27296973e8cea46275c4cd5eb07735ce321b005c8bf9c7a1955603af2342c0",
+      "fingerprint": "528d64d4eb50e14ed9fcc0c5a1b14f3f0bc7b0561856dafddda5b50497fad10a",
       "output": "pages/es--technologies--developer-documentation.webp"
     },
     "pages/es--technologies--open-source.webp": {
       "baseDirectory": "public/og",
-      "digest": "e7ce26a40cee9281ae21b863f5ce1cebe99cc9e07d8f972dce74ee0dff25d2b2",
-      "fingerprint": "e7461a96c36a2a2b80b12764e42657aef58b71e121388aeb5b0f3a97415d174b",
+      "digest": "eddd28e48906832b3303c89a458f92d074064ea09494636c9805b7fcbe8e38fa",
+      "fingerprint": "cd7da3dad5d84143fc982bbb13857c3ca9d529018c57d0daa773450474cba5a3",
       "output": "pages/es--technologies--open-source.webp"
     },
     "pages/es--technologies--performance-optimization.webp": {
       "baseDirectory": "public/og",
       "digest": "3f29b98fe43cecf6f0e098ef86d4745d94e093f78b938310a2bd97711ca91f39",
-      "fingerprint": "094b58b0c339906879c9aa9284792669032c9e4a33eb0e2ebf2b86324866fd71",
+      "fingerprint": "77e0115f74596531a74b258c5ffd12989f92bbc9b92bd8556a4c89ee6911a9ba",
       "output": "pages/es--technologies--performance-optimization.webp"
     },
     "pages/es--technologies--pawl.webp": {
       "baseDirectory": "public/og",
       "digest": "db824ef6b079017b53614e89e7189e8d54cc99041927cd6cc922758de0bd858d",
-      "fingerprint": "c2f32a8837aeb098fa0ef2b8ebd8fc5596861d9bb88b317a429b34dcf8e9b898",
+      "fingerprint": "81da830ff86c890dbf248c3ba8bc186b4d93889a615acfb8934c6772c5eb9109",
       "output": "pages/es--technologies--pawl.webp"
     },
     "pages/es--technologies--npm.webp": {
       "baseDirectory": "public/og",
-      "digest": "51e62f3515a39e0a2966abfd08232ee97f8004f2ab4b073e3e0ed7b3dffab882",
-      "fingerprint": "bcbdedd11ea923bba2a9016bac4a017d357f4e563f61c08f3ee28f69bfc0b25e",
+      "digest": "89854fcb4b16bb325259316c6c14690435cd57eb9106e51093f7c5d0e5dbc6a1",
+      "fingerprint": "18b4194bf1c8b81681f1ca9d306ebeb1daf4104aa366411b631155afbe2f004f",
       "output": "pages/es--technologies--npm.webp"
     },
     "pages/es--technologies--swift.webp": {
       "baseDirectory": "public/og",
       "digest": "f859e41aa4c0783e415b664f0a40e3481a4345ab32e998491ec073178a6439bd",
-      "fingerprint": "7e6a0ebfcf98870f46c72bdb13dd13c1dcebb75a4a1d49c8d0c9a2395b54e6c1",
+      "fingerprint": "f1fbc05dd59296931e754b96d8d2f0419b600e0195b2aa7730c03bed79293e86",
       "output": "pages/es--technologies--swift.webp"
     },
     "pages/es--technologies--swiftui.webp": {
       "baseDirectory": "public/og",
       "digest": "8b911d387d14652bc7bf14981053302670cef74b36565c5a1e729b51a7321991",
-      "fingerprint": "d486f32ca301b2d82dd320a75bf5a78671ef1f3c25e4aa2454a0583301f82fbe",
+      "fingerprint": "16d1e10c39c884523b463c2bfad18c3211b8a5344766db22fa2e94fc9d5ef661",
       "output": "pages/es--technologies--swiftui.webp"
     },
     "pages/es--technologies--ios.webp": {
       "baseDirectory": "public/og",
       "digest": "a5bfe431baad1b6abb38c5062031b27df9c648cf7828ea591ad0652e52cbf1b4",
-      "fingerprint": "54b41b8038e764c681eb42766cab998b1d166ad7970bf9df71f9b2002091a7f3",
+      "fingerprint": "89e494875ca2a2c660f8d990de2876ea6f7f1e9d4fd9b4658434035e0b02922b",
       "output": "pages/es--technologies--ios.webp"
     },
     "pages/es--technologies--android.webp": {
       "baseDirectory": "public/og",
       "digest": "1e438b7364029c35fb655eb000a709b383f9eb891acb04d5535fa8a070257869",
-      "fingerprint": "097929c40361bb7573cf22656f5e066005755350aaa2e5baa6de88544a030f98",
+      "fingerprint": "dbbf1083a21d8a9b903d46b8bfd58c622b780e66629e9b9802f335c573c24af8",
       "output": "pages/es--technologies--android.webp"
     },
     "pages/es--technologies--macos.webp": {
       "baseDirectory": "public/og",
       "digest": "6420f2a24258cf46503d7ff883d01201dde77892549db8600025ba894595d2e2",
-      "fingerprint": "15fab7ee596453bb7762a7252f2f21458d511a245138df531562677d4e1a0159",
+      "fingerprint": "aaa62c9890ec8220d3e6c3a3347d374f618bfacef62e113889ceaf33f847b339",
       "output": "pages/es--technologies--macos.webp"
     },
     "pages/es--technologies--javascript.webp": {
       "baseDirectory": "public/og",
-      "digest": "d1fce590c2a1d114dc2dcbba1051a298bf091c2607bd93782dba10708ddd8d0d",
-      "fingerprint": "cb5dd584486009835438fd70c5168db798ef0230c40982ed649339c696cc1545",
+      "digest": "5cdeba3acfcfa32583bc088c09411f4fd7866e3d4411ee73b4b6775f1f931cbd",
+      "fingerprint": "15641f1660567c4521ffa3798bf2dd68e6e7c94c56550372e156ec54b7b5ad49",
       "output": "pages/es--technologies--javascript.webp"
     },
     "pages/es--technologies--semantic-html-and-css.webp": {
       "baseDirectory": "public/og",
       "digest": "75857ab74213d3412f91356cb8f38897edc8631d5b823df832815c79073aa110",
-      "fingerprint": "d1c914e4d0fa0ba1bf9c6835cf53973b8ffffce6ed5e84036e395210d2f4016a",
+      "fingerprint": "489958a170ec796e93ee5773abc532d6cdf16350ec1e134f72a2257c698f3965",
       "output": "pages/es--technologies--semantic-html-and-css.webp"
     },
     "pages/es--technologies--git.webp": {
       "baseDirectory": "public/og",
-      "digest": "af0198936459fa6b2223efddc90c4b7a10a520e55fb2be99c435ae5f1e32f50f",
-      "fingerprint": "235243186949757b00cf4b2c6dfdc6399173b44ac52a012580b5b64c02fd6d65",
+      "digest": "6b445194dc23ec1e97f65dda97f0ee6a7bd42fd1c2a1a486e502aa4ff93454a9",
+      "fingerprint": "9814ec086281554641f6d6beecc5e262bad6b61dbb7225c49ee8357ef5cf6fcb",
       "output": "pages/es--technologies--git.webp"
     },
     "pages/es--technologies--scrum.webp": {
       "baseDirectory": "public/og",
       "digest": "c4ae8a3efdf1fe735e187336a8fa24c4d5747d722c5d1a7f690dbb1dd990d4d9",
-      "fingerprint": "a07b612057bd11d47b94a726f7b0524b8cc6c422390163513df51e8133326ab2",
+      "fingerprint": "a3c7063f1d852636d00496b3a1bd1cd1b03c79fff1c2d43492d39499156c6179",
       "output": "pages/es--technologies--scrum.webp"
     },
     "pages/es--technologies--team-leadership.webp": {
       "baseDirectory": "public/og",
       "digest": "d62d0df742e3dc5603cc6b8152b8597e96b7324a2a896dff428779ea8d45193c",
-      "fingerprint": "7100d7eb06295dc5e5413b8f1644f3be12165f1c46e4335b71d34d95e216f0ce",
+      "fingerprint": "3939d812d9d76f54ab09456d09e203c0adcc46e58229849d6715d97d023b5253",
       "output": "pages/es--technologies--team-leadership.webp"
     },
     "pages/es--technologies--jest.webp": {
       "baseDirectory": "public/og",
       "digest": "ba5ee1a17e682e72287d041694723799172909611252cfff9c030f697e0749b5",
-      "fingerprint": "7444b2ba75ebff65c412cfe0fc60223fe90254d6512efa2d1e32a1d6365436b9",
+      "fingerprint": "8fffec44889307b25e3ab5caaddba6839b12baf70bd1883ea1daf7e6fa9b6754",
       "output": "pages/es--technologies--jest.webp"
     },
     "pages/es--technologies--storybook.webp": {
       "baseDirectory": "public/og",
       "digest": "e5394592d6fe79d3129905c4c7e65a1a78d9df4048f0d24c605149212884f4df",
-      "fingerprint": "595ea498ac625fb0d60b361ba5be3cdd892349f7c5c8849b69492fc6f11f7429",
+      "fingerprint": "0224bba8db6e3659d6824ea274970464d1081d4e9842fa73701c85f7c2b662ba",
       "output": "pages/es--technologies--storybook.webp"
     },
     "pages/es--technologies--rust.webp": {
       "baseDirectory": "public/og",
       "digest": "695d34ee14c28ae1a5076bef498615be2af1423fcea6c1075dce034f723992f6",
-      "fingerprint": "decb6161f2e8feb086098b98140f25b3856d4dcdb63e509e06bf02c775ac0e96",
+      "fingerprint": "93ba282b61845c232cce374b0ad6793bf930c223e8a38999b661a7ae53da40a4",
       "output": "pages/es--technologies--rust.webp"
     },
     "pages/es--technologies--localization.webp": {
       "baseDirectory": "public/og",
       "digest": "b241bc17fdcb65da49cf4120fecf045abe55b6bcd66bdb10bb9be8d9f1283b17",
-      "fingerprint": "cf420fd72c2c4bad5fc71cd7050077cbe00980be6b7887a5d7ac2fd81149bbfd",
+      "fingerprint": "c4757d05b18b90899b1c8cde9dda3d64c506c9625f502d1eb374777bf21dcac9",
       "output": "pages/es--technologies--localization.webp"
     },
     "pages/es--technologies--expo.webp": {
       "baseDirectory": "public/og",
       "digest": "263b5f8eacc5bfe1e924a8770f0b2822ccf7b112fc843e190b090b06240c30e7",
-      "fingerprint": "0daf7832e9535998ffcd85bc5c356735314f406f7df0d34dae48c8010eb7f949",
+      "fingerprint": "d0cf1520f55c2860cc0f25a94ba19e39a6da340955dc4b927dc30b27928573f4",
       "output": "pages/es--technologies--expo.webp"
     },
     "pages/es--technologies--react-native.webp": {
       "baseDirectory": "public/og",
       "digest": "56adaf8b47e55bc2c97cbc7255eae2872f1573d7784f8890a858ae4544e52258",
-      "fingerprint": "a1c2f7b2678a91d6468dc1c695817170fcb7975915161b0bfbc52f99e70025ff",
+      "fingerprint": "aa45b4ad5023b3bd8e94d1542aa9ce6674a644df52f10465d7980c9d626b0708",
       "output": "pages/es--technologies--react-native.webp"
     },
     "pages/es--technologies--docker.webp": {
       "baseDirectory": "public/og",
       "digest": "be133845d52a035699295fc9e937b8101ef040263b6d5fdd61cbc77cc5ad02b9",
-      "fingerprint": "5c530562ddb72bea0472f7c1d6556823c37804f6bd75addedf7e7ca5b6b74484",
+      "fingerprint": "8853ffe841e3c2a96a5b49f1b71a824b9e7a1e0fb8ca758fc713e8246cc5d82a",
       "output": "pages/es--technologies--docker.webp"
     },
     "pages/travel--colombia.webp": {
       "baseDirectory": "public/og",
       "digest": "52adf6e596ad9dee99770b75becf7515ae1ecd0e7fe6ede780b99a7b97998ec1",
-      "fingerprint": "331ba5646ea4d4bfb443dd2b66a148a5811b3b4b1af0a600dbd7aceb4113d55b",
+      "fingerprint": "a9c99c93ac378b6d21e9a3ca3f297e7d3514ca43183db2736d796b0afaff4eeb",
       "output": "pages/travel--colombia.webp"
     }
   },

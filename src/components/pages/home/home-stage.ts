@@ -5,6 +5,7 @@
  * is Lumen or CSS. Below 64rem, with reduced motion, or without JavaScript, the stage stays a
  * plain opening and the mosaic never loads.
  */
+import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
 import { gsap, ScrollTrigger } from '@/utils/scroll-trigger'
 
 const all = <T extends Element = HTMLElement>(selector: string, scope: ParentNode = document): T[] => [
@@ -109,7 +110,7 @@ const start = () => {
 
   const wrap = document.querySelector<HTMLElement>('[data-hero-pin]')
 
-  if (!wrap) return
+  if (!wrap || isMotionPaused()) return
 
   media = gsap.matchMedia()
   media.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
@@ -133,5 +134,16 @@ const start = () => {
   })
 }
 
+// A deep link or early scroll can reach the sheet before the desktop module arrives.
+// Keep that content in place when the pin adds its scroll distance above it.
+const sheet = document.querySelector('[data-home-content]')
+const topBeforePin = sheet?.getBoundingClientRect().top
+
+start()
+if (sheet && topBeforePin !== undefined && topBeforePin < window.innerHeight && window.scrollY > 0) {
+  window.scrollBy({ top: sheet.getBoundingClientRect().top - topBeforePin, behavior: 'instant' })
+}
+
 document.addEventListener('astro:page-load', start)
+onMotionToggle(start)
 document.addEventListener('astro:before-swap', stop)

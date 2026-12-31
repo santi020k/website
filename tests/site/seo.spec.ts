@@ -171,7 +171,7 @@ test.describe('SEO — meta tags', () => {
       {
         path: '/portfolio/xgames/',
         description:
-          'On contract, maintained and extended the official X Games platform for millions of fans while the new site launched, shipping geo-based live stream access and a Google Ad Manager integration.'
+          'On contract, I maintained and extended the official X Games platform for millions of fans, with geo-based live streams and Google Ad Manager.'
       },
       {
         path: '/blog/why-developer-experience-work-should-be-measured-like-product-work/',
@@ -207,15 +207,9 @@ test.describe('SEO — meta tags', () => {
     const title = await page.title()
 
     expect(title.length).toBeLessThanOrEqual(60)
-    await expect(page).toHaveTitle('Santiago Molina — Engineering Leader & Architect | santi020k')
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-      'content',
-      'Engineering Leader & Full-Stack Architect'
-    )
-    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
-      'content',
-      'Engineering Leader & Full-Stack Architect'
-    )
+    await expect(page).toHaveTitle('Santiago Molina — Lead Product Engineer | santi020k')
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Lead Product Engineer')
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Lead Product Engineer')
   })
 
   test('uses seoTitle only for the document title', async ({ page }) => {
@@ -232,7 +226,7 @@ test.describe('SEO — meta tags', () => {
     const priorityPages = [
       {
         path: '/',
-        title: 'Santiago Molina — Engineering Leader & Architect | santi020k'
+        title: 'Santiago Molina — Lead Product Engineer | santi020k'
       },
       {
         path: '/blog/flash-xteink-x4-international-firmware/',
@@ -268,7 +262,7 @@ test.describe('SEO — meta tags', () => {
       },
       {
         path: '/work/',
-        title: 'Santiago Molina — Engineering Leadership Work | santi020k'
+        title: 'Santiago Molina — Product Engineering Work | santi020k'
       },
       {
         path: '/blog/authentication-and-authorization-in-next-js-applications-with-supabase/',
@@ -550,7 +544,7 @@ test.describe('SEO — JSON-LD structured data', () => {
 
     expect(personSchema).toMatchObject({
       '@id': expect.stringMatching(/#person$/u),
-      jobTitle: expect.stringMatching(/\S/u),
+      jobTitle: 'Lead Product Engineer',
       name: 'Santiago Molina',
       url: 'https://santi020k.com/about/'
     })
@@ -561,9 +555,11 @@ test.describe('SEO — JSON-LD structured data', () => {
 
     expect(spanishPersonSchema).toMatchObject({
       '@id': expect.stringMatching(/#person$/u),
-      jobTitle: 'Líder de ingeniería y arquitecto full-stack',
+      jobTitle: 'Líder de ingeniería de producto',
       name: 'Santiago Molina',
-      url: 'https://santi020k.com/es/about/'
+      // Both languages describe the same @id, so they share its image and address.
+      image: expect.stringMatching(/^https:\/\/santi020k\.com\/_astro\/.+\.webp$/u),
+      url: 'https://santi020k.com/about/'
     })
   })
 
@@ -614,6 +610,24 @@ test.describe('SEO — JSON-LD structured data', () => {
     expect(articleSchema).toContain('"@id":"https://santi020k.com/#organization"')
     expect(articleSchema).toContain('"@id":"https://santi020k.com/#website"')
   })
+
+  for (const [path, title] of [
+    ['/resume/', 'Santiago Molina — Resume & CV | santi020k'],
+    ['/es/resume/', 'Santiago Molina — Currículum y trayectoria | santi020k'],
+    ['/speaking/', 'Santiago Molina — Technical Talks & Workshops | santi020k'],
+    ['/es/speaking/', 'Santiago Molina — Charlas y talleres técnicos | santi020k'],
+    ['/technologies/', 'Santiago Molina — Capabilities & Technologies | santi020k'],
+    ['/es/technologies/', 'Santiago Molina — Capacidades y tecnologías | santi020k']
+  ] as const) {
+    test(`${path} names Santiago in the title and carries breadcrumbs`, async ({ page }) => {
+      await page.goto(path)
+
+      await expect(page).toHaveTitle(title)
+      expect(await findSchema(page, 'BreadcrumbList')).toMatchObject({
+        itemListElement: [{ position: 1 }, { item: `https://santi020k.com${path}`, position: 2 }]
+      })
+    })
+  }
 
   test('blog post page includes breadcrumb structured data', async ({ page }) => {
     await page.goto('/blog/atomic-module-component-structure-for-react/')

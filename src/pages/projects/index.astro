@@ -149,6 +149,7 @@ const projectsListSchema = createProjectCollectionSchema(
       )}
     </Fragment>
     <StageIndex
+      mobileRows
       slot="aside"
       items={purposeGroups.map(group => ({
         count: group.projects.length,
@@ -163,10 +164,10 @@ const projectsListSchema = createProjectCollectionSchema(
       <span>{t('collection.fromDeveloperFoundationsToEverydayApps')}</span>
       <span>{t('project.personalCount', { count: projectCount })}</span>
     </Fragment>
-    <StageFan slot="scene" cards={stageCards} shape="window" />
+    <StageFan slot="scene" cards={stageCards} loadingPreview shape="window" />
   </MonoStage>
 
-  <div class="mono-sheet" data-mono-page-sheet data-mono-sheet data-mono-sheet-end data-projects-page>
+  <div class="mono-sheet" data-mono-page-sheet data-ui-curve data-ui-curve-end data-projects-page>
     {purposeGroups.map(group => (
       <section
         aria-labelledby={`${group.id}-heading`}

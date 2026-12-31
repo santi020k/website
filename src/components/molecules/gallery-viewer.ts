@@ -1,3 +1,4 @@
+import { showCoverSkeleton } from '@/components/atoms/cover-skeleton'
 import { getLocale, sharedTranslator } from '@/i18n'
 
 const t = sharedTranslator(() => getLocale(window.location.pathname))
@@ -32,16 +33,21 @@ class GalleryViewerElement extends HTMLElement {
     const ready = state === 'ready'
     const stage = viewport.querySelector<HTMLElement>('[data-ui-media-viewport-stage]')
 
-    if (ready && stage && this.#image?.naturalWidth && this.#image.naturalHeight) {
-      // Keep each image's fitted proportions; CSS caps tall captures to the dialog.
-      stage.style.aspectRatio = `${this.#image.naturalWidth} / ${this.#image.naturalHeight}`
+    if (stage && this.#image) {
+      // Cloned article figures carry their dimensions. Project previews supply the ratio in markup.
+      const width = ready ? this.#image.naturalWidth : this.#image.width
+      const height = ready ? this.#image.naturalHeight : this.#image.height
+
+      if (width && height) stage.style.aspectRatio = `${width} / ${height}`
     }
 
     viewport.dataset.disabled = String(!ready)
 
-    viewport.hidden = !ready
+    viewport.inert = !ready
 
-    help.hidden = !ready
+    viewport.hidden = state === 'failed'
+
+    help.hidden = state === 'failed'
 
     retry.hidden = state !== 'failed'
 
@@ -79,9 +85,9 @@ class GalleryViewerElement extends HTMLElement {
 
     this.#resetViewport()
 
-    this.#imageState('loading')
-
     this.#image = image
+
+    this.#imageState('loading')
 
     mount.replaceChildren(image)
 
@@ -92,6 +98,7 @@ class GalleryViewerElement extends HTMLElement {
     if (!assetSource && original) original.href = image.src
 
     if (image.complete) this.#imageState(image.naturalWidth === 0 ? 'failed' : 'ready')
+    else showCoverSkeleton(mount)
   }
 
   connectedCallback() {
@@ -129,29 +136,45 @@ class GalleryViewerElement extends HTMLElement {
     // Prepare before Lumen's trigger opens the native dialog and moves focus.
     opener.addEventListener('click', this.#prepareImage, { capture: true, signal })
 
-    retry.addEventListener('click', () => {
-      // Retry disappears while loading; keep focus on a stable modal control.
-      dialog.querySelector<HTMLButtonElement>('[data-ui-dialog-close]')?.focus()
+    retry.addEventListener(
+      'click',
+      () => {
+        // Retry disappears while loading; keep focus on a stable modal control.
+        dialog.querySelector<HTMLButtonElement>('[data-ui-dialog-close]')?.focus()
 
-      this.#prepareImage()
-    }, { signal })
+        this.#prepareImage()
+      },
+      { signal }
+    )
 
-    this.addEventListener('load', event => {
-      if (event.target === this.#image) this.#imageState('ready')
-    }, { capture: true, signal })
+    this.addEventListener(
+      'load',
+      event => {
+        if (event.target === this.#image) this.#imageState('ready')
+      },
+      { capture: true, signal }
+    )
 
-    this.addEventListener('error', event => {
-      if (event.target === this.#image) this.#imageState('failed')
-    }, { capture: true, signal })
+    this.addEventListener(
+      'error',
+      event => {
+        if (event.target === this.#image) this.#imageState('failed')
+      },
+      { capture: true, signal }
+    )
 
-    dialog.addEventListener('keydown', event => {
-      // This modal owns its shortcuts; do not open site search over the viewer.
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
+    dialog.addEventListener(
+      'keydown',
+      event => {
+        // This modal owns its shortcuts; do not open site search over the viewer.
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault()
 
-        event.stopPropagation()
-      }
-    }, { signal })
+          event.stopPropagation()
+        }
+      },
+      { signal }
+    )
 
     dialog.addEventListener('close', this.#resetViewport, { signal })
   }

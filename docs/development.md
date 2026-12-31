@@ -8,9 +8,9 @@ in [AGENTS.md](../AGENTS.md).
 
 The [Lumen integration guide](lumen-integration.md) maps the components in use, application-owned
 controllers, public styling contracts, and upgrade checks. The current site uses the `lumen7` catalog:
-`@santi020k/lumen`, `@santi020k/lumen-astro`, and `@santi020k/lumen-core` 6.0.0. The archived
-`apps/v5` keeps the `lumen5` catalog (5.3.0); the historical sites and motion studio retain the
-default 4.4.0 catalog.
+`@santi020k/lumen`, `@santi020k/lumen-astro`, and `@santi020k/lumen-core` 7.2.0, installed from
+the npm registry. The archived `apps/v5` keeps the `lumen5` catalog (5.3.0); the motion studio keeps
+the `motion` catalog (Lumen Astro 4.4.0).
 The integration guide records the upstream contracts and any remaining compatibility patch.
 
 Current pages share their components across English and Spanish (`/es/`). English remains the
@@ -149,13 +149,13 @@ article prose (`src/styles/prose.css`) loads only with the `Post` and `Projects`
 
 ## Git hooks
 
-[Quality CLI](https://github.com/santi020k/quality) 4.5.1, the version in `.quality-version`, powers
+[Quality CLI](https://github.com/santi020k/quality) 5.1.0, the version in `.quality-version`, powers
 repository Git hooks. Install it with the checksum-verifying installer, then mount the hooks:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/v4.5.1/install.sh \
-  | sh -s -- santi020k/quality v4.5.1
+  https://raw.githubusercontent.com/santi020k/quality/v5.1.0/install.sh \
+  | sh -s -- santi020k/quality v5.1.0
 pnpm run hooks:install
 ```
 
@@ -232,32 +232,45 @@ projects index and technology archives share the editorial gallery.
 `pnpm run generate:cv` builds the site and regenerates résumé downloads after UI or dependency
 changes. Do not edit generated files by hand.
 
-The next release is consolidated on `release/v5.3.0`. Production publishing follows the reviewed
+The next release is consolidated on `release/v6.4.0`. Production publishing follows the reviewed
 GitHub workflow from `main`; local validation and integration are separate from remote merge,
 Cloudflare deployment, and production smoke checks. See the
 [deployment runbook](deployment.md) for releases, protected checks, and rollback.
 The [release checklist](release-checklist.md) lists the remaining publication gates.
 
-## Affected static checks
+## Incremental CI
 
-Ordinary pull requests limited to current `src/` files run the workspace lint (one pawl pass
-covers every app), current-site types, every unit and motion test, spelling,
-Markdown/content/CV checks and scope regressions. Historical application type checks stay in
-the full lane.
-Production builds still include every historical site, assembly and audits;
-browser and Lighthouse validation remain unchanged. Shared packages, assets,
-configuration and unknown files select all checks. Release branches, pushes,
-manual runs and missing Git history select full validation.
+Keep **Quality gate** required. No settings change is needed. The first run establishes
+a baseline. On later pushes, Quality checks the same workflow, pull request, head repository,
+branch and base commit. It compares each successful ancestor from the past four hours with
+the new head. Each browser shard supplies its own evidence. A skipped job supplies no
+evidence. An unavailable API, incomplete comparison, changed base or unknown path costs a
+fresh run. Add `ci:full` before pushing or dispatch CI manually for a full check.
 
-`CI_BASE_SHA=<base> pnpm ci:check` compares the merge base and local changes;
-`pnpm ci:check --full` runs `verify:quality`. `pnpm verify:full` retains complete
-release coverage. Revert the selector or use these full commands for recovery.
+`quality impact plan --base origin/main` shows the cumulative scope. Static checks and the
+dependency audit stay fresh. Ordinary documentation-only pull requests run the shorter
+lint, spelling and workflow suite. Release branches keep full static checks. The separate
+incremental plan uses the same graph for the build, browser tests and Lighthouse. After a
+site change passes, a documentation fix can reuse all three. A Playwright edit runs all shards.
+A failed shard retries independently with a new build and can reuse Lighthouse. Each selected
+consumer downloads only the current run's artifact. Publication and scheduled jobs stay fresh.
 
-A local Node 24 benchmark at `e4ed4ca1` compared a current-site source edit in
-separate fixtures with remote caching disabled. The cold pair was 259.30 seconds
-full versus 95.79 seconds affected (63.1% lower). Two alternating warm pairs were
-373.59/102.00 and 270.36/78.93 seconds full/affected; their medians were
-321.98/90.46 seconds (71.9% lower). Full-run timings varied with host load.
-These samples measure only the static lane, exclude installation, and predate
-the subsequent article scroll-cue and Projects integration. They do not predict
-hosted CI duration or savings for the unchanged build, Lighthouse, and browser jobs.
+Run the offline integration fixture with the standalone module from the Quality commit
+pinned in `build.yml`. Run the remaining commands on a clean release commit with Node 24.
+
+```sh
+node scripts/js/incremental-ci.node-test.mjs /path/to/quality/crates/quality-cli/templates/incremental-ci.mjs
+quality ci parity
+quality release doctor --pr 123
+quality ci diagnose --pr 123
+out=$(mktemp -d)
+result=0
+quality release validate --full --repeat 2 --jobs 1 --environment "$(node -p 'process.platform + process.arch + process.version')" \
+  --history "$out/history.json" --format json > "$out/validation.json" || result=$?
+quality ci flaky --history "$out/history.json" --format json > "$out/flaky.json" || result=1
+test "$result" = 0
+```
+
+Replace 123 with the release pull request number. Parity compares local pins. The doctor
+checks the hosted gates. Repeated validation samples CI contracts and impact selection.
+Keep reports outside the checkout and run `pnpm verify:full` for full release coverage.

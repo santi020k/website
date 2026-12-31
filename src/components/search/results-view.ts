@@ -1,8 +1,10 @@
+import { SKELETON_DELAY_MS, showCoverSkeleton } from '@/components/atoms/cover-skeleton'
 import { getLocale, localizePath } from '@/i18n'
 import type { SearchIndexEntry } from '@/types/search'
+import { prefersReducedMotion } from '@/utils/motion-preference'
 
 import { t } from './copy'
-import { getResultLinks, prefersReducedMotion, setStatusMessage } from './dom'
+import { getResultLinks, setStatusMessage } from './dom'
 
 /** DOM rendering for the search results list. The controller owns state; these only draw it. */
 
@@ -56,7 +58,7 @@ export const describeResultAt = (results: HTMLElement, index: number, total: num
   return t('shared.titlePositionOfTotal', { title, position: index + 1, total })
 }
 
-export const renderRecoveryCard = (results: HTMLElement, kind: 'empty' | 'idle' | 'error') => {
+export const renderSearchState = (results: HTMLElement, kind: 'empty' | 'idle' | 'error' | 'loading') => {
   const template = document.querySelector(`[data-site-search-${kind}-template]`)
 
   if (template instanceof HTMLTemplateElement) results.replaceChildren(template.content.cloneNode(true))
@@ -75,7 +77,7 @@ export const renderEmptyState = (
   const items = hasRecentSearches ? recentSearches : popularTopics
 
   if (items.length === 0) {
-    renderRecoveryCard(results, 'idle')
+    renderSearchState(results, 'idle')
 
     setStatusMessage(t('shared.typeAtLeastTwoCharactersTo'))
 
@@ -127,9 +129,7 @@ export const renderEmptyState = (
 
   li.appendChild(chips)
 
-  results.innerHTML = ''
-
-  results.appendChild(li)
+  results.replaceChildren(li)
 
   setStatusMessage(t('shared.countHeadingAvailable', { count: items.length, heading: heading.toLowerCase() }))
 }
@@ -145,7 +145,7 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
 
   a.setAttribute('data-site-search-result', '')
 
-  const thumbHost = document.createElement('span')
+  const thumbHost = document.createElement('div')
 
   thumbHost.setAttribute('data-site-search-thumb-frame', '')
 
@@ -218,6 +218,7 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
     picture.appendChild(img)
 
     thumbHost.append(placeholder, picture)
+    showCoverSkeleton(thumbHost)
   } else {
     const ph = document.createElement('span')
 
@@ -291,20 +292,15 @@ export const appendResult = (results: HTMLElement, e: SearchIndexEntry, descript
 }
 
 export const renderLoadingState = (results: HTMLElement, message: string) => {
-  results.innerHTML = `
-      <li class="
-        site-search-hint flex flex-col items-center justify-center gap-3
-        px-4 py-8 text-center
-      ">
-        <span class="relative flex h-8 w-8">
-          <span class="absolute inset-0 rounded-full border-2 border-line/30"></span>
-          <span
-            class="absolute inset-0 animate-spin rounded-full border-2 border-brand/60 border-t-transparent motion-reduce:animate-none"
-          ></span>
-        </span>
-        <span class="text-sm text-ink-soft" data-site-search-loading-label></span>
-      </li>
-    `
+  // Keep the same rows through keystrokes and the switch from index to article text.
+  if (!results.querySelector('[data-search-skeleton]')) {
+    renderSearchState(results, 'loading')
+
+    const rows = results.querySelector('[data-search-skeleton]')
+
+    // Reserve space immediately, but skip the dots entirely for fast responses.
+    window.setTimeout(() => rows?.classList.remove('invisible'), SKELETON_DELAY_MS)
+  }
 
   const label = results.querySelector('[data-site-search-loading-label]')
 

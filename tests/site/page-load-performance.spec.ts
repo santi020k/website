@@ -116,8 +116,7 @@ test('primary pages are prefetched only after the page has loaded and painted', 
   await expect(page.locator('a[data-warm-prefetch][href="/travel/"]')).toHaveCount(0)
 
   // A prefetch appears in the resource timeline once its response has arrived. The header's
-  // warmed links name the primary pages: Astro fetches them with <link rel="prefetch"> where the
-  // engine supports it and with a low-priority fetch in WebKit, which has no link prefetch.
+  // warmed links name the primary pages fetched at low priority.
   const timing = () =>
     page.evaluate(() => {
       const navigation = performance

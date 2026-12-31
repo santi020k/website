@@ -23,21 +23,25 @@ export interface ResultFigure {
   to: number
 }
 
+/** A whole number, with its thousands grouped as in "13,000" or the Spanish "13.000". */
+const wholeNumber = String.raw`(?:[1-9]\d{0,2}(?:[.,]\d{3})+(?!\d)|\d+)`
+const figurePattern = new RegExp(`(${wholeNumber})([%+]?)`, 'gu')
+const rangePattern = new RegExp(String.raw`\b(?:from|de)\s+${wholeNumber}%?\s+(?:to|a)\s+\d`, 'u')
+
 /**
  * The number inside a written result, so it can be set large beside its sentence:
  * "from 35 to 98" counts from 35 to 98, "40% better API performance" from 0 to 40%.
  * Results without a number have no figure.
  */
 export const getResultFigure = (result: string | undefined): ResultFigure | undefined => {
-  const numbers = [...(result ?? '').matchAll(/(\d+)([%+]?)/gu)].map(([, value = '', suffix = '']) => ({
+  const numbers = [...(result ?? '').matchAll(figurePattern)].map(([, value = '', suffix = '']) => ({
     suffix,
-    value: Number(value)
+    value: Number(value.replace(/[.,]/gu, ''))
   }))
   const [first, second] = numbers
 
   if (!first) return undefined
-  if (second && /\b(?:from|de)\s+\d+%?\s+(?:to|a)\s+\d/u.test(result ?? ''))
-    return { from: first.value, suffix: second.suffix, to: second.value }
+  if (second && rangePattern.test(result ?? '')) return { from: first.value, suffix: second.suffix, to: second.value }
 
   return { from: 0, suffix: first.suffix, to: first.value }
 }

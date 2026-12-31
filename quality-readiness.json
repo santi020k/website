@@ -1,0 +1,23 @@
+[
+  {
+    "schema_version": 1,
+    "workflow": { "name": "CI", "path": ".github/workflows/build.yml", "event": "pull_request" },
+    "max_evidence_age_hours": 4,
+    "jobs": [
+      { "name": "Quality impact plan", "rerun": ["node", "--test", "scripts/js/quality-impact.node-test.mjs"] },
+      { "name": "Static checks", "needs": ["Quality impact plan"], "rerun": ["pnpm", "run", "verify:quality"] },
+      { "name": "Quality gate", "needs": ["Quality impact plan", "Static checks"], "hosted_only": true }
+    ],
+    "tools": [
+      { "name": "node", "version": "24", "compare": "major" },
+      { "name": "pnpm", "version": "12.30.1", "compare": "exact" },
+      { "name": "quality", "version": "5.1.0", "compare": "exact" }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "workflow": { "name": "PR Title", "path": ".github/workflows/pr-title.yml", "event": "pull_request" },
+    "max_evidence_age_hours": 4,
+    "jobs": [{ "name": "PR title", "hosted_only": true }]
+  }
+]

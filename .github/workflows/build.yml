@@ -1,4 +1,5 @@
 name: CI
+run-name: Check website · ${{ github.event.pull_request.number && format('PR {0}', github.event.pull_request.number) || github.ref_name }} · base ${{ github.event.pull_request.base.sha }}
 
 on:
   pull_request:
@@ -15,10 +16,14 @@ permissions:
   contents: read
 
 jobs:
-  impact:
-    name: Quality impact shadow
+  plan:
+    name: Quality impact plan
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.reuse.outputs.matrix }}
+      jobs: ${{ steps.selection.outputs.jobs }}
+      site: ${{ steps.plan.outputs.production-build }}
     steps:
       - name: Check out committed source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -26,7 +31,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
       - name: Set up Node.js for impact regression tests
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -38,6 +43,8 @@ jobs:
       # setup is missing. The exceptions in quality.yml cover only archived Lumen pins.
       - name: Check the santi020k tool stack
         run: quality stack check
+      - name: Check matrix retries offline
+        run: quality ci incremental test --fixtures .github/matrix-retries.json
       - name: Lint workflows
         env:
           ACTIONLINT_VERSION: 1.7.12
@@ -50,17 +57,29 @@ jobs:
           mkdir -p "$RUNNER_TEMP/actionlint"
           tar -xzf "$archive" -C "$RUNNER_TEMP/actionlint" actionlint
           PATH="$RUNNER_TEMP/actionlint:$PATH" quality check --only actionlint --format github
-      - name: Plan committed revision without replacing required checks
+      # Manual runs and release pull requests select everything. So do shared configuration, paths
+      # that quality-impact.json does not know and history that Git cannot read.
+      - name: Plan the checks this change affects
+        id: plan
         env:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CI_HEAD_REF: ${{ github.head_ref }}
+          CI_FULL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
         run: |
-          if [[ -z "$CI_BASE_SHA" || "$CI_HEAD_REF" == release/* ]]; then
-            quality impact plan --full --format json > quality-impact-plan.json
-          else
-            quality impact plan --base "$CI_BASE_SHA" --head HEAD --comparison merge-base --format json > quality-impact-plan.json
+          args=(--full)
+          if [[ -n "$CI_BASE_SHA" && "$CI_HEAD_REF" != release/* && "$CI_FULL" != true ]]; then
+            args=(--base "$CI_BASE_SHA" --head HEAD --comparison merge-base)
           fi
-      - name: Upload shadow plan
+          quality impact plan "${args[@]}" --github-output --format json > quality-impact-plan.json
+      - name: Check prior successes on this pull request
+        id: reuse
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+      - name: Include the build for every selected consumer
+        id: selection
+        env:
+          JOBS: ${{ steps.reuse.outputs.jobs }}
+        run: node scripts/js/ci-selection.mjs "$JOBS" >> "$GITHUB_OUTPUT"
+      - name: Upload the plan
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quality-impact-plan-${{ github.sha }}-${{ github.run_attempt }}
@@ -70,11 +89,16 @@ jobs:
 
   static:
     name: Static checks
+    needs: plan
     runs-on: ubuntu-latest
     # Lint, type checks and tests cover the current site, the v5 archive and the motion studio.
     timeout-minutes: 45
+    env:
+      TURBO_CACHE: ${{ github.event_name == 'pull_request' && 'local:rw,remote:r' || 'local:rw,remote:rw' }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     steps:
-      # A blobless clone keeps the full commit graph for change detection without
+      # A blobless clone keeps the full commit graph, which Astro Doctor compares, without
       # downloading every historical image; Git fetches older file contents on demand.
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -83,15 +107,9 @@ jobs:
           filter: blob:none
           persist-credentials: false
 
-      - name: Detect build-affecting changes
-        id: changes
-        run: node scripts/js/ci-scope.mjs
-        env:
-          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-
+      # Only an explicit false skips checks, so a missing plan still runs them.
       - name: Run Astro Doctor on the changed code
-        if: steps.changes.outputs.full == 'true' && github.event_name == 'pull_request'
+        if: needs.plan.outputs.site != 'false' && github.event_name == 'pull_request'
         uses: santi020k/astro-doctor@49c118c4498b8c94b4ea7193e53719cad418c6fe # v2.0.0
         with:
           comment: "false"
@@ -99,23 +117,20 @@ jobs:
           fail-on: warning
 
       - name: Set up pnpm workspace
-        if: steps.changes.outputs.checks == 'true'
-        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
           # Archive and motion lint and type-check results are Turbo tasks; an unchanged
           # app replays its recorded result instead of running again.
-          task-cache-path: .turbo/cache
+          task-cache-path: ${{ (env.TURBO_TOKEN == '' || env.TURBO_TEAM == '') && '.turbo/cache' || '' }}
           task-cache-key: static
 
       # `test:ci` runs `quality stack check` to hold the archived Lumen pins.
       - name: Set up Quality
-        if: steps.changes.outputs.checks == 'true'
-        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
 
       - name: Bind task cache to the resolved runtime
-        if: steps.changes.outputs.checks == 'true'
         shell: bash
         run: |
           node_version="$(node --version)"
@@ -124,30 +139,31 @@ jobs:
           echo "QUALITY_TASK_RUNTIME=$node_version-$pnpm_version-$platform" >> "$GITHUB_ENV"
 
       - name: Check documentation
-        if: steps.changes.outputs.checks == 'true' && steps.changes.outputs.full != 'true'
-        run: pnpm run test:ci && pnpm run spellcheck && pnpm run lint:md
+        if: needs.plan.outputs.site == 'false'
+        run: pnpm run test:ci && pnpm run spellcheck && pnpm run lint && pnpm run lint:md
 
       - name: Run static checks and unit tests
-        if: steps.changes.outputs.full == 'true'
-        run: pnpm run ci:check
+        if: needs.plan.outputs.site != 'false'
+        run: pnpm run verify:quality
         env:
-          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           # Catch accidental local-time getters and parsing behind UTC.
           TZ: America/Bogota
 
       - name: Audit dependencies
-        if: steps.changes.outputs.full == 'true'
         run: pnpm run audit
 
   # The build runs beside the static checks; browser tests and Lighthouse wait only for it.
   build:
     name: Production build
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).build
     runs-on: ubuntu-latest
     # The assembled build compiles the current site, the v5 archive and the motion studio, and unpacks the frozen v1–v4 builds.
     timeout-minutes: 45
-    outputs:
-      full: ${{ steps.changes.outputs.full }}
+    env:
+      TURBO_CACHE: ${{ github.event_name == 'pull_request' && 'local:rw,remote:r' || 'local:rw,remote:rw' }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     steps:
       # Page dates come from Git history, so keep the full commit graph without old blobs.
       - name: Check out source
@@ -157,22 +173,13 @@ jobs:
           filter: blob:none
           persist-credentials: false
 
-      - name: Detect build-affecting changes
-        id: changes
-        run: node scripts/js/ci-scope.mjs
-        env:
-          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-
       - name: Set up pnpm workspace
-        if: steps.changes.outputs.full == 'true'
-        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
 
       - name: Bind task cache to the resolved runtime
-        if: steps.changes.outputs.full == 'true'
         shell: bash
         run: |
           node_version="$(node --version)"
@@ -181,7 +188,7 @@ jobs:
           echo "QUALITY_TASK_RUNTIME=$node_version-$pnpm_version-$platform" >> "$GITHUB_ENV"
 
       - name: Restore archive task cache
-        if: steps.changes.outputs.full == 'true'
+        if: env.TURBO_TOKEN == '' || env.TURBO_TEAM == ''
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: .turbo/cache
@@ -192,7 +199,6 @@ jobs:
       # OG images and .og-cache.json are tracked, so builds use the checked-out
       # copies. Restoring an Actions cache would overwrite the pull request's files.
       - name: Cache Astro image transformations
-        if: steps.changes.outputs.full == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
@@ -204,7 +210,6 @@ jobs:
             astro-images-v2-${{ runner.os }}-
 
       - name: Build production site
-        if: steps.changes.outputs.full == 'true'
         run: pnpm run build
         env:
           PUBLIC_IS_CI: true
@@ -212,7 +217,6 @@ jobs:
           TZ: Asia/Tokyo
 
       - name: Upload the production build
-        if: steps.changes.outputs.full == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: production-build
@@ -225,14 +229,13 @@ jobs:
   # stays well inside its timeout. Every shard previews the same build the build job produced.
   browser:
     name: Browser tests (${{ matrix.shard }}/6)
-    needs: build
-    if: needs.build.outputs.full == 'true'
+    needs: [plan, build]
+    if: fromJSON(needs.plan.outputs.jobs).browser
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix)['browser'] }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -240,7 +243,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -267,6 +270,8 @@ jobs:
         env:
           # Standard public runners have four vCPUs; the preview server shares them.
           PW_WORKERS: "2"
+          # Match the production build when the calendar year changes.
+          TZ: Asia/Tokyo
 
       - name: Upload browser diagnostics on failure
         if: failure()
@@ -282,8 +287,8 @@ jobs:
 
   lighthouse:
     name: Lighthouse
-    needs: build
-    if: needs.build.outputs.full == 'true'
+    needs: [plan, build]
+    if: fromJSON(needs.plan.outputs.jobs).lighthouse
     runs-on: ubuntu-latest
     # Use the full audit's three samples per route. A cold runner can skew the first sample.
     timeout-minutes: 30
@@ -294,7 +299,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version: 24.x
@@ -318,42 +323,15 @@ jobs:
           include-hidden-files: true
           retention-days: 7
 
-  # Branch protection requires this job. It passes only when every job the change
-  # selected succeeded; documentation-only changes skip the build-dependent jobs.
   quality:
     name: Quality gate
-    needs: [impact, static, build, browser, lighthouse]
+    needs: [plan, static, build, browser, lighthouse]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Require every selected check
-        env:
-          IMPACT_RESULT: ${{ needs.impact.result }}
-          STATIC_RESULT: ${{ needs.static.result }}
-          BUILD_RESULT: ${{ needs.build.result }}
-          BROWSER_RESULT: ${{ needs.browser.result }}
-          LIGHTHOUSE_RESULT: ${{ needs.lighthouse.result }}
-          FULL_BUILD: ${{ needs.build.outputs.full }}
-        run: |
-          status=0
-          for job in "impact:$IMPACT_RESULT" "static:$STATIC_RESULT" "build:$BUILD_RESULT" "browser:$BROWSER_RESULT" "lighthouse:$LIGHTHOUSE_RESULT"; do
-            result=${job#*:}
-            echo "${job%%:*}: $result"
-            if [[ "$result" != success && "$result" != skipped ]]; then
-              echo "::error::The ${job%%:*} job finished with: $result"
-              status=1
-            fi
-          done
-          if [[ "$IMPACT_RESULT" != success || "$STATIC_RESULT" != success || "$BUILD_RESULT" != success ]]; then
-            echo "::error::Impact planning, static checks and the build must succeed."
-            status=1
-          fi
-          if [[ "$FULL_BUILD" != true && "$FULL_BUILD" != false ]]; then
-            echo "::error::The build selection output is missing or invalid."
-            status=1
-          elif [[ "$FULL_BUILD" == true && ( "$BROWSER_RESULT" != success || "$LIGHTHOUSE_RESULT" != success ) ]]; then
-            echo "::error::Selected browser tests and Lighthouse must succeed."
-            status=1
-          fi
-          exit "$status"
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        with:
+          command: gate
+          needs: ${{ toJSON(needs) }}

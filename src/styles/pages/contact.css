@@ -859,6 +859,15 @@
   cursor: pointer;
 }
 
+/* The dots take the arrow's place while WhatsApp opens, so the pill keeps its width. */
+[data-intake-submit] [data-intake-progress] {
+  --ui-dot-status-size: 1em;
+}
+
+[data-intake-submit] :is([data-arrow-exchange], [data-intake-progress])[hidden] {
+  display: none;
+}
+
 [data-intake-notes] {
   display: grid;
   flex: 1 1 16rem;
@@ -1159,4 +1168,9 @@
 /* Phones hyphenate headings (partials/base.css); poster titles are sized to fit their longest word. */
 [data-mono-stage-title] {
   hyphens: manual;
+}
+
+/* Keep both faces above the curved sheet in the square father and son portrait. */
+[data-stage-fan="photo"] [data-lead] img {
+  aspect-ratio: 1;
 }

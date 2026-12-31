@@ -52,6 +52,19 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
         </span>
       </span>
     </Button>
+    {variant === 'reel' && (
+      <button
+        aria-label={t('home.film.pausePreview')}
+        data-film-loop-toggle
+        data-pause-label={t('home.film.pausePreview')}
+        data-play-label={t('home.film.playPreview')}
+        hidden
+        type="button"
+      >
+        <span data-film-loop-pause><Icon name="pause" class="size-4" /></span>
+        <span data-film-loop-play><Icon name="play" class="size-4" /></span>
+      </button>
+    )}
   </div>
   <noscript><details><summary>{t('home.film.transcriptLabel')}</summary><p>{t('home.film.transcript')}</p></details></noscript>
   <template data-film-tracks>
@@ -172,6 +185,32 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
   home-product-film[data-variant='reel'] [data-film-trigger]:is(:hover, :focus-visible) [data-film-control] { border-color: transparent; background: hsl(var(--brand-solid)); }
   home-product-film[data-variant='reel'] [data-film-trigger]:is(:hover, :focus-visible) [data-film-play] { background: #fff; color: hsl(var(--brand-solid)); }
   home-product-film[data-variant='reel'] [data-film-stage] > [data-film-trigger]:focus-visible { outline-color: #fff; outline-offset: -0.5rem; }
+  /* The silent preview's pause sits in the frame's corner, above the control that opens the film. */
+  [data-film-loop-toggle] {
+    z-index: 2;
+    grid-area: 1 / 1;
+    place-self: start end;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0.75rem;
+    padding: 0;
+    border: 1px solid hsl(0 0% 100% / 0.18);
+    border-radius: 50%;
+    background: hsl(258 41% 8% / 0.78);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(14px) saturate(1.2);
+    transition: background-color 320ms ease, border-color 320ms ease, color 320ms ease;
+  }
+  [data-film-loop-toggle][hidden] { display: none; }
+  [data-film-loop-toggle] :global(svg) { fill: currentColor; }
+  [data-film-loop-toggle]:is(:hover, :focus-visible) { border-color: #fff; background: #fff; color: var(--color-mono-night); }
+  [data-film-loop-toggle]:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  [data-film-loop-toggle] > span { display: grid; }
+  [data-film-loop-toggle]:not([data-paused]) [data-film-loop-play],
+  [data-film-loop-toggle][data-paused] [data-film-loop-pause] { display: none; }
   @media (width < 40rem) {
     home-product-film[data-variant='reel'] [data-film-control] { padding: 0.3125rem 1rem 0.3125rem 0.3125rem; }
     home-product-film[data-variant='reel'] [data-film-play] { width: 2.5rem; height: 2.5rem; }
@@ -431,6 +470,7 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
   }
   @media (prefers-reduced-motion: reduce) {
     [data-film-control],
+    [data-film-loop-toggle],
     home-product-film[data-variant='reel'] [data-film-control],
     home-product-film[data-variant='reel'] [data-film-play],
     [data-film-exit] :global(button),
@@ -443,7 +483,7 @@ const clock = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`
   }
   @media (forced-colors: active) {
     [data-film-control] { border-color: ButtonText; }
-    [data-film-play] { border: 1px solid ButtonText; }
+    [data-film-play], [data-film-loop-toggle] { border: 1px solid ButtonText; }
     [data-film-screen] { outline: 1px solid CanvasText; }
     [data-film-chapters] button::before { background: CanvasText; }
     [data-film-chapters] button::after { background: Highlight; }

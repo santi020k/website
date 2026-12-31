@@ -1,0 +1,37 @@
+---
+title: "What goes into a Lumen Dots share link?"
+description: "Hide the fireflies in Dot Studio, share the scene and open it again. Where they end up explains why I built two ways to save the same work."
+publishDate: "2026-12-31"
+coverImage:
+  alt: "A stack of ivory tiles and a single glass tile each carry a ring of violet dots."
+  src: "./cover.webp"
+tags: ["developer-tools", "frontend", "javascript"]
+postType: "Guide"
+---
+
+I turned off the fireflies behind the word *Aurora*, copied a link and opened it in a fresh tab. The sky was still there. When I opened the layers panel to turn the fireflies back on, the switch was gone.
+
+That’s the difference between sharing a scene and saving a project in [Lumen Dots](/portfolio/lumen-dots/). You can see it for yourself in about a minute.
+
+## Try it with Northern Lights
+
+1. Open [Northern Lights in Dot Studio](https://dots.santi020k.com/studio/?preset=northern-lights). Under **Layers**, you’ll find two backgrounds, **Fireflies** and **Polar sky**.
+2. Select **Fireflies**, choose **Hide** and close the panel.
+3. Open the folder menu and choose **Save project**. Keep the downloaded file.
+4. Select **Share** and open the copied link in a new tab. Look under **Layers** again.
+
+The shared scene has one background left. Now use **Open project** in the folder menu to load the file you saved. **Fireflies** is back in the list, still hidden. Select it and choose **Show** to bring the lights back.
+
+## What the two copies remember
+
+I wanted to be able to send someone a quieter version of the scene without throwing away the version I was still trying out. Saving the project keeps the layer names, visibility and locks. Sharing leaves out hidden layers altogether.
+
+You can see the difference in the data. In the project file I downloaded, the Fireflies layer contains the text `name=Fireflies&hidden=1`. The shared scene has no entry for that layer. That’s why there’s no switch to turn it back on.
+
+Dot Studio puts the scene data after the `#` in the link. The browser leaves that part out of the request it sends to the server, but anyone with the full link can read it. That includes points sampled from images and drawings. I keep sensitive work in a local project file.
+
+## Put the scene on a page
+
+Paste the whole link into the [web guide](https://dots.santi020k.com/docs/web/), select **Preview scene**, then **Copy JavaScript**. The snippet uses `mountDots` from `@santi020k/lumen-dots`, a standalone package with no dependencies. It runs the same renderer as the dot components in [Lumen UI](/portfolio/lumen-ui/).
+
+The preview gives you a useful check before you publish. If you decide the page needs the fireflies after all, reopen the project, show the layer and copy a fresh link. The first link still opens the quiet sky.

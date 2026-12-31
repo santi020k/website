@@ -1,0 +1,21 @@
+{
+  "baseFromRunName": true,
+  "workflow": "build.yml",
+  "impact": "quality-impact.json",
+  "jobs": {
+    "static": { "name": "Static checks", "node": "documentation", "fresh": true },
+    "build": { "name": "Production build", "paths": ["src/**", "public/**", "apps/v5/**", "apps/motion/**"] },
+    "browser": {
+      "lanes": {
+        "shard1": { "name": "Browser tests (1/6)", "matrix": { "shard": 1 } },
+        "shard2": { "name": "Browser tests (2/6)", "matrix": { "shard": 2 } },
+        "shard3": { "name": "Browser tests (3/6)", "matrix": { "shard": 3 } },
+        "shard4": { "name": "Browser tests (4/6)", "matrix": { "shard": 4 } },
+        "shard5": { "name": "Browser tests (5/6)", "matrix": { "shard": 5 } },
+        "shard6": { "name": "Browser tests (6/6)", "matrix": { "shard": 6 } }
+      },
+      "node": "browser"
+    },
+    "lighthouse": { "name": "Lighthouse", "node": "lighthouse" }
+  }
+}

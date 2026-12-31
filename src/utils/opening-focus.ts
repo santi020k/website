@@ -8,8 +8,8 @@
  * and finishing one would hold it at its end for the rest of the page, so they are left alone.
  *
  * Pointer focus is left alone: finishing an entrance under a press would move the target between
- * the press and the release, and the click would miss it (see reveal-press.ts). Lumen's own scroll
- * reveals already finish when focus enters them.
+ * the press and the release, and the click would miss it. Lumen's own scroll
+ * reveals already distinguish keyboard and pointer focus.
  */
 /** The part of a Web Animation this reads; `animationName` marks a CSS animation. */
 export interface EntranceAnimation {

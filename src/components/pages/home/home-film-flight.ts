@@ -4,6 +4,8 @@
  * frame take over. The dialog stays modal until the film lands, because browsers without `overlay`
  * transitions (Safari, Firefox) drop a closed dialog from the top layer at once.
  */
+import { prefersReducedMotion } from '@/utils/motion-preference'
+
 interface Box {
   left: number
   top: number
@@ -66,9 +68,7 @@ export class FilmFlight {
   }
 
   static get allowed() {
-    return (
-      typeof Element.prototype.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
+    return typeof Element.prototype.animate === 'function' && !prefersReducedMotion()
   }
 
   /** Settles once the film is in place, or as soon as a close interrupts it. */

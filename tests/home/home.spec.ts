@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
+import { YEARS_OF_EXPERIENCE } from '../../src/site.config'
 import { expectNoUnexpectedAccessibilityViolations } from '../helpers/accessibility'
 import { shouldRunVisualSnapshots, visualSnapshotSkipReason } from '../helpers/visual-regression'
 
@@ -27,12 +28,13 @@ test('homepage has branded search metadata and main sections', async ({ page }) 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
-  await expect(page).toHaveTitle('Santiago Molina — Engineering Leader & Architect | santi020k')
+  await expect(page).toHaveTitle('Santiago Molina — Lead Product Engineer | santi020k')
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
     /Santiago Molina, known online as santi020k/
   )
   await expect(page.getByText(/Hey, I’m Santiago/)).toBeVisible()
+  await expect(page.locator('[data-mono-hero-description]')).toContainText('Lead Product Engineer')
 
   const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents()
   const homePageSchema = structuredData.find(schema => schema.includes('"@type":"WebPage"'))
@@ -75,7 +77,7 @@ test('homepage presents four readable impact measures', async ({ page }) => {
   await page.goto('/')
 
   const stats = page.locator('#home-stats > li')
-  const values = ['12+', '16', '-75%', '100+']
+  const values = [YEARS_OF_EXPERIENCE, '16', '60%', '100+']
 
   await expect(stats).toHaveCount(4)
   for (const [index, value] of values.entries()) {
@@ -88,7 +90,7 @@ test('homepage presents four readable impact measures', async ({ page }) => {
   await expect(stats).toContainText([
     'Years building',
     'People, one team',
-    'Release cycle time',
+    'Faster deployments',
     'People learning together'
   ])
 })

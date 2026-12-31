@@ -3,9 +3,9 @@ name: Link check
 # Linked sites move, close, or go private, and the build cannot notice: audit:pages only checks
 # links between this site's own pages. Once a week this reads every page in the production
 # sitemap, checks the links that leave santi020k.com, and keeps one issue open while any are broken.
-'on':
+"on":
   schedule:
-    - cron: '23 13 * * 1'
+    - cron: "23 13 * * 1"
   workflow_dispatch: {}
 
 concurrency:
@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: List production pages from the sitemap
         run: |
+          # Without pipefail a failed download would leave an empty list that still passes.
+          set -o pipefail
           locations() { grep -o '<loc>[^<]*</loc>' | sed -e 's#<loc>##' -e 's#</loc>##'; }
           curl --fail --silent --show-error --max-time 30 https://santi020k.com/sitemap-index.xml | locations > sitemaps.txt
           while read -r sitemap; do

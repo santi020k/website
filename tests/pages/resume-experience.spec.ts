@@ -113,6 +113,10 @@ for (const theme of ['light', 'dark'] as const) {
 test('Resume print keeps inline roles and a compact impact list', async ({ page }) => {
   await page.goto('/resume/')
   await page.emulateMedia({ media: 'print' })
+  const products = page.locator('[data-resume-products]')
+  await expect(products).toBeVisible()
+  await expect(products.getByRole('link')).toHaveText(['RoadScore', 'PostLens', 'Lumen UI'])
+  await expect(products.getByRole('link').first()).toHaveAttribute('href', 'https://santi020k.com/portfolio/roadscore/')
   const skills = page.locator('[data-resume-skills]')
 
   await expect(skills.locator(':scope > div')).toHaveCount(5)
@@ -127,9 +131,10 @@ test('Resume print keeps inline roles and a compact impact list', async ({ page 
     await expect(entry.locator('[data-resume-role-separator]')).toBeVisible()
     await expect(entry.locator('[data-resume-stack]')).toBeHidden()
     await expect(entry.getByRole('list')).toHaveCSS('list-style-type', 'disc')
+    // Entries stay whole and flow on, so no page ends early with room to spare.
     await expect(entry).toHaveCSS('break-inside', 'avoid')
+    await expect(entry).toHaveCSS('break-before', 'auto')
   }
-  await expect(entries.nth(2)).toHaveCSS('break-before', 'page')
   const community = page.locator('[data-resume-community-entry]')
 
   await expect(community).toHaveCount(1)

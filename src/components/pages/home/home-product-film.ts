@@ -1,3 +1,5 @@
+import { isMotionPaused, onMotionToggle } from '@/utils/motion-preference'
+
 import { FilmFlight } from './home-film-flight'
 
 interface FlightParts {
@@ -343,20 +345,23 @@ class HomeProductFilm extends HTMLElement {
 
   // The showreel's silent loop loads the first time the frame is in view on a wide screen with
   // motion allowed and no data saver, then plays only while it is on screen, the tab is visible,
-  // and the full film is closed. Everywhere else the poster under it stays still.
+  // and the full film is closed. Everywhere else the poster under it stays still. Wherever the loop
+  // may play, a labeled button pauses it (WCAG 2.2.2), and a visitor's pause outlasts the full film.
   #watchLoop(loop: HTMLVideoElement, dialog: HTMLDialogElement, signal: AbortSignal) {
     const allowed = window.matchMedia('(min-width: 48rem) and (prefers-reduced-motion: no-preference)')
     const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+    const toggle = this.querySelector<HTMLButtonElement>('[data-film-loop-toggle]')
     let visible = false
+    let pausedByUser = toggle?.hasAttribute('data-paused') ?? false
+
+    const canPlay = () => allowed.matches && !isMotionPaused() && !connection?.saveData
 
     const sync = () => {
-      if (
-        !visible ||
-        !allowed.matches ||
-        connection?.saveData ||
-        dialog.open ||
-        document.visibilityState !== 'visible'
-      ) {
+      const eligible = canPlay()
+
+      if (toggle) toggle.hidden = !eligible || !loop.hasAttribute('data-playing')
+
+      if (!visible || !eligible || pausedByUser || dialog.open || document.visibilityState !== 'visible') {
         loop.pause()
 
         return
@@ -386,15 +391,35 @@ class HomeProductFilm extends HTMLElement {
 
     observer.observe(loop)
 
+    toggle?.addEventListener(
+      'click',
+      () => {
+        pausedByUser = !pausedByUser
+
+        toggle.toggleAttribute('data-paused', pausedByUser)
+
+        toggle.setAttribute('aria-label', (pausedByUser ? toggle.dataset.playLabel : toggle.dataset.pauseLabel) ?? '')
+
+        sync()
+      },
+      { signal }
+    )
+
+    sync()
+
     loop.addEventListener(
       'playing',
       () => {
         loop.dataset.playing = ''
+
+        if (toggle) toggle.hidden = !canPlay()
       },
       { signal }
     )
 
     allowed.addEventListener('change', sync, { signal })
+
+    onMotionToggle(sync, { signal })
 
     dialog.addEventListener('close', sync, { signal })
 

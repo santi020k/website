@@ -113,8 +113,9 @@
 }
 
 [data-mono-hero-disciplines] {
-  grid-column: 1 / 3;
+  grid-column: 1;
   grid-row: 1;
+  align-self: start;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -126,6 +127,18 @@
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: -0.01em;
+}
+
+/* Give the specialties the width of the first guide column and room to scan. */
+@container home-hero (width >= 44rem) {
+  [data-mono-hero-disciplines] li {
+    padding-block: calc(0.375 * var(--u));
+    font-size: calc(0.9375 * var(--u));
+    line-height: 1.4;
+  }
+  [data-mono-hero-disciplines] li + li {
+    border-top: 1px solid hsl(var(--line));
+  }
 }
 
 [data-mono-hero-intro] {
@@ -344,9 +357,6 @@
   [data-mono-hero-grid] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  [data-mono-hero-disciplines] {
-    grid-column: 1;
-  }
   [data-mono-hero-intro] {
     grid-column: 2;
   }
@@ -498,7 +508,7 @@
 }
 
 /* ─── The white sheet ──────────────────────────────────────────────────────── */
-/* Both edges are half ellipses (mono.css, [data-mono-sheet-end]): the top rises over the
+/* Both edges are half ellipses (mono.css, [data-ui-curve-end]): the top rises over the
    stage and the bottom hangs into the contact panel. */
 [data-mono-home] {
   margin-top: calc(-1 * var(--mono-arc-max));
@@ -507,25 +517,6 @@
 
 [data-mono-home] > * + * {
   margin-top: clamp(5rem, 11vw, 10rem);
-}
-
-/* v5's floating bubbles, kept to the sheet: the layer sits under every section (the sheet is a
-   stacking context) and inherits both arcs, so no bubble crosses into the stage or the contact
-   panel. Lumen's Particles adds the bubbles and skips them under reduced motion. */
-[data-mono-home] > [data-mono-bubbles] {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  min-height: 0;
-  margin: 0;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-@media print, (forced-colors: active) {
-  [data-mono-home] > [data-mono-bubbles] {
-    display: none;
-  }
 }
 
 /* Section headings: label, display title, and an aside that holds the description and action. */
@@ -1224,4 +1215,22 @@
 
 [data-mono-marquee] .ui-marquee__item {
   letter-spacing: -0.05em;
+}
+
+[data-recap-invite] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  border-top: 1px solid hsl(var(--line));
+  letter-spacing: -0.04em;
+  font-size: clamp(1.2rem, 2.1vw, 2.25rem);
+}
+@media (width < 38rem) {
+  [data-recap-invite] {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.4rem;
+  }
 }

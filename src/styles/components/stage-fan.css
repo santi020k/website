@@ -10,7 +10,7 @@
  *   --fan-spread how far apart the first and last cards stand
  * ─────────────────────────────────────────────────────────────────────────── */
 
-/* 1 is the deepest curve and 0 is flat, like the sheet's own --mono-arc-progress. */
+/* 1 is the deepest curve and 0 is flat, like the sheet's own --ui-curve-progress. */
 @property --fan-open {
   syntax: "<number>";
   inherits: true;
@@ -153,6 +153,15 @@
   box-shadow:
     0 0 0 1px hsl(var(--ink) / 0.08),
     0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.4);
+}
+
+/* Keep the cards behind the leading image from showing through its dots. */
+[data-stage-card-face]:has([data-cover-skeleton]) {
+  background: hsl(var(--canvas));
+}
+
+[data-stage-card-face]:has([data-stage-card-bar]) [data-cover-skeleton] {
+  top: var(--card-bar);
 }
 
 [data-stage-card-face] img {

@@ -5,6 +5,7 @@ import { WEBMENTION_API_KEY } from 'astro:env/server'
 import type { MarkdownHeading } from 'astro'
 
 import ArticleCodeRecovery from '@/components/article/ArticleCodeRecovery.astro'
+import ArticleCoverPreview from '@/components/article/ArticleCoverPreview.astro'
 import ArticleExampleFolds from '@/components/article/ArticleExampleFolds.astro'
 import ArticleFigureViewers from '@/components/article/ArticleFigureViewers.astro'
 import ArticlePublicationImprint from '@/components/article/ArticlePublicationImprint.astro'
@@ -73,7 +74,8 @@ const articleHtml = localizeArticleControls(
   locale,
   post.data.postType
 )
-const { canonicalUrl, coverImage, description, publishDate, seoTitle, title, updatedDate } = post.data
+const { canonicalUrl, coverImage, publishDate, seoTitle, title, updatedDate } = post.data
+const description = post.data.seoDescription ?? post.data.description
 
 // Each translated route uses its generated Spanish social card.
 const ogImage = getSocialImageURL(
@@ -92,7 +94,7 @@ const pageTargetUrl = new URL(stripLocale(Astro.url.pathname), Astro.site ?? 'ht
 
 const webmentions = WEBMENTION_API_KEY ? await fetchWebmentionsForTarget(pageTargetUrl, WEBMENTION_API_KEY) : []
 
-// The cover runs full-bleed between the stage and the sheet; Lumen's curtain lifts off it as it enters.
+// The cover runs full-bleed between the stage and the sheet.
 const cover = coverImage
   ? {
       ...getResponsiveImageDimensions(coverImage.src, 2400, [640, 960, 1280, 1600, 2000]),
@@ -174,7 +176,7 @@ const breadcrumbs = [
          first paint, so no curtain hides it once the runtime binds. -->
     {cover && (
       <figure data-cover-art data-mono-cover-band data-post-cover>
-        <Parallax clip data-mono-cover-media data-post-cover-frame from={-3} to={3} zoom={1.08}>
+        <Parallax clip data-loading-cover data-mono-cover-media data-post-cover-frame from={-3} to={3} zoom={1.08}>
           <Picture
             alt={cover.alt}
             fallbackFormat="webp"
@@ -187,11 +189,12 @@ const breadcrumbs = [
             width={cover.width}
             widths={cover.widths}
           />
+          <ArticleCoverPreview src={cover.src} />
         </Parallax>
       </figure>
     )}
 
-    <div class="mono-sheet" data-mono-cover-sheet={cover ? '' : undefined} data-mono-page-sheet data-mono-sheet data-post-sheet>
+    <div class="mono-sheet" data-mono-cover-sheet={cover ? '' : undefined} data-mono-page-sheet data-ui-curve data-post-sheet>
       <!-- Prose and its contents share one row: the sticky index stays in the left column. -->
       <section class="mono-shell" data-reading-body data-post-body>
         <div class="min-w-0" data-post-story>
@@ -281,7 +284,7 @@ const breadcrumbs = [
 
   <!-- The sheet continues past the article: related writing, the newsletter, and the way back.
        It hangs into the shared contact panel on the lower arc, as every studio page does. -->
-  <div data-post-after data-mono-sheet-end>
+  <div data-post-after data-ui-curve-end>
     <PostRelated currentPostId={post.id} excludeSeriesId={post.data.seriesId} excludeUrls={recommendationUrls} tags={post.data.tags} />
 
     {siteConfig.newsletter && (
